@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local execution output (raw evidence stays outside Git)
+runs/
+*.log
+.worktrees/
+.raw/
+.cache/
+.private/
+*.sqlite
+*.sqlite3
+*.db
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

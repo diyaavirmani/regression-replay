@@ -1,0 +1,11 @@
+[project]
+name = "regression-replay"
+version = "0.1.0"
+description = "An engineering agent that discovers regression tests and verifies bug fixes across Git revisions."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
