@@ -1,0 +1,118 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Regression Replay · kestra-io/plugin-mongodb</title><style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#16181d;--muted:#5b616e;--line:#dfe1e6;--accent:#2f5bd3;
+--ok:#1d7a46;--okbg:#e8f5ee;--bad:#b3261e;--badbg:#fbeceb;--warn:#8a5a00;--warnbg:#fff4dc;--code:#f1f2f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121317;--panel:#1a1c21;--ink:#e8e9ec;--muted:#a2a7b3;
+--line:#2c2f36;--accent:#8aa8ff;--ok:#6fd39b;--okbg:#15291f;--bad:#ff8a80;--badbg:#2e1a19;--warn:#f0c060;--warnbg:#2b2414;--code:#23262c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 64px}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 10px}
+h3{font-size:14px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:10px 12px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;max-height:320px;overflow:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0}
+.verdict{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.badge{display:inline-block;font-weight:700;padding:4px 10px;border-radius:6px;font-size:14px;white-space:nowrap}
+.VERIFIED,.passed{color:var(--ok);background:var(--okbg)}.NOT_DEMONSTRATED,.UNVERIFIED,.invalid{color:var(--warn);background:var(--warnbg)}
+.STILL_FAILING,.POSSIBLE_REGRESSION,.BLOCKED,.failed{color:var(--bad);background:var(--badbg)}
+.meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0}.meta dt{color:var(--muted)}.meta dd{margin:0;overflow-wrap:anywhere}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.sides{grid-template-columns:1fr}.meta{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.two{grid-template-columns:1fr}}
+summary,p,li,h1,h2,h3{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--muted);font-weight:600}.muted{color:var(--muted)}ul{margin:6px 0 0 18px;padding:0}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}a{color:var(--accent)}
+.attempt{border-left:3px solid var(--line);padding-left:14px;margin-top:22px}
+</style></head><body><main><p class='muted mono'>run kestra-208-blind-sie-20261204T111447Z-483061</p><h1>Find logs one warning naming store: true when rows with ObjectIds and dates pass 1 MiB as JSON, and returns all of those rows</h1><div class='panel verdict'><span class='badge VERIFIED'>VERIFIED</span><div><p>The same test fails on the baseline for the claimed reason and passes on the candidate.</p><p class='muted'>Repository <a href='https://github.com/kestra-io/plugin-mongodb'>kestra-io/plugin-mongodb</a> · source <a href='https://github.com/kestra-io/plugin-mongodb/pull/208#issuecomment-6521679225'>https://github.com/kestra-io/plugin-mongodb/pull/208#issuecomment-6521679225</a></p></div></div><div class='panel'><dl class='meta'><dt>Reported symptom</dt><dd>The warning for large outputs measures the BSON size of the rows, but the queue measures JSON. ObjectIds and dates grow in JSON (a typical document is about 1.5x larger), so between roughly 5,700 and 8,600 such documents Kestra 2.0 failed the task with no warning first.</dd><dt>Expected behaviour</dt><dd>The task logs one warning naming the store option when the JSON of the rows kept in the outputs passes 1 MiB, and it still returns every row.</dd><dt>Accepted failure</dt><dd>a value assertion failing, mentioning &#x27;warn&#x27;</dd><dt>Baseline</dt><dd class='mono'>c2c38c8bb414950f8fbe66ff9954b65590722147</dd><dt>Candidate</dt><dd class='mono'>69195f1de8f9113a422bb82990900197ae3acf50</dd><dt>Candidate pool</dt><dd>94 discovered tests · fingerprint <code>be4fbdcbcfb19948</code></dd><dt>Environment</dt><dd class='mono'>eclipse-temurin@sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0</dd></dl></div><section class='attempt'><h2>Attempt 1 · <span class='badge VERIFIED'>VERIFIED</span></h2><p>Test <code>io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB</code></p><p class='muted'>Chosen by the agent: rank 1 of 94 by sie (Qwen/Qwen3-Reranker-4B) · test sha256 <code>6c8355994ecc962e</code> on both sides · input coverage: <strong>not assessed</strong> (the claim names no literal input values to compare)</p><div class='sides'><div class="panel"><h3>Before · baseline <code>c2c38c8bb4</code></h3><p><span class="badge failed">✗ FAILED</span> <span class="muted">run 1 · exit 1 · 101.767 s · <a href="../artifacts/runs/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1/baseline-1/side.json">evidence</a></span></p><p><span class="badge failed">✗ FAILED</span> <span class="muted">run 2 · exit 1 · 110.112 s · <a href="../artifacts/runs/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1/baseline-2/side.json">evidence</a></span></p><dl class="meta"><dt>Test</dt><dd class="mono">io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB</dd><dt>Executed</dt><dd>2 run(s), 1 test case each</dd><dt>Failure</dt><dd class="mono">java.lang.AssertionError</dd><dt>Location</dt><dd class="mono">OutputsSizeWarningTest.java:78</dd><dt>Matches claim</dt><dd>yes: AssertionError at OutputsSizeWarningTest.java:78</dd></dl><pre>assertThat(warnings, contains(allOf(containsString(&quot;7000 rows&quot;), containsString(&quot;store: true&quot;))));</pre><details><summary>Failure message</summary><pre>java.lang.AssertionError: 
+Expected: iterable containing [(a string containing &quot;7000 rows&quot; and a string containing &quot;store: true&quot;)]
+     but: no item was (a string containing &quot;7000 rows&quot; and a string containing &quot;store: true&quot;)</pre></details></div><div class="panel"><h3>After · candidate <code>69195f1de8</code></h3><p><span class="badge passed">✓ PASSED</span> <span class="muted">run 1 · exit 0 · 75.201 s · <a href="../artifacts/runs/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1/candidate-1/side.json">evidence</a></span></p><p><span class="badge passed">✓ PASSED</span> <span class="muted">run 2 · exit 0 · 79.849 s · <a href="../artifacts/runs/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1/candidate-2/side.json">evidence</a></span></p><dl class="meta"><dt>Test</dt><dd class="mono">io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB</dd><dt>Executed</dt><dd>2 run(s), 1 test case each</dd></dl></div></div><div class='two'><div class='panel'><h3>What this proves</h3><ul><li>Find logs one warning naming store: true when rows with ObjectIds and dates pass 1 MiB as JSON, and returns all of those rows (exercised by the selected test only)</li></ul></div><div class='panel'><h3>What remains unverified</h3><ul><li>that an oversized task now completes on a Kestra server: the queue can still reject a result above its limit, and only the plugin warning and returned rows are exercised</li><li>Aggregate and Trigger, unless the selected test exercises them</li><li>documents of other shapes or sizes than the selected fixture</li><li>behaviour outside the inputs exercised by this test</li></ul></div></div><div class='panel'><h3>Why this verdict</h3><ul><li>baseline failed for the claimed reason: AssertionError at OutputsSizeWarningTest.java:78</li><li>candidate passed the identical test</li></ul><p><strong>Recommended reviewer action:</strong> the fix is demonstrated for this test; review the unproven claims before approving</p></div><details class='panel'><summary>test overlay · src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java → baseline · sha256 6c8355994ecc962e</summary><p class='muted'>give the baseline the candidate&#x27;s test source so the identical test runs on both revisions</p><pre>--- baseline/src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java
++++ overlay/src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java
+@@ -2,4 +2,5 @@
+ 
+ import java.util.ArrayList;
++import java.util.Date;
+ import java.util.List;
+ import java.util.Locale;
+@@ -8,8 +9,7 @@
+ 
+ import org.bson.Document;
++import org.bson.types.ObjectId;
+ import org.junit.jupiter.api.BeforeAll;
+ import org.junit.jupiter.api.Test;
+-
+-import com.mongodb.client.MongoClient;
+ 
+ import io.kestra.core.models.property.Property;
+@@ -33,18 +33,48 @@
+ 
+ class OutputsSizeWarningTest extends MongoDbContainer {
+-    private static final String DATABASE = &quot;ut_&quot; + IdUtils.create().toLowerCase(Locale.ROOT);
++    private static final String DATABASE = &quot;ut_%s&quot;.formatted(IdUtils.create().toLowerCase(Locale.ROOT));
+     private static final String COLLECTION = &quot;big&quot;;
++    private static final String TYPED_COLLECTION = &quot;typed&quot;;
+ 
+-    // 1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it
++    // 1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it.
++    // 7,000 documents with ObjectIds and dates: about 850 KB as BSON but 1.3 MB as the JSON the queue measures.
+     @BeforeAll
+     void seed() {
+-        try (MongoClient client = getMongoClient()) {
++        try (var client = getMongoClient()) {
+             var payload = &quot;x&quot;.repeat(1000);
+             var documents = new ArrayList&lt;Document&gt;();
+-            for (int i = 0; i &lt; 1100; i++) {
++            for (var i = 0; i &lt; 1100; i++) {
+                 documents.add(new Document(&quot;_id&quot;, i).append(&quot;payload&quot;, payload));
+             }
+             client.getDatabase(DATABASE).getCollection(COLLECTION).insertMany(documents);
++
++            var typed = new ArrayList&lt;Document&gt;();
++            for (var i = 0; i &lt; 7000; i++) {
++                typed.add(
++                    new Document(&quot;_id&quot;, new ObjectId())
++                        .append(&quot;userId&quot;, new ObjectId())
++                        .append(&quot;createdAt&quot;, new Date(1_700_000_000_000L))
++                        .append(&quot;updatedAt&quot;, new Date(1_700_000_100_000L))
++                        .append(&quot;amount&quot;, 1234.5678)
++                        .append(&quot;status&quot;, &quot;ok&quot;)
++                        .append(&quot;count&quot;, 42)
++                );
++            }
++            client.getDatabase(DATABASE).getCollection(TYPED_COLLECTION).insertMany(typed);
+         }
++    }
++
++    @Test
++    void findWarnsWhenTheJsonOfTheRowsPassesOneMiB() throws Exception {
++        var runContext = runContextFactory.of(Map.of());
++        var find = find().collection(Property.ofValue(TYPED_COLLECTION)).build();
++
++        var warnings = warnings(runContext, () -&gt;
++        {
++            assertThat(find.run(runContext).getRows(), hasSize(7000));
++            return null;
++        });
++
++        assertThat(warnings, contains(allOf(containsString(&quot;7000 rows&quot;), containsString(&quot;store: true&quot;))));
+     }
+ 
+@@ -88,5 +118,5 @@
+     void triggerWarnsWhenItsRowsPassOneMiB() throws Exception {
+         var trigger = Trigger.builder()
+-            .id(&quot;watch_&quot; + IdUtils.create())
++            .id(&quot;watch_%s&quot;.formatted(IdUtils.create()))
+             .type(Trigger.class.getName())
+             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())
+@@ -103,4 +133,6 @@
+     private Find.FindBuilder&lt;?, ?&gt; find() {
+         return Find.builder()
++            .id(IdUtils.create())
++            .type(Find.class.getName())
+             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())
+             .database(Property.ofValue(DATABASE))
+@@ -110,4 +142,6 @@
+     private Aggregate.AggregateBuilder&lt;?, ?&gt; aggregate() {
+         return Aggregate.builder()
++            .id(IdUtils.create())
++            .type(Aggregate.class.getName())
+             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())
+             .database(Property.ofValue(DATABASE))
+</pre></details><details class='panel'><summary>service overlay · src/test/java/io/kestra/plugin/mongodb/MongoDbContainer.java → both · sha256 113658adfda138a8</summary><p class='muted'>Use the runner-provided mongo:9.0 replica set instead of starting one through the Docker API; repository code gets no Docker access.</p></details></section><h2>Why this test: rankings over the identical pool</h2><div class='panel'><h3>changed_first · diff-order · 1.966 ms</h3><table><tr><th>#</th><th>Test</th><th>Change</th><th>Score</th></tr><tr><td>1</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB</td><td>added</td><td class='mono'>94.0</td></tr><tr><td>2</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.triggerWarnsWhenItsRowsPassOneMiB</td><td>modified</td><td class='mono'>93.0</td></tr><tr><td>3</td><td class='mono'>junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer</td><td>unchanged</td><td class='mono'>92.0</td></tr><tr><td>4</td><td class='mono'>junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseTrueIsSentToTheServer</td><td>unchanged</td><td class='mono'>91.0</td></tr><tr><td>5</td><td class='mono'>junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInData</td><td>unchanged</td><td class='mono'>90.0</td></tr></table><h3>bm25 · bm25(k1=1.5,b=0.75) · 28.871 ms</h3><table><tr><th>#</th><th>Test</th><th>Change</th><th>Score</th></tr><tr><td>1</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB</td><td>added</td><td class='mono'>45.84393002</td></tr><tr><td>2</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB</td><td>unchanged</td><td class='mono'>45.62487288</td></tr><tr><td>3</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.aggregateWarnsWhenFetchedRowsPassOneMiB</td><td>unchanged</td><td class='mono'>41.61185653</td></tr><tr><td>4</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findDoesNotWarnUnderOneMiBOrWhenStoring</td><td>unchanged</td><td class='mono'>40.61133752</td></tr><tr><td>5</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.triggerWarnsWhenItsRowsPassOneMiB</td><td>modified</td><td class='mono'>38.33217537</td></tr></table><h3>sie · Qwen/Qwen3-Reranker-4B · 1878.164 ms</h3><table><tr><th>#</th><th>Test</th><th>Change</th><th>Score</th></tr><tr><td>1</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB</td><td>added</td><td class='mono'>0.99992263</td></tr><tr><td>2</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB</td><td>unchanged</td><td class='mono'>0.99985737</td></tr><tr><td>3</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findDoesNotWarnUnderOneMiBOrWhenStoring</td><td>unchanged</td><td class='mono'>0.99977797</td></tr><tr><td>4</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.triggerWarnsWhenItsRowsPassOneMiB</td><td>modified</td><td class='mono'>0.99956995</td></tr><tr><td>5</td><td class='mono'>junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.aggregateWarnsWhenFetchedRowsPassOneMiB</td><td>unchanged</td><td class='mono'>0.99953735</td></tr></table></div><h2>Approvals</h2><div class='panel'><table><tr><th>Scope digest</th><th>Approved by</th><th>When</th><th>Channel</th></tr><tr><td class='mono'>2d12fefb59523a95</td><td>Diya Virmani</td><td class='mono'>2026-12-04T11:15:48.139+00:00</td><td>operator session (interactive question)</td></tr></table></div><h2>Audit trail</h2><div class='panel'><table><tr><th>Time</th><th>Tool</th><th>Decision</th><th>Approval</th><th>Reason / result</th></tr><tr><td class='mono'>11:14:47.390</td><td class='mono'>inspect_repository</td><td>permitted</td><td>not required</td><td>read public Git history</td></tr><tr><td class='mono'>11:14:47.390</td><td class='mono'>resolve_revisions</td><td>permitted</td><td>not required</td><td>read public Git history</td></tr><tr><td class='mono'>11:14:47.759</td><td class='mono'>inspect_diff</td><td>permitted</td><td>not required</td><td>read public Git history</td></tr><tr><td class='mono'>11:14:47.759</td><td class='mono'>discover_tests</td><td>permitted</td><td>not required</td><td>read test sources</td></tr><tr><td class='mono'>11:14:50.714</td><td class='mono'>rank_tests</td><td>permitted</td><td>not required</td><td>send approved public test text to a ranker</td></tr><tr><td class='mono'>11:14:50.717</td><td class='mono'>rank_tests</td><td>permitted</td><td>not required</td><td>send approved public test text to a ranker</td></tr><tr><td class='mono'>11:14:50.746</td><td class='mono'>rank_tests</td><td>permitted</td><td>not required</td><td>send approved public test text to a ranker</td></tr><tr><td class='mono'>11:14:52.632</td><td class='mono'>create_replay_plan</td><td>permitted</td><td>not required</td><td>write a local plan</td></tr><tr><td class='mono'>11:14:52.929</td><td class='mono'>validate_action</td><td>permitted</td><td>not required</td><td>evaluate policy</td></tr><tr><td class='mono'>11:15:48.140</td><td class='mono'>request_approval</td><td>permitted</td><td>approved</td><td>approved by Diya Virmani via operator session (interactive question)</td></tr><tr><td class='mono'>11:23:43.559</td><td class='mono'>validate_action</td><td>permitted</td><td>not required</td><td>evaluate policy</td></tr><tr><td class='mono'>11:23:43.566</td><td class='mono'>prepare_workspace</td><td>permitted</td><td>approved</td><td>export revisions into a disposable workspace and apply approved overlays</td></tr><tr><td class='mono'>11:23:43.567</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>run one validated test in an isolated container</td></tr><tr><td class='mono'>11:25:43.709</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>baseline repeat 1 → failed</td></tr><tr><td class='mono'>11:27:08.898</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>candidate repeat 1 → passed</td></tr><tr><td class='mono'>11:29:10.403</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>baseline repeat 2 → failed</td></tr><tr><td class='mono'>11:30:39.197</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>candidate repeat 2 → passed</td></tr><tr><td class='mono'>11:30:39.208</td><td class='mono'>compare_evidence</td><td>permitted</td><td>not required</td><td>deterministic verdict → VERIFIED</td></tr></table></div><details class='panel'><summary>State transitions</summary><table><tr><td class='mono'>11:14:47.320</td><td class='mono'>RECEIVED</td><td>report, profile and revisions received</td></tr><tr><td class='mono'>11:14:47.757</td><td class='mono'>REPOSITORY_RESOLVED</td><td>full commit SHAs resolved</td></tr><tr><td class='mono'>11:14:47.758</td><td class='mono'>CLAIM_EXTRACTED</td><td>structured claim frozen before execution</td></tr><tr><td class='mono'>11:14:50.714</td><td class='mono'>TESTS_DISCOVERED</td><td>94 candidate tests</td></tr><tr><td class='mono'>11:14:52.632</td><td class='mono'>CANDIDATES_RANKED</td><td>rankings over the identical pool and query</td></tr><tr><td class='mono'>11:14:52.929</td><td class='mono'>PLAN_CREATED</td><td>attempt 1: io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB</td></tr><tr><td class='mono'>11:14:52.930</td><td class='mono'>AWAITING_APPROVAL</td><td>human approval required for the overlay and execution scope</td></tr><tr><td class='mono'>11:23:43.565</td><td class='mono'>APPROVED</td><td>attempt 1 approved</td></tr><tr><td class='mono'>11:23:43.565</td><td class='mono'>BASELINE_RUNNING</td><td>io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB</td></tr><tr><td class='mono'>11:30:39.225</td><td class='mono'>CANDIDATE_RUNNING</td><td>candidate runs finished</td></tr><tr><td class='mono'>11:30:39.227</td><td class='mono'>EVIDENCE_COLLECTED</td><td>4 side runs</td></tr><tr><td class='mono'>11:30:39.227</td><td class='mono'>VERIFYING</td><td>VERIFIED</td></tr><tr><td class='mono'>11:30:39.229</td><td class='mono'>VERIFIED</td><td>baseline failed for the claimed reason: AssertionError at OutputsSizeWarningTest.java:78; candidate passed the identical test</td></tr></table></details></main></body></html>

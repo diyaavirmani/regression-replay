@@ -1,0 +1,52 @@
+{
+  "side": "candidate",
+  "repeat": 1,
+  "revision": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+  "selector": "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+  "test_file": "tests/test_time.py",
+  "test_file_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b",
+  "overlay_digest": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b",
+  "started_at": "2026-12-04T11:16:09.705+00:00",
+  "finished_at": "2026-12-04T11:16:17.500+00:00",
+  "duration_s": 7.795,
+  "exit_code": 0,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "9880803ced64bd47d254c5d261ef9f3b6a68b91d09283c3ee36f365c24560cf6"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_time",
+      "name": "test_naturaltime[test_input29-7,995 years from now]",
+      "status": "passed",
+      "duration_s": 0.01,
+      "failure_type": null,
+      "failure_message": null,
+      "failure_location": null,
+      "failing_line": null,
+      "production_frames": [],
+      "trace_excerpt": null
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/humanize/__init__.py",
+    "files": {
+      "__init__.py": "69586bc9cba2dbe0daa63d9f82eed16f8511a9da1ccf2e1045cd5175a9028e40",
+      "_version.py": "ce42b3308c9fd419c8ba8d0bd6faeca9f4092b25114632ceb3b2deb8c9c01729",
+      "filesize.py": "8b7f3068b8ee85e3f8e03380debff698891656d2211b404f9ba42b06e9096e40",
+      "i18n.py": "acc321fb33e724870dd8e34bedb126130ba9b0d47746e08f895031074fa05bf2",
+      "lists.py": "622534ad0d9e026280ec627f363ebe8c4be0dbe6345561b570187f5c3be726a1",
+      "number.py": "8faa9b6f4aceb7a75717579712995fcaba46873a2fb5dfd8c987b5c9b938f3cf",
+      "time.py": "b1ad647e0c79e683a6e8f3ded03aa3928343df759dff6ffaf66cae348f4d2e3f"
+    }
+  },
+  "problems": [],
+  "status": "passed",
+  "failure_match": null,
+  "failure_match_reason": null,
+  "artifacts": "../artifacts/runs/humanize-479-postfreeze-sie-20261204T111453Z-2b17f1/attempt-1/candidate-1"
+}

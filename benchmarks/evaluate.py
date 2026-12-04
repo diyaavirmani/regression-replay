@@ -139,7 +139,8 @@ def evidence_rows(entry: dict) -> list[dict]:
     run_dir = ROOT / "evidence" / entry["run_id"]
     plan = load_json(run_dir / "plan.json")
     lab = labels().get(entry["query_id"], {})
-    role = next(c["role"] for c in cases() if c["id"] == entry["query_id"].split("/")[0])
+    # A registry entry may narrow the role (e.g. "post-freeze" for a later run of the spent holdout).
+    role = entry.get("role") or next(c["role"] for c in cases() if c["id"] == entry["query_id"].split("/")[0])
     accepted = lab.get("acceptable", []) if isinstance(lab.get("acceptable"), list) else []
     controls = lab.get("controls", [])
     rankings = {r["strategy"]: r for r in plan.get("rankings", []) if not r.get("excluded")}

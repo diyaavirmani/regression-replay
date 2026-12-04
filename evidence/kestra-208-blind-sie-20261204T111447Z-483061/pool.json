@@ -1,0 +1,2054 @@
+{
+  "repository": "kestra-io/plugin-mongodb",
+  "baseline": "c2c38c8bb414950f8fbe66ff9954b65590722147",
+  "candidate": "69195f1de8f9113a422bb82990900197ae3acf50",
+  "candidates": [
+    {
+      "id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+      "container": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+      "name": "findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assertThat(find.run(runContext).getRows(), hasSize(7000))",
+        "assertThat(warnings, contains(allOf(containsString(\"7000 rows\"), containsString(\"store: true\"))))"
+      ],
+      "context": "1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it. 7,000 documents with ObjectIds and dates: about 850 KB as BSON but 1.3 MB as the JSON the queue measures. TYPED_COLLECTION=\"typed\" try (var client = getMongoClient()) { var payload = \"x\".repeat(1000); var documents = new ArrayList<Document>(); for (var i = 0; i < 1100; i++) { documents.add(new Document(\"_id\", i).append(\"payload\", payload)); } client.getDatabase(DATABASE).getCollection(COLLECTION).insertMany(documents); var type",
+      "symbols": [
+        "Aggregate",
+        "Find",
+        "Trigger"
+      ],
+      "source_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+      "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+      "container": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+      "name": "findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(find.run(runContext).getRows(), hasSize(1100))",
+        "assertThat(warnings, contains(allOf(containsString(\"1100 rows\"), containsString(\"store: true\"))))"
+      ],
+      "context": "1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it. 7,000 documents with ObjectIds and dates: about 850 KB as BSON but 1.3 MB as the JSON the queue measures. try (var client = getMongoClient()) { var payload = \"x\".repeat(1000); var documents = new ArrayList<Document>(); for (var i = 0; i < 1100; i++) { documents.add(new Document(\"_id\", i).append(\"payload\", payload)); } client.getDatabase(DATABASE).getCollection(COLLECTION).insertMany(documents); var type",
+      "symbols": [
+        "Aggregate",
+        "Find",
+        "Trigger"
+      ],
+      "source_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findDoesNotWarnUnderOneMiBOrWhenStoring",
+      "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findDoesNotWarnUnderOneMiBOrWhenStoring",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+      "container": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+      "name": "findDoesNotWarnUnderOneMiBOrWhenStoring",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(under, is(empty()))",
+        "assertThat(stored, is(empty()))"
+      ],
+      "context": "1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it. 7,000 documents with ObjectIds and dates: about 850 KB as BSON but 1.3 MB as the JSON the queue measures. try (var client = getMongoClient()) { var payload = \"x\".repeat(1000); var documents = new ArrayList<Document>(); for (var i = 0; i < 1100; i++) { documents.add(new Document(\"_id\", i).append(\"payload\", payload)); } client.getDatabase(DATABASE).getCollection(COLLECTION).insertMany(documents); var type",
+      "symbols": [
+        "Aggregate",
+        "Find",
+        "Trigger"
+      ],
+      "source_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.aggregateWarnsWhenFetchedRowsPassOneMiB",
+      "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.aggregateWarnsWhenFetchedRowsPassOneMiB",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+      "container": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+      "name": "aggregateWarnsWhenFetchedRowsPassOneMiB",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(fetched, contains(allOf(containsString(\"1100 rows\"), containsString(\"store: STORE\"))))",
+        "assertThat(stored, is(empty()))"
+      ],
+      "context": "1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it. 7,000 documents with ObjectIds and dates: about 850 KB as BSON but 1.3 MB as the JSON the queue measures. try (var client = getMongoClient()) { var payload = \"x\".repeat(1000); var documents = new ArrayList<Document>(); for (var i = 0; i < 1100; i++) { documents.add(new Document(\"_id\", i).append(\"payload\", payload)); } client.getDatabase(DATABASE).getCollection(COLLECTION).insertMany(documents); var type",
+      "symbols": [
+        "Aggregate",
+        "Find",
+        "Trigger"
+      ],
+      "source_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.triggerWarnsWhenItsRowsPassOneMiB",
+      "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.triggerWarnsWhenItsRowsPassOneMiB",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+      "container": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+      "name": "triggerWarnsWhenItsRowsPassOneMiB",
+      "parameter": null,
+      "change": "modified",
+      "exists_in_baseline": true,
+      "diff_order": 1,
+      "assertions": [
+        "assertThat(warnings, contains(allOf(containsString(\"1100 rows\"), containsString(\"store: true\"))))"
+      ],
+      "context": "1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it. 7,000 documents with ObjectIds and dates: about 850 KB as BSON but 1.3 MB as the JSON the queue measures. DATABASE=\"ut_%s\".formatted(IdUtils.create().toLowerCase(Locale.ROOT)) COLLECTION=\"big\" try (var client = getMongoClient()) { var payload = \"x\".repeat(1000); var documents = new ArrayList<Document>(); for (var i = 0; i < 1100; i++) { documents.add(new Document(\"_id\", i).append(\"payload\", payload)); } client.getDatabase(DATABASE).getCollection(COLLECTION).insertMany(documents); var type",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInData",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInData",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "doesNotEvaluateExpressionsFoundInData",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(1L))"
+      ],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInDataWithExpressionPipeline",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInDataWithExpressionPipeline",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "doesNotEvaluateExpressionsFoundInDataWithExpressionPipeline",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(1L))"
+      ],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testSimpleAggregation",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testSimpleAggregation",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testSimpleAggregation",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(3L))",
+        "assertThat(output.getRows(), hasSize(3))",
+        "assertThat(result.get(\"_id\"), is(\"Fiction\"))",
+        "assertThat(result.get(\"totalBooks\"), is(2))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testGroupByAuthor",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testGroupByAuthor",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testGroupByAuthor",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(3L))",
+        "assertThat(output.getRows(), hasSize(3))",
+        "assertThat(topAuthor.get(\"bookCount\"), is(2))",
+        "assertThat(topAuthor.get(\"titles\"), instanceOf(List.class))",
+        "assertThat(((List<?>) topAuthor.get(\"titles\")).size(), is(2))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testProjection",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testProjection",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testProjection",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(5L))",
+        "assertThat(output.getRows(), hasSize(5))",
+        "assertThat(firstBook.get(\"_id\"), is(1))",
+        "assertThat(firstBook.get(\"title\"), is(\"Book One\"))",
+        "assertThat(firstBook.get(\"inStock\"), is(true))",
+        "assertThat( ((Number) firstBook.get(\"discountedPrice\")).doubleValue(), closeTo(23.391, 0.001) )"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithStore",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testWithStore",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testWithStore",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getUri(), is(notNullValue()))",
+        "assertThat(output.getRows(), is(nullValue()))",
+        "assertThat(output.getSize(), is(2L))",
+        "assertThat(storedRows.size(), is(2))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testComplexPipeline",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testComplexPipeline",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testComplexPipeline",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getRows(), is(notNullValue()))",
+        "assertThat(output.getSize(), greaterThan(0L))",
+        "assertThat(topCategory.get(\"_id\"), is(notNullValue()))",
+        "assertThat(topCategory.get(\"totalInventoryValue\"), is(notNullValue()))",
+        "assertThat(topCategory.get(\"products\"), instanceOf(List.class))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testEmptyPipeline",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testEmptyPipeline",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testEmptyPipeline",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(5L))",
+        "assertThat(output.getRows(), hasSize(5))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithLookup",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testWithLookup",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testWithLookup",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(3L))",
+        "assertThat(mostOrdered.get(\"title\"), is(\"Book One\"))",
+        "assertThat(mostOrdered.get(\"orderCount\"), is(2))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.fetchOneReturnsASingleRow",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.fetchOneReturnsASingleRow",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "fetchOneReturnsASingleRow",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(1L))",
+        "assertThat(output.getRows(), is(nullValue()))",
+        "assertThat(output.getRow(), instanceOf(Map.class))",
+        "assertThat(((Map<String, Object>) output.getRow()).get(\"_id\"), is(1))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.noneReturnsOnlyTheSize",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.noneReturnsOnlyTheSize",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "noneReturnsOnlyTheSize",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(4L))",
+        "assertThat(output.getRows(), is(nullValue()))",
+        "assertThat(output.getRow(), is(nullValue()))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "allowDiskUseFalseIsSentToTheServer",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(\"allowDiskUse was sent as\", sentAllowDiskUse(false), is(false))"
+      ],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseTrueIsSentToTheServer",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.allowDiskUseTrueIsSentToTheServer",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "allowDiskUseTrueIsSentToTheServer",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(\"allowDiskUse was sent as\", sentAllowDiskUse(true), is(true))"
+      ],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithMaxTimeMs",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testWithMaxTimeMs",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testWithMaxTimeMs",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(4L))",
+        "assertThat(output.getRows(), hasSize(4))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cf898050e17aa04c4492592a4773238a5e4b1342770bb89d2bfd007711c99188"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.findReturnsTheSameValuesOnEveryPath",
+      "selector": "io.kestra.plugin.mongodb.BsonTypesTest.findReturnsTheSameValuesOnEveryPath",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/BsonTypesTest.java",
+      "container": "io.kestra.plugin.mongodb.BsonTypesTest",
+      "name": "findReturnsTheSameValuesOnEveryPath",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertRow(\"Find rows\", fetched.getRows().getFirst())",
+        "assertRow(\"Find outputs\", ((List<?>) fetched.toMap().get(\"rows\")).getFirst())",
+        "assertRow(\"Find store\", stored(runContext, find(runContext, true).getUri()))"
+      ],
+      "context": "this.database = \"bson_types_\" + IdUtils.create().toLowerCase(Locale.ROOT); try (MongoClient client = getMongoClient()) { client.getDatabase(this.database).getCollection(COLLECTION, BsonDocument.class).insertOne( new BsonDocument(\"_id\", new BsonInt32(1)) .append(\"timestamp\", new BsonTimestamp(1_700_0",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "28ab5a42635de7d8d279d95dc8dcd2f6d57418a456109fb27d0c688217473e6f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.aggregateReturnsTheSameValuesOnEveryPath",
+      "selector": "io.kestra.plugin.mongodb.BsonTypesTest.aggregateReturnsTheSameValuesOnEveryPath",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/BsonTypesTest.java",
+      "container": "io.kestra.plugin.mongodb.BsonTypesTest",
+      "name": "aggregateReturnsTheSameValuesOnEveryPath",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertRow(\"Aggregate rows\", aggregate(runContext, FetchType.FETCH).getRows().getFirst())",
+        "assertRow(\"Aggregate store\", stored(runContext, aggregate(runContext, FetchType.STORE).getUri()))"
+      ],
+      "context": "this.database = \"bson_types_\" + IdUtils.create().toLowerCase(Locale.ROOT); try (MongoClient client = getMongoClient()) { client.getDatabase(this.database).getCollection(COLLECTION, BsonDocument.class).insertOne( new BsonDocument(\"_id\", new BsonInt32(1)) .append(\"timestamp\", new BsonTimestamp(1_700_0",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "28ab5a42635de7d8d279d95dc8dcd2f6d57418a456109fb27d0c688217473e6f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.triggerReturnsTheSameValues",
+      "selector": "io.kestra.plugin.mongodb.BsonTypesTest.triggerReturnsTheSameValues",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/BsonTypesTest.java",
+      "container": "io.kestra.plugin.mongodb.BsonTypesTest",
+      "name": "triggerReturnsTheSameValues",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertRow(\"Trigger\", ((List<?>) execution.getTrigger().getVariables().get(\"rows\")).getFirst())"
+      ],
+      "context": "COLLECTION=\"types\" this.database = \"bson_types_\" + IdUtils.create().toLowerCase(Locale.ROOT); try (MongoClient client = getMongoClient()) { client.getDatabase(this.database).getCollection(COLLECTION, BsonDocument.class).insertOne( new BsonDocument(\"_id\", new BsonInt32(1)) .append(\"timestamp\", new BsonTimestamp(1_700_0",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "28ab5a42635de7d8d279d95dc8dcd2f6d57418a456109fb27d0c688217473e6f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.loadWritesTheExtendedJsonBackAsTheSameType",
+      "selector": "io.kestra.plugin.mongodb.BsonTypesTest.loadWritesTheExtendedJsonBackAsTheSameType",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/BsonTypesTest.java",
+      "container": "io.kestra.plugin.mongodb.BsonTypesTest",
+      "name": "loadWritesTheExtendedJsonBackAsTheSameType",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(field, copy.get(field), is(original.get(field)))",
+        "assertThat( copy.get(\"codeWithScopeValues\").asJavaScriptWithScope().getScope(), is(new BsonDocument(\"id\", new BsonString(\"60930c39a982931c20ef6cd6\")).append(\"at\", new BsonString(\"2024-01-01T10:00:00Z\"))) )"
+      ],
+      "context": "COLLECTION=\"types\" this.database = \"bson_types_\" + IdUtils.create().toLowerCase(Locale.ROOT); try (MongoClient client = getMongoClient()) { client.getDatabase(this.database).getCollection(COLLECTION, BsonDocument.class).insertOne( new BsonDocument(\"_id\", new BsonInt32(1)) .append(\"timestamp\", new BsonTimestamp(1_700_0",
+      "symbols": [
+        "Aggregate",
+        "Find",
+        "Trigger"
+      ],
+      "source_sha256": "28ab5a42635de7d8d279d95dc8dcd2f6d57418a456109fb27d0c688217473e6f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.run",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.run",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "run",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(insertOutput.getInsertedId() != null, is(true))",
+        "assertThat(updateOutput.getModifiedCount(), is(1L))",
+        "assertThat(findOutput.getSize(), is(1L))",
+        "assertThat(((Map<String, Object>) findOutput.getRows().get(0)).get(\"_id\"), is(insertOutput.getInsertedId()))",
+        "assertThat(deleteOutput.getDeletedCount(), is(1L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneObjectId",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.insertOneObjectId",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "insertOneObjectId",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(insertOneWithId(ImmutableMap.of(\"$oid\", \"60930c39a982931c20ef6cd6\")), is(\"60930c39a982931c20ef6cd6\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneStringId",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.insertOneStringId",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "insertOneStringId",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(insertOneWithId(\"user-42\"), is(\"user-42\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneIntegerId",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.insertOneIntegerId",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "insertOneIntegerId",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(insertOneWithId(42), is(\"42\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneUuidId",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.insertOneUuidId",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "insertOneUuidId",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(insertOneWithId(ImmutableMap.of(\"$uuid\", \"3b241101-e2bb-4255-8caf-4136c566a962\")), is(\"3b241101-e2bb-4255-8caf-4136c566a962\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneLongId",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.insertOneLongId",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "insertOneLongId",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(insertOneWithId(ImmutableMap.of(\"$numberLong\", \"9007199254740993\")), is(\"9007199254740993\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneLegacyUuidIdStaysRaw",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.insertOneLegacyUuidIdStaysRaw",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "insertOneLegacyUuidIdStaysRaw",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(insertOneWithId(legacyUuid), is(\"{\\\"$binary\\\": {\\\"base64\\\": \\\"VUK74gERJDtiqWbFNkGvjA==\\\", \\\"subType\\\": \\\"03\\\"}}\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneDocumentId",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.insertOneDocumentId",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "insertOneDocumentId",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(insertOneWithId(ImmutableMap.of(\"a\", 1, \"b\", \"x\")), is(\"{\\\"a\\\": 1, \\\"b\\\": \\\"x\\\"}\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneWithNestedIdWrittenLast",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.insertOneWithNestedIdWrittenLast",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "insertOneWithNestedIdWrittenLast",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(stored, hasSize(1))",
+        "assertThat(insertOutput.getInsertedId(), is(id.asObjectId().getValue().toHexString()))",
+        "assertThat(document, is(BsonDocument.parse(documents.get(i))))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.deleteManyWithANullFilterLeavesOtherDocuments",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.deleteManyWithANullFilterLeavesOtherDocuments",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "deleteManyWithANullFilterLeavesOtherDocuments",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getDeletedCount(), is(2L))",
+        "assertThat(left.getInteger(\"_id\"), is(3))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.updateOneSetsAFieldToNull",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.updateOneSetsAFieldToNull",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "updateOneSetsAFieldToNull",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getModifiedCount(), is(1L))",
+        "assertThat(stored.containsKey(\"k\"), is(true))",
+        "assertThat(stored.get(\"k\"), is((Object) null))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneStoresANullField",
+      "selector": "io.kestra.plugin.mongodb.CrudTest.insertOneStoresANullField",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/CrudTest.java",
+      "container": "io.kestra.plugin.mongodb.CrudTest",
+      "name": "insertOneStoresANullField",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getWasAcknowledged(), is(true))",
+        "assertThat(stored.containsKey(\"k\"), is(true))",
+        "assertThat(stored.get(\"k\"), is((Object) null))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "fa56e6c9171eb26bb48c20b1bbe237d4753e8fbd51b966a6d90208eaa8c44e2d"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.FindTest.run",
+      "selector": "io.kestra.plugin.mongodb.FindTest.run",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/FindTest.java",
+      "container": "io.kestra.plugin.mongodb.FindTest",
+      "name": "run",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(findOutput.getSize(), is(36L))",
+        "assertThat(((Map<String, Object>) findOutput.getRows().get(0)).get(\"pageCount\"), is(1101))",
+        "assertThat(((Map<String, Object>) findOutput.getRows().get(0)).get(\"_id\"), is(70))",
+        "assertThat(((Map<String, Object>) findOutput.getRows().get(0)).size(), is(4))",
+        "assertThat(((Map<String, Object>) findOutput.getRows().get(0)).get(\"publishedDate\"), is(Instant.parse(\"2000-08-01T07:00:00Z\")))",
+        "assertThat(((Map<String, Object>) findOutput.getRows().get(1)).get(\"_id\"), is(315))"
+      ],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(\"samples\"); MongoCollection<Document> collection = database.getCollection(\"books\"); collection.drop(); List<Document> books = new ArrayList<>(); books.add( new Document(\"_id\", 70) .append(\"tit",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "64ff4af830b6b6b3564cccd9ff61b91dfb8713fffe1e69c4244ae0dabc8cbffd"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.FindTest.shouldPreserveFieldOrder",
+      "selector": "io.kestra.plugin.mongodb.FindTest.shouldPreserveFieldOrder",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/FindTest.java",
+      "container": "io.kestra.plugin.mongodb.FindTest",
+      "name": "shouldPreserveFieldOrder",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(insertOneOutput.getInsertedId(), is(notNullValue()))",
+        "assertThat(output.getSize(), is(1L))",
+        "assertThat(keys, contains(\"_id\", \"a\", \"z\", \"m\"))"
+      ],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(\"samples\"); MongoCollection<Document> collection = database.getCollection(\"books\"); collection.drop(); List<Document> books = new ArrayList<>(); books.add( new Document(\"_id\", 70) .append(\"tit",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "64ff4af830b6b6b3564cccd9ff61b91dfb8713fffe1e69c4244ae0dabc8cbffd"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.KillTest.killBeforeRunStopsTheRun",
+      "selector": "io.kestra.plugin.mongodb.KillTest.killBeforeRunStopsTheRun",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/KillTest.java",
+      "container": "io.kestra.plugin.mongodb.KillTest",
+      "name": "killBeforeRunStopsTheRun",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(IllegalStateException.class, () -> find.run(runContextFactory.of()))"
+      ],
+      "context": "COLLECTION=\"docs\" monitor = getMongoClient();",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "dc97317d82921ecda5bcc2c94156f9117397de4405780bad8048bc7c307230fb"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsFindOnTheServer",
+      "selector": "io.kestra.plugin.mongodb.KillTest.killStopsFindOnTheServer",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/KillTest.java",
+      "container": "io.kestra.plugin.mongodb.KillTest",
+      "name": "killStopsFindOnTheServer",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(ExecutionException.class, () -> run.get(KILLED_WITHIN_SECONDS, TimeUnit.SECONDS))"
+      ],
+      "context": "COLLECTION=\"docs\" SLOW_FILTER=\"{\\\"$where\\\": \\\"sleep(100) || true\\\"}\" KILLED_WITHIN_SECONDS=5 monitor = getMongoClient();",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "dc97317d82921ecda5bcc2c94156f9117397de4405780bad8048bc7c307230fb"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsUpdateManyWrites",
+      "selector": "io.kestra.plugin.mongodb.KillTest.killStopsUpdateManyWrites",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/KillTest.java",
+      "container": "io.kestra.plugin.mongodb.KillTest",
+      "name": "killStopsUpdateManyWrites",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(ExecutionException.class, () -> run.get(KILLED_WITHIN_SECONDS, TimeUnit.SECONDS))",
+        "assertThat( \"the server must stop updating documents once killed\", monitor.getDatabase(database).getCollection(COLLECTION).countDocuments(new Document(\"touched\", true)), lessThan(100L) )"
+      ],
+      "context": "COLLECTION=\"docs\" SLOW_FILTER=\"{\\\"$where\\\": \\\"sleep(100) || true\\\"}\" KILLED_WITHIN_SECONDS=5 monitor = getMongoClient();",
+      "symbols": [
+        "Find",
+        "Trigger"
+      ],
+      "source_sha256": "dc97317d82921ecda5bcc2c94156f9117397de4405780bad8048bc7c307230fb"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsTriggerEvaluationOnTheServer",
+      "selector": "io.kestra.plugin.mongodb.KillTest.killStopsTriggerEvaluationOnTheServer",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/KillTest.java",
+      "container": "io.kestra.plugin.mongodb.KillTest",
+      "name": "killStopsTriggerEvaluationOnTheServer",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(ExecutionException.class, () -> run.get(KILLED_WITHIN_SECONDS, TimeUnit.SECONDS))"
+      ],
+      "context": "COLLECTION=\"docs\" SLOW_FILTER=\"{\\\"$where\\\": \\\"sleep(100) || true\\\"}\" KILLED_WITHIN_SECONDS=5 monitor = getMongoClient();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "dc97317d82921ecda5bcc2c94156f9117397de4405780bad8048bc7c307230fb"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.KillTest.killingTheExecutionStopsTheOperationOnTheServer",
+      "selector": "io.kestra.plugin.mongodb.KillTest.killingTheExecutionStopsTheOperationOnTheServer",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/KillTest.java",
+      "container": "io.kestra.plugin.mongodb.KillTest",
+      "name": "killingTheExecutionStopsTheOperationOnTheServer",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(kill.get(30, TimeUnit.SECONDS).getState().getCurrent(), is(State.Type.KILLED))"
+      ],
+      "context": "COLLECTION=\"docs\" monitor = getMongoClient();",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "dc97317d82921ecda5bcc2c94156f9117397de4405780bad8048bc7c307230fb"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.KillTest.killOnlyStopsTheKilledClient",
+      "selector": "io.kestra.plugin.mongodb.KillTest.killOnlyStopsTheKilledClient",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/KillTest.java",
+      "container": "io.kestra.plugin.mongodb.KillTest",
+      "name": "killOnlyStopsTheKilledClient",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(ExecutionException.class, () -> run.get(KILLED_WITHIN_SECONDS, TimeUnit.SECONDS))",
+        "assertThat(other.get(30, TimeUnit.SECONDS), hasSize(30))"
+      ],
+      "context": "COLLECTION=\"docs\" SLOW_FILTER=\"{\\\"$where\\\": \\\"sleep(100) || true\\\"}\" KILLED_WITHIN_SECONDS=5 monitor = getMongoClient();",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "dc97317d82921ecda5bcc2c94156f9117397de4405780bad8048bc7c307230fb"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.KillTest.killSessionsWithoutRecordedSessionsKillsNothing",
+      "selector": "io.kestra.plugin.mongodb.KillTest.killSessionsWithoutRecordedSessionsKillsNothing",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/KillTest.java",
+      "container": "io.kestra.plugin.mongodb.KillTest",
+      "name": "killSessionsWithoutRecordedSessionsKillsNothing",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(other.get(30, TimeUnit.SECONDS), hasSize(30))"
+      ],
+      "context": "monitor = getMongoClient();",
+      "symbols": [
+        "Find",
+        "Trigger"
+      ],
+      "source_sha256": "dc97317d82921ecda5bcc2c94156f9117397de4405780bad8048bc7c307230fb"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.run",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.run",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "run",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(runOutput.getSize(), is(100L))",
+        "assertThat(runOutput.getInsertedCount(), is(100))",
+        "assertThat(runContext.metrics().stream().filter(e -> e.getName().equals(\"requests.count\")).findFirst().orElseThrow().getValue(), is(10D))",
+        "assertThat(runContext.metrics().stream().filter(e -> e.getName().equals(\"records\")).findFirst().orElseThrow().getValue(), is(100D))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "7ef20c6df6ce937fa13ab1fd9ce04a3782ac7aad361ff9a8e7e0ab35ab2f1bbd"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKey",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithIdKey",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithIdKey",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(runOutput.getInsertedCount(), is(1))",
+        "assertThat(stored, is(org.hamcrest.Matchers.notNullValue()))",
+        "assertThat(stored.get(\"_id\"), is(expectedId))",
+        "assertThat(stored.containsKey(\"id\"), is(false))",
+        "assertThat(stored.getString(\"name\"), is(\"john\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "7ef20c6df6ce937fa13ab1fd9ce04a3782ac7aad361ff9a8e7e0ab35ab2f1bbd"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyId",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithIdKeyId",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithIdKeyId",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertIdKeyIdKeepsTheRecordIds(true)"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "7ef20c6df6ce937fa13ab1fd9ce04a3782ac7aad361ff9a8e7e0ab35ab2f1bbd"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyIdNotRemoved",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithIdKeyIdNotRemoved",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithIdKeyIdNotRemoved",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertIdKeyIdKeepsTheRecordIds(false)"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "7ef20c6df6ce937fa13ab1fd9ce04a3782ac7aad361ff9a8e7e0ab35ab2f1bbd"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithExtendedJson",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithExtendedJson",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithExtendedJson",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(runOutput.getInsertedCount(), is(1))",
+        "assertThat(stored, is(org.hamcrest.Matchers.notNullValue()))",
+        "assertThat(stored.getObjectId(\"_id\").getValue(), is(expectedId))",
+        "assertThat(stored.containsKey(\"id\"), is(false))",
+        "assertThat(stored.get(\"createdAt\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(stored.get(\"amount\").getBsonType(), is(BsonType.DECIMAL128))",
+        "assertThat(stored.get(\"externalId\").getBsonType(), is(BsonType.OBJECT_ID))",
+        "assertThat(stored.getDocument(\"nested\").get(\"count\").getBsonType(), is(BsonType.INT64))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "7ef20c6df6ce937fa13ab1fd9ce04a3782ac7aad361ff9a8e7e0ab35ab2f1bbd"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithNestedIdWrittenLast",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithNestedIdWrittenLast",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithNestedIdWrittenLast",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getInsertedCount(), is(3))",
+        "assertThat(document.remove(\"_id\"), instanceOf(ObjectId.class))",
+        "assertThat( stored, containsInAnyOrder( new Document(\"k\", \"first\"), new Document(\"k\", \"last\").append(\"customer\", new Document(\"name\", \"ann\").append(\"_id\", \"c-42\")), new Document(\"k\", \"array\").append(\"items\", List.of(new "
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "7ef20c6df6ce937fa13ab1fd9ce04a3782ac7aad361ff9a8e7e0ab35ab2f1bbd"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.failedWriteReportsTheRecordAndWhatWasApplied",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.failedWriteReportsTheRecordAndWhatWasApplied",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "failedWriteReportsTheRecordAndWhatWasApplied",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(RunnableTaskException.class, () -> load.run(runContext))",
+        "assertThat(e.getMessage(), is(\"Record 6 failed (5 records applied before it): Document failed validation\"))",
+        "assertThat(e.getCause(), instanceOf(MongoBulkWriteException.class))",
+        "assertThat(output.getSize(), is(5L))",
+        "assertThat(output.getInsertedCount(), is(5))",
+        "assertThat(metric(runContext, \"records\"), is(5D))",
+        "assertThat(metric(runContext, \"requests.count\"), is(2D))",
+        "assertThat(count(database, \"validated\"), is(5L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "7ef20c6df6ce937fa13ab1fd9ce04a3782ac7aad361ff9a8e7e0ab35ab2f1bbd"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithCustomStringNumericAndMissingIdKey",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithCustomStringNumericAndMissingIdKey",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithCustomStringNumericAndMissingIdKey",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getInsertedCount(), is(3))",
+        "assertThat(stored.size(), is(3))",
+        "assertThat(stored.getFirst().get(\"_id\").getBsonType(), is(BsonType.STRING))",
+        "assertThat(stored.getFirst().getString(\"_id\").getValue(), is(\"custom-123\"))",
+        "assertThat(stored.get(1).get(\"_id\").getBsonType(), is(BsonType.INT32))",
+        "assertThat(stored.get(1).getInt32(\"_id\").getValue(), is(42))",
+        "assertThat(stored.get(2).get(\"_id\").getBsonType(), is(BsonType.OBJECT_ID))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "7ef20c6df6ce937fa13ab1fd9ce04a3782ac7aad361ff9a8e7e0ab35ab2f1bbd"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.retryWithIdKeyFailsOnTheFirstRecordAlreadyWritten",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.retryWithIdKeyFailsOnTheFirstRecordAlreadyWritten",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "retryWithIdKeyFailsOnTheFirstRecordAlreadyWritten",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(RunnableTaskException.class, () -> load.run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), startsWith(\"Record 1 failed (0 records applied before it): E11000 duplicate key error\"))",
+        "assertThat(((Load.Output) e.getOutput()).getInsertedCount(), is(0))",
+        "assertThat(count(database, \"retried\"), is(2L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Find"
+      ],
+      "source_sha256": "7ef20c6df6ce937fa13ab1fd9ce04a3782ac7aad361ff9a8e7e0ab35ab2f1bbd"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullFilterEntryStaysInTheDocument",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.nullFilterEntryStaysInTheDocument",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "nullFilterEntryStaysInTheDocument",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(document.containsKey(\"deletedAt\"), is(true))",
+        "assertThat(document.get(\"deletedAt\").isNull(), is(true))",
+        "assertThat(document.getString(\"name\").getValue(), is(\"kept\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullSetEntryStaysInTheDocument",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.nullSetEntryStaysInTheDocument",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "nullSetEntryStaysInTheDocument",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(document.getDocument(\"$set\").get(\"k\").isNull(), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullInsideAnArrayStaysInTheDocument",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.nullInsideAnArrayStaysInTheDocument",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "nullInsideAnArrayStaysInTheDocument",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(document.getDocument(\"k\").getArray(\"$in\").get(1).isNull(), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.stringFormStillParsesANull",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.stringFormStillParsesANull",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "stringFormStillParsesANull",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(document.get(\"k\").isNull(), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullFilter",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullFilter",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "queueSerializationKeepsANullFilter",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertNullEntry(task.getFilter(), \"deletedAt\")",
+        "assertThat(document.get(\"deletedAt\").isNull(), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullDocumentField",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullDocumentField",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "queueSerializationKeepsANullDocumentField",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(restoredSet.containsKey(\"k\"), is(true))",
+        "assertThat(restoredSet.get(\"k\"), is(nullValue()))",
+        "assertNullEntry(insert.getDocument(), \"k\")"
+      ],
+      "context": "",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.deleteManyWithEmptyMapFilterFails",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.deleteManyWithEmptyMapFilterFails",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "deleteManyWithEmptyMapFilterFails",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(IllegalArgumentException.class, () -> task.run(this.runContext()))",
+        "assertThat(error.getMessage(), containsString(\"`filter` must not be an empty map with DELETE_MANY\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.updateWithEmptySetFails",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.updateWithEmptySetFails",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "updateWithEmptySetFails",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(IllegalArgumentException.class, () -> task.run(this.runContext()))",
+        "assertThat(error.getMessage(), containsString(\"`$set` must not be empty\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.mapFormPipelineStillRenders",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.mapFormPipelineStillRenders",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "mapFormPipelineStillRenders",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(match.get(\"status\"), is(\"available\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.aggregateJsonStringKeepsANull",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.aggregateJsonStringKeepsANull",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "aggregateJsonStringKeepsANull",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(document.getDocument(\"$match\").get(\"k\").isNull(), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.RunnerTest.aggregateSimple",
+      "selector": "io.kestra.plugin.mongodb.RunnerTest.aggregateSimple",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/RunnerTest.java",
+      "container": "io.kestra.plugin.mongodb.RunnerTest",
+      "name": "aggregateSimple",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(execution.getTaskRunList(), hasSize(1))",
+        "assertThat(execution.getState().getCurrent(), is(State.Type.SUCCESS))",
+        "assertThat(rows(execution, \"simple_aggregate\"), is(List.of(Map.of(\"_id\", \"A\", \"count\", 2), Map.of(\"_id\", \"B\", \"count\", 1))))"
+      ],
+      "context": "with a basic aggregation pipeline.  try (MongoClient client = MongoClients.create(connectionUri)) { client.getDatabase(\"nulls_db\").getCollection(\"docs\").drop(); MongoDatabase salesDb = client.getDatabase(\"sales_db\"); MongoCollection<Document> transactions = salesDb.getCollection(\"transactions\"); transactions.drop(); List<Document> tra",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cc2bfe1d7237ee6f6465a00ca5a597146b594b0f34bc0d96b74351cf33e9de93"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.RunnerTest.nullFilterStringForm",
+      "selector": "io.kestra.plugin.mongodb.RunnerTest.nullFilterStringForm",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/RunnerTest.java",
+      "container": "io.kestra.plugin.mongodb.RunnerTest",
+      "name": "nullFilterStringForm",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(execution.getTaskRunList(), hasSize(3))",
+        "assertThat(execution.getState().getCurrent(), is(State.Type.SUCCESS))",
+        "assertThat(execution.findTaskRunsByTaskId(\"delete_null\").getFirst().getOutputs().get(\"deletedCount\"), is(1))"
+      ],
+      "context": "Map-form nulls are dropped by core before the plugin runs; the JSON string form keeps them end to end.  try (MongoClient client = MongoClients.create(connectionUri)) { client.getDatabase(\"nulls_db\").getCollection(\"docs\").drop(); MongoDatabase salesDb = client.getDatabase(\"sales_db\"); MongoCollection<Document> transactions = salesDb.getCollection(\"transactions\"); transactions.drop(); List<Document> tra",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cc2bfe1d7237ee6f6465a00ca5a597146b594b0f34bc0d96b74351cf33e9de93"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.RunnerTest.mongoAggregateExample",
+      "selector": "io.kestra.plugin.mongodb.RunnerTest.mongoAggregateExample",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/RunnerTest.java",
+      "container": "io.kestra.plugin.mongodb.RunnerTest",
+      "name": "mongoAggregateExample",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(execution.getTaskRunList(), hasSize(3))",
+        "assertThat(execution.getState().getCurrent(), is(State.Type.SUCCESS))",
+        "assertThat(sales.stream().map(row -> row.get(\"_id\")).toList(), is(List.of(\"Electronics\", \"Home & Garden\", \"Sports\", \"Clothing\", \"Books\")))",
+        "assertThat(((Number) sales.getFirst().get(\"totalAmount\")).doubleValue(), closeTo(1399.97, 0.001))",
+        "assertThat(((Number) sales.getFirst().get(\"averageAmount\")).doubleValue(), closeTo(466.6567, 0.001))",
+        "assertThat(sales.getFirst().get(\"transactionCount\"), is(3))",
+        "assertThat(((Number) outputs.get(\"size\")).longValue(), is(3L))",
+        "assertThat(((Number) users.get(\"John Doe\").get(\"totalSpent\")).doubleValue(), closeTo(850.0, 0.001))"
+      ],
+      "context": "- Various configuration options (allowDiskUse, maxTimeMs, store, batchSize)  try (MongoClient client = MongoClients.create(connectionUri)) { client.getDatabase(\"nulls_db\").getCollection(\"docs\").drop(); MongoDatabase salesDb = client.getDatabase(\"sales_db\"); MongoCollection<Document> transactions = salesDb.getCollection(\"transactions\"); transactions.drop(); List<Document> tra",
+      "symbols": [
+        "Aggregate"
+      ],
+      "source_sha256": "cc2bfe1d7237ee6f6465a00ca5a597146b594b0f34bc0d96b74351cf33e9de93"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerEvaluateKillTest.killDuringFetchAbortsEvaluationAndCleansUp",
+      "selector": "io.kestra.plugin.mongodb.TriggerEvaluateKillTest.killDuringFetchAbortsEvaluationAndCleansUp",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerEvaluateKillTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerEvaluateKillTest",
+      "name": "killDuringFetchAbortsEvaluationAndCleansUp",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(\"samples\"); MongoCollection<Document> collection = database.getCollection(\"kill_eval\"); collection.drop(); List<Document> batch = new ArrayList<>(); for (int i = 0; i < DOCUMENTS; i++) { batch",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "7a97489e3328f574028133914e825d1009365faecf98230b36ccaecdf1f5885e"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerEvaluateKillTest.killDuringStoreFetchAbortsEvaluationAndCleansUp",
+      "selector": "io.kestra.plugin.mongodb.TriggerEvaluateKillTest.killDuringStoreFetchAbortsEvaluationAndCleansUp",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerEvaluateKillTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerEvaluateKillTest",
+      "name": "killDuringStoreFetchAbortsEvaluationAndCleansUp",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(\"samples\"); MongoCollection<Document> collection = database.getCollection(\"kill_eval\"); collection.drop(); List<Document> batch = new ArrayList<>(); for (int i = 0; i < DOCUMENTS; i++) { batch",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "7a97489e3328f574028133914e825d1009365faecf98230b36ccaecdf1f5885e"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killBeforeEvaluateIsNoop",
+      "selector": "io.kestra.plugin.mongodb.TriggerKillTest.killBeforeEvaluateIsNoop",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerKillTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerKillTest",
+      "name": "killBeforeEvaluateIsNoop",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "a blocking driver call.",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "4d551c793b49b7d170baf149768a5c5c1e3c9390caebab55d76813dc024d7f0f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killAfterEvaluateCompletionIsNoop",
+      "selector": "io.kestra.plugin.mongodb.TriggerKillTest.killAfterEvaluateCompletionIsNoop",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerKillTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerKillTest",
+      "name": "killAfterEvaluateCompletionIsNoop",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(getField(trigger, \"client\"), nullValue())",
+        "assertThat(getField(trigger, \"cursor\"), nullValue())"
+      ],
+      "context": "",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "4d551c793b49b7d170baf149768a5c5c1e3c9390caebab55d76813dc024d7f0f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killClosesClientAndIsIdempotent",
+      "selector": "io.kestra.plugin.mongodb.TriggerKillTest.killClosesClientAndIsIdempotent",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerKillTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerKillTest",
+      "name": "killClosesClientAndIsIdempotent",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(awaitTrue(closed::get), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "4d551c793b49b7d170baf149768a5c5c1e3c9390caebab55d76813dc024d7f0f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killClosesCursorAndIsIdempotent",
+      "selector": "io.kestra.plugin.mongodb.TriggerKillTest.killClosesCursorAndIsIdempotent",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerKillTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerKillTest",
+      "name": "killClosesCursorAndIsIdempotent",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(cursor.enteredHasNext.await(10, TimeUnit.SECONDS), is(true))",
+        "assertThat(readerDone.await(10, TimeUnit.SECONDS), is(true))",
+        "assertThat(cursor.closeCalls.get(), greaterThanOrEqualTo(1))",
+        "assertThat(readerError.get(), instanceOf(IllegalStateException.class))"
+      ],
+      "context": "",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "4d551c793b49b7d170baf149768a5c5c1e3c9390caebab55d76813dc024d7f0f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killDoesNotBlockWhenCursorCloseHangs",
+      "selector": "io.kestra.plugin.mongodb.TriggerKillTest.killDoesNotBlockWhenCursorCloseHangs",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerKillTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerKillTest",
+      "name": "killDoesNotBlockWhenCursorCloseHangs",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(\"kill() must return without waiting for close()\", killDone.await(10, TimeUnit.SECONDS), is(true))",
+        "assertThat(killError.get(), nullValue())",
+        "assertThat(\"close must still be attempted in the background\", cursor.closeEntered.await(10, TimeUnit.SECONDS), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "4d551c793b49b7d170baf149768a5c5c1e3c9390caebab55d76813dc024d7f0f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killDoesNotBlockWhenClientCloseHangs",
+      "selector": "io.kestra.plugin.mongodb.TriggerKillTest.killDoesNotBlockWhenClientCloseHangs",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerKillTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerKillTest",
+      "name": "killDoesNotBlockWhenClientCloseHangs",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(\"kill() must return without waiting for close()\", killDone.await(10, TimeUnit.SECONDS), is(true))",
+        "assertThat(killError.get(), nullValue())",
+        "assertThat(\"close must still be attempted in the background\", closeEntered.await(10, TimeUnit.SECONDS), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "4d551c793b49b7d170baf149768a5c5c1e3c9390caebab55d76813dc024d7f0f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.inFlightStateIsExcludedFromToString",
+      "selector": "io.kestra.plugin.mongodb.TriggerKillTest.inFlightStateIsExcludedFromToString",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerKillTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerKillTest",
+      "name": "inFlightStateIsExcludedFromToString",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(trigger.toString(), not(containsString(\"cursor=\")))",
+        "assertThat(trigger.toString(), not(containsString(\"client=\")))"
+      ],
+      "context": "",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "4d551c793b49b7d170baf149768a5c5c1e3c9390caebab55d76813dc024d7f0f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerStoreTest.run",
+      "selector": "io.kestra.plugin.mongodb.TriggerStoreTest.run",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerStoreTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerStoreTest",
+      "name": "run",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(optionalExecution.isPresent(), is(true))",
+        "assertThat(((Number) variables.get(\"size\")).longValue(), is(265L))",
+        "assertThat(variables.get(\"uri\"), notNullValue())",
+        "assertThat(variables.get(\"rows\"), nullValue())"
+      ],
+      "context": "documents as {@link TriggerTest}, seeded in the test container. It is not kill wiring coverage: see {@link TriggerEvaluateKillTest} for kill-during-fetch behavior.  TriggerTest.seedBooks();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "e45375bafe6fb6e1741158d3edcd23d63167249e3e2670482e70c741e1adcd26"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.withoutWatermarkEveryPollDeliversTheSameDocuments",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.withoutWatermarkEveryPollDeliversTheSameDocuments",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "withoutWatermarkEveryPollDeliversTheSameDocuments",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger), contains(1, 2))"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.eachNewOrUpdatedDocumentIsDeliveredOnce",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.eachNewOrUpdatedDocumentIsDeliveredOnce",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "eachNewOrUpdatedDocumentIsDeliveredOnce",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger), contains(1, 2))",
+        "assertThat(poll(trigger), empty())",
+        "assertThat(poll(trigger), contains(3))",
+        "assertThat(poll(trigger), contains(1))"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.documentsSharingAValueAreNotSkippedWhenLimitSplitsThem",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.documentsSharingAValueAreNotSkippedWhenLimitSplitsThem",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "documentsSharingAValueAreNotSkippedWhenLimitSplitsThem",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger), contains(1, 2))",
+        "assertThat(poll(trigger), contains(3))",
+        "assertThat(poll(trigger), empty())"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWithAnIdOfAnotherTypeAreNotSkippedWhenLimitSplitsThem",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWithAnIdOfAnotherTypeAreNotSkippedWhenLimitSplitsThem",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "tiedDocumentsWithAnIdOfAnotherTypeAreNotSkippedWhenLimitSplitsThem",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger), contains(1))",
+        "assertThat(poll(trigger), contains(\"a\"))",
+        "assertThat(poll(trigger), contains(objectId.toHexString()))",
+        "assertThat(poll(trigger), contains(2))",
+        "assertThat(poll(trigger), empty())"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWrittenLaterWithAnIdOfAnotherTypeAreDelivered",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWrittenLaterWithAnIdOfAnotherTypeAreDelivered",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "tiedDocumentsWrittenLaterWithAnIdOfAnotherTypeAreDelivered",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger), contains(\"k1\"))",
+        "assertThat(poll(trigger), contains(\"k2\", objectId.toHexString()))",
+        "assertThat(poll(trigger), empty())"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWhoseIdLooksLikeAFieldPathAreDeliveredOnce",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWhoseIdLooksLikeAFieldPathAreDeliveredOnce",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "tiedDocumentsWhoseIdLooksLikeAFieldPathAreDeliveredOnce",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger), contains(\"$a\"))",
+        "assertThat(poll(trigger), contains(\"$b\"))",
+        "assertThat(poll(trigger), contains(Map.of(\"k\", \"$x\")))",
+        "assertThat(poll(trigger), empty())"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsAreDeliveredInMongoDbOrderWhateverTheTypeOfTheirId",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsAreDeliveredInMongoDbOrderWhateverTheTypeOfTheirId",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "tiedDocumentsAreDeliveredInMongoDbOrderWhateverTheTypeOfTheirId",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(delivered, is(mongoDbOrder))"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.idWatermark",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.idWatermark",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "idWatermark",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger), contains(1, 2))",
+        "assertThat(poll(trigger), empty())",
+        "assertThat(poll(trigger), contains(3))"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.objectIdWatermark",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.objectIdWatermark",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "objectIdWatermark",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger), contains(first.toHexString(), second.toHexString()))",
+        "assertThat(storedPosition(trigger).orElseThrow().getObjectId(\"value\").getValue(), is(second))",
+        "assertThat(poll(trigger), empty())",
+        "assertThat(poll(trigger), contains(third.toHexString()))"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.stringWatermark",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.stringWatermark",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "stringWatermark",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger), contains(2, 1))",
+        "assertThat(storedPosition(trigger).orElseThrow().getString(\"value\").getValue(), is(isoAt(2)))",
+        "assertThat(poll(trigger), empty())",
+        "assertThat(poll(trigger), contains(3))"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.documentsOfAnotherTypeThanThePositionAreNeverReturned",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.documentsOfAnotherTypeThanThePositionAreNeverReturned",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "documentsOfAnotherTypeThanThePositionAreNeverReturned",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger), contains(1))",
+        "assertThat(poll(trigger), contains(3))",
+        "assertThat(poll(trigger), empty())"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.nestedFieldAndDocumentsWithoutAValue",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.nestedFieldAndDocumentsWithoutAValue",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "nestedFieldAndDocumentsWithoutAValue",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger), contains(1))",
+        "assertThat(poll(trigger), empty())"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.storedResultsAdvanceTheWatermark",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.storedResultsAdvanceTheWatermark",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "storedResultsAdvanceTheWatermark",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(first.isPresent(), is(true))",
+        "assertThat(((Number) first.get().getTrigger().getVariables().get(\"size\")).longValue(), is(2L))",
+        "assertThat(first.get().getTrigger().getVariables().get(\"uri\"), notNullValue())",
+        "assertThat(evaluate(trigger).isPresent(), is(false))"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.positionIsStoredInTheNamespaceKvStore",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.positionIsStoredInTheNamespaceKvStore",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "positionIsStoredInTheNamespaceKvStore",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(position.getString(\"field\").getValue(), is(\"updatedAt\"))",
+        "assertThat(position.getDateTime(\"value\").getValue(), is(at(2).getTime()))",
+        "assertThat(position.getInt32(\"_id\").getValue(), is(2))"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.positionIsNotSavedWhenTheExecutionCantBeGenerated",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.positionIsNotSavedWhenTheExecutionCantBeGenerated",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "positionIsNotSavedWhenTheExecutionCantBeGenerated",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(NullPointerException.class, () -> trigger.evaluate(withoutFlow, context.getValue()))",
+        "assertThat(storedPosition(trigger).isPresent(), is(false))",
+        "assertThat(poll(trigger), contains(1))"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.eachTriggerKeepsItsOwnPosition",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.eachTriggerKeepsItsOwnPosition",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "eachTriggerKeepsItsOwnPosition",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(first), contains(1, 2))",
+        "assertThat(poll(second), contains(1, 2))",
+        "assertThat(poll(first), empty())"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.changingTheWatermarkFieldStartsAgain",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.changingTheWatermarkFieldStartsAgain",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "changingTheWatermarkFieldStartsAgain",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(poll(trigger(\"updatedAt\").id(id).build()), contains(1, 2))",
+        "assertThat(poll(trigger(\"seq\").id(id).build()), contains(1, 2))",
+        "assertThat(poll(trigger(\"seq\").id(id).build()), empty())"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.sortAndSkipCantBeCombinedWithAWatermark",
+      "selector": "io.kestra.plugin.mongodb.TriggerWatermarkTest.sortAndSkipCantBeCombinedWithAWatermark",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/TriggerWatermarkTest.java",
+      "container": "io.kestra.plugin.mongodb.TriggerWatermarkTest",
+      "name": "sortAndSkipCantBeCombinedWithAWatermark",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(IllegalArgumentException.class, () -> evaluate(sorted))",
+        "assertThat(sortError.getMessage(), containsString(\"`sort` can't be combined with `watermarkField`\"))",
+        "assertThrows(IllegalArgumentException.class, () -> evaluate(skipped))",
+        "assertThat(skipError.getMessage(), containsString(\"`skip` can't be combined with `watermarkField`\"))"
+      ],
+      "context": "collection = \"watermark_\" + IdUtils.create();",
+      "symbols": [
+        "Trigger"
+      ],
+      "source_sha256": "fbb79a0d0d3c4a2ed313522c2c5d6e268b935f834690bd4bf30c1fd1f61deb4a"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: Aggregate, Find, OutputsSize, Trigger",
+    "changed test files: 1"
+  ]
+}

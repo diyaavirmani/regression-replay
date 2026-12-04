@@ -1,0 +1,52 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :compileJava
+[[38;5;173mplugin-mongodb:compileJava[0m] [38;5;245mStarted[0m
+
+> Task :processResources
+[[38;5;173mplugin-mongodb:processResources[0m] [38;5;245mStarted[0m
+
+> Task :classes
+[[38;5;173mplugin-mongodb:classes[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:compileJava[0m] [32m✔ SUCCESS   7.7s[0m
+[[38;5;173mplugin-mongodb:processResources[0m] [32m✔ SUCCESS   165ms[0m
+[[38;5;173mplugin-mongodb:classes[0m] [32m✔ SUCCESS   12ms[0m
+
+> Task :compileTestJava
+[[38;5;173mplugin-mongodb:compileTestJava[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:compileTestJava[0m] [32m✔ SUCCESS   10.1s[0m
+
+> Task :processTestResources
+[[38;5;173mplugin-mongodb:processTestResources[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:processTestResources[0m] [32m✔ SUCCESS   69ms[0m
+
+> Task :testClasses
+[[38;5;173mplugin-mongodb:testClasses[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:testClasses[0m] [32m✔ SUCCESS   4ms[0m
+
+> Task :test
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:test[0m] [32m✔[0m i.k.p.mongodb › OutputsSizeWarningTest › findWarnsWhenTheJsonOfTheRowsPassesOneMiB()  [38;5;245m897ms[0m
+[[38;5;173mplugin-mongodb:test[0m] [36m═[0m 1 total · [32m1 passed[0m · [31m0 failed[0m · [38;5;245m0 skipped[0m in [31m28.4s[0m
+[[38;5;173mplugin-mongodb:test[0m] [36m◆[0m peak heap 106.0 MB / 115.0 MB (92%)
+[[38;5;173mplugin-mongodb:test[0m] [32m✔ SUCCESS   30.0s[0m
+
+> Task :jacocoTestReport
+[[38;5;173mplugin-mongodb:jacocoTestReport[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:jacocoTestReport[0m] [32m✔ SUCCESS   3.5s[0m
+[[38;5;146mtest:summary[0m] [36m═[0m 1 total · [32m1 passed[0m · [31m0 failed[0m · [38;5;245m0 skipped[0m › [31m28.4s[0m
+[[38;5;146mtest:summary[0m] [36m◆[0m Peak heap:
+[[38;5;146mtest:summary[0m] [38;5;245m│[0m plugin-mongodb: 106.0 MB / 115.0 MB (92%)
+
+[Incubating] Problems report is available at: file:///work/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 12s
+8 actionable tasks: 8 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.1/userguide/configuration_cache_enabling.html

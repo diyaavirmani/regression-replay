@@ -1,0 +1,41 @@
+{
+  "side": "baseline",
+  "repeat": 2,
+  "revision": "bd7150a511f624d2f55f0251ababa6f08307cfde",
+  "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+  "test_file": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+  "test_file_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
+  "overlay_digest": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
+  "started_at": "2026-12-04T11:20:12.495+00:00",
+  "finished_at": "2026-12-04T11:21:57.990+00:00",
+  "duration_s": 105.481,
+  "exit_code": 1,
+  "timed_out": false,
+  "container_image": "eclipse-temurin@sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0",
+  "xml_files": [
+    {
+      "name": "TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml",
+      "sha256": "18ca95989c1a0ab0e4ef4da3e76243eb1210055be7ce4e4b8d5319cded7efe30"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "status": "failed",
+      "duration_s": 7.497,
+      "failure_type": "org.opentest4j.AssertionFailedError",
+      "failure_message": "org.opentest4j.AssertionFailedError: null ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.",
+      "failure_location": "LoadExtendedJsonTest.java:294",
+      "failing_line": "var e = assertThrows(",
+      "production_frames": [],
+      "trace_excerpt": "org.opentest4j.AssertionFailedError: null ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3153)\n\tat io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper(LoadExtendedJsonTest.java:294)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension$2.proceed(MicronautJunit5Extension.java:154)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptEach(AbstractMicronautExtension.java:171)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptTest(AbstractMicronautExtension.java:128)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension.interceptTestMethod(MicronautJunit5Extension.java:141)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
+    }
+  ],
+  "imported_module": null,
+  "problems": [],
+  "status": "failed",
+  "failure_match": false,
+  "failure_match_reason": "the failing assertion does not concern the claimed observable ['$date', '$numberLong']",
+  "artifacts": "../artifacts/runs/kestra-231-blind-sie-20261204T111441Z-096b44/attempt-1/baseline-2"
+}

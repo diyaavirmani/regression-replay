@@ -49,3 +49,18 @@ def test_every_exported_verdict_is_recomputed_from_its_side_results():
                 assert attempt["consistent"], f"{run.name} attempt {attempt['attempt']['attempt']}"
                 checked += 1
     assert checked >= 8
+
+
+def test_sie_doc_ranges_match_ranking_results():
+    run = json.loads((RESULTS / "ranking.json").read_text())["runs"][-1]
+    sie = [r for r in run["rows"] if r["strategy"] == "sie" and r["status"] == "measured"]
+    assert sie, "the latest ranking run has no measured SIE rows"
+    doc = (ROOT / "docs" / "sie-integration.md").read_text()
+
+    def span(values, fmt):
+        return f"{fmt(min(values))} to {fmt(max(values))}"
+    assert span([r["candidate_pool_size"] for r in sie], str) in doc
+    assert span([r["latency_ms"] / 1000 for r in sie], lambda v: f"{v:.1f}") + " s" in doc
+    assert span([float(r["usage"]["server_timing"]["X-Inference-Time"]) for r in sie], lambda v: f"{v:.0f}") + " ms" in doc
+    assert span([r["usage"]["input_tokens"] for r in sie], lambda v: f"{v:,}") in doc
+    assert span([r["usage"]["credits_charged"] for r in sie], str) in doc

@@ -1,0 +1,60 @@
+            (NOW - dt.timedelta(days=[94m365[39;49;00m * [94m2[39;49;00m + [94m35[39;49;00m), [33m"[39;49;00m[33m2 years ago[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(seconds=[94m1[39;49;00m), [33m"[39;49;00m[33ma second from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(seconds=[94m30[39;49;00m), [33m"[39;49;00m[33m30 seconds from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(minutes=[94m1[39;49;00m, seconds=[94m29[39;49;00m), [33m"[39;49;00m[33ma minute from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(minutes=[94m1[39;49;00m, seconds=[94m30[39;49;00m), [33m"[39;49;00m[33m2 minutes from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(minutes=[94m2[39;49;00m), [33m"[39;49;00m[33m2 minutes from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(hours=[94m1[39;49;00m, minutes=[94m29[39;49;00m, seconds=[94m30[39;49;00m), [33m"[39;49;00m[33man hour from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(hours=[94m1[39;49;00m, minutes=[94m30[39;49;00m, seconds=[94m30[39;49;00m), [33m"[39;49;00m[33m2 hours from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(hours=[94m23[39;49;00m, minutes=[94m29[39;49;00m, seconds=[94m50[39;49;00m), [33m"[39;49;00m[33m23 hours from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(hours=[94m23[39;49;00m, minutes=[94m50[39;49;00m, seconds=[94m50[39;49;00m), [33m"[39;49;00m[33ma day from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(days=[94m1[39;49;00m), [33m"[39;49;00m[33ma day from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(days=[94m500[39;49;00m), [33m"[39;49;00m[33m1 year, 4 months from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW + dt.timedelta(days=[94m365[39;49;00m * [94m2[39;49;00m + [94m35[39;49;00m), [33m"[39;49;00m[33m2 years from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            [90m# regression tests for bugs in post-release humanize[39;49;00m[90m[39;49;00m
+            (NOW + dt.timedelta(days=[94m10000[39;49;00m), [33m"[39;49;00m[33m27 years from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW - dt.timedelta(days=[94m365[39;49;00m + [94m35[39;49;00m), [33m"[39;49;00m[33m1 year, 1 month ago[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (dt.timedelta(days=-[94m10000[39;49;00m), [33m"[39;49;00m[33m27 years from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (dt.timedelta(days=[94m365[39;49;00m + [94m35[39;49;00m), [33m"[39;49;00m[33m1 year, 1 month ago[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (dt.datetime([94m9999[39;49;00m, [94m12[39;49;00m, [94m31[39;49;00m), [33m"[39;49;00m[33m7,995 years from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (dt.timedelta(days=-[94m800_000[39;49;00m), [33m"[39;49;00m[33m2,192 years from now[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            ([94m22.5[39;49;00m, [33m"[39;49;00m[33m22 seconds ago[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            ([94m23.5[39;49;00m, [33m"[39;49;00m[33m24 seconds ago[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            ([94m23.9[39;49;00m, [33m"[39;49;00m[33m24 seconds ago[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            ([94m30[39;49;00m, [33m"[39;49;00m[33m30 seconds ago[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW - dt.timedelta(days=[94m365[39;49;00m * [94m2[39;49;00m + [94m65[39;49;00m), [33m"[39;49;00m[33m2 years ago[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            (NOW - dt.timedelta(days=[94m365[39;49;00m + [94m4[39;49;00m), [33m"[39;49;00m[33m1 year, 4 days ago[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+            ([33m"[39;49;00m[33mNaN[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33mNaN[39;49;00m[33m"[39;49;00m),[90m[39;49;00m
+        ],[90m[39;49;00m
+    )[90m[39;49;00m
+    [94mdef[39;49;00m[90m [39;49;00m[92mtest_naturaltime[39;49;00m([90m[39;49;00m
+        test_input: dt.datetime | dt.timedelta | [96mfloat[39;49;00m, expected: [96mstr[39;49;00m[90m[39;49;00m
+    ) -> [94mNone[39;49;00m:[90m[39;49;00m
+>       [94massert[39;49;00m humanize.naturaltime(test_input) == expected[90m[39;49;00m
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+
+[1m[31mtests/test_time.py[0m:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[1m[31m/tmp/rr-site/humanize/time.py[0m:298: in naturaltime
+    [0mdate, delta = _date_and_delta(value, now=now)[90m[39;49;00m
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/tmp/rr-site/humanize/time.py[0m:94: in _date_and_delta
+    [0m[94mreturn[39;49;00m date, _abs_timedelta(delta)[90m[39;49;00m
+                 ^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31m/tmp/rr-site/humanize/time.py[0m:66: in _abs_timedelta
+    [0m[94mreturn[39;49;00m now - (now + delta)[90m[39;49;00m
+                  ^^^^^^^^^^^[90m[39;49;00m
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = FakeDatetime(2010, 2, 2, 0, 0), other = datetime.timedelta(days=-2918254)
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m__add__[39;49;00m([96mself[39;49;00m, other: Any) -> [33m"[39;49;00m[33mFakeDatetime[39;49;00m[33m"[39;49;00m:  [90m# type: ignore[39;49;00m[90m[39;49;00m
+>       result = real_datetime.[92m__add__[39;49;00m([96mself[39;49;00m, other)[90m[39;49;00m
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+[1m[31mE       OverflowError: date value out of range[0m
+
+[1m[31m/cache/venv/lib/python3.12/site-packages/freezegun/api.py[0m:367: OverflowError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+[36m[1m=========================== short test summary info ============================[0m
+[31mFAILED[0m tests/test_time.py::[1mtest_naturaltime[test_input29-7,995 years from now][0m - OverflowError: date value out of range
+[31m============================== [31m[1m1 failed[0m[31m in 0.83s[0m[31m ===============================[0m

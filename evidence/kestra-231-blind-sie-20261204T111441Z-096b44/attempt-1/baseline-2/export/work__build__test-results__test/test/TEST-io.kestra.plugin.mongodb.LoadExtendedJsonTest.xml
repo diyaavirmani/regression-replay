@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.kestra.plugin.mongodb.LoadExtendedJsonTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-04T11:21:23.606Z" hostname="0d9a7c3df720" time="31.487">
+  <properties/>
+  <testcase name="shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper()" classname="io.kestra.plugin.mongodb.LoadExtendedJsonTest" time="7.497">
+    <failure message="org.opentest4j.AssertionFailedError: null ==&gt; Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown." type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: null ==&gt; Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3153)
+	at io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper(LoadExtendedJsonTest.java:294)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at io.micronaut.test.extensions.junit5.MicronautJunit5Extension$2.proceed(MicronautJunit5Extension.java:154)
+	at io.micronaut.test.extensions.AbstractMicronautExtension.interceptEach(AbstractMicronautExtension.java:171)
+	at io.micronaut.test.extensions.AbstractMicronautExtension.interceptTest(AbstractMicronautExtension.java:128)
+	at io.micronaut.test.extensions.junit5.MicronautJunit5Extension.interceptTestMethod(MicronautJunit5Extension.java:141)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[11:21:47.723 ?[31mWARN ?[0;39m ?[35mTest worker ?[0;39m ?[36mi.netty.util.internal.MacAddressUtil?[0;39m Failed to find a usable hardware address from the network interfaces; using random bytes: d6:ef:bf:b8:2d:b2:9e:d6
+]]></system-err>
+</testsuite>

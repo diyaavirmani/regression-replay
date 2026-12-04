@@ -1,0 +1,1202 @@
+{
+  "repository": "python-humanize/humanize",
+  "baseline": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+  "candidate": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_time.py::test_date_and_delta",
+      "selector": "tests/test_time.py::test_date_and_delta",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_date_and_delta",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert time._date_and_delta('NaN') == (None, 'NaN')"
+      ],
+      "context": "",
+      "symbols": [
+        "time"
+      ],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input0-now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input0-now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input0-now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW, \"now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input1-a second ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input1-a second ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input1-a second ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(seconds=1), \"a second ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input2-30 seconds ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input2-30 seconds ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input2-30 seconds ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(seconds=30), \"30 seconds ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input3-a minute ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input3-a minute ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input3-a minute ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(minutes=1, seconds=29), \"a minute ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input4-2 minutes ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input4-2 minutes ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input4-2 minutes ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(minutes=1, seconds=30), \"2 minutes ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input5-2 minutes ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input5-2 minutes ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input5-2 minutes ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(minutes=2), \"2 minutes ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input6-an hour ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input6-an hour ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input6-an hour ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(hours=1, minutes=29, seconds=30), \"an hour ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input7-2 hours ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input7-2 hours ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input7-2 hours ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(hours=1, minutes=30, seconds=30), \"2 hours ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input8-23 hours ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input8-23 hours ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input8-23 hours ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(hours=23, minutes=29, seconds=50), \"23 hours ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input9-a day ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input9-a day ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input9-a day ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(hours=23, minutes=50, seconds=50), \"a day ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input10-a day ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input10-a day ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input10-a day ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(days=1), \"a day ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input11-1 year, 4 months ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input11-1 year, 4 months ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input11-1 year, 4 months ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(days=500), \"1 year, 4 months ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input12-2 years ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input12-2 years ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input12-2 years ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(days=365 * 2 + 35), \"2 years ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input13-a second from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input13-a second from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input13-a second from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(seconds=1), \"a second from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input14-30 seconds from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input14-30 seconds from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input14-30 seconds from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(seconds=30), \"30 seconds from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input15-a minute from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input15-a minute from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input15-a minute from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(minutes=1, seconds=29), \"a minute from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input16-2 minutes from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input16-2 minutes from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input16-2 minutes from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(minutes=1, seconds=30), \"2 minutes from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input17-2 minutes from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input17-2 minutes from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input17-2 minutes from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(minutes=2), \"2 minutes from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input18-an hour from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input18-an hour from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input18-an hour from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(hours=1, minutes=29, seconds=30), \"an hour from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input19-2 hours from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input19-2 hours from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input19-2 hours from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(hours=1, minutes=30, seconds=30), \"2 hours from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input20-23 hours from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input20-23 hours from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input20-23 hours from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(hours=23, minutes=29, seconds=50), \"23 hours from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input21-a day from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input21-a day from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input21-a day from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(hours=23, minutes=50, seconds=50), \"a day from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input22-a day from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input22-a day from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input22-a day from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(days=1), \"a day from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input23-1 year, 4 months from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input23-1 year, 4 months from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input23-1 year, 4 months from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(days=500), \"1 year, 4 months from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input24-2 years from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input24-2 years from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input24-2 years from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(days=365 * 2 + 35), \"2 years from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input25-27 years from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input25-27 years from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input25-27 years from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW + dt.timedelta(days=10000), \"27 years from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input26-1 year, 1 month ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input26-1 year, 1 month ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input26-1 year, 1 month ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(days=365 + 35), \"1 year, 1 month ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input27-27 years from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input27-27 years from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input27-27 years from now",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (dt.timedelta(days=-10000), \"27 years from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input28-1 year, 1 month ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input28-1 year, 1 month ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input28-1 year, 1 month ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (dt.timedelta(days=365 + 35), \"1 year, 1 month ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input29-7,995 years from now",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (dt.datetime(9999, 12, 31), \"7,995 years from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input30-2,192 years from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input30-2,192 years from now]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input30-2,192 years from now",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (dt.timedelta(days=-800_000), \"2,192 years from now\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[22.5-22 seconds ago]",
+      "selector": "tests/test_time.py::test_naturaltime[22.5-22 seconds ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "22.5-22 seconds ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (22.5, \"22 seconds ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[23.5-24 seconds ago]",
+      "selector": "tests/test_time.py::test_naturaltime[23.5-24 seconds ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "23.5-24 seconds ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (23.5, \"24 seconds ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[23.9-24 seconds ago]",
+      "selector": "tests/test_time.py::test_naturaltime[23.9-24 seconds ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "23.9-24 seconds ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (23.9, \"24 seconds ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[30-30 seconds ago]",
+      "selector": "tests/test_time.py::test_naturaltime[30-30 seconds ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "30-30 seconds ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (30, \"30 seconds ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input35-2 years ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input35-2 years ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input35-2 years ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(days=365 * 2 + 65), \"2 years ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[test_input36-1 year, 4 days ago]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input36-1 year, 4 days ago]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "test_input36-1 year, 4 days ago",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (NOW - dt.timedelta(days=365 + 4), \"1 year, 4 days ago\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_naturaltime[NaN-NaN]",
+      "selector": "tests/test_time.py::test_naturaltime[NaN-NaN]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_naturaltime",
+      "parameter": "NaN-NaN",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.naturaltime(test_input) == expected"
+      ],
+      "context": "case values: (\"NaN\", \"NaN\") fixtures: test_input, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val0-microseconds-1 millisecond and 1 microsecond]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val0-microseconds-1 millisecond and 1 microsecond]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val0-microseconds-1 millisecond and 1 microsecond",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: ( dt.timedelta(microseconds=1001), \"microseconds\", \"1 millisecond and 1 microsecond\", ) fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val1-microseconds-2 milliseconds and 2 microseconds]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val1-microseconds-2 milliseconds and 2 microseconds]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val1-microseconds-2 milliseconds and 2 microseconds",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: ( dt.timedelta(microseconds=2002), \"microseconds\", \"2 milliseconds and 2 microseconds\", ) fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val2-microseconds-1 second and 2 microseconds]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val2-microseconds-1 second and 2 microseconds]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val2-microseconds-1 second and 2 microseconds",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: ( dt.timedelta(seconds=1, microseconds=2), \"microseconds\", \"1 second and 2 microseconds\", ) fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val3-microseconds-4 hours, 3 seconds and 2 microseconds]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val3-microseconds-4 hours, 3 seconds and 2 microseconds]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val3-microseconds-4 hours, 3 seconds and 2 microseconds",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: ( dt.timedelta(hours=4, seconds=3, microseconds=2), \"microseconds\", \"4 hours, 3 seconds and 2 microseconds\", ) fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val4-microseconds-5 days, 4 hours, 3 seconds and 2 microseconds]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val4-microseconds-5 days, 4 hours, 3 seconds and 2 microseconds]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val4-microseconds-5 days, 4 hours, 3 seconds and 2 microseconds",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: ( dt.timedelta(days=5, hours=4, seconds=3, microseconds=2), \"microseconds\", \"5 days, 4 hours, 3 seconds and 2 microseconds\", ) fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val5-microseconds-1 year, 5 days, 4 hours, 3 seconds and 2 microseconds]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val5-microseconds-1 year, 5 days, 4 hours, 3 seconds and 2 microseconds]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val5-microseconds-1 year, 5 days, 4 hours, 3 seconds and 2 microseconds",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: ( dt.timedelta(days=370, hours=4, seconds=3, microseconds=2), \"microseconds\", \"1 year, 5 days, 4 hours, 3 seconds and 2 microseconds\", ) fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val6-microseconds-1 year, 5 days and 2 microseconds]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val6-microseconds-1 year, 5 days and 2 microseconds]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val6-microseconds-1 year, 5 days and 2 microseconds",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: ( dt.timedelta(days=370, microseconds=2), \"microseconds\", \"1 year, 5 days and 2 microseconds\", ) fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val7-microseconds-1 year, 5 days and 2 seconds]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val7-microseconds-1 year, 5 days and 2 seconds]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val7-microseconds-1 year, 5 days and 2 seconds",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: ( dt.timedelta(days=370, seconds=2), \"microseconds\", \"1 year, 5 days and 2 seconds\", ) fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val8-minutes-0 minutes]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val8-minutes-0 minutes]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val8-minutes-0 minutes",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: ( dt.timedelta(seconds=0.01), \"minutes\", \"0 minutes\", ) fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val9-seconds-1 month]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val9-seconds-1 month]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val9-seconds-1 month",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: (dt.timedelta(days=31), \"seconds\", \"1 month\") fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val10-seconds-1 month and 1 day]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val10-seconds-1 month and 1 day]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val10-seconds-1 month and 1 day",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: (dt.timedelta(days=32), \"seconds\", \"1 month and 1 day\") fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val11-seconds-2 months and 1 day]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val11-seconds-2 months and 1 day]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val11-seconds-2 months and 1 day",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: (dt.timedelta(days=62), \"seconds\", \"2 months and 1 day\") fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val12-seconds-3 months]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val12-seconds-3 months]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val12-seconds-3 months",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: (dt.timedelta(days=92), \"seconds\", \"3 months\") fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val13-seconds-2,191 years, 9 months and 10 days]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val13-seconds-2,191 years, 9 months and 10 days]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val13-seconds-2,191 years, 9 months and 10 days",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 2,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: ( dt.timedelta(days=-800_000), \"seconds\", \"2,191 years, 9 months and 10 days\", ) fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val14-days-1 month]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val14-days-1 month]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val14-days-1 month",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: (dt.timedelta(days=31), \"days\", \"1 month\") fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val15-days-1 month and 1 day]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val15-days-1 month and 1 day]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val15-days-1 month and 1 day",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: (dt.timedelta(days=32), \"days\", \"1 month and 1 day\") fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val16-days-2 months and 1 day]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val16-days-2 months and 1 day]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val16-days-2 months and 1 day",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: (dt.timedelta(days=62), \"days\", \"2 months and 1 day\") fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val17-days-3 months]",
+      "selector": "tests/test_time.py::test_precisedelta_multiple_units[val17-days-3 months]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_precisedelta_multiple_units",
+      "parameter": "val17-days-3 months",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.precisedelta(val, minimum_unit=min_unit) == expected"
+      ],
+      "context": "case values: (dt.timedelta(days=92), \"days\", \"3 months\") fixtures: val, min_unit, expected",
+      "symbols": [],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_time_unit",
+      "selector": "tests/test_time.py::test_time_unit",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_time_unit",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert minutes < years",
+        "assert years > minutes",
+        "pytest.raises(TypeError)"
+      ],
+      "context": "",
+      "symbols": [
+        "time"
+      ],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_rounding_by_fmt[%.2f-1.011-1.01]",
+      "selector": "tests/test_time.py::test_rounding_by_fmt[%.2f-1.011-1.01]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_rounding_by_fmt",
+      "parameter": "%.2f-1.011-1.01",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert time._rounding_by_fmt(fmt, value) == pytest.approx(expected)"
+      ],
+      "context": "case values: (\"%.2f\", 1.011, 1.01) fixtures: fmt, value, expected",
+      "symbols": [
+        "time"
+      ],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_rounding_by_fmt[%.0f-1.01-1.0]",
+      "selector": "tests/test_time.py::test_rounding_by_fmt[%.0f-1.01-1.0]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_rounding_by_fmt",
+      "parameter": "%.0f-1.01-1.0",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert time._rounding_by_fmt(fmt, value) == pytest.approx(expected)"
+      ],
+      "context": "case values: (\"%.0f\", 1.01, 1.0) fixtures: fmt, value, expected",
+      "symbols": [
+        "time"
+      ],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_rounding_by_fmt[%.0f-1.5-2.0]",
+      "selector": "tests/test_time.py::test_rounding_by_fmt[%.0f-1.5-2.0]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_rounding_by_fmt",
+      "parameter": "%.0f-1.5-2.0",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert time._rounding_by_fmt(fmt, value) == pytest.approx(expected)"
+      ],
+      "context": "case values: (\"%.0f\", 1.5, 2.0) fixtures: fmt, value, expected",
+      "symbols": [
+        "time"
+      ],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_rounding_by_fmt[%10.0f-1.01-1.0]",
+      "selector": "tests/test_time.py::test_rounding_by_fmt[%10.0f-1.01-1.0]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_rounding_by_fmt",
+      "parameter": "%10.0f-1.01-1.0",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert time._rounding_by_fmt(fmt, value) == pytest.approx(expected)"
+      ],
+      "context": "case values: (\"%10.0f\", 1.01, 1.0) fixtures: fmt, value, expected",
+      "symbols": [
+        "time"
+      ],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_rounding_by_fmt[%i-1.01-1]",
+      "selector": "tests/test_time.py::test_rounding_by_fmt[%i-1.01-1]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_rounding_by_fmt",
+      "parameter": "%i-1.01-1",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert time._rounding_by_fmt(fmt, value) == pytest.approx(expected)"
+      ],
+      "context": "case values: (\"%i\", 1.01, 1) fixtures: fmt, value, expected",
+      "symbols": [
+        "time"
+      ],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_rounding_by_fmt[%d-1.999999999999999-1]",
+      "selector": "tests/test_time.py::test_rounding_by_fmt[%d-1.999999999999999-1]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_rounding_by_fmt",
+      "parameter": "%d-1.999999999999999-1",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert time._rounding_by_fmt(fmt, value) == pytest.approx(expected)"
+      ],
+      "context": "case values: (\"%d\", 1.999999999999999, 1) fixtures: fmt, value, expected",
+      "symbols": [
+        "time"
+      ],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    },
+    {
+      "id": "pytest:tests/test_time.py::test_rounding_by_fmt[%d-2.0-2]",
+      "selector": "tests/test_time.py::test_rounding_by_fmt[%d-2.0-2]",
+      "framework": "pytest",
+      "path": "tests/test_time.py",
+      "container": "tests.test_time",
+      "name": "test_rounding_by_fmt",
+      "parameter": "%d-2.0-2",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert time._rounding_by_fmt(fmt, value) == pytest.approx(expected)"
+      ],
+      "context": "case values: (\"%d\", 1.9999999999999999, 2) fixtures: fmt, value, expected",
+      "symbols": [
+        "time"
+      ],
+      "source_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: time",
+    "changed test files: 1",
+    "collected 395 node IDs from 1 file(s) in the sandbox"
+  ]
+}

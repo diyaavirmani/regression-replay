@@ -61,6 +61,10 @@ These changes were made after seeing case results. All of them happened before t
    parameters exercise an input the claim does not name, so they are not acceptable.
 3. The plan was blind with BM25 (SIE was unavailable). Changed-first and BM25 agreed, so one replay ran, with approval.
 4. The first result is final. Any later change is development, and any later #479 run would be labelled as such.
+5. When the SIE key became available, SIE ranked the frozen #479 pool. Discovery, ranking and verification code was
+   unchanged since `b9e5def`; only report rendering had changed. SIE chose the same test, and an SIE-led run of it is
+   registered with the role `post-freeze`. It reproduced the result, and it is kept out of the holdout and headline
+   numbers.
 
 ## Reproducing
 

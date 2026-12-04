@@ -1,0 +1,13 @@
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml (WARNING: ignoring pytest config in tox.ini!)
+collected 1 item
+
+tests/test_time.py [32m.[0m[32m                                                     [100%][0m
+
+==================================== PASSES ====================================
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+[36m[1m=========================== short test summary info ============================[0m
+[32mPASSED[0m tests/test_time.py::[1mtest_naturaltime[test_input29-7,995 years from now][0m
+[32m============================== [32m[1m1 passed[0m[32m in 0.86s[0m[32m ===============================[0m

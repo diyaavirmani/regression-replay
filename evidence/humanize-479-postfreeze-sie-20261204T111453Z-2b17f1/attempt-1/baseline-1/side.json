@@ -1,0 +1,56 @@
+{
+  "side": "baseline",
+  "repeat": 1,
+  "revision": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+  "selector": "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+  "test_file": "tests/test_time.py",
+  "test_file_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b",
+  "overlay_digest": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b",
+  "started_at": "2026-12-04T11:15:59.491+00:00",
+  "finished_at": "2026-12-04T11:16:07.337+00:00",
+  "duration_s": 7.846,
+  "exit_code": 1,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "9610398fabcff91350b94793f42005cb5837ebe4ee5cc69dafe7e3451510b4e6"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_time",
+      "name": "test_naturaltime[test_input29-7,995 years from now]",
+      "status": "failed",
+      "duration_s": 0.011,
+      "failure_type": "OverflowError",
+      "failure_message": "OverflowError: date value out of range",
+      "failure_location": "test_time.py:213",
+      "failing_line": "assert humanize.naturaltime(test_input) == expected",
+      "production_frames": [
+        "/tmp/rr-site/humanize/time.py:298",
+        "/tmp/rr-site/humanize/time.py:94",
+        "/tmp/rr-site/humanize/time.py:66"
+      ],
+      "trace_excerpt": "test_input = datetime.datetime(9999, 12, 31, 0, 0)\nexpected = '7,995 years from now'\n\n    @freeze_time(FROZEN_DATE)\n    @pytest.mark.parametrize(\n        \"test_input, expected\",\n        [\n            (NOW, \"now\"),\n            (NOW - dt.timedelta(seconds=1), \"a second ago\"),\n            (NOW - dt.timedelta(seconds=30), \"30 seconds ago\"),\n            (NOW - dt.timedelta(minutes=1, seconds=29), \"a minute ago\"),\n            (NOW - dt.timedelta(minutes=1, seconds=30), \"2 minutes ago\"),\n            (NOW - dt.timedelta(minutes=2), \"2 minutes ago\"),\n            (NOW - dt.timedelta(hours=1, minutes=29, seconds=30), \"an hour ago\"),\n            (NOW - dt.timedelta(hours=1, minutes=30, seconds=30), \"2 hours ago\"),\n            (NOW - dt.timedelta(hours=23, minutes=29, seconds=50), \"23 hours ago\"),\n            (NOW - dt.timedelta(hours=23, minutes=50, seconds=50), \"a day ago\"),\n            (NOW - dt.timedelta(days=1), \"a day ago\"),\n            (NOW - dt.timedelta(days=500), \"1 year, 4 months ago\"),\n            (NOW - dt.timedelta(days=365 * 2 + 35), \"2 years ago\"),\n            (NOW + dt.timedelta(seconds=1), \"a second from now\"),\n            (NOW + dt.timedelta(seconds=30), \"30 seconds from now\"),\n            (NOW + dt.timedelta(minutes=1, seconds=29), \"a minute from now\"),\n            (NOW + dt.timedelta(minutes=1, seconds=30), \"2 minutes from now\"),\n            (NOW + dt.timedelta(minutes=2), \"2 minutes from now\"),\n            (NOW + dt.timedelta(hours=1, minutes=29, seconds=30), \"an hour from now\"),\n            (NOW + dt.timedelta(hours=1, minutes=30, seconds=30), \"2 hours from now\"),\n            (NOW + dt.timedelta(hours=23, minutes=29, seconds=50), \"23 hours from now\"),\n            (NOW + dt.timedelta(hours=23, minutes=50, seconds=50), \"a day from now\"),\n            (NOW + dt.timedelta(days=1), \"a day from now\"),\n            (NOW + dt.timedelta(days=500), \"1 year, 4 months from now\"),\n            (NOW + dt.timedelta(days=365 * 2 + 35), \"2 years from now\"),\n            # regression tests for bugs in post-release humanize\n            (NOW + dt.timedelta(days=10000), \"27 years from now\"),\n            (NOW - dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\n            (dt.timedelta(days=-10000), \"27 years from now\"),\n            (dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\n            (dt.datetime(9999, 12, 31), \"7,995 years from now\"),\n            (dt.timedelta(days=-800_000), \"2,192 years from now\"),\n            (22.5, \"22 seconds ago\"),\n            (23.5, \"24 seconds ago\"),\n            (23.9, \"24 seconds ago\"),\n            (30, \"30 seconds ago\"),\n            (NOW - dt.timedelta(days=365 * 2 + 65), \"2 years ago\"),\n            (NOW - dt.timedelta(days=365 + 4), \"1 year, 4 days ago\"),\n            (\"NaN\", \"NaN\"),\n        ],\n    )\n    def test_naturaltime(\n        test_input: dt.datetime | dt.timedelta | float, expected: str\n    ) -> None:\n>       assert humanize.naturaltime(test_input) == expected\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_time.py:213: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/tmp/rr-site/humanize/time.py:298: in naturaltime\n    date, delta = _date_and_delta(value, now=now)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/tmp/rr-site/humanize/time.py:94: in _date_and_delta\n    return date, _abs_timedelta(delta)\n                 ^^^^^^^^^^^^^^^^^^^^^\n/tmp/rr-site/humanize/time.py:66: in _abs_timedelta\n    return now - (now + delta)\n                  ^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = FakeDatetime(2010, 2, 2, 0, 0), other = datetime.timedelta(days=-2918254)\n\n    def __add__(self, other: Any) -> \"FakeDatetime\":  # type: ignore\n>       result = real_datetime.__add__(self, other)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       OverflowError: date value out of range\n\n/cache/venv/lib/python3.12/site-packages/freezegun/api.py:367: OverflowError"
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/humanize/__init__.py",
+    "files": {
+      "__init__.py": "69586bc9cba2dbe0daa63d9f82eed16f8511a9da1ccf2e1045cd5175a9028e40",
+      "_version.py": "ce42b3308c9fd419c8ba8d0bd6faeca9f4092b25114632ceb3b2deb8c9c01729",
+      "filesize.py": "8b7f3068b8ee85e3f8e03380debff698891656d2211b404f9ba42b06e9096e40",
+      "i18n.py": "acc321fb33e724870dd8e34bedb126130ba9b0d47746e08f895031074fa05bf2",
+      "lists.py": "622534ad0d9e026280ec627f363ebe8c4be0dbe6345561b570187f5c3be726a1",
+      "number.py": "8faa9b6f4aceb7a75717579712995fcaba46873a2fb5dfd8c987b5c9b938f3cf",
+      "time.py": "d9b0f703419a2d46e1bd6efe440a0640082d2455fb798d681e28db3969afbef7"
+    }
+  },
+  "problems": [],
+  "status": "failed",
+  "failure_match": true,
+  "failure_match_reason": "OverflowError raised from /tmp/rr-site/humanize/time.py:66 via test_time.py:213",
+  "artifacts": "../artifacts/runs/humanize-479-postfreeze-sie-20261204T111453Z-2b17f1/attempt-1/baseline-1"
+}

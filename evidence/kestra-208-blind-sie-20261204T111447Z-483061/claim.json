@@ -1,0 +1,24 @@
+{
+  "repository": "kestra-io/plugin-mongodb",
+  "source_url": "https://github.com/kestra-io/plugin-mongodb/pull/208#issuecomment-6521679225",
+  "issue_title": "The outputs size warning under-counts rows with ObjectIds and dates",
+  "reported_symptom": "The warning for large outputs measures the BSON size of the rows, but the queue measures JSON. ObjectIds and dates grow in JSON (a typical document is about 1.5x larger), so between roughly 5,700 and 8,600 such documents Kestra 2.0 failed the task with no warning first.",
+  "triggering_input": "Find with the default store: false over several thousand documents with ObjectIds and dates, whose JSON passes 1 MiB while their BSON stays under it",
+  "expected_behavior": "The task logs one warning naming the store option when the JSON of the rows kept in the outputs passes 1 MiB, and it still returns every row.",
+  "affected_component": "Find, Aggregate and Trigger outputs size warning (OutputsSize)",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [
+      "warn"
+    ]
+  },
+  "observable_assertion": "Find logs one warning naming store: true when rows with ObjectIds and dates pass 1 MiB as JSON, and returns all of those rows",
+  "uncertainty": [],
+  "clarification_required": null,
+  "out_of_scope": [
+    "that an oversized task now completes on a Kestra server: the queue can still reject a result above its limit, and only the plugin warning and returned rows are exercised",
+    "Aggregate and Trigger, unless the selected test exercises them",
+    "documents of other shapes or sizes than the selected fixture"
+  ]
+}

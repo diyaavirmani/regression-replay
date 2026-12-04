@@ -1,0 +1,41 @@
+{
+  "side": "candidate",
+  "repeat": 2,
+  "revision": "69195f1de8f9113a422bb82990900197ae3acf50",
+  "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+  "test_file": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+  "test_file_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+  "overlay_digest": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+  "started_at": "2026-12-04T11:29:17.943+00:00",
+  "finished_at": "2026-12-04T11:30:37.794+00:00",
+  "duration_s": 79.849,
+  "exit_code": 0,
+  "timed_out": false,
+  "container_image": "eclipse-temurin@sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0",
+  "xml_files": [
+    {
+      "name": "TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml",
+      "sha256": "115973d3404339a632ccbbf82416cac48d709b5bb2c849aea3793de63ef41edc"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+      "name": "findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "status": "passed",
+      "duration_s": 1.1,
+      "failure_type": null,
+      "failure_message": null,
+      "failure_location": null,
+      "failing_line": null,
+      "production_frames": [],
+      "trace_excerpt": null
+    }
+  ],
+  "imported_module": null,
+  "problems": [],
+  "status": "passed",
+  "failure_match": null,
+  "failure_match_reason": null,
+  "artifacts": "../artifacts/runs/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1/candidate-2"
+}

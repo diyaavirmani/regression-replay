@@ -28,10 +28,10 @@ These are known and are stated here rather than left for a reviewer to discover.
 - The retry's "missing condition" terms come from claim fields. In the #208 run they were mostly generic words, and the
   correct alternative still ranked first. The extraction has not been tuned.
 - BM25 is lexical. On #231 its top choice for the null-wrapper claim is a sibling test about a nearby bug in the same issue.
-- The evaluation is small (a handful of queries over three real fixes), so the rates in [evaluation.md](evaluation.md) are
+- The evaluation is small (five queries over four real fixes), so the rates in [evaluation.md](evaluation.md) are
   counts on a small sample, not benchmark numbers.
-- SIE ranking was implemented and unit-tested, but it had not run against the live API when this was written (see
-  [sie-integration.md](sie-integration.md)).
+- On the main cases, the SIE reranker (`Qwen/Qwen3-Reranker-4B`) chose the same top tests as BM25, including BM25's
+  miss on #231. With this few queries, the evaluation cannot show that one strategy is better than another.
 
 ## Environment
 

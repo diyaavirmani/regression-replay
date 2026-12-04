@@ -42,6 +42,26 @@
       "mode": "blind",
       "strategy": "bm25",
       "purpose": "holdout: code frozen at b9e5def, label committed at 9071db6 before ranking; first and final result"
+    },
+    {
+      "run_id": "kestra-231-blind-sie-20261204T111441Z-096b44",
+      "query_id": "kestra-231/null-wrapper",
+      "mode": "blind",
+      "strategy": "sie"
+    },
+    {
+      "run_id": "kestra-208-blind-sie-20261204T111447Z-483061",
+      "query_id": "kestra-208/json-size",
+      "mode": "blind",
+      "strategy": "sie"
+    },
+    {
+      "run_id": "humanize-479-postfreeze-sie-20261204T111453Z-2b17f1",
+      "query_id": "humanize-479/far-future",
+      "mode": "blind",
+      "strategy": "sie",
+      "purpose": "post-freeze SIE-primary run of the same test; code unchanged since b9e5def except report rendering; does not replace the holdout result",
+      "role": "post-freeze"
     }
   ]
 }

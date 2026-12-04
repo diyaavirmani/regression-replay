@@ -41,8 +41,18 @@ file outside the repository and load it into a single command:
 set -a; . ../private/sie.env; set +a; rr plan ... --strategy sie
 ```
 
-## Status
+## Measured use
 
-The client, the request shape and the validation are covered by unit tests with a fake opener (`tests/unit/test_ranking.py`).
-**No live SIE ranking appears in the evaluation yet**, because no key was available while the evaluation ran. The evaluation
-reports SIE as "not measured" rather than as zero.
+The rankings in `benchmarks/results/ranking.json` (run measured 2026-12-04T11:14Z) are live calls to
+`Qwen/Qwen3-Reranker-4B`, one request per query over the frozen pools:
+
+| Pool size | Client latency | Server inference (`X-Inference-Time`) | Input tokens | Credits charged |
+| --- | --- | --- | --- | --- |
+| 65 to 123 candidates | 1.4 to 2.2 s | 120 to 294 ms | 18,493 to 43,035 | 63 to 153 |
+
+The client latency includes the network round trip and queueing (`X-Queue-Time`). All of these values are copied from
+the response's `usage` and timing headers into each `Ranking`, so every plan records what its ranking cost.
+
+The SIE-primary blind runs (`*-blind-sie-*`, `humanize-479-postfreeze-sie-*`) are full agent runs in which the SIE
+ranking chose the test that was replayed. The unit tests (`tests/unit/test_ranking.py`) still use a fake opener, so the
+offline suite needs no key.

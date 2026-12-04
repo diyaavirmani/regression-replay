@@ -1,16 +1,16 @@
 query_id,role,strategy,status,model,pool,top1,top1_hit,label_rank,latency_ms
-kestra-231/null-wrapper,main,changed_first,measured,diff-order,123,io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull,True,1,5.371
-kestra-231/null-wrapper,main,bm25,measured,"bm25(k1=1.5,b=0.75)",123,io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper,False,2,62.633
-kestra-231/null-wrapper,main,sie,not measured,,123,,,,
-kestra-231/null-sibling,main,changed_first,measured,diff-order,123,io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull,False,2,3.704
-kestra-231/null-sibling,main,bm25,measured,"bm25(k1=1.5,b=0.75)",123,io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper,True,1,267.847
-kestra-231/null-sibling,main,sie,not measured,,123,,,,
-kestra-208/json-size,main,changed_first,measured,diff-order,94,io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB,True,1,3.393
-kestra-208/json-size,main,bm25,measured,"bm25(k1=1.5,b=0.75)",94,io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB,True,1,44.895
-kestra-208/json-size,main,sie,not measured,,94,,,,
-humanize-354/fractional,development,changed_first,measured,diff-order,82,tests/test_number.py::test_fractional[0-0],False,3,1.723
-humanize-354/fractional,development,bm25,measured,"bm25(k1=1.5,b=0.75)",82,tests/test_number.py::test_fractional[2.9999999-3],True,1,29.408
-humanize-354/fractional,development,sie,not measured,,82,,,,
-humanize-479/far-future,holdout,changed_first,measured,diff-order,65,"tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",True,1,1.998
-humanize-479/far-future,holdout,bm25,measured,"bm25(k1=1.5,b=0.75)",65,"tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",True,1,33.109
-humanize-479/far-future,holdout,sie,not measured,,65,,,,
+kestra-231/null-wrapper,main,changed_first,measured,diff-order,123,io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull,True,1,2.717
+kestra-231/null-wrapper,main,bm25,measured,"bm25(k1=1.5,b=0.75)",123,io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper,False,2,46.484
+kestra-231/null-wrapper,main,sie,measured,Qwen/Qwen3-Reranker-4B,123,io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper,False,3,2220.527
+kestra-231/null-sibling,main,changed_first,measured,diff-order,123,io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull,False,2,2.352
+kestra-231/null-sibling,main,bm25,measured,"bm25(k1=1.5,b=0.75)",123,io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper,True,1,40.497
+kestra-231/null-sibling,main,sie,measured,Qwen/Qwen3-Reranker-4B,123,io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper,True,1,2199.084
+kestra-208/json-size,main,changed_first,measured,diff-order,94,io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB,True,1,4.492
+kestra-208/json-size,main,bm25,measured,"bm25(k1=1.5,b=0.75)",94,io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB,True,1,58.462
+kestra-208/json-size,main,sie,measured,Qwen/Qwen3-Reranker-4B,94,io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB,True,1,1903.731
+humanize-354/fractional,development,changed_first,measured,diff-order,82,tests/test_number.py::test_fractional[0-0],False,3,1.721
+humanize-354/fractional,development,bm25,measured,"bm25(k1=1.5,b=0.75)",82,tests/test_number.py::test_fractional[2.9999999-3],True,1,26.613
+humanize-354/fractional,development,sie,measured,Qwen/Qwen3-Reranker-4B,82,tests/test_number.py::test_fractional[2.9999999-3],True,1,1807.087
+humanize-479/far-future,holdout,changed_first,measured,diff-order,65,"tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",True,1,1.366
+humanize-479/far-future,holdout,bm25,measured,"bm25(k1=1.5,b=0.75)",65,"tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",True,1,20.416
+humanize-479/far-future,holdout,sie,measured,Qwen/Qwen3-Reranker-4B,65,"tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",True,1,1390.488
