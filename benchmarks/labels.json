@@ -9,5 +9,7 @@
                            "controls": ["io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB"]},
   "humanize-354/fractional": {"acceptable": ["tests/test_number.py::test_fractional[2.9999999-3]"],
                               "controls": ["tests/test_number.py::test_fractional[-2.9999999--3]"]},
-  "humanize-479/far-future": {"acceptable": "PENDING: set from the upstream test only after the holdout freeze", "controls": []}
+  "humanize-479/far-future": {"acceptable": ["tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]"],
+                              "controls": [],
+                              "_set": "after the freeze at b9e5def and before any #479 ranking: the parameter of the regression test added by 318888db whose input is the claim's datetime(9999, 12, 31). The added timedelta(days=-800_000) parameters exercise a related input the claim does not name, so they are not acceptable."}
 }
