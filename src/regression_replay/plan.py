@@ -1,0 +1,134 @@
+"""Replay plans: everything a human must see before approving, frozen before execution."""
+from __future__ import annotations
+
+import difflib
+from pathlib import PurePosixPath
+from typing import Literal
+
+from pydantic import Field
+
+from .gitrepo import Repo
+from .models import SCHEMA_VERSION, Candidate, CandidatePool, Claim, Ranking, Strict, digest
+from .profile import Profile
+
+
+class Overlay(Strict):
+    path: str
+    kind: Literal["test", "service"]
+    applies_to: Literal["baseline", "both"]
+    sha256: str
+    reason: str
+    diff: str = ""
+
+
+class AttemptPlan(Strict):
+    attempt: int
+    candidate_id: str
+    selector: str
+    classname: str
+    name: str
+    test_file: str
+    test_file_sha256: str
+    overlays: list[Overlay] = Field(default_factory=list)
+    services: list[str] = Field(default_factory=list)
+    selected_by: str
+    selection_reason: str
+    guided: bool = False
+
+
+class ReplayPlan(Strict):
+    schema_version: str = SCHEMA_VERSION
+    run_id: str
+    created_at: str
+    repository: str
+    repository_url: str
+    baseline: str
+    candidate: str
+    claim: Claim
+    claim_fingerprint: str
+    profile_fingerprint: str
+    pool_fingerprint: str
+    candidate_count: int
+    rankings: list[Ranking] = Field(default_factory=list)
+    primary_strategy: str
+    attempts: list[AttemptPlan] = Field(default_factory=list)
+    image: str
+    limits: dict
+    repeats: int
+    max_attempts: int = 2
+    permitted_operations: list[str] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
+
+    def scope(self, attempt: AttemptPlan) -> dict:
+        """What an approval covers. Any change here needs a new approval."""
+        return {"repository": self.repository, "baseline": self.baseline, "candidate": self.candidate,
+                "selector": attempt.selector, "test_file": attempt.test_file,
+                "test_file_sha256": attempt.test_file_sha256,
+                "overlays": sorted((o.path, o.kind, o.applies_to, o.sha256) for o in attempt.overlays),
+                "services": attempt.services, "image": self.image, "limits": self.limits, "repeats": self.repeats,
+                "claim": self.claim_fingerprint, "operations": ["prepare_workspace", "execute_test"]}
+
+
+def _java_refs(source: str) -> set[str]:
+    import re
+    return set(re.findall(r"\b([A-Z][A-Za-z0-9_]*)\b", source))
+
+
+def build_overlays(repo: Repo, profile: Profile, pool: CandidatePool, candidate: Candidate) -> list[Overlay]:
+    """Smallest test-only overlay giving both revisions the identical test source, plus profile service overlays."""
+    base, head = pool.baseline, pool.candidate
+    overlays: list[Overlay] = []
+    test_source = repo.show(head, candidate.path) or ""
+    roots = profile.adapter.test_roots
+    paths = [candidate.path]
+    # other changed test-root files the selected test file refers to (for example a new helper class)
+    referenced = _java_refs(test_source) if candidate.framework == "junit5" else set()
+    for status, path in repo.changed_files(base, head):
+        if path == candidate.path or status == "D":
+            continue
+        if not any(path.startswith(r.rstrip("/") + "/") for r in roots):
+            continue
+        stem = PurePosixPath(path).stem
+        if stem in referenced or (candidate.framework == "pytest" and stem in test_source):
+            paths.append(path)
+    for path in paths:
+        new = repo.show(head, path)
+        old = repo.show(base, path)
+        if new is None or new == old:
+            continue
+        diff = "".join(difflib.unified_diff((old or "").splitlines(True), new.splitlines(True),
+                                            f"baseline/{path}", f"overlay/{path}", n=2))
+        overlays.append(Overlay(path=path, kind="test", applies_to="baseline", sha256=digest(new),
+                                reason="give the baseline the candidate's test source so the identical test runs on both revisions",
+                                diff=diff[:20000]))
+    uses_service = False
+    for so in profile.service_overlays:
+        stem = PurePosixPath(so.path).stem
+        if stem in test_source:
+            uses_service = True
+            overlays.append(Overlay(path=so.path, kind="service", applies_to="both",
+                                    sha256=profile.overlay_bytes_digest(so), reason=so.reason))
+    if any(o.path.endswith(p) for o in overlays if o.kind == "test" for p in ("build.gradle", "pom.xml", "pyproject.toml")):
+        raise ValueError("overlays may not change build configuration")
+    for o in overlays:
+        if o.kind == "test" and not any(o.path.startswith(r.rstrip("/") + "/") for r in roots):
+            raise ValueError(f"{o.path} is outside the test roots; only test-only overlays are allowed")
+    return overlays
+
+
+def services_for(profile: Profile, overlays: list[Overlay]) -> list[str]:
+    if any(o.kind == "service" for o in overlays):
+        return [s.name for s in profile.services]
+    return []
+
+
+def attempt_plan(repo: Repo, profile: Profile, pool: CandidatePool, candidate: Candidate, attempt: int,
+                 selected_by: str, reason: str, guided: bool = False) -> AttemptPlan:
+    overlays = build_overlays(repo, profile, pool, candidate)
+    source = repo.show(pool.candidate, candidate.path) or ""
+    return AttemptPlan(attempt=attempt, candidate_id=candidate.id, selector=candidate.selector,
+                       classname=candidate.container if candidate.framework == "junit5" else candidate.container,
+                       name=candidate.name if candidate.parameter is None else f"{candidate.name}[{candidate.parameter}]",
+                       test_file=candidate.path, test_file_sha256=digest(source), overlays=overlays,
+                       services=services_for(profile, overlays), selected_by=selected_by,
+                       selection_reason=reason, guided=guided)

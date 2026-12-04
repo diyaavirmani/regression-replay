@@ -1,0 +1,266 @@
+"""Disposable container execution.
+
+Every repository build, collection and test run happens in a fresh container:
+
+* The revision snapshot is copied in with ``docker cp`` from a tar stream. No host
+  directory is bind-mounted, so test code cannot reach the host file system.
+* Only named volumes created by Regression Replay may be attached (dependency caches).
+  The Docker socket, host paths and credentials are never passed in.
+* All Linux capabilities are dropped, privilege escalation is disabled, and CPU,
+  memory, PID and wall-clock limits apply. Execution runs without network access, or
+  on an internal network that only contains the declared service containers.
+* Requested result paths are copied out after the process exits and the container is
+  removed, even on failure or timeout.
+"""
+from __future__ import annotations
+
+import io
+import os
+import re
+import shutil
+import subprocess
+import tarfile
+import time
+import uuid
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+RUNNER_UID = 1000
+RUNNER_GID = 1000
+VOLUME_NAME = re.compile(r"^rr-[a-z0-9][a-z0-9._-]{0,80}$")
+NETWORK_NAME = re.compile(r"^rr-net-[a-z0-9][a-z0-9-]{0,60}$")
+ENV_NAME = re.compile(r"^[A-Z_][A-Z0-9_]{0,63}$")
+CONTAINER_PATH = re.compile(r"^/[A-Za-z0-9._/-]{1,200}$")
+SENSITIVE_ENV = re.compile(r"(?i)(KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|AUTH)")
+_DOCKER_FALLBACK = "/Applications/Docker.app/Contents/Resources/bin/docker"
+
+
+class SandboxError(RuntimeError):
+    """The sandbox could not be prepared. This is an infrastructure failure, never a test result."""
+
+
+def docker_binary() -> str:
+    explicit = os.environ.get("RR_DOCKER")
+    if explicit:
+        return explicit
+    found = shutil.which("docker")
+    if found:
+        return found
+    if Path(_DOCKER_FALLBACK).exists():
+        return _DOCKER_FALLBACK
+    raise SandboxError("Docker CLI not found. Set RR_DOCKER to the docker binary.")
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+@dataclass(frozen=True)
+class Limits:
+    cpus: float = 4.0
+    memory_mb: int = 6144
+    pids: int = 4096
+    timeout_s: int = 900
+    tmpfs_mb: int = 1024
+
+    def validate(self) -> None:
+        if not (0.5 <= self.cpus <= 16):
+            raise ValueError("cpus out of range")
+        if not (256 <= self.memory_mb <= 16384):
+            raise ValueError("memory out of range")
+        if not (64 <= self.pids <= 32768):
+            raise ValueError("pids out of range")
+        if not (10 <= self.timeout_s <= 7200):
+            raise ValueError("timeout out of range")
+
+
+@dataclass
+class ContainerSpec:
+    image: str
+    command: list[str]
+    limits: Limits = field(default_factory=Limits)
+    network: str = "none"
+    env: dict[str, str] = field(default_factory=dict)
+    volumes: dict[str, str] = field(default_factory=dict)  # named volume -> container path
+    workdir: str = "/work"
+    copy_out: list[str] = field(default_factory=list)
+    label: str = "run"
+
+    def validate(self, allow_network: bool = False) -> None:
+        self.limits.validate()
+        if not self.command or not all(isinstance(c, str) and c for c in self.command):
+            raise ValueError("command must be a non-empty argument list")
+        if self.network not in ("none",) and not NETWORK_NAME.match(self.network):
+            if not (allow_network and self.network == "bridge"):
+                raise ValueError(f"network {self.network!r} is not permitted for this stage")
+        for name, value in self.env.items():
+            if not ENV_NAME.match(name):
+                raise ValueError(f"invalid environment variable name {name!r}")
+            if SENSITIVE_ENV.search(name):
+                raise ValueError(f"credential-like environment variable {name!r} is never passed to tests")
+            if "\n" in value or "\0" in value:
+                raise ValueError("invalid environment value")
+        for volume, target in self.volumes.items():
+            if not VOLUME_NAME.match(volume):
+                raise ValueError(f"only Regression Replay named volumes may be attached, not {volume!r}")
+            if not CONTAINER_PATH.match(target) or "docker.sock" in target:
+                raise ValueError(f"invalid volume target {target!r}")
+        for path in [self.workdir, *self.copy_out]:
+            if not CONTAINER_PATH.match(path) or ".." in path.split("/"):
+                raise ValueError(f"invalid container path {path!r}")
+
+
+@dataclass
+class ContainerResult:
+    container: str
+    image_id: str
+    exit_code: int | None
+    timed_out: bool
+    started_at: str
+    finished_at: str
+    duration_s: float
+    stdout_path: str
+    stderr_path: str
+    exported: dict[str, str]
+    missing_exports: list[str]
+
+    def to_dict(self) -> dict:
+        return dict(self.__dict__)
+
+
+def _tar_directory(source: Path, arcname: str) -> bytes:
+    """Tar a snapshot so that every entry belongs to the unprivileged runner user."""
+
+    def owner(info: tarfile.TarInfo) -> tarfile.TarInfo:
+        info.uid, info.gid = RUNNER_UID, RUNNER_GID
+        info.uname = info.gname = ""
+        return info
+
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w") as tar:
+        tar.add(str(source), arcname=arcname, filter=owner)
+    return buffer.getvalue()
+
+
+def _safe_extract(data: bytes, destination: Path) -> None:
+    destination.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:*") as tar:
+        tar.extractall(destination, filter="data")
+
+
+class Docker:
+    """Thin wrapper over the docker CLI. Every call takes an argument list, never shell text."""
+
+    def __init__(self, binary: str | None = None):
+        self.binary = binary or docker_binary()
+
+    def _run(self, args: list[str], *, input: bytes | None = None, timeout: float = 120,
+             check: bool = True) -> subprocess.CompletedProcess:
+        proc = subprocess.run([self.binary, *args], input=input, capture_output=True, timeout=timeout)
+        if check and proc.returncode != 0:
+            message = proc.stderr.decode(errors="replace").strip()[-600:]
+            raise SandboxError(f"docker {args[0]} failed: {message}")
+        return proc
+
+    def image_id(self, image: str) -> str:
+        out = self._run(["image", "inspect", "--format", "{{.Id}}", image], check=False)
+        if out.returncode != 0:
+            raise SandboxError(f"image {image} is not available locally; prepare it first")
+        return out.stdout.decode().strip()
+
+    def ensure_volume(self, name: str) -> None:
+        if not VOLUME_NAME.match(name):
+            raise ValueError("invalid volume name")
+        if self._run(["volume", "inspect", name], check=False).returncode == 0:
+            return
+        self._run(["volume", "create", "--label", "regression-replay=cache", name])
+
+    def chown_volume(self, name: str, image: str, path: str = "/cache") -> None:
+        """Give a fresh cache volume to the runner user (runs as root only for this chown)."""
+        self._run(["run", "--rm", "--network", "none", "--user", "0:0", "--cap-drop", "ALL",
+                   "--cap-add", "CHOWN", "-v", f"{name}:{path}", image,
+                   "chown", f"{RUNNER_UID}:{RUNNER_GID}", path], timeout=120)
+
+    def create_network(self, name: str) -> None:
+        if not NETWORK_NAME.match(name):
+            raise ValueError("invalid network name")
+        self._run(["network", "create", "--internal", "--label", "regression-replay=run", name])
+
+    def remove_network(self, name: str) -> None:
+        self._run(["network", "rm", name], check=False)
+
+    def remove(self, container: str) -> None:
+        self._run(["rm", "-f", "-v", container], check=False)
+
+    def run(self, spec: ContainerSpec, snapshot: Path | None, out_dir: Path,
+            allow_network: bool = False) -> ContainerResult:
+        spec.validate(allow_network=allow_network)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        name = f"rr-{spec.label}-{uuid.uuid4().hex[:10]}"
+        image_id = self.image_id(spec.image)
+        limits = spec.limits
+        args = ["create", "--name", name, "--label", "regression-replay=run",
+                "--network", spec.network,
+                "--cpus", str(limits.cpus), "--memory", f"{limits.memory_mb}m",
+                "--memory-swap", f"{limits.memory_mb}m", "--pids-limit", str(limits.pids),
+                "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+                "--user", f"{RUNNER_UID}:{RUNNER_GID}",
+                "--tmpfs", f"/tmp:rw,exec,size={limits.tmpfs_mb}m",
+                "-e", "HOME=/tmp/home", "-w", spec.workdir]
+        for key, value in sorted(spec.env.items()):
+            args += ["-e", f"{key}={value}"]
+        for volume, target in sorted(spec.volumes.items()):
+            args += ["-v", f"{volume}:{target}"]
+        args += [image_id, *spec.command]
+        stdout_path = out_dir / "stdout.txt"
+        stderr_path = out_dir / "stderr.txt"
+        self._run(args)
+        try:
+            if snapshot is not None:
+                parent = Path(spec.workdir).parent.as_posix()
+                data = _tar_directory(snapshot, Path(spec.workdir).name)
+                self._run(["cp", "-", f"{name}:{parent}"], input=data, timeout=600)
+            started_at, start = _now(), time.monotonic()
+            timed_out = False
+            with open(stdout_path, "wb") as out, open(stderr_path, "wb") as err:
+                proc = subprocess.Popen([self.binary, "start", "-a", name], stdout=out, stderr=err)
+                try:
+                    proc.wait(timeout=limits.timeout_s)
+                except subprocess.TimeoutExpired:
+                    timed_out = True
+                    self._run(["kill", name], check=False)
+                    proc.wait(timeout=60)
+            duration = time.monotonic() - start
+            finished_at = _now()
+            state = self._run(["inspect", "--format", "{{.State.ExitCode}}", name], check=False)
+            exit_code = None if timed_out else int(state.stdout.decode().strip() or -1)
+            exported, missing = {}, []
+            for path in spec.copy_out:
+                cp = self._run(["cp", f"{name}:{path}", "-"], timeout=300, check=False)
+                if cp.returncode != 0:
+                    missing.append(path)
+                    continue
+                target = out_dir / "export" / path.strip("/").replace("/", "__")
+                _safe_extract(cp.stdout, target)
+                exported[path] = str(target)
+            return ContainerResult(name, image_id, exit_code, timed_out, started_at, finished_at,
+                                   round(duration, 3), str(stdout_path), str(stderr_path), exported, missing)
+        finally:
+            self.remove(name)
+
+    def start_service(self, image: str, name: str, network: str, command: list[str],
+                      limits: Limits, alias: str) -> str:
+        """Start a declared service container on an internal run network."""
+        if not re.match(r"^[a-z][a-z0-9-]{0,30}$", alias):
+            raise ValueError("invalid service alias")
+        args = ["run", "-d", "--name", name, "--label", "regression-replay=service",
+                "--network", network, "--network-alias", alias,
+                "--cpus", str(limits.cpus), "--memory", f"{limits.memory_mb}m",
+                "--pids-limit", str(limits.pids), "--security-opt", "no-new-privileges",
+                self.image_id(image), *command]
+        self._run(args)
+        return name
+
+    def exec(self, container: str, command: list[str], timeout: float = 120) -> subprocess.CompletedProcess:
+        return self._run(["exec", container, *command], timeout=timeout, check=False)

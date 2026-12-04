@@ -1,54 +1,46 @@
-Workflow: Maintainers manually check whether a passing test would have caught the original bug.  
-Input: A bug report or review comment, the repository and two commit IDs.  
-Action: The current prototype discovers and ranks candidate tests. The planned runner will replay the same test on both revisions.  
-Proof: The current output shows the candidate pool and ranking. Verification requires matching execution evidence from both revisions.
+Workflow: Maintainers manually check whether a passing regression test would have caught the original bug.
+Input: A bug report or review comment, a repository and two commit IDs.
+Action: Regression Replay discovers relevant existing tests, ranks them and runs the selected test on both revisions in isolated containers. SIE ranking is integrated and awaiting a live key.
+Proof: The report presents independently verified execution evidence and identifies which behavioral claims remain unproven.
 
 # Regression Replay
 
 **Track 2 · Agentic Engineering | Work in progress, 4 December 2026**
 
-The first milestone is test selection. The next milestone is to distinguish a test that catches the reported bug from one that already passed. This prototype does not run repository code or verify a fix. Every ranking explicitly returns `unverified` and zero tests executed.
+A green check on a bug-fix pull request does not tell a reviewer whether the regression test would have caught the original bug. Regression Replay answers that question with execution evidence: it finds an existing test, runs the *identical* test on the commit before and after the fix in disposable containers, and only reports **VERIFIED** when the baseline fails for the reported reason and the candidate passes.
 
-## Run locally
+## Status (honest)
 
-Use Python 3.10 or newer. The starter uses the Python standard library. From the extracted project folder, run
+| Piece | State |
+| --- | --- |
+| Isolated runner (Docker, no network, no host mounts, no Docker socket) | implemented, used on real history |
+| Gradle/JUnit 5 adapter, JUnit XML evidence, deterministic verdicts | implemented, used on real history |
+| Kestra plugin-mongodb #231 guided replay | **VERIFIED** on real history (2 fresh runs per revision) |
+| Human approval bound to a scope digest, audit trail, blocked shared-branch push | implemented and tested |
+| pytest adapter with per-revision installation and import-origin proof | implemented, collection verified on Humanize |
+| Changed-first, BM25 and SIE rankers over one frozen pool | implemented; live SIE calls pending a configured `SIE_API_KEY` |
+| Remaining real cases, evaluation harness, polished report | in progress |
 
-```bash
-python3 -m unittest discover -s tests -v
-python3 rank.py "A null inside an Extended JSON wrapper should report the record and field"
-python3 rank.py "A null next to a wrapper was silently dropped"
-```
+## Quick start
 
-The two example reports come from different symptoms of [Kestra issue #216](https://github.com/kestra-io/plugin-mongodb/issues/216). Both use the same 36 method names in [LoadExtendedJsonTest.java](https://github.com/kestra-io/plugin-mongodb/blob/d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff/src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java) at commit `d7a43e9`. The offline baseline uses BM25 on words from method names. It gives different first choices for the two reports. These are development checks on one PR. They do not count as independent demo cases.
-
-## Discover tests in a reviewed Java class
-
-```bash
-python3 discover.py path/to/ExampleTest.java > candidates.json
-python3 rank.py "Describe one observable symptom" --pool candidates.json
-```
-
-The scanner handles common zero-argument JUnit methods annotated with `@Test` in a single class with a package statement. It is a lightweight text scanner. Do not rely on it to resolve nested classes, generated tests, parameterized tests or every Java syntax form. Before a future runner launches a test, validate the selector against real collection output.
-
-## Compare with SIE
-
-The optional `--sie` flag calls [SIE Score](https://superlinked.com/docs/reference/api#post-v1scoremodel) with [Qwen3 Reranker 4B](https://superlinked.com/models/qwen-qwen3-reranker-4b) by default. The adapter has only been tested with a simulated response. No hosted model results are included.
-
-If you choose the hosted run, configure `SIE_API_KEY` privately in your environment. Only use approved public inputs. This sends the symptom, fully qualified method IDs and their split names to SIE Serverless and may consume credits.
+Requirements: Python 3.11+, Git and Docker.
 
 ```bash
-python3 rank.py "A null inside an Extended JSON wrapper should report the record and field" --sie
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+python -m pytest -q          # offline product tests, no Docker or network needed
+rr doctor
 ```
 
-The command ranks the same set twice, identifies the model, and records ranking time. A missing key, duplicate ID, missing result or failed request ends the comparison. A keyword-only result is never presented as an SIE result.
+A replay has four steps. Planning never runs repository code (except sandboxed pytest collection).
 
-## What remains
-
-- Add assertion snippets and relevant fixture setup for comparable inputs across rankers. Keep expected labels separate.
-- Start the isolated JUnit runner on Kestra #231. Require approval before copying test-only changes. Bind the same test file hash, selector, revision IDs and toolchain to fresh XML from each run.
-- Verify only an expected behavioral failure followed by a pass. Two passes permit one alternative. Stop on skipped, stale, inconsistent or unrelated failures. Save an audit trail and demonstrate a refused shared write.
-- Develop the pytest adapter with Humanize #354. Keep #479 held out until the approach is fixed.
-- Complete the three main cases in [the case manifest](docs/cases.json), record real measurements in [the results sheet](docs/measurements.csv), and follow the [submission checklist](docs/submission.md).
+```bash
+rr prepare --repo ../plugin-mongodb --profile profiles/kestra-plugin-mongodb/profile.toml --revision <candidate-sha>
+rr plan    --repo ../plugin-mongodb --profile profiles/kestra-plugin-mongodb/profile.toml \
+           --claim examples/cases/kestra-231.claim.toml --baseline <sha> --candidate <sha> --strategy bm25
+rr approve runs/<run-id> --by "Your Name"      # shows revisions, overlay diff, digest, limits
+rr run     runs/<run-id> --repo ../plugin-mongodb --profile profiles/kestra-plugin-mongodb/profile.toml --report
+```
 
 ## License and permission
 

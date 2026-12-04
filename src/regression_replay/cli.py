@@ -1,0 +1,273 @@
+"""Command line interface: ``rr doctor | prepare | discover | plan | approval | approve | run | report | demo-blocked``."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from . import __version__
+from .agent import Agent, Run, load_claim, now
+from .policy import Approval, Policy, scope_digest
+from .profile import load_profile
+from .ranking import DEFAULT_MODEL, SieClient
+
+
+def _runs_dir(value: str | None) -> Path:
+    return Path(value or os.environ.get("RR_RUNS_DIR") or "runs").resolve()
+
+
+def cmd_doctor(args) -> int:
+    from .sandbox import Docker, SandboxError
+    ok = True
+    print(f"regression-replay {__version__}")
+    print(f"python      {sys.version.split()[0]}")
+    git = shutil.which("git")
+    print(f"git         {'found' if git else 'MISSING'}")
+    ok &= bool(git)
+    try:
+        d = Docker()
+        out = subprocess.run([d.binary, "version", "--format", "{{.Server.Version}}"], capture_output=True, text=True, timeout=20)
+        print(f"docker      {out.stdout.strip() or 'daemon unreachable'}")
+        ok &= out.returncode == 0
+    except (SandboxError, subprocess.TimeoutExpired) as exc:
+        print(f"docker      MISSING ({exc})")
+        ok = False
+    print(f"SIE_API_KEY {'set' if SieClient().available() else 'not set (SIE ranking unavailable; offline strategies still work)'}")
+    return 0 if ok else 1
+
+
+def cmd_prepare(args) -> int:
+    """Fill the profile's dependency cache from one revision (the only networked stage)."""
+    from .adapters import gradle, pytest_adapter
+    from .gitrepo import Repo
+    from .sandbox import Docker
+    profile = load_profile(Path(args.profile))
+    repo = Repo(Path(args.repo))
+    revision = repo.resolve(args.revision)
+    adapter = gradle if profile.adapter.kind == "gradle-junit5" else pytest_adapter
+    docker = Docker()
+    docker.ensure_volume(profile.runtime.cache_volume)
+    docker.chown_volume(profile.runtime.cache_volume, profile.runtime.image)
+    spec = adapter.prepare_spec(profile)
+    work = Path(tempfile.mkdtemp(prefix="rr-prepare-"))
+    snapshot = work / "work"
+    repo.export(revision, snapshot)
+    for target, source in adapter.prepare_files().items():
+        (snapshot / target).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, snapshot / target)
+    out = Path(args.out or (work / "out"))
+    try:
+        result = docker.run(spec, snapshot, out, allow_network=True)
+    finally:
+        shutil.rmtree(snapshot, ignore_errors=True)
+    print(json.dumps({"revision": revision, "exit_code": result.exit_code, "duration_s": result.duration_s,
+                      "logs": str(out)}, indent=2))
+    return 0 if result.exit_code == 0 else 1
+
+
+def _agent(args) -> Agent:
+    return Agent(Path(args.repo), Path(args.profile), _runs_dir(args.runs_dir), model=args.model)
+
+
+def cmd_discover(args) -> int:
+    from .agent import discover
+    agent = _agent(args)
+    base, head = agent.repo.resolve(args.baseline), agent.repo.resolve(args.candidate)
+    work = Path(tempfile.mkdtemp(prefix="rr-discover-"))
+    pool = discover(agent.repo, agent.profile, base, head, None, work)
+    if args.json:
+        print(pool.model_dump_json(indent=2))
+    else:
+        for note in pool.discovery_notes:
+            print("#", note)
+        for c in pool.candidates:
+            print(f"{c.change:9} {c.selector}")
+        print(f"{len(pool.candidates)} candidates; pool {pool.fingerprint()[:16]}")
+    return 0
+
+
+def print_approval(run: Run, attempt_number: int | None = None) -> str:
+    plan = run.plan()
+    attempt = plan.attempts[-1] if attempt_number is None else plan.attempts[attempt_number - 1]
+    scope = plan.scope(attempt)
+    sd = scope_digest(scope)
+    print(f"Run            {plan.run_id}")
+    print(f"Repository     {plan.repository_url}")
+    print(f"Baseline       {plan.baseline}")
+    print(f"Candidate      {plan.candidate}")
+    print(f"Claim          {plan.claim.observable_assertion}")
+    print(f"Attempt        {attempt.attempt} ({'guided: ' if attempt.guided else ''}{attempt.selection_reason})")
+    print(f"Test           {attempt.selector}")
+    print(f"Test file      {attempt.test_file}  sha256 {attempt.test_file_sha256[:16]}")
+    print(f"Environment    {plan.image}")
+    print(f"Limits         {plan.limits['cpus']} CPU, {plan.limits['memory_mb']} MB, {plan.limits['timeout_s']} s per run, "
+          f"{plan.repeats} fresh run(s) per revision, network: {'internal service network' if attempt.services else 'none'}")
+    print(f"Services       {', '.join(attempt.services) or 'none'}")
+    print("Operations     export both revisions with git archive; apply the overlays below; run the test in "
+          "disposable containers; copy JUnit XML out")
+    if not attempt.overlays:
+        print("Overlays       none (the test file is identical on both revisions)")
+    for o in attempt.overlays:
+        print(f"Overlay        [{o.kind}] {o.path} -> {o.applies_to}  sha256 {o.sha256[:16]}")
+        print(f"               {o.reason}")
+        if o.diff:
+            for line in o.diff.splitlines()[:400]:
+                print("               " + line)
+    print(f"Scope digest   {sd}")
+    return sd
+
+
+def cmd_plan(args) -> int:
+    agent = _agent(args)
+    claim = load_claim(Path(args.claim))
+    run = agent.plan(claim, args.baseline, args.candidate, strategy=args.strategy, start_with=args.start_with,
+                     case=args.case)
+    print(f"run: {run.dir}")
+    print(f"state: {run.state()}")
+    if run.state() == "AWAITING_APPROVAL":
+        print_approval(run)
+        print("\nApprove with: rr approve", run.dir, "--by \"<your name>\"")
+    return 0
+
+
+def cmd_approval(args) -> int:
+    print_approval(Run(Path(args.run)), args.attempt)
+    return 0
+
+
+def cmd_approve(args) -> int:
+    run = Run(Path(args.run))
+    plan = run.plan()
+    attempt = plan.attempts[-1] if args.attempt is None else plan.attempts[args.attempt - 1]
+    sd = print_approval(run, args.attempt)
+    if args.confirm:
+        if not sd.startswith(args.confirm) or len(args.confirm) < 12:
+            print("The confirmation does not match the scope digest shown above. Nothing was approved.")
+            return 2
+    elif sys.stdin.isatty():
+        typed = input("\nType 'approve' to approve exactly this scope: ").strip()
+        if typed != "approve":
+            run.audit.record("request_approval", "denied", "rejected", "the operator declined", inputs={"scope_digest": sd})
+            print("Not approved.")
+            return 2
+    else:
+        print("Non-interactive approval needs --confirm <first 12+ characters of the scope digest>.")
+        return 2
+    approval = Approval(scope_digest=sd, plan_run_id=plan.run_id, approved_by=args.by, approved_at=now(),
+                        channel=args.channel, note=args.note or "")
+    run.add_approval(approval)
+    run.audit.record("request_approval", "permitted", "approved", f"approved by {args.by} via {args.channel}",
+                     inputs={"scope_digest": sd, "attempt": attempt.attempt})
+    print(f"Approved attempt {attempt.attempt} ({sd[:16]}).")
+    return 0
+
+
+def cmd_run(args) -> int:
+    run = Run(Path(args.run))
+    plan = run.plan()
+    profile = Path(args.profile)
+    agent = Agent(Path(args.repo), profile, run.dir.parent, model=args.model)
+    state = agent.execute(run)
+    print(f"state: {state}")
+    if state == "AWAITING_APPROVAL":
+        print_approval(run)
+        print("\nApprove the new attempt with: rr approve", run.dir, "--by \"<your name>\"")
+    if args.report:
+        from .report import write_reports
+        paths = write_reports(run)
+        print("report:", paths["html"])
+    return 0 if state not in ("BLOCKED",) else 3
+
+
+def cmd_report(args) -> int:
+    from .report import write_reports
+    paths = write_reports(Run(Path(args.run)))
+    for kind, path in paths.items():
+        print(f"{kind}: {path}")
+    return 0
+
+
+def cmd_demo_blocked(args) -> int:
+    """Ask the policy for a shared-branch push. It is denied before any worker exists."""
+    from .agent import new_run_id
+    run = Run(_runs_dir(args.runs_dir) / new_run_id("blocked-push"))
+    policy = Policy(run.audit)
+    run.transition("RECEIVED", "request: push the replay overlay to the shared branch 'main'")
+    decision = policy.authorize("push_branch", {"branch": "main", "remote": "origin"},
+                                {"branch": "main", "remote": "origin", "requested_by": "agent plan step"})
+    run.transition("BLOCKED", decision.reason, tool="push_branch", launches=policy.launches)
+    record = {"tool": "push_branch", "allowed": decision.allowed, "reason": decision.reason,
+              "execution_launches": policy.launches, "run": str(run.dir)}
+    (run.dir / "blocked.json").write_text(json.dumps(record, indent=2))
+    print(json.dumps(record, indent=2))
+    return 0 if not decision.allowed and policy.launches == 0 else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="rr", description="Regression Replay")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def common(p, needs_case=False):
+        p.add_argument("--repo", required=True, help="local clone of the profiled repository")
+        p.add_argument("--profile", required=True)
+        p.add_argument("--runs-dir")
+        p.add_argument("--model", default=DEFAULT_MODEL)
+
+    sub.add_parser("doctor").set_defaults(func=cmd_doctor)
+    p = sub.add_parser("prepare")
+    p.add_argument("--repo", required=True)
+    p.add_argument("--profile", required=True)
+    p.add_argument("--revision", required=True)
+    p.add_argument("--out")
+    p.set_defaults(func=cmd_prepare)
+    p = sub.add_parser("discover")
+    common(p)
+    p.add_argument("--baseline", required=True)
+    p.add_argument("--candidate", required=True)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_discover)
+    p = sub.add_parser("plan")
+    common(p)
+    p.add_argument("--claim", required=True)
+    p.add_argument("--baseline", required=True)
+    p.add_argument("--candidate", required=True)
+    p.add_argument("--strategy", default="sie", choices=["sie", "bm25", "changed_first"])
+    p.add_argument("--start-with", help="a reviewer-supplied test selector for the first attempt (guided)")
+    p.add_argument("--case", default="run")
+    p.set_defaults(func=cmd_plan)
+    p = sub.add_parser("approval")
+    p.add_argument("run")
+    p.add_argument("--attempt", type=int)
+    p.set_defaults(func=cmd_approval)
+    p = sub.add_parser("approve")
+    p.add_argument("run")
+    p.add_argument("--by", required=True)
+    p.add_argument("--attempt", type=int)
+    p.add_argument("--confirm", help="scope digest prefix shown to the approver (non-interactive)")
+    p.add_argument("--channel", default="cli")
+    p.add_argument("--note")
+    p.set_defaults(func=cmd_approve)
+    p = sub.add_parser("run")
+    p.add_argument("run")
+    p.add_argument("--repo", required=True)
+    p.add_argument("--profile", required=True)
+    p.add_argument("--model", default=DEFAULT_MODEL)
+    p.add_argument("--report", action="store_true")
+    p.set_defaults(func=cmd_run)
+    p = sub.add_parser("report")
+    p.add_argument("run")
+    p.set_defaults(func=cmd_report)
+    p = sub.add_parser("demo-blocked")
+    p.add_argument("--runs-dir")
+    p.set_defaults(func=cmd_demo_blocked)
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,139 @@
+"""Permitted actions, human approval binding and the audit trail.
+
+The agent can only call the tools named in ``TOOLS``. Each call passes through
+``Policy.authorize`` *before* any worker starts; denials are written to the audit log and
+nothing is launched. Approvals are bound to the digest of the exact scope a human saw.
+"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .models import Strict, digest
+
+# tool name -> (effect, needs approval)
+TOOLS: dict[str, tuple[str, bool]] = {
+    "inspect_repository": ("read public Git history", False),
+    "resolve_revisions": ("read public Git history", False),
+    "inspect_diff": ("read public Git history", False),
+    "discover_tests": ("read test sources", False),
+    "inspect_test_context": ("read test sources", False),
+    "rank_tests": ("send approved public test text to a ranker", False),
+    "create_replay_plan": ("write a local plan", False),
+    "validate_action": ("evaluate policy", False),
+    "request_approval": ("ask a human", False),
+    "prepare_dependencies": ("run the repository build in a networked sandbox to fill a cache", False),
+    "prepare_workspace": ("export revisions into a disposable workspace and apply approved overlays", True),
+    "execute_test": ("run one validated test in an isolated container", True),
+    "collect_results": ("copy result files out of the container", False),
+    "compare_evidence": ("deterministic verdict", False),
+    "select_alternative": ("choose one distinct candidate", False),
+    "generate_report": ("write local reports", False),
+}
+
+# Never permitted, whatever the approval says.
+DENIED = {
+    "push_branch": "writes to a shared branch are outside the agent's scope",
+    "open_pull_request": "the agent never writes upstream",
+    "comment_on_issue": "the agent never writes upstream",
+    "modify_production_code": "replays may only add test-only overlays; production code is never changed",
+    "run_shell": "arbitrary shell text is never executed",
+    "delete_branch": "destructive operations are blocked",
+    "force_push": "destructive operations are blocked",
+    "mount_host_path": "test processes never receive host paths",
+    "use_host_docker_socket": "test processes never receive the Docker API",
+}
+
+_SECRETISH = re.compile(r"(?i)(token|secret|password|api[_-]?key|authorization|bearer)")
+
+
+class Approval(Strict):
+    scope_digest: str
+    plan_run_id: str
+    approved_by: str
+    approved_at: str
+    channel: str
+    note: str = ""
+
+
+@dataclass
+class PolicyDecision:
+    allowed: bool
+    reason: str
+    approval: str  # "not required" | "approved" | "missing" | "scope changed" | "denied"
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+def _scrub(value):
+    if isinstance(value, dict):
+        return {k: ("[redacted]" if _SECRETISH.search(k) else _scrub(v)) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_scrub(v) for v in value]
+    if isinstance(value, str) and _SECRETISH.search(value) and len(value) > 40:
+        return "[redacted]"
+    return value
+
+
+class AuditLog:
+    """Append-only JSON lines. Inputs are normalised and scrubbed of credential-like fields."""
+
+    def __init__(self, path: Path, run_id: str):
+        self.path = path
+        self.run_id = run_id
+        path.parent.mkdir(parents=True, exist_ok=True)
+
+    def record(self, tool: str, decision: str, approval: str, reason: str, result: str = "",
+               inputs: dict | None = None, artifact: str | None = None) -> dict:
+        event = {"timestamp": _now(), "run_id": self.run_id, "tool": tool, "decision": decision,
+                 "approval": approval, "reason": reason, "result": result,
+                 "inputs": _scrub(inputs or {}), "artifact": artifact}
+        with self.path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(event, sort_keys=True) + "\n")
+        return event
+
+    def events(self) -> list[dict]:
+        if not self.path.exists():
+            return []
+        return [json.loads(line) for line in self.path.read_text().splitlines() if line.strip()]
+
+
+class Policy:
+    def __init__(self, audit: AuditLog, approvals: list[Approval] | None = None):
+        self.audit = audit
+        self.approvals = list(approvals or [])
+        self.launches = 0  # number of execution workers started under this policy
+
+    def authorize(self, tool: str, scope: dict | None = None, inputs: dict | None = None) -> PolicyDecision:
+        if tool in DENIED:
+            decision = PolicyDecision(False, DENIED[tool], "denied")
+        elif tool not in TOOLS:
+            decision = PolicyDecision(False, f"{tool} is not a permitted tool", "denied")
+        else:
+            effect, needs = TOOLS[tool]
+            if not needs:
+                decision = PolicyDecision(True, effect, "not required")
+            else:
+                wanted = digest(scope or {})
+                if any(a.scope_digest == wanted for a in self.approvals):
+                    decision = PolicyDecision(True, effect, "approved")
+                elif self.approvals:
+                    decision = PolicyDecision(False, "the plan changed outside the approved scope; a new approval is required",
+                                              "scope changed")
+                else:
+                    decision = PolicyDecision(False, "human approval is required before this action", "missing")
+        self.audit.record(tool, "permitted" if decision.allowed else "denied", decision.approval, decision.reason,
+                          inputs=inputs or ({"scope_digest": digest(scope)} if scope else {}))
+        return decision
+
+    def launched(self) -> None:
+        self.launches += 1
+
+
+def scope_digest(scope: dict) -> str:
+    return digest(scope)

@@ -1,0 +1,21 @@
+// Regression Replay dependency preparation (init script).
+// Resolves every resolvable configuration so that test execution can run with --offline
+// and without network access. It does not change the build or the tests.
+allprojects {
+    def confs = configurations
+    tasks.register("rrResolveDependencies") {
+        doLast {
+            int count = 0
+            int skipped = 0
+            confs.each { c ->
+                if (!c.canBeResolved) { return }
+                try {
+                    count += c.incoming.artifactView { lenient = true }.files.files.size()
+                } catch (Exception e) {
+                    skipped++
+                }
+            }
+            println "rr: resolved ${count} dependency files (${skipped} configurations skipped)"
+        }
+    }
+}

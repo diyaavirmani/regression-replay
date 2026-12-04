@@ -1,0 +1,15 @@
+# Input claim for python-humanize/humanize PR #479. RESERVED HOLDOUT: written from the PR description
+# before any code was frozen or the case was run. Do not tune ranking or discovery on this case.
+repository = "python-humanize/humanize"
+source_url = "https://github.com/python-humanize/humanize/pull/479"
+issue_title = "OverflowError in naturaltime/precisedelta for far-future dates"
+reported_symptom = "naturaltime() and precisedelta() raise OverflowError for far-future dates such as datetime(9999, 12, 31)."
+triggering_input = "naturaltime(datetime(9999, 12, 31))"
+expected_behavior = "Formatting the far-future date 9999-12-31 returns text instead of raising OverflowError."
+affected_component = "humanize.time (naturaltime, precisedelta, _abs_timedelta)"
+observable_assertion = "formatting datetime(9999, 12, 31) returns the expected text without OverflowError"
+out_of_scope = ["other far-future dates or functions than the parameter exercised by the selected test"]
+
+[expected_failure]
+observable = "exception_raised"
+exception_types = ["OverflowError"]
