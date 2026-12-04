@@ -39,7 +39,7 @@ def claim_coverage(claim: dict, candidate: dict | None) -> dict:
     if not literals or candidate is None:
         return {"status": "not assessed", "detail": "the claim names no literal input values to compare"}
     text = Candidate.model_validate(candidate).rank_text(limit=10000) + " " + (candidate.get("parameter") or "")
-    present = [v for v in literals if v in text]
+    present = [v for v in literals if re.search(r"(?<![\w.\-$])" + re.escape(v) + r"(?![\w.])", text)]
     if present and len(present) == len(literals):
         return {"status": "reported input", "detail": "the test uses the reported values: " + ", ".join(present)}
     if present:
@@ -107,6 +107,8 @@ def write_reports(run) -> dict[str, str]:
     (run_dir / "report.json").write_text(json.dumps(summary_out, indent=2, default=str))
     (run_dir / "report.md").write_text(render_markdown(summary_out))
     (run_dir / "report.html").write_text(render_html(summary_out))
+    from .history import record
+    record(run_dir, summary_out)
     return {"json": str(run_dir / "report.json"), "markdown": str(run_dir / "report.md"), "html": str(run_dir / "report.html")}
 
 

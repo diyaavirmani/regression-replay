@@ -149,3 +149,21 @@ def test_assertion_terms_must_concern_the_observable():
     assert match_failure(expected, outcome)[0] is False
     warned = outcome.model_copy(update={"failing_line": "assertThat(warnings, contains(\"7000 rows\"));"})
     assert match_failure(expected, warned)[0] is True
+
+
+def test_terminal_colour_codes_are_removed(tmp_path):
+    coloured = PYTEST_OVERFLOW.replace('message="OverflowError: date value out of range"',
+                                       'message="OverflowError: #x1B[91mdate#x1B[0m value out of range"')
+    outcomes, _ = parse_junit_xml(write(tmp_path, coloured, "junit.xml"))
+    assert outcomes[0].failure_message == "OverflowError: date value out of range"
+
+
+def test_missing_exception_must_concern_the_reported_input():
+    outcome = TestOutcome(classname="t", name="n", status="failed", failure_type="org.opentest4j.AssertionFailedError",
+                          failure_message="null ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.",
+                          failure_location="T.java:9", failing_line="var e = assertThrows(")
+    expected = ExpectedFailure(observable="missing_exception", assertion_terms=["$date", "$numberLong"])
+    ok, reason = match_failure(expected, outcome)
+    assert not ok and "does not concern" in reason
+    reported = outcome.model_copy(update={"failure_message": "$date ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."})
+    assert match_failure(expected, reported)[0] is True

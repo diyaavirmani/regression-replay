@@ -21,6 +21,12 @@ _PY_FRAME = re.compile(r"^([^\s:][^:\n]*\.py):(\d+):", re.MULTILINE)
 _PY_EXC = re.compile(r"^E\s+([A-Za-z_][\w.]*(?:Error|Exception|Warning|Exit|Interrupt)):", re.MULTILINE)
 _MISSING_EXCEPTION = re.compile(r"Expected [\w.$]+ to be thrown, but nothing was thrown|DID NOT RAISE")
 _CLOCK_SKEW = timedelta(seconds=5)
+_ANSI = re.compile(r"(?:\x1b|#x1B)\[[0-9;]*[A-Za-z]")
+
+
+def _clean(text: str) -> str:
+    """Drop terminal colour codes that some runners write into reports."""
+    return _ANSI.sub("", text)
 
 
 class EvidenceError(ValueError):
@@ -74,8 +80,8 @@ def _outcome(case: ET.Element) -> TestOutcome:
     node, status = (failure, "failed") if failure is not None else (error, "error") if error is not None else (None, "passed")
     if node is None:
         return TestOutcome(classname=classname, name=name, status="passed", duration_s=duration)
-    text = node.text or ""
-    message = node.get("message") or ""
+    text = _clean(node.text or "")
+    message = _clean(node.get("message") or "")
     ftype = node.get("type")
     if not ftype:
         exc = _PY_EXC.findall(text)
@@ -117,6 +123,16 @@ def source_line(test_source: str, location: str | None) -> str | None:
     return lines[number - 1].strip()[:300] if 0 < number <= len(lines) else None
 
 
+def _concerns_terms(expected: ExpectedFailure, outcome: TestOutcome, message: str) -> tuple[bool, str]:
+    """When the claim names observable terms, the failing assertion must mention one of them."""
+    if not expected.assertion_terms:
+        return True, ""
+    haystack = ((outcome.failing_line or "") + "\n" + message).lower()
+    if any(term.lower() in haystack for term in expected.assertion_terms):
+        return True, ""
+    return False, "the failing assertion does not concern the claimed observable " + str(expected.assertion_terms)
+
+
 def match_failure(expected: ExpectedFailure, outcome: TestOutcome) -> tuple[bool, str]:
     """Does this failure show the claimed symptom? Decided only from parsed evidence."""
     if outcome.status not in ("failed", "error"):
@@ -128,8 +144,11 @@ def match_failure(expected: ExpectedFailure, outcome: TestOutcome) -> tuple[bool
     ftype = outcome.failure_type or ""
     simple = ftype.rsplit(".", 1)[-1]
     missing = bool(_MISSING_EXCEPTION.search(message) or _MISSING_EXCEPTION.search(trace[:800]))
+    terms_ok, terms_reason = _concerns_terms(expected, outcome, message)
     if expected.observable == "missing_exception":
         if ftype in ASSERTION_TYPES or simple in {"AssertionFailedError", "AssertionError", "Failed"}:
+            if missing and not terms_ok:
+                return False, terms_reason
             if missing:
                 return True, f"{simple}: the expected exception was not raised (at {outcome.failure_location})"
         return False, f"expected a missing-exception assertion, observed {simple or 'unknown failure'}"
@@ -138,10 +157,8 @@ def match_failure(expected: ExpectedFailure, outcome: TestOutcome) -> tuple[bool
             return False, f"expected an assertion failure, observed {simple or 'unknown failure'}"
         if missing:
             return False, "the assertion that failed was an expected-exception check, not a value check"
-        if expected.assertion_terms:
-            haystack = ((outcome.failing_line or "") + "\n" + message).lower()
-            if not any(term.lower() in haystack for term in expected.assertion_terms):
-                return False, "the failing assertion does not concern the claimed observable " + str(expected.assertion_terms)
+        if not terms_ok:
+            return False, terms_reason
         return True, f"{simple} at {outcome.failure_location}"
     # exception_raised
     if simple not in {t.rsplit('.', 1)[-1] for t in expected.exception_types}:

@@ -1,0 +1,25 @@
+name: offline tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Deterministic product tests only: no Docker, no network calls, no SIE key, no third-party builds.
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: git config --global user.email ci@example.invalid && git config --global user.name ci
+      - run: python -m pytest -q

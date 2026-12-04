@@ -1,0 +1,13 @@
+{
+  "_note": "EVALUATION ONLY. Acceptable first choices per query, written from each PR's own regression test and the claim, before ranking results were recorded for that query. Product code must never read this file (enforced by tests/unit/test_isolation.py).",
+  "kestra-231/null-wrapper": {"acceptable": ["io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull"],
+                              "controls": ["io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+                                           "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper"]},
+  "kestra-231/null-sibling": {"acceptable": ["io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper"],
+                              "controls": []},
+  "kestra-208/json-size": {"acceptable": ["io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB"],
+                           "controls": ["io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB"]},
+  "humanize-354/fractional": {"acceptable": ["tests/test_number.py::test_fractional[2.9999999-3]"],
+                              "controls": ["tests/test_number.py::test_fractional[-2.9999999--3]"]},
+  "humanize-479/far-future": {"acceptable": "PENDING: set from the upstream test only after the holdout freeze", "controls": []}
+}

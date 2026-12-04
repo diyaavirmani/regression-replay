@@ -1,0 +1,277 @@
+{
+  "runs": [
+    {
+      "measured_at": "2026-12-04T10:02:25+00:00",
+      "rows": [
+        {
+          "case_id": "kestra-231",
+          "query_id": "kestra-231/null-wrapper",
+          "role": "main",
+          "strategy": "changed_first",
+          "candidate_pool_size": 123,
+          "candidate_pool_hash": "6e3a99b64adbf55b",
+          "query_fingerprint": "b6aac1274938dcd9",
+          "accepted": [
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull"
+          ],
+          "measured_at": "2026-12-04T10:02:03+00:00",
+          "status": "measured",
+          "model": "diff-order",
+          "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+          "top1_hit": true,
+          "label_rank": 1,
+          "top3": [
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument"
+          ],
+          "latency_ms": 6.264,
+          "usage": {},
+          "eligible": true
+        },
+        {
+          "case_id": "kestra-231",
+          "query_id": "kestra-231/null-wrapper",
+          "role": "main",
+          "strategy": "bm25",
+          "candidate_pool_size": 123,
+          "candidate_pool_hash": "6e3a99b64adbf55b",
+          "query_fingerprint": "b6aac1274938dcd9",
+          "accepted": [
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull"
+          ],
+          "measured_at": "2026-12-04T10:02:03+00:00",
+          "status": "measured",
+          "model": "bm25(k1=1.5,b=0.75)",
+          "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+          "top1_hit": false,
+          "label_rank": 2,
+          "top3": [
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed"
+          ],
+          "latency_ms": 71.177,
+          "usage": {},
+          "eligible": true
+        },
+        {
+          "case_id": "kestra-231",
+          "query_id": "kestra-231/null-wrapper",
+          "role": "main",
+          "strategy": "sie",
+          "candidate_pool_size": 123,
+          "candidate_pool_hash": "6e3a99b64adbf55b",
+          "query_fingerprint": "b6aac1274938dcd9",
+          "accepted": [
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull"
+          ],
+          "measured_at": "2026-12-04T10:02:03+00:00",
+          "status": "not measured",
+          "reason": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+        },
+        {
+          "case_id": "kestra-231",
+          "query_id": "kestra-231/null-sibling",
+          "role": "main",
+          "strategy": "changed_first",
+          "candidate_pool_size": 123,
+          "candidate_pool_hash": "6e3a99b64adbf55b",
+          "query_fingerprint": "c834dd5c1cd8ad4f",
+          "accepted": [
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper"
+          ],
+          "measured_at": "2026-12-04T10:02:03+00:00",
+          "status": "measured",
+          "model": "diff-order",
+          "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+          "top1_hit": false,
+          "label_rank": 2,
+          "top3": [
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument"
+          ],
+          "latency_ms": 5.229,
+          "usage": {},
+          "eligible": true
+        },
+        {
+          "case_id": "kestra-231",
+          "query_id": "kestra-231/null-sibling",
+          "role": "main",
+          "strategy": "bm25",
+          "candidate_pool_size": 123,
+          "candidate_pool_hash": "6e3a99b64adbf55b",
+          "query_fingerprint": "c834dd5c1cd8ad4f",
+          "accepted": [
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper"
+          ],
+          "measured_at": "2026-12-04T10:02:03+00:00",
+          "status": "measured",
+          "model": "bm25(k1=1.5,b=0.75)",
+          "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+          "top1_hit": true,
+          "label_rank": 1,
+          "top3": [
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed"
+          ],
+          "latency_ms": 71.983,
+          "usage": {},
+          "eligible": true
+        },
+        {
+          "case_id": "kestra-231",
+          "query_id": "kestra-231/null-sibling",
+          "role": "main",
+          "strategy": "sie",
+          "candidate_pool_size": 123,
+          "candidate_pool_hash": "6e3a99b64adbf55b",
+          "query_fingerprint": "c834dd5c1cd8ad4f",
+          "accepted": [
+            "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper"
+          ],
+          "measured_at": "2026-12-04T10:02:03+00:00",
+          "status": "not measured",
+          "reason": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+        },
+        {
+          "case_id": "kestra-208",
+          "query_id": "kestra-208/json-size",
+          "role": "main",
+          "strategy": "changed_first",
+          "candidate_pool_size": 94,
+          "candidate_pool_hash": "be4fbdcbcfb19948",
+          "query_fingerprint": "e5838d8478622be2",
+          "accepted": [
+            "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB"
+          ],
+          "measured_at": "2026-12-04T10:02:09+00:00",
+          "status": "measured",
+          "model": "diff-order",
+          "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+          "top1_hit": true,
+          "label_rank": 1,
+          "top3": [
+            "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+            "io.kestra.plugin.mongodb.OutputsSizeWarningTest.triggerWarnsWhenItsRowsPassOneMiB",
+            "io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer"
+          ],
+          "latency_ms": 2.716,
+          "usage": {},
+          "eligible": true
+        },
+        {
+          "case_id": "kestra-208",
+          "query_id": "kestra-208/json-size",
+          "role": "main",
+          "strategy": "bm25",
+          "candidate_pool_size": 94,
+          "candidate_pool_hash": "be4fbdcbcfb19948",
+          "query_fingerprint": "e5838d8478622be2",
+          "accepted": [
+            "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB"
+          ],
+          "measured_at": "2026-12-04T10:02:09+00:00",
+          "status": "measured",
+          "model": "bm25(k1=1.5,b=0.75)",
+          "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+          "top1_hit": true,
+          "label_rank": 1,
+          "top3": [
+            "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+            "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+            "io.kestra.plugin.mongodb.OutputsSizeWarningTest.aggregateWarnsWhenFetchedRowsPassOneMiB"
+          ],
+          "latency_ms": 42.753,
+          "usage": {},
+          "eligible": true
+        },
+        {
+          "case_id": "kestra-208",
+          "query_id": "kestra-208/json-size",
+          "role": "main",
+          "strategy": "sie",
+          "candidate_pool_size": 94,
+          "candidate_pool_hash": "be4fbdcbcfb19948",
+          "query_fingerprint": "e5838d8478622be2",
+          "accepted": [
+            "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB"
+          ],
+          "measured_at": "2026-12-04T10:02:09+00:00",
+          "status": "not measured",
+          "reason": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+        },
+        {
+          "case_id": "humanize-354",
+          "query_id": "humanize-354/fractional",
+          "role": "development",
+          "strategy": "changed_first",
+          "candidate_pool_size": 82,
+          "candidate_pool_hash": "afbf27948c135f8b",
+          "query_fingerprint": "1a8053c8906a76e5",
+          "accepted": [
+            "tests/test_number.py::test_fractional[2.9999999-3]"
+          ],
+          "measured_at": "2026-12-04T10:02:25+00:00",
+          "status": "measured",
+          "model": "diff-order",
+          "top1": "tests/test_number.py::test_fractional[0-0]",
+          "top1_hit": false,
+          "label_rank": 3,
+          "top3": [
+            "tests/test_number.py::test_fractional[0-0]",
+            "tests/test_number.py::test_fractional[0.0-0]",
+            "tests/test_number.py::test_fractional[2.9999999-3]"
+          ],
+          "latency_ms": 2.45,
+          "usage": {},
+          "eligible": true
+        },
+        {
+          "case_id": "humanize-354",
+          "query_id": "humanize-354/fractional",
+          "role": "development",
+          "strategy": "bm25",
+          "candidate_pool_size": 82,
+          "candidate_pool_hash": "afbf27948c135f8b",
+          "query_fingerprint": "1a8053c8906a76e5",
+          "accepted": [
+            "tests/test_number.py::test_fractional[2.9999999-3]"
+          ],
+          "measured_at": "2026-12-04T10:02:25+00:00",
+          "status": "measured",
+          "model": "bm25(k1=1.5,b=0.75)",
+          "top1": "tests/test_number.py::test_fractional[2.9999999-3]",
+          "top1_hit": true,
+          "label_rank": 1,
+          "top3": [
+            "tests/test_number.py::test_fractional[2.9999999-3]",
+            "tests/test_number.py::test_fractional[0.3333333333333333-1/3]",
+            "tests/test_number.py::test_fractional[1.5-1 1/2]"
+          ],
+          "latency_ms": 33.246,
+          "usage": {},
+          "eligible": true
+        },
+        {
+          "case_id": "humanize-354",
+          "query_id": "humanize-354/fractional",
+          "role": "development",
+          "strategy": "sie",
+          "candidate_pool_size": 82,
+          "candidate_pool_hash": "afbf27948c135f8b",
+          "query_fingerprint": "1a8053c8906a76e5",
+          "accepted": [
+            "tests/test_number.py::test_fractional[2.9999999-3]"
+          ],
+          "measured_at": "2026-12-04T10:02:25+00:00",
+          "status": "not measured",
+          "reason": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+        }
+      ]
+    }
+  ]
+}

@@ -105,8 +105,6 @@ def parse_test_class(source: str, class_name: str) -> JavaTestClass:
     for nested in re.finditer(r"\bclass\s+(" + _IDENT + r")\b[^{;]*\{", masked[class_open + 1:class_close]):
         start = class_open + 1 + nested.end() - 1
         nested_ranges.append((start, _match_brace(masked, start), nested[1]))
-    for nested in nested_ranges:
-        result.notes.append(f"nested class {nested[2]} skipped (nested selectors are not supported yet)")
     i = class_open + 1
     pending_start = None
     while i < class_close:
@@ -138,15 +136,17 @@ def parse_test_class(source: str, class_name: str) -> JavaTestClass:
             pending_start = None
         if masked[i] == "{" and not m:
             # field initialiser blocks or nested class bodies: skip them whole
-            i = _match_brace(masked, i) + 1
+            end = _match_brace(masked, i)
+            nested_here = next((n for s, e, n in nested_ranges if s == i), None)
+            if nested_here and re.search(r"@(?:Test|ParameterizedTest|RepeatedTest)\b", masked[i:end]):
+                result.notes.append(f"tests in nested class {nested_here} skipped (nested selectors are not supported yet)")
+            i = end + 1
             pending_start = None
             continue
         i += 1
     for const in re.finditer(r"static\s+final\s+[\w<>\[\]]+\s+([A-Z][A-Z0-9_]+)\s*=\s*([^;]{1,200});",
                              source[class_open:class_close]):
         result.constants[const[1]] = " ".join(const[2].split())
-    if any(n is None for n in [m.nested_class for m in result.methods]) is False and result.methods:
-        result.notes.append("only nested tests found")
     for m in result.methods:
         if "Disabled" in m.annotations:
             result.notes.append(f"{m.name} is @Disabled and excluded")

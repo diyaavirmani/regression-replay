@@ -1,0 +1,22 @@
+{
+  "_note": "Evaluation inputs. The agent receives only claim, repository profile and revisions. Answers live in labels.json, which product code never reads.",
+  "cases": [
+    {"id": "kestra-231", "pr": "https://github.com/kestra-io/plugin-mongodb/pull/231", "role": "main",
+     "repo": "workspaces/plugin-mongodb", "profile": "profiles/kestra-plugin-mongodb/profile.toml",
+     "baseline": "bd7150a511f624d2f55f0251ababa6f08307cfde", "candidate": "d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff",
+     "queries": [{"id": "kestra-231/null-wrapper", "claim": "examples/cases/kestra-231.claim.toml"},
+                 {"id": "kestra-231/null-sibling", "claim": "examples/cases/kestra-231-sibling.claim.toml"}]},
+    {"id": "kestra-208", "pr": "https://github.com/kestra-io/plugin-mongodb/pull/208#issuecomment-6521679225", "role": "main",
+     "repo": "workspaces/plugin-mongodb", "profile": "profiles/kestra-plugin-mongodb/profile.toml",
+     "baseline": "c2c38c8bb414950f8fbe66ff9954b65590722147", "candidate": "69195f1de8f9113a422bb82990900197ae3acf50",
+     "queries": [{"id": "kestra-208/json-size", "claim": "examples/cases/kestra-208.claim.toml"}]},
+    {"id": "humanize-354", "pr": "https://github.com/python-humanize/humanize/pull/354", "role": "development",
+     "repo": "workspaces/humanize", "profile": "profiles/python-humanize/profile.toml",
+     "baseline": "e1a5c7c9efe9f82edc89a2df8c2b599516a87dcb", "candidate": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+     "queries": [{"id": "humanize-354/fractional", "claim": "examples/cases/humanize-354.claim.toml"}]},
+    {"id": "humanize-479", "pr": "https://github.com/python-humanize/humanize/pull/479", "role": "holdout",
+     "repo": "workspaces/humanize", "profile": "profiles/python-humanize/profile.toml",
+     "baseline": "d16e6352c9785c5ab86de0133222bd22e89b0db2", "candidate": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "queries": [{"id": "humanize-479/far-future", "claim": "examples/cases/humanize-479.claim.toml"}]}
+  ]
+}

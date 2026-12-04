@@ -115,14 +115,14 @@ def run_side(repo: Repo, profile: Profile, plan: ReplayPlan, attempt: AttemptPla
     problems = []
     if test_hash != attempt.test_file_sha256:
         problems.append("test source hash does not match the approved plan")
-    tag = f"{plan.run_id[-8:]}-a{attempt.attempt}-{side[0]}{repeat}-{uuid.uuid4().hex[:4]}"
+    tag = f"{plan.run_id[-6:].lower()}-a{attempt.attempt}-{side[0]}{repeat}-{uuid.uuid4().hex[:4]}"
     network, services, env = "none", [], {}
     try:
         network, services, env = _start_services(docker, profile, attempt, tag)
         spec = adapter.test_spec(profile, attempt, network, env)
         policy.launched()
         result = docker.run(spec, workdir / "work", out)
-    except (SandboxError, ReplayBlocked) as exc:
+    except (SandboxError, ReplayBlocked, ValueError, OSError) as exc:
         now = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())
         return SideRun(**record, started_at=now, finished_at=now, duration_s=0, exit_code=None, timed_out=False,
                        problems=problems + [f"infrastructure: {exc}"], status="invalid")

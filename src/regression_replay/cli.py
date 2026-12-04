@@ -192,6 +192,57 @@ def cmd_report(args) -> int:
     return 0
 
 
+EXPORT_FILES = ("plan.json", "pool.json", "rankings.json", "claim.json", "events.jsonl", "audit.jsonl",
+                "approvals.json", "blocked.json", "NOTE.txt", "SUPERSEDED.txt")
+
+
+def export_run(run_dir: Path, dest_root: Path) -> Path:
+    """Copy a run's evidence without local paths, raw workspaces or full logs."""
+    run_dir = run_dir.resolve()
+    dest = dest_root.resolve() / run_dir.name
+    home = str(Path.home())
+
+    def clean(text: str) -> str:
+        text = text.replace(str(run_dir), ".").replace(str(run_dir.parent), "..")
+        return text.replace(home, "~")
+
+    def copy(src: Path, rel: str, tail: int | None = None) -> None:
+        target = dest / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        text = src.read_text(errors="replace")
+        if tail:
+            text = "\n".join(text.splitlines()[-tail:]) + "\n"
+        target.write_text(clean(text))
+
+    for name in EXPORT_FILES:
+        if (run_dir / name).exists():
+            copy(run_dir / name, name)
+    for path in sorted(run_dir.rglob("*")):
+        rel = path.relative_to(run_dir).as_posix()
+        if not path.is_file() or "workspace" in rel.split("/"):
+            continue
+        if path.name in ("attempt.json", "side.json") or path.name.startswith("TEST-") or path.name in ("junit.xml", "origin.json", "install.log"):
+            copy(path, rel)
+        elif path.name in ("stdout.txt", "stderr.txt") and rel.startswith("attempt-"):
+            copy(path, rel.replace(".txt", ".tail.txt"), tail=60)
+    from .report import write_reports
+    write_reports(dest)
+    return dest
+
+
+def cmd_export(args) -> int:
+    dest = export_run(Path(args.run), Path(args.dest))
+    print(dest)
+    return 0
+
+
+def cmd_history(args) -> int:
+    from .history import list_runs
+    for row in list_runs(_runs_dir(args.runs_dir)):
+        print(f"{row['updated_at'] or '':24} {row['verdict'] or row['state']:18} {row['run_id']}  {row['selected'] or ''}")
+    return 0
+
+
 def cmd_demo_blocked(args) -> int:
     """Ask the policy for a shared-branch push. It is denied before any worker exists."""
     from .agent import new_run_id
@@ -262,6 +313,13 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("report")
     p.add_argument("run")
     p.set_defaults(func=cmd_report)
+    p = sub.add_parser("history")
+    p.add_argument("--runs-dir")
+    p.set_defaults(func=cmd_history)
+    p = sub.add_parser("export")
+    p.add_argument("run")
+    p.add_argument("--dest", default="evidence")
+    p.set_defaults(func=cmd_export)
     p = sub.add_parser("demo-blocked")
     p.add_argument("--runs-dir")
     p.set_defaults(func=cmd_demo_blocked)

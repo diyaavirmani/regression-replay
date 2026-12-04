@@ -105,11 +105,17 @@ def discover(repo: Repo, profile: Profile, base: str, head: str, docker: Docker 
 
 
 def missing_condition(claim: Claim, tried_text: str, pool: CandidatePool, limit: int = 8) -> list[str]:
-    """Claim terms the failed candidate does not mention, most specific first (rare in the pool)."""
+    """Claim terms the failed candidate does not mention, most specific first (rare in the pool).
+
+    Terms come from the claim's own symptom, input, expected behaviour and observable, not from the
+    issue title, which may summarise several symptoms at once.
+    """
     tried = set(words(tried_text))
     pool_docs = [set(words(c.rank_text())) for c in pool.candidates]
     terms, seen = [], set()
-    for term in words(claim.query_text()):
+    specific = "\n".join(x for x in [claim.reported_symptom, claim.triggering_input or "", claim.expected_behavior,
+                                     claim.observable_assertion] if x)
+    for term in words(specific):
         if term in tried or term in seen or len(term) < 3 and not term.isdigit():
             continue
         seen.add(term)

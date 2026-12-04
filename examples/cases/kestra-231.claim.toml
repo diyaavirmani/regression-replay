@@ -16,3 +16,7 @@ out_of_scope = [
 
 [expected_failure]
 observable = "missing_exception"
+# Claim v2 (2026-12-04): the failing assertion must concern a wrapper the issue reports as accepted.
+# Added after a control run showed that the missing-exception observable alone cannot tell this
+# symptom from the separate null-sibling symptom of the same issue. Terms are quoted from the issue.
+assertion_terms = ["$date", "$numberLong"]
