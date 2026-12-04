@@ -1,0 +1,215 @@
+{
+  "attempt": {
+    "attempt": 1,
+    "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+    "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+    "classname": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+    "name": "findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+    "test_file": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+    "test_file_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+    "overlays": [
+      {
+        "path": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+        "kind": "test",
+        "applies_to": "baseline",
+        "sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+        "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+        "diff": "--- baseline/src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java\n+++ overlay/src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java\n@@ -2,4 +2,5 @@\n \n import java.util.ArrayList;\n+import java.util.Date;\n import java.util.List;\n import java.util.Locale;\n@@ -8,8 +9,7 @@\n \n import org.bson.Document;\n+import org.bson.types.ObjectId;\n import org.junit.jupiter.api.BeforeAll;\n import org.junit.jupiter.api.Test;\n-\n-import com.mongodb.client.MongoClient;\n \n import io.kestra.core.models.property.Property;\n@@ -33,18 +33,48 @@\n \n class OutputsSizeWarningTest extends MongoDbContainer {\n-    private static final String DATABASE = \"ut_\" + IdUtils.create().toLowerCase(Locale.ROOT);\n+    private static final String DATABASE = \"ut_%s\".formatted(IdUtils.create().toLowerCase(Locale.ROOT));\n     private static final String COLLECTION = \"big\";\n+    private static final String TYPED_COLLECTION = \"typed\";\n \n-    // 1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it\n+    // 1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it.\n+    // 7,000 documents with ObjectIds and dates: about 850 KB as BSON but 1.3 MB as the JSON the queue measures.\n     @BeforeAll\n     void seed() {\n-        try (MongoClient client = getMongoClient()) {\n+        try (var client = getMongoClient()) {\n             var payload = \"x\".repeat(1000);\n             var documents = new ArrayList<Document>();\n-            for (int i = 0; i < 1100; i++) {\n+            for (var i = 0; i < 1100; i++) {\n                 documents.add(new Document(\"_id\", i).append(\"payload\", payload));\n             }\n             client.getDatabase(DATABASE).getCollection(COLLECTION).insertMany(documents);\n+\n+            var typed = new ArrayList<Document>();\n+            for (var i = 0; i < 7000; i++) {\n+                typed.add(\n+                    new Document(\"_id\", new ObjectId())\n+                        .append(\"userId\", new ObjectId())\n+                        .append(\"createdAt\", new Date(1_700_000_000_000L))\n+                        .append(\"updatedAt\", new Date(1_700_000_100_000L))\n+                        .append(\"amount\", 1234.5678)\n+                        .append(\"status\", \"ok\")\n+                        .append(\"count\", 42)\n+                );\n+            }\n+            client.getDatabase(DATABASE).getCollection(TYPED_COLLECTION).insertMany(typed);\n         }\n+    }\n+\n+    @Test\n+    void findWarnsWhenTheJsonOfTheRowsPassesOneMiB() throws Exception {\n+        var runContext = runContextFactory.of(Map.of());\n+        var find = find().collection(Property.ofValue(TYPED_COLLECTION)).build();\n+\n+        var warnings = warnings(runContext, () ->\n+        {\n+            assertThat(find.run(runContext).getRows(), hasSize(7000));\n+            return null;\n+        });\n+\n+        assertThat(warnings, contains(allOf(containsString(\"7000 rows\"), containsString(\"store: true\"))));\n     }\n \n@@ -88,5 +118,5 @@\n     void triggerWarnsWhenItsRowsPassOneMiB() throws Exception {\n         var trigger = Trigger.builder()\n-            .id(\"watch_\" + IdUtils.create())\n+            .id(\"watch_%s\".formatted(IdUtils.create()))\n             .type(Trigger.class.getName())\n             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())\n@@ -103,4 +133,6 @@\n     private Find.FindBuilder<?, ?> find() {\n         return Find.builder()\n+            .id(IdUtils.create())\n+            .type(Find.class.getName())\n             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())\n             .database(Property.ofValue(DATABASE))\n@@ -110,4 +142,6 @@\n     private Aggregate.AggregateBuilder<?, ?> aggregate() {\n         return Aggregate.builder()\n+            .id(IdUtils.create())\n+            .type(Aggregate.class.getName())\n             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())\n             .database(Property.ofValue(DATABASE))\n"
+      },
+      {
+        "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbContainer.java",
+        "kind": "service",
+        "applies_to": "both",
+        "sha256": "113658adfda138a8a8d3e9be8a5e45059ac2a78def68c90de5eb328b21ab1bf4",
+        "reason": "Use the runner-provided mongo:9.0 replica set instead of starting one through the Docker API; repository code gets no Docker access.",
+        "diff": ""
+      }
+    ],
+    "services": [
+      "mongodb"
+    ],
+    "selected_by": "reviewer",
+    "selection_reason": "supplied by the reviewer",
+    "guided": true
+  },
+  "decision": {
+    "verdict": "NOT_DEMONSTRATED",
+    "reasons": [
+      "the test passed on both revisions, so it cannot detect the reported bug"
+    ],
+    "proves": [],
+    "does_not_prove": [
+      "Find logs one warning naming store: true when rows with ObjectIds and dates pass 1 MiB as JSON, and returns all of those rows",
+      "that an oversized task now completes on a Kestra server: the queue can still reject a result above its limit, and only the plugin warning and returned rows are exercised",
+      "Aggregate and Trigger, unless the selected test exercises them",
+      "documents of other shapes or sizes than the selected fixture"
+    ],
+    "next_action": "try one distinct candidate that covers the missing condition"
+  },
+  "runs": [
+    {
+      "side": "baseline",
+      "repeat": 1,
+      "revision": "c2c38c8bb414950f8fbe66ff9954b65590722147",
+      "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+      "test_file": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+      "test_file_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+      "overlay_digest": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+      "started_at": "2026-12-04T09:59:54.607+00:00",
+      "finished_at": "2026-12-04T10:02:00.877+00:00",
+      "duration_s": 126.265,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "eclipse-temurin@sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0",
+      "xml_files": [
+        {
+          "name": "TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml",
+          "sha256": "fbdd9466bb766d7ad1f543d19a8272b744c175a4a8f4b8bb0095f6a50d5c6b90"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+          "name": "findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+          "status": "passed",
+          "duration_s": 0.655,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null
+        }
+      ],
+      "imported_module": null,
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "../artifacts/runs/kestra-208-guided-20261204T095727Z-efef6a/attempt-1/baseline-1"
+    },
+    {
+      "side": "candidate",
+      "repeat": 1,
+      "revision": "69195f1de8f9113a422bb82990900197ae3acf50",
+      "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+      "test_file": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+      "test_file_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+      "overlay_digest": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+      "started_at": "2026-12-04T10:02:10.067+00:00",
+      "finished_at": "2026-12-04T10:03:16.998+00:00",
+      "duration_s": 66.93,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "eclipse-temurin@sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0",
+      "xml_files": [
+        {
+          "name": "TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml",
+          "sha256": "3cf463d6c34f9949eb762b47c2b49460bd1fa61117037cffea8abec1de2dacd7"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+          "name": "findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+          "status": "passed",
+          "duration_s": 0.417,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null
+        }
+      ],
+      "imported_module": null,
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "../artifacts/runs/kestra-208-guided-20261204T095727Z-efef6a/attempt-1/candidate-1"
+    },
+    {
+      "side": "baseline",
+      "repeat": 2,
+      "revision": "c2c38c8bb414950f8fbe66ff9954b65590722147",
+      "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+      "test_file": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+      "test_file_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+      "overlay_digest": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+      "started_at": "2026-12-04T10:03:25.949+00:00",
+      "finished_at": "2026-12-04T10:04:53.299+00:00",
+      "duration_s": 87.298,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "eclipse-temurin@sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0",
+      "xml_files": [
+        {
+          "name": "TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml",
+          "sha256": "f21f9caf2a822f65fe47e779d42f692f53f8e30bbbde1096bb2078cbccf77bd0"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+          "name": "findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+          "status": "passed",
+          "duration_s": 0.93,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null
+        }
+      ],
+      "imported_module": null,
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "../artifacts/runs/kestra-208-guided-20261204T095727Z-efef6a/attempt-1/baseline-2"
+    },
+    {
+      "side": "candidate",
+      "repeat": 2,
+      "revision": "69195f1de8f9113a422bb82990900197ae3acf50",
+      "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+      "test_file": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+      "test_file_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+      "overlay_digest": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+      "started_at": "2026-12-04T10:05:05.286+00:00",
+      "finished_at": "2026-12-04T10:06:15.713+00:00",
+      "duration_s": 70.424,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "eclipse-temurin@sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0",
+      "xml_files": [
+        {
+          "name": "TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml",
+          "sha256": "6800125255438ea69e0d9fa528e45543372a10844fcf9108c4e926dbba249da0"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+          "name": "findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+          "status": "passed",
+          "duration_s": 0.471,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null
+        }
+      ],
+      "imported_module": null,
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "../artifacts/runs/kestra-208-guided-20261204T095727Z-efef6a/attempt-1/candidate-2"
+    }
+  ]
+}

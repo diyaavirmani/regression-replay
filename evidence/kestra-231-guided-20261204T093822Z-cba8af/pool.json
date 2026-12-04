@@ -1,0 +1,2749 @@
+{
+  "repository": "kestra-io/plugin-mongodb",
+  "baseline": "bd7150a511f624d2f55f0251ababa6f08307cfde",
+  "candidate": "d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff",
+  "candidates": [
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBsonTypesWhenFieldsAreExtendedJsonWrappers",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBsonTypesWhenFieldsAreExtendedJsonWrappers",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeBsonTypesWhenFieldsAreExtendedJsonWrappers",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"createdAt\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(encoded.getDateTime(\"createdAt\").getValue(), is(1704067200000L))",
+        "assertThat(encoded.get(\"amount\").getBsonType(), is(BsonType.DECIMAL128))",
+        "assertThat(encoded.getDecimal128(\"amount\").getValue().bigDecimalValue(), is(new BigDecimal(\"12.34\")))",
+        "assertThat(encoded.get(\"externalId\").getBsonType(), is(BsonType.OBJECT_ID))",
+        "assertThat(encoded.getObjectId(\"externalId\").getValue().toHexString(), is(\"60930c39a982931c20ef6cd6\"))",
+        "assertThat(encoded.get(\"count\").getBsonType(), is(BsonType.INT64))",
+        "assertThat(nested.get(\"name\").getBsonType(), is(BsonType.STRING))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepOrdinaryAndNativeValuesWhenNotExtendedJson",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepOrdinaryAndNativeValuesWhenNotExtendedJson",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldKeepOrdinaryAndNativeValuesWhenNotExtendedJson",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"address\").getBsonType(), is(BsonType.DOCUMENT))",
+        "assertThat(encoded.getDocument(\"address\").get(\"createdAt\").getBsonType(), is(BsonType.STRING))",
+        "assertThat(encoded.get(\"tags\").getBsonType(), is(BsonType.ARRAY))",
+        "assertThat(encoded.getArray(\"tags\").get(1).getBsonType(), is(BsonType.DOCUMENT))",
+        "assertThat(encoded.getDocument(\"empty\").isEmpty(), is(true))",
+        "assertThat(encoded.getDocument(\"unknownOperator\").get(\"$foo\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(encoded.getDocument(\"dollarNotFirst\").get(\"$date\").getBsonType(), is(BsonType.STRING))",
+        "assertThat(encoded.get(\"price\").getBsonType(), is(BsonType.DECIMAL128))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOtherExtendedJsonWrappers",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOtherExtendedJsonWrappers",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeOtherExtendedJsonWrappers",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"payload\").getBsonType(), is(BsonType.BINARY))",
+        "assertThat(encoded.getBinary(\"payload\").getData(), is(new byte[] { 1, 2, 3 }))",
+        "assertThat(encoded.getInt32(\"small\").getValue(), is(7))",
+        "assertThat(encoded.getDouble(\"ratio\").getValue(), is(1.5))",
+        "assertThat(encoded.getTimestamp(\"ts\").getTime(), is(1700000000))",
+        "assertThat(encoded.getTimestamp(\"ts\").getInc(), is(1))",
+        "assertThat(encoded.getRegularExpression(\"pattern\").getPattern(), is(\"^a\"))",
+        "assertThat(encoded.getRegularExpression(\"pattern\").getOptions(), is(\"i\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepBinarySubtypeWhenMappedDocumentIsReloaded",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepBinarySubtypeWhenMappedDocumentIsReloaded",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldKeepBinarySubtypeWhenMappedDocumentIsReloaded",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(mapped.get(\"generic\"), is(new byte[] { 1, 2, 3 }))",
+        "assertThat(field, encoded.get(field), is(original.get(field)))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepDbRefAsDocument",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepDbRefAsDocument",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldKeepDbRefAsDocument",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(owner.getString(\"$ref\").getValue(), is(\"users\"))",
+        "assertThat(owner.getObjectId(\"$id\").getValue().toHexString(), is(\"60930c39a982931c20ef6cd6\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldAcceptOidWrapperAsIdKey",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldAcceptOidWrapperAsIdKey",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldAcceptOidWrapperAsIdKey",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.getObjectId(\"_id\").getValue().toHexString(), is(\"60930c39a982931c20ef6cd6\"))",
+        "assertThat(encoded.containsKey(\"id\"), is(false))",
+        "assertThat(encoded.getString(\"name\").getValue(), is(\"john\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldAcceptCustomStringAsIdKey",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldAcceptCustomStringAsIdKey",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldAcceptCustomStringAsIdKey",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"_id\").getBsonType(), is(BsonType.STRING))",
+        "assertThat(encoded.getString(\"_id\").getValue(), is(\"order-12345\"))",
+        "assertThat(encoded.containsKey(\"customId\"), is(false))",
+        "assertThat(encoded.getString(\"name\").getValue(), is(\"john\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldAcceptNumericAsIdKey",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldAcceptNumericAsIdKey",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldAcceptNumericAsIdKey",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"_id\").getBsonType(), is(BsonType.INT32))",
+        "assertThat(encoded.getInt32(\"_id\").getValue(), is(987654))",
+        "assertThat(encoded.containsKey(\"numId\"), is(false))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldGenerateIdWhenIdKeyFieldIsNull",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldGenerateIdWhenIdKeyFieldIsNull",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldGenerateIdWhenIdKeyFieldIsNull",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"_id\").getBsonType(), is(BsonType.OBJECT_ID))",
+        "assertThat(encoded.containsKey(\"customId\"), is(false))",
+        "assertThat(encoded.getString(\"name\").getValue(), is(\"john\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldGenerateIdWhenExplicitUnderscoreIdIsNullWithoutIdKey",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldGenerateIdWhenExplicitUnderscoreIdIsNullWithoutIdKey",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldGenerateIdWhenExplicitUnderscoreIdIsNullWithoutIdKey",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"_id\").getBsonType(), is(BsonType.OBJECT_ID))",
+        "assertThat(encoded.getString(\"name\").getValue(), is(\"john\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldGenerateIdWhenIdKeyFieldIsMissing",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldGenerateIdWhenIdKeyFieldIsMissing",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldGenerateIdWhenIdKeyFieldIsMissing",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"_id\").getBsonType(), is(BsonType.OBJECT_ID))",
+        "assertThat(encoded.getString(\"name\").getValue(), is(\"john\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRetainCustomIdWhenIdKeyIsUnderscoreId",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRetainCustomIdWhenIdKeyIsUnderscoreId",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldRetainCustomIdWhenIdKeyIsUnderscoreId",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"_id\").getBsonType(), is(BsonType.STRING))",
+        "assertThat(encoded.getString(\"_id\").getValue(), is(\"custom-key\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(IllegalArgumentException.class, () -> encode(Map.of(\"createdAt\", Map.of(\"$date\", \"not-a-date\"))))",
+        "assertThat(e.getMessage(), containsString(\"Record 1, field 'createdAt'\"))",
+        "assertThat(e.getMessage(), containsString(\"$date\"))",
+        "assertThat(e.getCause(), instanceOf(JsonParseException.class))",
+        "assertThrows( IllegalArgumentException.class, () -> encode( Load.builder().build(), List.of( Map.of(\"name\", \"valid\"), Map.of(\"nested\", Map.of(\"ids\", List.of(Map.of(\"$oid\", \"not-an-object-id\")))) ) ) )",
+        "assertThat(nested.getMessage(), containsString(\"Record 2, field 'nested.ids[0]'\"))",
+        "assertThat(nested.getMessage(), containsString(\"$oid\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\"_id\\\": 1, \\\"name\\\": \\\"valid\\\"}\", \"{\\\"_id\\\": 2, \\\"value\\\": {\\\"\" + wrapper + \"\\\": null}}\"), wrapper )",
+        "assertThat(wrapper, e.getMessage(), containsString(\"Record 2, field 'value': value looks like an Extended JSON \" + wrapper + \" wrapper\"))",
+        "assertThat(wrapper, e.getCause(), instanceOf(JsonParseException.class))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [
+        "assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\"_id\\\": 2, \\\"o\\\": {\\\"$oid\\\": \\\"64b7f0a1c2d3e4f5a6b7c8d9\\\", \\\"x\\\": \" + sibling + \"}}\"), sibling )",
+        "assertThat(sibling, e.getMessage(), containsString(\"Record 1, field 'o': value looks like an Extended JSON $oid wrapper\"))",
+        "assertThat(sibling, e.getCause(), instanceOf(JsonParseException.class))",
+        "assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\"nested\\\": {\\\"at\\\": {\\\"$date\\\": {\\\"$numberLong\\\": \\\"1704067200000\\\", \\\"x\\\": null}}}}\") )",
+        "assertThat(nested.getMessage(), containsString(\"Record 1, field 'nested.at': value looks like an Extended JSON $date wrapper\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 2,
+      "assertions": [
+        "assertThat(encoded.getDocument(\"t\").get(\"$type\").getBsonType(), is(BsonType.NULL))",
+        "assertThat(encoded.getDocument(\"r\").getString(\"$regex\").getValue(), is(\"^a\"))",
+        "assertThat(encoded.getDocument(\"r\").get(\"$options\").getBsonType(), is(BsonType.NULL))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeAsUtcBsonDate",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeAsUtcBsonDate",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeOffsetDateTimeAsUtcBsonDate",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"createdAt\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(encoded.getDateTime(\"createdAt\").getValue(), is(1704096000000L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeNegativeOffsetDateTimeAsUtcBsonDate",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeNegativeOffsetDateTimeAsUtcBsonDate",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeNegativeOffsetDateTimeAsUtcBsonDate",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"createdAt\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(encoded.getDateTime(\"createdAt\").getValue(), is(1704121200000L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeZonedDateTimeAsUtcBsonDate",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeZonedDateTimeAsUtcBsonDate",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeZonedDateTimeAsUtcBsonDate",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"createdAt\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(encoded.getDateTime(\"createdAt\").getValue(), is(1704099600000L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeEquivalentInstantsAsIdenticalBsonDates",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeEquivalentInstantsAsIdenticalBsonDates",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeEquivalentInstantsAsIdenticalBsonDates",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(encoded.get(\"offset\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(encoded.get(\"zoned\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(encoded.getDateTime(\"offset\").getValue(), is(1704096000000L))",
+        "assertThat(encoded.getDateTime(\"zoned\").getValue(), is(1704096000000L))",
+        "assertThat(encoded.getDateTime(\"offset\"), is(encoded.getDateTime(\"zoned\")))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeSmallPositiveBigIntegerAsDecimal128",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeSmallPositiveBigIntegerAsDecimal128",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeSmallPositiveBigIntegerAsDecimal128",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertDecimal128(encoded.get(\"amount\"), SMALL_POSITIVE_INTEGER)"
+      ],
+      "context": "SMALL_POSITIVE_INTEGER=BigInteger.valueOf(Long.MAX_VALUE).add(BigInteger.ONE)",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeNegativeBigIntegerAsDecimal128",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeNegativeBigIntegerAsDecimal128",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeNegativeBigIntegerAsDecimal128",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertDecimal128(encoded.get(\"amount\"), NEGATIVE_INTEGER)"
+      ],
+      "context": "NEGATIVE_INTEGER=BigInteger.valueOf(Long.MIN_VALUE).subtract(BigInteger.ONE)",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeThirtyFourDigitBigIntegerAsDecimal128",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeThirtyFourDigitBigIntegerAsDecimal128",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeThirtyFourDigitBigIntegerAsDecimal128",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertDecimal128(encoded.get(\"amount\"), THIRTY_FOUR_DIGIT_INTEGER)"
+      ],
+      "context": "THIRTY_FOUR_DIGIT_INTEGER=new BigInteger(\"1234567890123456789012345678901234\")",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerWithRemovableTrailingZerosAsDecimal128",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerWithRemovableTrailingZerosAsDecimal128",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeBigIntegerWithRemovableTrailingZerosAsDecimal128",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertDecimal128(encoded.get(\"amount\"), INTEGER_WITH_REMOVABLE_TRAILING_ZEROS)"
+      ],
+      "context": "INTEGER_WITH_REMOVABLE_TRAILING_ZEROS=new BigInteger(\"12345678901234567890123456789012340000\")",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerAtMaximumAdjustedExponentAsDecimal128",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerAtMaximumAdjustedExponentAsDecimal128",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeBigIntegerAtMaximumAdjustedExponentAsDecimal128",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertDecimal128(encoded.get(\"amount\"), MAX_ADJUSTED_EXPONENT_INTEGER)"
+      ],
+      "context": "MAX_ADJUSTED_EXPONENT_INTEGER=BigInteger.TEN.pow(6144)",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeMaximumFiniteDecimal128IntegerInBothSigns",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeMaximumFiniteDecimal128IntegerInBothSigns",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeMaximumFiniteDecimal128IntegerInBothSigns",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertDecimal128(encoded.get(\"positive\"), MAX_FINITE_DECIMAL128_INTEGER)",
+        "assertDecimal128(encoded.get(\"negative\"), MAX_FINITE_DECIMAL128_INTEGER.negate())"
+      ],
+      "context": "MAX_FINITE_DECIMAL128_INTEGER=BigInteger.TEN.pow(34).subtract(BigInteger.ONE).multiply(BigInteger.TEN.pow(6111))",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectBigIntegerRequiringPrecisionLossWithRecordAndField",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectBigIntegerRequiringPrecisionLossWithRecordAndField",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldRejectBigIntegerRequiringPrecisionLossWithRecordAndField",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(IllegalArgumentException.class, () -> encode(Map.of(\"amount\", INTEGER_REQUIRING_ROUNDING)))",
+        "assertThat(e.getMessage(), containsString(\"Record 1, field 'amount'\"))",
+        "assertThat(e.getMessage(), containsString(\"MongoDB's Decimal128 driver rejected the exact representation\"))",
+        "assertThat(e.getMessage(), containsString(\"store it as a string to keep every digit\"))",
+        "assertThat(e.getCause(), instanceOf(NumberFormatException.class))"
+      ],
+      "context": "INTEGER_REQUIRING_ROUNDING=new BigInteger(\"12345678901234567890123456789012345\")",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectIntegerBeyondMaximumFiniteDecimal128InBothSigns",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectIntegerBeyondMaximumFiniteDecimal128InBothSigns",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldRejectIntegerBeyondMaximumFiniteDecimal128InBothSigns",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(IllegalArgumentException.class, () -> encode(Map.of(\"amount\", value)))",
+        "assertThat(e.getMessage(), containsString(\"Record 1, field 'amount'\"))",
+        "assertThat(e.getMessage(), containsString(\"value exceeds Decimal128's maximum finite integer magnitude\"))",
+        "assertThat(e.getMessage(), containsString(\"store it as a string to keep every digit\"))"
+      ],
+      "context": "MAX_FINITE_DECIMAL128_INTEGER=BigInteger.TEN.pow(34).subtract(BigInteger.ONE).multiply(BigInteger.TEN.pow(6111))",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectBigIntegerOutsideDecimal128RangeWithRecordAndField",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectBigIntegerOutsideDecimal128RangeWithRecordAndField",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldRejectBigIntegerOutsideDecimal128RangeWithRecordAndField",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(IllegalArgumentException.class, () -> encode(Map.of(\"amount\", INTEGER_OUTSIDE_DECIMAL128_RANGE)))",
+        "assertThat(e.getMessage(), containsString(\"Record 1, field 'amount'\"))",
+        "assertThat(e.getMessage(), containsString(\"value exceeds Decimal128's maximum finite integer magnitude\"))",
+        "assertThat(e.getMessage(), containsString(\"store it as a string to keep every digit\"))"
+      ],
+      "context": "INTEGER_OUTSIDE_DECIMAL128_RANGE=BigInteger.TEN.pow(6145)",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeInsideNestedMap",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeInsideNestedMap",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeOffsetDateTimeInsideNestedMap",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(nested.get(\"createdAt\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(nested.getDateTime(\"createdAt\").getValue(), is(1704096000000L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeInsideNestedList",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeInsideNestedList",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeOffsetDateTimeInsideNestedList",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(nested.get(0).getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(nested.get(0).asDateTime().getValue(), is(1704096000000L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeInsideListOfNestedMaps",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeInsideListOfNestedMaps",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeOffsetDateTimeInsideListOfNestedMaps",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(nested.get(\"createdAt\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(nested.getDateTime(\"createdAt\").getValue(), is(1704096000000L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerInsideNestedMap",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerInsideNestedMap",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeBigIntegerInsideNestedMap",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertDecimal128(encoded.getDocument(\"nested\").get(\"amount\"), NESTED_BIG_INTEGER)"
+      ],
+      "context": "NESTED_BIG_INTEGER=new BigInteger(\"98765432101234567890\")",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerInsideNestedList",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerInsideNestedList",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeBigIntegerInsideNestedList",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertDecimal128(encoded.getArray(\"nested\").get(0), NESTED_BIG_INTEGER)"
+      ],
+      "context": "NESTED_BIG_INTEGER=new BigInteger(\"98765432101234567890\")",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerInsideListOfNestedMaps",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerInsideListOfNestedMaps",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldEncodeBigIntegerInsideListOfNestedMaps",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertDecimal128(encoded.getArray(\"nested\").get(0).asDocument().get(\"amount\"), NESTED_BIG_INTEGER)"
+      ],
+      "context": "NESTED_BIG_INTEGER=new BigInteger(\"98765432101234567890\")",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectInvalidBigIntegerInSecondRecordWithNestedFieldPath",
+      "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectInvalidBigIntegerInSecondRecordWithNestedFieldPath",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldRejectInvalidBigIntegerInSecondRecordWithNestedFieldPath",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows( IllegalArgumentException.class, () -> encode( Load.builder().build(), List.of( Map.of(\"name\", \"valid\"), Map.of(\"nested\", Map.of(\"items\", List.of(INTEGER_REQUIRING_ROUNDING))) ) ) )",
+        "assertThat(e.getMessage(), containsString(\"Record 2, field 'nested.items[0]'\"))",
+        "assertThat(e.getMessage(), containsString(\"MongoDB's Decimal128 driver rejected the exact representation\"))",
+        "assertThat(e.getMessage(), containsString(\"store it as a string to keep every digit\"))",
+        "assertThat(e.getCause(), instanceOf(NumberFormatException.class))"
+      ],
+      "context": "INTEGER_REQUIRING_ROUNDING=new BigInteger(\"12345678901234567890123456789012345\")",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInData",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInData",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "doesNotEvaluateExpressionsFoundInData",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(1L))"
+      ],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInDataWithExpressionPipeline",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInDataWithExpressionPipeline",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "doesNotEvaluateExpressionsFoundInDataWithExpressionPipeline",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(1L))"
+      ],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testSimpleAggregation",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testSimpleAggregation",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testSimpleAggregation",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(3L))",
+        "assertThat(output.getRows(), hasSize(3))",
+        "assertThat(result.get(\"_id\"), is(\"Fiction\"))",
+        "assertThat(result.get(\"totalBooks\"), is(2))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testGroupByAuthor",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testGroupByAuthor",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testGroupByAuthor",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(3L))",
+        "assertThat(output.getRows(), hasSize(3))",
+        "assertThat(topAuthor.get(\"bookCount\"), is(2))",
+        "assertThat(topAuthor.get(\"titles\"), instanceOf(List.class))",
+        "assertThat(((List<?>) topAuthor.get(\"titles\")).size(), is(2))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testProjection",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testProjection",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testProjection",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(5L))",
+        "assertThat(output.getRows(), hasSize(5))",
+        "assertThat(firstBook.get(\"_id\"), is(1))",
+        "assertThat(firstBook.get(\"title\"), is(\"Book One\"))",
+        "assertThat(firstBook.get(\"inStock\"), is(true))",
+        "assertThat( ((Number) firstBook.get(\"discountedPrice\")).doubleValue(), closeTo(23.391, 0.001) )"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithStore",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testWithStore",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testWithStore",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getUri(), is(notNullValue()))",
+        "assertThat(output.getRows(), is(nullValue()))",
+        "assertThat(output.getSize(), is(2L))",
+        "assertThat(storedRows.size(), is(2))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testComplexPipeline",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testComplexPipeline",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testComplexPipeline",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getRows(), is(notNullValue()))",
+        "assertThat(output.getSize(), greaterThan(0L))",
+        "assertThat(topCategory.get(\"_id\"), is(notNullValue()))",
+        "assertThat(topCategory.get(\"totalInventoryValue\"), is(notNullValue()))",
+        "assertThat(topCategory.get(\"products\"), instanceOf(List.class))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testEmptyPipeline",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testEmptyPipeline",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testEmptyPipeline",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(5L))",
+        "assertThat(output.getRows(), hasSize(5))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithLookup",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testWithLookup",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testWithLookup",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(3L))",
+        "assertThat(mostOrdered.get(\"title\"), is(\"Book One\"))",
+        "assertThat(mostOrdered.get(\"orderCount\"), is(2))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.fetchOneReturnsASingleRow",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.fetchOneReturnsASingleRow",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "fetchOneReturnsASingleRow",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(1L))",
+        "assertThat(output.getRows(), is(nullValue()))",
+        "assertThat(output.getRow(), instanceOf(Map.class))",
+        "assertThat(((Map<String, Object>) output.getRow()).get(\"_id\"), is(1))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.extendedJsonObjectIdsWrapObjectIds",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.extendedJsonObjectIdsWrapObjectIds",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "extendedJsonObjectIdsWrapObjectIds",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(1L))",
+        "assertThat(((Map<String, Object>) output.getRows().getFirst()).get(\"_id\"), is(Map.of(\"$oid\", id.toHexString())))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.noneReturnsOnlyTheSize",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.noneReturnsOnlyTheSize",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "noneReturnsOnlyTheSize",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(4L))",
+        "assertThat(output.getRows(), is(nullValue()))",
+        "assertThat(output.getRow(), is(nullValue()))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "allowDiskUseFalseIsSentToTheServer",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(\"allowDiskUse was sent as\", sentAllowDiskUse(false), is(false))"
+      ],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseTrueIsSentToTheServer",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.allowDiskUseTrueIsSentToTheServer",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "allowDiskUseTrueIsSentToTheServer",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(\"allowDiskUse was sent as\", sentAllowDiskUse(true), is(true))"
+      ],
+      "context": "try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithMaxTimeMs",
+      "selector": "io.kestra.plugin.mongodb.AggregateTest.testWithMaxTimeMs",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java",
+      "container": "io.kestra.plugin.mongodb.AggregateTest",
+      "name": "testWithMaxTimeMs",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(4L))",
+        "assertThat(output.getRows(), hasSize(4))"
+      ],
+      "context": "DATABASE_NAME=\"test_db\" COLLECTION_NAME=\"test_collection\" try (MongoClient client = MongoClients.create(connectionUri)) { MongoDatabase database = client.getDatabase(DATABASE_NAME); MongoCollection<Document> collection = database.getCollection(COLLECTION_NAME); collection.drop(); collection.insertMany( Arrays.asList( new Document(\"_id\", 1) .append(\"title\",",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "da6d7da4e312f20a7da4dce7117cf2857d6c929c404ab5996ce1e99dca2354f2"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.findReturnsTheSameValuesOnEveryPath",
+      "selector": "io.kestra.plugin.mongodb.BsonTypesTest.findReturnsTheSameValuesOnEveryPath",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/BsonTypesTest.java",
+      "container": "io.kestra.plugin.mongodb.BsonTypesTest",
+      "name": "findReturnsTheSameValuesOnEveryPath",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertRow(\"Find rows\", fetched.getRows().getFirst())",
+        "assertRow(\"Find outputs\", ((List<?>) fetched.toMap().get(\"rows\")).getFirst())",
+        "assertRow(\"Find store\", stored(runContext, find(runContext, true).getUri()))"
+      ],
+      "context": "this.database = \"bson_types_\" + IdUtils.create().toLowerCase(Locale.ROOT); try (MongoClient client = getMongoClient()) { client.getDatabase(this.database).getCollection(COLLECTION, BsonDocument.class).insertOne( new BsonDocument(\"_id\", new BsonInt32(1)) .append(\"timestamp\", new BsonTimestamp(1_700_0",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "3b39294fd1a820f7c35258ee74aae145c1db1769b6e02a92d09d02b1ad8b46b3"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.aggregateReturnsTheSameValuesOnEveryPath",
+      "selector": "io.kestra.plugin.mongodb.BsonTypesTest.aggregateReturnsTheSameValuesOnEveryPath",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/BsonTypesTest.java",
+      "container": "io.kestra.plugin.mongodb.BsonTypesTest",
+      "name": "aggregateReturnsTheSameValuesOnEveryPath",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertRow(\"Aggregate rows\", aggregate(runContext, FetchType.FETCH).getRows().getFirst())",
+        "assertRow(\"Aggregate store\", stored(runContext, aggregate(runContext, FetchType.STORE).getUri()))"
+      ],
+      "context": "this.database = \"bson_types_\" + IdUtils.create().toLowerCase(Locale.ROOT); try (MongoClient client = getMongoClient()) { client.getDatabase(this.database).getCollection(COLLECTION, BsonDocument.class).insertOne( new BsonDocument(\"_id\", new BsonInt32(1)) .append(\"timestamp\", new BsonTimestamp(1_700_0",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "3b39294fd1a820f7c35258ee74aae145c1db1769b6e02a92d09d02b1ad8b46b3"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.triggerReturnsTheSameValues",
+      "selector": "io.kestra.plugin.mongodb.BsonTypesTest.triggerReturnsTheSameValues",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/BsonTypesTest.java",
+      "container": "io.kestra.plugin.mongodb.BsonTypesTest",
+      "name": "triggerReturnsTheSameValues",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertRow(\"Trigger\", ((List<?>) execution.getTrigger().getVariables().get(\"rows\")).getFirst())"
+      ],
+      "context": "COLLECTION=\"types\" this.database = \"bson_types_\" + IdUtils.create().toLowerCase(Locale.ROOT); try (MongoClient client = getMongoClient()) { client.getDatabase(this.database).getCollection(COLLECTION, BsonDocument.class).insertOne( new BsonDocument(\"_id\", new BsonInt32(1)) .append(\"timestamp\", new BsonTimestamp(1_700_0",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "3b39294fd1a820f7c35258ee74aae145c1db1769b6e02a92d09d02b1ad8b46b3"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.triggerWithExtendedJsonObjectIdsWrapsObjectIds",
+      "selector": "io.kestra.plugin.mongodb.BsonTypesTest.triggerWithExtendedJsonObjectIdsWrapsObjectIds",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/BsonTypesTest.java",
+      "container": "io.kestra.plugin.mongodb.BsonTypesTest",
+      "name": "triggerWithExtendedJsonObjectIdsWrapsObjectIds",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(row.get(\"oid\"), is(Map.of(\"$oid\", \"60930c39a982931c20ef6cd6\")))"
+      ],
+      "context": "COLLECTION=\"types\" this.database = \"bson_types_\" + IdUtils.create().toLowerCase(Locale.ROOT); try (MongoClient client = getMongoClient()) { client.getDatabase(this.database).getCollection(COLLECTION, BsonDocument.class).insertOne( new BsonDocument(\"_id\", new BsonInt32(1)) .append(\"timestamp\", new BsonTimestamp(1_700_0",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "3b39294fd1a820f7c35258ee74aae145c1db1769b6e02a92d09d02b1ad8b46b3"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.findWithExtendedJsonObjectIdsWrapsObjectIds",
+      "selector": "io.kestra.plugin.mongodb.BsonTypesTest.findWithExtendedJsonObjectIdsWrapsObjectIds",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/BsonTypesTest.java",
+      "container": "io.kestra.plugin.mongodb.BsonTypesTest",
+      "name": "findWithExtendedJsonObjectIdsWrapsObjectIds",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(row.get(\"oid\"), is(Map.of(\"$oid\", \"60930c39a982931c20ef6cd6\")))"
+      ],
+      "context": "this.database = \"bson_types_\" + IdUtils.create().toLowerCase(Locale.ROOT); try (MongoClient client = getMongoClient()) { client.getDatabase(this.database).getCollection(COLLECTION, BsonDocument.class).insertOne( new BsonDocument(\"_id\", new BsonInt32(1)) .append(\"timestamp\", new BsonTimestamp(1_700_0",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "3b39294fd1a820f7c35258ee74aae145c1db1769b6e02a92d09d02b1ad8b46b3"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.loadWritesTheExtendedJsonBackAsTheSameType",
+      "selector": "io.kestra.plugin.mongodb.BsonTypesTest.loadWritesTheExtendedJsonBackAsTheSameType",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/BsonTypesTest.java",
+      "container": "io.kestra.plugin.mongodb.BsonTypesTest",
+      "name": "loadWritesTheExtendedJsonBackAsTheSameType",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(field, copy.get(field), is(original.get(field)))",
+        "assertThat( copy.get(\"codeWithScopeValues\").asJavaScriptWithScope().getScope(), is(new BsonDocument(\"id\", new BsonObjectId(new ObjectId(\"60930c39a982931c20ef6cd6\"))).append(\"at\", new BsonString(\"2024-01-01T10:00:00Z\"))) "
+      ],
+      "context": "COLLECTION=\"types\" this.database = \"bson_types_\" + IdUtils.create().toLowerCase(Locale.ROOT); try (MongoClient client = getMongoClient()) { client.getDatabase(this.database).getCollection(COLLECTION, BsonDocument.class).insertOne( new BsonDocument(\"_id\", new BsonInt32(1)) .append(\"timestamp\", new BsonTimestamp(1_700_0",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "3b39294fd1a820f7c35258ee74aae145c1db1769b6e02a92d09d02b1ad8b46b3"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.findStoreThenLoadKeepsObjectIds",
+      "selector": "io.kestra.plugin.mongodb.BsonTypesTest.findStoreThenLoadKeepsObjectIds",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/BsonTypesTest.java",
+      "container": "io.kestra.plugin.mongodb.BsonTypesTest",
+      "name": "findStoreThenLoadKeepsObjectIds",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(row.get(\"_id\"), is(Map.of(\"$oid\", id.toHexString())))",
+        "assertThat(row.get(\"ref\"), is(Map.of(\"$oid\", ref.toHexString())))",
+        "assertThat(((Map<?, ?>) row.get(\"nested\")).get(\"child\"), is(Map.of(\"$oid\", child.toHexString())))",
+        "assertThat(((List<?>) row.get(\"arr\")).get(1), is(Map.of(\"$oid\", inArray.toHexString())))",
+        "assertThat(copy.getObjectId(\"_id\").getValue(), is(id))",
+        "assertThat(copy.getObjectId(\"ref\").getValue(), is(ref))",
+        "assertThat(copy.getDocument(\"nested\").getObjectId(\"child\").getValue(), is(child))",
+        "assertThat(copy.getArray(\"arr\").get(1).asObjectId().getValue(), is(inArray))"
+      ],
+      "context": "carries $oid wrappers, and the copy keeps the ObjectIds, including references, nested documents and array elements.  this.database = \"bson_types_\" + IdUtils.create().toLowerCase(Locale.ROOT); try (MongoClient client = getMongoClient()) { client.getDatabase(this.database).getCollection(COLLECTION, BsonDocument.class).insertOne( new BsonDocument(\"_id\", new BsonInt32(1)) .append(\"timestamp\", new BsonTimestamp(1_700_0",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "3b39294fd1a820f7c35258ee74aae145c1db1769b6e02a92d09d02b1ad8b46b3"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.ChunkValidationTest.chunkZeroViolatesMinConstraint",
+      "selector": "io.kestra.plugin.mongodb.ChunkValidationTest.chunkZeroViolatesMinConstraint",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/ChunkValidationTest.java",
+      "container": "io.kestra.plugin.mongodb.ChunkValidationTest",
+      "name": "chunkZeroViolatesMinConstraint",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(hasChunkViolation(task(0)), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "9978293798fdb451a5a0e03c3d2ac4f951bf7b44527120bd099cb85f621e5b54"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.ChunkValidationTest.chunkNegativeViolatesMinConstraint",
+      "selector": "io.kestra.plugin.mongodb.ChunkValidationTest.chunkNegativeViolatesMinConstraint",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/ChunkValidationTest.java",
+      "container": "io.kestra.plugin.mongodb.ChunkValidationTest",
+      "name": "chunkNegativeViolatesMinConstraint",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(hasChunkViolation(task(-5)), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "9978293798fdb451a5a0e03c3d2ac4f951bf7b44527120bd099cb85f621e5b54"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.ChunkValidationTest.chunkOneSatisfiesMinConstraint",
+      "selector": "io.kestra.plugin.mongodb.ChunkValidationTest.chunkOneSatisfiesMinConstraint",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/ChunkValidationTest.java",
+      "container": "io.kestra.plugin.mongodb.ChunkValidationTest",
+      "name": "chunkOneSatisfiesMinConstraint",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(hasChunkViolation(task(1)), is(false))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "9978293798fdb451a5a0e03c3d2ac4f951bf7b44527120bd099cb85f621e5b54"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.ChunkValidationTest.chunkZeroRejectedOnWorkerWithClearMessage",
+      "selector": "io.kestra.plugin.mongodb.ChunkValidationTest.chunkZeroRejectedOnWorkerWithClearMessage",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/ChunkValidationTest.java",
+      "container": "io.kestra.plugin.mongodb.ChunkValidationTest",
+      "name": "chunkZeroRejectedOnWorkerWithClearMessage",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows( ConstraintViolationException.class, () -> task.run(TestsUtils.mockRunContext(runContextFactory, task, Map.of())) )",
+        "assertThat(error.getMessage(), containsString(\"chunk\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "9978293798fdb451a5a0e03c3d2ac4f951bf7b44527120bd099cb85f621e5b54"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.ChunkValidationTest.chunkNegativeRejectedOnWorkerWithClearMessage",
+      "selector": "io.kestra.plugin.mongodb.ChunkValidationTest.chunkNegativeRejectedOnWorkerWithClearMessage",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/ChunkValidationTest.java",
+      "container": "io.kestra.plugin.mongodb.ChunkValidationTest",
+      "name": "chunkNegativeRejectedOnWorkerWithClearMessage",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows( ConstraintViolationException.class, () -> task.run(TestsUtils.mockRunContext(runContextFactory, task, Map.of())) )",
+        "assertThat(error.getMessage(), containsString(\"chunk\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "9978293798fdb451a5a0e03c3d2ac4f951bf7b44527120bd099cb85f621e5b54"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.run",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.run",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "run",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(runOutput.getSize(), is(100L))",
+        "assertThat(runOutput.getInsertedCount(), is(100))",
+        "assertThat(runContext.metrics().stream().filter(e -> e.getName().equals(\"requests.count\")).findFirst().orElseThrow().getValue(), is(10D))",
+        "assertThat(runContext.metrics().stream().filter(e -> e.getName().equals(\"records\")).findFirst().orElseThrow().getValue(), is(100D))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKey",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithIdKey",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithIdKey",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(runOutput.getInsertedCount(), is(1))",
+        "assertThat(stored, is(notNullValue()))",
+        "assertThat(stored.get(\"_id\"), is(expectedId))",
+        "assertThat(stored.containsKey(\"id\"), is(false))",
+        "assertThat(stored.getString(\"name\"), is(\"john\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyId",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithIdKeyId",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithIdKeyId",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertIdKeyIdKeepsTheRecordIds(true)"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyIdNotRemoved",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithIdKeyIdNotRemoved",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithIdKeyIdNotRemoved",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertIdKeyIdKeepsTheRecordIds(false)"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithExtendedJson",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithExtendedJson",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithExtendedJson",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(runOutput.getInsertedCount(), is(1))",
+        "assertThat(stored, is(notNullValue()))",
+        "assertThat(stored.getObjectId(\"_id\").getValue(), is(expectedId))",
+        "assertThat(stored.containsKey(\"id\"), is(false))",
+        "assertThat(stored.get(\"createdAt\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(stored.get(\"amount\").getBsonType(), is(BsonType.DECIMAL128))",
+        "assertThat(stored.get(\"externalId\").getBsonType(), is(BsonType.OBJECT_ID))",
+        "assertThat(stored.getDocument(\"nested\").get(\"count\").getBsonType(), is(BsonType.INT64))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithOffsetDateTimeAndBigIntegerInSecondRecord",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithOffsetDateTimeAndBigIntegerInSecondRecord",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithOffsetDateTimeAndBigIntegerInSecondRecord",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(runOutput.getSize(), is(2L))",
+        "assertThat(runOutput.getInsertedCount(), is(2))",
+        "assertThat(metric(runContext, \"requests.count\"), is(1D))",
+        "assertThat(collection.countDocuments(), is(2L))",
+        "assertThat(first, is(notNullValue()))",
+        "assertThat(second, is(notNullValue()))",
+        "assertThat(second.get(\"createdAt\").getBsonType(), is(BsonType.DATE_TIME))",
+        "assertThat(second.getDateTime(\"createdAt\").getValue(), is(1704096000000L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithNestedIdWrittenLast",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithNestedIdWrittenLast",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithNestedIdWrittenLast",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getInsertedCount(), is(3))",
+        "assertThat(document.remove(\"_id\"), instanceOf(ObjectId.class))",
+        "assertThat( stored, containsInAnyOrder( new Document(\"k\", \"first\"), new Document(\"k\", \"last\").append(\"customer\", new Document(\"name\", \"ann\").append(\"_id\", \"c-42\")), new Document(\"k\", \"array\").append(\"items\", List.of(new "
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.failedWriteReportsTheRecordAndWhatWasApplied",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.failedWriteReportsTheRecordAndWhatWasApplied",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "failedWriteReportsTheRecordAndWhatWasApplied",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(RunnableTaskException.class, () -> load.run(runContext))",
+        "assertThat(e.getMessage(), is(\"Record 6 failed (5 records applied before it): Document failed validation\"))",
+        "assertThat(e.getCause(), instanceOf(MongoBulkWriteException.class))",
+        "assertThat(output.getSize(), is(5L))",
+        "assertThat(output.getInsertedCount(), is(5))",
+        "assertThat(metric(runContext, \"records\"), is(5D))",
+        "assertThat(metric(runContext, \"requests.count\"), is(2D))",
+        "assertThat(count(database, \"validated\"), is(5L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.oversizedDocumentInMiddleOfChunkReportsAccurateAppliedCount",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.oversizedDocumentInMiddleOfChunkReportsAccurateAppliedCount",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "oversizedDocumentInMiddleOfChunkReportsAccurateAppliedCount",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(RunnableTaskException.class, () -> load.run(runContext))",
+        "assertThat(e.getMessage(), startsWith(\"Record 4 was rejected by the driver (3 records applied before it):\"))",
+        "assertThat(e.getCause(), instanceOf(BsonMaximumSizeExceededException.class))",
+        "assertThat(output.getSize(), is(3L))",
+        "assertThat(output.getInsertedCount(), is(3))",
+        "assertThat(metric(runContext, \"records\"), is(3D))",
+        "assertThat(metric(runContext, \"requests.count\"), is(1D))",
+        "assertThat(count(database, \"oversized\"), is(3L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithCustomStringNumericAndMissingIdKey",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.runWithCustomStringNumericAndMissingIdKey",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "runWithCustomStringNumericAndMissingIdKey",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getInsertedCount(), is(3))",
+        "assertThat(stored.size(), is(3))",
+        "assertThat(stored.getFirst().get(\"_id\").getBsonType(), is(BsonType.STRING))",
+        "assertThat(stored.getFirst().getString(\"_id\").getValue(), is(\"custom-123\"))",
+        "assertThat(stored.get(1).get(\"_id\").getBsonType(), is(BsonType.INT32))",
+        "assertThat(stored.get(1).getInt32(\"_id\").getValue(), is(42))",
+        "assertThat(stored.get(2).get(\"_id\").getBsonType(), is(BsonType.OBJECT_ID))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.retryWithIdKeyFailsOnTheFirstRecordAlreadyWritten",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.retryWithIdKeyFailsOnTheFirstRecordAlreadyWritten",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "retryWithIdKeyFailsOnTheFirstRecordAlreadyWritten",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(RunnableTaskException.class, () -> load.run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), startsWith(\"Record 1 failed (0 records applied before it): E11000 duplicate key error\"))",
+        "assertThat(((Load.Output) e.getOutput()).getInsertedCount(), is(0))",
+        "assertThat(count(database, \"retried\"), is(2L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.retryWithExistingIdAndMissingIdKeyFailsWithDuplicateKey",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.retryWithExistingIdAndMissingIdKeyFailsWithDuplicateKey",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "retryWithExistingIdAndMissingIdKeyFailsWithDuplicateKey",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(runOutput.getInsertedCount(), is(2))",
+        "assertThrows(RunnableTaskException.class, () -> load.run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), startsWith(\"Record 1 failed (0 records applied before it): E11000 duplicate key error\"))",
+        "assertThat(((Load.Output) e.getOutput()).getInsertedCount(), is(0))",
+        "assertThat(count(database, \"retried_existing_id\"), is(2L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.retryWithoutIdKeyInsertsRecordsWithoutIdAgain",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.retryWithoutIdKeyInsertsRecordsWithoutIdAgain",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "retryWithoutIdKeyInsertsRecordsWithoutIdAgain",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(secondRunOutput.getInsertedCount(), is(2))",
+        "assertThat(count(database, \"retried_no_id\"), is(4L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.idKeyMissingOnRecordsCarryingIdDoesNotWarn",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.idKeyMissingOnRecordsCarryingIdDoesNotWarn",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "idKeyMissingOnRecordsCarryingIdDoesNotWarn",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(warnings, is(List.of()))",
+        "assertThat(count(database, \"idkey_with_id\"), is(2L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.LoadTest.idKeyMissingWarnsOnlyForRecordsWithoutId",
+      "selector": "io.kestra.plugin.mongodb.LoadTest.idKeyMissingWarnsOnlyForRecordsWithoutId",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/LoadTest.java",
+      "container": "io.kestra.plugin.mongodb.LoadTest",
+      "name": "idKeyMissingWarnsOnlyForRecordsWithoutId",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(warnings, is(List.of(\"Found 2 record(s) with missing or null 'externalId', generated an ObjectId for each.\")))",
+        "assertThat(count(database, \"idkey_mixed\"), is(4L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "85a8ef94203132b0eca2c5a258e3f4e8e76f2ca21060ba7660571cce515dd36a"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullFilterEntryStaysInTheDocument",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.nullFilterEntryStaysInTheDocument",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "nullFilterEntryStaysInTheDocument",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(document.containsKey(\"deletedAt\"), is(true))",
+        "assertThat(document.get(\"deletedAt\").isNull(), is(true))",
+        "assertThat(document.getString(\"name\").getValue(), is(\"kept\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullSetEntryStaysInTheDocument",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.nullSetEntryStaysInTheDocument",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "nullSetEntryStaysInTheDocument",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(document.getDocument(\"$set\").get(\"k\").isNull(), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullInsideAnArrayStaysInTheDocument",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.nullInsideAnArrayStaysInTheDocument",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "nullInsideAnArrayStaysInTheDocument",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(document.getDocument(\"k\").getArray(\"$in\").get(1).isNull(), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.stringFormStillParsesANull",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.stringFormStillParsesANull",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "stringFormStillParsesANull",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(document.get(\"k\").isNull(), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullFilter",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullFilter",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "queueSerializationKeepsANullFilter",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertNullEntry(task.getFilter(), \"deletedAt\")",
+        "assertThat(document.get(\"deletedAt\").isNull(), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullDocumentField",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullDocumentField",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "queueSerializationKeepsANullDocumentField",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(restoredSet.containsKey(\"k\"), is(true))",
+        "assertThat(restoredSet.get(\"k\"), is(nullValue()))",
+        "assertNullEntry(insert.getDocument(), \"k\")"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.deleteManyWithEmptyMapFilterFails",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.deleteManyWithEmptyMapFilterFails",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "deleteManyWithEmptyMapFilterFails",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(IllegalArgumentException.class, () -> task.run(this.runContext()))",
+        "assertThat(error.getMessage(), containsString(\"`filter` must not be an empty map with DELETE_MANY\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.updateWithEmptySetFails",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.updateWithEmptySetFails",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "updateWithEmptySetFails",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(IllegalArgumentException.class, () -> task.run(this.runContext()))",
+        "assertThat(error.getMessage(), containsString(\"`$set` must not be empty\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.mapFormPipelineStillRenders",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.mapFormPipelineStillRenders",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "mapFormPipelineStillRenders",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(match.get(\"status\"), is(\"available\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.aggregateJsonStringKeepsANull",
+      "selector": "io.kestra.plugin.mongodb.MongoDbNullValueTest.aggregateJsonStringKeepsANull",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbNullValueTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbNullValueTest",
+      "name": "aggregateJsonStringKeepsANull",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(document.getDocument(\"$match\").get(\"k\").isNull(), is(true))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "a37e0e6ad2aff81476d87d53d9119fd3bbc1f8497cd9b40e086c4d7464852c10"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbServiceTest.scalarIds",
+      "selector": "io.kestra.plugin.mongodb.MongoDbServiceTest.scalarIds",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbServiceTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbServiceTest",
+      "name": "scalarIds",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(MongoDbService.toIdString(new BsonObjectId(new ObjectId(\"60930c39a982931c20ef6cd6\"))), is(\"60930c39a982931c20ef6cd6\"))",
+        "assertThat(MongoDbService.toIdString(new BsonString(\"user-42\")), is(\"user-42\"))",
+        "assertThat(MongoDbService.toIdString(new BsonInt32(42)), is(\"42\"))",
+        "assertThat(MongoDbService.toIdString(new BsonInt64(9_007_199_254_740_993L)), is(\"9007199254740993\"))",
+        "assertThat(MongoDbService.toIdString(new BsonDouble(1.5)), is(\"1.5\"))",
+        "assertThat(MongoDbService.toIdString(new BsonDecimal128(Decimal128.parse(\"1234567890123456789012345678901234\"))), is(\"1234567890123456789012345678901234\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "ed48b688c325066b71231b78ea56e824ed6e60256079884681accbe554404f0e"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbServiceTest.standardUuidIsItsCanonicalString",
+      "selector": "io.kestra.plugin.mongodb.MongoDbServiceTest.standardUuidIsItsCanonicalString",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbServiceTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbServiceTest",
+      "name": "standardUuidIsItsCanonicalString",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(MongoDbService.toIdString(new BsonBinary(UUID_VALUE, UuidRepresentation.STANDARD)), is(\"3b241101-e2bb-4255-8caf-4136c566a962\"))"
+      ],
+      "context": "UUID_VALUE=UUID.fromString(\"3b241101-e2bb-4255-8caf-4136c566a962\")",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "ed48b688c325066b71231b78ea56e824ed6e60256079884681accbe554404f0e"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbServiceTest.legacyUuidAndOtherBinariesStayRaw",
+      "selector": "io.kestra.plugin.mongodb.MongoDbServiceTest.legacyUuidAndOtherBinariesStayRaw",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbServiceTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbServiceTest",
+      "name": "legacyUuidAndOtherBinariesStayRaw",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat( MongoDbService.toIdString(new BsonBinary(UUID_VALUE, UuidRepresentation.JAVA_LEGACY)), is(\"{\\\"$binary\\\": {\\\"base64\\\": \\\"VUK74gERJDtiqWbFNkGvjA==\\\", \\\"subType\\\": \\\"03\\\"}}\") )",
+        "assertThat( MongoDbService.toIdString(new BsonBinary(new byte[] { 1, 2, 3 })), is(\"{\\\"$binary\\\": {\\\"base64\\\": \\\"AQID\\\", \\\"subType\\\": \\\"00\\\"}}\") )"
+      ],
+      "context": "UUID_VALUE=UUID.fromString(\"3b241101-e2bb-4255-8caf-4136c566a962\")",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "ed48b688c325066b71231b78ea56e824ed6e60256079884681accbe554404f0e"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbServiceTest.mapKeepsTheBinarySubtype",
+      "selector": "io.kestra.plugin.mongodb.MongoDbServiceTest.mapKeepsTheBinarySubtype",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbServiceTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbServiceTest",
+      "name": "mapKeepsTheBinarySubtype",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(MongoDbService.map(new BsonBinary(new byte[] { 1, 2, 3 }), MongoDbService.ObjectIdFormat.HEX), is(new byte[] { 1, 2, 3 }))",
+        "assertThat( MongoDbService.map(new BsonBinary(UUID_VALUE, UuidRepresentation.STANDARD), MongoDbService.ObjectIdFormat.HEX), is(Map.of(\"$uuid\", \"3b241101-e2bb-4255-8caf-4136c566a962\")) )",
+        "assertThat( MongoDbService.map(new BsonBinary(UUID_VALUE, UuidRepresentation.JAVA_LEGACY), MongoDbService.ObjectIdFormat.HEX), is(Map.of(\"$binary\", Map.of(\"base64\", \"VUK74gERJDtiqWbFNkGvjA==\", \"subType\", \"03\"))) )",
+        "assertThat( MongoDbService.map(new BsonBinary((byte) 0x80, new byte[] { 1, 2, 3 }), MongoDbService.ObjectIdFormat.HEX), is(Map.of(\"$binary\", Map.of(\"base64\", \"AQID\", \"subType\", \"80\"))) )"
+      ],
+      "context": "UUID_VALUE=UUID.fromString(\"3b241101-e2bb-4255-8caf-4136c566a962\")",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "ed48b688c325066b71231b78ea56e824ed6e60256079884681accbe554404f0e"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.MongoDbServiceTest.otherTypesAreRelaxedExtendedJson",
+      "selector": "io.kestra.plugin.mongodb.MongoDbServiceTest.otherTypesAreRelaxedExtendedJson",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbServiceTest.java",
+      "container": "io.kestra.plugin.mongodb.MongoDbServiceTest",
+      "name": "otherTypesAreRelaxedExtendedJson",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat( MongoDbService.toIdString(new BsonDocument(\"a\", new BsonInt32(1)).append(\"b\", new BsonString(\"x\\\"y\"))), is(\"{\\\"a\\\": 1, \\\"b\\\": \\\"x\\\\\\\"y\\\"}\") )",
+        "assertThat(MongoDbService.toIdString(new BsonDateTime(1_704_067_200_000L)), is(\"{\\\"$date\\\": \\\"2024-01-01T00:00:00Z\\\"}\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "ed48b688c325066b71231b78ea56e824ed6e60256079884681accbe554404f0e"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadRejectsARecordNestedPastTheLimit",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.loadRejectsARecordNestedPastTheLimit",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "loadRejectsARecordNestedPastTheLimit",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> load(uri).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"100 levels\"))"
+      ],
+      "context": "TOO_DEEP=10_000",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadAcceptsARecordNestedWithinTheLimit",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.loadAcceptsARecordNestedWithinTheLimit",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "loadAcceptsARecordNestedWithinTheLimit",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(2L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkRejectsALineNestedPastTheLimit",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkRejectsALineNestedPastTheLimit",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkRejectsALineNestedPastTheLimit",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> bulk(uri).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"Invalid bulk request on line 1\"))",
+        "assertThat(e.getMessage(), containsString(\"100 levels\"))"
+      ],
+      "context": "TOO_DEEP=10_000",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkAcceptsADocumentNestedWithinTheLimit",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkAcceptsADocumentNestedWithinTheLimit",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkAcceptsADocumentNestedWithinTheLimit",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(2L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkIgnoresBracketsInsideStrings",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkIgnoresBracketsInsideStrings",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkIgnoresBracketsInsideStrings",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(1L))"
+      ],
+      "context": "TOO_DEEP=10_000",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkCountsDepthAfterARegexLiteralHoldingClosers",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkCountsDepthAfterARegexLiteralHoldingClosers",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkCountsDepthAfterARegexLiteralHoldingClosers",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> bulk(uri).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"100 levels\"))"
+      ],
+      "context": "TOO_DEEP=10_000",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkCountsDepthAfterASingleQuotedStringHoldingClosers",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkCountsDepthAfterASingleQuotedStringHoldingClosers",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkCountsDepthAfterASingleQuotedStringHoldingClosers",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> bulk(uri).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"100 levels\"))"
+      ],
+      "context": "TOO_DEEP=10_000",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadAcceptsExactlyTheLimit",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.loadAcceptsExactlyTheLimit",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "loadAcceptsExactlyTheLimit",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(2L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadRejectsOneLevelPastTheLimit",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.loadRejectsOneLevelPastTheLimit",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "loadRejectsOneLevelPastTheLimit",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> load(uri).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"Record 1\"))",
+        "assertThat(e.getMessage(), containsString(\"100 levels\"))",
+        "assertThat(e.getMessage(), not(containsString(\"102\")))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadAcceptsAnExtendedJsonWrapperAtLevel101",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.loadAcceptsAnExtendedJsonWrapperAtLevel101",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "loadAcceptsAnExtendedJsonWrapperAtLevel101",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(1L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkAcceptsExactlyTheLimitAndRejectsOneLevelPastIt",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkAcceptsExactlyTheLimitAndRejectsOneLevelPastIt",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkAcceptsExactlyTheLimitAndRejectsOneLevelPastIt",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(accepted.getSize(), is(2L))",
+        "assertThrows(Exception.class, () -> bulk(store(\"{\\\"insertOne\\\": {\\\"document\\\": {\\\"d\\\": \" + nested(true, 100, \"1\") + \"}}}\\n\")).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"Invalid bulk request on line 1\"))",
+        "assertThat(e.getMessage(), containsString(\"more than 100 levels\"))",
+        "assertThat(e.getMessage(), not(containsString(\"102\")))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkShorthandInsertOneIsMeasuredWithoutTheOperationLevel",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkShorthandInsertOneIsMeasuredWithoutTheOperationLevel",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkShorthandInsertOneIsMeasuredWithoutTheOperationLevel",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(accepted.getSize(), is(1L))",
+        "assertThrows(Exception.class, () -> bulk(store(\"{\\\"insertOne\\\": {\\\"d\\\": \" + nested(true, 100, \"1\") + \"}}\\n\")).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"more than 100 levels\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkUpdateOperatorLevelIsNotCounted",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkUpdateOperatorLevelIsNotCounted",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkUpdateOperatorLevelIsNotCounted",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(1L))",
+        "assertThrows(Exception.class, () -> bulk(store( \"{\\\"updateOne\\\": {\\\"filter\\\": {\\\"_id\\\": 1}, \\\"update\\\": {\\\"$set\\\": {\\\"d\\\": \" + nested(true, 100, \"1\") + \"}}}}\\n\" )).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"more than 100 levels\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkRejectsADeepFilter",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkRejectsADeepFilter",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkRejectsADeepFilter",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> bulk(store( \"{\\\"deleteMany\\\": {\\\"filter\\\": {\\\"d\\\": \" + nested(true, 100, \"1\") + \"}}}\\n\" )).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"more than 100 levels\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.insertOneRejectsADeepDocument",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.insertOneRejectsADeepDocument",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "insertOneRejectsADeepDocument",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> insert.run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"more than 100 levels\"))"
+      ],
+      "context": "TOO_DEEP=10_000",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.findRejectsADeepFilter",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.findRejectsADeepFilter",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "findRejectsADeepFilter",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> find.run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"more than 100 levels\"))"
+      ],
+      "context": "TOO_DEEP=10_000",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkRejectsADeepCodeScope",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkRejectsADeepCodeScope",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkRejectsADeepCodeScope",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> bulk(uri).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"Invalid bulk request on line 1\"))",
+        "assertThat(e.getMessage(), containsString(\"100 levels\"))"
+      ],
+      "context": "TOO_DEEP=10_000",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkMeasuresACodeScopeBetweenOneHundredAndTheLineLimit",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkMeasuresACodeScopeBetweenOneHundredAndTheLineLimit",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkMeasuresACodeScopeBetweenOneHundredAndTheLineLimit",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> bulk(uri).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"100 levels\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkAcceptsAShallowCodeScope",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.bulkAcceptsAShallowCodeScope",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "bulkAcceptsAShallowCodeScope",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(1L))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.insertOneRejectsADeepCodeScopeString",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.insertOneRejectsADeepCodeScopeString",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "insertOneRejectsADeepCodeScopeString",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> insert.run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\"more than 100 levels\"))"
+      ],
+      "context": "TOO_DEEP=10_000",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.insertOneAcceptsAShallowCodeScopeString",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.insertOneAcceptsAShallowCodeScopeString",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "insertOneAcceptsAShallowCodeScopeString",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(insert.run(runContextFactory.of()).getInsertedId(), notNullValue())"
+      ],
+      "context": "",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.parseDoesNotOverflowTheStackOnAnyExtendedJsonWrapper",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.parseDoesNotOverflowTheStackOnAnyExtendedJsonWrapper",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "parseDoesNotOverflowTheStackOnAnyExtendedJsonWrapper",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(RuntimeException.class, () -> MongoDbService.parse(json))"
+      ],
+      "context": "TOO_DEEP=10_000",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadErrorShortensALongFieldPath",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.loadErrorShortensALongFieldPath",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "loadErrorShortensALongFieldPath",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThrows(Exception.class, () -> load(uri).run(runContextFactory.of()))",
+        "assertThat(e.getMessage(), containsString(\" … \"))",
+        "assertThat(e.getMessage().length() < 300, is(true))"
+      ],
+      "context": "TOO_DEEP=10_000",
+      "symbols": [
+        "Load",
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.abbreviatePathKeepsShortPathsAndShortensLongOnes",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.abbreviatePathKeepsShortPathsAndShortensLongOnes",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "abbreviatePathKeepsShortPathsAndShortensLongOnes",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(Load.abbreviatePath(\"a.b[0].c\"), is(\"a.b[0].c\"))",
+        "assertThat(Load.abbreviatePath(\"a.b.c.d.e.f.g.h\"), is(\"a.b.c.d.e.f.g.h\"))",
+        "assertThat(Load.abbreviatePath(\"a.b.c.d.e.f.g.h.i.j\"), is(\"a.b.c … h.i.j\"))",
+        "assertThat(Load.abbreviatePath(\"doc\" + \"[0]\".repeat(20)), is(\"doc[0][0] … [0][0][0]\"))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.parseCountsExactlyTheDocumentLevels",
+      "selector": "io.kestra.plugin.mongodb.NestingDepthTest.parseCountsExactlyTheDocumentLevels",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/NestingDepthTest.java",
+      "container": "io.kestra.plugin.mongodb.NestingDepthTest",
+      "name": "parseCountsExactlyTheDocumentLevels",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(MongoDbService.parse(nested(true, 100, \"1\")).size(), is(1))",
+        "assertThrows(IllegalArgumentException.class, () -> MongoDbService.parse(nested(true, 101, \"1\")))"
+      ],
+      "context": "",
+      "symbols": [
+        "MongoDbService"
+      ],
+      "source_sha256": "154b4a0e6abbbc66e827029006440f787df016191233b46e1d7e4413f5556736"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.UnacknowledgedWriteTest.insertOneUnacknowledged",
+      "selector": "io.kestra.plugin.mongodb.UnacknowledgedWriteTest.insertOneUnacknowledged",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/UnacknowledgedWriteTest.java",
+      "container": "io.kestra.plugin.mongodb.UnacknowledgedWriteTest",
+      "name": "insertOneUnacknowledged",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getWasAcknowledged(), is(false))",
+        "assertThat(output.getInsertedId(), is(stored.getObjectId(\"_id\").toHexString()))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "19186df075f6e15b8c0fd5b4ae8e473a0cbcc09d23269535ea4bba3eb5effe1f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.UnacknowledgedWriteTest.updateUnacknowledged",
+      "selector": "io.kestra.plugin.mongodb.UnacknowledgedWriteTest.updateUnacknowledged",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/UnacknowledgedWriteTest.java",
+      "container": "io.kestra.plugin.mongodb.UnacknowledgedWriteTest",
+      "name": "updateUnacknowledged",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getWasAcknowledged(), is(false))",
+        "assertThat(output.getUpsertedId(), nullValue())",
+        "assertThat(output.getMatchedCount(), nullValue())",
+        "assertThat(output.getModifiedCount(), nullValue())"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "19186df075f6e15b8c0fd5b4ae8e473a0cbcc09d23269535ea4bba3eb5effe1f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.UnacknowledgedWriteTest.deleteUnacknowledged",
+      "selector": "io.kestra.plugin.mongodb.UnacknowledgedWriteTest.deleteUnacknowledged",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/UnacknowledgedWriteTest.java",
+      "container": "io.kestra.plugin.mongodb.UnacknowledgedWriteTest",
+      "name": "deleteUnacknowledged",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getWasAcknowledged(), is(false))",
+        "assertThat(output.getDeletedCount(), nullValue())"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "19186df075f6e15b8c0fd5b4ae8e473a0cbcc09d23269535ea4bba3eb5effe1f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.UnacknowledgedWriteTest.loadUnacknowledged",
+      "selector": "io.kestra.plugin.mongodb.UnacknowledgedWriteTest.loadUnacknowledged",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/UnacknowledgedWriteTest.java",
+      "container": "io.kestra.plugin.mongodb.UnacknowledgedWriteTest",
+      "name": "loadUnacknowledged",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(5L))",
+        "assertThat(output.getWasAcknowledged(), is(false))",
+        "assertThat(output.getInsertedCount(), is(0))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "19186df075f6e15b8c0fd5b4ae8e473a0cbcc09d23269535ea4bba3eb5effe1f"
+    },
+    {
+      "id": "junit:io.kestra.plugin.mongodb.UnacknowledgedWriteTest.bulkUnacknowledged",
+      "selector": "io.kestra.plugin.mongodb.UnacknowledgedWriteTest.bulkUnacknowledged",
+      "framework": "junit5",
+      "path": "src/test/java/io/kestra/plugin/mongodb/UnacknowledgedWriteTest.java",
+      "container": "io.kestra.plugin.mongodb.UnacknowledgedWriteTest",
+      "name": "bulkUnacknowledged",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assertThat(output.getSize(), is(5L))",
+        "assertThat(output.getWasAcknowledged(), is(false))",
+        "assertThat(output.getInsertedCount(), is(0))"
+      ],
+      "context": "",
+      "symbols": [
+        "Load"
+      ],
+      "source_sha256": "19186df075f6e15b8c0fd5b4ae8e473a0cbcc09d23269535ea4bba3eb5effe1f"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: Load, MongoDbService",
+    "changed test files: 1",
+    "src/test/java/io/kestra/plugin/mongodb/AggregateTest.java: nested class CapturingConnection skipped (nested selectors are not supported yet)"
+  ]
+}

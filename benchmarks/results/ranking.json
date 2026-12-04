@@ -1,7 +1,7 @@
 {
   "runs": [
     {
-      "measured_at": "2026-12-04T10:02:25+00:00",
+      "measured_at": "2026-12-04T10:45:15+00:00",
       "rows": [
         {
           "case_id": "kestra-231",
@@ -14,7 +14,7 @@
           "accepted": [
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull"
           ],
-          "measured_at": "2026-12-04T10:02:03+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
           "status": "measured",
           "model": "diff-order",
           "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
@@ -25,7 +25,7 @@
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument"
           ],
-          "latency_ms": 6.264,
+          "latency_ms": 5.371,
           "usage": {},
           "eligible": true
         },
@@ -40,7 +40,7 @@
           "accepted": [
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull"
           ],
-          "measured_at": "2026-12-04T10:02:03+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
           "status": "measured",
           "model": "bm25(k1=1.5,b=0.75)",
           "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
@@ -51,7 +51,7 @@
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed"
           ],
-          "latency_ms": 71.177,
+          "latency_ms": 62.633,
           "usage": {},
           "eligible": true
         },
@@ -66,7 +66,7 @@
           "accepted": [
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull"
           ],
-          "measured_at": "2026-12-04T10:02:03+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
           "status": "not measured",
           "reason": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
         },
@@ -81,7 +81,7 @@
           "accepted": [
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper"
           ],
-          "measured_at": "2026-12-04T10:02:03+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
           "status": "measured",
           "model": "diff-order",
           "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
@@ -92,7 +92,7 @@
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument"
           ],
-          "latency_ms": 5.229,
+          "latency_ms": 3.704,
           "usage": {},
           "eligible": true
         },
@@ -107,7 +107,7 @@
           "accepted": [
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper"
           ],
-          "measured_at": "2026-12-04T10:02:03+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
           "status": "measured",
           "model": "bm25(k1=1.5,b=0.75)",
           "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
@@ -118,7 +118,7 @@
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed"
           ],
-          "latency_ms": 71.983,
+          "latency_ms": 267.847,
           "usage": {},
           "eligible": true
         },
@@ -133,7 +133,7 @@
           "accepted": [
             "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper"
           ],
-          "measured_at": "2026-12-04T10:02:03+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
           "status": "not measured",
           "reason": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
         },
@@ -148,7 +148,7 @@
           "accepted": [
             "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB"
           ],
-          "measured_at": "2026-12-04T10:02:09+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
           "status": "measured",
           "model": "diff-order",
           "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
@@ -159,7 +159,7 @@
             "io.kestra.plugin.mongodb.OutputsSizeWarningTest.triggerWarnsWhenItsRowsPassOneMiB",
             "io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer"
           ],
-          "latency_ms": 2.716,
+          "latency_ms": 3.393,
           "usage": {},
           "eligible": true
         },
@@ -174,7 +174,7 @@
           "accepted": [
             "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB"
           ],
-          "measured_at": "2026-12-04T10:02:09+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
           "status": "measured",
           "model": "bm25(k1=1.5,b=0.75)",
           "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
@@ -185,7 +185,7 @@
             "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
             "io.kestra.plugin.mongodb.OutputsSizeWarningTest.aggregateWarnsWhenFetchedRowsPassOneMiB"
           ],
-          "latency_ms": 42.753,
+          "latency_ms": 44.895,
           "usage": {},
           "eligible": true
         },
@@ -200,7 +200,7 @@
           "accepted": [
             "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB"
           ],
-          "measured_at": "2026-12-04T10:02:09+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
           "status": "not measured",
           "reason": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
         },
@@ -215,7 +215,7 @@
           "accepted": [
             "tests/test_number.py::test_fractional[2.9999999-3]"
           ],
-          "measured_at": "2026-12-04T10:02:25+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
           "status": "measured",
           "model": "diff-order",
           "top1": "tests/test_number.py::test_fractional[0-0]",
@@ -226,7 +226,7 @@
             "tests/test_number.py::test_fractional[0.0-0]",
             "tests/test_number.py::test_fractional[2.9999999-3]"
           ],
-          "latency_ms": 2.45,
+          "latency_ms": 1.723,
           "usage": {},
           "eligible": true
         },
@@ -241,7 +241,7 @@
           "accepted": [
             "tests/test_number.py::test_fractional[2.9999999-3]"
           ],
-          "measured_at": "2026-12-04T10:02:25+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
           "status": "measured",
           "model": "bm25(k1=1.5,b=0.75)",
           "top1": "tests/test_number.py::test_fractional[2.9999999-3]",
@@ -252,7 +252,7 @@
             "tests/test_number.py::test_fractional[0.3333333333333333-1/3]",
             "tests/test_number.py::test_fractional[1.5-1 1/2]"
           ],
-          "latency_ms": 33.246,
+          "latency_ms": 29.408,
           "usage": {},
           "eligible": true
         },
@@ -267,7 +267,74 @@
           "accepted": [
             "tests/test_number.py::test_fractional[2.9999999-3]"
           ],
-          "measured_at": "2026-12-04T10:02:25+00:00",
+          "measured_at": "2026-12-04T10:44:59+00:00",
+          "status": "not measured",
+          "reason": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+        },
+        {
+          "case_id": "humanize-479",
+          "query_id": "humanize-479/far-future",
+          "role": "holdout",
+          "strategy": "changed_first",
+          "candidate_pool_size": 65,
+          "candidate_pool_hash": "07aa17fb02353880",
+          "query_fingerprint": "1f06fbaaabdd9d3a",
+          "accepted": [
+            "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]"
+          ],
+          "measured_at": "2026-12-04T10:45:15+00:00",
+          "status": "measured",
+          "model": "diff-order",
+          "top1": "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+          "top1_hit": true,
+          "label_rank": 1,
+          "top3": [
+            "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+            "tests/test_time.py::test_naturaltime[test_input30-2,192 years from now]",
+            "tests/test_time.py::test_precisedelta_multiple_units[val13-seconds-2,191 years, 9 months and 10 days]"
+          ],
+          "latency_ms": 1.998,
+          "usage": {},
+          "eligible": true
+        },
+        {
+          "case_id": "humanize-479",
+          "query_id": "humanize-479/far-future",
+          "role": "holdout",
+          "strategy": "bm25",
+          "candidate_pool_size": 65,
+          "candidate_pool_hash": "07aa17fb02353880",
+          "query_fingerprint": "1f06fbaaabdd9d3a",
+          "accepted": [
+            "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]"
+          ],
+          "measured_at": "2026-12-04T10:45:15+00:00",
+          "status": "measured",
+          "model": "bm25(k1=1.5,b=0.75)",
+          "top1": "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+          "top1_hit": true,
+          "label_rank": 1,
+          "top3": [
+            "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+            "tests/test_time.py::test_date_and_delta",
+            "tests/test_time.py::test_precisedelta_multiple_units[val12-seconds-3 months]"
+          ],
+          "latency_ms": 33.109,
+          "usage": {},
+          "eligible": true
+        },
+        {
+          "case_id": "humanize-479",
+          "query_id": "humanize-479/far-future",
+          "role": "holdout",
+          "strategy": "sie",
+          "candidate_pool_size": 65,
+          "candidate_pool_hash": "07aa17fb02353880",
+          "query_fingerprint": "1f06fbaaabdd9d3a",
+          "accepted": [
+            "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]"
+          ],
+          "measured_at": "2026-12-04T10:45:15+00:00",
           "status": "not measured",
           "reason": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
         }

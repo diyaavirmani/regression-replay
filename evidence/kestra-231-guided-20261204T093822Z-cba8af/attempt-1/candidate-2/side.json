@@ -1,0 +1,41 @@
+{
+  "side": "candidate",
+  "repeat": 2,
+  "revision": "d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff",
+  "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+  "test_file": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+  "test_file_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
+  "overlay_digest": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
+  "started_at": "2026-12-04T09:49:51.372+00:00",
+  "finished_at": "2026-12-04T09:50:54.229+00:00",
+  "duration_s": 62.856,
+  "exit_code": 0,
+  "timed_out": false,
+  "container_image": "eclipse-temurin@sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0",
+  "xml_files": [
+    {
+      "name": "TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml",
+      "sha256": "f4dd15f08715f2a696c8607d815e71c59a02098103b5a2797db46ad8b5b897db"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+      "status": "passed",
+      "duration_s": 5.549,
+      "failure_type": null,
+      "failure_message": null,
+      "failure_location": null,
+      "failing_line": null,
+      "production_frames": [],
+      "trace_excerpt": null
+    }
+  ],
+  "imported_module": null,
+  "problems": [],
+  "status": "passed",
+  "failure_match": null,
+  "failure_match_reason": null,
+  "artifacts": "../artifacts/runs/kestra-231-guided-20261204T093822Z-cba8af/attempt-1/candidate-2"
+}

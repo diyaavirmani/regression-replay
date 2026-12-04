@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.kestra.plugin.mongodb.OutputsSizeWarningTest" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-04T10:11:45.474Z" hostname="a115fa860ed7" time="19.972">
+  <properties/>
+  <testcase name="findWarnsWhenTheJsonOfTheRowsPassesOneMiB()" classname="io.kestra.plugin.mongodb.OutputsSizeWarningTest" time="0.979">
+    <failure message="java.lang.AssertionError: &#10;Expected: iterable containing [(a string containing &quot;7000 rows&quot; and a string containing &quot;store: true&quot;)]&#10;     but: no item was (a string containing &quot;7000 rows&quot; and a string containing &quot;store: true&quot;)" type="java.lang.AssertionError">java.lang.AssertionError: 
+Expected: iterable containing [(a string containing &quot;7000 rows&quot; and a string containing &quot;store: true&quot;)]
+     but: no item was (a string containing &quot;7000 rows&quot; and a string containing &quot;store: true&quot;)
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:6)
+	at io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB(OutputsSizeWarningTest.java:78)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at io.micronaut.test.extensions.junit5.MicronautJunit5Extension$2.proceed(MicronautJunit5Extension.java:154)
+	at io.micronaut.test.extensions.AbstractMicronautExtension.interceptEach(AbstractMicronautExtension.java:171)
+	at io.micronaut.test.extensions.AbstractMicronautExtension.interceptTest(AbstractMicronautExtension.java:128)
+	at io.micronaut.test.extensions.junit5.MicronautJunit5Extension.interceptTestMethod(MicronautJunit5Extension.java:141)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

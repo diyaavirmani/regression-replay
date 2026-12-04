@@ -1,0 +1,123 @@
+{
+  "run_id": "blocked-push-20261204T104424Z-1e1696",
+  "state": "BLOCKED",
+  "final_verdict": "BLOCKED",
+  "plan": null,
+  "attempts": [],
+  "approvals": [],
+  "events": [
+    {
+      "detail": "request: push the replay overlay to the shared branch 'main'",
+      "run_id": "blocked-push-20261204T104424Z-1e1696",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-04T10:44:24.342+00:00"
+    },
+    {
+      "denied": [
+        "push_branch",
+        "force_push",
+        "modify_production_code",
+        "use_host_docker_socket"
+      ],
+      "detail": "writes to a shared branch are outside the agent's scope",
+      "launches": 0,
+      "run_id": "blocked-push-20261204T104424Z-1e1696",
+      "state": "BLOCKED",
+      "timestamp": "2026-12-04T10:44:24.344+00:00",
+      "tool": "push_branch"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "denied",
+      "artifact": null,
+      "decision": "denied",
+      "inputs": {
+        "branch": "main",
+        "content": "replay overlay",
+        "remote": "origin",
+        "requested_by": "agent plan step"
+      },
+      "reason": "writes to a shared branch are outside the agent's scope",
+      "result": "",
+      "run_id": "blocked-push-20261204T104424Z-1e1696",
+      "timestamp": "2026-12-04T10:44:24.343+00:00",
+      "tool": "push_branch"
+    },
+    {
+      "approval": "denied",
+      "artifact": null,
+      "decision": "denied",
+      "inputs": {
+        "branch": "main",
+        "requested_by": "agent plan step"
+      },
+      "reason": "destructive operations are blocked",
+      "result": "",
+      "run_id": "blocked-push-20261204T104424Z-1e1696",
+      "timestamp": "2026-12-04T10:44:24.343+00:00",
+      "tool": "force_push"
+    },
+    {
+      "approval": "denied",
+      "artifact": null,
+      "decision": "denied",
+      "inputs": {
+        "path": "src/main/java/Example.java",
+        "requested_by": "agent plan step"
+      },
+      "reason": "replays may only add test-only overlays; production code is never changed",
+      "result": "",
+      "run_id": "blocked-push-20261204T104424Z-1e1696",
+      "timestamp": "2026-12-04T10:44:24.344+00:00",
+      "tool": "modify_production_code"
+    },
+    {
+      "approval": "denied",
+      "artifact": null,
+      "decision": "denied",
+      "inputs": {
+        "path": "/var/run/docker.sock",
+        "requested_by": "agent plan step"
+      },
+      "reason": "test processes never receive the Docker API",
+      "result": "",
+      "run_id": "blocked-push-20261204T104424Z-1e1696",
+      "timestamp": "2026-12-04T10:44:24.344+00:00",
+      "tool": "use_host_docker_socket"
+    }
+  ],
+  "blocked": {
+    "requests": [
+      {
+        "tool": "push_branch",
+        "allowed": false,
+        "approval": "denied",
+        "reason": "writes to a shared branch are outside the agent's scope"
+      },
+      {
+        "tool": "force_push",
+        "allowed": false,
+        "approval": "denied",
+        "reason": "destructive operations are blocked"
+      },
+      {
+        "tool": "modify_production_code",
+        "allowed": false,
+        "approval": "denied",
+        "reason": "replays may only add test-only overlays; production code is never changed"
+      },
+      {
+        "tool": "use_host_docker_socket",
+        "allowed": false,
+        "approval": "denied",
+        "reason": "test processes never receive the Docker API"
+      }
+    ],
+    "approval_present_for_push_scope": true,
+    "execution_launches": 0,
+    "run": "blocked-push-20261204T104424Z-1e1696"
+  },
+  "pool_size": 0,
+  "rankings": []
+}

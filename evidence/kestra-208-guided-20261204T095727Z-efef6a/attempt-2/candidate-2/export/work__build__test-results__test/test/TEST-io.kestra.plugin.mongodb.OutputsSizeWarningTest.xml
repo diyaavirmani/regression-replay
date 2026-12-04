@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.kestra.plugin.mongodb.OutputsSizeWarningTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-04T10:16:44.109Z" hostname="a9e75a15a8ab" time="29.437">
+  <properties/>
+  <testcase name="findWarnsWhenTheJsonOfTheRowsPassesOneMiB()" classname="io.kestra.plugin.mongodb.OutputsSizeWarningTest" time="2.271"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[10:17:13.130 ?[31mWARN ?[0;39m ?[35mTest worker ?[0;39m ?[36munit-test   ?[0;39m The 7000 rows kept in the outputs take more than 1 MiB. Kestra rejects task results above 'kestra.queue.message-protection.limit' (1 MiB by default since 2.0). Set `store: true` to write the rows to internal storage instead.
+]]></system-err>
+</testsuite>

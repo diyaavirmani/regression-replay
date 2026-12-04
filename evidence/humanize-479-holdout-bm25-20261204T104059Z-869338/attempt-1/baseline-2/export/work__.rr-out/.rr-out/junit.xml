@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.720" timestamp="2026-12-04T10:43:46.706162+00:00" hostname="5b76932f1ee2"><testcase classname="tests.test_time" name="test_naturaltime[test_input29-7,995 years from now]" time="0.009"><failure message="OverflowError: date value out of range">test_input = datetime.datetime(9999, 12, 31, 0, 0)
+expected = '7,995 years from now'
+
+    @freeze_time(FROZEN_DATE)
+    @pytest.mark.parametrize(
+        "test_input, expected",
+        [
+            (NOW, "now"),
+            (NOW - dt.timedelta(seconds=1), "a second ago"),
+            (NOW - dt.timedelta(seconds=30), "30 seconds ago"),
+            (NOW - dt.timedelta(minutes=1, seconds=29), "a minute ago"),
+            (NOW - dt.timedelta(minutes=1, seconds=30), "2 minutes ago"),
+            (NOW - dt.timedelta(minutes=2), "2 minutes ago"),
+            (NOW - dt.timedelta(hours=1, minutes=29, seconds=30), "an hour ago"),
+            (NOW - dt.timedelta(hours=1, minutes=30, seconds=30), "2 hours ago"),
+            (NOW - dt.timedelta(hours=23, minutes=29, seconds=50), "23 hours ago"),
+            (NOW - dt.timedelta(hours=23, minutes=50, seconds=50), "a day ago"),
+            (NOW - dt.timedelta(days=1), "a day ago"),
+            (NOW - dt.timedelta(days=500), "1 year, 4 months ago"),
+            (NOW - dt.timedelta(days=365 * 2 + 35), "2 years ago"),
+            (NOW + dt.timedelta(seconds=1), "a second from now"),
+            (NOW + dt.timedelta(seconds=30), "30 seconds from now"),
+            (NOW + dt.timedelta(minutes=1, seconds=29), "a minute from now"),
+            (NOW + dt.timedelta(minutes=1, seconds=30), "2 minutes from now"),
+            (NOW + dt.timedelta(minutes=2), "2 minutes from now"),
+            (NOW + dt.timedelta(hours=1, minutes=29, seconds=30), "an hour from now"),
+            (NOW + dt.timedelta(hours=1, minutes=30, seconds=30), "2 hours from now"),
+            (NOW + dt.timedelta(hours=23, minutes=29, seconds=50), "23 hours from now"),
+            (NOW + dt.timedelta(hours=23, minutes=50, seconds=50), "a day from now"),
+            (NOW + dt.timedelta(days=1), "a day from now"),
+            (NOW + dt.timedelta(days=500), "1 year, 4 months from now"),
+            (NOW + dt.timedelta(days=365 * 2 + 35), "2 years from now"),
+            # regression tests for bugs in post-release humanize
+            (NOW + dt.timedelta(days=10000), "27 years from now"),
+            (NOW - dt.timedelta(days=365 + 35), "1 year, 1 month ago"),
+            (dt.timedelta(days=-10000), "27 years from now"),
+            (dt.timedelta(days=365 + 35), "1 year, 1 month ago"),
+            (dt.datetime(9999, 12, 31), "7,995 years from now"),
+            (dt.timedelta(days=-800_000), "2,192 years from now"),
+            (22.5, "22 seconds ago"),
+            (23.5, "24 seconds ago"),
+            (23.9, "24 seconds ago"),
+            (30, "30 seconds ago"),
+            (NOW - dt.timedelta(days=365 * 2 + 65), "2 years ago"),
+            (NOW - dt.timedelta(days=365 + 4), "1 year, 4 days ago"),
+            ("NaN", "NaN"),
+        ],
+    )
+    def test_naturaltime(
+        test_input: dt.datetime | dt.timedelta | float, expected: str
+    ) -&gt; None:
+&gt;       assert humanize.naturaltime(test_input) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_time.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/rr-site/humanize/time.py:298: in naturaltime
+    date, delta = _date_and_delta(value, now=now)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/rr-site/humanize/time.py:94: in _date_and_delta
+    return date, _abs_timedelta(delta)
+                 ^^^^^^^^^^^^^^^^^^^^^
+/tmp/rr-site/humanize/time.py:66: in _abs_timedelta
+    return now - (now + delta)
+                  ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = FakeDatetime(2010, 2, 2, 0, 0), other = datetime.timedelta(days=-2918254)
+
+    def __add__(self, other: Any) -&gt; "FakeDatetime":  # type: ignore
+&gt;       result = real_datetime.__add__(self, other)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       OverflowError: date value out of range
+
+/cache/venv/lib/python3.12/site-packages/freezegun/api.py:367: OverflowError</failure></testcase></testsuite></testsuites>

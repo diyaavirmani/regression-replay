@@ -1,0 +1,1574 @@
+{
+  "schema_version": "1",
+  "run_id": "kestra-208-guided-20261204T095727Z-efef6a",
+  "created_at": "2026-12-04T09:57:32.484+00:00",
+  "repository": "kestra-io/plugin-mongodb",
+  "repository_url": "https://github.com/kestra-io/plugin-mongodb",
+  "baseline": "c2c38c8bb414950f8fbe66ff9954b65590722147",
+  "candidate": "69195f1de8f9113a422bb82990900197ae3acf50",
+  "claim": {
+    "repository": "kestra-io/plugin-mongodb",
+    "source_url": "https://github.com/kestra-io/plugin-mongodb/pull/208#issuecomment-6521679225",
+    "issue_title": "The outputs size warning under-counts rows with ObjectIds and dates",
+    "reported_symptom": "The warning for large outputs measures the BSON size of the rows, but the queue measures JSON. ObjectIds and dates grow in JSON (a typical document is about 1.5x larger), so between roughly 5,700 and 8,600 such documents Kestra 2.0 failed the task with no warning first.",
+    "triggering_input": "Find with the default store: false over several thousand documents with ObjectIds and dates, whose JSON passes 1 MiB while their BSON stays under it",
+    "expected_behavior": "The task logs one warning naming the store option when the JSON of the rows kept in the outputs passes 1 MiB, and it still returns every row.",
+    "affected_component": "Find, Aggregate and Trigger outputs size warning (OutputsSize)",
+    "expected_failure": {
+      "observable": "assertion_mismatch",
+      "exception_types": [],
+      "assertion_terms": [
+        "warn"
+      ]
+    },
+    "observable_assertion": "Find logs one warning naming store: true when rows with ObjectIds and dates pass 1 MiB as JSON, and returns all of those rows",
+    "uncertainty": [],
+    "clarification_required": null,
+    "out_of_scope": [
+      "that an oversized task now completes on a Kestra server: the queue can still reject a result above its limit, and only the plugin warning and returned rows are exercised",
+      "Aggregate and Trigger, unless the selected test exercises them",
+      "documents of other shapes or sizes than the selected fixture"
+    ]
+  },
+  "claim_fingerprint": "e5838d8478622be2d791382ee33d2b0070b22703c55713bc6e6fc103e96f80ea",
+  "profile_fingerprint": "7e32a683cec598beee414d6b77d2b825a1a64d08315c23669a6f4d7e3bd14b43",
+  "pool_fingerprint": "be4fbdcbcfb19948cfb1038c72ccd1ff7172c1414778ddef2a55e974e99fd051",
+  "candidate_count": 94,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "ac68ea49d62bb17380533d23e38920142b3a2df5373c1209f06f45472fca92a1",
+      "pool_fingerprint": "be4fbdcbcfb19948cfb1038c72ccd1ff7172c1414778ddef2a55e974e99fd051",
+      "candidate_count": 94,
+      "entries": [
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+          "score": 94.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.triggerWarnsWhenItsRowsPassOneMiB",
+          "score": 93.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer",
+          "score": 92.0,
+          "rank": 2
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseTrueIsSentToTheServer",
+          "score": 91.0,
+          "rank": 3
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInData",
+          "score": 90.0,
+          "rank": 4
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInDataWithExpressionPipeline",
+          "score": 89.0,
+          "rank": 5
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.fetchOneReturnsASingleRow",
+          "score": 88.0,
+          "rank": 6
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.noneReturnsOnlyTheSize",
+          "score": 87.0,
+          "rank": 7
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testComplexPipeline",
+          "score": 86.0,
+          "rank": 8
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testEmptyPipeline",
+          "score": 85.0,
+          "rank": 9
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testGroupByAuthor",
+          "score": 84.0,
+          "rank": 10
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testProjection",
+          "score": 83.0,
+          "rank": 11
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testSimpleAggregation",
+          "score": 82.0,
+          "rank": 12
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithLookup",
+          "score": 81.0,
+          "rank": 13
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithMaxTimeMs",
+          "score": 80.0,
+          "rank": 14
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithStore",
+          "score": 79.0,
+          "rank": 15
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.aggregateReturnsTheSameValuesOnEveryPath",
+          "score": 78.0,
+          "rank": 16
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.findReturnsTheSameValuesOnEveryPath",
+          "score": 77.0,
+          "rank": 17
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.loadWritesTheExtendedJsonBackAsTheSameType",
+          "score": 76.0,
+          "rank": 18
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.triggerReturnsTheSameValues",
+          "score": 75.0,
+          "rank": 19
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.deleteManyWithANullFilterLeavesOtherDocuments",
+          "score": 74.0,
+          "rank": 20
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneDocumentId",
+          "score": 73.0,
+          "rank": 21
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneIntegerId",
+          "score": 72.0,
+          "rank": 22
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneLegacyUuidIdStaysRaw",
+          "score": 71.0,
+          "rank": 23
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneLongId",
+          "score": 70.0,
+          "rank": 24
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneObjectId",
+          "score": 69.0,
+          "rank": 25
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneStoresANullField",
+          "score": 68.0,
+          "rank": 26
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneStringId",
+          "score": 67.0,
+          "rank": 27
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneUuidId",
+          "score": 66.0,
+          "rank": 28
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneWithNestedIdWrittenLast",
+          "score": 65.0,
+          "rank": 29
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.run",
+          "score": 64.0,
+          "rank": 30
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.updateOneSetsAFieldToNull",
+          "score": 63.0,
+          "rank": 31
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.FindTest.run",
+          "score": 62.0,
+          "rank": 32
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.FindTest.shouldPreserveFieldOrder",
+          "score": 61.0,
+          "rank": 33
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killBeforeRunStopsTheRun",
+          "score": 60.0,
+          "rank": 34
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killOnlyStopsTheKilledClient",
+          "score": 59.0,
+          "rank": 35
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killSessionsWithoutRecordedSessionsKillsNothing",
+          "score": 58.0,
+          "rank": 36
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsFindOnTheServer",
+          "score": 57.0,
+          "rank": 37
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsTriggerEvaluationOnTheServer",
+          "score": 56.0,
+          "rank": 38
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsUpdateManyWrites",
+          "score": 55.0,
+          "rank": 39
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killingTheExecutionStopsTheOperationOnTheServer",
+          "score": 54.0,
+          "rank": 40
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.failedWriteReportsTheRecordAndWhatWasApplied",
+          "score": 53.0,
+          "rank": 41
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.retryWithIdKeyFailsOnTheFirstRecordAlreadyWritten",
+          "score": 52.0,
+          "rank": 42
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.run",
+          "score": 51.0,
+          "rank": 43
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithCustomStringNumericAndMissingIdKey",
+          "score": 50.0,
+          "rank": 44
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithExtendedJson",
+          "score": 49.0,
+          "rank": 45
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKey",
+          "score": 48.0,
+          "rank": 46
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyId",
+          "score": 47.0,
+          "rank": 47
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyIdNotRemoved",
+          "score": 46.0,
+          "rank": 48
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithNestedIdWrittenLast",
+          "score": 45.0,
+          "rank": 49
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.aggregateJsonStringKeepsANull",
+          "score": 44.0,
+          "rank": 50
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.deleteManyWithEmptyMapFilterFails",
+          "score": 43.0,
+          "rank": 51
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.mapFormPipelineStillRenders",
+          "score": 42.0,
+          "rank": 52
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullFilterEntryStaysInTheDocument",
+          "score": 41.0,
+          "rank": 53
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullInsideAnArrayStaysInTheDocument",
+          "score": 40.0,
+          "rank": 54
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullSetEntryStaysInTheDocument",
+          "score": 39.0,
+          "rank": 55
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullDocumentField",
+          "score": 38.0,
+          "rank": 56
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullFilter",
+          "score": 37.0,
+          "rank": 57
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.stringFormStillParsesANull",
+          "score": 36.0,
+          "rank": 58
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.updateWithEmptySetFails",
+          "score": 35.0,
+          "rank": 59
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.aggregateWarnsWhenFetchedRowsPassOneMiB",
+          "score": 34.0,
+          "rank": 60
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findDoesNotWarnUnderOneMiBOrWhenStoring",
+          "score": 33.0,
+          "rank": 61
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+          "score": 32.0,
+          "rank": 62
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.RunnerTest.aggregateSimple",
+          "score": 31.0,
+          "rank": 63
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.RunnerTest.mongoAggregateExample",
+          "score": 30.0,
+          "rank": 64
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.RunnerTest.nullFilterStringForm",
+          "score": 29.0,
+          "rank": 65
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerEvaluateKillTest.killDuringFetchAbortsEvaluationAndCleansUp",
+          "score": 28.0,
+          "rank": 66
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerEvaluateKillTest.killDuringStoreFetchAbortsEvaluationAndCleansUp",
+          "score": 27.0,
+          "rank": 67
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.inFlightStateIsExcludedFromToString",
+          "score": 26.0,
+          "rank": 68
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killAfterEvaluateCompletionIsNoop",
+          "score": 25.0,
+          "rank": 69
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killBeforeEvaluateIsNoop",
+          "score": 24.0,
+          "rank": 70
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killClosesClientAndIsIdempotent",
+          "score": 23.0,
+          "rank": 71
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killClosesCursorAndIsIdempotent",
+          "score": 22.0,
+          "rank": 72
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killDoesNotBlockWhenClientCloseHangs",
+          "score": 21.0,
+          "rank": 73
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killDoesNotBlockWhenCursorCloseHangs",
+          "score": 20.0,
+          "rank": 74
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerStoreTest.run",
+          "score": 19.0,
+          "rank": 75
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.changingTheWatermarkFieldStartsAgain",
+          "score": 18.0,
+          "rank": 76
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.documentsOfAnotherTypeThanThePositionAreNeverReturned",
+          "score": 17.0,
+          "rank": 77
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.documentsSharingAValueAreNotSkippedWhenLimitSplitsThem",
+          "score": 16.0,
+          "rank": 78
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.eachNewOrUpdatedDocumentIsDeliveredOnce",
+          "score": 15.0,
+          "rank": 79
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.eachTriggerKeepsItsOwnPosition",
+          "score": 14.0,
+          "rank": 80
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.idWatermark",
+          "score": 13.0,
+          "rank": 81
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.nestedFieldAndDocumentsWithoutAValue",
+          "score": 12.0,
+          "rank": 82
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.objectIdWatermark",
+          "score": 11.0,
+          "rank": 83
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.positionIsNotSavedWhenTheExecutionCantBeGenerated",
+          "score": 10.0,
+          "rank": 84
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.positionIsStoredInTheNamespaceKvStore",
+          "score": 9.0,
+          "rank": 85
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.sortAndSkipCantBeCombinedWithAWatermark",
+          "score": 8.0,
+          "rank": 86
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.storedResultsAdvanceTheWatermark",
+          "score": 7.0,
+          "rank": 87
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.stringWatermark",
+          "score": 6.0,
+          "rank": 88
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsAreDeliveredInMongoDbOrderWhateverTheTypeOfTheirId",
+          "score": 5.0,
+          "rank": 89
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWhoseIdLooksLikeAFieldPathAreDeliveredOnce",
+          "score": 4.0,
+          "rank": 90
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWithAnIdOfAnotherTypeAreNotSkippedWhenLimitSplitsThem",
+          "score": 3.0,
+          "rank": 91
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWrittenLaterWithAnIdOfAnotherTypeAreDelivered",
+          "score": 2.0,
+          "rank": 92
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.withoutWatermarkEveryPollDeliversTheSameDocuments",
+          "score": 1.0,
+          "rank": 93
+        }
+      ],
+      "latency_ms": 3.599,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "ac68ea49d62bb17380533d23e38920142b3a2df5373c1209f06f45472fca92a1",
+      "pool_fingerprint": "be4fbdcbcfb19948cfb1038c72ccd1ff7172c1414778ddef2a55e974e99fd051",
+      "candidate_count": 94,
+      "entries": [
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+          "score": 45.84393002,
+          "rank": 0
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+          "score": 45.62487288,
+          "rank": 1
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.aggregateWarnsWhenFetchedRowsPassOneMiB",
+          "score": 41.61185653,
+          "rank": 2
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findDoesNotWarnUnderOneMiBOrWhenStoring",
+          "score": 40.61133752,
+          "rank": 3
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.triggerWarnsWhenItsRowsPassOneMiB",
+          "score": 38.33217537,
+          "rank": 4
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.findReturnsTheSameValuesOnEveryPath",
+          "score": 27.36277513,
+          "rank": 5
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.aggregateReturnsTheSameValuesOnEveryPath",
+          "score": 24.94185318,
+          "rank": 6
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.triggerReturnsTheSameValues",
+          "score": 17.59438046,
+          "rank": 7
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.fetchOneReturnsASingleRow",
+          "score": 16.17292737,
+          "rank": 8
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithExtendedJson",
+          "score": 12.42936337,
+          "rank": 9
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneWithNestedIdWrittenLast",
+          "score": 12.27320371,
+          "rank": 10
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.RunnerTest.nullFilterStringForm",
+          "score": 12.09249846,
+          "rank": 11
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.noneReturnsOnlyTheSize",
+          "score": 11.9165298,
+          "rank": 12
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullFilterEntryStaysInTheDocument",
+          "score": 11.76221099,
+          "rank": 13
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.RunnerTest.mongoAggregateExample",
+          "score": 11.44264281,
+          "rank": 14
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.failedWriteReportsTheRecordAndWhatWasApplied",
+          "score": 11.32487149,
+          "rank": 15
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.loadWritesTheExtendedJsonBackAsTheSameType",
+          "score": 11.10477737,
+          "rank": 16
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsAreDeliveredInMongoDbOrderWhateverTheTypeOfTheirId",
+          "score": 10.50846046,
+          "rank": 17
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.withoutWatermarkEveryPollDeliversTheSameDocuments",
+          "score": 10.41416509,
+          "rank": 18
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWhoseIdLooksLikeAFieldPathAreDeliveredOnce",
+          "score": 10.34080659,
+          "rank": 19
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.retryWithIdKeyFailsOnTheFirstRecordAlreadyWritten",
+          "score": 10.12926449,
+          "rank": 20
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.FindTest.run",
+          "score": 9.58366447,
+          "rank": 21
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testProjection",
+          "score": 9.52324563,
+          "rank": 22
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullFilter",
+          "score": 9.32841786,
+          "rank": 23
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithStore",
+          "score": 8.93428924,
+          "rank": 24
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.storedResultsAdvanceTheWatermark",
+          "score": 8.87733234,
+          "rank": 25
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullInsideAnArrayStaysInTheDocument",
+          "score": 8.77414834,
+          "rank": 26
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithCustomStringNumericAndMissingIdKey",
+          "score": 8.6519274,
+          "rank": 27
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneLegacyUuidIdStaysRaw",
+          "score": 8.41336522,
+          "rank": 28
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullSetEntryStaysInTheDocument",
+          "score": 8.05482876,
+          "rank": 29
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyIdNotRemoved",
+          "score": 7.94682935,
+          "rank": 30
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerStoreTest.run",
+          "score": 7.8871518,
+          "rank": 31
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer",
+          "score": 7.75896045,
+          "rank": 32
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.RunnerTest.aggregateSimple",
+          "score": 7.67470682,
+          "rank": 33
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.stringFormStillParsesANull",
+          "score": 7.63550132,
+          "rank": 34
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.run",
+          "score": 7.19189261,
+          "rank": 35
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.aggregateJsonStringKeepsANull",
+          "score": 7.18325434,
+          "rank": 36
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerEvaluateKillTest.killDuringStoreFetchAbortsEvaluationAndCleansUp",
+          "score": 6.86471696,
+          "rank": 37
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.objectIdWatermark",
+          "score": 6.70703084,
+          "rank": 38
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWrittenLaterWithAnIdOfAnotherTypeAreDelivered",
+          "score": 6.70393958,
+          "rank": 39
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.mapFormPipelineStillRenders",
+          "score": 6.61280418,
+          "rank": 40
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullDocumentField",
+          "score": 6.60213384,
+          "rank": 41
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneDocumentId",
+          "score": 6.48094922,
+          "rank": 42
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWithAnIdOfAnotherTypeAreNotSkippedWhenLimitSplitsThem",
+          "score": 6.41163374,
+          "rank": 43
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneObjectId",
+          "score": 6.34588623,
+          "rank": 44
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.updateOneSetsAFieldToNull",
+          "score": 6.31561288,
+          "rank": 45
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithNestedIdWrittenLast",
+          "score": 6.11235666,
+          "rank": 46
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testEmptyPipeline",
+          "score": 5.86899494,
+          "rank": 47
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.eachTriggerKeepsItsOwnPosition",
+          "score": 5.84803932,
+          "rank": 48
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithMaxTimeMs",
+          "score": 5.80733536,
+          "rank": 49
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneStoresANullField",
+          "score": 5.56312165,
+          "rank": 50
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testSimpleAggregation",
+          "score": 5.54549192,
+          "rank": 51
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.run",
+          "score": 5.52368881,
+          "rank": 52
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testGroupByAuthor",
+          "score": 5.50945571,
+          "rank": 53
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.FindTest.shouldPreserveFieldOrder",
+          "score": 5.35578008,
+          "rank": 54
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.positionIsNotSavedWhenTheExecutionCantBeGenerated",
+          "score": 5.32175804,
+          "rank": 55
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.nestedFieldAndDocumentsWithoutAValue",
+          "score": 5.18268834,
+          "rank": 56
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithLookup",
+          "score": 5.13246078,
+          "rank": 57
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.documentsOfAnotherTypeThanThePositionAreNeverReturned",
+          "score": 5.02472236,
+          "rank": 58
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.documentsSharingAValueAreNotSkippedWhenLimitSplitsThem",
+          "score": 4.95136752,
+          "rank": 59
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKey",
+          "score": 4.70297324,
+          "rank": 60
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyId",
+          "score": 4.67069162,
+          "rank": 61
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testComplexPipeline",
+          "score": 4.662341,
+          "rank": 62
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsUpdateManyWrites",
+          "score": 4.52156558,
+          "rank": 63
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInData",
+          "score": 4.49871799,
+          "rank": 64
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.positionIsStoredInTheNamespaceKvStore",
+          "score": 4.45145186,
+          "rank": 65
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInDataWithExpressionPipeline",
+          "score": 4.40378155,
+          "rank": 66
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killDoesNotBlockWhenClientCloseHangs",
+          "score": 4.37819857,
+          "rank": 67
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killDoesNotBlockWhenCursorCloseHangs",
+          "score": 4.34961368,
+          "rank": 68
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.eachNewOrUpdatedDocumentIsDeliveredOnce",
+          "score": 4.04800275,
+          "rank": 69
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.updateWithEmptySetFails",
+          "score": 4.04173822,
+          "rank": 70
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneIntegerId",
+          "score": 4.03769688,
+          "rank": 71
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneStringId",
+          "score": 3.98771757,
+          "rank": 72
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerEvaluateKillTest.killDuringFetchAbortsEvaluationAndCleansUp",
+          "score": 3.95178866,
+          "rank": 73
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneLongId",
+          "score": 3.93912416,
+          "rank": 74
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.deleteManyWithEmptyMapFilterFails",
+          "score": 3.8192841,
+          "rank": 75
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.deleteManyWithANullFilterLeavesOtherDocuments",
+          "score": 3.76601456,
+          "rank": 76
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneUuidId",
+          "score": 3.57405675,
+          "rank": 77
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killSessionsWithoutRecordedSessionsKillsNothing",
+          "score": 3.49579191,
+          "rank": 78
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseTrueIsSentToTheServer",
+          "score": 3.06273376,
+          "rank": 79
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.changingTheWatermarkFieldStartsAgain",
+          "score": 2.73363348,
+          "rank": 80
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.idWatermark",
+          "score": 2.66621722,
+          "rank": 81
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.stringWatermark",
+          "score": 2.57958431,
+          "rank": 82
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killOnlyStopsTheKilledClient",
+          "score": 2.08278347,
+          "rank": 83
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killClosesCursorAndIsIdempotent",
+          "score": 1.99535222,
+          "rank": 84
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.inFlightStateIsExcludedFromToString",
+          "score": 1.8135712,
+          "rank": 85
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killAfterEvaluateCompletionIsNoop",
+          "score": 1.80066645,
+          "rank": 86
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsFindOnTheServer",
+          "score": 1.6876447,
+          "rank": 87
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killBeforeEvaluateIsNoop",
+          "score": 1.61873561,
+          "rank": 88
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killClosesClientAndIsIdempotent",
+          "score": 1.58837006,
+          "rank": 89
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsTriggerEvaluationOnTheServer",
+          "score": 1.58060792,
+          "rank": 90
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killBeforeRunStopsTheRun",
+          "score": 1.55536133,
+          "rank": 91
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.sortAndSkipCantBeCombinedWithAWatermark",
+          "score": 1.25806153,
+          "rank": 92
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killingTheExecutionStopsTheOperationOnTheServer",
+          "score": 1.1230978,
+          "rank": 93
+        }
+      ],
+      "latency_ms": 51.774,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "cec5b08cc50671fc2e2fd3aa66917fd4a3a6f0e93056fb1819dad1c3325628a6",
+      "pool_fingerprint": "be4fbdcbcfb19948cfb1038c72ccd1ff7172c1414778ddef2a55e974e99fd051",
+      "candidate_count": 93,
+      "entries": [
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+          "score": 47.54146268,
+          "rank": 0
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findDoesNotWarnUnderOneMiBOrWhenStoring",
+          "score": 44.30480167,
+          "rank": 1
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.aggregateWarnsWhenFetchedRowsPassOneMiB",
+          "score": 43.37918944,
+          "rank": 2
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.triggerWarnsWhenItsRowsPassOneMiB",
+          "score": 40.00544555,
+          "rank": 3
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.findReturnsTheSameValuesOnEveryPath",
+          "score": 27.64126481,
+          "rank": 4
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.aggregateReturnsTheSameValuesOnEveryPath",
+          "score": 25.1676263,
+          "rank": 5
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.triggerReturnsTheSameValues",
+          "score": 17.75962999,
+          "rank": 6
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.fetchOneReturnsASingleRow",
+          "score": 16.26509291,
+          "rank": 7
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithExtendedJson",
+          "score": 14.20000405,
+          "rank": 8
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneWithNestedIdWrittenLast",
+          "score": 12.54205663,
+          "rank": 9
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullFilterEntryStaysInTheDocument",
+          "score": 12.34034443,
+          "rank": 10
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.RunnerTest.nullFilterStringForm",
+          "score": 12.24952979,
+          "rank": 11
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.noneReturnsOnlyTheSize",
+          "score": 11.96886075,
+          "rank": 12
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.RunnerTest.mongoAggregateExample",
+          "score": 11.46930312,
+          "rank": 13
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.loadWritesTheExtendedJsonBackAsTheSameType",
+          "score": 11.40296683,
+          "rank": 14
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.failedWriteReportsTheRecordAndWhatWasApplied",
+          "score": 11.31274626,
+          "rank": 15
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyIdNotRemoved",
+          "score": 10.77586092,
+          "rank": 16
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsAreDeliveredInMongoDbOrderWhateverTheTypeOfTheirId",
+          "score": 10.56515639,
+          "rank": 17
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.withoutWatermarkEveryPollDeliversTheSameDocuments",
+          "score": 10.49108788,
+          "rank": 18
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithStore",
+          "score": 10.47429329,
+          "rank": 19
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.storedResultsAdvanceTheWatermark",
+          "score": 10.47100169,
+          "rank": 20
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWhoseIdLooksLikeAFieldPathAreDeliveredOnce",
+          "score": 10.39934378,
+          "rank": 21
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerStoreTest.run",
+          "score": 10.2697711,
+          "rank": 22
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.retryWithIdKeyFailsOnTheFirstRecordAlreadyWritten",
+          "score": 10.08343351,
+          "rank": 23
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.FindTest.run",
+          "score": 9.77450857,
+          "rank": 24
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testProjection",
+          "score": 9.60387184,
+          "rank": 25
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullFilter",
+          "score": 9.55378982,
+          "rank": 26
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullInsideAnArrayStaysInTheDocument",
+          "score": 8.8083127,
+          "rank": 27
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithCustomStringNumericAndMissingIdKey",
+          "score": 8.78447683,
+          "rank": 28
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWithAnIdOfAnotherTypeAreNotSkippedWhenLimitSplitsThem",
+          "score": 8.76584183,
+          "rank": 29
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneLegacyUuidIdStaysRaw",
+          "score": 8.46263852,
+          "rank": 30
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullSetEntryStaysInTheDocument",
+          "score": 8.08037916,
+          "rank": 31
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer",
+          "score": 7.77717051,
+          "rank": 32
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.RunnerTest.aggregateSimple",
+          "score": 7.74808073,
+          "rank": 33
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.positionIsNotSavedWhenTheExecutionCantBeGenerated",
+          "score": 7.67950536,
+          "rank": 34
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.stringFormStillParsesANull",
+          "score": 7.65237759,
+          "rank": 35
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.documentsSharingAValueAreNotSkippedWhenLimitSplitsThem",
+          "score": 7.45531508,
+          "rank": 36
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.aggregateJsonStringKeepsANull",
+          "score": 7.40701605,
+          "rank": 37
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.run",
+          "score": 7.33156048,
+          "rank": 38
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerEvaluateKillTest.killDuringStoreFetchAbortsEvaluationAndCleansUp",
+          "score": 7.03970605,
+          "rank": 39
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testComplexPipeline",
+          "score": 6.97279511,
+          "rank": 40
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.FindTest.shouldPreserveFieldOrder",
+          "score": 6.85583649,
+          "rank": 41
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.tiedDocumentsWrittenLaterWithAnIdOfAnotherTypeAreDelivered",
+          "score": 6.84868727,
+          "rank": 42
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullDocumentField",
+          "score": 6.84653391,
+          "rank": 43
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.objectIdWatermark",
+          "score": 6.79902,
+          "rank": 44
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInData",
+          "score": 6.74283612,
+          "rank": 45
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killDoesNotBlockWhenClientCloseHangs",
+          "score": 6.63277802,
+          "rank": 46
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.mapFormPipelineStillRenders",
+          "score": 6.6160219,
+          "rank": 47
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneDocumentId",
+          "score": 6.60452801,
+          "rank": 48
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInDataWithExpressionPipeline",
+          "score": 6.60341272,
+          "rank": 49
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killDoesNotBlockWhenCursorCloseHangs",
+          "score": 6.59251257,
+          "rank": 50
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneObjectId",
+          "score": 6.49512641,
+          "rank": 51
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.updateOneSetsAFieldToNull",
+          "score": 6.45106706,
+          "rank": 52
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKey",
+          "score": 6.42524564,
+          "rank": 53
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithNestedIdWrittenLast",
+          "score": 6.17554043,
+          "rank": 54
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testEmptyPipeline",
+          "score": 5.97070122,
+          "rank": 55
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithMaxTimeMs",
+          "score": 5.90766222,
+          "rank": 56
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.updateWithEmptySetFails",
+          "score": 5.87627443,
+          "rank": 57
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.eachTriggerKeepsItsOwnPosition",
+          "score": 5.87244687,
+          "rank": 58
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneStoresANullField",
+          "score": 5.69053228,
+          "rank": 59
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testSimpleAggregation",
+          "score": 5.64004173,
+          "rank": 60
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testGroupByAuthor",
+          "score": 5.60284226,
+          "rank": 61
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.deleteManyWithEmptyMapFilterFails",
+          "score": 5.55101319,
+          "rank": 62
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.run",
+          "score": 5.54872078,
+          "rank": 63
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.nestedFieldAndDocumentsWithoutAValue",
+          "score": 5.29236796,
+          "rank": 64
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithLookup",
+          "score": 5.21709345,
+          "rank": 65
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.documentsOfAnotherTypeThanThePositionAreNeverReturned",
+          "score": 5.12924688,
+          "rank": 66
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyId",
+          "score": 4.86668799,
+          "rank": 67
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsUpdateManyWrites",
+          "score": 4.60601634,
+          "rank": 68
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.positionIsStoredInTheNamespaceKvStore",
+          "score": 4.58721996,
+          "rank": 69
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.inFlightStateIsExcludedFromToString",
+          "score": 4.46890337,
+          "rank": 70
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneIntegerId",
+          "score": 4.12804022,
+          "rank": 71
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.eachNewOrUpdatedDocumentIsDeliveredOnce",
+          "score": 4.1142319,
+          "rank": 72
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneStringId",
+          "score": 4.07658874,
+          "rank": 73
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneLongId",
+          "score": 4.02657262,
+          "rank": 74
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerEvaluateKillTest.killDuringFetchAbortsEvaluationAndCleansUp",
+          "score": 4.02565846,
+          "rank": 75
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.deleteManyWithANullFilterLeavesOtherDocuments",
+          "score": 3.85472619,
+          "rank": 76
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.CrudTest.insertOneUuidId",
+          "score": 3.65108304,
+          "rank": 77
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killSessionsWithoutRecordedSessionsKillsNothing",
+          "score": 3.55602357,
+          "rank": 78
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseTrueIsSentToTheServer",
+          "score": 3.11052397,
+          "rank": 79
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.changingTheWatermarkFieldStartsAgain",
+          "score": 2.78094427,
+          "rank": 80
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.idWatermark",
+          "score": 2.71462459,
+          "rank": 81
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.stringWatermark",
+          "score": 2.62559223,
+          "rank": 82
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killOnlyStopsTheKilledClient",
+          "score": 2.12015121,
+          "rank": 83
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killClosesCursorAndIsIdempotent",
+          "score": 2.02910638,
+          "rank": 84
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killAfterEvaluateCompletionIsNoop",
+          "score": 1.83832444,
+          "rank": 85
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsFindOnTheServer",
+          "score": 1.72245184,
+          "rank": 86
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killBeforeEvaluateIsNoop",
+          "score": 1.65384142,
+          "rank": 87
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerKillTest.killClosesClientAndIsIdempotent",
+          "score": 1.62255781,
+          "rank": 88
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killStopsTriggerEvaluationOnTheServer",
+          "score": 1.61265094,
+          "rank": 89
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killBeforeRunStopsTheRun",
+          "score": 1.58819725,
+          "rank": 90
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.TriggerWatermarkTest.sortAndSkipCantBeCombinedWithAWatermark",
+          "score": 1.28290737,
+          "rank": 91
+        },
+        {
+          "candidate_id": "junit:io.kestra.plugin.mongodb.KillTest.killingTheExecutionStopsTheOperationOnTheServer",
+          "score": 1.14758754,
+          "rank": 92
+        }
+      ],
+      "latency_ms": 72.534,
+      "usage": {},
+      "request_id": null,
+      "excluded": [
+        "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB"
+      ]
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+      "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+      "classname": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+      "name": "findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+      "test_file": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+      "test_file_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+      "overlays": [
+        {
+          "path": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java\n+++ overlay/src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java\n@@ -2,4 +2,5 @@\n \n import java.util.ArrayList;\n+import java.util.Date;\n import java.util.List;\n import java.util.Locale;\n@@ -8,8 +9,7 @@\n \n import org.bson.Document;\n+import org.bson.types.ObjectId;\n import org.junit.jupiter.api.BeforeAll;\n import org.junit.jupiter.api.Test;\n-\n-import com.mongodb.client.MongoClient;\n \n import io.kestra.core.models.property.Property;\n@@ -33,18 +33,48 @@\n \n class OutputsSizeWarningTest extends MongoDbContainer {\n-    private static final String DATABASE = \"ut_\" + IdUtils.create().toLowerCase(Locale.ROOT);\n+    private static final String DATABASE = \"ut_%s\".formatted(IdUtils.create().toLowerCase(Locale.ROOT));\n     private static final String COLLECTION = \"big\";\n+    private static final String TYPED_COLLECTION = \"typed\";\n \n-    // 1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it\n+    // 1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it.\n+    // 7,000 documents with ObjectIds and dates: about 850 KB as BSON but 1.3 MB as the JSON the queue measures.\n     @BeforeAll\n     void seed() {\n-        try (MongoClient client = getMongoClient()) {\n+        try (var client = getMongoClient()) {\n             var payload = \"x\".repeat(1000);\n             var documents = new ArrayList<Document>();\n-            for (int i = 0; i < 1100; i++) {\n+            for (var i = 0; i < 1100; i++) {\n                 documents.add(new Document(\"_id\", i).append(\"payload\", payload));\n             }\n             client.getDatabase(DATABASE).getCollection(COLLECTION).insertMany(documents);\n+\n+            var typed = new ArrayList<Document>();\n+            for (var i = 0; i < 7000; i++) {\n+                typed.add(\n+                    new Document(\"_id\", new ObjectId())\n+                        .append(\"userId\", new ObjectId())\n+                        .append(\"createdAt\", new Date(1_700_000_000_000L))\n+                        .append(\"updatedAt\", new Date(1_700_000_100_000L))\n+                        .append(\"amount\", 1234.5678)\n+                        .append(\"status\", \"ok\")\n+                        .append(\"count\", 42)\n+                );\n+            }\n+            client.getDatabase(DATABASE).getCollection(TYPED_COLLECTION).insertMany(typed);\n         }\n+    }\n+\n+    @Test\n+    void findWarnsWhenTheJsonOfTheRowsPassesOneMiB() throws Exception {\n+        var runContext = runContextFactory.of(Map.of());\n+        var find = find().collection(Property.ofValue(TYPED_COLLECTION)).build();\n+\n+        var warnings = warnings(runContext, () ->\n+        {\n+            assertThat(find.run(runContext).getRows(), hasSize(7000));\n+            return null;\n+        });\n+\n+        assertThat(warnings, contains(allOf(containsString(\"7000 rows\"), containsString(\"store: true\"))));\n     }\n \n@@ -88,5 +118,5 @@\n     void triggerWarnsWhenItsRowsPassOneMiB() throws Exception {\n         var trigger = Trigger.builder()\n-            .id(\"watch_\" + IdUtils.create())\n+            .id(\"watch_%s\".formatted(IdUtils.create()))\n             .type(Trigger.class.getName())\n             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())\n@@ -103,4 +133,6 @@\n     private Find.FindBuilder<?, ?> find() {\n         return Find.builder()\n+            .id(IdUtils.create())\n+            .type(Find.class.getName())\n             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())\n             .database(Property.ofValue(DATABASE))\n@@ -110,4 +142,6 @@\n     private Aggregate.AggregateBuilder<?, ?> aggregate() {\n         return Aggregate.builder()\n+            .id(IdUtils.create())\n+            .type(Aggregate.class.getName())\n             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())\n             .database(Property.ofValue(DATABASE))\n"
+        },
+        {
+          "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbContainer.java",
+          "kind": "service",
+          "applies_to": "both",
+          "sha256": "113658adfda138a8a8d3e9be8a5e45059ac2a78def68c90de5eb328b21ab1bf4",
+          "reason": "Use the runner-provided mongo:9.0 replica set instead of starting one through the Docker API; repository code gets no Docker access.",
+          "diff": ""
+        }
+      ],
+      "services": [
+        "mongodb"
+      ],
+      "selected_by": "reviewer",
+      "selection_reason": "supplied by the reviewer",
+      "guided": true
+    },
+    {
+      "attempt": 2,
+      "candidate_id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "selector": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "classname": "io.kestra.plugin.mongodb.OutputsSizeWarningTest",
+      "name": "findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "test_file": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+      "test_file_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+      "overlays": [
+        {
+          "path": "src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java\n+++ overlay/src/test/java/io/kestra/plugin/mongodb/OutputsSizeWarningTest.java\n@@ -2,4 +2,5 @@\n \n import java.util.ArrayList;\n+import java.util.Date;\n import java.util.List;\n import java.util.Locale;\n@@ -8,8 +9,7 @@\n \n import org.bson.Document;\n+import org.bson.types.ObjectId;\n import org.junit.jupiter.api.BeforeAll;\n import org.junit.jupiter.api.Test;\n-\n-import com.mongodb.client.MongoClient;\n \n import io.kestra.core.models.property.Property;\n@@ -33,18 +33,48 @@\n \n class OutputsSizeWarningTest extends MongoDbContainer {\n-    private static final String DATABASE = \"ut_\" + IdUtils.create().toLowerCase(Locale.ROOT);\n+    private static final String DATABASE = \"ut_%s\".formatted(IdUtils.create().toLowerCase(Locale.ROOT));\n     private static final String COLLECTION = \"big\";\n+    private static final String TYPED_COLLECTION = \"typed\";\n \n-    // 1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it\n+    // 1,100 documents of about 1,030 bytes: 1,100 of them pass 1 MiB, 900 stay under it.\n+    // 7,000 documents with ObjectIds and dates: about 850 KB as BSON but 1.3 MB as the JSON the queue measures.\n     @BeforeAll\n     void seed() {\n-        try (MongoClient client = getMongoClient()) {\n+        try (var client = getMongoClient()) {\n             var payload = \"x\".repeat(1000);\n             var documents = new ArrayList<Document>();\n-            for (int i = 0; i < 1100; i++) {\n+            for (var i = 0; i < 1100; i++) {\n                 documents.add(new Document(\"_id\", i).append(\"payload\", payload));\n             }\n             client.getDatabase(DATABASE).getCollection(COLLECTION).insertMany(documents);\n+\n+            var typed = new ArrayList<Document>();\n+            for (var i = 0; i < 7000; i++) {\n+                typed.add(\n+                    new Document(\"_id\", new ObjectId())\n+                        .append(\"userId\", new ObjectId())\n+                        .append(\"createdAt\", new Date(1_700_000_000_000L))\n+                        .append(\"updatedAt\", new Date(1_700_000_100_000L))\n+                        .append(\"amount\", 1234.5678)\n+                        .append(\"status\", \"ok\")\n+                        .append(\"count\", 42)\n+                );\n+            }\n+            client.getDatabase(DATABASE).getCollection(TYPED_COLLECTION).insertMany(typed);\n         }\n+    }\n+\n+    @Test\n+    void findWarnsWhenTheJsonOfTheRowsPassesOneMiB() throws Exception {\n+        var runContext = runContextFactory.of(Map.of());\n+        var find = find().collection(Property.ofValue(TYPED_COLLECTION)).build();\n+\n+        var warnings = warnings(runContext, () ->\n+        {\n+            assertThat(find.run(runContext).getRows(), hasSize(7000));\n+            return null;\n+        });\n+\n+        assertThat(warnings, contains(allOf(containsString(\"7000 rows\"), containsString(\"store: true\"))));\n     }\n \n@@ -88,5 +118,5 @@\n     void triggerWarnsWhenItsRowsPassOneMiB() throws Exception {\n         var trigger = Trigger.builder()\n-            .id(\"watch_\" + IdUtils.create())\n+            .id(\"watch_%s\".formatted(IdUtils.create()))\n             .type(Trigger.class.getName())\n             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())\n@@ -103,4 +133,6 @@\n     private Find.FindBuilder<?, ?> find() {\n         return Find.builder()\n+            .id(IdUtils.create())\n+            .type(Find.class.getName())\n             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())\n             .database(Property.ofValue(DATABASE))\n@@ -110,4 +142,6 @@\n     private Aggregate.AggregateBuilder<?, ?> aggregate() {\n         return Aggregate.builder()\n+            .id(IdUtils.create())\n+            .type(Aggregate.class.getName())\n             .connection(MongoDbConnection.builder().uri(Property.ofValue(connectionUri)).build())\n             .database(Property.ofValue(DATABASE))\n"
+        },
+        {
+          "path": "src/test/java/io/kestra/plugin/mongodb/MongoDbContainer.java",
+          "kind": "service",
+          "applies_to": "both",
+          "sha256": "113658adfda138a8a8d3e9be8a5e45059ac2a78def68c90de5eb328b21ab1bf4",
+          "reason": "Use the runner-provided mongo:9.0 replica set instead of starting one through the Docker API; repository code gets no Docker access.",
+          "diff": ""
+        }
+      ],
+      "services": [
+        "mongodb"
+      ],
+      "selected_by": "bm25 (retry)",
+      "selection_reason": "rank 1 of 93 remaining by bm25 (bm25(k1=1.5,b=0.75)) after the first test passed on both revisions; missing condition: whose, passes, their, failed, every, stays, still, returns",
+      "guided": false
+    }
+  ],
+  "image": "eclipse-temurin@sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0",
+  "limits": {
+    "cpus": 4.0,
+    "memory_mb": 5120,
+    "pids": 4096,
+    "timeout_s": 1200,
+    "prepare_timeout_s": 2400
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ]
+}

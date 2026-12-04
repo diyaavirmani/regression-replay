@@ -1,0 +1,36 @@
+# Regression Replay: kestra-io/plugin-mongodb
+
+**Verdict: VERIFIED**. The same test fails on the baseline for the claimed reason and passes on the candidate.
+
+- Claim: Load rejects a null-valued Extended JSON wrapper with an error that identifies the record and field
+- Source: https://github.com/kestra-io/plugin-mongodb/issues/216
+- Baseline: `bd7150a511f624d2f55f0251ababa6f08307cfde`
+- Candidate: `d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff`
+- Candidate pool: 123 tests; primary ranking: bm25
+
+## Attempt 1: VERIFIED
+
+- Test: `io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull` (guided, supplied by the reviewer)
+- Test file sha256: `a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51`
+- Overlays: test src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java (a6a1f73a7481)
+- Input coverage: partly (the test uses _id, value but not $date)
+
+| Side | Run | Result | Exit | Duration | Failure |
+|---|---|---|---|---|---|
+| baseline `bd7150a511` | 1 | ✗ FAILED | 1 | 99.037 s | org.opentest4j.AssertionFailedError at LoadExtendedJsonTest.java:279 |
+| candidate `d7a43e9ca9` | 1 | ✓ PASSED | 0 | 83.36 s | - |
+| baseline `bd7150a511` | 2 | ✗ FAILED | 1 | 67.587 s | org.opentest4j.AssertionFailedError at LoadExtendedJsonTest.java:279 |
+| candidate `d7a43e9ca9` | 2 | ✓ PASSED | 0 | 109.36 s | - |
+
+Reasons: baseline failed for the claimed reason: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279); candidate passed the identical test
+
+**What this proves**
+- Load rejects a null-valued Extended JSON wrapper with an error that identifies the record and field (exercised by the selected test only)
+
+**What remains unverified**
+- behaviour on a running Kestra server (only the plugin's Load.source path is exercised)
+- the null-sibling case ({"$oid": ..., "x": null}), which is a separate symptom
+- behaviour outside the inputs exercised by this test
+
+Next action: the fix is demonstrated for this test; review the unproven claims before approving
+

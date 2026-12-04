@@ -1,0 +1,1655 @@
+{
+  "repository": "python-humanize/humanize",
+  "baseline": "e1a5c7c9efe9f82edc89a2df8c2b599516a87dcb",
+  "candidate": "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_number.py::test_intword_powers",
+      "selector": "tests/test_number.py::test_intword_powers",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_intword_powers",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(number.powers) == len(number.human_powers)"
+      ],
+      "context": "",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[1-1]",
+      "selector": "tests/test_number.py::test_fractional[1-1]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "1-1",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (1, \"1\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[2.0-2]",
+      "selector": "tests/test_number.py::test_fractional[2.0-2]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "2.0-2",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (2.0, \"2\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[1.3333333333333333-1 1/3]",
+      "selector": "tests/test_number.py::test_fractional[1.3333333333333333-1 1/3]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "1.3333333333333333-1 1/3",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (4.0 / 3.0, \"1 1/3\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[0.8333333333333334-5/6]",
+      "selector": "tests/test_number.py::test_fractional[0.8333333333333334-5/6]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "0.8333333333333334-5/6",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (5.0 / 6.0, \"5/6\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[7-7]",
+      "selector": "tests/test_number.py::test_fractional[7-7]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "7-7",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (\"7\", \"7\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[8.9-8 9/10]",
+      "selector": "tests/test_number.py::test_fractional[8.9-8 9/10]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "8.9-8 9/10",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (\"8.9\", \"8 9/10\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[ten-ten]",
+      "selector": "tests/test_number.py::test_fractional[ten-ten]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "ten-ten",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (\"ten\", \"ten\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[None-None]",
+      "selector": "tests/test_number.py::test_fractional[None-None]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "None-None",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (None, \"None\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[0.3333333333333333-1/3]",
+      "selector": "tests/test_number.py::test_fractional[0.3333333333333333-1/3]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "0.3333333333333333-1/3",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (1 / 3, \"1/3\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[1.5-1 1/2]",
+      "selector": "tests/test_number.py::test_fractional[1.5-1 1/2]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "1.5-1 1/2",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (1.5, \"1 1/2\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[0.3-3/10]",
+      "selector": "tests/test_number.py::test_fractional[0.3-3/10]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "0.3-3/10",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (0.3, \"3/10\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[0.333-333/1000]",
+      "selector": "tests/test_number.py::test_fractional[0.333-333/1000]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "0.333-333/1000",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (0.333, \"333/1000\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[nan-NaN0]",
+      "selector": "tests/test_number.py::test_fractional[nan-NaN0]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "nan-NaN0",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (math.nan, \"NaN\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[inf-+Inf]",
+      "selector": "tests/test_number.py::test_fractional[inf-+Inf]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "inf-+Inf",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (math.inf, \"+Inf\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[-inf--Inf0]",
+      "selector": "tests/test_number.py::test_fractional[-inf--Inf0]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "-inf--Inf0",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (-math.inf, \"-Inf\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[nan-NaN1]",
+      "selector": "tests/test_number.py::test_fractional[nan-NaN1]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "nan-NaN1",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (\"nan\", \"NaN\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[-inf--Inf1]",
+      "selector": "tests/test_number.py::test_fractional[-inf--Inf1]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "-inf--Inf1",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (\"-inf\", \"-Inf\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[-1.3--1 3/10]",
+      "selector": "tests/test_number.py::test_fractional[-1.3--1 3/10]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "-1.3--1 3/10",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (-1.3, \"-1 3/10\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[-2.5--2 1/2]",
+      "selector": "tests/test_number.py::test_fractional[-2.5--2 1/2]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "-2.5--2 1/2",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (-2.5, \"-2 1/2\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[-0.5--1/2]",
+      "selector": "tests/test_number.py::test_fractional[-0.5--1/2]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "-0.5--1/2",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (-0.5, \"-1/2\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[0-0]",
+      "selector": "tests/test_number.py::test_fractional[0-0]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "0-0",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (0, \"0\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[0.0-0]",
+      "selector": "tests/test_number.py::test_fractional[0.0-0]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "0.0-0",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (0.0, \"0\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[2.9999999-3]",
+      "selector": "tests/test_number.py::test_fractional[2.9999999-3]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "2.9999999-3",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 2,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (2.9999999, \"3\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[0.9999999-1]",
+      "selector": "tests/test_number.py::test_fractional[0.9999999-1]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "0.9999999-1",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 3,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (0.9999999, \"1\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_number.py::test_fractional[-2.9999999--3]",
+      "selector": "tests/test_number.py::test_fractional[-2.9999999--3]",
+      "framework": "pytest",
+      "path": "tests/test_number.py",
+      "container": "tests.test_number",
+      "name": "test_fractional",
+      "parameter": "-2.9999999--3",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 4,
+      "assertions": [
+        "assert humanize.fractional(test_input) == expected"
+      ],
+      "context": "case values: (-2.9999999, \"-3\") fixtures: test_input, expected",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+    },
+    {
+      "id": "pytest:tests/test_benchmarks.py::test_fractional",
+      "selector": "tests/test_benchmarks.py::test_fractional",
+      "framework": "pytest",
+      "path": "tests/test_benchmarks.py",
+      "container": "tests.test_benchmarks",
+      "name": "test_fractional",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: benchmark",
+      "symbols": [
+        "fractional"
+      ],
+      "source_sha256": "c7cdbe5d290d7a3940a95593d20d0c1f0b924de201d095a3a29f55c066900bbb"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intcomma",
+      "selector": "tests/test_i18n.py::test_intcomma",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intcomma",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intcomma(number) == '10,000,000'",
+        "assert humanize.intcomma(number) == '10.000.000'",
+        "assert humanize.intcomma(1234567.8901) == '1.234.567,8901'",
+        "assert humanize.intcomma(1234567.89) == '1.234.567,89'",
+        "assert humanize.intcomma('1234567,89') == '1.234.567,89'",
+        "assert humanize.intcomma('1.234.567,89') == '1.234.567,89'"
+      ],
+      "context": "",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[it_IT-1000000-1,0 milione]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[it_IT-1000000-1,0 milione]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "it_IT-1000000-1,0 milione",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"it_IT\", 1_000_000, \"1,0 milione\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[it_IT-1200000-1,2 milioni]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[it_IT-1200000-1,2 milioni]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "it_IT-1200000-1,2 milioni",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"it_IT\", 1_200_000, \"1,2 milioni\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[it_IT-1000000000-1,0 miliardo]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[it_IT-1000000000-1,0 miliardo]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "it_IT-1000000000-1,0 miliardo",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"it_IT\", 1_000_000_000, \"1,0 miliardo\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[it_IT-3500000000-3,5 miliardi]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[it_IT-3500000000-3,5 miliardi]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "it_IT-3500000000-3,5 miliardi",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"it_IT\", 3_500_000_000, \"3,5 miliardi\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[si_LK-1000000-1.0 \\u0db8\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[si_LK-1000000-1.0 \\u0db8\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "si_LK-1000000-1.0 \\u0db8\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"si_LK\", 1_000_000, \"1.0 මිලියන\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[si_LK-1200000-1.2 \\u0db8\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[si_LK-1200000-1.2 \\u0db8\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "si_LK-1200000-1.2 \\u0db8\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"si_LK\", 1_200_000, \"1.2 මිලියන\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[si_LK-3500000000-3.5 \\u0db6\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[si_LK-3500000000-3.5 \\u0db6\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "si_LK-3500000000-3.5 \\u0db6\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"si_LK\", 3_500_000_000, \"3.5 බිලියන\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-1000000-1.0 mill\\xf3n]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[es_ES-1000000-1.0 mill\\xf3n]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "es_ES-1000000-1.0 mill\\xf3n",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"es_ES\", 1_000_000, \"1.0 millón\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-3500000-3.5 millones]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[es_ES-3500000-3.5 millones]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "es_ES-3500000-3.5 millones",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"es_ES\", 3_500_000, \"3.5 millones\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-1000000000-1.0 mil millones]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[es_ES-1000000000-1.0 mil millones]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "es_ES-1000000000-1.0 mil millones",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"es_ES\", 1_000_000_000, \"1.0 mil millones\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-1200000000-1.2 miles de millones]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[es_ES-1200000000-1.2 miles de millones]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "es_ES-1200000000-1.2 miles de millones",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"es_ES\", 1_200_000_000, \"1.2 miles de millones\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-1000000000000-1.0 bill\\xf3n]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[es_ES-1000000000000-1.0 bill\\xf3n]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "es_ES-1000000000000-1.0 bill\\xf3n",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"es_ES\", 1_000_000_000_000, \"1.0 billón\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-6700000000000-6.7 billones]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[es_ES-6700000000000-6.7 billones]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "es_ES-6700000000000-6.7 billones",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"es_ES\", 6_700_000_000_000, \"6.7 billones\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-1000-1,0 t\\u016bkstotis]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[lv-1000-1,0 t\\u016bkstotis]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "lv-1000-1,0 t\\u016bkstotis",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"lv\", 1_000, \"1,0 tūkstotis\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-1200-1,2 t\\u016bksto\\u0161i]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[lv-1200-1,2 t\\u016bksto\\u0161i]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "lv-1200-1,2 t\\u016bksto\\u0161i",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"lv\", 1_200, \"1,2 tūkstoši\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-2000-2,0 t\\u016bksto\\u0161i]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[lv-2000-2,0 t\\u016bksto\\u0161i]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "lv-2000-2,0 t\\u016bksto\\u0161i",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"lv\", 2_000, \"2,0 tūkstoši\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-11000-11,0 t\\u016bksto\\u0161i]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[lv-11000-11,0 t\\u016bksto\\u0161i]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "lv-11000-11,0 t\\u016bksto\\u0161i",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"lv\", 11_000, \"11,0 tūkstoši\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-21000-21,0 t\\u016bkstotis]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[lv-21000-21,0 t\\u016bkstotis]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "lv-21000-21,0 t\\u016bkstotis",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"lv\", 21_000, \"21,0 tūkstotis\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-1000000-1,0 miljons]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[lv-1000000-1,0 miljons]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "lv-1000000-1,0 miljons",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"lv\", 1_000_000, \"1,0 miljons\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-2000000-2,0 miljoni]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[lv-2000000-2,0 miljoni]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "lv-2000000-2,0 miljoni",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"lv\", 2_000_000, \"2,0 miljoni\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-11000000-11,0 miljoni]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[lv-11000000-11,0 miljoni]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "lv-11000000-11,0 miljoni",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"lv\", 11_000_000, \"11,0 miljoni\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-21000000-21,0 miljons]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[lv-21000000-21,0 miljons]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "lv-21000000-21,0 miljons",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"lv\", 21_000_000, \"21,0 miljons\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_000-1.0 mille]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-1_000-1.0 mille]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-1_000-1.0 mille",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"1_000\", \"1.0 mille\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-12_400-12.4 milles]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-12_400-12.4 milles]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-12_400-12.4 milles",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"12_400\", \"12.4 milles\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-12_490-12.5 milles]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-12_490-12.5 milles]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-12_490-12.5 milles",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"12_490\", \"12.5 milles\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000-1.0 million]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000-1.0 million]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-1_000_000-1.0 million",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"1_000_000\", \"1.0 million\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR--1_000_000--1.0 million]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR--1_000_000--1.0 million]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR--1_000_000--1.0 million",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"-1_000_000\", \"-1.0 million\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_200_000-1.2 millions]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-1_200_000-1.2 millions]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-1_200_000-1.2 millions",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"1_200_000\", \"1.2 millions\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_290_000-1.3 millions]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-1_290_000-1.3 millions]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-1_290_000-1.3 millions",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"1_290_000\", \"1.3 millions\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999-1.0 milliard]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999-1.0 milliard]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-999_999_999-1.0 milliard",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"999_999_999\", \"1.0 milliard\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000-1.0 milliard]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000-1.0 milliard]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-1_000_000_000-1.0 milliard",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"1_000_000_000\", \"1.0 milliard\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR--1_000_000_000--1.0 milliard]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR--1_000_000_000--1.0 milliard]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR--1_000_000_000--1.0 milliard",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"-1_000_000_000\", \"-1.0 milliard\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-2_000_000_000-2.0 milliards]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-2_000_000_000-2.0 milliards]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-2_000_000_000-2.0 milliards",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"2_000_000_000\", \"2.0 milliards\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999_999-1.0 billion]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999_999-1.0 billion]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-999_999_999_999-1.0 billion",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"999_999_999_999\", \"1.0 billion\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000_000-1.0 billion]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000_000-1.0 billion]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-1_000_000_000_000-1.0 billion",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"1_000_000_000_000\", \"1.0 billion\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-6_000_000_000_000-6.0 billions]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-6_000_000_000_000-6.0 billions]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-6_000_000_000_000-6.0 billions",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"6_000_000_000_000\", \"6.0 billions\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR--6_000_000_000_000--6.0 billions]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR--6_000_000_000_000--6.0 billions]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR--6_000_000_000_000--6.0 billions",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"-6_000_000_000_000\", \"-6.0 billions\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999_999_999-1.0 billiard]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999_999_999-1.0 billiard]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-999_999_999_999_999-1.0 billiard",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"999_999_999_999_999\", \"1.0 billiard\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000_000_000-1.0 billiard]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000_000_000-1.0 billiard]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-1_000_000_000_000_000-1.0 billiard",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"1_000_000_000_000_000\", \"1.0 billiard\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_300_000_000_000_000-1.3 billiards]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-1_300_000_000_000_000-1.3 billiards]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-1_300_000_000_000_000-1.3 billiards",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"1_300_000_000_000_000\", \"1.3 billiards\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR--1_300_000_000_000_000--1.3 billiards]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR--1_300_000_000_000_000--1.3 billiards]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR--1_300_000_000_000_000--1.3 billiards",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"-1_300_000_000_000_000\", \"-1.3 billiards\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-3_500_000_000_000_000_000_000-3.5 trilliards]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-3_500_000_000_000_000_000_000-3.5 trilliards]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-3_500_000_000_000_000_000_000-3.5 trilliards",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"3_500_000_000_000_000_000_000\", \"3.5 trilliards\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-8_100_000_000_000_000_000_000_000_000_000_000-8.1 quintilliards]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-8_100_000_000_000_000_000_000_000_000_000_000-8.1 quintilliards]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-8_100_000_000_000_000_000_000_000_000_000_000-8.1 quintilliards",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", \"8_100_000_000_000_000_000_000_000_000_000_000\", \"8.1 quintilliards\") fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR--8_100_000_000_000_000_000_000_000_000_000_000--8.1 quintilliards]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR--8_100_000_000_000_000_000_000_000_000_000_000--8.1 quintilliards]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR--8_100_000_000_000_000_000_000_000_000_000_000--8.1 quintilliards",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: ( \"fr_FR\", \"-8_100_000_000_000_000_000_000_000_000_000_000\", \"-8.1 quintilliards\", ) fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1000000000000000000000000000000000000-1000.0 quintilliards]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-1000000000000000000000000000000000000-1000.0 quintilliards]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-1000000000000000000000000000000000000-1000.0 quintilliards",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: ( \"fr_FR\", 1_000_000_000_000_000_000_000_000_000_000_000_000, \"1000.0 quintilliards\", ) fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1100000000000000000000000000000000000-1100.0 quintilliards]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-1100000000000000000000000000000000000-1100.0 quintilliards]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-1100000000000000000000000000000000000-1100.0 quintilliards",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: ( \"fr_FR\", 1_100_000_000_000_000_000_000_000_000_000_000_000, \"1100.0 quintilliards\", ) fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-2100000000000000000000000000000000000-2100.0 quintilliards]",
+      "selector": "tests/test_i18n.py::test_intword_i18n[fr_FR-2100000000000000000000000000000000000-2100.0 quintilliards]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_intword_i18n",
+      "parameter": "fr_FR-2100000000000000000000000000000000000-2100.0 quintilliards",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.intword(number) == expected_result"
+      ],
+      "context": "case values: ( \"fr_FR\", 2_100_000_000_000_000_000_000_000_000_000_000_000, \"2100.0 quintilliards\", ) fixtures: locale, number, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_ordinal_genders[fr_FR-1-male-1er]",
+      "selector": "tests/test_i18n.py::test_ordinal_genders[fr_FR-1-male-1er]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_ordinal_genders",
+      "parameter": "fr_FR-1-male-1er",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.ordinal(number, gender=gender) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", 1, \"male\", \"1er\") fixtures: locale, number, gender, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_ordinal_genders[fr_FR-1-female-1\\xe8re]",
+      "selector": "tests/test_i18n.py::test_ordinal_genders[fr_FR-1-female-1\\xe8re]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_ordinal_genders",
+      "parameter": "fr_FR-1-female-1\\xe8re",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.ordinal(number, gender=gender) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", 1, \"female\", \"1ère\") fixtures: locale, number, gender, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_ordinal_genders[fr_FR-2-male-2e]",
+      "selector": "tests/test_i18n.py::test_ordinal_genders[fr_FR-2-male-2e]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_ordinal_genders",
+      "parameter": "fr_FR-2-male-2e",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.ordinal(number, gender=gender) == expected_result"
+      ],
+      "context": "case values: (\"fr_FR\", 2, \"male\", \"2e\") fixtures: locale, number, gender, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_ordinal_genders[es_ES-1-male-1\\xba]",
+      "selector": "tests/test_i18n.py::test_ordinal_genders[es_ES-1-male-1\\xba]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_ordinal_genders",
+      "parameter": "es_ES-1-male-1\\xba",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.ordinal(number, gender=gender) == expected_result"
+      ],
+      "context": "case values: (\"es_ES\", 1, \"male\", \"1º\") fixtures: locale, number, gender, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_ordinal_genders[es_ES-5-female-5\\xaa]",
+      "selector": "tests/test_i18n.py::test_ordinal_genders[es_ES-5-female-5\\xaa]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_ordinal_genders",
+      "parameter": "es_ES-5-female-5\\xaa",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.ordinal(number, gender=gender) == expected_result"
+      ],
+      "context": "case values: (\"es_ES\", 5, \"female\", \"5ª\") fixtures: locale, number, gender, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_ordinal_genders[it_IT-3-male-3\\xba]",
+      "selector": "tests/test_i18n.py::test_ordinal_genders[it_IT-3-male-3\\xba]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_ordinal_genders",
+      "parameter": "it_IT-3-male-3\\xba",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.ordinal(number, gender=gender) == expected_result"
+      ],
+      "context": "case values: (\"it_IT\", 3, \"male\", \"3º\") fixtures: locale, number, gender, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    },
+    {
+      "id": "pytest:tests/test_i18n.py::test_ordinal_genders[it_IT-8-female-8\\xaa]",
+      "selector": "tests/test_i18n.py::test_ordinal_genders[it_IT-8-female-8\\xaa]",
+      "framework": "pytest",
+      "path": "tests/test_i18n.py",
+      "container": "tests.test_i18n",
+      "name": "test_ordinal_genders",
+      "parameter": "it_IT-8-female-8\\xaa",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert humanize.ordinal(number, gender=gender) == expected_result"
+      ],
+      "context": "case values: (\"it_IT\", 8, \"female\", \"8ª\") fixtures: locale, number, gender, expected_result",
+      "symbols": [
+        "number"
+      ],
+      "source_sha256": "009f9d8612dcfa90a1fe57d0fcffd96657ebdee30d7f09e9c41ca097da72b907"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: number, fractional",
+    "changed test files: 1",
+    "collected 327 node IDs from 3 file(s) in the sandbox"
+  ]
+}

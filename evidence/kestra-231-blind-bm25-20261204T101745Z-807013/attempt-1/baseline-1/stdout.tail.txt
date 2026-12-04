@@ -1,0 +1,60 @@
+
+> Task :compileJava
+[[38;5;173mplugin-mongodb:compileJava[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:compileJava[0m] [32m✔ SUCCESS   6.2s[0m
+
+> Task :processResources
+[[38;5;173mplugin-mongodb:processResources[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:processResources[0m] [32m✔ SUCCESS   111ms[0m
+
+> Task :classes
+[[38;5;173mplugin-mongodb:classes[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:classes[0m] [32m✔ SUCCESS   6ms[0m
+
+> Task :compileTestJava
+[[38;5;173mplugin-mongodb:compileTestJava[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:compileTestJava[0m] [32m✔ SUCCESS   6.9s[0m
+
+> Task :processTestResources
+[[38;5;173mplugin-mongodb:processTestResources[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:processTestResources[0m] [32m✔ SUCCESS   29ms[0m
+
+> Task :testClasses
+[[38;5;173mplugin-mongodb:testClasses[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:testClasses[0m] [32m✔ SUCCESS   3ms[0m
+
+> Task :test
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245mStarted[0m
+[[38;5;173mplugin-mongodb:test[0m] [31m✖ i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper()  4.3s[0m
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │ [31morg.gradle.internal.serialize.PlaceholderAssertionError: null ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.[0m
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at app//org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3153)
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at app//io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper(LoadExtendedJsonTest.java:294)
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at java.base@21.0.13.1/java.lang.reflect.Method.invoke(Method.java:580)
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at app//io.micronaut.test.extensions.junit5.MicronautJunit5Extension$2.proceed(MicronautJunit5Extension.java:154)
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at app//io.micronaut.test.extensions.AbstractMicronautExtension.interceptEach(AbstractMicronautExtension.java:171)
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at app//io.micronaut.test.extensions.AbstractMicronautExtension.interceptTest(AbstractMicronautExtension.java:128)
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at app//io.micronaut.test.extensions.junit5.MicronautJunit5Extension.interceptTestMethod(MicronautJunit5Extension.java:141)
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+[[38;5;173mplugin-mongodb:test[0m] [38;5;245m│[0m i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() │     at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+[[38;5;173mplugin-mongodb:test[0m] [36m═[0m 1 total · [32m0 passed[0m · [31m1 failed[0m · [38;5;245m0 skipped[0m in [31m18.6s[0m
+
+> Task :test FAILED
+[[38;5;173mplugin-mongodb:test[0m] [36m◆[0m peak heap 94.0 MB / 100.0 MB (94%)
+[[38;5;173mplugin-mongodb:test[0m] [31m✖ FAILED    19.3s[0m
+[[38;5;146mtest:summary[0m] [36m═[0m 1 total · [32m0 passed[0m · [31m1 failed[0m · [38;5;245m0 skipped[0m › [31m18.6s[0m
+[[38;5;146mtest:summary[0m] [36m◆[0m Peak heap:
+[[38;5;146mtest:summary[0m] [38;5;245m│[0m plugin-mongodb: 94.0 MB / 100.0 MB (94%)
+[[38;5;146mtest:summary[0m] [36m◆[0m Failed tests:
+[[38;5;146mtest:summary[0m] [38;5;245m│[0m plugin-mongodb › i.k.p.mongodb › LoadExtendedJsonTest › shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() 4.3s
+
+[Incubating] Problems report is available at: file:///work/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+7 actionable tasks: 7 executed

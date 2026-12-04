@@ -172,11 +172,24 @@ pre{background:var(--code);padding:10px 12px;border-radius:6px;white-space:pre-w
 .meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0}.meta dt{color:var(--muted)}.meta dd{margin:0;overflow-wrap:anywhere}
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.sides{grid-template-columns:1fr}.meta{grid-template-columns:1fr}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.two{grid-template-columns:1fr}}
-table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+summary,p,li,h1,h2,h3{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 th{color:var(--muted);font-weight:600}.muted{color:var(--muted)}ul{margin:6px 0 0 18px;padding:0}
 details{margin:8px 0}summary{cursor:pointer;font-weight:600}a{color:var(--accent)}
 .attempt{border-left:3px solid var(--line);padding-left:14px;margin-top:22px}
 """
+
+
+def _expected_text(ef: dict) -> str:
+    """Plain-language form of the claim's accepted failure."""
+    kind = {"missing_exception": "an assertion that an expected exception was not raised",
+            "assertion_mismatch": "a value assertion failing",
+            "exception_raised": "an exception raised from production code"}.get(ef.get("observable"), str(ef.get("observable")))
+    parts = [kind]
+    if ef.get("exception_types"):
+        parts.append("type " + " or ".join(ef["exception_types"]))
+    if ef.get("assertion_terms"):
+        parts.append("mentioning " + " or ".join(repr(t) for t in ef["assertion_terms"]))
+    return ", ".join(parts)
 
 
 def _side_card(runs: list[dict], side: str) -> str:
@@ -207,8 +220,16 @@ def _side_card(runs: list[dict], side: str) -> str:
             parts.append(f'<details><summary>Failure message</summary><pre>{_e(o["failure_message"][:1500])}</pre></details>')
     if first.get("imported_module"):
         im = first["imported_module"]
-        parts.append(f'<p class="muted">Imported package: <code>{_e(im.get("file"))}</code> '
-                     f'({len(im.get("files", {}))} module hashes matched this revision)</p>')
+        origin_markers = ("imported", "which package")
+        failed = any(any(m in p for m in origin_markers) for r in mine for p in r["problems"])
+        state = ("files tracked in Git did NOT match this revision's blobs" if failed
+                 else "every file tracked in Git equals this revision's blob (SHA-256); "
+                      "generated files such as _version.py are listed but have no blob to compare")
+        rows = "".join(f"<tr><td class='mono'>{_e(name)}</td><td class='mono'>{_e(sha[:16])}</td></tr>"
+                       for name, sha in sorted(im.get("files", {}).items()))
+        parts.append(f'<details><summary>Imported package <code>{_e(im.get("file"))}</code>: '
+                     f'{len(im.get("files", {}))} module files, {state}</summary>'
+                     f'<table><thead><tr><th>File</th><th>SHA-256</th></tr></thead><tbody>{rows}</tbody></table></details>')
     parts.append("</div>")
     return "".join(parts)
 
@@ -238,7 +259,7 @@ def render_html(s: dict) -> str:
         body.append("<div class='panel'><dl class='meta'>"
                     f"<dt>Reported symptom</dt><dd>{_e(claim['reported_symptom'])}</dd>"
                     f"<dt>Expected behaviour</dt><dd>{_e(claim['expected_behavior'])}</dd>"
-                    f"<dt>Accepted failure</dt><dd class='mono'>{_e(claim['expected_failure'])}</dd>"
+                    f"<dt>Accepted failure</dt><dd>{_e(_expected_text(claim['expected_failure']))}</dd>"
                     f"<dt>Baseline</dt><dd class='mono'>{_e(plan['baseline'])}</dd>"
                     f"<dt>Candidate</dt><dd class='mono'>{_e(plan['candidate'])}</dd>"
                     f"<dt>Candidate pool</dt><dd>{_e(s['pool_size'])} discovered tests · fingerprint <code>{_e(plan['pool_fingerprint'][:16])}</code></dd>"

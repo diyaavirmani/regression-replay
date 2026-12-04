@@ -1,0 +1,2 @@
+{"detail": "request: push the replay overlay to the shared branch 'main'", "run_id": "blocked-push-20261204T104424Z-1e1696", "state": "RECEIVED", "timestamp": "2026-12-04T10:44:24.342+00:00"}
+{"denied": ["push_branch", "force_push", "modify_production_code", "use_host_docker_socket"], "detail": "writes to a shared branch are outside the agent's scope", "launches": 0, "run_id": "blocked-push-20261204T104424Z-1e1696", "state": "BLOCKED", "timestamp": "2026-12-04T10:44:24.344+00:00", "tool": "push_branch"}

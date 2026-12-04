@@ -1,0 +1,102 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Regression Replay · kestra-io/plugin-mongodb</title><style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#16181d;--muted:#5b616e;--line:#dfe1e6;--accent:#2f5bd3;
+--ok:#1d7a46;--okbg:#e8f5ee;--bad:#b3261e;--badbg:#fbeceb;--warn:#8a5a00;--warnbg:#fff4dc;--code:#f1f2f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121317;--panel:#1a1c21;--ink:#e8e9ec;--muted:#a2a7b3;
+--line:#2c2f36;--accent:#8aa8ff;--ok:#6fd39b;--okbg:#15291f;--bad:#ff8a80;--badbg:#2e1a19;--warn:#f0c060;--warnbg:#2b2414;--code:#23262c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 64px}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 10px}
+h3{font-size:14px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:10px 12px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;max-height:320px;overflow:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0}
+.verdict{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.badge{display:inline-block;font-weight:700;padding:4px 10px;border-radius:6px;font-size:14px;white-space:nowrap}
+.VERIFIED,.passed{color:var(--ok);background:var(--okbg)}.NOT_DEMONSTRATED,.UNVERIFIED,.invalid{color:var(--warn);background:var(--warnbg)}
+.STILL_FAILING,.POSSIBLE_REGRESSION,.BLOCKED,.failed{color:var(--bad);background:var(--badbg)}
+.meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0}.meta dt{color:var(--muted)}.meta dd{margin:0;overflow-wrap:anywhere}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.sides{grid-template-columns:1fr}.meta{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.two{grid-template-columns:1fr}}
+summary,p,li,h1,h2,h3{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--muted);font-weight:600}.muted{color:var(--muted)}ul{margin:6px 0 0 18px;padding:0}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}a{color:var(--accent)}
+.attempt{border-left:3px solid var(--line);padding-left:14px;margin-top:22px}
+</style></head><body><main><p class='muted mono'>run kestra-231-guided-20261204T093818Z-b4ddbe</p><h1>Load rejects a null-valued Extended JSON wrapper with an error that identifies the record and field</h1><div class='panel verdict'><span class='badge VERIFIED'>VERIFIED</span><div><p>The same test fails on the baseline for the claimed reason and passes on the candidate.</p><p class='muted'>Repository <a href='https://github.com/kestra-io/plugin-mongodb'>kestra-io/plugin-mongodb</a> · source <a href='https://github.com/kestra-io/plugin-mongodb/issues/216'>https://github.com/kestra-io/plugin-mongodb/issues/216</a></p></div></div><div class='panel'><dl class='meta'><dt>Reported symptom</dt><dd>Load accepts an Extended JSON wrapper that holds null, such as {&quot;$date&quot;: null} or {&quot;$numberLong&quot;: null}, and stores it as a plain object with no error, while other malformed wrappers fail with the record and field.</dd><dt>Expected behaviour</dt><dd>Load rejects a wrapper whose value is null, like any other malformed Extended JSON wrapper, and the error names the record number and the field.</dd><dt>Accepted failure</dt><dd>an assertion that an expected exception was not raised</dd><dt>Baseline</dt><dd class='mono'>bd7150a511f624d2f55f0251ababa6f08307cfde</dd><dt>Candidate</dt><dd class='mono'>d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff</dd><dt>Candidate pool</dt><dd>123 discovered tests · fingerprint <code>6e3a99b64adbf55b</code></dd><dt>Environment</dt><dd class='mono'>eclipse-temurin@sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0</dd></dl></div><section class='attempt'><h2>Attempt 1 · <span class='badge VERIFIED'>VERIFIED</span></h2><p>Test <code>io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull</code></p><p class='muted'>Guided: supplied by the reviewer · test sha256 <code>a6a1f73a7481f06b</code> on both sides · input coverage: <strong>partly</strong> (the test uses _id, value but not $date)</p><div class='sides'><div class="panel"><h3>Before · baseline <code>bd7150a511</code></h3><p><span class="badge failed">✗ FAILED</span> <span class="muted">run 1 · exit 1 · 99.037 s · <a href="../artifacts/runs/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1/baseline-1/side.json">evidence</a></span></p><p><span class="badge failed">✗ FAILED</span> <span class="muted">run 2 · exit 1 · 67.587 s · <a href="../artifacts/runs/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1/baseline-2/side.json">evidence</a></span></p><dl class="meta"><dt>Test</dt><dd class="mono">io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull</dd><dt>Executed</dt><dd>2 run(s), 1 test case each</dd><dt>Failure</dt><dd class="mono">org.opentest4j.AssertionFailedError</dd><dt>Location</dt><dd class="mono">LoadExtendedJsonTest.java:279</dd><dt>Matches claim</dt><dd>yes: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279)</dd></dl><pre>var e = assertThrows(</pre><details><summary>Failure message</summary><pre>org.opentest4j.AssertionFailedError: $date ==&gt; Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.</pre></details></div><div class="panel"><h3>After · candidate <code>d7a43e9ca9</code></h3><p><span class="badge passed">✓ PASSED</span> <span class="muted">run 1 · exit 0 · 83.36 s · <a href="../artifacts/runs/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1/candidate-1/side.json">evidence</a></span></p><p><span class="badge passed">✓ PASSED</span> <span class="muted">run 2 · exit 0 · 109.36 s · <a href="../artifacts/runs/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1/candidate-2/side.json">evidence</a></span></p><dl class="meta"><dt>Test</dt><dd class="mono">io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull</dd><dt>Executed</dt><dd>2 run(s), 1 test case each</dd></dl></div></div><div class='two'><div class='panel'><h3>What this proves</h3><ul><li>Load rejects a null-valued Extended JSON wrapper with an error that identifies the record and field (exercised by the selected test only)</li></ul></div><div class='panel'><h3>What remains unverified</h3><ul><li>behaviour on a running Kestra server (only the plugin&#x27;s Load.source path is exercised)</li><li>the null-sibling case ({&quot;$oid&quot;: ..., &quot;x&quot;: null}), which is a separate symptom</li><li>behaviour outside the inputs exercised by this test</li></ul></div></div><div class='panel'><h3>Why this verdict</h3><ul><li>baseline failed for the claimed reason: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279)</li><li>candidate passed the identical test</li></ul><p><strong>Recommended reviewer action:</strong> the fix is demonstrated for this test; review the unproven claims before approving</p></div><details class='panel'><summary>test overlay · src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java → baseline · sha256 a6a1f73a7481f06b</summary><p class='muted'>give the baseline the candidate&#x27;s test source so the identical test runs on both revisions</p><pre>--- baseline/src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java
++++ overlay/src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java
+@@ -3,6 +3,8 @@
+ import java.io.ByteArrayInputStream;
+ import java.io.ByteArrayOutputStream;
++import java.io.InputStream;
+ import java.math.BigDecimal;
+ import java.math.BigInteger;
++import java.nio.charset.StandardCharsets;
+ import java.time.OffsetDateTime;
+ import java.time.ZonedDateTime;
+@@ -273,4 +275,50 @@
+ 
+     @Test
++    void shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull() {
++        for (var wrapper : List.of(&quot;$date&quot;, &quot;$numberLong&quot;, &quot;$oid&quot;, &quot;$numberDecimal&quot;, &quot;$uuid&quot;)) {
++            var e = assertThrows(
++                IllegalArgumentException.class,
++                () -&gt; encodeLines(&quot;{\&quot;_id\&quot;: 1, \&quot;name\&quot;: \&quot;valid\&quot;}&quot;, &quot;{\&quot;_id\&quot;: 2, \&quot;value\&quot;: {\&quot;&quot; + wrapper + &quot;\&quot;: null}}&quot;),
++                wrapper
++            );
++
++            assertThat(wrapper, e.getMessage(), containsString(&quot;Record 2, field &#x27;value&#x27;: value looks like an Extended JSON &quot; + wrapper + &quot; wrapper&quot;));
++            assertThat(wrapper, e.getCause(), instanceOf(JsonParseException.class));
++        }
++    }
++
++    @Test
++    void shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() {
++        // a null sibling fails like any other sibling instead of being dropped to leave a valid wrapper
++        for (var sibling : List.of(&quot;1&quot;, &quot;null&quot;)) {
++            var e = assertThrows(
++                IllegalArgumentException.class,
++                () -&gt; encodeLines(&quot;{\&quot;_id\&quot;: 2, \&quot;o\&quot;: {\&quot;$oid\&quot;: \&quot;64b7f0a1c2d3e4f5a6b7c8d9\&quot;, \&quot;x\&quot;: &quot; + sibling + &quot;}}&quot;),
++                sibling
++            );
++
++            assertThat(sibling, e.getMessage(), containsString(&quot;Record 1, field &#x27;o&#x27;: value looks like an Extended JSON $oid wrapper&quot;));
++            assertThat(sibling, e.getCause(), instanceOf(JsonParseException.class));
++        }
++
++        var nested = assertThrows(
++            IllegalArgumentException.class,
++            () -&gt; encodeLines(&quot;{\&quot;nested\&quot;: {\&quot;at\&quot;: {\&quot;$date\&quot;: {\&quot;$numberLong\&quot;: \&quot;1704067200000\&quot;, \&quot;x\&quot;: null}}}}&quot;)
++        );
++
++        assertThat(nested.getMessage(), containsString(&quot;Record 1, field &#x27;nested.at&#x27;: value looks like an Extended JSON $date wrapper&quot;));
++    }
++
++    @Test
++    void shouldKeepNullWhenDriverReadsWrapperKeyAsDocument() throws Exception {
++        // like a string value, a null under these keys is not a wrapper for the driver, so the object stays a document
++        var encoded = encodeLines(&quot;{\&quot;t\&quot;: {\&quot;$type\&quot;: null}, \&quot;r\&quot;: {\&quot;$regex\&quot;: \&quot;^a\&quot;, \&quot;$options\&quot;: null}}&quot;).getFirst();
++
++        assertThat(encoded.getDocument(&quot;t&quot;).get(&quot;$type&quot;).getBsonType(), is(BsonType.NULL));
++        assertThat(encoded.getDocument(&quot;r&quot;).getString(&quot;$regex&quot;).getValue(), is(&quot;^a&quot;));
++        assertThat(encoded.getDocument(&quot;r&quot;).get(&quot;$options&quot;).getBsonType(), is(BsonType.NULL));
++    }
++
++    @Test
+     void shouldEncodeOffsetDateTimeAsUtcBsonDate() throws Exception {
+         var encoded = encode(Map.of(&quot;createdAt&quot;, OffsetDateTime.parse(&quot;2024-01-01T10:00:00+02:00&quot;)));
+@@ -476,5 +524,14 @@
+         }
+ 
+-        return load.source(runContextFactory.of(), new ByteArrayInputStream(output.toByteArray()))
++        return encode(load, new ByteArrayInputStream(output.toByteArray()));
++    }
++
++    // records as a user&#x27;s JSON lines file, so that null values reach Load as they are written
++    private List&lt;BsonDocument&gt; encodeLines(String... lines) throws Exception {
++        return encode(Load.builder().build(), new ByteArrayInputStream(String.join(&quot;\n&quot;, lines).getBytes(StandardCharsets.UTF_8)));
++    }
++
++    private List&lt;BsonDocument&gt; encode(Load load, InputStream input) throws Exception {
++        return load.source(runContextFactory.of(), input)
+             .map(model -&gt;
+             {
+</pre></details></section><h2>Why this test: rankings over the identical pool</h2><div class='panel'><h3>changed_first · diff-order · 4.411 ms</h3><table><tr><th>#</th><th>Test</th><th>Change</th><th>Score</th></tr><tr><td>1</td><td class='mono'>junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull</td><td>added</td><td class='mono'>123.0</td></tr><tr><td>2</td><td class='mono'>junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper</td><td>added</td><td class='mono'>122.0</td></tr><tr><td>3</td><td class='mono'>junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument</td><td>added</td><td class='mono'>121.0</td></tr><tr><td>4</td><td class='mono'>junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer</td><td>unchanged</td><td class='mono'>120.0</td></tr><tr><td>5</td><td class='mono'>junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseTrueIsSentToTheServer</td><td>unchanged</td><td class='mono'>119.0</td></tr></table><h3>bm25 · bm25(k1=1.5,b=0.75) · 33.37 ms</h3><table><tr><th>#</th><th>Test</th><th>Change</th><th>Score</th></tr><tr><td>1</td><td class='mono'>junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper</td><td>added</td><td class='mono'>48.33690716</td></tr><tr><td>2</td><td class='mono'>junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull</td><td>added</td><td class='mono'>41.31445236</td></tr><tr><td>3</td><td class='mono'>junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed</td><td>unchanged</td><td class='mono'>32.10684428</td></tr><tr><td>4</td><td class='mono'>junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldAcceptOidWrapperAsIdKey</td><td>unchanged</td><td class='mono'>15.82785002</td></tr><tr><td>5</td><td class='mono'>junit:io.kestra.plugin.mongodb.LoadTest.retryWithoutIdKeyInsertsRecordsWithoutIdAgain</td><td>unchanged</td><td class='mono'>15.58424629</td></tr></table><p class='muted'>sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced</p></div><h2>Approvals</h2><div class='panel'><table><tr><th>Scope digest</th><th>Approved by</th><th>When</th><th>Channel</th></tr><tr><td class='mono'>75013b2ff6103f61</td><td>Diya Virmani</td><td class='mono'>2026-12-04T09:38:54.145+00:00</td><td>operator session (interactive question)</td></tr></table></div><h2>Audit trail</h2><div class='panel'><table><tr><th>Time</th><th>Tool</th><th>Decision</th><th>Approval</th><th>Reason / result</th></tr><tr><td class='mono'>09:38:18.938</td><td class='mono'>inspect_repository</td><td>permitted</td><td>not required</td><td>read public Git history</td></tr><tr><td class='mono'>09:38:18.939</td><td class='mono'>resolve_revisions</td><td>permitted</td><td>not required</td><td>read public Git history</td></tr><tr><td class='mono'>09:38:19.209</td><td class='mono'>inspect_diff</td><td>permitted</td><td>not required</td><td>read public Git history</td></tr><tr><td class='mono'>09:38:19.209</td><td class='mono'>discover_tests</td><td>permitted</td><td>not required</td><td>read test sources</td></tr><tr><td class='mono'>09:38:21.838</td><td class='mono'>rank_tests</td><td>permitted</td><td>not required</td><td>send approved public test text to a ranker</td></tr><tr><td class='mono'>09:38:21.843</td><td class='mono'>rank_tests</td><td>permitted</td><td>not required</td><td>send approved public test text to a ranker</td></tr><tr><td class='mono'>09:38:21.876</td><td class='mono'>rank_tests</td><td>permitted</td><td>not required</td><td>send approved public test text to a ranker</td></tr><tr><td class='mono'>09:38:21.880</td><td class='mono'>rank_tests</td><td>permitted</td><td>not required</td><td>sie ranking failed → SIE_API_KEY is not set in the local environment; no SIE ranking was produced</td></tr><tr><td class='mono'>09:38:21.884</td><td class='mono'>create_replay_plan</td><td>permitted</td><td>not required</td><td>write a local plan</td></tr><tr><td class='mono'>09:38:22.124</td><td class='mono'>validate_action</td><td>permitted</td><td>not required</td><td>evaluate policy</td></tr><tr><td class='mono'>09:38:54.147</td><td class='mono'>request_approval</td><td>permitted</td><td>approved</td><td>approved by Diya Virmani via operator session (interactive question)</td></tr><tr><td class='mono'>09:39:00.110</td><td class='mono'>validate_action</td><td>permitted</td><td>not required</td><td>evaluate policy</td></tr><tr><td class='mono'>09:39:00.112</td><td class='mono'>prepare_workspace</td><td>permitted</td><td>approved</td><td>export revisions into a disposable workspace and apply approved overlays</td></tr><tr><td class='mono'>09:39:00.113</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>run one validated test in an isolated container</td></tr><tr><td class='mono'>09:40:42.060</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>baseline repeat 1 → failed</td></tr><tr><td class='mono'>09:42:07.369</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>candidate repeat 1 → passed</td></tr><tr><td class='mono'>09:43:16.691</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>baseline repeat 2 → failed</td></tr><tr><td class='mono'>09:45:07.823</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>candidate repeat 2 → passed</td></tr><tr><td class='mono'>09:45:07.835</td><td class='mono'>compare_evidence</td><td>permitted</td><td>not required</td><td>deterministic verdict → VERIFIED</td></tr></table></div><details class='panel'><summary>State transitions</summary><table><tr><td class='mono'>09:38:18.938</td><td class='mono'>RECEIVED</td><td>report, profile and revisions received</td></tr><tr><td class='mono'>09:38:19.208</td><td class='mono'>REPOSITORY_RESOLVED</td><td>full commit SHAs resolved</td></tr><tr><td class='mono'>09:38:19.209</td><td class='mono'>CLAIM_EXTRACTED</td><td>structured claim frozen before execution</td></tr><tr><td class='mono'>09:38:21.837</td><td class='mono'>TESTS_DISCOVERED</td><td>123 candidate tests</td></tr><tr><td class='mono'>09:38:21.884</td><td class='mono'>CANDIDATES_RANKED</td><td>rankings over the identical pool and query</td></tr><tr><td class='mono'>09:38:22.124</td><td class='mono'>PLAN_CREATED</td><td>attempt 1: io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull</td></tr><tr><td class='mono'>09:38:22.125</td><td class='mono'>AWAITING_APPROVAL</td><td>human approval required for the overlay and execution scope</td></tr><tr><td class='mono'>09:39:00.111</td><td class='mono'>APPROVED</td><td>attempt 1 approved</td></tr><tr><td class='mono'>09:39:00.112</td><td class='mono'>BASELINE_RUNNING</td><td>io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull</td></tr><tr><td class='mono'>09:45:07.855</td><td class='mono'>CANDIDATE_RUNNING</td><td>candidate runs finished</td></tr><tr><td class='mono'>09:45:07.856</td><td class='mono'>EVIDENCE_COLLECTED</td><td>4 side runs</td></tr><tr><td class='mono'>09:45:07.857</td><td class='mono'>VERIFYING</td><td>VERIFIED</td></tr><tr><td class='mono'>09:45:07.858</td><td class='mono'>VERIFIED</td><td>baseline failed for the claimed reason: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279); candidate passed the identical test</td></tr></table></details></main></body></html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.206" timestamp="2026-12-04T09:49:02.129670+00:00" hostname="5bb0be600ee1"><testcase classname="tests.test_number" name="test_fractional[2.9999999-3]" time="0.018"><failure message="AssertionError: assert '2 1/1' == '3'&#10;  &#10;  #x1B[0m#x1B[91m- 3#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ 2 1/1#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">test_input = 2.9999999, expected = '3'
+
+    @pytest.mark.parametrize(
+        "test_input, expected",
+        [
+            (1, "1"),
+            (2.0, "2"),
+            (4.0 / 3.0, "1 1/3"),
+            (5.0 / 6.0, "5/6"),
+            ("7", "7"),
+            ("8.9", "8 9/10"),
+            ("ten", "ten"),
+            (None, "None"),
+            (1 / 3, "1/3"),
+            (1.5, "1 1/2"),
+            (0.3, "3/10"),
+            (0.333, "333/1000"),
+            (math.nan, "NaN"),
+            (math.inf, "+Inf"),
+            (-math.inf, "-Inf"),
+            ("nan", "NaN"),
+            ("-inf", "-Inf"),
+            (-1.3, "-1 3/10"),
+            (-2.5, "-2 1/2"),
+            (-0.5, "-1/2"),
+            (0, "0"),
+            (0.0, "0"),
+            (2.9999999, "3"),
+            (0.9999999, "1"),
+            (-2.9999999, "-3"),
+        ],
+    )
+    def test_fractional(test_input: float | str, expected: str) -&gt; None:
+&gt;       assert humanize.fractional(test_input) == expected
+E       AssertionError: assert '2 1/1' == '3'
+E         
+E         #x1B[0m#x1B[91m- 3#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E         #x1B[92m+ 2 1/1#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+
+tests/test_number.py:198: AssertionError</failure></testcase></testsuite></testsuites>

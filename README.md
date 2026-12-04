@@ -1,46 +1,161 @@
-Workflow: Maintainers manually check whether a passing regression test would have caught the original bug.
-Input: A bug report or review comment, a repository and two commit IDs.
-Action: Regression Replay discovers relevant existing tests, ranks them and runs the selected test on both revisions in isolated containers. SIE ranking is integrated and awaiting a live key.
-Proof: The report presents independently verified execution evidence and identifies which behavioral claims remain unproven.
+Workflow: Maintainers manually check whether a regression test in a bug-fix pull request would actually have caught the original bug.
+Input: A bug report or review comment, a repository profile and two commit SHAs (before and after the fix).
+Action: An agent discovers existing tests from the diff, ranks them (changed-first, BM25, Superlinked SIE reranker; SIE not yet run live), waits for human approval, runs the identical test on both commits in disposable network-isolated containers, and retries one alternative when the first test cannot tell them apart.
+Proof: 5 VERIFIED replays of 4 real fixes in Kestra plugin-mongodb and Humanize, including a frozen holdout, with 0 false verifications on 3 control tests; every report lists what it does not prove.
 
 # Regression Replay
 
-**Track 2 · Agentic Engineering | Work in progress, 4 December 2026**
+**Superlinked × Geek Room Infer-a-Thon 2026 · Track 2, Agentic Engineering**
 
-A green check on a bug-fix pull request does not tell a reviewer whether the regression test would have caught the original bug. Regression Replay answers that question with execution evidence: it finds an existing test, runs the *identical* test on the commit before and after the fix in disposable containers, and only reports **VERIFIED** when the baseline fails for the reported reason and the candidate passes.
+A green check on a bug-fix pull request does not tell a reviewer whether the regression test would have caught the
+original bug. Regression Replay answers that question with execution evidence. It finds an existing test, runs the
+*identical* test on the commit before the fix and the commit with it, and reports **VERIFIED** only when the baseline
+fails *for the reported reason* and the candidate passes. Any other outcome is labelled exactly:
 
-## Status (honest)
-
-| Piece | State |
+| Verdict | Meaning |
 | --- | --- |
-| Isolated runner (Docker, no network, no host mounts, no Docker socket) | implemented, used on real history |
-| Gradle/JUnit 5 adapter, JUnit XML evidence, deterministic verdicts | implemented, used on real history |
-| Kestra plugin-mongodb #231 guided replay | **VERIFIED** on real history (2 fresh runs per revision) |
-| Human approval bound to a scope digest, audit trail, blocked shared-branch push | implemented and tested |
-| pytest adapter with per-revision installation and import-origin proof | implemented, collection verified on Humanize |
-| Changed-first, BM25 and SIE rankers over one frozen pool | implemented; live SIE calls pending a configured `SIE_API_KEY` |
-| Remaining real cases, evaluation harness, polished report | in progress |
+| **VERIFIED** | the baseline failed with the claimed symptom, and the candidate passed the identical test |
+| **NOT_DEMONSTRATED** | the test passed on both commits, so it cannot detect the bug (the agent may try one alternative) |
+| **STILL_FAILING** | both commits fail with the claimed symptom |
+| **POSSIBLE_REGRESSION** | the baseline passed, and the candidate fails with the claimed symptom |
+| **UNVERIFIED** | invalid, inconsistent or non-matching evidence, so no claim is supported |
+| **BLOCKED** | the policy refused the action before anything was launched |
+
+## How it works
+
+```
+claim + profile + 2 SHAs → discover tests → rank (changed_first | bm25 | sie) → plan
+      → human approval (bound to a scope digest) → replay baseline & candidate in fresh containers
+      → JUnit XML → deterministic verdict → one alternative after pass/pass → report + audit trail
+```
+
+- **Discovery** reads the diff and the test sources. Java uses a brace-matching scanner for JUnit 5. Python uses
+  `ast` plus a sandboxed `pytest --collect-only` for exact parameter IDs.
+- **Ranking**: all three strategies get the same query and the same candidate text, over the same frozen pool. A
+  failed SIE call is recorded, and the agent never falls back to another strategy silently.
+- **Replay**: snapshots come from `git archive` and are copied in with no bind mounts. Containers run with
+  `--network none` (or an internal network holding only a MongoDB service), `--cap-drop ALL`, no Docker socket, CPU,
+  memory and PID limits and a host-side timeout. Dependencies are prepared once in a separate networked step and then
+  used offline.
+- **Verification** is a fixed decision table over parsed JUnit XML. It checks for stale or missing XML, the wrong
+  test, skips and exit-code mismatches. For Python it also checks that the imported module's hash equals the Git blob
+  of that revision. A language model never decides a verdict.
+
+Details: [architecture](docs/architecture.md) · [verification](docs/verification.md) ·
+[SIE integration](docs/sie-integration.md) · [evaluation](docs/evaluation.md) · [demo](docs/demo.md) ·
+[limitations](docs/limitations.md)
+
+## Results
+
+The cases are real upstream fixes, replayed at their real commits:
+[Kestra plugin-mongodb #231](https://github.com/kestra-io/plugin-mongodb/pull/231),
+[#208](https://github.com/kestra-io/plugin-mongodb/pull/208#issuecomment-6521679225),
+[Humanize #354](https://github.com/python-humanize/humanize/pull/354) (development case) and
+[Humanize #479](https://github.com/python-humanize/humanize/pull/479) (holdout). Every row below is backed by the
+exported run in [`evidence/`](evidence), with its JUnit XML, logs, plan, approvals and audit trail.
+
+[![Report for the Humanize #479 holdout: VERIFIED, with baseline and candidate side by side](docs/img/report-479.png)](evidence/humanize-479-holdout-bm25-20261204T104059Z-869338/report.html)
+
+More report screenshots: [#208 with its retry](docs/img/report-208.png), [#231 BM25 UNVERIFIED](docs/img/report-231-bm25.png), [blocked actions](docs/img/report-blocked.png), [dark mode](docs/img/report-479-dark.png) and [phone width](docs/img/report-479-mobile.png).
+
+<!-- results:start (generated by benchmarks/evaluate.py readme) -->
+
+| Case | Role | First test chosen by | Attempt | Test | Baseline | Candidate | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| kestra-231/null-wrapper | main | operator (guided) | 1 | `shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull` | failed/failed | passed/passed | **VERIFIED** |
+| kestra-231/null-wrapper | main | operator (guided) | 1 | `shouldKeepNullWhenDriverReadsWrapperKeyAsDocument` | passed/passed | passed/passed | **NOT_DEMONSTRATED** |
+| kestra-231/null-wrapper | main | changed_first | 1 | `shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull` | failed/failed | passed/passed | **VERIFIED** |
+| kestra-231/null-wrapper | main | bm25 | 1 | `shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper` | failed/failed | passed/passed | **UNVERIFIED** |
+| kestra-208/json-size | main | operator (guided) | 1 | `findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB` | passed/passed | passed/passed | **NOT_DEMONSTRATED** |
+| kestra-208/json-size | main | bm25 (retry) | 2 | `findWarnsWhenTheJsonOfTheRowsPassesOneMiB` | failed/failed | passed/passed | **VERIFIED** |
+| humanize-354/fractional | development | bm25 | 1 | `test_fractional[2.9999999-3]` | failed/failed | passed/passed | **VERIFIED** |
+| humanize-479/far-future | holdout | bm25 | 1 | `test_naturaltime[test_input29-7,995 years from now]` | failed/failed | passed/passed | **VERIFIED** |
+
+Top-1 selection on identical candidate pools (labels in `benchmarks/labels.json`):
+
+| Strategy | Main cases | Development (#354) | Holdout (#479) |
+| --- | --- | --- | --- |
+| changed_first | 2 of 3 | 0 of 1 | 1 of 1 |
+| bm25 | 2 of 3 | 1 of 1 | 1 of 1 |
+| sie | not measured | not measured | not measured |
+
+- Verified proofs: **5**, covering 4 PRs in 2 repositories.
+- False verifications on control tests: **0 of 3**.
+- Alternatives that verified after a pass/pass first attempt: 1 of 1 (1 proposed alternative not executed).
+- Blind first attempts on main cases, verified: bm25 0 of 1, changed_first 1 of 1.
+- Median execution time per proof (all repeats, both revisions): 209.1 s.
+- Attempts with an infrastructure failure: 0 of 8.
+
+<!-- results:end -->
+
+How to read this:
+
+- **The sample is small.** These are counts on one handful of real fixes, not benchmark rates.
+- **The #479 holdout was frozen.** The code was frozen at `b9e5def`, and the label was committed at `9071db6` before
+  any #479 ranking existed. Its result was the first and only run.
+- **#354 is a development case.** BM25's number tokens were made sign-aware after it picked `-2.9999999` there. That
+  plan was superseded before approval and never ran. #354 is kept out of the main-case numbers.
+- **The #208 retry was operator-guided.** The operator chose the ordinary 1,100-row test first, to exercise the retry.
+  It passed on both commits (NOT_DEMONSTRATED). The agent then proposed the 7,000-document ObjectId/date test, which
+  verified. In blind mode, changed-first and BM25 both rank that test first anyway.
+- **On #231, BM25 picked a sibling test** about a neighbouring bug from the same issue. It failed on the baseline,
+  but not with the claimed `$date` symptom, so the verdict is UNVERIFIED rather than a false VERIFIED. The claim's
+  `$date`/`$numberLong` terms, quoted from the issue, were added after an earlier control run exposed this risk
+  (see [evaluation](docs/evaluation.md)).
+- **SIE is not measured yet.** No `SIE_API_KEY` was available when these were measured. SIE appears as "not
+  measured", not as zero.
+
+## Safety
+
+- The agent can call only the tools in an allow-list (`src/regression_replay/policy.py`). `prepare_workspace` and
+  `execute_test` need a human approval bound to the SHA-256 of the exact scope: selector, overlays with their diffs
+  and hashes, image digest, limits and services. Any change to that scope needs a new approval.
+- `push_branch`, `force_push`, `open_pull_request`, `modify_production_code`, `run_shell`, `mount_host_path` and
+  `use_host_docker_socket` are denied even with an approval. `rr demo-blocked` demonstrates this with an approval
+  bound to the exact push scope present. All four requests are denied, and zero workers launch
+  ([evidence](evidence/blocked-push-20261204T104424Z-1e1696)).
+- Overlays may only touch test roots. Production code is never edited to make a test pass.
+- Every authorisation, permitted or denied, goes to an append-only `audit.jsonl` with secret-like values scrubbed.
 
 ## Quick start
 
-Requirements: Python 3.11+, Git and Docker.
+Requirements: Python 3.11+, Git and Docker. Docker is needed to collect Python tests and to replay, but not for the test suite.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-python -m pytest -q          # offline product tests, no Docker or network needed
+python -m pytest -q        # offline product tests: no Docker, network or keys
 rr doctor
+rr demo-blocked            # policy demonstration, launches nothing
 ```
 
-A replay has four steps. Planning never runs repository code (except sandboxed pytest collection).
+A replay, using Humanize #479 as the example:
 
 ```bash
-rr prepare --repo ../plugin-mongodb --profile profiles/kestra-plugin-mongodb/profile.toml --revision <candidate-sha>
-rr plan    --repo ../plugin-mongodb --profile profiles/kestra-plugin-mongodb/profile.toml \
-           --claim examples/cases/kestra-231.claim.toml --baseline <sha> --candidate <sha> --strategy bm25
-rr approve runs/<run-id> --by "Your Name"      # shows revisions, overlay diff, digest, limits
-rr run     runs/<run-id> --repo ../plugin-mongodb --profile profiles/kestra-plugin-mongodb/profile.toml --report
+git clone https://github.com/python-humanize/humanize ../humanize
+P=profiles/python-humanize/profile.toml
+rr prepare --repo ../humanize --profile $P --revision 318888db38ac12e5aaf3144546a11b8ebe60555d   # networked, fills the cache
+rr plan    --repo ../humanize --profile $P --claim examples/cases/humanize-479.claim.toml \
+           --baseline d16e6352c9785c5ab86de0133222bd22e89b0db2 \
+           --candidate 318888db38ac12e5aaf3144546a11b8ebe60555d --strategy bm25
+rr approve runs/<run-id> --by "Your Name"     # shows the test, overlay diff, digest and limits
+rr run     runs/<run-id> --repo ../humanize --profile $P --report
+open runs/<run-id>/report.html
 ```
+
+To use SIE, export `SIE_API_KEY` in the shell that runs `rr plan --strategy sie`, then follow
+[docs/sie-integration.md](docs/sie-integration.md). To recompute the evaluation from the committed evidence, see
+[docs/evaluation.md](docs/evaluation.md).
+
+## Upstream projects
+
+The replayed fixes and their tests belong to their authors:
+[kestra-io/plugin-mongodb](https://github.com/kestra-io/plugin-mongodb) (Apache License 2.0) and
+[python-humanize/humanize](https://github.com/python-humanize/humanize) (MIT). This repository contains no copy of
+their repositories. It holds commit references and claims written from the public issues and PRs. The evidence
+bundles include excerpts of their test sources (overlay diffs and the test text that was ranked), JUnit XML and logs,
+all under the upstream licenses. `profiles/kestra-plugin-mongodb/MongoDbContainer.java` is a replacement test fixture
+derived from the upstream fixture, and it keeps the same public API.
 
 ## License and permission
 

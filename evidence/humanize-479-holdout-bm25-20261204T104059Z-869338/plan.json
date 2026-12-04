@@ -1,0 +1,759 @@
+{
+  "schema_version": "1",
+  "run_id": "humanize-479-holdout-bm25-20261204T104059Z-869338",
+  "created_at": "2026-12-04T10:41:09.859+00:00",
+  "repository": "python-humanize/humanize",
+  "repository_url": "https://github.com/python-humanize/humanize",
+  "baseline": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+  "candidate": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+  "claim": {
+    "repository": "python-humanize/humanize",
+    "source_url": "https://github.com/python-humanize/humanize/pull/479",
+    "issue_title": "OverflowError in naturaltime/precisedelta for far-future dates",
+    "reported_symptom": "naturaltime() and precisedelta() raise OverflowError for far-future dates such as datetime(9999, 12, 31).",
+    "triggering_input": "naturaltime(datetime(9999, 12, 31))",
+    "expected_behavior": "Formatting the far-future date 9999-12-31 returns text instead of raising OverflowError.",
+    "affected_component": "humanize.time (naturaltime, precisedelta, _abs_timedelta)",
+    "expected_failure": {
+      "observable": "exception_raised",
+      "exception_types": [
+        "OverflowError"
+      ],
+      "assertion_terms": []
+    },
+    "observable_assertion": "formatting datetime(9999, 12, 31) returns the expected text without OverflowError",
+    "uncertainty": [],
+    "clarification_required": null,
+    "out_of_scope": [
+      "other far-future dates or functions than the parameter exercised by the selected test"
+    ]
+  },
+  "claim_fingerprint": "1f06fbaaabdd9d3afd995a4a29f4fdac91e2793f22c68196a8adca97582a5904",
+  "profile_fingerprint": "70bf245436474c8a96b4abb0913884fe9bd00f718e146885a88c0595b0da0a6e",
+  "pool_fingerprint": "07aa17fb023538804bd105e29606496c5f7fa10c64d6283aa8cc754fa654c30d",
+  "candidate_count": 65,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "30b10d4c0c5cbe50d6bd2c8b3ce6c393d1dfef266de9e7c93eb97d676709f25e",
+      "pool_fingerprint": "07aa17fb023538804bd105e29606496c5f7fa10c64d6283aa8cc754fa654c30d",
+      "candidate_count": 65,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+          "score": 65.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input30-2,192 years from now]",
+          "score": 64.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val13-seconds-2,191 years, 9 months and 10 days]",
+          "score": 63.0,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_date_and_delta",
+          "score": 62.0,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[22.5-22 seconds ago]",
+          "score": 61.0,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[23.5-24 seconds ago]",
+          "score": 60.0,
+          "rank": 5
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[23.9-24 seconds ago]",
+          "score": 59.0,
+          "rank": 6
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[30-30 seconds ago]",
+          "score": 58.0,
+          "rank": 7
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[NaN-NaN]",
+          "score": 57.0,
+          "rank": 8
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input0-now]",
+          "score": 56.0,
+          "rank": 9
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input1-a second ago]",
+          "score": 55.0,
+          "rank": 10
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input10-a day ago]",
+          "score": 54.0,
+          "rank": 11
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input11-1 year, 4 months ago]",
+          "score": 53.0,
+          "rank": 12
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input12-2 years ago]",
+          "score": 52.0,
+          "rank": 13
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input13-a second from now]",
+          "score": 51.0,
+          "rank": 14
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input14-30 seconds from now]",
+          "score": 50.0,
+          "rank": 15
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input15-a minute from now]",
+          "score": 49.0,
+          "rank": 16
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input16-2 minutes from now]",
+          "score": 48.0,
+          "rank": 17
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input17-2 minutes from now]",
+          "score": 47.0,
+          "rank": 18
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input18-an hour from now]",
+          "score": 46.0,
+          "rank": 19
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input19-2 hours from now]",
+          "score": 45.0,
+          "rank": 20
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input2-30 seconds ago]",
+          "score": 44.0,
+          "rank": 21
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input20-23 hours from now]",
+          "score": 43.0,
+          "rank": 22
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input21-a day from now]",
+          "score": 42.0,
+          "rank": 23
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input22-a day from now]",
+          "score": 41.0,
+          "rank": 24
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input23-1 year, 4 months from now]",
+          "score": 40.0,
+          "rank": 25
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input24-2 years from now]",
+          "score": 39.0,
+          "rank": 26
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input25-27 years from now]",
+          "score": 38.0,
+          "rank": 27
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input26-1 year, 1 month ago]",
+          "score": 37.0,
+          "rank": 28
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input27-27 years from now]",
+          "score": 36.0,
+          "rank": 29
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input28-1 year, 1 month ago]",
+          "score": 35.0,
+          "rank": 30
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input3-a minute ago]",
+          "score": 34.0,
+          "rank": 31
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input35-2 years ago]",
+          "score": 33.0,
+          "rank": 32
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input36-1 year, 4 days ago]",
+          "score": 32.0,
+          "rank": 33
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input4-2 minutes ago]",
+          "score": 31.0,
+          "rank": 34
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input5-2 minutes ago]",
+          "score": 30.0,
+          "rank": 35
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input6-an hour ago]",
+          "score": 29.0,
+          "rank": 36
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input7-2 hours ago]",
+          "score": 28.0,
+          "rank": 37
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input8-23 hours ago]",
+          "score": 27.0,
+          "rank": 38
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input9-a day ago]",
+          "score": 26.0,
+          "rank": 39
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val0-microseconds-1 millisecond and 1 microsecond]",
+          "score": 25.0,
+          "rank": 40
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val1-microseconds-2 milliseconds and 2 microseconds]",
+          "score": 24.0,
+          "rank": 41
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val10-seconds-1 month and 1 day]",
+          "score": 23.0,
+          "rank": 42
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val11-seconds-2 months and 1 day]",
+          "score": 22.0,
+          "rank": 43
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val12-seconds-3 months]",
+          "score": 21.0,
+          "rank": 44
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val14-days-1 month]",
+          "score": 20.0,
+          "rank": 45
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val15-days-1 month and 1 day]",
+          "score": 19.0,
+          "rank": 46
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val16-days-2 months and 1 day]",
+          "score": 18.0,
+          "rank": 47
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val17-days-3 months]",
+          "score": 17.0,
+          "rank": 48
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val2-microseconds-1 second and 2 microseconds]",
+          "score": 16.0,
+          "rank": 49
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val3-microseconds-4 hours, 3 seconds and 2 microseconds]",
+          "score": 15.0,
+          "rank": 50
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val4-microseconds-5 days, 4 hours, 3 seconds and 2 microseconds]",
+          "score": 14.0,
+          "rank": 51
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val5-microseconds-1 year, 5 days, 4 hours, 3 seconds and 2 microseconds]",
+          "score": 13.0,
+          "rank": 52
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val6-microseconds-1 year, 5 days and 2 microseconds]",
+          "score": 12.0,
+          "rank": 53
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val7-microseconds-1 year, 5 days and 2 seconds]",
+          "score": 11.0,
+          "rank": 54
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val8-minutes-0 minutes]",
+          "score": 10.0,
+          "rank": 55
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val9-seconds-1 month]",
+          "score": 9.0,
+          "rank": 56
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%.0f-1.01-1.0]",
+          "score": 8.0,
+          "rank": 57
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%.0f-1.5-2.0]",
+          "score": 7.0,
+          "rank": 58
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%.2f-1.011-1.01]",
+          "score": 6.0,
+          "rank": 59
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%10.0f-1.01-1.0]",
+          "score": 5.0,
+          "rank": 60
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%d-1.999999999999999-1]",
+          "score": 4.0,
+          "rank": 61
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%d-2.0-2]",
+          "score": 3.0,
+          "rank": 62
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%i-1.01-1]",
+          "score": 2.0,
+          "rank": 63
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_time_unit",
+          "score": 1.0,
+          "rank": 64
+        }
+      ],
+      "latency_ms": 2.428,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "30b10d4c0c5cbe50d6bd2c8b3ce6c393d1dfef266de9e7c93eb97d676709f25e",
+      "pool_fingerprint": "07aa17fb023538804bd105e29606496c5f7fa10c64d6283aa8cc754fa654c30d",
+      "candidate_count": 65,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+          "score": 15.81827398,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_date_and_delta",
+          "score": 7.29660601,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val12-seconds-3 months]",
+          "score": 6.65246595,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input12-2 years ago]",
+          "score": 6.54002517,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val14-days-1 month]",
+          "score": 5.39577206,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val9-seconds-1 month]",
+          "score": 5.39577206,
+          "rank": 5
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_time_unit",
+          "score": 4.82064983,
+          "rank": 6
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val17-days-3 months]",
+          "score": 2.53048909,
+          "rank": 7
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val8-minutes-0 minutes]",
+          "score": 2.53048909,
+          "rank": 8
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val0-microseconds-1 millisecond and 1 microsecond]",
+          "score": 2.44400274,
+          "rank": 9
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val1-microseconds-2 milliseconds and 2 microseconds]",
+          "score": 2.44400274,
+          "rank": 10
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val10-seconds-1 month and 1 day]",
+          "score": 2.44400274,
+          "rank": 11
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val11-seconds-2 months and 1 day]",
+          "score": 2.44400274,
+          "rank": 12
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val15-days-1 month and 1 day]",
+          "score": 2.44400274,
+          "rank": 13
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val16-days-2 months and 1 day]",
+          "score": 2.44400274,
+          "rank": 14
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val2-microseconds-1 second and 2 microseconds]",
+          "score": 2.41655078,
+          "rank": 15
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input1-a second ago]",
+          "score": 2.4027051,
+          "rank": 16
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input10-a day ago]",
+          "score": 2.4027051,
+          "rank": 17
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input13-a second from now]",
+          "score": 2.4027051,
+          "rank": 18
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input22-a day from now]",
+          "score": 2.4027051,
+          "rank": 19
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input15-a minute from now]",
+          "score": 2.3746557,
+          "rank": 20
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input27-27 years from now]",
+          "score": 2.3746557,
+          "rank": 21
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input3-a minute ago]",
+          "score": 2.3746557,
+          "rank": 22
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input30-2,192 years from now]",
+          "score": 2.3746557,
+          "rank": 23
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val13-seconds-2,191 years, 9 months and 10 days]",
+          "score": 2.36355767,
+          "rank": 24
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input14-30 seconds from now]",
+          "score": 2.36090407,
+          "rank": 25
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input17-2 minutes from now]",
+          "score": 2.36090407,
+          "rank": 26
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input2-30 seconds ago]",
+          "score": 2.36090407,
+          "rank": 27
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input25-27 years from now]",
+          "score": 2.36090407,
+          "rank": 28
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input5-2 minutes ago]",
+          "score": 2.36090407,
+          "rank": 29
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input18-an hour from now]",
+          "score": 2.34732921,
+          "rank": 30
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input21-a day from now]",
+          "score": 2.34732921,
+          "rank": 31
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input6-an hour ago]",
+          "score": 2.34732921,
+          "rank": 32
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input9-a day ago]",
+          "score": 2.34732921,
+          "rank": 33
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val6-microseconds-1 year, 5 days and 2 microseconds]",
+          "score": 2.33796979,
+          "rank": 34
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val7-microseconds-1 year, 5 days and 2 seconds]",
+          "score": 2.33796979,
+          "rank": 35
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input16-2 minutes from now]",
+          "score": 2.33392732,
+          "rank": 36
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input24-2 years from now]",
+          "score": 2.33392732,
+          "rank": 37
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input35-2 years ago]",
+          "score": 2.33392732,
+          "rank": 38
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input4-2 minutes ago]",
+          "score": 2.33392732,
+          "rank": 39
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val3-microseconds-4 hours, 3 seconds and 2 microseconds]",
+          "score": 2.31295855,
+          "rank": 40
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input19-2 hours from now]",
+          "score": 2.30762781,
+          "rank": 41
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input20-23 hours from now]",
+          "score": 2.30762781,
+          "rank": 42
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input7-2 hours ago]",
+          "score": 2.30762781,
+          "rank": 43
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input8-23 hours ago]",
+          "score": 2.30762781,
+          "rank": 44
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input11-1 year, 4 months ago]",
+          "score": 2.28197739,
+          "rank": 45
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input23-1 year, 4 months from now]",
+          "score": 2.28197739,
+          "rank": 46
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input28-1 year, 1 month ago]",
+          "score": 2.28197739,
+          "rank": 47
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input26-1 year, 1 month ago]",
+          "score": 2.26938728,
+          "rank": 48
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input36-1 year, 4 days ago]",
+          "score": 2.26938728,
+          "rank": 49
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val4-microseconds-5 days, 4 hours, 3 seconds and 2 microseconds]",
+          "score": 2.21828548,
+          "rank": 50
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input0-now]",
+          "score": 2.181082,
+          "rank": 51
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_precisedelta_multiple_units[val5-microseconds-1 year, 5 days, 4 hours, 3 seconds and 2 microseconds]",
+          "score": 2.15242683,
+          "rank": 52
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[NaN-NaN]",
+          "score": 2.04252034,
+          "rank": 53
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[22.5-22 seconds ago]",
+          "score": 1.95944035,
+          "rank": 54
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[23.5-24 seconds ago]",
+          "score": 1.95944035,
+          "rank": 55
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[23.9-24 seconds ago]",
+          "score": 1.95944035,
+          "rank": 56
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_naturaltime[30-30 seconds ago]",
+          "score": 1.95944035,
+          "rank": 57
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%d-1.999999999999999-1]",
+          "score": 0.01333365,
+          "rank": 58
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%d-2.0-2]",
+          "score": 0.01333365,
+          "rank": 59
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%i-1.01-1]",
+          "score": 0.01333365,
+          "rank": 60
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%.0f-1.01-1.0]",
+          "score": 0.0131152,
+          "rank": 61
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%.0f-1.5-2.0]",
+          "score": 0.0131152,
+          "rank": 62
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%.2f-1.011-1.01]",
+          "score": 0.0131152,
+          "rank": 63
+        },
+        {
+          "candidate_id": "pytest:tests/test_time.py::test_rounding_by_fmt[%10.0f-1.01-1.0]",
+          "score": 0.0131152,
+          "rank": 64
+        }
+      ],
+      "latency_ms": 22.222,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+      "selector": "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+      "classname": "tests.test_time",
+      "name": "test_naturaltime[test_input29-7,995 years from now]",
+      "test_file": "tests/test_time.py",
+      "test_file_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b",
+      "overlays": [
+        {
+          "path": "tests/test_time.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_time.py\n+++ overlay/tests/test_time.py\n@@ -197,4 +197,6 @@\n         (dt.timedelta(days=-10000), \"27 years from now\"),\n         (dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\n+        (dt.datetime(9999, 12, 31), \"7,995 years from now\"),\n+        (dt.timedelta(days=-800_000), \"2,192 years from now\"),\n         (22.5, \"22 seconds ago\"),\n         (23.5, \"24 seconds ago\"),\n@@ -646,4 +648,9 @@\n         (dt.timedelta(days=62), \"seconds\", \"2 months and 1 day\"),\n         (dt.timedelta(days=92), \"seconds\", \"3 months\"),\n+        (\n+            dt.timedelta(days=-800_000),\n+            \"seconds\",\n+            \"2,191 years, 9 months and 10 days\",\n+        ),\n         (dt.timedelta(days=31), \"days\", \"1 month\"),\n         (dt.timedelta(days=32), \"days\", \"1 month and 1 day\"),\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 65 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 600,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ]
+}
