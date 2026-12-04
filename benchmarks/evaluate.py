@@ -29,7 +29,7 @@ from regression_replay.ranking import DEFAULT_MODEL, RankingError, SieClient, ra
 
 RESULTS = ROOT / "benchmarks" / "results"
 STRATEGIES = ("changed_first", "bm25", "sie")
-EVAL_COLUMNS = ["case_id", "query_id", "repository", "source_url", "baseline_sha", "candidate_sha", "mode",
+EVAL_COLUMNS = ["case_id", "query_id", "repository", "source_url", "baseline_sha", "candidate_sha", "mode", "role",
                 "query_fingerprint", "candidate_pool_size", "candidate_pool_hash", "ranking_strategy", "model",
                 "selected_test", "expected_test", "selection_hit", "baseline_result", "candidate_result", "failure_match",
                 "verdict", "ranking_time_ms", "execution_time_ms", "total_time_ms", "attempt_number", "control",
@@ -110,19 +110,27 @@ def cmd_rank(args) -> int:
     return 0
 
 
+def _hits(measured: list[dict]) -> dict:
+    return {"status": "measured", "hits": sum(1 for r in measured if r["top1_hit"]), "queries": len(measured),
+            "median_latency_ms": round(statistics.median(r["latency_ms"] for r in measured), 3),
+            "label_ranks": {r["query_id"]: r["label_rank"] for r in measured}}
+
+
 def selection_summary(rows: list[dict]) -> dict:
+    """Headline numbers use main cases only. Development cases (code was changed after seeing them) and the
+    holdout are reported separately under ``by_role`` and never mixed into the headline."""
     out = {}
     for strategy in STRATEGIES:
         mine = [r for r in rows if r["strategy"] == strategy]
-        measured = [r for r in mine if r["status"] == "measured" and r.get("eligible") and r["role"] != "holdout"]
-        if not measured:
+        ok = [r for r in mine if r["status"] == "measured" and r.get("eligible")]
+        by_role = {role: _hits([r for r in ok if r["role"] == role])
+                   for role in ("development", "holdout") if any(r["role"] == role for r in ok)}
+        main = [r for r in ok if r["role"] == "main"]
+        if not main:
             reasons = sorted({r.get("reason", "no eligible queries") for r in mine}) or ["no eligible queries"]
-            out[strategy] = {"status": "not measured", "reason": "; ".join(reasons)}
+            out[strategy] = {"status": "not measured", "reason": "; ".join(reasons), "by_role": by_role}
             continue
-        hits = sum(1 for r in measured if r["top1_hit"])
-        out[strategy] = {"status": "measured", "hits": hits, "queries": len(measured),
-                         "median_latency_ms": round(statistics.median(r["latency_ms"] for r in measured), 3),
-                         "label_ranks": {r["query_id"]: r["label_rank"] for r in measured}}
+        out[strategy] = {**_hits(main), "by_role": by_role}
     return out
 
 
@@ -131,6 +139,7 @@ def evidence_rows(entry: dict) -> list[dict]:
     run_dir = ROOT / "evidence" / entry["run_id"]
     plan = load_json(run_dir / "plan.json")
     lab = labels().get(entry["query_id"], {})
+    role = next(c["role"] for c in cases() if c["id"] == entry["query_id"].split("/")[0])
     accepted = lab.get("acceptable", []) if isinstance(lab.get("acceptable"), list) else []
     controls = lab.get("controls", [])
     rankings = {r["strategy"]: r for r in plan.get("rankings", []) if not r.get("excluded")}
@@ -150,7 +159,7 @@ def evidence_rows(entry: dict) -> list[dict]:
         rows.append({
             "case_id": entry["query_id"].split("/")[0], "query_id": entry["query_id"], "repository": plan["repository"],
             "source_url": plan["claim"]["source_url"], "baseline_sha": plan["baseline"], "candidate_sha": plan["candidate"],
-            "mode": entry["mode"], "query_fingerprint": plan["claim_fingerprint"][:16],
+            "mode": entry["mode"], "role": role, "query_fingerprint": plan["claim_fingerprint"][:16],
             "candidate_pool_size": plan["candidate_count"], "candidate_pool_hash": plan["pool_fingerprint"][:16],
             "ranking_strategy": "reviewer" if att["guided"] else strategy,
             "model": (ranking or {}).get("model", "") if not att["guided"] else "",
@@ -174,8 +183,9 @@ def evidence_rows(entry: dict) -> list[dict]:
 
 
 def compute_metrics(rows: list[dict], ranking_rows: list[dict]) -> dict:
-    first = [r for r in rows if r["attempt_number"] == 1 and r["mode"] == "blind"]
-    positives = [r for r in first if not r["control"]]
+    # Every blind first attempt counts, including one whose selected test is a labelled control:
+    # picking a control is a selection miss and must stay in the denominator.
+    first = [r for r in rows if r["attempt_number"] == 1 and r["mode"] == "blind" and r.get("role", "main") == "main"]
     controls = [r for r in rows if r["control"]]
     rescues_eligible = [r for r in rows if r["attempt_number"] == 1 and r["verdict"] == "NOT_DEMONSTRATED"]
     rescued = [r for r in rows if r["attempt_number"] == 2 and r["verdict"] == "VERIFIED"]
@@ -186,8 +196,8 @@ def compute_metrics(rows: list[dict], ranking_rows: list[dict]) -> dict:
         return {"count": n, "of": d, "rate": round(n / d, 3)} if d else {"status": "not measured", "reason": why}
 
     by_strategy = {}
-    for strategy in sorted({r["ranking_strategy"] for r in positives}):
-        mine = [r for r in positives if r["ranking_strategy"] == strategy]
+    for strategy in sorted({r["ranking_strategy"] for r in first}):
+        mine = [r for r in first if r["ranking_strategy"] == strategy]
         by_strategy[strategy] = ratio(sum(r["verdict"] == "VERIFIED" for r in mine), len(mine), "no blind runs")
     return {
         "selection_top1": selection_summary(ranking_rows),
@@ -195,6 +205,9 @@ def compute_metrics(rows: list[dict], ranking_rows: list[dict]) -> dict:
         "alternative_rescue": ratio(len(rescued), len(rescues_eligible), "no first attempt passed on both revisions"),
         "false_verification_on_controls": ratio(sum(r["verdict"] == "VERIFIED" for r in controls), len(controls),
                                                 "no control was executed"),
+        "blind_first_attempts_outside_headline": [
+            {k: r[k] for k in ("query_id", "role", "ranking_strategy", "selected_test", "verdict")}
+            for r in rows if r["attempt_number"] == 1 and r["mode"] == "blind" and r.get("role", "main") != "main"],
         "verified_proofs": len(proofs),
         "median_execution_seconds_per_proof": round(statistics.median(exec_times), 1) if exec_times else "not measured",
         "infrastructure_failures": {"attempts_with_failure": sum(r["infrastructure_failure"] for r in rows), "attempts": len(rows)},

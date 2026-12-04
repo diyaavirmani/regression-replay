@@ -1,0 +1,16 @@
+{
+  "_note": "Registry of executed replays used by `evaluate.py metrics`. Each entry names a run exported to evidence/<run_id>/ and how its first test was chosen: 'guided' = supplied by the operator, 'blind' = chosen by the named strategy. Verdicts are read from the evidence, never written here.",
+  "runs": [
+    {"run_id": "kestra-231-guided-20261204T093818Z-b4ddbe", "query_id": "kestra-231/null-wrapper", "mode": "guided"},
+    {"run_id": "kestra-231-guided-20261204T093822Z-cba8af", "query_id": "kestra-231/null-wrapper", "mode": "guided",
+     "purpose": "control: a test that should pass on both revisions"},
+    {"run_id": "kestra-231-blind-changed_first-20261204T101742Z-21b075", "query_id": "kestra-231/null-wrapper", "mode": "blind",
+     "strategy": "changed_first"},
+    {"run_id": "kestra-231-blind-bm25-20261204T101745Z-807013", "query_id": "kestra-231/null-wrapper", "mode": "blind",
+     "strategy": "bm25"},
+    {"run_id": "kestra-208-guided-20261204T095727Z-efef6a", "query_id": "kestra-208/json-size", "mode": "guided",
+     "purpose": "operator chose the ordinary 1,100-row test first to exercise the retry"},
+    {"run_id": "humanize-354-20261204T094750Z-4c84ae", "query_id": "humanize-354/fractional", "mode": "blind",
+     "strategy": "bm25"}
+  ]
+}

@@ -324,7 +324,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--runs-dir")
     p.set_defaults(func=cmd_demo_blocked)
     args = parser.parse_args(argv)
-    return args.func(args)
+    from .gitrepo import GitError
+    from .ranking import RankingError
+    from .sandbox import SandboxError
+    try:
+        return args.func(args)
+    except (GitError, RankingError, SandboxError, ValueError, FileNotFoundError) as exc:
+        # Expected operator errors get one line; programming errors still show a traceback.
+        print(f"rr {args.command}: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

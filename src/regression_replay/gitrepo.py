@@ -27,7 +27,8 @@ class Repo:
     def resolve(self, revision: str) -> str:
         """Resolve to a full commit SHA; moving names (branches, HEAD) are refused."""
         if not SHA.match(revision):
-            raise GitError("revisions must be full 40-character commit SHAs, not branch names")
+            raise GitError(f"{revision[:60]!r} is not a full 40-character commit SHA; "
+                           "short SHAs, branches and tags can move, so they are refused")
         kind = self._git("cat-file", "-t", revision).strip()
         if kind != "commit":
             raise GitError(f"{revision} is a {kind}, not a commit")

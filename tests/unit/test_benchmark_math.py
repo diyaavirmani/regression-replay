@@ -41,3 +41,10 @@ def test_unavailable_sie_is_not_counted_as_a_selection():
     summary = evaluate.selection_summary(rows)
     assert summary["sie"]["status"] == "not measured"
     assert summary["bm25"]["hits"] == 1 and summary["bm25"]["queries"] == 1
+
+
+def test_blind_choice_of_a_control_stays_in_the_denominator():
+    rows = [row(), row(case_id="d", control=True, verdict="NOT_DEMONSTRATED")]
+    m = evaluate.compute_metrics(rows, [])
+    assert m["first_attempt_verified_by_strategy"]["bm25"] == {"count": 1, "of": 2, "rate": 0.5}
+    assert m["false_verification_on_controls"] == {"count": 0, "of": 1, "rate": 0.0}

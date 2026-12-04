@@ -1,0 +1,42 @@
+# Limitations
+
+These are known and are stated here rather than left for a reviewer to discover.
+
+## Scope
+
+- **Existing tests only.** The agent never writes a new test. If no existing test exercises the claim, the result is
+  `UNVERIFIED` or `NOT_DEMONSTRATED`.
+- **Test-only overlays.** The baseline receives the candidate's test file. A test that depends on new *production* API
+  added by the fix will not compile on the baseline. That compile failure is a non-matching failure, so the result is
+  `UNVERIFIED`, never `VERIFIED`.
+- **Two ecosystems.** Gradle with JUnit 5 and pytest. Profiles are written per repository, and the image, pins and services
+  are declared by hand.
+- **One test per attempt, at most two attempts.** A claim that needs several tests together is out of scope.
+
+## Evidence
+
+- A `VERIFIED` result proves the behaviour only as the selected test exercises it. Out-of-scope statements are listed in
+  every report.
+- Failure matching uses claim-supplied `assertion_terms` and exception types. A poorly written claim can make matching too
+  loose or too strict. The claim is frozen before execution, and its fingerprint is in the plan.
+- Two repeats per revision catch some flakiness but not all of it. A test that fails 1 time in 10 can still look stable.
+- The #208 replay uses a service overlay, not the upstream Testcontainers fixture. Both revisions get the same overlay, and
+  its digest is in the approval, but it is still a change to test infrastructure.
+
+## Ranking and retry
+
+- The retry's "missing condition" terms come from claim fields. In the #208 run they were mostly generic words, and the
+  correct alternative still ranked first. The extraction has not been tuned.
+- BM25 is lexical. On #231 its top choice for the null-wrapper claim is a sibling test about a nearby bug in the same issue.
+- The evaluation is small (a handful of queries over three real fixes), so the rates in [evaluation.md](evaluation.md) are
+  counts on a small sample, not benchmark numbers.
+- SIE ranking was implemented and unit-tested, but it had not run against the live API when this was written (see
+  [sie-integration.md](sie-integration.md)).
+
+## Environment
+
+- Docker Desktop on macOS, which uses a Linux VM. Images are pinned by digest. Gradle runs take about 1 to 2 minutes each.
+- Dependency preparation needs network access and runs the repository's build configuration in a sandbox with network,
+  without credentials. A malicious build script could still use that network.
+- A Gradle build can contact remote build caches. Replays pass `--offline --no-build-cache`, and the test container has no
+  network.

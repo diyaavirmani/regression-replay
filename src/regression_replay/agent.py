@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .discovery.pool import discover_java
 from .discovery.python import discover_python
-from .gitrepo import Repo
+from .gitrepo import GitError, Repo
 from .models import CandidatePool, Claim, Ranking
 from .plan import AttemptPlan, ReplayPlan, attempt_plan
 from .policy import Approval, AuditLog, Policy, scope_digest
@@ -146,7 +146,11 @@ class Agent:
         run.transition("RECEIVED", "report, profile and revisions received", claim=claim.source_url)
         policy.authorize("inspect_repository", inputs={"repository": self.profile.repository.name})
         policy.authorize("resolve_revisions", inputs={"baseline": baseline, "candidate": candidate})
-        base, head = self.repo.resolve(baseline), self.repo.resolve(candidate)
+        try:
+            base, head = self.repo.resolve(baseline), self.repo.resolve(candidate)
+        except GitError as exc:
+            run.transition("BLOCKED", f"revisions rejected: {exc}", baseline=baseline, candidate=candidate)
+            raise
         run.transition("REPOSITORY_RESOLVED", "full commit SHAs resolved", baseline=base, candidate=head,
                        baseline_commit=self.repo.commit_summary(base), candidate_commit=self.repo.commit_summary(head))
         run.transition("CLAIM_EXTRACTED", "structured claim frozen before execution", claim_fingerprint=claim.fingerprint(),
