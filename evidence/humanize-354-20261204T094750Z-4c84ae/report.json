@@ -2,6 +2,7 @@
   "run_id": "humanize-354-20261204T094750Z-4c84ae",
   "state": "VERIFIED",
   "final_verdict": "VERIFIED",
+  "headline": "The same test fails on the baseline for the claimed reason and passes on the candidate.",
   "plan": {
     "schema_version": "1",
     "run_id": "humanize-354-20261204T094750Z-4c84ae",
@@ -972,10 +973,20 @@
         "next_action": "the fix is demonstrated for this test; review the unproven claims before approving"
       },
       "consistent": true,
-      "coverage": {
-        "status": "reported input",
-        "detail": "the test uses the reported values: 2.9999999"
+      "overlap": {
+        "status": "all",
+        "present": [
+          "2.9999999"
+        ],
+        "missing": [],
+        "detail": "the selected test's source mentions every literal value from the reported input: 2.9999999"
       },
+      "observed": {
+        "status": "matches claim",
+        "detail": "every baseline run failed at test_number.py:198 for the claimed reason: AssertionError at test_number.py:198"
+      },
+      "headline": "The same test fails on the baseline for the claimed reason and passes on the candidate.",
+      "sie": null,
       "runs": [
         {
           "side": "baseline",
@@ -1013,7 +1024,16 @@
             "production_frames": [],
             "trace_excerpt": "test_input = 2.9999999, expected = '3'\n\n    @pytest.mark.parametrize(\n        \"test_input, expected\",\n        [\n            (1, \"1\"),\n            (2.0, \"2\"),\n            (4.0 / 3.0, \"1 1/3\"),\n            (5.0 / 6.0, \"5/6\"),\n            (\"7\", \"7\"),\n            (\"8.9\", \"8 9/10\"),\n            (\"ten\", \"ten\"),\n            (None, \"None\"),\n            (1 / 3, \"1/3\"),\n            (1.5, \"1 1/2\"),\n            (0.3, \"3/10\"),\n            (0.333, \"333/1000\"),\n            (math.nan, \"NaN\"),\n            (math.inf, \"+Inf\"),\n            (-math.inf, \"-Inf\"),\n            (\"nan\", \"NaN\"),\n            (\"-inf\", \"-Inf\"),\n            (-1.3, \"-1 3/10\"),\n            (-2.5, \"-2 1/2\"),\n            (-0.5, \"-1/2\"),\n            (0, \"0\"),\n            (0.0, \"0\"),\n            (2.9999999, \"3\"),\n            (0.9999999, \"1\"),\n            (-2.9999999, \"-3\"),\n        ],\n    )\n    def test_fractional(test_input: float | str, expected: str) -> None:\n>       assert humanize.fractional(test_input) == expected\nE       AssertionError: assert '2 1/1' == '3'\nE         \nE         #x1B[0m#x1B[91m- 3#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\nE         #x1B[92m+ 2 1/1#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n\ntests/test_number.py:198: AssertionError"
           },
-          "artifacts": "../artifacts/runs/humanize-354-20261204T094750Z-4c84ae/attempt-1/baseline-1",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "junit.xml",
@@ -1057,7 +1077,16 @@
             "production_frames": [],
             "trace_excerpt": null
           },
-          "artifacts": "../artifacts/runs/humanize-354-20261204T094750Z-4c84ae/attempt-1/candidate-1",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "junit.xml",
@@ -1101,7 +1130,16 @@
             "production_frames": [],
             "trace_excerpt": "test_input = 2.9999999, expected = '3'\n\n    @pytest.mark.parametrize(\n        \"test_input, expected\",\n        [\n            (1, \"1\"),\n            (2.0, \"2\"),\n            (4.0 / 3.0, \"1 1/3\"),\n            (5.0 / 6.0, \"5/6\"),\n            (\"7\", \"7\"),\n            (\"8.9\", \"8 9/10\"),\n            (\"ten\", \"ten\"),\n            (None, \"None\"),\n            (1 / 3, \"1/3\"),\n            (1.5, \"1 1/2\"),\n            (0.3, \"3/10\"),\n            (0.333, \"333/1000\"),\n            (math.nan, \"NaN\"),\n            (math.inf, \"+Inf\"),\n            (-math.inf, \"-Inf\"),\n            (\"nan\", \"NaN\"),\n            (\"-inf\", \"-Inf\"),\n            (-1.3, \"-1 3/10\"),\n            (-2.5, \"-2 1/2\"),\n            (-0.5, \"-1/2\"),\n            (0, \"0\"),\n            (0.0, \"0\"),\n            (2.9999999, \"3\"),\n            (0.9999999, \"1\"),\n            (-2.9999999, \"-3\"),\n        ],\n    )\n    def test_fractional(test_input: float | str, expected: str) -> None:\n>       assert humanize.fractional(test_input) == expected\nE       AssertionError: assert '2 1/1' == '3'\nE         \nE         #x1B[0m#x1B[91m- 3#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\nE         #x1B[92m+ 2 1/1#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n\ntests/test_number.py:198: AssertionError"
           },
-          "artifacts": "../artifacts/runs/humanize-354-20261204T094750Z-4c84ae/attempt-1/baseline-2",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "junit.xml",
@@ -1145,7 +1183,16 @@
             "production_frames": [],
             "trace_excerpt": null
           },
-          "artifacts": "../artifacts/runs/humanize-354-20261204T094750Z-4c84ae/attempt-1/candidate-2",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "junit.xml",

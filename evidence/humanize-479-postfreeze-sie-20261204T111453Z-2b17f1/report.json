@@ -2,6 +2,7 @@
   "run_id": "humanize-479-postfreeze-sie-20261204T111453Z-2b17f1",
   "state": "VERIFIED",
   "final_verdict": "VERIFIED",
+  "headline": "The same test fails on the baseline for the claimed reason and passes on the candidate.",
   "plan": {
     "schema_version": "1",
     "run_id": "humanize-479-postfreeze-sie-20261204T111453Z-2b17f1",
@@ -1153,9 +1154,49 @@
         "next_action": "the fix is demonstrated for this test; review the unproven claims before approving"
       },
       "consistent": true,
-      "coverage": {
-        "status": "reported input",
-        "detail": "the test uses the reported values: 9999"
+      "overlap": {
+        "status": "all",
+        "present": [
+          "9999"
+        ],
+        "missing": [],
+        "detail": "the selected test's source mentions every literal value from the reported input: 9999"
+      },
+      "observed": {
+        "status": "matches claim",
+        "detail": "every baseline run failed at test_time.py:213 for the claimed reason: OverflowError raised from /tmp/rr-site/humanize/time.py:66 via test_time.py:213"
+      },
+      "headline": "The same test fails on the baseline for the claimed reason and passes on the candidate.",
+      "sie": {
+        "engine": "Superlinked Inference Engine",
+        "model": "Qwen/Qwen3-Reranker-4B",
+        "discovered": 65,
+        "ranked": 65,
+        "excluded": 0,
+        "selected": "pytest:tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+        "top": [
+          {
+            "rank": 1,
+            "id": "pytest:tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+            "score": 0.99812025
+          },
+          {
+            "rank": 2,
+            "id": "pytest:tests/test_time.py::test_naturaltime[test_input25-27 years from now]",
+            "score": 0.99327987
+          },
+          {
+            "rank": 3,
+            "id": "pytest:tests/test_time.py::test_naturaltime[test_input30-2,192 years from now]",
+            "score": 0.97489989
+          }
+        ],
+        "latency_ms": 1545.247,
+        "server_inference_ms": "112.0",
+        "input_tokens": 18493,
+        "credits": 63,
+        "verdict": "VERIFIED",
+        "supported": "yes: the baseline failed for the claimed reason and the candidate passed"
       },
       "runs": [
         {
@@ -1198,7 +1239,16 @@
             ],
             "trace_excerpt": "test_input = datetime.datetime(9999, 12, 31, 0, 0)\nexpected = '7,995 years from now'\n\n    @freeze_time(FROZEN_DATE)\n    @pytest.mark.parametrize(\n        \"test_input, expected\",\n        [\n            (NOW, \"now\"),\n            (NOW - dt.timedelta(seconds=1), \"a second ago\"),\n            (NOW - dt.timedelta(seconds=30), \"30 seconds ago\"),\n            (NOW - dt.timedelta(minutes=1, seconds=29), \"a minute ago\"),\n            (NOW - dt.timedelta(minutes=1, seconds=30), \"2 minutes ago\"),\n            (NOW - dt.timedelta(minutes=2), \"2 minutes ago\"),\n            (NOW - dt.timedelta(hours=1, minutes=29, seconds=30), \"an hour ago\"),\n            (NOW - dt.timedelta(hours=1, minutes=30, seconds=30), \"2 hours ago\"),\n            (NOW - dt.timedelta(hours=23, minutes=29, seconds=50), \"23 hours ago\"),\n            (NOW - dt.timedelta(hours=23, minutes=50, seconds=50), \"a day ago\"),\n            (NOW - dt.timedelta(days=1), \"a day ago\"),\n            (NOW - dt.timedelta(days=500), \"1 year, 4 months ago\"),\n            (NOW - dt.timedelta(days=365 * 2 + 35), \"2 years ago\"),\n            (NOW + dt.timedelta(seconds=1), \"a second from now\"),\n            (NOW + dt.timedelta(seconds=30), \"30 seconds from now\"),\n            (NOW + dt.timedelta(minutes=1, seconds=29), \"a minute from now\"),\n            (NOW + dt.timedelta(minutes=1, seconds=30), \"2 minutes from now\"),\n            (NOW + dt.timedelta(minutes=2), \"2 minutes from now\"),\n            (NOW + dt.timedelta(hours=1, minutes=29, seconds=30), \"an hour from now\"),\n            (NOW + dt.timedelta(hours=1, minutes=30, seconds=30), \"2 hours from now\"),\n            (NOW + dt.timedelta(hours=23, minutes=29, seconds=50), \"23 hours from now\"),\n            (NOW + dt.timedelta(hours=23, minutes=50, seconds=50), \"a day from now\"),\n            (NOW + dt.timedelta(days=1), \"a day from now\"),\n            (NOW + dt.timedelta(days=500), \"1 year, 4 months from now\"),\n            (NOW + dt.timedelta(days=365 * 2 + 35), \"2 years from now\"),\n            # regression tests for bugs in post-release humanize\n            (NOW + dt.timedelta(days=10000), \"27 years from now\"),\n            (NOW - dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\n            (dt.timedelta(days=-10000), \"27 years from now\"),\n            (dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\n            (dt.datetime(9999, 12, 31), \"7,995 years from now\"),\n            (dt.timedelta(days=-800_000), \"2,192 years from now\"),\n            (22.5, \"22 seconds ago\"),\n            (23.5, \"24 seconds ago\"),\n            (23.9, \"24 seconds ago\"),\n            (30, \"30 seconds ago\"),\n            (NOW - dt.timedelta(days=365 * 2 + 65), \"2 years ago\"),\n            (NOW - dt.timedelta(days=365 + 4), \"1 year, 4 days ago\"),\n            (\"NaN\", \"NaN\"),\n        ],\n    )\n    def test_naturaltime(\n        test_input: dt.datetime | dt.timedelta | float, expected: str\n    ) -> None:\n>       assert humanize.naturaltime(test_input) == expected\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_time.py:213: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/tmp/rr-site/humanize/time.py:298: in naturaltime\n    date, delta = _date_and_delta(value, now=now)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/tmp/rr-site/humanize/time.py:94: in _date_and_delta\n    return date, _abs_timedelta(delta)\n                 ^^^^^^^^^^^^^^^^^^^^^\n/tmp/rr-site/humanize/time.py:66: in _abs_timedelta\n    return now - (now + delta)\n                  ^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = FakeDatetime(2010, 2, 2, 0, 0), other = datetime.timedelta(days=-2918254)\n\n    def __add__(self, other: Any) -> \"FakeDatetime\":  # type: ignore\n>       result = real_datetime.__add__(self, other)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       OverflowError: date value out of range\n\n/cache/venv/lib/python3.12/site-packages/freezegun/api.py:367: OverflowError"
           },
-          "artifacts": "../artifacts/runs/humanize-479-postfreeze-sie-20261204T111453Z-2b17f1/attempt-1/baseline-1",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "junit.xml",
@@ -1242,7 +1292,16 @@
             "production_frames": [],
             "trace_excerpt": null
           },
-          "artifacts": "../artifacts/runs/humanize-479-postfreeze-sie-20261204T111453Z-2b17f1/attempt-1/candidate-1",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "junit.xml",
@@ -1290,7 +1349,16 @@
             ],
             "trace_excerpt": "test_input = datetime.datetime(9999, 12, 31, 0, 0)\nexpected = '7,995 years from now'\n\n    @freeze_time(FROZEN_DATE)\n    @pytest.mark.parametrize(\n        \"test_input, expected\",\n        [\n            (NOW, \"now\"),\n            (NOW - dt.timedelta(seconds=1), \"a second ago\"),\n            (NOW - dt.timedelta(seconds=30), \"30 seconds ago\"),\n            (NOW - dt.timedelta(minutes=1, seconds=29), \"a minute ago\"),\n            (NOW - dt.timedelta(minutes=1, seconds=30), \"2 minutes ago\"),\n            (NOW - dt.timedelta(minutes=2), \"2 minutes ago\"),\n            (NOW - dt.timedelta(hours=1, minutes=29, seconds=30), \"an hour ago\"),\n            (NOW - dt.timedelta(hours=1, minutes=30, seconds=30), \"2 hours ago\"),\n            (NOW - dt.timedelta(hours=23, minutes=29, seconds=50), \"23 hours ago\"),\n            (NOW - dt.timedelta(hours=23, minutes=50, seconds=50), \"a day ago\"),\n            (NOW - dt.timedelta(days=1), \"a day ago\"),\n            (NOW - dt.timedelta(days=500), \"1 year, 4 months ago\"),\n            (NOW - dt.timedelta(days=365 * 2 + 35), \"2 years ago\"),\n            (NOW + dt.timedelta(seconds=1), \"a second from now\"),\n            (NOW + dt.timedelta(seconds=30), \"30 seconds from now\"),\n            (NOW + dt.timedelta(minutes=1, seconds=29), \"a minute from now\"),\n            (NOW + dt.timedelta(minutes=1, seconds=30), \"2 minutes from now\"),\n            (NOW + dt.timedelta(minutes=2), \"2 minutes from now\"),\n            (NOW + dt.timedelta(hours=1, minutes=29, seconds=30), \"an hour from now\"),\n            (NOW + dt.timedelta(hours=1, minutes=30, seconds=30), \"2 hours from now\"),\n            (NOW + dt.timedelta(hours=23, minutes=29, seconds=50), \"23 hours from now\"),\n            (NOW + dt.timedelta(hours=23, minutes=50, seconds=50), \"a day from now\"),\n            (NOW + dt.timedelta(days=1), \"a day from now\"),\n            (NOW + dt.timedelta(days=500), \"1 year, 4 months from now\"),\n            (NOW + dt.timedelta(days=365 * 2 + 35), \"2 years from now\"),\n            # regression tests for bugs in post-release humanize\n            (NOW + dt.timedelta(days=10000), \"27 years from now\"),\n            (NOW - dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\n            (dt.timedelta(days=-10000), \"27 years from now\"),\n            (dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\n            (dt.datetime(9999, 12, 31), \"7,995 years from now\"),\n            (dt.timedelta(days=-800_000), \"2,192 years from now\"),\n            (22.5, \"22 seconds ago\"),\n            (23.5, \"24 seconds ago\"),\n            (23.9, \"24 seconds ago\"),\n            (30, \"30 seconds ago\"),\n            (NOW - dt.timedelta(days=365 * 2 + 65), \"2 years ago\"),\n            (NOW - dt.timedelta(days=365 + 4), \"1 year, 4 days ago\"),\n            (\"NaN\", \"NaN\"),\n        ],\n    )\n    def test_naturaltime(\n        test_input: dt.datetime | dt.timedelta | float, expected: str\n    ) -> None:\n>       assert humanize.naturaltime(test_input) == expected\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_time.py:213: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/tmp/rr-site/humanize/time.py:298: in naturaltime\n    date, delta = _date_and_delta(value, now=now)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/tmp/rr-site/humanize/time.py:94: in _date_and_delta\n    return date, _abs_timedelta(delta)\n                 ^^^^^^^^^^^^^^^^^^^^^\n/tmp/rr-site/humanize/time.py:66: in _abs_timedelta\n    return now - (now + delta)\n                  ^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = FakeDatetime(2010, 2, 2, 0, 0), other = datetime.timedelta(days=-2918254)\n\n    def __add__(self, other: Any) -> \"FakeDatetime\":  # type: ignore\n>       result = real_datetime.__add__(self, other)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       OverflowError: date value out of range\n\n/cache/venv/lib/python3.12/site-packages/freezegun/api.py:367: OverflowError"
           },
-          "artifacts": "../artifacts/runs/humanize-479-postfreeze-sie-20261204T111453Z-2b17f1/attempt-1/baseline-2",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "junit.xml",
@@ -1334,7 +1402,16 @@
             "production_frames": [],
             "trace_excerpt": null
           },
-          "artifacts": "../artifacts/runs/humanize-479-postfreeze-sie-20261204T111453Z-2b17f1/attempt-1/candidate-2",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "junit.xml",

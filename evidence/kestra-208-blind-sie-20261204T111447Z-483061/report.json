@@ -2,6 +2,7 @@
   "run_id": "kestra-208-blind-sie-20261204T111447Z-483061",
   "state": "VERIFIED",
   "final_verdict": "VERIFIED",
+  "headline": "The same test fails on the baseline for the claimed reason and passes on the candidate.",
   "plan": {
     "schema_version": "1",
     "run_id": "kestra-208-blind-sie-20261204T111447Z-483061",
@@ -1612,9 +1613,47 @@
         "next_action": "the fix is demonstrated for this test; review the unproven claims before approving"
       },
       "consistent": true,
-      "coverage": {
+      "overlap": {
         "status": "not assessed",
+        "present": [],
+        "missing": [],
         "detail": "the claim names no literal input values to compare"
+      },
+      "observed": {
+        "status": "matches claim",
+        "detail": "every baseline run failed at OutputsSizeWarningTest.java:78 for the claimed reason: AssertionError at OutputsSizeWarningTest.java:78"
+      },
+      "headline": "The same test fails on the baseline for the claimed reason and passes on the candidate.",
+      "sie": {
+        "engine": "Superlinked Inference Engine",
+        "model": "Qwen/Qwen3-Reranker-4B",
+        "discovered": 94,
+        "ranked": 94,
+        "excluded": 0,
+        "selected": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+        "top": [
+          {
+            "rank": 1,
+            "id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+            "score": 0.99992263
+          },
+          {
+            "rank": 2,
+            "id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+            "score": 0.99985737
+          },
+          {
+            "rank": 3,
+            "id": "junit:io.kestra.plugin.mongodb.OutputsSizeWarningTest.findDoesNotWarnUnderOneMiBOrWhenStoring",
+            "score": 0.99977797
+          }
+        ],
+        "latency_ms": 1878.164,
+        "server_inference_ms": "192.4",
+        "input_tokens": 33812,
+        "credits": 121,
+        "verdict": "VERIFIED",
+        "supported": "yes: the baseline failed for the claimed reason and the candidate passed"
       },
       "runs": [
         {
@@ -1642,7 +1681,16 @@
             "production_frames": [],
             "trace_excerpt": "java.lang.AssertionError: \nExpected: iterable containing [(a string containing \"7000 rows\" and a string containing \"store: true\")]\n     but: no item was (a string containing \"7000 rows\" and a string containing \"store: true\")\n\tat org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)\n\tat org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:6)\n\tat io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB(OutputsSizeWarningTest.java:78)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension$2.proceed(MicronautJunit5Extension.java:154)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptEach(AbstractMicronautExtension.java:171)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptTest(AbstractMicronautExtension.java:128)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension.interceptTestMethod(MicronautJunit5Extension.java:141)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
           },
-          "artifacts": "../artifacts/runs/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1/baseline-1",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml",
@@ -1675,7 +1723,16 @@
             "production_frames": [],
             "trace_excerpt": null
           },
-          "artifacts": "../artifacts/runs/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1/candidate-1",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml",
@@ -1708,7 +1765,16 @@
             "production_frames": [],
             "trace_excerpt": "java.lang.AssertionError: \nExpected: iterable containing [(a string containing \"7000 rows\" and a string containing \"store: true\")]\n     but: no item was (a string containing \"7000 rows\" and a string containing \"store: true\")\n\tat org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)\n\tat org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:6)\n\tat io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB(OutputsSizeWarningTest.java:78)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension$2.proceed(MicronautJunit5Extension.java:154)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptEach(AbstractMicronautExtension.java:171)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptTest(AbstractMicronautExtension.java:128)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension.interceptTestMethod(MicronautJunit5Extension.java:141)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
           },
-          "artifacts": "../artifacts/runs/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1/baseline-2",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml",
@@ -1741,7 +1807,16 @@
             "production_frames": [],
             "trace_excerpt": null
           },
-          "artifacts": "../artifacts/runs/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1/candidate-2",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "TEST-io.kestra.plugin.mongodb.OutputsSizeWarningTest.xml",

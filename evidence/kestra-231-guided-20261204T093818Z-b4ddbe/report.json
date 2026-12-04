@@ -2,6 +2,7 @@
   "run_id": "kestra-231-guided-20261204T093818Z-b4ddbe",
   "state": "VERIFIED",
   "final_verdict": "VERIFIED",
+  "headline": "The same test fails on the baseline for the claimed reason and passes on the candidate.",
   "plan": {
     "schema_version": "1",
     "run_id": "kestra-231-guided-20261204T093818Z-b4ddbe",
@@ -1382,10 +1383,23 @@
         "next_action": "the fix is demonstrated for this test; review the unproven claims before approving"
       },
       "consistent": true,
-      "coverage": {
-        "status": "partly",
-        "detail": "the test uses _id, value but not $date"
+      "overlap": {
+        "status": "some",
+        "present": [
+          "_id",
+          "value"
+        ],
+        "missing": [
+          "$date"
+        ],
+        "detail": "the selected test's source mentions _id, value but not $date"
       },
+      "observed": {
+        "status": "matches claim",
+        "detail": "every baseline run failed at LoadExtendedJsonTest.java:279 for the claimed reason: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279)"
+      },
+      "headline": "The same test fails on the baseline for the claimed reason and passes on the candidate.",
+      "sie": null,
       "runs": [
         {
           "side": "baseline",
@@ -1412,7 +1426,16 @@
             "production_frames": [],
             "trace_excerpt": "org.opentest4j.AssertionFailedError: $date ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3153)\n\tat io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull(LoadExtendedJsonTest.java:279)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension$2.proceed(MicronautJunit5Extension.java:154)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptEach(AbstractMicronautExtension.java:171)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptTest(AbstractMicronautExtension.java:128)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension.interceptTestMethod(MicronautJunit5Extension.java:141)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
           },
-          "artifacts": "../artifacts/runs/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1/baseline-1",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml",
@@ -1445,7 +1468,16 @@
             "production_frames": [],
             "trace_excerpt": null
           },
-          "artifacts": "../artifacts/runs/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1/candidate-1",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml",
@@ -1478,7 +1510,16 @@
             "production_frames": [],
             "trace_excerpt": "org.opentest4j.AssertionFailedError: $date ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3153)\n\tat io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull(LoadExtendedJsonTest.java:279)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension$2.proceed(MicronautJunit5Extension.java:154)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptEach(AbstractMicronautExtension.java:171)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptTest(AbstractMicronautExtension.java:128)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension.interceptTestMethod(MicronautJunit5Extension.java:141)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n"
           },
-          "artifacts": "../artifacts/runs/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1/baseline-2",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml",
@@ -1511,7 +1552,16 @@
             "production_frames": [],
             "trace_excerpt": null
           },
-          "artifacts": "../artifacts/runs/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1/candidate-2",
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
           "xml_files": [
             {
               "name": "TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml",

@@ -1,6 +1,6 @@
 # Regression Replay: kestra-io/plugin-mongodb
 
-**Verdict: UNVERIFIED**. The evidence is missing, inconsistent or environmental; no claim is supported.
+**Verdict: UNVERIFIED**. The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.
 
 - Claim: Load rejects a null-valued Extended JSON wrapper with an error that identifies the record and field
 - Source: https://github.com/kestra-io/plugin-mongodb/issues/216
@@ -10,17 +10,24 @@
 
 ## Attempt 1: UNVERIFIED
 
+The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.
+
 - Test: `io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper` (rank 1 of 123 by bm25 (bm25(k1=1.5,b=0.75)))
 - Test file sha256: `a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51`
 - Overlays: test src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java (a6a1f73a7481)
-- Input coverage: reported input (the test uses the reported values: _id, value, $date)
 
-| Side | Run | Result | Exit | Duration | Failure |
-|---|---|---|---|---|---|
-| baseline `bd7150a511` | 1 | ✗ FAILED | 1 | 49.0 s | org.opentest4j.AssertionFailedError at LoadExtendedJsonTest.java:294 |
-| candidate `d7a43e9ca9` | 1 | ✓ PASSED | 0 | 53.803 s | - |
-| baseline `bd7150a511` | 2 | ✗ FAILED | 1 | 72.564 s | org.opentest4j.AssertionFailedError at LoadExtendedJsonTest.java:294 |
-| candidate `d7a43e9ca9` | 2 | ✓ PASSED | 0 | 49.658 s | - |
+| Evidence step | Finding |
+|---|---|
+| Text overlap (all) | the selected test's source mentions every literal value from the reported input: _id, value, $date. Text overlap alone does not show the input was exercised. |
+| Observed failure (different condition) | every baseline run failed at LoadExtendedJsonTest.java:294, but the failing assertion does not concern the claimed observable ['$date', '$numberLong']; the failing assertion and its message mention none of the reported input values |
+| Verdict | **UNVERIFIED** |
+
+| Side | Run | Result | Exit | Duration | Failure | Evidence |
+|---|---|---|---|---|---|---|
+| baseline `bd7150a511` | 1 | ✗ FAILED | 1 | 49.0 s | org.opentest4j.AssertionFailedError at LoadExtendedJsonTest.java:294 | [side.json](attempt-1/baseline-1/side.json) · [JUnit XML](attempt-1/baseline-1/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml) · [stdout](attempt-1/baseline-1/stdout.tail.txt) |
+| candidate `d7a43e9ca9` | 1 | ✓ PASSED | 0 | 53.803 s | - | [side.json](attempt-1/candidate-1/side.json) · [JUnit XML](attempt-1/candidate-1/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml) · [stdout](attempt-1/candidate-1/stdout.tail.txt) |
+| baseline `bd7150a511` | 2 | ✗ FAILED | 1 | 72.564 s | org.opentest4j.AssertionFailedError at LoadExtendedJsonTest.java:294 | [side.json](attempt-1/baseline-2/side.json) · [JUnit XML](attempt-1/baseline-2/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml) · [stdout](attempt-1/baseline-2/stdout.tail.txt) |
+| candidate `d7a43e9ca9` | 2 | ✓ PASSED | 0 | 49.658 s | - | [side.json](attempt-1/candidate-2/side.json) · [JUnit XML](attempt-1/candidate-2/export/work__build__test-results__test/test/TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml) · [stdout](attempt-1/candidate-2/stdout.tail.txt) |
 
 Reasons: baseline failed, but not for the claimed reason: the failing assertion does not concern the claimed observable ['$date', '$numberLong']
 
