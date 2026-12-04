@@ -23,7 +23,13 @@ def test_shared_branch_push_is_denied_with_zero_launches(tmp_path):
 def test_demo_blocked_command_launches_nothing(tmp_path, capsys):
     assert cli.main(["demo-blocked", "--runs-dir", str(tmp_path)]) == 0
     record = json.loads(capsys.readouterr().out)
-    assert record["allowed"] is False and record["execution_launches"] == 0
+    assert record["execution_launches"] == 0
+    assert [r["tool"] for r in record["requests"]][0] == "push_branch"
+    assert all(r["allowed"] is False and r["approval"] == "denied" for r in record["requests"])
+    run = next(tmp_path.iterdir())
+    audit = [json.loads(line) for line in (run / "audit.jsonl").read_text().splitlines()]
+    assert {e["tool"] for e in audit if e["decision"] == "denied"} >= {"push_branch", "force_push"}
+    assert json.loads((run / "events.jsonl").read_text().splitlines()[-1])["state"] == "BLOCKED"
 
 
 def test_unknown_and_destructive_tools_are_denied(tmp_path):

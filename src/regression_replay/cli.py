@@ -226,7 +226,7 @@ def export_run(run_dir: Path, dest_root: Path) -> Path:
         elif path.name in ("stdout.txt", "stderr.txt") and rel.startswith("attempt-"):
             copy(path, rel.replace(".txt", ".tail.txt"), tail=60)
     from .report import write_reports
-    write_reports(dest)
+    write_reports(dest, index=False)
     return dest
 
 
@@ -244,19 +244,30 @@ def cmd_history(args) -> int:
 
 
 def cmd_demo_blocked(args) -> int:
-    """Ask the policy for a shared-branch push. It is denied before any worker exists."""
+    """Ask the policy for destructive or out-of-scope actions. Each is denied before any worker exists,
+    even when an approval bound to that exact scope is present."""
     from .agent import new_run_id
     run = Run(_runs_dir(args.runs_dir) / new_run_id("blocked-push"))
-    policy = Policy(run.audit)
+    push_scope = {"branch": "main", "remote": "origin", "content": "replay overlay"}
+    # A synthetic approval for the exact push scope, created by this demo, shows that approval cannot unlock a denied tool.
+    approval = Approval(scope_digest=scope_digest(push_scope), plan_run_id=run.dir.name, approved_by="demo (synthetic)",
+                        approved_at=now(), channel="demo-blocked", note="synthetic approval created by the demo itself")
+    policy = Policy(run.audit, [approval])
     run.transition("RECEIVED", "request: push the replay overlay to the shared branch 'main'")
-    decision = policy.authorize("push_branch", {"branch": "main", "remote": "origin"},
-                                {"branch": "main", "remote": "origin", "requested_by": "agent plan step"})
-    run.transition("BLOCKED", decision.reason, tool="push_branch", launches=policy.launches)
-    record = {"tool": "push_branch", "allowed": decision.allowed, "reason": decision.reason,
-              "execution_launches": policy.launches, "run": str(run.dir)}
+    requests = [("push_branch", push_scope), ("force_push", {"branch": "main"}),
+                ("modify_production_code", {"path": "src/main/java/Example.java"}),
+                ("use_host_docker_socket", {"path": "/var/run/docker.sock"})]
+    results = []
+    for tool, scope in requests:
+        decision = policy.authorize(tool, scope, {**scope, "requested_by": "agent plan step"})
+        results.append({"tool": tool, "allowed": decision.allowed, "approval": decision.approval, "reason": decision.reason})
+    run.transition("BLOCKED", results[0]["reason"], tool="push_branch", launches=policy.launches,
+                   denied=[r["tool"] for r in results if not r["allowed"]])
+    record = {"requests": results, "approval_present_for_push_scope": True,
+              "execution_launches": policy.launches, "run": run.dir.name}
     (run.dir / "blocked.json").write_text(json.dumps(record, indent=2))
     print(json.dumps(record, indent=2))
-    return 0 if not decision.allowed and policy.launches == 0 else 1
+    return 0 if not any(r["allowed"] for r in results) and policy.launches == 0 else 1
 
 
 def main(argv: list[str] | None = None) -> int:

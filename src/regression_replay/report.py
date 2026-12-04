@@ -99,7 +99,7 @@ def _rankings_table(plan: dict, candidates: dict, limit: int = 5) -> list[dict]:
     return rows
 
 
-def write_reports(run) -> dict[str, str]:
+def write_reports(run, index: bool = True) -> dict[str, str]:
     run_dir = Path(run.dir) if hasattr(run, "dir") else Path(run)
     summary = summarise(run_dir)
     summary_out = {k: v for k, v in summary.items() if k != "candidates"}
@@ -107,8 +107,9 @@ def write_reports(run) -> dict[str, str]:
     (run_dir / "report.json").write_text(json.dumps(summary_out, indent=2, default=str))
     (run_dir / "report.md").write_text(render_markdown(summary_out))
     (run_dir / "report.html").write_text(render_html(summary_out))
-    from .history import record
-    record(run_dir, summary_out)
+    if index:  # local runs only; exported evidence bundles carry no history database
+        from .history import record
+        record(run_dir, summary_out)
     return {"json": str(run_dir / "report.json"), "markdown": str(run_dir / "report.md"), "html": str(run_dir / "report.html")}
 
 
@@ -218,9 +219,14 @@ def render_html(s: dict) -> str:
     body = [f"<main><p class='muted mono'>run {_e(s['run_id'])}</p>"]
     if s.get("blocked"):
         b = s["blocked"]
+        rows = "".join(f"<tr><td><code>{_e(r['tool'])}</code></td><td>{'allowed' if r['allowed'] else 'denied'}</td>"
+                       f"<td>{_e(r['reason'])}</td></tr>" for r in b.get("requests", []))
+        approval = ("<p>An approval bound to the exact push scope was present. Denied tools cannot be approved.</p>"
+                    if b.get("approval_present_for_push_scope") else "")
         body.append(f"<h1>Blocked action demonstration</h1><div class='panel verdict'><span class='badge BLOCKED'>■ BLOCKED</span>"
-                    f"<div><p>Requested tool <code>{_e(b['tool'])}</code> was denied by the policy layer: {_e(b['reason'])}.</p>"
-                    f"<p>Execution workers launched: <strong>{_e(b['execution_launches'])}</strong>.</p></div></div>")
+                    f"<div>{approval}<p>Execution workers launched: <strong>{_e(b['execution_launches'])}</strong>.</p></div></div>"
+                    f"<div class='panel'><table><thead><tr><th>Requested tool</th><th>Decision</th><th>Reason</th></tr></thead>"
+                    f"<tbody>{rows}</tbody></table></div>")
     if plan:
         verdict = s["final_verdict"] or s["state"]
         claim = plan["claim"]
