@@ -26,6 +26,8 @@
     "attempt_number": 1,
     "control": false,
     "infrastructure_failure": false,
+    "red_to_green_verdict": "VERIFIED",
+    "test_file_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
     "evidence_path": "evidence/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1",
     "run_id": "kestra-231-guided-20261204T093818Z-b4ddbe",
     "total_time_note": "wall clock from RECEIVED to the VERIFIED decision, including time waiting for human approval"
@@ -57,6 +59,8 @@
     "attempt_number": 1,
     "control": true,
     "infrastructure_failure": false,
+    "red_to_green_verdict": "NOT_DEMONSTRATED",
+    "test_file_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
     "evidence_path": "evidence/kestra-231-guided-20261204T093822Z-cba8af/attempt-1",
     "run_id": "kestra-231-guided-20261204T093822Z-cba8af"
   },
@@ -87,6 +91,8 @@
     "attempt_number": 1,
     "control": false,
     "infrastructure_failure": false,
+    "red_to_green_verdict": "VERIFIED",
+    "test_file_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
     "evidence_path": "evidence/kestra-231-blind-changed_first-20261204T101742Z-21b075/attempt-1",
     "run_id": "kestra-231-blind-changed_first-20261204T101742Z-21b075",
     "total_time_note": "wall clock from RECEIVED to the VERIFIED decision, including time waiting for human approval"
@@ -118,6 +124,8 @@
     "attempt_number": 1,
     "control": true,
     "infrastructure_failure": false,
+    "red_to_green_verdict": "VERIFIED",
+    "test_file_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
     "evidence_path": "evidence/kestra-231-blind-bm25-20261204T101745Z-807013/attempt-1",
     "run_id": "kestra-231-blind-bm25-20261204T101745Z-807013"
   },
@@ -148,6 +156,8 @@
     "attempt_number": 1,
     "control": true,
     "infrastructure_failure": false,
+    "red_to_green_verdict": "NOT_DEMONSTRATED",
+    "test_file_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
     "evidence_path": "evidence/kestra-208-guided-20261204T095727Z-efef6a/attempt-1",
     "run_id": "kestra-208-guided-20261204T095727Z-efef6a"
   },
@@ -178,6 +188,8 @@
     "attempt_number": 2,
     "control": false,
     "infrastructure_failure": false,
+    "red_to_green_verdict": "VERIFIED",
+    "test_file_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
     "evidence_path": "evidence/kestra-208-guided-20261204T095727Z-efef6a/attempt-2",
     "run_id": "kestra-208-guided-20261204T095727Z-efef6a",
     "total_time_note": "wall clock from RECEIVED to the VERIFIED decision, including time waiting for human approval"
@@ -209,6 +221,8 @@
     "attempt_number": 1,
     "control": false,
     "infrastructure_failure": false,
+    "red_to_green_verdict": "VERIFIED",
+    "test_file_sha256": "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211",
     "evidence_path": "evidence/humanize-354-20261204T094750Z-4c84ae/attempt-1",
     "run_id": "humanize-354-20261204T094750Z-4c84ae",
     "total_time_note": "wall clock from RECEIVED to the VERIFIED decision, including time waiting for human approval"
@@ -240,6 +254,8 @@
     "attempt_number": 1,
     "control": false,
     "infrastructure_failure": false,
+    "red_to_green_verdict": "VERIFIED",
+    "test_file_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b",
     "evidence_path": "evidence/humanize-479-holdout-bm25-20261204T104059Z-869338/attempt-1",
     "run_id": "humanize-479-holdout-bm25-20261204T104059Z-869338",
     "total_time_note": "wall clock from RECEIVED to the VERIFIED decision, including time waiting for human approval"
@@ -271,6 +287,8 @@
     "attempt_number": 1,
     "control": true,
     "infrastructure_failure": false,
+    "red_to_green_verdict": "VERIFIED",
+    "test_file_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
     "evidence_path": "evidence/kestra-231-blind-sie-20261204T111441Z-096b44/attempt-1",
     "run_id": "kestra-231-blind-sie-20261204T111441Z-096b44"
   },
@@ -301,6 +319,8 @@
     "attempt_number": 1,
     "control": false,
     "infrastructure_failure": false,
+    "red_to_green_verdict": "VERIFIED",
+    "test_file_sha256": "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97",
     "evidence_path": "evidence/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1",
     "run_id": "kestra-208-blind-sie-20261204T111447Z-483061",
     "total_time_note": "wall clock from RECEIVED to the VERIFIED decision, including time waiting for human approval"
@@ -332,6 +352,8 @@
     "attempt_number": 1,
     "control": false,
     "infrastructure_failure": false,
+    "red_to_green_verdict": "VERIFIED",
+    "test_file_sha256": "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b",
     "evidence_path": "evidence/humanize-479-postfreeze-sie-20261204T111453Z-2b17f1/attempt-1",
     "run_id": "humanize-479-postfreeze-sie-20261204T111453Z-2b17f1",
     "total_time_note": "wall clock from RECEIVED to the VERIFIED decision, including time waiting for human approval"

@@ -2,10 +2,14 @@
 
     python benchmarks/evaluate.py rank    --work ..          # rank every frozen query with every strategy
     python benchmarks/evaluate.py metrics                     # recompute metrics from exported evidence
+    python benchmarks/evaluate.py verifiers                   # Regression Replay vs a plain red-to-green check
+    python benchmarks/evaluate.py reports                     # re-render derived reports in evidence/
+    python benchmarks/evaluate.py readme                      # regenerate the README results block
+    python benchmarks/evaluate.py index                       # regenerate evidence/index.html
 
 ``rank`` writes benchmarks/results/ranking.{json,csv}. ``metrics`` reads benchmarks/runs.json and the
 exported run records under evidence/, and writes benchmarks/results/{evaluation.csv,metrics.json}.
-Every number printed in the README is recomputed from these files by tests/unit/test_benchmarks.py.
+Every number printed in the README is checked against these files by tests/unit/test_readme_numbers.py.
 """
 from __future__ import annotations
 
@@ -23,9 +27,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from regression_replay.agent import discover, load_claim  # noqa: E402
 from regression_replay.gitrepo import Repo  # noqa: E402
-from regression_replay.models import CandidatePool  # noqa: E402
+from regression_replay.models import CandidatePool, Claim, SideRun  # noqa: E402
 from regression_replay.profile import load_profile  # noqa: E402
 from regression_replay.ranking import DEFAULT_MODEL, RankingError, SieClient, rank  # noqa: E402
+from regression_replay.verify import _identity_problems, decide  # noqa: E402
 
 RESULTS = ROOT / "benchmarks" / "results"
 STRATEGIES = ("changed_first", "bm25", "sie")
@@ -33,7 +38,7 @@ EVAL_COLUMNS = ["case_id", "query_id", "repository", "source_url", "baseline_sha
                 "query_fingerprint", "candidate_pool_size", "candidate_pool_hash", "ranking_strategy", "model",
                 "selected_test", "expected_test", "selection_hit", "baseline_result", "candidate_result", "failure_match",
                 "verdict", "ranking_time_ms", "execution_time_ms", "total_time_ms", "attempt_number", "control",
-                "infrastructure_failure", "evidence_path", "run_id"]
+                "infrastructure_failure", "red_to_green_verdict", "test_file_sha256", "evidence_path", "run_id"]
 
 
 def load_json(path: Path):
@@ -112,6 +117,7 @@ def cmd_rank(args) -> int:
 
 def _hits(measured: list[dict]) -> dict:
     return {"status": "measured", "hits": sum(1 for r in measured if r["top1_hit"]), "queries": len(measured),
+            "prs": len({r["query_id"].split("/")[0] for r in measured}),
             "median_latency_ms": round(statistics.median(r["latency_ms"] for r in measured), 3),
             "label_ranks": {r["query_id"]: r["label_rank"] for r in measured}}
 
@@ -134,6 +140,68 @@ def selection_summary(rows: list[dict]) -> dict:
     return out
 
 
+# ------------------------------------------------------------------ verification baseline (evaluation only)
+def red_to_green(runs: list[SideRun]) -> str:
+    """Baseline A: a plain red-to-green check, kept here and never used by the product.
+
+    It applies the same identity, validity and repeat-consistency checks as ``verify.decide`` and then accepts any
+    attempt whose baseline repeats all failed and whose candidate repeats all passed. Unlike Regression Replay it
+    ignores whether the baseline failure matches the reported symptom; that is the only difference."""
+    if _identity_problems(runs):
+        return "UNVERIFIED"
+    outcome = {}
+    for side in ("baseline", "candidate"):
+        mine = [r for r in runs if r.side == side]
+        statuses = {r.status for r in mine}
+        if not mine or any(r.problems for r in mine) or len(statuses) != 1:
+            return "UNVERIFIED"
+        outcome[side] = statuses.pop()
+    if outcome == {"baseline": "failed", "candidate": "passed"}:
+        return "VERIFIED"
+    if outcome == {"baseline": "passed", "candidate": "passed"}:
+        return "NOT_DEMONSTRATED"
+    return "NOT_VERIFIED"
+
+
+def distinct_key(row: dict) -> tuple:
+    """Deduplication rule: one example per claim (query) and identical executed test, meaning the same selector,
+    revisions and test file content. Repeated executions of that test are one example, not several."""
+    return (row["query_id"], row["selected_test"], row["baseline_sha"], row["candidate_sha"], row["test_file_sha256"])
+
+
+def compare_verifiers(rows: list[dict]) -> dict:
+    def side(rows_, verdict_key):
+        controls = [r for r in rows_ if r["control"]]
+        accepted = [r for r in rows_ if r["selection_hit"]]
+        return {"verified": sum(r[verdict_key] == "VERIFIED" for r in rows_),
+                "false_verifications_on_controls": {"count": sum(r[verdict_key] == "VERIFIED" for r in controls), "of": len(controls)},
+                "verified_on_acceptable_tests": {"count": sum(r[verdict_key] == "VERIFIED" for r in accepted), "of": len(accepted)}}
+
+    groups: dict[tuple, list[dict]] = {}
+    for r in rows:
+        groups.setdefault(distinct_key(r), []).append(r)
+    distinct = []
+    for members in groups.values():
+        first = members[0]
+
+        def agreed(key):
+            values = {m[key] for m in members}
+            return values.pop() if len(values) == 1 else "MIXED"
+        distinct.append({"query_id": first["query_id"], "selected_test": first["selected_test"], "role": first["role"],
+                         "control": first["control"], "selection_hit": first["selection_hit"], "executions": len(members),
+                         "verdict": agreed("verdict"), "red_to_green_verdict": agreed("red_to_green_verdict"),
+                         "run_ids": sorted({m["run_id"] for m in members})})
+    disagreements = [{k: r[k] for k in ("run_id", "attempt_number", "query_id", "selected_test", "verdict", "red_to_green_verdict")}
+                     for r in rows if r["verdict"] != r["red_to_green_verdict"]]
+    return {"note": "Descriptive comparison on a small set of recorded real executions; not a statistical result.",
+            "dedup_rule": "one distinct example per (claim query, selector, baseline SHA, candidate SHA, test file SHA-256)",
+            "attempt_level": {"attempts": len(rows), "regression_replay": side(rows, "verdict"),
+                              "red_to_green": side(rows, "red_to_green_verdict")},
+            "distinct_level": {"examples": len(distinct), "regression_replay": side(distinct, "verdict"),
+                               "red_to_green": side(distinct, "red_to_green_verdict"), "examples_detail": distinct},
+            "disagreements": disagreements}
+
+
 # ------------------------------------------------------------------ execution metrics
 def evidence_rows(entry: dict) -> list[dict]:
     run_dir = ROOT / "evidence" / entry["run_id"]
@@ -148,6 +216,10 @@ def evidence_rows(entry: dict) -> list[dict]:
     for path in sorted(run_dir.glob("attempt-*/attempt.json")):
         record = load_json(path)
         att, dec, runs = record["attempt"], record["decision"], record["runs"]
+        side_runs = [SideRun.model_validate(r) for r in runs]
+        recomputed = decide(Claim.model_validate(plan["claim"]), side_runs).verdict
+        if recomputed != dec["verdict"]:
+            raise ValueError(f"{entry['run_id']} attempt {att['attempt']}: stored {dec['verdict']} but recomputed {recomputed}")
         base = [r for r in runs if r["side"] == "baseline"]
         cand = [r for r in runs if r["side"] == "candidate"]
         strategy = entry.get("strategy") if att["attempt"] == 1 else plan["primary_strategy"] + " (retry)"
@@ -170,7 +242,8 @@ def evidence_rows(entry: dict) -> list[dict]:
             "failure_match": "/".join(str(r["failure_match"]) for r in base),
             "verdict": dec["verdict"], "ranking_time_ms": ranking_ms, "execution_time_ms": round(exec_s * 1000),
             "total_time_ms": "", "attempt_number": att["attempt"], "control": att["selector"] in controls,
-            "infrastructure_failure": infra, "evidence_path": f"evidence/{entry['run_id']}/attempt-{att['attempt']}",
+            "infrastructure_failure": infra, "red_to_green_verdict": red_to_green(side_runs),
+            "test_file_sha256": att["test_file_sha256"], "evidence_path": f"evidence/{entry['run_id']}/attempt-{att['attempt']}",
             "run_id": entry["run_id"]})
     events = [json.loads(x) for x in (run_dir / "events.jsonl").read_text().splitlines()]
     approved = [e for e in events if e["state"] == "APPROVED"]
@@ -197,7 +270,8 @@ def compute_metrics(rows: list[dict], ranking_rows: list[dict]) -> dict:
     executed = [a for a in pass_pass if 2 in a]
     rescued = [a for a in executed if a[2]["verdict"] == "VERIFIED"]
     proofs = [r for r in rows if r["verdict"] == "VERIFIED"]
-    exec_times = [r["execution_time_ms"] / 1000 for r in proofs]
+    headline_proofs = [r for r in proofs if r.get("role") != "post-freeze"]
+    distinct_controls = {distinct_key(r) for r in controls}
 
     def ratio(n, d, why):
         return {"count": n, "of": d, "rate": round(n / d, 3)} if d else {"status": "not measured", "reason": why}
@@ -216,12 +290,91 @@ def compute_metrics(rows: list[dict], ranking_rows: list[dict]) -> dict:
         "blind_first_attempts_outside_headline": [
             {k: r[k] for k in ("query_id", "role", "ranking_strategy", "selected_test", "verdict")}
             for r in rows if r["attempt_number"] == 1 and r["mode"] == "blind" and r.get("role", "main") != "main"],
-        "verified_proofs": len(proofs),
-        "median_execution_seconds_per_proof": round(statistics.median(exec_times), 1) if exec_times else "not measured",
+        "false_verification_on_distinct_control_tests": ratio(
+            len({distinct_key(r) for r in controls if r["verdict"] == "VERIFIED"}), len(distinct_controls), "no control was executed"),
+        "control_attempts": len(controls),
+        "distinct_control_tests": len(distinct_controls),
+        "verified_executions": {
+            "all": len(proofs),
+            "excluding_post_freeze": len(headline_proofs),
+            "post_freeze_reproductions": len(proofs) - len(headline_proofs),
+            "by_role": {role: sum(r.get("role") == role for r in proofs) for role in sorted({r.get("role", "main") for r in proofs})}},
+        "distinct_fixes_verified": sorted({r["case_id"] for r in headline_proofs}),
+        "distinct_fixes_executed": sorted({r["case_id"] for r in rows}),
+        "median_execution_seconds_per_verified_run": {
+            repo: round(statistics.median(r["execution_time_ms"] / 1000 for r in headline_proofs if r["repository"] == repo), 1)
+            for repo in sorted({r["repository"] for r in headline_proofs})} or "not measured",
         "infrastructure_failures": {"attempts_with_failure": sum(r["infrastructure_failure"] for r in rows), "attempts": len(rows)},
-        "distinct_prs_with_verified_evidence": sorted({r["case_id"] for r in proofs}),
         "repositories": sorted({r["repository"] for r in rows}),
     }
+
+
+def sie_costs(registry: list[dict], ranking_doc: dict) -> dict:
+    """SIE usage from recorded responses only. Each response is counted once: benchmark rankings from
+    benchmarks/results/ranking.json keyed by (measured_at, query), replay rankings from each exported run's
+    rankings.json keyed by (run, query fingerprint, pool fingerprint, excluded). plan.json and report.json repeat
+    the same responses and are not read."""
+    bench = {}
+    for run in ranking_doc.get("runs", []):
+        for r in run["rows"]:
+            if r["strategy"] == "sie" and r["status"] == "measured":
+                bench[(run["measured_at"], r["query_id"])] = r.get("usage") or {}
+    replay = {}
+    for entry in registry:
+        for r in load_json(ROOT / "evidence" / entry["run_id"] / "rankings.json"):
+            if r["strategy"] == "sie":
+                replay[(entry["run_id"], r["query_fingerprint"], r["pool_fingerprint"], tuple(r.get("excluded", [])))] = r.get("usage") or {}
+
+    def total(usages, field):
+        return sum(int(u.get(field) or 0) for u in usages)
+    b, rp = list(bench.values()), list(replay.values())
+    return {"benchmark_rankings": {"calls": len(b), "credits": total(b, "credits_charged"), "input_tokens": total(b, "input_tokens")},
+            "replay_plan_rankings": {"calls": len(rp), "credits": total(rp, "credits_charged"), "input_tokens": total(rp, "input_tokens"),
+                                     "by_run": {k[0]: int(v.get("credits_charged") or 0) for k, v in replay.items()}},
+            "documented_total_credits": total(b, "credits_charged") + total(rp, "credits_charged"),
+            "note": "credits as reported by SIE in each response; no conversion to money without verified pricing"}
+
+
+def top1_agreement(ranking_rows: list[dict], a: str = "sie", b: str = "bm25") -> dict:
+    tops: dict[str, dict] = {}
+    for r in ranking_rows:
+        if r["status"] == "measured":
+            tops.setdefault(r["query_id"], {})[r["strategy"]] = r["top1"]
+    both = [q for q, s in tops.items() if a in s and b in s]
+    return {"strategies": [a, b], "same_top1": sum(tops[q][a] == tops[q][b] for q in both), "queries": len(both),
+            "prs": len({q.split("/")[0] for q in both})}
+
+
+def _of(v: dict) -> str:
+    return f"{v['count']} of {v['of']}"
+
+
+def verifier_markdown(c: dict) -> str:
+    a, d = c["attempt_level"], c["distinct_level"]
+    lines = ["| Measure | Regression Replay | Plain red-to-green |", "| --- | --- | --- |",
+             f"| Executed attempts compared | {a['attempts']} | {a['attempts']} |",
+             f"| Attempts verified | {a['regression_replay']['verified']} | {a['red_to_green']['verified']} |",
+             f"| False verifications on control attempts | **{_of(a['regression_replay']['false_verifications_on_controls'])}** |"
+             f" **{_of(a['red_to_green']['false_verifications_on_controls'])}** |",
+             f"| Attempts with an acceptable test that verified | {_of(a['regression_replay']['verified_on_acceptable_tests'])} |"
+             f" {_of(a['red_to_green']['verified_on_acceptable_tests'])} |",
+             f"| Distinct claim-and-test examples | {d['examples']} | {d['examples']} |",
+             f"| False verifications on distinct control tests | **{_of(d['regression_replay']['false_verifications_on_controls'])}** |"
+             f" **{_of(d['red_to_green']['false_verifications_on_controls'])}** |",
+             f"| Distinct acceptable tests that verified | {_of(d['regression_replay']['verified_on_acceptable_tests'])} |"
+             f" {_of(d['red_to_green']['verified_on_acceptable_tests'])} |"]
+    if c["disagreements"]:
+        lines += ["", "Where they disagree: " + "; ".join(
+            f"`{x['run_id']}` attempt {x['attempt_number']} ({x['verdict']} vs red-to-green {x['red_to_green_verdict']})"
+            for x in c["disagreements"]) + "."]
+    lines += ["", f"Deduplication: {c['dedup_rule']}. {c['note']}"]
+    return "\n".join(lines)
+
+
+def cmd_verifiers(args) -> int:
+    registry = load_json(ROOT / "benchmarks" / "runs.json")["runs"]
+    print(verifier_markdown(compare_verifiers([row for entry in registry for row in evidence_rows(entry)])))
+    return 0
 
 
 def cmd_metrics(args) -> int:
@@ -230,7 +383,14 @@ def cmd_metrics(args) -> int:
     ranking_path = RESULTS / "ranking.json"
     ranking_rows = load_json(ranking_path)["runs"][-1]["rows"] if ranking_path.exists() else []
     metrics = compute_metrics(rows, ranking_rows)
+    metrics["top1_agreement"] = top1_agreement(ranking_rows)
+    metrics["sie_costs"] = sie_costs(registry, load_json(ranking_path) if ranking_path.exists() else {})
     RESULTS.mkdir(parents=True, exist_ok=True)
+    comparison = compare_verifiers(rows)
+    metrics["verifier_comparison"] = {k: v for k, v in comparison.items() if k != "distinct_level"} | {
+        "distinct_level": {k: v for k, v in comparison["distinct_level"].items() if k != "examples_detail"}}
+    (RESULTS / "verifier_comparison.json").write_text(json.dumps(comparison, indent=2))
+    (RESULTS / "verifier_comparison.md").write_text(verifier_markdown(comparison) + "\n")
     with (RESULTS / "evaluation.csv").open("w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=EVAL_COLUMNS, extrasaction="ignore")
         writer.writeheader()
@@ -254,14 +414,23 @@ def _frac(v: dict) -> str:
 
 
 def results_markdown(metrics: dict, rows: list[dict]) -> str:
-    out = [START, "", "| Case | Role | First test chosen by | Attempt | Test | Baseline | Candidate | Verdict |",
-           "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    out = [START, "", "**Replays** (each attempt ran 2 fresh containers per revision):", "",
+           "| Case | Role | First test chosen by | Attempt | Test | Baseline | Candidate | Verdict | Plain red-to-green |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in rows:
         chooser = "operator (guided)" if r["ranking_strategy"] == "reviewer" else r["ranking_strategy"]
-        out.append(f"| {r['query_id']} | {r['role']} | {chooser} | {r['attempt_number']} | `{_short(r['selected_test'])}`"
-                   f" | {r['baseline_result']} | {r['candidate_result']} | **{r['verdict']}** |")
+        control = " (control)" if r["control"] else ""
+        out.append(f"| {r['query_id']} | {r['role']} | {chooser} | {r['attempt_number']} | `{_short(r['selected_test'])}`{control}"
+                   f" | {r['baseline_result']} | {r['candidate_result']} | **{r['verdict']}** | {r['red_to_green_verdict']} |")
+    vc = metrics["verifier_comparison"]
+    comparison = verifier_markdown({**vc, "distinct_level": {**vc["distinct_level"]}})
+    out += ["", "**Verification compared with a plain red-to-green check** on the same recorded runs"
+            " (`python benchmarks/evaluate.py verifiers`):", "", comparison]
     sel = metrics["selection_top1"]
-    out += ["", "Top-1 selection on identical candidate pools (labels in `benchmarks/labels.json`):", "",
+    main_q = next((s for s in sel.values() if s.get("status") == "measured"), {})
+    agree = metrics["top1_agreement"]
+    out += ["", f"**Test selection**: top-1 hits on identical candidate pools (labels in `benchmarks/labels.json`). Main cases are"
+            f" {main_q.get('queries', 0)} queries from {main_q.get('prs', 0)} PRs; all {agree['queries']} queries cover {agree['prs']} PRs.", "",
             "| Strategy | Main cases | Development (#354) | Holdout (#479) |", "| --- | --- | --- | --- |"]
     for strategy in STRATEGIES:
         s = sel.get(strategy, {})
@@ -272,15 +441,28 @@ def results_markdown(metrics: dict, rows: list[dict]) -> str:
         out.append(f"| {strategy} | {main} | {cells[0]} | {cells[1]} |")
     first = metrics["first_attempt_verified_by_strategy"]
     infra = metrics["infrastructure_failures"]
+    ve = metrics["verified_executions"]
+    roles = ve["by_role"]
+    costs = metrics["sie_costs"]
+    medians = metrics["median_execution_seconds_per_verified_run"]
     out += ["",
-            f"- Verified proofs: **{metrics['verified_proofs']}**, covering {len(metrics['distinct_prs_with_verified_evidence'])} PRs"
-            f" in {len(metrics['repositories'])} repositories.",
-            f"- False verifications on control tests: **{_frac(metrics['false_verification_on_controls'])}**.",
+            f"- Verified executions: **{ve['all']}** in total. {ve['excluding_post_freeze']} excluding post-freeze reproductions"
+            f" ({roles.get('main', 0)} main, {roles.get('development', 0)} development, {roles.get('holdout', 0)} holdout),"
+            f" plus {ve['post_freeze_reproductions']} post-freeze reproduction. Distinct real fixes verified:"
+            f" {len(metrics['distinct_fixes_verified'])} of {len(metrics['distinct_fixes_executed'])}, in {len(metrics['repositories'])} repositories.",
+            f"- Controls: {metrics['control_attempts']} control attempts covering {metrics['distinct_control_tests']} distinct control tests;"
+            f" Regression Replay falsely verified {_frac(metrics['false_verification_on_controls'])} control attempts"
+            f" ({_frac(metrics['false_verification_on_distinct_control_tests'])} distinct control tests).",
+            f"- SIE and BM25 chose the same top-ranked test on {agree['same_top1']} of {agree['queries']} queries.",
+            f"- SIE credits recorded in responses: {costs['benchmark_rankings']['credits']} for {costs['benchmark_rankings']['calls']}"
+            f" benchmark rankings, {costs['replay_plan_rankings']['credits']} for {costs['replay_plan_rankings']['calls']} replay-plan"
+            f" rankings, {costs['documented_total_credits']} in total.",
             f"- Alternatives that verified after a pass/pass first attempt: {_frac(metrics['alternative_rescue'])}"
             f" ({metrics['alternatives_proposed_not_executed']} proposed alternative not executed).",
             "- Blind first attempts on main cases, verified: "
             + ", ".join(f"{k} {_frac(v)}" for k, v in sorted(first.items())) + ".",
-            f"- Median execution time per proof (all repeats, both revisions): {metrics['median_execution_seconds_per_proof']} s.",
+            "- Median execution time per verified attempt (4 container runs), excluding post-freeze: "
+            + ("; ".join(f"{repo} {sec} s" for repo, sec in medians.items()) if isinstance(medians, dict) else str(medians)) + ".",
             f"- Attempts with an infrastructure failure: {infra['attempts_with_failure']} of {infra['attempts']}.",
             "", END]
     return "\n".join(out)
@@ -301,6 +483,28 @@ def cmd_readme(args) -> int:
     return 0
 
 
+def cmd_reports(args) -> int:
+    """Re-render the derived report.json/.md/.html of every exported bundle. Original evidence is only read."""
+    from regression_replay.report import write_reports
+    count = 0
+    for run in sorted((ROOT / "evidence").iterdir()):
+        if run.is_dir() and (run / "events.jsonl").exists():
+            write_reports(run, index=False)
+            count += 1
+    print(f"re-rendered {count} evidence reports")
+    return 0
+
+
+def cmd_index(args) -> int:
+    """Write evidence/index.html from metrics.json, the verifier comparison and the exported reports."""
+    sys.path.insert(0, str(ROOT / "benchmarks"))
+    from evidence_index import build
+    out = ROOT / "evidence" / "index.html"
+    out.write_text(build(ROOT))
+    print(f"wrote {out.relative_to(ROOT)}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -314,6 +518,12 @@ def main() -> int:
     p.set_defaults(func=cmd_metrics)
     p = sub.add_parser("readme")
     p.set_defaults(func=cmd_readme)
+    p = sub.add_parser("reports")
+    p.set_defaults(func=cmd_reports)
+    p = sub.add_parser("verifiers")
+    p.set_defaults(func=cmd_verifiers)
+    p = sub.add_parser("index")
+    p.set_defaults(func=cmd_index)
     args = parser.parse_args()
     return args.func(args)
 

@@ -53,6 +53,32 @@ The rankings in `benchmarks/results/ranking.json` (run measured 2026-12-04T11:14
 The client latency includes the network round trip and queueing (`X-Queue-Time`). All of these values are copied from
 the response's `usage` and timing headers into each `Ranking`, so every plan records what its ranking cost.
 
+## Cost accounting
+
+`python benchmarks/evaluate.py metrics` totals the `usage` that SIE returned, and writes it to `sie_costs` in
+`benchmarks/results/metrics.json`. Each recorded response is counted once:
+
+| Source | Calls | Credits | Input tokens |
+| --- | --- | --- | --- |
+| Benchmark rankings (`benchmarks/results/ranking.json`) | 5 | 567 | 161,293 |
+| Replay-plan rankings (`evidence/<run>/rankings.json`) | 3 | 326 (#231: 142, #208: 121, #479 post-freeze: 63) | 92,880 |
+| Documented total | 8 | 893 | 254,173 |
+
+- A run's `plan.json` and `report.json` repeat the response stored in its `rankings.json`. They are not counted again,
+  and `tests/unit/test_verifier_baseline.py` checks that the copies are identical.
+- The development session also made one `GET /v1/models` call and two 1-credit warm-up score calls. They are not in
+  any repository file, so they are not in these totals.
+- Credits are reported as SIE returned them. They are not converted to money, because no verified price is recorded here.
+
+## In reports
+
+When SIE chose the replayed test, the run's report adds a panel with the model, the discovered and ranked counts, the
+three highest raw scores, the latency, the tokens and credits from the response, the verdict, and whether the execution
+evidence supported the selection. The scores are the raw relevance values the reranker returned. They are not
+probabilities or calibrated confidence, and the report says so.
+
+## SIE-led runs
+
 The SIE-primary blind runs (`*-blind-sie-*`, `humanize-479-postfreeze-sie-*`) are full agent runs in which the SIE
 ranking chose the test that was replayed. The unit tests (`tests/unit/test_ranking.py`) still use a fake opener, so the
 offline suite needs no key.

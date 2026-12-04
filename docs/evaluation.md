@@ -33,13 +33,48 @@ labelled test name appears in a claim or profile.
     approved and executed. A proposed alternative that never ran is counted separately.
   - *Execution time*: the sum of all repeats on both commits. *Total time*: wall clock from the request to the
     VERIFIED decision, including time spent waiting for a human approval.
+- **Verifier comparison** (`evaluate.py verifiers`): see below.
+
+## Verifier comparison
+
+`red_to_green` in `benchmarks/evaluate.py` is a plain red-to-green check. It exists for evaluation only, and the
+product never imports it. It applies the same identity, validity and repeat-consistency checks as `verify.decide`. It
+then accepts any attempt whose baseline repeats all failed and whose candidate repeats all passed. The only difference
+is that it ignores whether the baseline failure matches the reported symptom.
+
+Both rules are applied to the same recorded runs at two levels:
+
+- **Attempt level**: every executed attempt in `benchmarks/runs.json`.
+- **Distinct level**: one example per claim query, selector, baseline SHA, candidate SHA and test-file SHA-256.
+  Repeated executions of the same test for the same claim, such as the BM25-led and SIE-led #231 runs, count once. If
+  the executions of one example disagreed, it would be reported as `MIXED`.
+
+The output is `benchmarks/results/verifier_comparison.{json,md}`, and the README table is generated from it. It is a
+description of what each rule says about the same small set of runs, not a measured improvement rate.
+
+## Accounting rules
+
+- **Verified executions**: every VERIFIED attempt. The headline figure leaves out runs whose registry role is
+  `post-freeze`, and the totals are broken down by role (main, development, holdout, post-freeze).
+- **Distinct fixes verified**: the upstream fixes (PRs) with at least one VERIFIED attempt, excluding post-freeze runs.
+- **Controls**: control attempts are counted per executed attempt. Distinct control tests use the deduplication rule
+  above. Both counts are reported.
+- **Selection denominators**: the two #231 queries come from one PR, so the main cases are 3 queries from 2 PRs. All
+  5 queries cover 4 PRs. The README states both counts.
+- **SIE usage**: each recorded response is counted once. The details are in
+  [SIE integration](sie-integration.md#cost-accounting).
+- **Median execution time**: computed per repository over verified attempts, excluding post-freeze runs.
+
+`tests/unit/test_benchmark_math.py`, `test_verifier_baseline.py` and `test_readme_numbers.py` check these rules against
+synthetic rows and against the committed evidence.
 
 ## Development history (disclosed)
 
 These changes were made after seeing case results. All of them happened before the holdout freeze.
 
 1. **#354, number tokens.** BM25 dropped minus signs, so `-2.9999999` tied with `2.9999999`, and the ID tie-break
-   picked the negative case. Number tokens became sign-aware, and the input coverage check became boundary-aware. The
+   picked the negative case. Number tokens became sign-aware, and the report's input text check (now called text
+   overlap) became boundary-aware. The
    first plan was superseded before approval and never ran. For that reason #354 is a development case.
 2. **#231, assertion terms.** The control run (a test that should pass on both commits) correctly ended
    NOT_DEMONSTRATED. Its proposed alternative was the null-sibling test, because the retry terms came from the issue
@@ -71,7 +106,10 @@ These changes were made after seeing case results. All of them happened before t
 ```bash
 python benchmarks/evaluate.py rank --work .. --include-holdout   # needs workspaces/ clones; Docker for Python collection
 python benchmarks/evaluate.py metrics                            # reads benchmarks/runs.json + evidence/
+python benchmarks/evaluate.py verifiers                          # prints the verifier comparison
+python benchmarks/evaluate.py reports                            # re-renders evidence/*/report.{json,md,html}
 python benchmarks/evaluate.py readme                             # rewrites the README results block
+python benchmarks/evaluate.py index                              # rewrites evidence/index.html
 # with SIE_API_KEY exported in this shell (never on the command line or in a file inside the repository):
 python benchmarks/evaluate.py rank --work .. --include-holdout --append   # appends a ranking run that includes SIE
 ```

@@ -19,6 +19,13 @@ These are known and are stated here rather than left for a reviewer to discover.
   every report.
 - Failure matching uses claim-supplied `assertion_terms` and exception types. A poorly written claim can make matching too
   loose or too strict. The claim is frozen before execution, and its fingerprint is in the plan.
+- Reports show *text overlap*: whether the selected test's source mentions the literal values of the reported input.
+  That is only text. It does not show that the failing assertion exercised those values. On #231 the SIE-chosen sibling
+  test mentions every reported value, yet its baseline failure concerns a different condition. The verdict rests on
+  the observed failure, never on the overlap.
+- The comparison with a plain red-to-green check differs only on #231's sibling test, which ran twice (BM25-led and
+  SIE-led). That is one distinct control test. The refusal depends on the claim quoting the reported observable
+  (`$date`/`$numberLong`), and those terms were added after a control run exposed the risk.
 - Two repeats per revision catch some flakiness but not all of it. A test that fails 1 time in 10 can still look stable.
 - The #208 replay uses a service overlay, not the upstream Testcontainers fixture. Both revisions get the same overlay, and
   its digest is in the approval, but it is still a change to test infrastructure.
@@ -32,6 +39,12 @@ These are known and are stated here rather than left for a reviewer to discover.
   counts on a small sample, not benchmark numbers.
 - On the main cases, the SIE reranker (`Qwen/Qwen3-Reranker-4B`) chose the same top tests as BM25, including BM25's
   miss on #231. With this few queries, the evaluation cannot show that one strategy is better than another.
+- SIE scores are raw relevance values. They are not probabilities, and close scores (the #231 top three are all
+  above 0.99) do not mean the top choice is certain.
+- SIE credits are totalled from recorded responses only. A model-listing call and two warm-up calls made during
+  development are not in the repository, and credits are not converted to money.
+- The #479 post-freeze SIE run reproduces the holdout result but is not a second holdout. It is excluded from headline
+  figures.
 
 ## Environment
 

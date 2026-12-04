@@ -32,12 +32,15 @@ def test_results_files_match_exported_evidence():
 
 
 def test_proof_line_matches_metrics():
-    metrics = json.loads((RESULTS / "metrics.json").read_text())
+    m = json.loads((RESULTS / "metrics.json").read_text())
     proof = README.splitlines()[3]
-    controls = metrics["false_verification_on_controls"]
-    assert f"{metrics['verified_proofs']} VERIFIED replays" in proof
-    assert f"of {len(metrics['distinct_prs_with_verified_evidence'])} real fixes" in proof
-    assert f"{controls['count']} false verifications on {controls['of']} control tests" in proof
+    vc = m["verifier_comparison"]["attempt_level"]
+    fixes = len(m["distinct_fixes_verified"])
+    assert fixes == len(m["distinct_fixes_executed"]) and f"verified all {fixes} real fixes tried" in proof
+    assert f"on {m['control_attempts']} control attempts covering {m['distinct_control_tests']} distinct tests" in proof
+    assert f"it gave {m['false_verification_on_controls']['count']} false verifications" in proof
+    assert vc["regression_replay"]["false_verifications_on_controls"]["count"] == m["false_verification_on_controls"]["count"]
+    assert f"a plain red-to-green check gave {vc['red_to_green']['false_verifications_on_controls']['count']}" in proof
 
 
 def test_every_exported_verdict_is_recomputed_from_its_side_results():
@@ -49,6 +52,19 @@ def test_every_exported_verdict_is_recomputed_from_its_side_results():
                 assert attempt["consistent"], f"{run.name} attempt {attempt['attempt']['attempt']}"
                 checked += 1
     assert checked >= 8
+
+
+def test_sie_doc_costs_match_metrics():
+    costs = json.loads((RESULTS / "metrics.json").read_text())["sie_costs"]
+    doc = (ROOT / "docs" / "sie-integration.md").read_text()
+    b, r = costs["benchmark_rankings"], costs["replay_plan_rankings"]
+    assert f"| {b['calls']} | {b['credits']:,} | {b['input_tokens']:,} |" in doc
+    labels = {"kestra-231": "#231", "kestra-208": "#208", "humanize-479": "#479 post-freeze"}
+    split = ", ".join(f"{labels['-'.join(run.split('-')[:2])]}: {c:,}" for run, c in r["by_run"].items())
+    assert f"| {r['calls']} | {r['credits']:,} ({split}) | {r['input_tokens']:,} |" in doc
+    assert f"| {b['calls'] + r['calls']} | {costs['documented_total_credits']:,} | {b['input_tokens'] + r['input_tokens']:,} |" in doc
+    readme_line = next(line for line in README.splitlines() if line.startswith("- SIE credits recorded"))
+    assert f"{costs['documented_total_credits']} in total" in readme_line
 
 
 def test_sie_doc_ranges_match_ranking_results():
