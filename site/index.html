@@ -22,6 +22,7 @@
     <nav class="rail-nav" aria-label="Sections, icons">
       <a href="#overview" data-nav="overview" title="Overview" aria-label="Overview"><span data-icon="grid"></span></a>
       <a href="#investigations" data-nav="investigations" title="Investigations" aria-label="Investigations"><span data-icon="flask"></span></a>
+      <a href="#audit" data-nav="audit" title="Closure Audit" aria-label="Closure Audit"><span data-icon="check"></span></a>
       <a href="#sie" data-nav="sie" title="SIE activity" aria-label="SIE activity"><span data-icon="sparkle"></span></a>
       <a href="#results" data-nav="results" title="Results" aria-label="Results"><span data-icon="chart"></span></a>
       <a href="#safety" data-nav="safety" title="Safety" aria-label="Safety"><span data-icon="shield"></span></a>
@@ -40,6 +41,7 @@
       <nav class="pills" aria-label="Sections">
         <a href="#overview" data-nav="overview"><span data-icon="grid"></span>Overview</a>
         <a href="#investigations" data-nav="investigations"><span data-icon="flask"></span>Investigations</a>
+        <a href="#audit" data-nav="audit"><span data-icon="check"></span>Closure Audit</a>
         <a href="#sie" data-nav="sie"><span data-icon="sparkle"></span>SIE activity</a>
         <a href="#results" data-nav="results"><span data-icon="chart"></span>Results</a>
         <a href="#safety" data-nav="safety"><span data-icon="shield"></span>Safety</a>
@@ -67,6 +69,7 @@
               used, and tells the maintainer what the evidence supports.</p>
             <div class="cta">
               <a class="btn primary" href="#investigations/click/summary">Explore a real investigation<span data-icon="arrow"></span></a>
+              <a class="btn" href="#audit/click"><span data-icon="check"></span>Closure Audit</a>
               <a class="btn" href="https://github.com/diyaavirmani/regression-replay"><span data-icon="github"></span>View GitHub</a>
               <a class="btn" href="#run"><span data-icon="terminal"></span>Run it yourself</a>
             </div>
@@ -99,6 +102,22 @@
         <div class="cases" role="tablist" aria-label="Featured investigations" id="case-tabs"></div>
         <p class="sr-only" id="case-status" role="status" aria-live="polite"></p>
         <div id="case-panel" class="card case-card" role="tabpanel" tabindex="-1"></div>
+      </section>
+
+      <section class="page" id="audit" data-page="audit" aria-labelledby="audit-title">
+        <div class="page-head">
+          <h2 id="audit-title" class="page-title">Closure Audit</h2>
+          <p class="page-sub">The fix merged. Which issue closures can the evidence actually support? For each report the
+            agent selected, this page shows what ran, what did not, what the measurements say and what a maintainer should
+            do next. It is a recorded investigation: GitHub statuses are the ones in the saved snapshot, not live, and
+            nothing here is posted anywhere.</p>
+        </div>
+        <div class="filters audit-cases" role="group" aria-label="Choose an investigation" id="audit-cases"></div>
+        <p class="sr-only" id="audit-status" role="status" aria-live="polite"></p>
+        <div class="card" id="audit-summary"></div>
+        <div class="bento bento-3" id="audit-highlights"></div>
+        <div class="card" id="audit-table-card"></div>
+        <div class="card audit-detail" id="audit-detail" tabindex="-1" hidden></div>
       </section>
 
       <section class="page" id="sie" data-page="sie" aria-labelledby="sie-title">

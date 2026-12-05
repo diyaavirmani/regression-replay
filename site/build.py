@@ -293,6 +293,7 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
         "created_at": r.get("created_at"), "after_merge": r.get("after_merge"), "explicit": r.get("explicit"),
         "relationships": r.get("relationships", []), "evidence": r.get("evidence", []),
         "reproduction_info": r.get("reproduction_info"), "scores": r.get("scores", {}), "ranks": r.get("ranks", {}),
+        "reported_symptom": clip(r.get("reported_symptom"), 600), "closed_at": r.get("closed_at"),
         "investigated": r["number"] in selected} for r in inv["related"]]
     scenarios = {}
     for s in inv["scenarios"]:
@@ -305,7 +306,9 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
                               "reported_versions": facts("reported_versions"), "component": facts("component"),
                               "trigger": facts("trigger"), "questions": s.get("questions", []),
                               "role": (s.get("extraction") or {}).get("role"),
-                              "origin": (s.get("extraction") or {}).get("origin")}
+                              "origin": (s.get("extraction") or {}).get("origin"),
+                              "code": clip(((s.get("extraction") or {}).get("option") or {}).get("code"), 400),
+                              "missing": s.get("missing", [])}
     experiments = [{"id": e["id"], "scenario_id": e["scenario_id"], "role": e["role"], "template": e["template"],
                     "params": e["params"], "varies": e.get("varies"), "rationale": e.get("rationale"),
                     "symptom": e.get("symptom"), "expected": e.get("expected"), "derived_from": e.get("derived_from")}

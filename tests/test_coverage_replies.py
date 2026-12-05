@@ -277,3 +277,18 @@ def test_v2_report_refuses_unsafe_links_and_labels_partial_runs(tmp_path):
     assert "href='javascript" not in page and "href='data:" not in page and "<img src=x" not in page
     assert "Partially executed" in page and "Executed by Regression Replay in this investigation" not in page
     assert not re.search(r"(?<!\\)\]\(javascript:", md) and not re.search(r"(?<!\\)<img", md)
+
+
+def test_dashboard_audit_data_is_the_aggregation():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("rr_site_build", ROOT / "site" / "build.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    for key, slug in build.V2_CASES.items():
+        case = build.v2_case(key, slug)
+        stored = json.loads((V2 / slug / "after_merge" / "regenerated" / "coverage.json").read_text())
+        assert case["coverage"]["counts"] == stored["counts"]
+        assert [i["number"] for i in case["coverage"]["issues"]] == [i["number"] for i in stored["issues"]]
+        assert {str(i["number"]) for i in case["coverage"]["issues"]} == set(case["regenerated"]["drafts"])
+        for i in case["coverage"]["issues"]:
+            assert i["reply"]["labels"] and i["recorded_state"]["basis"]

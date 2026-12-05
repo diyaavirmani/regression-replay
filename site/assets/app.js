@@ -85,7 +85,7 @@
     passed: "ok", failed: "bad", denied: "bad",
   };
   const tone = (v) => TONES[v] || "neutral";
-  const ACTION_TONE = (act) => /supports closure/i.test(act) ? "ok" : /regression test|linking|backport/i.test(act) ? "info"
+  const ACTION_TONE = (act) => /supports closure/i.test(act) ? "ok" : /run the planned/i.test(act) ? "neutral" : /regression test|linking|backport/i.test(act) ? "info"
     : /clarify|request additional|keep open/i.test(act) ? "warn" : /behaviour change|still/i.test(act) ? "bad" : "info";
 
   const toast = (msg) => {
@@ -276,15 +276,17 @@
       const r = relatedBy(c, n), recs = c.recommendations.filter((x) => x.issue === n);
       const sc = c.outcomes.find((o) => issueOf(o.experiment_id) === n && experiment(c, o.experiment_id)?.role === "scenario" && o.versions.length);
       const good = recs.some((x) => /supports closure/i.test(x.action));
-      return `<a class="feed-item${n === 3050 ? " hi" : ""}" href="${esc(r?.url || `${c.repository_url}/issues/${n}`)}">` +
+      const ai = auditIssue(c, n);
+      return `<article class="feed-item${n === 3050 ? " hi" : ""}"><a class="fi-main" href="#audit/click/${esc(n)}" aria-label="Closure Audit for issue ${esc(n)}">` +
         `<div class="fi-top"><b>#${esc(n)} ${esc(r?.title || "")}</b><span class="when-pill">${r?.after_merge ? "after merge" : "before merge"}</span></div>` +
-        `<p>${recs.map((x) => esc(x.action)).join(" · ")}</p><div class="fi-chips">` +
-        (sc ? `<span class="fi-chip">${icon(good ? "check" : "flask")}${esc(sc.outcome.replace(/_/g, " ").toLowerCase())}</span>` : "") +
-        `<span class="fi-chip">${icon("calendar")}${day(r?.created_at)}</span>` +
-        `<span class="fi-chip">${icon(r?.explicit ? "link" : "sparkle")}${r?.explicit ? "linked" : "found by SIE"}</span></div></a>`;
+        `<p>${recs.map((x) => esc(x.action)).join(" · ")}</p></a><div class="fi-chips">` +
+        (sc ? `<span class="fi-chip">${icon(good ? "check" : "flask")}${esc(sc.outcome.replace(/_/g, " ").toLowerCase())}</span>` :
+          ai ? `<span class="fi-chip">${icon("flask")}${esc(COVERAGE_TEXT[ai.coverage])}</span>` : "") +
+        `<span class="fi-chip">${icon(r?.explicit ? "link" : "sparkle")}${r?.explicit ? "linked" : "found by SIE"}</span>` +
+        `${a(r?.url || `${c.repository_url}/issues/${n}`, `${icon("github")}GitHub<span class="ext-mark"> (external)</span>`, ' class="fi-chip ext" rel="noopener"')}</div></article>`;
     });
-    $("#overview-recs").innerHTML = `<div class="card-head"><div><h2 class="card-title sm">Recommendations</h2><p class="card-sub">Drafted for the Click maintainer. Nothing is posted.</p></div>` +
-      `<a class="mini" href="#investigations/click/summary">${icon("arrow")}View all</a></div><div class="feed">${items.join("")}</div>`;
+    $("#overview-recs").innerHTML = `<div class="card-head"><div><h2 class="card-title sm">Recommendations</h2><p class="card-sub">Drafted for the Click maintainer. Each links to its evidence; nothing is posted.</p></div>` +
+      `<a class="mini" href="#audit/click">${icon("arrow")}Closure Audit</a></div><div class="feed">${items.join("")}</div>`;
 
     const tiles = [
       ["click", "C", 1, `Click #${c.pr.number}`, "V2 · issue investigation", caseVerdict.click],
@@ -1052,8 +1054,259 @@
     label();
   }
 
+  // --------------------------------------------------------------------------------------------- closure audit
+  // Hashes: #audit, #audit/<case>, #audit/<case>/<filter>, #audit/<case>/<issue>, #audit/<case>/<filter>/<issue>.
+  // Every figure comes from data.js, which site/build.py fills from investigate/coverage.py and the regenerated drafts.
+  const AUDIT_FILTERS = [
+    ["all", "All", () => true],
+    ["closure", "Closure supported", (i) => i.flags.closure_supported],
+    ["review", "Review recommended", (i) => i.flags.review_recommended],
+    ["clarify", "Clarification needed", (i) => i.flags.clarification],
+    ["changed", "Behaviour changed", (i) => i.flags.behaviour_changed],
+    ["missing", "Missing execution", (i) => i.flags.missing_execution],
+    ["partial", "Partial coverage", (i) => i.flags.partial_coverage],
+    ["sie", "Found through SIE", (i) => i.flags.found_through_sie],
+    ["linked", "Explicitly linked", (i) => i.flags.explicitly_linked],
+  ];
+  const KIND_TONE = { reproduced_and_resolved: "ok", still_reproducible: "bad", expected_disputed: "warn",
+    behaviour_change_via_control: "warn", partial_execution: "warn", infrastructure_failure: "bad", invalid_evidence: "bad",
+    not_reproduced: "neutral", insufficient_information: "neutral", unsupported_configuration: "neutral", no_execution: "neutral" };
+  const GROUP_TEXT = { closure_supported: "closure supported", clarification: "clarification needed", further_investigation: "further investigation" };
+  const AUDIT_KEYS = ["click", "humanize", "kestra"].filter((k) => V2[k] && V2[k].coverage);
+  const caseName = (c) => {
+    const known = CASES.find((x) => x.key === c.key);
+    if (known) return known.label;
+    const n = String(c.repository || "").split("/").pop();
+    return `${/^[a-z]+$/.test(n) ? n[0].toUpperCase() + n.slice(1) : n} #${c.pr.number}`;
+  };
+  const audit = { key: "click", filter: "all", q: "", issue: null };
+  const ext = (href, text) => a(href, `${esc(text)}<span class="ext-mark"> (GitHub, external)</span>`, ' class="ext" rel="noopener"');
+  const auditHash = (k, f, n) => `#audit/${k}${f && f !== "all" ? "/" + f : ""}${n ? "/" + n : ""}`;
+
+  function parseAudit(h) {
+    const parts = h.split("/").slice(1);
+    const key = AUDIT_KEYS.includes(parts[0]) ? parts[0] : "click";
+    let filter = "all", issue = null;
+    parts.slice(1).forEach((p) => { if (/^\d+$/.test(p)) issue = Number(p); else if (AUDIT_FILTERS.some((f) => f[0] === p)) filter = p; });
+    return { key, filter, issue };
+  }
+  function auditRows(c) {
+    const q = audit.q.trim().toLowerCase().replace(/^#/, "");
+    const pred = (AUDIT_FILTERS.find((f) => f[0] === audit.filter) || AUDIT_FILTERS[0])[2];
+    return c.coverage.issues.filter((i) => pred(i) && (!q || String(i.number).includes(q) || String(i.title).toLowerCase().includes(q)));
+  }
+  function mainExperiment(c, i) {
+    const report = new Set(i.scenarios.from_report);
+    const exps = i.experiments.filter((e) => e.role === "scenario");
+    return exps.find((e) => report.has(e.scenario_id) && e.valid) || exps.find((e) => e.valid) || exps[0] || null;
+  }
+  const draftOf = (c, n) => c.regenerated?.drafts?.[n];
+  const firstPara = (text) => String(text || "").split(/\n\s*\n/)[0];
+
+  function renderAudit() {
+    const c = V2[audit.key];
+    $("#audit-cases").innerHTML = AUDIT_KEYS.map((k) => `<a class="chip" href="${auditHash(k)}"${k === audit.key ? ' aria-current="page"' : ""}>${esc(caseName(V2[k]))}</a>`).join("");
+    auditSummary(c);
+    auditHighlights(c);
+    auditTable(c);
+    auditDetail(c);
+  }
+
+  function auditSummary(c) {
+    const k = c.coverage.counts, issues = c.coverage.issues;
+    const retrieved = [...new Set(issues.map((i) => String(i.recorded_state.retrieved_at || "").slice(0, 10)).filter(Boolean))];
+    const closedN = issues.filter((i) => i.recorded_state.state === "closed").length;
+    const tiles = [
+      [k.discovered, "discovered", "related reports found by discovery"],
+      [k.selected, "selected", "chosen for investigation; selection is not execution"],
+      [`${k.with_observations} of ${k.selected}`, "executed", `selected reports with execution observations (${k.complete_coverage} complete, ${k.partial_coverage} partial)`],
+      [k.without_executable_scenarios, "without executable experiments", "no scenario our templates could express"],
+      [k.closure_supported, "closure supported", "for the tested scenario only, never for the whole issue"],
+      [k.review_recommended, "require additional review", "no closure support, or a follow-up such as an untested configuration"],
+    ];
+    const seg = (parts, label) => `<div class="segbar" role="group" aria-label="${esc(label)}">` + parts.filter((p) => p[0] > 0).map(([n, text, tone, f]) =>
+      `<a class="seg ${tone}" style="flex:${n}" href="${auditHash(audit.key, f)}" title="${esc(`${n} ${text}`)}"><b>${esc(n)}</b> ${esc(text)}</a>`).join("") + `</div>`;
+    const both = issues.filter((i) => i.flags.closure_supported && i.flags.review_recommended);
+    $("#audit-summary").innerHTML = `<div class="card-head wrap"><div><h3 class="card-title">${esc(caseName(c))}: ${esc(c.pr.title)}</h3>` +
+      `<p class="card-sub">Recorded investigation from ${when(c.created_at)}, perspective ${code(c.perspective)}. ${k.selected ? `${esc(closedN)} of ${esc(k.selected)} selected issues were <b>closed in the recorded GitHub snapshot</b>${retrieved.length ? ` (retrieved ${esc(retrieved.join(", "))})` : ""}; that is not their live status.` : ""}</p></div>` +
+      `<div class="card-actions">${a(c.regenerated.summary, `${icon("file")}Summary file`, ' class="mini"')}${a(c.links.report || c.links.folder, `${icon("file")}Full report`, ' class="mini"')}</div></div>` +
+      `<div class="kpis audit-kpis">${tiles.map(([n, t, s]) => `<div class="kpi"><b>${esc(n)}</b><span><strong>${esc(t)}</strong>: ${esc(s)}</span></div>`).join("")}</div>` +
+      (k.selected ? `<div class="overlap"><h4>How the categories overlap</h4>` +
+        `<p class="small">Both bars split the same ${esc(k.selected)} selected reports, in two different ways. Choose a segment to filter the table.</p>` +
+        `<p class="small muted">Execution coverage</p>` + seg([[k.complete_coverage, "complete", "ok", "all"], [k.partial_coverage, "partial", "warn", "partial"], [k.not_executed, "nothing executed", "neutral", "missing"]], "Execution coverage of the selected reports") +
+        `<p class="small muted">What the evidence supports</p>` + seg([[k.closure_supported, "closure supported", "ok", "closure"], [k.clarification, "clarification needed", "warn", "clarify"], [k.further_investigation, "further investigation", "neutral", "review"]], "Outcome groups of the selected reports") +
+        `<p class="small">Discovered ⊇ selected ⊇ executed. "Require additional review" counts every report without closure support plus any closure-supported report with a follow-up recommendation` +
+        (both.length ? ` (here ${both.map((i) => a(auditHash(audit.key, "all", i.number), "#" + esc(i.number))).join(", ")}: ${both.map((i) => esc(i.secondary_actions.join("; ").toLowerCase() || "partial coverage")).join("; ")})` : "") +
+        `, so it overlaps "closure supported". Closure support never covers configurations that did not run.</p></div>` : `<p class="muted">No report was selected in this investigation.</p>`);
+  }
+
+  function auditHighlights(c) {
+    const is = c.coverage.issues;
+    const picks = [
+      ["Closure supported", is.find((i) => i.group === "closure_supported" && i.coverage === "complete") || is.find((i) => i.group === "closure_supported")],
+      ["Disputed: clarification needed", is.find((i) => i.group === "clarification")],
+      ["Found through a control", is.find((i) => i.flags.behaviour_changed && i.flags.found_through_sie) || is.find((i) => i.flags.behaviour_changed)],
+    ].filter((p) => p[1]);
+    const el = $("#audit-highlights");
+    el.hidden = !picks.length;
+    el.innerHTML = picks.map(([label, i]) => {
+      const d = draftOf(c, i.number), kind = i.reply?.kind;
+      const limit = kind === "behaviour_change_via_control" ? `<p class="small"><b>Limitation:</b> the experiment extracted from this report did not reproduce it, so the report itself is not verified. The behaviour change was caught by a control, which is why a maintainer should look.</p>` : "";
+      const sie = i.flags.found_through_sie ? `<span class="fi-chip">${icon("sparkle")}found through SIE${has(i.scores?.rerank) ? `, reranker score ${num(i.scores.rerank, 3)}` : ""}</span>` : "";
+      return `<article class="card highlight"><p class="eyebrow-sm">${tag(label, KIND_TONE[kind] || "neutral")}</p>` +
+        `<h3 class="card-title sm">${a(auditHash(audit.key, "all", i.number), `#${esc(i.number)} ${esc(i.title)}`)}</h3>` +
+        `<p class="small">${esc(firstPara(d?.text)).replace(/`([^`]+)`/g, "<code>$1</code>")}</p>${limit}<div class="fi-chips">${sie}` +
+        `<span class="fi-chip">${icon("flask")}${esc(COVERAGE_TEXT[i.coverage])}</span></div></article>`;
+    }).join("");
+  }
+
+  function auditTable(c) {
+    const is = c.coverage.issues;
+    const rows = auditRows(c);
+    const counts = Object.fromEntries(AUDIT_FILTERS.map(([k, , p]) => [k, is.filter(p).length]));
+    $("#audit-table-card").innerHTML = `<div class="card-head wrap"><div><h3 class="card-title sm" id="audit-table-title">Selected reports</h3>` +
+      `<p class="card-sub">${esc(rows.length)} of ${esc(is.length)} shown. Select an issue number for the full audit.</p></div>` +
+      `<div class="card-actions"><button class="mini" type="button" data-export="md">${icon("file")}Export Markdown</button><button class="mini" type="button" data-export="json">${icon("file")}Export JSON</button></div></div>` +
+      `<div class="audit-tools"><div class="filters" role="group" aria-label="Filter selected reports">` +
+      AUDIT_FILTERS.map(([k, l]) => `<button class="chip" type="button" data-af="${k}" aria-pressed="${k === audit.filter}">${esc(l)} (${esc(counts[k])})</button>`).join("") +
+      `</div><label class="search"><span class="sr-only">Search by issue number or title</span>${icon("issue")}<input type="search" id="audit-q" placeholder="Search number or title" value="${esc(audit.q)}" autocomplete="off"></label></div>` +
+      `<div class="scroll"><table class="audit-table" aria-labelledby="audit-table-title"><thead><tr><th>Issue</th><th>Title</th><th>Recorded GitHub status</th><th>How discovered</th>` +
+      `<th>Execution coverage</th><th>Observed outcome</th><th>Recommended action</th><th>Evidence</th></tr></thead><tbody>` +
+      (rows.length ? rows.map((i) => {
+        const st = i.recorded_state;
+        const runs = i.observed && c.links.executions ? a(c.links.executions, "runs") : "";
+        return `<tr${i.number === audit.issue ? ' class="sel"' : ""}><td class="nowrap"><a href="${auditHash(audit.key, audit.filter, i.number)}" aria-label="Open the audit for issue ${esc(i.number)}">#${esc(i.number)}</a></td>` +
+          `<td>${esc(i.title)}</td><td>${tag(st.state, st.state === "closed" ? "neutral" : "info")}<div class="small muted">${st.as_of === "merge" ? "as of the merge" : `snapshot ${esc(String(st.retrieved_at || "").slice(0, 10) || "date not recorded")}`}</div></td>` +
+          `<td>${esc(i.discovery_label)}${has(i.ranks?.rerank) ? `<div class="small muted">SIE rank ${esc(i.ranks.rerank)}</div>` : ""}</td>` +
+          `<td>${tag(COVERAGE_TEXT[i.coverage], COVERAGE_TONE[i.coverage])}<div class="small muted">${esc(i.counts.valid_experiments)} of ${esc(i.counts.planned_experiments)} experiments with valid evidence</div></td>` +
+          `<td>${(i.reply?.labels || []).slice(0, 1).map((l) => tag(l, KIND_TONE[i.reply.kind] || "neutral")).join("")}</td>` +
+          `<td>${tag(i.action || "none", ACTION_TONE(i.action || ""))}</td>` +
+          `<td class="small">${[a(auditHash(audit.key, audit.filter, i.number), "audit"), runs, draftOf(c, i.number) ? a(draftOf(c, i.number).path, "draft") : "", ext(i.url, "issue")].filter(Boolean).join(" · ")}</td></tr>`;
+      }).join("") : `<tr><td colspan="8" class="muted">No selected report matches this filter${audit.q ? " and search" : ""}.</td></tr>`) +
+      `</tbody></table></div>`;
+  }
+
+  function versionRows(c, expId) {
+    const o = outcome(c, expId);
+    if (!o || !o.versions.length) return `<p class="muted small">Not measured: no run recorded for this experiment.</p>`;
+    const vk = Object.fromEntries(c.versions.map((v) => [v.label, v]));
+    return `<div class="scroll"><table><thead><tr><th>Version</th><th>Contains the fix</th><th>Result</th></tr></thead><tbody>` +
+      o.versions.map((v) => `<tr><td>${esc(v.version)} ${vk[v.version]?.kind && vk[v.version].kind !== "release" ? `<span class="muted small">(${esc(vk[v.version].kind.replace("_", "-"))})</span>` : ""}</td>` +
+        `<td>${vk[v.version]?.contains_fix ? "yes" : "no"}</td><td>${tag(v.status, tone(v.status))} <span class="small">${esc(obsText(v))}</span></td></tr>`).join("") + `</tbody></table></div>`;
+  }
+
+  function auditDetail(c) {
+    const el = $("#audit-detail");
+    const i = audit.issue && c.coverage.issues.find((x) => x.number === audit.issue);
+    if (!i) {
+      el.hidden = !audit.issue;
+      el.innerHTML = audit.issue ? `<p>Issue #${esc(audit.issue)} is not among the selected reports of ${esc(caseName(c))}. ${a(auditHash(audit.key), "Back to the table")}</p>` : "";
+      return;
+    }
+    el.hidden = false;
+    const r = relatedBy(c, i.number) || {}, d = draftOf(c, i.number), st = i.recorded_state;
+    const me = mainExperiment(c, i), mo = me && outcome(c, me.id);
+    const pre = mo && mo.versions.find((v) => c.versions.find((x) => x.label === v.version)?.kind === "pre_fix");
+    const fix = mo && mo.versions.find((v) => c.versions.find((x) => x.label === v.version)?.kind === "fix");
+    const controls = i.experiments.filter((e) => e.role === "control");
+    const rerank = c.sie_calls.find((x) => x.stage === "discovery.rerank");
+    const scen = [...new Set([...i.scenarios.from_report, ...i.scenarios.from_comments, ...i.experiments.map((e) => e.scenario_id)])].map((s) => c.scenarios[s]).filter(Boolean);
+    const deep = `${location.href.split("#")[0]}${auditHash(audit.key, "all", i.number)}`;
+    const sec = (n, title, body) => `<section class="audit-sec"><h4><span class="secn">${n}</span>${esc(title)}</h4>${body}</section>`;
+    el.innerHTML = `<div class="card-head wrap"><div><p class="eyebrow-sm">${(i.reply?.labels || []).map((l, x) => tag(l, x ? "neutral" : KIND_TONE[i.reply.kind] || "neutral")).join(" ")}</p>` +
+      `<h3 class="card-title" id="audit-detail-title">#${esc(i.number)} ${esc(i.title)}</h3></div>` +
+      `<div class="card-actions">${a(auditHash(audit.key, audit.filter), `${icon("x")}Close`, ' class="mini"')}</div></div>` +
+      `<div class="audit-actions" role="group" aria-label="Actions for issue ${esc(i.number)}">` +
+      (d ? `<button class="mini" type="button" data-copy="${esc(d.text)}">${icon("file")}Copy reply</button>` : "") +
+      ext(i.url, "View the GitHub issue").replace('class="ext"', 'class="mini ext"') +
+      (i.observed && c.links.executions ? a(c.links.executions, `${icon("box")}View execution evidence`, ' class="mini"') : `<span class="mini is-off" aria-disabled="true">${icon("box")}No execution evidence</span>`) +
+      (rerank?.recording ? a(rerank.recording, `${icon("sparkle")}View the SIE request`, ' class="mini"') : a(`#investigations/${audit.key}/sie`, `${icon("sparkle")}View SIE activity`, ' class="mini"')) +
+      (c.links.tests ? a(c.links.tests, `${icon("terminal")}View the experiment configuration`, ' class="mini"') : a(c.links.investigation, `${icon("terminal")}View the investigation record`, ' class="mini"')) +
+      `<button class="mini" type="button" data-copy="${esc(deep)}">${icon("link")}Copy investigation link</button></div>` +
+      `<div class="audit-grid">` +
+      sec(1, "Title and source", `<p>${ext(i.url, `#${i.number}`)} · recorded status ${tag(st.state, st.state === "closed" ? "neutral" : "info")}</p><p class="small muted">${esc(st.basis)}${st.retrieved_at ? `, retrieved ${esc(String(st.retrieved_at).slice(0, 10))}` : ""}. Not the live status.</p>`) +
+      sec(2, "The problem, in plain English", r.reported_symptom ? `<p>${esc(String(r.reported_symptom).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, "$1"))}</p><p class="small muted">Taken from the report text.</p>` : `<p class="muted">No symptom summary was recorded for this report.</p>`) +
+      sec(3, "Why it was selected", `<p>${esc(i.discovery_label)}.</p><ul class="small">${(i.relationships || []).map((x) => `<li>${esc(x)}</li>`).join("") || "<li>No relationship recorded.</li>"}</ul>`) +
+      sec(4, "SIE ranking", has(i.ranks?.rerank) ? `<p>Rank ${esc(i.ranks.rerank)} by ${code(rerank?.model || "the reranker")}, raw score ${num(i.scores.rerank, 3)}${has(i.ranks?.bm25) ? `; BM25 rank ${esc(i.ranks.bm25)}` : ""}.</p><p class="small muted">A score only orders candidates; it never decides an outcome.</p>` : `<p class="muted">Not in the reranked shortlist${has(i.ranks?.bm25) ? `; BM25 rank ${esc(i.ranks.bm25)}` : ""}. It was selected through its links.</p>`) +
+      sec(5, "Configuration", scen.length ? scen.map((s) => `<p class="small"><b>${code(s.id)}</b> ${s.origin ? `<span class="muted">from the ${esc(s.origin)}</span>` : ""}</p>${s.code ? `<div class="code wrap">${esc(s.code)}</div>` : `<p class="small muted">${esc((s.missing || [])[0] || "no configuration extracted")}</p>`}`).join("") : `<p class="muted">No configuration was extracted.</p>`) +
+      sec(6, "Experiments", i.experiments.length ? `<div class="scroll"><table><thead><tr><th>Experiment</th><th>Role</th><th class="num">Valid observations</th><th>Complete</th></tr></thead><tbody>` +
+        i.experiments.map((e) => `<tr><td>${code(e.id)}</td><td>${esc(e.role)}</td><td class="num">${esc(e.valid)} of ${esc(e.observations || 0)}</td><td>${e.complete ? tag("yes", "ok") : tag("no", "warn")}</td></tr>`).join("") + `</tbody></table></div>` : `<p class="muted">No experiment could be generated for this report.</p>`) +
+      sec(7, "Original and fixed behaviour", pre || fix ? `<p>Before the fix (${esc(pre?.version || "not run")}): ${code(obsText(pre))}</p><p>With the fix (${esc(fix?.version || "not run")}): ${code(obsText(fix))}</p><p class="small muted">From ${code(me.id)}; outcome ${tag(mo.outcome, tone(mo.outcome))}.</p>` : `<p class="muted">Not measured: nothing ran for this report.</p>`) +
+      sec(8, "Controls", controls.length ? `<ul class="small">${controls.map((e) => { const o = outcome(c, e.id), ch = i.controls_changed.find((x) => x.experiment_id === e.id); return `<li>${code(e.id)}: ${o ? tag(o.outcome, tone(o.outcome)) : NR}${ch ? ` <b>changed at the PR</b>: ${esc(ch.finding)}` : o && o.outcome === "PRESERVED" ? " behaved the same on every tested version" : ""}</li>`; }).join("")}</ul>` : `<p class="muted">No control experiment for this report.</p>`) +
+      sec(9, "Versions", me ? versionRows(c, me.id) : `<p class="muted">${esc(c.versions.length)} versions were planned (${c.versions.map((v) => esc(v.label)).join(", ")}); none ran for this report.</p>`) +
+      sec(10, "Unsupported or untested configurations", i.gaps.length ? `<ul class="small">${i.gaps.map((g) => `<li>${code(g.scenario_id)} ${g.origin ? `<span class="muted">(${esc(g.origin)})</span>` : ""}: ${esc(g.reason)}</li>`).join("")}</ul>` : `<p class="muted">None: every scenario had an experiment with valid evidence on every version.</p>`) +
+      sec(11, "Recommendation", `<p>${tag(i.action || "none", ACTION_TONE(i.action || ""))} <span class="small muted">(${esc(GROUP_TEXT[i.group])})</span></p><ul class="small">${i.reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` +
+        (i.secondary_actions.length ? `<p class="small">Also: ${i.secondary_actions.map((x) => tag(x, ACTION_TONE(x))).join(" ")}</p>` : "")) +
+      sec(12, "Draft reply", d ? `<p class="small">${tag("Regenerated", "info")} ${tag("Draft only, never posted", "warn")}</p><div class="draft-text" tabindex="0" aria-label="Draft reply for issue ${esc(i.number)}">${esc(d.text)}</div>` : `<p class="muted">No draft was written for this report.</p>`) +
+      sec(13, "Raw evidence and audit trail", links([[c.links.investigation, "Investigation record", "investigation.json"], [c.regenerated.coverage, "Coverage (regenerated)", "regenerated/coverage.json"],
+        [c.regenerated.recommendations, "Recommendations (regenerated)", "regenerated/recommendations.json"], [c.links.outcomes, "Recorded outcomes", "outcomes.json, as written by the run"],
+        [i.observed ? c.links.executions : null, "Container runs", "executions/"], [c.links.plan, "Approved plan", "plan.json"], [c.links.approvals, "Approvals", "approvals.json"],
+        [c.links.audit, "Audit log", "audit.jsonl"], [c.links.github_snapshots, "GitHub snapshots", "the read-only API responses"], [c.links.sie_recordings, "SIE recordings", "request and response records"]])) +
+      `</div>`;
+  }
+
+  function exportAudit(kind) {
+    const c = V2[audit.key], rows = auditRows(c);
+    const filter = (AUDIT_FILTERS.find((f) => f[0] === audit.filter) || AUDIT_FILTERS[0])[1];
+    const base = `${caseName(c)} closure audit`;
+    let text, type, name;
+    if (kind === "json") {
+      text = JSON.stringify({ source: "Regression Replay recorded investigation (exported locally from the dashboard; nothing was posted)",
+        case: caseName(c), pr: c.pr.url, perspective: c.perspective, recorded_at: c.created_at, build: D.build.commit,
+        filter, search: audit.q, counts: c.coverage.counts,
+        issues: rows.map((i) => ({ number: i.number, title: i.title, url: i.url, recorded_state: i.recorded_state, discovered_by: i.discovery_label,
+          coverage: i.coverage, observed_outcome: i.reply?.labels || [], recommended_action: i.action, also: i.secondary_actions,
+          reasons: i.reasons, draft_reply: draftOf(c, i.number)?.text || null })) }, null, 1);
+      type = "application/json"; name = `${audit.key}-closure-audit.json`;
+    } else {
+      const k = c.coverage.counts;
+      text = [`# ${base}`, "", `Recorded investigation of ${c.pr.url}, perspective ${c.perspective}, recorded ${c.created_at}. GitHub statuses are from the recorded snapshot, not live. Exported locally; nothing was posted.`, "",
+        `Discovered ${k.discovered} · selected ${k.selected} · executed ${k.with_observations} (${k.complete_coverage} complete, ${k.partial_coverage} partial) · without executable experiments ${k.without_executable_scenarios} · closure supported ${k.closure_supported} · require review ${k.review_recommended}`, "",
+        `Filter: ${filter}${audit.q ? `; search "${audit.q}"` : ""}. ${rows.length} of ${c.coverage.issues.length} reports.`, "",
+        "| Issue | Recorded status | Coverage | Observed outcome | Recommended action |", "| --- | --- | --- | --- | --- |",
+        ...rows.map((i) => `| #${i.number} ${String(i.title).replace(/[|\\`<>]/g, (m) => "\\" + m)} | ${i.recorded_state.state} | ${COVERAGE_TEXT[i.coverage]} | ${(i.reply?.labels || []).join(", ")} | ${i.action || "none"} |`),
+        "", ...rows.flatMap((i) => [`## #${i.number} draft reply (draft only, never posted)`, "", draftOf(c, i.number)?.text || "No draft.", ""])].join("\n");
+      type = "text/markdown"; name = `${audit.key}-closure-audit.md`;
+    }
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const link = document.createElement("a");
+    link.href = url; link.download = name; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast(`Exported ${name}`);
+  }
+
+  function setupAudit() {
+    const page = $("#audit");
+    page.addEventListener("click", (e) => {
+      const f = e.target.closest("[data-af]");
+      if (f) { audit.filter = f.dataset.af; history.replaceState(null, "", auditHash(audit.key, audit.filter, audit.issue)); auditTable(V2[audit.key]); $(`[data-af="${audit.filter}"]`, page)?.focus(); $("#audit-status").textContent = `${auditRows(V2[audit.key]).length} reports shown`; return; }
+      const x = e.target.closest("[data-export]");
+      if (x) exportAudit(x.dataset.export);
+    });
+    page.addEventListener("input", (e) => {
+      if (e.target.id !== "audit-q") return;
+      audit.q = e.target.value;
+      const pos = e.target.selectionStart;
+      auditTable(V2[audit.key]);
+      const q = $("#audit-q"); q.focus(); q.setSelectionRange(pos, pos);
+      $("#audit-status").textContent = `${auditRows(V2[audit.key]).length} reports shown`;
+    });
+  }
+  function openAudit(h, fromUser) {
+    const next = parseAudit(h);
+    const changed = next.key !== audit.key;
+    Object.assign(audit, next);
+    if (changed) audit.q = "";
+    renderAudit();
+    if (audit.issue && $("#audit-detail") && !$("#audit-detail").hidden) {
+      $("#audit-detail").scrollIntoView({ block: "start" });
+      if (fromUser) $("#audit-detail").focus({ preventScroll: true });
+      $("#audit-status").textContent = `Showing the audit for issue ${audit.issue}`;
+    }
+  }
+
   // --------------------------------------------------------------------------------------------- page router
-  // One section is shown at a time. Hashes: #overview, #investigations[/case/view], #sie, #results, #safety, #run,
+  // One section is shown at a time. Hashes: #overview, #investigations[/case/view], #audit[/case[/filter][/issue]], #sie, #results, #safety, #run,
   // #all-runs, or the id of any element inside a section (that section opens and scrolls to it).
   const PAGES = $$("[data-page]").map((p) => p.id);
   let currentPage = null;
@@ -1082,6 +1335,7 @@
     let page = "overview", target = null;
     if (!h || h === "top" || h === "overview") page = "overview";
     else if (h === "investigations" || h.startsWith("investigations/")) page = "investigations";
+    else if (h === "audit" || h.startsWith("audit/")) page = "audit";
     else if (PAGES.includes(h)) page = h;
     else {
       const el = document.getElementById(h), host = el && el.closest("[data-page]");
@@ -1089,7 +1343,9 @@
     }
     const changed = showPage(page);
     if (page === "investigations") openFromHash();
+    if (page === "audit") openAudit(h, fromUser);
     if (target) target.scrollIntoView({ block: "start" });
+    else if (page === "audit" && audit.issue) { /* openAudit scrolled to the detail panel */ }
     else if (changed || h.startsWith("investigations/")) {
       window.scrollTo(0, 0);
       if (fromUser) $("#main").focus({ preventScroll: true });
@@ -1108,6 +1364,7 @@
 
   $$("[data-icon]").forEach((el) => { el.outerHTML = icon(el.dataset.icon); });
   setupCases();
+  setupAudit();
   renderCase();
   overview();
   sieSection();
