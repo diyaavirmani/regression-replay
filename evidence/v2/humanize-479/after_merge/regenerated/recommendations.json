@@ -1,0 +1,29 @@
+{
+ "label": "REGENERATED. Recomputed from the recorded evidence by benchmarks/v2/regenerate.py with the current evidence-aware rules. The original outcomes.json, drafts/ and report files from the run are unchanged.",
+ "source": "evidence/v2/humanize-479/after_merge",
+ "recommendations": [
+  {
+   "issue": 524,
+   "scenario_ids": [
+    "i524_s3",
+    "i524_s5"
+   ],
+   "action": "Clarify intended behaviour",
+   "reasons": [
+    "the expected behaviour is not defined or is disputed in the sources",
+    "observed 4.15.0: raised OverflowError: cannot convert float infinity to integer; 4.16.0: raised OverflowError: cannot convert float infinity to integer; pre-fix: raised OverflowError: cannot convert float infinity to integer; fix: raised OverflowError: cannot convert float infinity to integer; 4.17.0: raised OverflowError: cannot convert float infinity to integer"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": null,
+   "scenario_ids": [],
+   "action": "Review whether a release backport is required",
+   "reasons": [
+    "4.15.0: 3 scenario(s) reproduced, 0 showed the expected behaviour; Release support status unknown",
+    "4.16.0: 3 scenario(s) reproduced, 0 showed the expected behaviour; Release support status unknown"
+   ],
+   "draft_response": ""
+  }
+ ]
+}

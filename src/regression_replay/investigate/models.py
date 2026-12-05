@@ -276,6 +276,6 @@ class Recommendation(Strict):
                     "Request additional reproduction information", "Clarify intended behaviour",
                     "Review whether a release backport is required", "Add a regression test for an uncovered scenario",
                     "Consider linking related issues", "Review a behaviour change introduced by the PR",
-                    "No action from this investigation"]
+                    "Run the planned experiments before deciding", "No action from this investigation"]
     reasons: list[str]
     draft_response: str = ""

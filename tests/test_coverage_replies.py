@@ -1,0 +1,279 @@
+"""Evidence coverage and evidence-aware drafts: selection is not execution, execution is not success, and a draft
+only claims what the recorded evidence shows."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+from regression_replay.investigate import coverage
+from regression_replay.investigate.models import ExecutionRun, ExperimentSpec, ScenarioOutcome, VersionRef
+from regression_replay.investigate.outcomes import scenario_outcome
+from regression_replay.investigate.replies import compose
+
+ROOT = Path(__file__).resolve().parents[1]
+V2 = ROOT / "evidence" / "v2"
+sys.path.insert(0, str(ROOT / "benchmarks" / "v2"))
+import regenerate  # noqa: E402
+
+CLAIMS = re.compile(r"\b(We reproduced|We re-ran|re-ran|We ran|reproduced the reported behaviour|supports closure)\b")
+RESULT_CLAIMS = re.compile(r"\b(We reproduced|reproduced the reported behaviour|supports closure|verified)\b", re.I)
+
+
+def recorded(case: str, perspective: str = "after_merge"):
+    d = V2 / case / perspective
+    record = json.loads((d / "investigation.json").read_text())
+    out = json.loads((d / "outcomes.json").read_text())
+    plan = json.loads((d / "plan.json").read_text()) if (d / "plan.json").exists() else {}
+    runs = [json.loads(p.read_text()) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
+    recs = json.loads((d / "regenerated" / "recommendations.json").read_text())["recommendations"]
+    return record, out, plan, runs, recs
+
+
+def click_summary():
+    record, out, plan, runs, recs = recorded("click-3030")
+    return coverage.summarise(record, out, recs, runs, plan), record, out, runs
+
+
+# ------------------------------------------------------------------------------------------- recorded evidence
+def test_click_stages_are_computed_and_kept_apart():
+    cov, *_ = click_summary()
+    c = cov["counts"]
+    # computed from the files, never typed in: compare with independent counts taken straight from the evidence
+    record, out, plan, runs, _ = recorded("click-3030")
+    assert c["discovered"] == len(record["related"]) and c["selected"] == len(record["selected"])
+    executed = {int(o["experiment_id"].split("_")[0][1:]) for r in runs for o in r["observations"]}
+    assert c["with_observations"] == len(executed & set(record["selected"]))
+    assert c["container_runs"] == len(runs) and c["experiments"] == len(record["experiments"])
+    assert c["versions"] == len(record["versions"])
+    # selection is not execution
+    assert c["with_valid_evidence"] < c["selected"]
+    assert c["not_executed"] == c["selected"] - c["with_observations"]
+    not_run = sorted(i["number"] for i in cov["issues"] if i["coverage"] == "none")
+    assert not_run == sorted(n for n in record["selected"] if n not in executed)
+    assert cov["checks"] == []
+
+
+def test_partitions_count_each_issue_once_even_with_follow_up_recommendations():
+    cov, *_ = click_summary()
+    c = cov["counts"]
+    # issues with more than one recommendation (main + follow-up) must still count once
+    record, out, plan, runs, recs = recorded("click-3030")
+    multi = [n for n in record["selected"] if sum(r["issue"] == n for r in recs) > 1]
+    assert multi, "the Click evidence has issues with follow-up recommendations"
+    assert c["closure_supported"] + c["clarification"] + c["further_investigation"] == c["selected"]
+    assert c["complete_coverage"] + c["partial_coverage"] + c["not_executed"] == c["selected"]
+    assert c["closure_supported"] <= c["with_valid_evidence"]
+    doubled = dict(c, closure_supported=c["closure_supported"] + 1)
+    assert coverage.consistency(doubled)  # the check notices a double count
+
+
+def test_every_recorded_investigation_is_consistent_and_regenerated_files_are_current():
+    for d in regenerate.investigations():
+        stored = json.loads((d / "regenerated" / "coverage.json").read_text())
+        assert stored["checks"] == [], d
+    assert regenerate.main(["--check"]) == 0
+
+
+def test_regeneration_writes_only_inside_regenerated():
+    for d in regenerate.investigations():
+        files = regenerate.regenerate(d)
+        assert files and all(not p.startswith(("/", "..")) and ".." not in p.split("/") for p in files)
+        assert "coverage.json" in files and "README.md" in files
+        assert all("REGENERATED" in files[p] for p in files if p.startswith("drafts/"))
+
+
+def test_recorded_scenario_outcomes_match_a_fresh_computation_from_the_runs():
+    """The regenerated outputs reuse the recorded outcomes; those outcomes must follow from the recorded runs."""
+    for case in ("click-3030", "humanize-479"):
+        d = V2 / case / "after_merge"
+        record = json.loads((d / "investigation.json").read_text())
+        out = json.loads((d / "outcomes.json").read_text())
+        versions = [VersionRef.model_validate(v) for v in record["versions"]]
+        runs = [ExecutionRun.model_validate_json(p.read_text()) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
+        stored = {o["experiment_id"]: o for o in out["outcomes"] if o["experiment_id"]}
+        for e in record["experiments"]:
+            if e["role"] == "contrast":
+                continue
+            fresh = scenario_outcome(ExperimentSpec.model_validate(e), versions, runs).model_dump()
+            assert fresh["outcome"] == stored[e["id"]]["outcome"], (case, e["id"])
+            assert [v["status"] for v in fresh["versions"]] == [v["status"] for v in stored[e["id"]]["versions"]]
+
+
+def test_unexecuted_issues_never_claim_reproduction():
+    for d in regenerate.investigations():
+        cov = json.loads((d / "regenerated" / "coverage.json").read_text())
+        for i in cov["issues"]:
+            text = (d / "regenerated" / "drafts" / f"issue-{i['number']}.md").read_text()
+            if i["coverage"] == "none":
+                assert not CLAIMS.search(text), (d, i["number"], CLAIMS.search(text))
+            if not i["observed"]:
+                assert "container runs" not in text  # no link to runs that do not exist
+            if i["observed"] and not i["valid_evidence"]:
+                assert i["reply"]["kind"] in ("infrastructure_failure", "invalid_evidence") and not RESULT_CLAIMS.search(text)
+    # and the original drafts did make that claim, which is why they were regenerated
+    original = (V2 / "click-3030/after_merge/drafts/issue-3028.md").read_text()
+    assert "re-ran" in original
+
+
+def test_control_finding_is_not_presented_as_direct_reproduction():
+    cov, record, out, runs = click_summary()
+    issue = next(i for i in cov["issues"] if i["flags"]["behaviour_changed"])
+    reply = compose(issue, record, out["outcomes"], len(runs))
+    assert reply["kind"] == "behaviour_change_via_control"
+    assert "found through a control, not by reproducing the report directly" in reply["text"]
+    assert "We reproduced" not in reply["text"] and "supports closure" not in reply["text"]
+
+
+def test_closure_reply_names_versions_and_values_from_the_measurements():
+    cov, record, out, runs = click_summary()
+    for issue in (i for i in cov["issues"] if i["group"] == "closure_supported"):
+        reply = compose(issue, record, out["outcomes"], len(runs))
+        assert reply["kind"] == "reproduced_and_resolved"
+        assert reply["text"].startswith("We reproduced the reported behaviour on ")
+        assert f"After PR #{record['pr']['number']}" in reply["text"]
+        assert "specific scenario" in reply["text"] and "<details>" in reply["text"]
+        if issue["coverage"] == "partial":  # a partial investigation never reads as complete coverage
+            assert "partial_execution" in reply["modifiers"] and "We did not run" in reply["text"]
+
+
+def test_closed_issue_is_never_described_as_open():
+    cov, record, out, runs = click_summary()
+    for issue in cov["issues"]:
+        assert issue["recorded_state"]["state"] == "closed" and issue["recorded_state"]["basis"]
+        text = compose(issue, record, out["outcomes"], len(runs))["text"]
+        assert "close this issue" not in text and "Keep open" not in text and "still open" not in text
+        assert "already closed" in text
+
+
+def test_engine_limitations_are_not_blamed_on_the_reporter():
+    cov, record, out, runs = click_summary()
+    for issue in cov["issues"]:
+        cats = {g["category"] for g in issue["gaps"]}
+        reply = compose(issue, record, out["outcomes"], len(runs))
+        if reply["kind"] == "unsupported_configuration":
+            assert cats & coverage.OUR_LIMITATION
+            assert "template does not support" in reply["text"] or "templates run Python code" in reply["text"]
+            assert "Could you share" not in reply["text"]
+
+
+# ------------------------------------------------------------------------------------------- synthetic cases
+SHA = "a" * 40
+
+
+def _record(planned=True):
+    versions = [{"label": "1.0", "ref": "t", "sha": SHA, "kind": "pre_fix", "contains_fix": False},
+                {"label": "2.0", "ref": "t", "sha": "b" * 40, "kind": "fix", "contains_fix": True}]
+    exp = {"id": "i7_s1", "scenario_id": "i7_s1", "template": "click_option", "role": "scenario",
+           "params": {"decls": ["--x"], "kwargs": {}, "argv": []},
+           "symptom": {"kind": "as_observed_on", "version": "1.0"}, "expected": {"kind": "as_observed_on", "version": "2.0"}}
+    return {"repository": "o/thing", "perspective": "after_merge", "pr": {"number": 5}, "versions": versions,
+            "related": [{"number": 7, "title": "t", "url": "u", "state": "open", "relationships": ["PR description (closing keyword)"],
+                         "explicit": True}],
+            "selected": [7], "scenarios": [{"id": "i7_s1", "title": "t", "extraction": {"origin": "report"}}],
+            "experiments": [exp] if planned else [], "not_executed": {} if planned else
+            {"i7_s1": "the configuration uses features the safe template cannot express: callback= is not supported"}}
+
+
+def _run(version, cls="symptom", infra=False, returned="1", repeat=1):
+    obs = {"experiment_id": "i7_s1", "spec_digest": "d", "returned": returned, "returned_type": "int",
+           "returned_json": int(returned) if returned.isdigit() else returned, "classification": cls}
+    return {"version": version, "sha": SHA, "repeat": repeat, "observations": [obs], "infrastructure": infra,
+            "problems": ["container exited before writing results"] if infra else []}
+
+
+def _outcome(status_by_version: dict, outcome="RESOLVED_FOR_SCENARIO"):
+    return [ScenarioOutcome(scenario_id="i7_s1", experiment_id="i7_s1", outcome=outcome, reasons=[],
+                            versions=[{"experiment_id": "i7_s1", "version": v, "sha": SHA, "executions": 1, "status": st,
+                                       "observed": [obs]} for v, (st, obs) in status_by_version.items()]).model_dump()]
+
+
+def _recs(action):
+    return [{"issue": 7, "action": action, "reasons": [], "scenario_ids": ["i7_s1"]}]
+
+
+def test_planned_but_not_run_is_no_execution():
+    record = _record()
+    cov = coverage.summarise(record, {"outcomes": []}, _recs("Run the planned experiments before deciding"), [], {"repeats": 1})
+    issue = cov["issues"][0]
+    assert cov["execution_status"] == "not_executed" and issue["coverage"] == "none" and issue["planned"]
+    reply = compose(issue, record, [], 0)
+    assert reply["kind"] == "no_execution" and not CLAIMS.search(reply["text"])
+    assert "not run" in reply["text"]
+
+
+def test_infrastructure_failure_never_claims_verification():
+    record = _record()
+    runs = [_run("1.0", cls="invalid", infra=True), _run("2.0", cls="invalid", infra=True)]
+    cov = coverage.summarise(record, {"outcomes": []}, _recs("Keep open for further investigation"), runs, {"repeats": 1})
+    issue = cov["issues"][0]
+    assert issue["observed"] and not issue["valid_evidence"] and cov["execution_status"] == "partial"
+    reply = compose(issue, record, [], len(runs))
+    assert reply["kind"] == "infrastructure_failure"
+    assert not CLAIMS.search(reply["text"]) and "verified" not in reply["text"].lower()
+    assert "execution environment" in reply["text"]
+
+
+def test_missing_version_makes_coverage_partial_not_complete():
+    record = _record()
+    runs = [_run("1.0", "symptom", returned="1")]  # the fixed version never ran
+    outcomes = _outcome({"1.0": ("REPRODUCED", "returned 1 (int)"), "2.0": ("NOT_RUN", "")})
+    cov = coverage.summarise(record, {"outcomes": outcomes}, _recs("Keep open for further investigation"), runs, {"repeats": 1})
+    assert cov["issues"][0]["coverage"] == "partial" and cov["execution_status"] == "partial"
+    assert cov["counts"]["complete_coverage"] == 0
+
+
+def test_selected_issue_without_experiments_is_not_counted_as_executed():
+    record = _record(planned=False)
+    cov = coverage.summarise(record, {"outcomes": []}, _recs("Add a regression test for an uncovered scenario"), [], {})
+    c = cov["counts"]
+    assert c["selected"] == 1 and c["with_planned_experiments"] == 0 and c["with_observations"] == 0
+    assert c["without_executable_scenarios"] == 1 and c["not_executed"] == 1
+    reply = compose(cov["issues"][0], record, [], 0)
+    assert reply["kind"] == "unsupported_configuration" and "`callback=`" in reply["text"]
+
+
+def test_full_resolution_with_valid_runs_supports_closure():
+    record = _record()
+    runs = [_run("1.0", "symptom", returned="1"), _run("2.0", "expected", returned="2")]
+    outcomes = _outcome({"1.0": ("REPRODUCED", "returned 1 (int)"), "2.0": ("EXPECTED", "returned 2 (int)")})
+    cov = coverage.summarise(record, {"outcomes": outcomes}, _recs(coverage.CLOSURE), runs, {"repeats": 1})
+    issue = cov["issues"][0]
+    assert issue["coverage"] == "complete" and issue["group"] == "closure_supported"
+    reply = compose(issue, record, outcomes, len(runs))
+    assert reply["text"].startswith("We reproduced the reported behaviour on the commit just before PR #5")
+    assert "returned `1`" in reply["text"] and "returned `2`" in reply["text"]
+    assert "Suggested next step: close this issue" in reply["text"]  # recorded as open, so closing is the next step
+
+
+@pytest.mark.parametrize("payload", ["<img src=x onerror=alert(1)>", "[x](javascript:alert(1))", "`` ` ``"])
+def test_untrusted_observations_stay_inert_in_drafts(payload):
+    record = _record()
+    runs = [_run("1.0", "symptom", returned="1"), _run("2.0", "expected", returned="2")]
+    outcomes = _outcome({"1.0": ("REPRODUCED", f"raised Boom: {payload}"), "2.0": ("EXPECTED", "returned 2 (int)")})
+    cov = coverage.summarise(record, {"outcomes": outcomes}, _recs(coverage.CLOSURE), runs, {"repeats": 1})
+    text = compose(cov["issues"][0], record, outcomes, len(runs))["text"]
+    assert not re.search(r"(?<!\\)<img", text) and not re.search(r"(?<!\\)\]\(javascript:", text)
+
+
+def test_v2_report_refuses_unsafe_links_and_labels_partial_runs(tmp_path):
+    import shutil
+
+    from regression_replay.investigate.report import render
+    src = V2 / "click-3030" / "after_merge"
+    d = tmp_path / "inv"
+    shutil.copytree(src, d, ignore=shutil.ignore_patterns("regenerated", "report.*"))
+    rec = json.loads((d / "investigation.json").read_text())
+    rec["pr_url"] = "javascript:alert(1)"
+    rec["related"][0]["url"] = "data:text/html,<script>alert(1)</script>"
+    rec["pr"]["title"] = "[click me](javascript:alert(1)) <img src=x onerror=alert(1)>"
+    (d / "investigation.json").write_text(json.dumps(rec))
+    for p in sorted((d / "executions").glob("8.3.1/run-*")):  # drop the last version's runs: execution is now partial
+        shutil.rmtree(p)
+    page, md = render(d)
+    assert "href='javascript" not in page and "href='data:" not in page and "<img src=x" not in page
+    assert "Partially executed" in page and "Executed by Regression Replay in this investigation" not in page
+    assert not re.search(r"(?<!\\)\]\(javascript:", md) and not re.search(r"(?<!\\)<img", md)

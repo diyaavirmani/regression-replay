@@ -249,7 +249,7 @@
     const fv = v.regression_replay.false_verifications_on_controls, rg = v.red_to_green.false_verifications_on_controls;
     $("#hero-kpis").innerHTML = [
       [c.counts.related, `related reports found for Click #${c.pr.number}`],
-      [c.counts.investigated, "reports investigated with experiments"],
+      [`${c.coverage.counts.with_valid_evidence} of ${c.coverage.counts.selected}`, "selected reports produced executed evidence"],
       [c.counts.runs, `container runs on ${c.counts.versions} exact versions`],
       [`${fv.count} of ${fv.of}`, `false verifications on control attempts (plain red-to-green: ${rg.count} of ${rg.of})`],
     ].map(([n, t]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("");
@@ -420,20 +420,39 @@
       `<p>${recs.map((x) => tag(x.action, ACTION_TONE(x.action))).join(" ")}</p></article>`;
   }
 
+  // coverage of the selected reports, computed by investigate/coverage.py at build time
+  const COVERAGE_TONE = { complete: "ok", partial: "warn", none: "neutral" };
+  const COVERAGE_TEXT = { complete: "executed, complete", partial: "executed, partial", none: "nothing executed" };
+  function auditIssue(c, n) { return (c.coverage?.issues || []).find((i) => i.number === n); }
+  function coverageTag(c, n) {
+    const i = auditIssue(c, n);
+    return i ? tag(COVERAGE_TEXT[i.coverage], COVERAGE_TONE[i.coverage]) : '<span class="muted">not recorded</span>';
+  }
+  function coverageNote(c) {
+    const k = c.coverage.counts;
+    return `<p class="small">Selected is not executed: of ${esc(k.selected)} selected reports, ${esc(k.with_valid_evidence)} produced
+      executed evidence (${esc(k.complete_coverage)} complete, ${esc(k.partial_coverage)} partial) and ${esc(k.not_executed)} had nothing
+      executed. Closure is supported for the tested scenario of ${esc(k.closure_supported)}, ${esc(k.clarification)} needs a
+      clarification and ${esc(k.further_investigation)} need further investigation. ${a("#audit", "Closure Audit")}</p>`;
+  }
+
   function clickSummary() {
-    const c = click, s = c.sie_summary;
+    const c = click, s = c.sie_summary, cv = c.coverage.counts;
     const contrast = c.contrasts.find((x) => x.field === "default") || c.contrasts[0];
     const o50 = outcome(c, "i3050_s2"), o54 = outcome(c, "i3054_s2");
     const groups = {};
     c.recommendations.forEach((r) => { (groups[r.action] = groups[r.action] || []).push(r.issue); });
     return `<div class="kpis">` +
-      [[c.counts.related, "related reports"], [c.counts.investigated, "investigated"], [c.counts.experiments, "experiments planned"],
-        [c.counts.runs, `container runs on ${c.counts.versions} versions`], [s.calls, `SIE calls (${s.live_requests} live, ${s.recorded_reused} replayed)`]]
+      [[cv.discovered, "related reports discovered"], [cv.selected, "selected for investigation"],
+        [`${cv.with_valid_evidence} of ${cv.selected}`, "selected reports with executed evidence"],
+        [c.counts.experiments, "experiments planned"], [c.counts.runs, `container runs on ${c.counts.versions} versions`],
+        [s.calls, `SIE calls (${s.live_requests} live, ${s.recorded_reused} replayed)`]]
         .map(([n, t]) => `<div class="kpi"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("") + `</div>` +
       `<p><b>The pull request.</b> ${a(c.pr.url, esc(c.pr.title))} by ${esc(c.pr.author)}, merged ${day(c.pr.merged_at)}.
         It changed how Click tells "no value given" apart from "the value is absent". The agent read the PR, found related
         reports, and replayed each reported configuration on ${c.counts.versions} exact Click commits, from release
         ${esc(c.versions[0].label)} to ${esc(c.versions[c.versions.length - 1].label)}.</p>` +
+      coverageNote(c) +
       `<h4 id="click-three">Three reports, three different answers</h4><div class="story" id="click-story">${[3050, 3054, 3085].map(featured).join("")}</div>` +
       (contrast && o50 && o54 ? `<div class="panel" id="click-contrast"><h4 style="margin-top:0">Why similar reports need different decisions</h4>
         <p>In 8.2.2, #3050 returned ${code(obsText(atVersion(o50, "8.2.2")))} and #3054 returned ${code(obsText(atVersion(o54, "8.2.2")))}.
@@ -448,15 +467,19 @@
   }
 
   function clickIssues() {
-    return `<p>${esc(click.counts.related)} reports came out of discovery: issues the PR links, bounded searches, a time
-      window around the merge, and SIE similarity. ${esc(click.counts.investigated)} were investigated with experiments.</p>
+    const cv = click.coverage.counts;
+    return `<p>${esc(cv.discovered)} reports came out of discovery: issues the PR links, bounded searches, a time
+      window around the merge, and SIE similarity. ${esc(cv.selected)} were selected for investigation. Of those,
+      ${esc(cv.with_valid_evidence)} produced executed evidence (${esc(cv.complete_coverage)} fully covered,
+      ${esc(cv.partial_coverage)} partly) and ${esc(cv.not_executed)} had no scenario our templates could run.
+      ${a("#audit", "Open the Closure Audit")} for each one.</p>
       <div class="filters" role="group" aria-label="Filter related issues">
       <button class="chip" type="button" data-f="all" aria-pressed="true">All (${click.related.length})</button>
-      <button class="chip" type="button" data-f="inv" aria-pressed="false">Investigated (${click.related.filter((r) => r.investigated).length})</button>
+      <button class="chip" type="button" data-f="inv" aria-pressed="false">Selected (${click.related.filter((r) => r.investigated).length})</button>
       <button class="chip" type="button" data-f="sim" aria-pressed="false">Not linked, found by similarity (${click.related.filter((r) => !r.explicit).length})</button>
       <button class="chip" type="button" data-f="after" aria-pressed="false">Reported after the merge (${click.related.filter((r) => r.after_merge).length})</button></div>
       <div class="scroll"><table id="issue-table"><thead><tr><th>Issue</th><th>How it was found</th><th>Reported</th>
-      <th class="num">Reranker score</th><th>Investigated</th><th>Recommendation</th></tr></thead><tbody></tbody></table></div>
+      <th class="num">Reranker score</th><th>Selected · coverage</th><th>Recommendation</th></tr></thead><tbody></tbody></table></div>
       <p class="prov">Reranker scores from ${code("Qwen/Qwen3-Reranker-4B")} in this run; "not recorded" means the issue was not in the reranked shortlist.</p>`;
   }
   function clickIssuesAfter(el) {
@@ -467,7 +490,7 @@
         const recs = click.recommendations.filter((x) => x.issue === r.number);
         return `<tr><td>${a(r.url, "#" + esc(r.number))} ${esc(r.title)}</td><td class="small">${esc((r.relationships.length ? r.relationships : r.evidence).join("; "))}</td>` +
           `<td class="nowrap">${day(r.created_at)}${r.after_merge ? " " + tag("after merge", "info") : ""}</td><td class="num">${has(r.scores.rerank) ? num(r.scores.rerank, 3) : NR}</td>` +
-          `<td>${r.investigated ? tag("yes", "ok") : '<span class="muted">no</span>'}</td><td>${recs.map((x) => tag(x.action, ACTION_TONE(x.action))).join(" ") || '<span class="muted">none</span>'}</td></tr>`;
+          `<td>${r.investigated ? coverageTag(click, r.number) : '<span class="muted">not selected</span>'}</td><td>${recs.map((x) => tag(x.action, ACTION_TONE(x.action))).join(" ") || '<span class="muted">none</span>'}</td></tr>`;
       }).join("");
     };
     $$(".chip", el).forEach((b) => b.addEventListener("click", () => {
@@ -526,18 +549,23 @@
   }
 
   function clickDrafts() {
-    const issues = Object.keys(click.drafts).map(Number);
-    return `<p>For each investigated issue the agent writes a reply a maintainer can edit. ${tag("Draft only", "warn")} The
-      drafts are files on disk; Regression Replay never posts them.</p><div class="draft-layout"><div class="draft-list" role="tablist" aria-label="Draft replies">` +
+    const issues = Object.keys(click.regenerated.drafts).map(Number);
+    return `<p>For each selected issue the agent writes a reply a maintainer can edit. ${tag("Draft only", "warn")} The
+      drafts are files on disk; Regression Replay never posts them.</p>
+      <p class="small">${tag("Regenerated", "info")} These drafts were regenerated from the recorded evidence with
+      evidence-aware templates: a draft only says something was reproduced or run when the measurements show it. The
+      original drafts from the run are kept unchanged next to them.</p><div class="draft-layout"><div class="draft-list" role="tablist" aria-label="Draft replies">` +
       issues.map((n, i) => `<button class="chip" role="tab" data-key="${n}" aria-selected="${n === 3050}" tabindex="${n === 3050 ? 0 : -1}">#${esc(n)}</button>`).join("") +
       `</div><div id="draft-out"></div></div>`;
   }
   function clickDraftsAfter(el) {
     const show = (n) => {
-      const d = click.drafts[n], r = relatedBy(click, Number(n));
-      const recs = click.recommendations.filter((x) => String(x.issue) === String(n));
-      $("#draft-out", el).innerHTML = `<p><b>${r ? a(r.url, "#" + esc(n)) + " " + esc(r.title) : "#" + esc(n)}</b></p><p>${recs.map((x) => tag(x.action, ACTION_TONE(x.action))).join(" ")}</p>` +
-        `<div class="draft-text" tabindex="0">${esc(d.text)}</div><p class="small">Saved as ${a(d.path, code(d.path))} · ${a(d.github, "view on GitHub")}</p>`;
+      const d = click.regenerated.drafts[n], orig = click.drafts[n], r = relatedBy(click, Number(n));
+      const iss = auditIssue(click, Number(n));
+      $("#draft-out", el).innerHTML = `<p><b>${r ? a(r.url, "#" + esc(n)) + " " + esc(r.title) : "#" + esc(n)}</b></p>` +
+        `<p>${(iss?.reply?.labels || []).map((l, i) => tag(l, i ? "neutral" : "info")).join(" ")}</p>` +
+        `<div class="draft-text" tabindex="0">${esc(d.text)}</div><p class="small">Regenerated draft: ${a(d.path, code(d.path))}` +
+        (orig ? ` · original draft from the run: ${a(orig.path, code(orig.path))}` : "") + ` · ${a(`#audit/click/${n}`, "Closure Audit")}</p>`;
     };
     tabs($(".draft-list", el), show).select("3050");
   }
@@ -799,17 +827,17 @@
       const c = click, rr = c.sie_calls.find((x) => x.stage === "discovery.rerank");
       return [
         { view: "summary", target: "#click-story", title: "A merged PR and its reports",
-          text: `PR #${c.pr.number} merged on ${String(c.pr.merged_at).slice(0, 10)}. The agent found ${c.counts.related} related reports and investigated ${c.counts.investigated}.` },
+          text: `PR #${c.pr.number} merged on ${String(c.pr.merged_at).slice(0, 10)}. The agent found ${c.coverage.counts.discovered} related reports and selected ${c.coverage.counts.selected}; ${c.coverage.counts.with_valid_evidence} of those produced executed evidence.` },
         { view: "issues", target: "#issue-table", title: "Discovery, including reports nobody linked",
           text: rr ? `The reranker's result: ${rr.influence}.` : "Related reports, with how each was found." },
         { view: "execution", target: "#matrix-wrap", title: "Each report becomes an experiment on exact commits",
-          text: `${c.counts.experiments} experiments ran on ${c.counts.versions} versions, ${c.plan.repeats || 2} times each, in fresh network-less containers.` },
+          text: `${c.coverage.counts.experiments_observed} of ${c.counts.experiments} planned experiments ran on ${c.counts.versions} versions, ${c.coverage.counts.repeats} times each, in fresh network-less containers.` },
         { view: "execution", target: "#row-i3085_s1_given", title: "A control caught a behaviour change",
           text: `#3085's control passes --name without a value: ${obsText(atVersion(outcome(c, "i3085_s1_given"), "pre-fix"))} before the merge, ${obsText(atVersion(outcome(c, "i3085_s1_given"), "fix"))} after it.` },
         { view: "summary", target: "#click-contrast", title: "Similar reports, different decisions",
           text: "One changed condition (an explicit default=False) separates #3050, which the fix resolves, from #3054, where the intended behaviour is disputed." },
         { view: "drafts", target: "#draft-out", title: "A draft reply for each issue",
-          text: "The maintainer gets an editable draft per issue. Regression Replay never posts it." },
+          text: "The maintainer gets an editable draft per issue, written from the evidence: it says what ran, what did not and why. Regression Replay never posts it." },
       ];
     },
     kestra: () => {

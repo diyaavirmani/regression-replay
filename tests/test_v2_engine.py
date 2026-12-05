@@ -281,15 +281,33 @@ def test_control_that_changes_at_the_pr_is_named_and_blocks_closure():
     recs = recommendations(record, [resolved, o], specs, [], [])
     assert recs[0].action == "Keep open for further investigation"
     assert any(r.action == "Review a behaviour change introduced by the PR" for r in recs)
-    assert "changed behaviour at #9" in recs[0].draft_response
+    texts, cov = drafts_for(record, [resolved, o], runs, specs, PR_VERSIONS)
+    assert "did change at PR #9" in texts[1] and "found through a control, not by reproducing the report directly" in texts[1]
+    assert "We reproduced" not in texts[1]
+    assert cov["issues"][0]["flags"]["behaviour_changed"]
     assert recommendations(record, [resolved, steady], specs, [], [])[0].action == \
         "Evidence supports closure for the reported scenario"
+
+
+def drafts_for(record, outcomes, runs, specs, versions):
+    """Drafts the way finalize() writes them, from coverage and outcomes rather than from the action text."""
+    from regression_replay.investigate.finalize import draft_replies
+    record = record | {"experiments": [s.model_dump() for s in specs.values()], "not_executed": {},
+                       "versions": [v.model_dump() for v in versions]}
+    result = {"outcomes": [o.model_dump() for o in outcomes],
+              "recommendations": [r.model_dump() for r in recommendations(record, outcomes, specs, [], [])]}
+    return draft_replies(record, result, [r.model_dump() for r in runs], {"repeats": 1})
 
 
 def test_not_reproduced_draft_does_not_claim_the_symptom_persists():
     record = {"pr": {"number": 9}, "repository": "o/r", "related": [{"number": 1, "state": "open"}], "selected": [1],
               "scenarios": [scenario("i1_s1").model_dump()], "same_configuration": []}
-    o = ScenarioOutcome(scenario_id="i1_s1", experiment_id="a", outcome="NOT_REPRODUCED", reasons=["same"])
-    rec = recommendations(record, [o], {"a": spec(eid="a")}, [], [])[0]
+    a = spec(REL("1.2.0"), REL("1.1.0"), eid="a")
+    runs = [run(v.label, "a", 1, "int") for v in VERSIONS]
+    o = scenario_outcome(a, VERSIONS, runs)
+    assert o.outcome == "NOT_REPRODUCED"
+    rec = recommendations(record, [o], {"a": a}, [], [])[0]
     assert rec.action == "Keep open for further investigation"
-    assert "still measured" not in rec.draft_response and "may not match your case" in rec.draft_response
+    texts, _ = drafts_for(record, [o], runs, {"a": a}, VERSIONS)
+    assert "still" not in texts[1] and "We reproduced" not in texts[1]
+    assert "did not reproduce the reported difference" in texts[1]

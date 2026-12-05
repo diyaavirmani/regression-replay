@@ -1,0 +1,179 @@
+{
+ "label": "REGENERATED. Recomputed from the recorded evidence by benchmarks/v2/regenerate.py with the current evidence-aware rules. The original outcomes.json, drafts/ and report files from the run are unchanged.",
+ "source": "evidence/v2/click-3030/at_merge",
+ "recommendations": [
+  {
+   "issue": 3024,
+   "scenario_ids": [
+    "i3024_s1",
+    "i3024_s5",
+    "i3024_s2",
+    "i3024_s3",
+    "i3024_s4"
+   ],
+   "action": "Run the planned experiments before deciding",
+   "reasons": [
+    "i3024_s1: planned but not executed in this investigation",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3024,
+   "scenario_ids": [
+    "i3024_s2",
+    "i3024_s3",
+    "i3024_s4"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: shares the destination 'transformation' with another option (the template runs one option)",
+    "the configuration uses features the safe template cannot express: flag_value=Mode.FOO is not a literal; type=click.UNPROCESSED (only str, int, float and bool are supported); shares the destination 'mo",
+    "the configuration uses features the safe template cannot express: type=ConfigParamType() (only str, int, float and bool are supported); shares the destination 'config' with another option (the templat"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3025,
+   "scenario_ids": [
+    "i3025_s1"
+   ],
+   "action": "Run the planned experiments before deciding",
+   "reasons": [
+    "i3025_s1: planned but not executed in this investigation",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3028,
+   "scenario_ids": [
+    "i3028_s1"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: type=click.Choice(MyOpt) (only str, int, float and bool are supported); prompt= is not supported by the click_option template",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 2012,
+   "scenario_ids": [
+    "i2012_s4",
+    "i2012_s1",
+    "i2012_s2",
+    "i2012_s3",
+    "i2012_s5",
+    "i2012_s6"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: flag_value=Class1 is not a literal; shares the destination 'config_cls' with another option (the template runs one option); flag_value=Class2 is not a literal",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 2514,
+   "scenario_ids": [
+    "i2514_s1"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: flag_value=click.AUTO is not a literal",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 2610,
+   "scenario_ids": [
+    "i2610_s1"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: type=frozenset (only str, int, float and bool are supported); flag_value=frozenset() is not a literal; default=frozenset(['git']) is not a literal",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 2897,
+   "scenario_ids": [
+    "i2897_s1",
+    "i2897_s2",
+    "i2897_s3",
+    "i2897_s5",
+    "i2897_s4"
+   ],
+   "action": "Run the planned experiments before deciding",
+   "reasons": [
+    "i2897_s1: planned but not executed in this investigation",
+    "i2897_s2: planned but not executed in this investigation",
+    "i2897_s3: planned but not executed in this investigation",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 2897,
+   "scenario_ids": [
+    "i2897_s4"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: envvar= is not supported by the click_option template"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 2894,
+   "scenario_ids": [
+    "i2894_s1"
+   ],
+   "action": "Request additional reproduction information",
+   "reasons": [
+    "no version where the problem occurs is among the investigated versions",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 1992,
+   "scenario_ids": [
+    "i1992_s1"
+   ],
+   "action": "Request additional reproduction information",
+   "reasons": [
+    "no code the safe templates can parse (a call or option declaration)",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": null,
+   "scenario_ids": [
+    "i3024_s1",
+    "i3025_s1"
+   ],
+   "action": "Consider linking related issues",
+   "reasons": [
+    "i3024_s1 and i3025_s1 use the same normalised configuration"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": null,
+   "scenario_ids": [
+    "i3024_s5",
+    "i3025_s1"
+   ],
+   "action": "Consider linking related issues",
+   "reasons": [
+    "i3024_s5 and i3025_s1 use the same normalised configuration"
+   ],
+   "draft_response": ""
+  }
+ ]
+}

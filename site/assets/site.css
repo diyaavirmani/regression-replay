@@ -563,7 +563,7 @@ button.expander[aria-expanded="true"]::before { transform: rotate(45deg); }
 .draft-layout { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; margin-top: 12px; }
 .draft-list { display: flex; flex-direction: column; gap: 6px; }
 .draft-list .chip { justify-content: flex-start; }
-.draft-text { white-space: pre-wrap; background: var(--soft); border: 1px solid var(--line-2); border-radius: 18px; padding: 18px 20px; font-size: .9rem; line-height: 1.6; max-height: 520px; overflow: auto; }
+.draft-text { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); border: 1px solid var(--line-2); border-radius: 18px; padding: 18px 20px; font-size: .9rem; line-height: 1.6; max-height: 520px; overflow: auto; }
 
 /* results bars */
 .bars { display: grid; gap: 10px; margin: 12px 0; }

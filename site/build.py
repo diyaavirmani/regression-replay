@@ -56,6 +56,24 @@ BLOCKED_RUN = "blocked-push-20261204T104424Z-1e1696"
 EXPERIMENTAL_CAPABILITIES = {"structured_extraction", "classification"}
 
 
+
+
+def _load_coverage():
+    """investigate/coverage.py uses only the standard library; it is loaded by path so the build needs no install."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("rr_coverage", ROOT / "src/regression_replay/investigate/coverage.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+COVERAGE = _load_coverage()
+ISSUE_FIELDS = ("number", "title", "url", "recorded_state", "discovered_by", "discovery_label", "relationships", "ranks",
+                "scores", "after_merge", "reproduction_info", "scenarios", "experiments", "counts", "planned", "observed",
+                "valid_evidence", "coverage", "gaps", "controls_changed", "action", "secondary_actions", "reasons", "group",
+                "flags", "reply")
+
+
 # --------------------------------------------------------------------------------------------------------- helpers
 def load(path: Path):
     return json.loads(path.read_text())
@@ -324,6 +342,7 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
                   "digest": x.get("scope_digest")} for x in load(d / "approvals.json")] \
         if (d / "approvals.json").exists() else []
     perspectives = sorted(p.name for p in case.iterdir() if (p / "report.html").exists())
+    coverage, regenerated = v2_coverage(d, base, inv, out, plan)
     return {
         "key": key, "slug": slug, "perspective": perspective, "created_at": inv.get("created_at"),
         "repository": inv["repository"], "repository_url": plan.get("repository_url"),
@@ -337,7 +356,7 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
         "outcomes": outcomes, "contrasts": out.get("contrasts", []), "backport": out.get("backport", []),
         "recommendations": recs, "drafts": drafts, "versions": versions, "runs": out.get("runs"),
         "executed": out.get("executed"), "sie_summary": inv["sie"]["summary"], "sie_calls": calls,
-        "approvals": approvals,
+        "approvals": approvals, "coverage": coverage, "regenerated": regenerated,
         "plan": {k: plan.get(k) for k in ("image", "limits", "repeats", "max_repeats", "time_budget_s",
                                           "max_executions", "test_file_sha256", "operations", "notes")},
         "counts": {"related": len(inv["related"]), "investigated": len(inv["selected"]),
@@ -353,6 +372,33 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
             "github_snapshots": f"evidence/v2/{slug}/github/", "sie_recordings": f"evidence/v2/{slug}/sie/"}.items()
             if v.startswith("https:") or (ROOT / v.rstrip("/")).exists()},
     }
+
+
+def v2_coverage(d: Path, base: str, inv: dict, out: dict, plan: dict) -> tuple[dict, dict]:
+    """The coverage summary and the regenerated drafts for one investigation. The committed regenerated/coverage.json
+    must match a fresh computation from the recorded files, or the build stops: the dashboard never shows stale totals."""
+    regen = d / "regenerated"
+    if not (regen / "coverage.json").exists() or not (regen / "recommendations.json").exists():
+        raise SystemExit(f"{rel(regen)} is missing; run python benchmarks/v2/regenerate.py")
+    stored = load(regen / "coverage.json")
+    recs = load(regen / "recommendations.json")["recommendations"]
+    runs = [load(p) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
+    times = {i["number"]: i["recorded_state"].get("retrieved_at") for i in stored["issues"]}
+    fresh = COVERAGE.summarise(inv, out, recs, runs, plan, times)
+    if fresh["counts"] != stored["counts"] or [i["coverage"] for i in fresh["issues"]] != [i["coverage"] for i in stored["issues"]]:
+        raise SystemExit(f"{rel(regen)} is stale; run python benchmarks/v2/regenerate.py")
+    if fresh["checks"]:
+        raise SystemExit(f"{rel(regen)}: inconsistent coverage: {'; '.join(fresh['checks'])}")
+    drafts = {}
+    for p in sorted((regen / "drafts").glob("issue-*.md")):
+        text = re.sub(r"^(<!--.*?-->\s*)+", "", p.read_text(), flags=re.S)
+        drafts[p.stem.split("-", 1)[1]] = {"text": text.strip(), "path": base + "regenerated/drafts/" + p.name}
+    coverage = {"execution_status": stored["execution_status"], "counts": stored["counts"], "label": stored.get("label"),
+                "issues": [{k: i.get(k) for k in ISSUE_FIELDS} for i in stored["issues"]]}
+    regenerated = {"drafts": drafts, "folder": base + "regenerated/", "summary": base + "regenerated/summary.md",
+                   "coverage": base + "regenerated/coverage.json", "recommendations": base + "regenerated/recommendations.json",
+                   "label": stored.get("label")}
+    return coverage, regenerated
 
 
 # ---------------------------------------------------------------------------------------------- results and safety

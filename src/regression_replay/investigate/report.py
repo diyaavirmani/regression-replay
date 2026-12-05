@@ -9,6 +9,9 @@ import html
 import json
 from pathlib import Path
 
+from ..text import md_code, md_text, safe_url
+from . import coverage
+
 ACTION_TONE = {
     "Evidence supports closure for the reported scenario": "ok",
     "Clarify intended behaviour": "warn",
@@ -61,6 +64,12 @@ def e(x) -> str:
     return html.escape(str(x), quote=True)
 
 
+def link(url, text: str) -> str:
+    """An https link, or the escaped text alone when the URL is not a plain https URL (never javascript: or data:)."""
+    safe = safe_url(url)
+    return f"<a href='{e(safe)}'>{text}</a>" if safe else text
+
+
 def tag(text: str, tone: str) -> str:
     return f'<span class="tag {tone}">{e(text)}</span>'
 
@@ -84,19 +93,28 @@ def render(inv_dir: Path) -> tuple[str, str]:
     h = [f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
          f"<title>Investigation {e(rec['repository'])} #{pr['number']}</title><style>{CSS}</style>{THEME_JS}</head><body><main>"]
     h.append(f"<div class=top><div><div class=sub>Regression Replay V2 investigation</div><h1>{e(title)}</h1>"
-             f"<div class=sub>PR <a href='{e(rec['pr_url'])}'>#{pr['number']}</a> {e(pr['title'])}<br>merged {e(pr['merged_at'])} "
+             f"<div class=sub>PR {link(rec['pr_url'], '#' + e(pr['number']))} {e(pr['title'])}<br>merged {e(pr['merged_at'])} "
              f"as <code>{e((pr['merge_sha'] or '')[:12])}</code> · perspective <b>{e(rec['perspective'])}</b>"
              + (f" (cutoff {e(rec['cutoff'])})" if rec.get("cutoff") else "") + f" · generated {e(rec['created_at'])}</div></div>"
              "<button id=theme type=button>Theme</button></div>")
-    executed = res["executed"]
+    runs = [json.loads(p.read_text()) for p in sorted((inv_dir / "executions").glob("*/run-*/run.json"))]
+    plan = json.loads((inv_dir / "plan.json").read_text()) if (inv_dir / "plan.json").exists() else {}
+    cov = coverage.summarise(rec, res, res["recommendations"], runs, plan)
+    cc = cov["counts"]
+    status = cov["execution_status"]
     h.append("<div class='panel note'>" + (
-        f"Executed by Regression Replay in this investigation: <b>{res['runs']}</b> isolated container runs on "
-        f"<b>{len(rec['versions'])}</b> exact commits (network disabled). Reported values are quoted separately and labelled."
-        if executed else "<b>Not executed yet.</b> This page shows discovery, extraction and the plan awaiting approval; "
+        f"Executed by Regression Replay in this investigation: <b>{cc['container_runs']}</b> isolated container runs on "
+        f"<b>{cc['versions']}</b> exact commits (network disabled). Reported values are quoted separately and labelled."
+        if status == "complete" else
+        f"<b>Partially executed.</b> {cc['valid_container_runs']} of {cc['expected_container_runs']} planned container runs "
+        "produced valid results; outcomes for anything that did not run are marked as not executed, never as a result."
+        if status == "partial" else "<b>Not executed.</b> This page shows discovery, extraction and the plan; "
         "no outcome below is a measurement.") + " Recommendations are advisory; drafts are never posted.</div>")
     h.append("<h2>Executive summary</h2><div class=kpis>")
-    h.append(f"<div class='panel kpi'><b>{len(rec['related'])}</b>related issues found</div>")
-    h.append(f"<div class='panel kpi'><b>{len(rec['selected'])}</b>investigated</div>")
+    h.append(f"<div class='panel kpi'><b>{cc['discovered']}</b>related issues discovered</div>")
+    h.append(f"<div class='panel kpi'><b>{cc['selected']}</b>selected for investigation</div>")
+    h.append(f"<div class='panel kpi'><b>{cc['with_valid_evidence']} of {cc['selected']}</b>selected issues with executed "
+             f"evidence ({cc['complete_coverage']} complete, {cc['partial_coverage']} partial)</div>")
     h.append(f"<div class='panel kpi'><b>{len(rec['scenarios'])}</b>scenarios extracted</div>")
     h.append(f"<div class='panel kpi'><b>{len(rec['experiments'])}</b>experiments</div>")
     sm = sie["summary"]
@@ -108,7 +126,7 @@ def render(inv_dir: Path) -> tuple[str, str]:
         h.append("<p>" + " ".join(tag(f"{k} {v}", OUTCOME_TONE.get(k, "muted")) for k, v in sorted(counts.items())) + "</p>")
     h.append("<div class=scroll><table><tr><th>Issue</th><th>Recommendation</th><th>Why</th></tr>")
     for r in res["recommendations"]:
-        who = f"<a href='https://github.com/{e(rec['repository'])}/issues/{r['issue']}'>#{r['issue']}</a>" if r["issue"] else "all"
+        who = link(f"https://github.com/{rec['repository']}/issues/{r['issue']}", f"#{e(r['issue'])}") if r["issue"] else "all"
         h.append(f"<tr><td>{who}</td><td>{tag(r['action'], ACTION_TONE.get(r['action'], 'muted'))}</td>"
                  f"<td><ul>{''.join(f'<li>{e(x)}</li>' for x in r['reasons'][:4])}</ul></td></tr>")
     h.append("</table></div>")
@@ -119,8 +137,12 @@ def render(inv_dir: Path) -> tuple[str, str]:
     vfix = {v["label"]: v["contains_fix"] for v in rec["versions"]}
     for n in rec["selected"]:
         r = related.get(n, {})
-        h.append(f"<div class=panel><h3><a href='{e(r.get('url', ''))}'>#{n}</a> {e(r.get('title', ''))}</h3>"
-                 f"<div class=sub>{e(r.get('state', ''))} · opened {e(r.get('created_at', '')[:10])} by {e(r.get('author', ''))} · "
+        ic = next((i for i in cov["issues"] if i["number"] == n), None)
+        h.append(f"<div class=panel><h3>{link(r.get('url'), '#' + e(n))} {e(r.get('title', ''))}</h3>"
+                 + (f"<p>{tag('coverage: ' + ic['coverage'], {'complete': 'ok', 'partial': 'warn'}.get(ic['coverage'], 'muted'))}"
+                    f" {ic['counts']['valid_experiments']} of {ic['counts']['planned_experiments']} planned experiments with valid "
+                    f"evidence; {len(ic['scenarios']['not_executed'])} scenario(s) not executable</p>" if ic else "")
+                 + f"<div class=sub>recorded status {e(r.get('state', ''))} · opened {e(r.get('created_at', '')[:10])} by {e(r.get('author', ''))} · "
                  f"reproduction information: {e(r.get('reproduction_info', ''))}"
                  + (" · reported after the merge" if r.get("after_merge") else "") + "</div>"
                  f"<p>{e(r.get('reported_symptom', ''))}</p><div class=sub>Why related: {e('; '.join(r.get('relationships', [])))}</div>")
@@ -248,16 +270,21 @@ def _discovery_html(rec: dict) -> str:
 
 
 def _markdown(rec: dict, res: dict) -> str:
+    """Untrusted text (titles, reasons, model output) is escaped so it renders as text, never as links or HTML."""
     pr = rec["pr"]
-    lines = [f"# Can we close this issue? {rec['repository']} #{pr['number']}", "", f"PR: {rec['pr_url']} ({pr['title']})",
-             f"Perspective: {rec['perspective']}. Executed: {'yes, ' + str(res['runs']) + ' runs' if res['executed'] else 'no'}.", "",
-             "## Recommendations", ""]
+    url = safe_url(rec["pr_url"])
+    lines = [f"# Can we close this issue? {md_text(rec['repository'])} #{pr['number']}", "",
+             f"PR: {url or md_code(rec['pr_url'])} ({md_text(pr['title'])})",
+             f"Perspective: {md_text(rec['perspective'])}. Executed: "
+             f"{'yes, ' + str(res['runs']) + ' runs' if res['executed'] else 'no'}.", "", "## Recommendations", ""]
     for r in res["recommendations"]:
-        lines.append(f"- {'#' + str(r['issue']) if r['issue'] else 'all'}: **{r['action']}**. " + "; ".join(r["reasons"][:3]))
+        lines.append(f"- {'#' + str(r['issue']) if r['issue'] else 'all'}: **{md_text(r['action'])}**. "
+                     + "; ".join(md_text(x, 300) for x in r["reasons"][:3]))
     lines += ["", "## Outcomes", ""]
     for o in res["outcomes"]:
-        lines.append(f"- {o['scenario_id']} `{o['experiment_id']}`: {o['outcome']}. " + "; ".join(o["reasons"][:2]))
-    lines += ["", "## SIE", "", json.dumps(rec["sie"]["summary"])]
+        lines.append(f"- {md_text(o['scenario_id'])} {md_code(o['experiment_id'])}: {md_text(o['outcome'])}. "
+                     + "; ".join(md_text(x, 300) for x in o["reasons"][:2]))
+    lines += ["", "## SIE", "", md_code(json.dumps(rec["sie"]["summary"]))]
     return "\n".join(lines) + "\n"
 
 

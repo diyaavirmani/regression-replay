@@ -1,0 +1,170 @@
+{
+ "checks": [],
+ "counts": {
+  "behaviour_changed": 0,
+  "clarification": 0,
+  "closure_supported": 0,
+  "complete_coverage": 0,
+  "container_runs": 0,
+  "discovered": 1,
+  "expected_container_runs": 0,
+  "experiments": 0,
+  "experiments_observed": 0,
+  "explicitly_linked": 1,
+  "found_through_sie": 0,
+  "further_investigation": 1,
+  "infrastructure_runs": 0,
+  "not_executed": 1,
+  "partial_coverage": 0,
+  "planned_not_run": 0,
+  "recorded_closed": 1,
+  "repeats": 1,
+  "review_recommended": 1,
+  "scenarios": 4,
+  "scenarios_not_executed": 4,
+  "selected": 1,
+  "valid_container_runs": 0,
+  "versions": 4,
+  "with_observations": 0,
+  "with_planned_experiments": 0,
+  "with_valid_evidence": 0,
+  "without_executable_scenarios": 1
+ },
+ "execution_status": "not_executed",
+ "issues": [
+  {
+   "action": "Add a regression test for an uncovered scenario",
+   "after_merge": false,
+   "controls_changed": [],
+   "counts": {
+    "complete_experiments": 0,
+    "observations": 0,
+    "observed_experiments": 0,
+    "planned_experiments": 0,
+    "planned_observations": 0,
+    "valid_experiments": 0,
+    "valid_observations": 0
+   },
+   "coverage": "none",
+   "discovered_by": [
+    "explicit"
+   ],
+   "discovery_label": "Explicitly linked",
+   "experiments": [],
+   "flags": {
+    "already_closed": true,
+    "behaviour_changed": false,
+    "clarification": false,
+    "closure_supported": false,
+    "explicitly_linked": true,
+    "found_through_sie": false,
+    "further_investigation": true,
+    "missing_execution": true,
+    "partial_coverage": false,
+    "review_recommended": true
+   },
+   "gaps": [
+    {
+     "category": "unsupported_project",
+     "origin": "report",
+     "reason": "no safe template for this project (the templates run Python code); see matched existing tests",
+     "scenario_id": "i216_s1"
+    },
+    {
+     "category": "unsupported_project",
+     "origin": "report",
+     "reason": "no safe template for this project (the templates run Python code); see matched existing tests",
+     "scenario_id": "i216_s2"
+    },
+    {
+     "category": "unsupported_project",
+     "origin": "report",
+     "reason": "no safe template for this project (the templates run Python code); see matched existing tests",
+     "scenario_id": "i216_s3"
+    },
+    {
+     "category": "unsupported_project",
+     "origin": "report",
+     "reason": "no safe template for this project (the templates run Python code); see matched existing tests",
+     "scenario_id": "i216_s4"
+    }
+   ],
+   "group": "further_investigation",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 216,
+   "observed": false,
+   "outcomes": {
+    "i216_s1": "NOT_EXECUTED",
+    "i216_s2": "NOT_EXECUTED",
+    "i216_s3": "NOT_EXECUTED",
+    "i216_s4": "NOT_EXECUTED"
+   },
+   "planned": false,
+   "ranks": {
+    "bm25": 1,
+    "dense": 1,
+    "rerank": 1
+   },
+   "reasons": [
+    "no safe template for this project (the templates run Python code); see matched existing tests",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": "2026-11-18T07:30:57Z",
+    "retrieved_at": "2026-12-05T16:39:40+00:00",
+    "state": "closed"
+   },
+   "rejected_observations": [],
+   "relationships": [
+    "PR description (closing keyword)",
+    "commit message (closing keyword)"
+   ],
+   "reply": {
+    "kind": "unsupported_configuration",
+    "labels": [
+     "Unsupported configuration",
+     "Already closed in the recorded snapshot"
+    ],
+    "modifiers": [
+     "already_closed"
+    ],
+    "path": "regenerated/drafts/issue-216.md"
+   },
+   "reproduction_info": "insufficient",
+   "scenarios": {
+    "from_comments": [],
+    "from_report": [
+     "i216_s1",
+     "i216_s2",
+     "i216_s3",
+     "i216_s4"
+    ],
+    "not_executed": [
+     "i216_s1",
+     "i216_s2",
+     "i216_s3",
+     "i216_s4"
+    ],
+    "tested": [],
+    "total": 4
+   },
+   "scores": {
+    "bm25": 86.0113,
+    "dense": 0.8908,
+    "rerank": 0.9997
+   },
+   "secondary_actions": [],
+   "title": "Load stores {\"$date\": null} as a plain object and drops a null next to an $oid wrapper without an error",
+   "url": "https://github.com/kestra-io/plugin-mongodb/issues/216",
+   "valid_evidence": false
+  }
+ ],
+ "label": "REGENERATED. Recomputed from the recorded evidence by benchmarks/v2/regenerate.py with the current evidence-aware rules. The original outcomes.json, drafts/ and report files from the run are unchanged.",
+ "perspective": "after_merge",
+ "pr": 231,
+ "repository": "kestra-io/plugin-mongodb",
+ "source": "evidence/v2/kestra-231/after_merge"
+}
