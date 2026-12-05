@@ -109,8 +109,22 @@ def gather(gh: GitHub, pr: PullRecord, cutoff: str | None, window_days: int, sea
     return d
 
 
+class SieRequiredError(RuntimeError):
+    """SIE was enabled for this investigation but a decision stage got no answer, and no fallback was allowed."""
+
+
+def _require(sie: SieService, call, stage: str) -> None:
+    if call is not None:  # the service may have marked the call invalid after returning it
+        call = next((c for c in sie.calls if c.call_id == call.call_id), call)
+    if sie.enabled() and not sie.allow_fallback and (call is None or call.status != "ok"):
+        why = f"{call.status}: {call.error}" if call is not None else "no call was made"
+        raise SieRequiredError(f"SIE {stage} gave no answer ({why}). Nothing was switched to BM25. Run `rr sie-warmup` "
+                               "and retry, or pass --allow-sie-fallback to continue with a labelled BM25 fallback.")
+
+
 def rank(d: Discovery, pr: PullRecord, sie: SieService) -> None:
-    """Score every candidate with BM25, and with SIE when enabled (dense recall, then rerank)."""
+    """Score every candidate with BM25, and with SIE when enabled (dense recall, then rerank). With SIE enabled, a
+    failed recall or rerank stops the investigation unless ``sie.allow_fallback`` is set."""
     query = pr_query_text(pr)
     docs = {str(c["number"]): issue_text(c) for c in d.candidates}
     if not docs:
@@ -125,10 +139,13 @@ def rank(d: Discovery, pr: PullRecord, sie: SieService) -> None:
     vectors, enc_call = sie.encode("discovery.recall", [("pr", query)], is_query=True,
                                    purpose="embed the PR for similarity recall",
                                    instruction="Represent this pull request to find issue reports it may resolve")
+    _require(sie, enc_call, "discovery.recall")
     doc_vectors, doc_call = (None, None)
     if vectors or sie.mode == "plan":
         doc_vectors, doc_call = sie.encode("discovery.recall", list(docs.items()), is_query=False,
                                            purpose=f"embed {len(docs)} candidate issues")
+    if vectors:
+        _require(sie, doc_call, "discovery.recall")
     if vectors and doc_vectors:
         sims = sorted(((cid, cosine(vectors["pr"], v)) for cid, v in doc_vectors.items()), key=lambda kv: -kv[1])
         for i, (cid, s) in enumerate(sims):
@@ -145,6 +162,7 @@ def rank(d: Discovery, pr: PullRecord, sie: SieService) -> None:
         d.notes.append("SIE dense recall unavailable; the shortlist uses BM25")
     items = [(cid, docs[cid]) for cid in sorted(shortlist, key=int)]
     scores, call = sie.score("discovery.rerank", query, items, INSTRUCTION, purpose=f"rerank {len(items)} shortlisted issues")
+    _require(sie, call, "discovery.rerank")
     if scores:
         d.strategy = "sie"
         ordered = sorted(scores.items(), key=lambda kv: -kv[1])

@@ -1,4 +1,4 @@
-"""Command line interface: ``rr doctor | prepare | discover | plan | approval | approve | run | report | demo-blocked``."""
+"""Command line interface: ``rr doctor | sie-warmup | prepare | discover | plan | approval | approve | run | report | demo-blocked``."""
 from __future__ import annotations
 
 import argparse
@@ -14,7 +14,11 @@ from . import __version__
 from .agent import Agent, Run, load_claim, now
 from .policy import Approval, Policy, scope_digest
 from .profile import load_profile
-from .ranking import DEFAULT_MODEL, SieClient
+from .ranking import DEFAULT_MODEL, SieClient, add_client_arguments, client_from_args
+
+
+def _stderr(message: str) -> None:
+    print(message, file=sys.stderr, flush=True)
 
 
 def _runs_dir(value: str | None) -> Path:
@@ -71,7 +75,64 @@ def cmd_prepare(args) -> int:
 
 
 def _agent(args) -> Agent:
-    return Agent(Path(args.repo), Path(args.profile), _runs_dir(args.runs_dir), model=args.model)
+    return Agent(Path(args.repo), Path(args.profile), _runs_dir(getattr(args, "runs_dir", None)), model=args.model,
+                 sie_client=client_from_args(args, log=_stderr))
+
+
+WARMUP_QUERY = "warm-up request from Regression Replay"
+
+
+def cmd_sie_warmup(args) -> int:
+    """Wake one SIE model with the smallest real request it accepts, and report loading, ready or unavailable.
+
+    Without --spend nothing is sent. With --spend exactly one logical score request is made (retried only while SIE
+    answers 429/503 with Retry-After), and its cost goes to a warm-up ledger kept apart from evaluation costs."""
+    from datetime import datetime, timezone
+    from .ranking import RankingError, SieUnavailable, validate_scores
+    client = client_from_args(args, log=lambda m: print(f"[{datetime.now(timezone.utc):%H:%M:%S}] {m}", flush=True))
+    print(f"model        {args.model}")
+    print(f"request      POST /v1/score/{args.model} with 1 query and 1 item ({len(WARMUP_QUERY)} characters each)")
+    print(f"limits       {client.timeout_s:.0f} s per attempt, retry 429/503 with Retry-After for up to "
+          f"{client.max_wait_s:.0f} s, at most {client.max_rps:g} request(s) per second")
+    print(f"ledger       {args.ledger} (warm-up costs only; evaluation costs are recorded elsewhere)")
+    if not args.spend:
+        print("\nDry run: nothing was sent. Add --spend to send this one request; it spends SIE credits.")
+        return 0
+    if not client.available():
+        print("SIE_API_KEY is not set in this shell; nothing was sent.")
+        return 2
+    started = datetime.now(timezone.utc)
+    t0 = __import__("time").monotonic()
+    row = {"at": started.isoformat(timespec="seconds"), "purpose": "warm-up", "model": args.model}
+    try:
+        payload, headers = client.score(args.model, WARMUP_QUERY, [("warmup", WARMUP_QUERY)], None)
+        validate_scores(payload, ["warmup"])
+    except SieUnavailable as exc:
+        row.update(status="unavailable", reason=exc.reason, error=str(exc)[:200])
+        print(f"\nunavailable  {exc}")
+        code = 3
+    except RankingError as exc:
+        row.update(status="error", error=str(exc)[:200])
+        print(f"\nerror        {exc}")
+        code = 3
+    else:
+        usage = payload.get("usage") if isinstance(payload.get("usage"), dict) else {}
+        lower = {k.lower(): v for k, v in headers.items()}
+        credits = usage.get("credits_charged_decimal") or usage.get("credits_charged") or lower.get("x-sie-credits-debited")
+        rid = lower.get("x-sie-request-id") or lower.get("x-trace-id")
+        row.update(status="ready", credits=float(credits) if credits is not None else None, request_id=rid,
+                   input_tokens=usage.get("input_tokens"))
+        print(f"\nready        {args.model} answered; credits {row['credits']}; request {rid}")
+        code = 0
+    row.update(attempts=len(client.attempts), waited_s=round(client.waited_s, 1),
+               elapsed_s=round(__import__("time").monotonic() - t0, 1),
+               retried=[{k: a[k] for k in ("status", "code", "retry_after")} for a in client.attempts if a["status"] != 200])
+    print(f"attempts     {row['attempts']} ({row['waited_s']} s waiting; {row['elapsed_s']} s in total)")
+    ledger = Path(args.ledger)
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    with ledger.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row) + "\n")
+    return code
 
 
 def cmd_discover(args) -> int:
@@ -122,13 +183,36 @@ def print_approval(run: Run, attempt_number: int | None = None) -> str:
     return sd
 
 
+def print_rankings(run: Run, top: int = 5) -> None:
+    """What each ranker returned for this run: model, whether the request was live, latency, credits and the top
+    tests. Raw scores are not probabilities and are only comparable within one ranking."""
+    path = run.dir / "rankings.json"
+    rankings = json.loads(path.read_text()) if path.exists() else []
+    errors = next((e.get("errors") for e in reversed(run.events()) if e.get("state") == "CANDIDATES_RANKED"), {}) or {}
+    for r in rankings:
+        usage = r.get("usage") or {}
+        client = usage.get("client") or {}
+        if r["strategy"] == "sie":
+            print(f"\nSIE ranking    {r['model']} (live request {r.get('request_id') or 'id not reported'})")
+            print(f"               {r['candidate_count']} tests scored in {r['latency_ms'] / 1000:.1f} s; credits "
+                  f"{usage.get('credits_charged', 'not reported')}; input tokens {usage.get('input_tokens', 'not reported')}"
+                  + (f"; {client['attempts']} attempt(s), {client['waited_s']:.0f} s waiting" if client else ""))
+        else:
+            print(f"\n{r['strategy']:<14} {r['model']} ({r['candidate_count']} tests, local, no credits)")
+        for e in r["entries"][:top]:
+            print(f"   {e['rank'] + 1}. {e['score']:>10.4f}  {e['candidate_id'].split('::')[-1][-90:]}")
+    for name, why in errors.items():
+        print(f"\n{name:<14} UNAVAILABLE: {why}")
+
+
 def cmd_plan(args) -> int:
     agent = _agent(args)
     claim = load_claim(Path(args.claim))
     run = agent.plan(claim, args.baseline, args.candidate, strategy=args.strategy, start_with=args.start_with,
                      case=args.case)
     print(f"run: {run.dir}")
-    print(f"state: {run.state()}")
+    print_rankings(run)
+    print(f"\nstate: {run.state()}")
     if run.state() == "AWAITING_APPROVAL":
         print_approval(run)
         print("\nApprove with: rr approve", run.dir, "--by \"<your name>\"")
@@ -279,8 +363,15 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--profile", required=True)
         p.add_argument("--runs-dir")
         p.add_argument("--model", default=DEFAULT_MODEL)
+        add_client_arguments(p)
 
     sub.add_parser("doctor").set_defaults(func=cmd_doctor)
+    p = sub.add_parser("sie-warmup", help="wake an SIE model before a run (dry run unless --spend)")
+    p.add_argument("--model", default=DEFAULT_MODEL)
+    p.add_argument("--spend", action="store_true", help="send the request (spends SIE credits)")
+    p.add_argument("--ledger", default="runs/sie-warmup.ledger.jsonl")
+    add_client_arguments(p)
+    p.set_defaults(func=cmd_sie_warmup)
     p = sub.add_parser("prepare")
     p.add_argument("--repo", required=True)
     p.add_argument("--profile", required=True)
@@ -320,6 +411,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--profile", required=True)
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--report", action="store_true")
+    add_client_arguments(p)
     p.set_defaults(func=cmd_run)
     p = sub.add_parser("report")
     p.add_argument("run")

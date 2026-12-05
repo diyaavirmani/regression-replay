@@ -36,10 +36,12 @@ CASES = {
 }
 
 
-def run_arm(case: str, mode: str, perspective: str, out: Path, offline: bool = True) -> dict:
+def run_arm(case: str, mode: str, perspective: str, out: Path, offline: bool = True, experimental: bool = True) -> dict:
+    """``experimental=True`` also replays the GLiNER2 extraction and GLiNER2.5-Decide stance calls, as the live runs
+    made them; the default investigation now leaves them out (see the ablation below)."""
     c = CASES[case]
     ev = ROOT / "evidence" / "v2" / case
-    sie = SieService(mode, ev / "sie")
+    sie = SieService(mode, ev / "sie", experimental=experimental, allow_fallback=mode != "recorded")
     v1 = sorted(ROOT.glob("evidence/kestra-231-*")) if case == "kestra-231" else []
     return investigate(c["url"], (ROOT / c["repo"]).resolve(), out, perspective=perspective, release_tags=c["versions"],
                        max_issues=8, sie=sie, offline=offline, snapshots=ev / "github",
@@ -153,6 +155,18 @@ def main() -> int:
                     row["replay_reproduces_live"] = {"selected": rec["selected"] == live["selected"],
                                                      "experiments": [e["id"] for e in rec["experiments"]] == [e["id"] for e in live["experiments"]],
                                                      "missing_recordings": rec["sie"]["summary"]["by_status"].get("missing_recording", 0)}
+        # Ablation: the same recorded run without the experimental extraction and stance stages.
+        full = run_arm(case, "recorded", "after_merge", tmp / case / "ablation" / "with", experimental=True)
+        core = run_arm(case, "recorded", "after_merge", tmp / case / "ablation" / "without", experimental=False)
+        row["experimental_stages_ablation"] = {
+            "calls_with": len([c for c in full["sie"]["calls"] if c["stage"] in ("extraction.fields", "classification.stance")]),
+            "calls_without": len([c for c in core["sie"]["calls"] if c["stage"] in ("extraction.fields", "classification.stance")]),
+            "same_selection": full["selected"] == core["selected"],
+            "same_experiments": [e["fingerprint"] if "fingerprint" in e else e["id"] for e in full["experiments"]]
+            == [e["fingerprint"] if "fingerprint" in e else e["id"] for e in core["experiments"]],
+            "same_plan_digest": (full.get("plan") or {}).get("scope_digest") == (core.get("plan") or {}).get("scope_digest"),
+            "estimated_credits_saved": round(sum(c["estimated_credits"] for c in full["sie"]["calls"]
+                                                 if c["stage"] in ("extraction.fields", "classification.stance")), 1)}
         row["executed_outcomes"] = outcome_metrics(ROOT / "evidence" / "v2" / case / "after_merge", label)
         results["cases"][case] = row
     recs = [json.loads(p.read_text()) for p in sorted((ROOT / "evidence" / "v2").glob("*/sie/*.json"))]

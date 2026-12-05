@@ -70,6 +70,8 @@ class SieCall(Strict):
     purpose: str = ""
     influence: str = ""
     error: str = ""
+    attempts: int = 0          # HTTP attempts for this call (cold-start and rate-limit retries included)
+    waited_s: float = 0.0      # time spent waiting on Retry-After and the request-rate limit
 
 
 class SieBudget(Strict):
@@ -96,8 +98,15 @@ def _estimate_tokens(chars: int) -> int:
 
 class SieService:
     def __init__(self, mode: Mode, store: Path | None, client: SieClient | None = None, policy=None,
-                 budget: SieBudget | None = None, clock=time.perf_counter, ledger: Path | None = None):
+                 budget: SieBudget | None = None, clock=time.perf_counter, ledger: Path | None = None,
+                 allow_fallback: bool = False, experimental: bool = False):
         self.mode = mode
+        # When SIE is enabled (live or recorded) and a decision stage gets no answer, the investigation stops with an
+        # explicit error unless the operator allowed the labelled BM25 fallback.
+        self.allow_fallback = allow_fallback
+        # GLiNER2 field extraction and GLiNER2.5-Decide stance are opt-in: measured on the three cases, neither
+        # changed a decision (see README "Superlinked SIE Integration").
+        self.experimental = experimental
         self.store = store
         self.client = client
         self.policy = policy
@@ -173,10 +182,15 @@ class SieService:
                 fh.write(json.dumps({"at": _now(), "stage": stage, "model": model, "chars": chars,
                                      "estimated_credits": credits, "request_digest": rdigest[:24]}) + "\n")
         start = self._clock()
+
+        def tries() -> dict:
+            return {"attempts": len(getattr(self.client, "attempts", []) or []) or 1,
+                    "waited_s": round(float(getattr(self.client, "waited_s", 0.0) or 0.0), 3)}
         try:
             payload, headers = self.client.post(endpoint, body if body else None, method="POST" if body else "GET")
         except RankingError as exc:
-            return finish(None, status="error", error=str(exc)[:200], latency_ms=round((self._clock() - start) * 1000, 1))
+            return finish(None, status="error", error=str(exc)[:200], latency_ms=round((self._clock() - start) * 1000, 1),
+                          **tries())
         latency = round((self._clock() - start) * 1000, 1)
         usage = payload.get("usage") if isinstance(payload, dict) and isinstance(payload.get("usage"), dict) else {}
         lower = {k.lower(): v for k, v in headers.items()}
@@ -194,7 +208,7 @@ class SieService:
                                        "latency_ms": latency, "headers": safe_headers, "response": payload}, indent=1))
         return finish(payload, mode="live", status="ok", latency_ms=latency, request_id=request_id, input_tokens=tokens,
                       credits=float(credits_charged) if credits_charged is not None else None, recorded_at=recorded_at,
-                      recording=rec.name if rec else None)
+                      recording=rec.name if rec else None, **tries())
 
     def _update(self, call: SieCall | None, **update) -> None:
         if call is None:
