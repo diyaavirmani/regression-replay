@@ -1,4 +1,4 @@
-"""The public demo site is built only from committed evidence, links stay inside the project subpath, and every
+"""The public dashboard is built only from committed evidence, links stay inside the project subpath, and every
 figure it shows can be traced to the source files."""
 import importlib.util
 import json

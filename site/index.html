@@ -7,141 +7,173 @@
 <meta name="description" content="An interactive walkthrough of recorded Regression Replay runs: an agent that checks which issue reports a merged fix actually resolves, with execution evidence.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script defer src="assets/data.js"></script>
 <script defer src="assets/app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Regression Replay, back to top">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.6 2.6L16.5 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Regression Replay
+<div class="app">
+  <aside class="rail" aria-label="Sections">
+    <a class="rail-logo" href="#overview" aria-label="Regression Replay overview" title="Regression Replay">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M21.5 11.2A7.5 7.5 0 1 0 23.4 17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21.9 7.6v4.2h-4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 16.4l2.3 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <nav class="site-nav" aria-label="Sections">
-      <ul>
-        <li><a href="#investigations">Investigations</a></li>
-        <li><a href="#sie">SIE activity</a></li>
-        <li><a href="#results">Results</a></li>
-        <li><a href="#safety">Safety</a></li>
-        <li><a href="#run">Run it yourself</a></li>
-      </ul>
+    <nav class="rail-nav" aria-label="Sections, icons">
+      <a href="#overview" data-nav="overview" title="Overview" aria-label="Overview"><span data-icon="grid"></span></a>
+      <a href="#investigations" data-nav="investigations" title="Investigations" aria-label="Investigations"><span data-icon="flask"></span></a>
+      <a href="#sie" data-nav="sie" title="SIE activity" aria-label="SIE activity"><span data-icon="sparkle"></span></a>
+      <a href="#results" data-nav="results" title="Results" aria-label="Results"><span data-icon="chart"></span></a>
+      <a href="#safety" data-nav="safety" title="Safety" aria-label="Safety"><span data-icon="shield"></span></a>
+      <a href="#run" data-nav="run" title="Run it yourself" aria-label="Run it yourself"><span data-icon="terminal"></span></a>
+      <a href="#all-runs" data-nav="all-runs" title="Every recorded run" aria-label="Every recorded run"><span data-icon="list"></span></a>
     </nav>
-    <div class="header-actions">
-      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch colour theme">Theme</button>
-      <a class="icon-btn" href="https://github.com/diyaavirmani/regression-replay">GitHub</a>
-    </div>
-  </div>
-</header>
+    <a class="rail-foot" href="https://github.com/diyaavirmani/regression-replay" title="Source on GitHub" aria-label="Source on GitHub"><span data-icon="github"></span></a>
+  </aside>
 
-<main id="main">
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap">
-      <span class="eyebrow">Interactive walkthrough of recorded runs</span>
-      <h1 id="hero-title">The fix merged. Which issues can you close?</h1>
-      <p class="lede">A pull request fixes a bug, but the issue tracker still holds reports that look related. Some are
-        fixed, some only look similar, and some describe behaviour the pull request itself changed. Regression Replay is
-        an agent that checks each report against the code. It finds the related reports, turns each one into a small
-        experiment, runs it on the exact versions people used, and tells the maintainer what the evidence supports.</p>
-      <div class="cta">
-        <a class="btn primary" href="#investigations" data-open-case="click">Explore a real investigation</a>
-        <a class="btn" href="https://github.com/diyaavirmani/regression-replay">View GitHub</a>
-        <a class="btn" href="#run">Run it yourself</a>
+  <div class="main-col">
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="Regression Replay overview">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M21.5 11.2A7.5 7.5 0 1 0 23.4 17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21.9 7.6v4.2h-4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 16.4l2.3 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Regression Replay</span>
+      </a>
+      <nav class="pills" aria-label="Sections">
+        <a href="#overview" data-nav="overview"><span data-icon="grid"></span>Overview</a>
+        <a href="#investigations" data-nav="investigations"><span data-icon="flask"></span>Investigations</a>
+        <a href="#sie" data-nav="sie"><span data-icon="sparkle"></span>SIE activity</a>
+        <a href="#results" data-nav="results"><span data-icon="chart"></span>Results</a>
+        <a href="#safety" data-nav="safety"><span data-icon="shield"></span>Safety</a>
+        <a href="#run" data-nav="run"><span data-icon="terminal"></span>Run it yourself</a>
+      </nav>
+      <div class="top-right">
+        <a class="model-stack" href="#sie" id="model-stack" aria-label="The Superlinked SIE models used"></a>
+        <a class="pill-btn" href="https://github.com/diyaavirmani/regression-replay"><span data-icon="github"></span><span class="lbl">GitHub</span></a>
+        <button class="round-btn" type="button" id="theme-toggle" aria-label="Switch colour theme"><span data-icon="moon"></span></button>
       </div>
-      <ol class="steps" aria-label="How an investigation works">
-        <li><b>Read the merged PR</b><span>Diff, linked issues, comments and release tags, through read-only GitHub calls.</span></li>
-        <li><b>Find related reports</b><span>Direct links plus Superlinked SIE embeddings and a reranker, so reports in other words still surface.</span></li>
-        <li><b>Replay on exact commits</b><span>A person approves the plan. Each version runs in a fresh, network-less container.</span></li>
-        <li><b>Recommend per issue</b><span>Close, ask a question, keep open or review a change, with a draft reply kept on disk.</span></li>
-      </ol>
-      <p class="notice"><strong>Recorded, not live.</strong> Everything on this site is playback of runs saved in the
-        repository. Nothing runs here, nothing calls SIE and nothing is posted to GitHub. Investigating a new
-        repository is a local command-line operation: see <a href="#run">Run it yourself</a>.</p>
-      <div class="kpis" id="hero-kpis" aria-label="Headline numbers from the recorded runs"></div>
-    </div>
-  </section>
+    </header>
 
-  <section class="block" id="investigations" aria-labelledby="inv-title">
-    <div class="wrap">
-      <h2 id="inv-title">Investigations</h2>
-      <p class="section-intro">Three recorded runs on real upstream projects. Pick one, then switch between the summary,
-        the SIE activity, the execution evidence and the raw files. <b>Play walkthrough</b> steps through the recorded run
-        one decision at a time.</p>
-      <div class="cases" role="tablist" aria-label="Featured investigations" id="case-tabs"></div>
-      <div id="case-panel" class="panel" role="tabpanel" tabindex="-1" aria-live="polite"></div>
-    </div>
-  </section>
+    <main id="main" tabindex="-1">
+      <section class="page" id="overview" data-page="overview" aria-labelledby="hero-title">
+        <div class="bento bento-hero">
+          <div class="card hero-card">
+            <div class="hero-top">
+              <span class="eyebrow"><i class="dot" aria-hidden="true"></i>Interactive walkthrough of recorded runs</span>
+              <span class="hero-brand">Regression Replay</span>
+            </div>
+            <h1 id="hero-title">The fix merged. Which issues can you close?</h1>
+            <p class="lede">A pull request fixes a bug, but the tracker still holds reports that look related. Some are fixed,
+              some only look similar, and some describe behaviour the pull request itself changed. Regression Replay is an
+              agent that finds those reports, turns each one into a small experiment, runs it on the exact versions people
+              used, and tells the maintainer what the evidence supports.</p>
+            <div class="cta">
+              <a class="btn primary" href="#investigations/click/summary">Explore a real investigation<span data-icon="arrow"></span></a>
+              <a class="btn" href="https://github.com/diyaavirmani/regression-replay"><span data-icon="github"></span>View GitHub</a>
+              <a class="btn" href="#run"><span data-icon="terminal"></span>Run it yourself</a>
+            </div>
+            <div class="stat-row" id="hero-kpis" aria-label="Headline numbers from the recorded runs"></div>
+          </div>
+          <div class="card orb-card">
+            <div class="orb" aria-hidden="true"><i></i></div>
+            <h2 class="orb-title">Recorded, not live.</h2>
+            <p class="orb-text">Everything on this site is playback of runs saved in the repository. Nothing runs here,
+              nothing calls SIE and nothing is posted to GitHub.</p>
+            <div class="chip-row" id="orb-chips" aria-label="Play a recorded walkthrough"></div>
+            <div class="orb-cmd" id="orb-cmd"></div>
+          </div>
+        </div>
+        <div class="card planner-card" id="overview-planner"></div>
+        <div class="bento bento-3">
+          <div class="card list-card" id="overview-recs"></div>
+          <div class="card" id="overview-cases"></div>
+          <div class="card" id="overview-steps"></div>
+        </div>
+      </section>
 
-  <section class="block" id="sie" aria-labelledby="sie-title">
-    <div class="wrap">
-      <h2 id="sie-title">SIE activity</h2>
-      <p class="section-intro">Superlinked SIE does the language work: finding related reports and ranking tests. The
-        agent never treats a model score as proof. Every recommendation and verdict comes from running code.
-        The figures below are copied from the saved request records.</p>
-      <div id="sie-models"></div>
-      <div id="sie-ablation"></div>
-      <div id="sie-spend"></div>
-      <div id="sie-explorer"></div>
-    </div>
-  </section>
+      <section class="page" id="investigations" data-page="investigations" aria-labelledby="inv-title">
+        <div class="page-head">
+          <h2 id="inv-title" class="page-title">Investigations</h2>
+          <p class="page-sub">Three recorded runs on real upstream projects. Pick one, then switch between the summary, the
+            SIE activity, the execution evidence and the raw files. <b>Play walkthrough</b> steps through the recorded run
+            one decision at a time.</p>
+        </div>
+        <div class="cases" role="tablist" aria-label="Featured investigations" id="case-tabs"></div>
+        <div id="case-panel" class="card case-card" role="tabpanel" tabindex="-1" aria-live="polite"></div>
+      </section>
 
-  <section class="block" id="results" aria-labelledby="results-title">
-    <div class="wrap">
-      <h2 id="results-title">Results</h2>
-      <p class="section-intro">Two separate evaluations, never combined. V1 asks whether a fix's regression test
-        catches the reported bug. V2 asks which related issues a merged PR resolves. Every number is generated from
-        the committed results files; the samples are small, so they are reported as counts, not rates.</p>
-      <div id="results-v1"></div>
-      <div id="results-v2"></div>
-      <div id="results-limits"></div>
-    </div>
-  </section>
+      <section class="page" id="sie" data-page="sie" aria-labelledby="sie-title">
+        <div class="page-head">
+          <h2 id="sie-title" class="page-title">SIE activity</h2>
+          <p class="page-sub">Superlinked SIE does the language work: finding related reports and ranking tests. The agent
+            never treats a model score as proof; every recommendation and verdict comes from running code. The figures
+            below are copied from the saved request records.</p>
+        </div>
+        <div class="model-grid" id="sie-models"></div>
+        <div class="bento bento-2">
+          <div class="card" id="sie-ablation-card"></div>
+          <div class="card" id="sie-spend"></div>
+        </div>
+        <div class="card" id="sie-explorer"></div>
+      </section>
 
-  <section class="block" id="safety" aria-labelledby="safety-title">
-    <div class="wrap">
-      <h2 id="safety-title">Safety</h2>
-      <p class="section-intro">The agent reads, plans and runs experiments. It does not change anyone's repository.</p>
-      <div id="safety-body"></div>
-    </div>
-  </section>
+      <section class="page" id="results" data-page="results" aria-labelledby="results-title">
+        <div class="page-head">
+          <h2 id="results-title" class="page-title">Results</h2>
+          <p class="page-sub">Two separate evaluations, never combined. V1 asks whether a fix's regression test catches the
+            reported bug. V2 asks which related issues a merged PR resolves. Every number is generated from the committed
+            results files; the samples are small, so they are reported as counts, not rates.</p>
+        </div>
+        <div class="bento results-grid">
+          <div class="card" id="results-v1"></div>
+          <div class="card" id="results-v2"></div>
+        </div>
+        <div class="card" id="results-limits"></div>
+      </section>
 
-  <section class="block" id="run" aria-labelledby="run-title">
-    <div class="wrap">
-      <h2 id="run-title">Run it yourself</h2>
-      <p class="section-intro">This site only replays saved evidence. To investigate a pull request yourself, use the
-        command-line tool on your own machine. The first three steps need no API key and spend no credits.</p>
-      <div id="run-body"></div>
-    </div>
-  </section>
+      <section class="page" id="safety" data-page="safety" aria-labelledby="safety-title">
+        <div class="page-head">
+          <h2 id="safety-title" class="page-title">Safety</h2>
+          <p class="page-sub">The agent reads, plans and runs experiments. It does not change anyone's repository.</p>
+        </div>
+        <div id="safety-body"></div>
+      </section>
 
-  <section class="block" id="all-runs" aria-labelledby="runs-title">
-    <div class="wrap">
-      <h2 id="runs-title">Every recorded run</h2>
-      <p class="section-intro">Each run with the time it was recorded and the repository commit that first added its
-        evidence. Folders open as plain file listings, so raw logs and JUnit XML are one click away.</p>
-      <div id="runs-table"></div>
-    </div>
-  </section>
-</main>
+      <section class="page" id="run" data-page="run" aria-labelledby="run-title">
+        <div class="page-head">
+          <h2 id="run-title" class="page-title">Run it yourself</h2>
+          <p class="page-sub">This site only replays saved evidence. To investigate a pull request yourself, use the
+            command-line tool on your own machine. The first three steps need no API key and spend no credits.</p>
+        </div>
+        <div id="run-body"></div>
+      </section>
 
-<footer>
-  <div class="wrap">
-    <p>Built from commit <a href="{{BUILD_TREE_URL}}"><code>{{BUILD_COMMIT}}</code></a> of
-      <a href="https://github.com/diyaavirmani/regression-replay">diyaavirmani/regression-replay</a>.
-      Released under the <a href="https://github.com/diyaavirmani/regression-replay/blob/main/LICENSE">MIT License</a>.</p>
-    <p>The upstream fixes, tests and excerpts in the evidence belong to their authors:
-      <a href="https://github.com/pallets/click">Pallets Click</a> (BSD-3-Clause),
-      <a href="https://github.com/python-humanize/humanize">Python Humanize</a> (MIT) and
-      <a href="https://github.com/kestra-io/plugin-mongodb">Kestra MongoDB</a> (Apache-2.0).
-      Models served by <a href="https://superlinked.com/">Superlinked SIE</a>.</p>
-    <p>Built for Superlinked × Geek Room Infer-a-Thon 2026 · Track 2, Agentic Engineering.
-      Superlinked has permission to republish this project as an example.</p>
+      <section class="page" id="all-runs" data-page="all-runs" aria-labelledby="runs-title">
+        <div class="page-head">
+          <h2 id="runs-title" class="page-title">Every recorded run</h2>
+          <p class="page-sub">Each run with the time it was recorded and the repository commit that first added its
+            evidence. Folders open as plain file listings, so raw logs and JUnit XML are one click away.</p>
+        </div>
+        <div class="card" id="runs-table"></div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <p>Built from commit <a href="{{BUILD_TREE_URL}}"><code>{{BUILD_COMMIT}}</code></a> of
+        <a href="https://github.com/diyaavirmani/regression-replay">diyaavirmani/regression-replay</a>.
+        Released under the <a href="https://github.com/diyaavirmani/regression-replay/blob/main/LICENSE">MIT License</a>.</p>
+      <p>The upstream fixes, tests and excerpts in the evidence belong to their authors:
+        <a href="https://github.com/pallets/click">Pallets Click</a> (BSD-3-Clause),
+        <a href="https://github.com/python-humanize/humanize">Python Humanize</a> (MIT) and
+        <a href="https://github.com/kestra-io/plugin-mongodb">Kestra MongoDB</a> (Apache-2.0).
+        Models served by <a href="https://superlinked.com/">Superlinked SIE</a>. Typeface:
+        <a href="assets/fonts/OFL.txt">Plus Jakarta Sans</a> (SIL Open Font License 1.1).</p>
+      <p>Built for Superlinked × Geek Room Infer-a-Thon 2026 · Track 2, Agentic Engineering.
+        Superlinked has permission to republish this project as an example.</p>
+    </footer>
   </div>
-</footer>
-
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
 <noscript>
-  <div class="panel wrap">This walkthrough needs JavaScript to switch between views. Every recorded report also works
+  <div class="card noscript">This walkthrough needs JavaScript to switch between views. Every recorded report also works
     without it: open the <a href="evidence/index.html">evidence overview</a>.</div>
 </noscript>
 </body>

@@ -7,7 +7,7 @@ Proof: The test replay verified all 4 real fixes tried. When run on 4 control at
 
 **The fix merged. Which issues can you close?**
 
-**Demo:** [diyaavirmani.github.io/regression-replay](https://diyaavirmani.github.io/regression-replay/) is an interactive walkthrough of recorded runs.
+**Dashboard:** [diyaavirmani.github.io/regression-replay](https://diyaavirmani.github.io/regression-replay/) is an interactive walkthrough of recorded runs.
 It shows the saved evidence in your browser, so there is nothing to install, no login and no API key. The site is built from the committed evidence by [`site/build.py`](site/build.py).
 
 Give Regression Replay a merged pull request. It finds related GitHub issues, replays the examples it can run

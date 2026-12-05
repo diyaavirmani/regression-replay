@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the public demo site: an interactive walkthrough of recorded Regression Replay runs.
+"""Build the public dashboard: an interactive walkthrough of recorded Regression Replay runs.
 
 Standard library only. The build reads committed evidence and results files and copies an explicit set of public
 files into the output directory. It never calls SIE, GitHub or Docker, and nothing on the site runs an investigation.
@@ -34,7 +34,8 @@ REPO_URL = f"https://github.com/{REPO}"
 PUBLISH_DIRS = ["evidence", "docs/img", "benchmarks/results"]
 PUBLISH_FILES = ["benchmarks/v2/results.json", "benchmarks/v2/labels.json", "benchmarks/labels.json",
                  "benchmarks/runs.json", "LICENSE"]
-SITE_ASSETS = ["index.html", "assets/site.css", "assets/app.js", "assets/favicon.svg"]
+SITE_ASSETS = ["index.html", "assets/site.css", "assets/app.js", "assets/favicon.svg",
+               "assets/fonts/PlusJakartaSans-latin.woff2", "assets/fonts/OFL.txt"]
 # Hidden directories that recorded runs legitimately contain (pytest JUnit output); any other dot-path fails the check.
 ALLOWED_DOT_NAMES = {".rr-out"}
 FORBIDDEN_PARTS = {"private", "runs", ".git", ".github", ".venv", "node_modules", "__pycache__", ".pytest_cache"}
@@ -498,7 +499,7 @@ def build_data(info: dict) -> dict:
     v2res = load(ROOT / "benchmarks/v2/results.json")
     ledger = [json.loads(x) for x in (ROOT / "evidence/v2/sie-budget.ledger.jsonl").read_text().splitlines() if x]
     return {
-        "schema": "regression-replay/demo-site/1",
+        "schema": "regression-replay/dashboard/1",
         "build": {"commit": info["commit"], "short": info["short"], "tree_url": info["tree_url"],
                   "repo_url": REPO_URL, "shallow_history": info["shallow"]},
         "models": models(),
@@ -590,7 +591,7 @@ def write_listings(out: Path, commit: str | None) -> int:
         depth = len(d.relative_to(out).parts)
         up = "../" * depth
         parts = d.relative_to(out).parts
-        crumbs = [f'<a href="{up}index.html">Demo site</a>']
+        crumbs = [f'<a href="{up}index.html">Dashboard</a>']
         for i, part in enumerate(parts):
             href = "../" * (len(parts) - i - 1)
             crumbs.append(html.escape(part) if i == len(parts) - 1 else f'<a href="{href or "./"}">{html.escape(part)}</a>')
