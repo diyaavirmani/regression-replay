@@ -32,14 +32,25 @@ jobs:
           echo "files: $(find _site -type f | wc -l)"
           du -sh _site
           find _site -maxdepth 1 | sort
+      # Recorded pytest runs keep their JUnit XML and results in .rr-out folders. actions/upload-pages-artifact@v4
+      # leaves out every dot-path, so this makes the same archive it does without that exclusion. build.py --check
+      # rejects any other dot-path, so nothing else hidden can reach the site. Pull requests build and check it too.
+      - name: Archive the site, keeping the recorded .rr-out folders
+        run: |
+          tar --dereference --hard-dereference --directory _site -cf "$RUNNER_TEMP/artifact.tar" .
+          junit=$(tar -tf "$RUNNER_TEMP/artifact.tar" | grep -c '/\.rr-out/.*\.xml$' || true)
+          echo "archive: $(tar -tf "$RUNNER_TEMP/artifact.tar" | grep -vc '/$') files, $junit JUnit XML under .rr-out"
+          test "$junit" -gt 0
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-      - uses: actions/upload-pages-artifact@v4
+      - name: Upload the Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
         with:
-          path: _site
-          # recorded pytest runs keep their JUnit XML in .rr-out folders; build.py --check rejects any other dot-path
-          include-hidden-files: true
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
