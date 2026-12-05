@@ -106,7 +106,9 @@ def generate(scenarios: list[Scenario], labels: set[str], package: str | None) -
             if ex.get("role") == "control":
                 add(ExperimentSpec(id=_eid(sc.id), scenario_id=sc.id, template="python_call", params=params,
                                    expected=_literal_expectation(call.get("expected")), role="control",
-                                   rationale="an unchanged row of the project's own test table"), sc.id)
+                                   rationale=("an unchanged row of the project's own test table"
+                                              if sc.extraction.get("origin") == "test" else
+                                              "a call from the same report that did not show the problem")), sc.id)
                 continue
             expected = None if disputed else (_literal_expectation(call.get("expected")) or _rel(good))
             symptom = _literal_expectation(call.get("observed")) if call.get("observed") else _rel(bad)

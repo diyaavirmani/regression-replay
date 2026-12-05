@@ -39,6 +39,15 @@ mode (live, recorded, plan, off) and what the result changed.
 Considered and not used: `Qwen/Qwen3Guard-Gen-4B` for screening untrusted text. No model output is executed or
 acted on as an instruction (untrusted text is only parsed), so a guard model would not change any decision.
 
+**Status.** All four models are implemented and were measured with live calls (88 requests, listed in the ledger).
+None is waiting for live evaluation and none is experimental. To reproduce without spending credits, the command
+in the V2 section replays the sanitized recordings in `evidence/v2/<case>/sie/` (only SIE's `x-*` timing and
+credit headers are kept). For Click it rebuilds the approved plan with the same scope digest. `python
+benchmarks/v2/evaluate.py` reruns the with-SIE and without-SIE comparison. A live run needs `SIE_API_KEY` in the
+environment, `--sie live` and a budget approved with `rr sie-approve --budget <file>`. Without SIE (`--sie off`, or
+any SIE failure) discovery falls back to BM25 and extraction to the deterministic rules, and each fallback is
+labelled.
+
 **How SIE changed V2 decisions** (measured; the with-SIE and without-SIE reruns replay the recorded live responses,
 see [`benchmarks/v2/results.json`](benchmarks/v2/results.json)):
 
@@ -72,8 +81,9 @@ that is never posted. Details: [docs/v2.md](docs/v2.md).
 
 ```
 rr investigate https://github.com/pallets/click/pull/3030 --repo ../workspaces/click \
-   --profile profiles/pallets-click/profile.toml --out evidence/v2/click-3030/after_merge \
-   --versions 8.2.1,8.2.2,8.3.0,8.3.1 --sie recorded --snapshots evidence/v2/click-3030/github --offline
+   --profile profiles/pallets-click/profile.toml --out /tmp/rr-click-3030 \
+   --versions 8.2.1,8.2.2,8.3.0,8.3.1 --sie recorded --sie-store evidence/v2/click-3030/sie \
+   --snapshots evidence/v2/click-3030/github --offline
 ```
 
 ### V2 results (development cases, not holdouts; kept separate from the V1 numbers below)
@@ -82,7 +92,8 @@ The labels in [`benchmarks/v2/labels.json`](benchmarks/v2/labels.json) were froz
 live SIE call or execution. The same three cases were also used to develop the extraction and selection rules,
 so these are development scores. Dashboards: [Click](evidence/v2/click-3030/after_merge/report.html) ·
 [Humanize](evidence/v2/humanize-479/after_merge/report.html) ·
-[Kestra](evidence/v2/kestra-231/after_merge/report.html).
+[Kestra](evidence/v2/kestra-231/after_merge/report.html) (screenshots:
+[Click](docs/img/v2-click-3030.png), [Humanize](docs/img/v2-humanize-479.png), [Kestra](docs/img/v2-kestra-231.png)).
 
 | Case | Execution (approved plan, network none, 2 repeats) | Labelled issue actions matched | Notes |
 | --- | --- | --- | --- |

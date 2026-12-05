@@ -5,7 +5,7 @@ Perspective: at_merge. Executed: no.
 
 ## Recommendations
 
-- #216: **Request additional reproduction information**. no safe template for this project (the templates run Python code); see matched existing tests; no safe template for this project (the templates run Python code); see matched existing tests; no safe template for this project (the templates run Python code); see matched existing tests
+- #216: **Request additional reproduction information**. no safe template for this project (the templates run Python code); see matched existing tests; the issue is already closed; this finding suggests revisiting that decision or its explanation
 
 ## Outcomes
 

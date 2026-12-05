@@ -141,6 +141,7 @@ def recommendations(record: dict, outcomes: list[ScenarioOutcome], specs: dict[s
         if changed:
             reasons.append("a control from this report changed behaviour at the PR (see the separate recommendation)")
         draft = _draft(number, action, report_side, pr, record, dup, changed)
+        reasons = list(dict.fromkeys(reasons))
         recs.append(Recommendation(issue=number, scenario_ids=ids, action=action, reasons=reasons[:6], draft_response=draft))
         if changed:
             recs.append(Recommendation(issue=number, scenario_ids=[o.scenario_id for o in changed],
@@ -150,7 +151,7 @@ def recommendations(record: dict, outcomes: list[ScenarioOutcome], specs: dict[s
         if uncovered and action != "Add a regression test for an uncovered scenario":
             recs.append(Recommendation(issue=number, scenario_ids=[o.scenario_id for o in uncovered],
                                        action="Add a regression test for an uncovered scenario",
-                                       reasons=[o.reasons[0][:200] for o in uncovered][:4]))
+                                       reasons=list(dict.fromkeys(o.reasons[0][:200] for o in uncovered))[:4]))
     for a, b in record.get("same_configuration", []):
         recs.append(Recommendation(issue=None, scenario_ids=[a, b], action="Consider linking related issues",
                                    reasons=[f"{a} and {b} use the same normalised configuration"]))

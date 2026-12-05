@@ -2716,8 +2716,6 @@
    "action": "Request additional reproduction information",
    "reasons": [
     "the experiment was not executed",
-    "the experiment was not executed",
-    "the experiment was not executed",
     "the issue is already closed; this finding suggests revisiting that decision or its explanation"
    ],
    "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of pallets/click (each version below is an exact commit; the runs were isolated and offline).\n- `i2897_s1`: \n- `i2897_s2`: \n- `i2897_s3`: \n\nWe could not build a runnable scenario from the report. Could you share a minimal example and the exact versions where it fails and where it worked?"

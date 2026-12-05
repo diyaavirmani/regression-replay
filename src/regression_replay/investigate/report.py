@@ -99,7 +99,11 @@ def render(inv_dir: Path) -> tuple[str, str]:
     h.append(f"<div class='panel kpi'><b>{len(rec['selected'])}</b>investigated</div>")
     h.append(f"<div class='panel kpi'><b>{len(rec['scenarios'])}</b>scenarios extracted</div>")
     h.append(f"<div class='panel kpi'><b>{len(rec['experiments'])}</b>experiments</div>")
-    h.append(f"<div class='panel kpi'><b>{sie['summary']['calls']}</b>SIE calls ({e(sie['summary']['mode'])})</div></div>")
+    sm = sie["summary"]
+    failed = sm.get("by_status", {}).get("error", 0)
+    h.append(f"<div class='panel kpi'><b>{sm['calls']}</b>SIE calls ({sm.get('live_requests', 0)} live, "
+             f"{sm.get('recorded_reused', 0)} replayed from recordings"
+             + (f", {failed} failed and fell back" if failed else "") + f"; mode {e(sm['mode'])})</div></div>")
     if counts:
         h.append("<p>" + " ".join(tag(f"{k} {v}", OUTCOME_TONE.get(k, "muted")) for k, v in sorted(counts.items())) + "</p>")
     h.append("<div class=scroll><table><tr><th>Issue</th><th>Recommendation</th><th>Why</th></tr>")

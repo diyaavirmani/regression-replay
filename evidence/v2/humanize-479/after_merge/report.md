@@ -5,7 +5,7 @@ Perspective: after_merge. Executed: yes, 10 runs.
 
 ## Recommendations
 
-- #524: **Clarify intended behaviour**. the expected behaviour is not defined or is disputed in the sources; observed 4.15.0: raised OverflowError: cannot convert float infinity to integer; 4.16.0: raised OverflowError: cannot convert float infinity to integer; pre-fix: raised OverflowError: cannot convert float infinity to integer; fix: raised OverflowError: cannot convert float infinity to integer; 4.17.0: raised OverflowError: cannot convert float infinity to integer; the expected behaviour is not defined or is disputed in the sources
+- #524: **Clarify intended behaviour**. the expected behaviour is not defined or is disputed in the sources; observed 4.15.0: raised OverflowError: cannot convert float infinity to integer; 4.16.0: raised OverflowError: cannot convert float infinity to integer; pre-fix: raised OverflowError: cannot convert float infinity to integer; fix: raised OverflowError: cannot convert float infinity to integer; 4.17.0: raised OverflowError: cannot convert float infinity to integer
 - all: **Review whether a release backport is required**. 4.15.0: 3 scenario(s) reproduced, 0 showed the expected behaviour; Release support status unknown; 4.16.0: 3 scenario(s) reproduced, 0 showed the expected behaviour; Release support status unknown
 
 ## Outcomes
