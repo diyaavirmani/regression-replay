@@ -41,10 +41,10 @@ SIE helps the agent find reports and choose what to test. The agent checks the a
 
 | Model on Superlinked SIE | What it does | Where it runs |
 | --- | --- | --- |
+| `Qwen/Qwen3-Reranker-4B` | **Core model.** Ranks existing regression tests against the reported problem, and related issues against the PR. | [Test ranking](src/regression_replay/ranking.py) · [Issue ranking](src/regression_replay/investigate/discovery.py) · `/v1/score` |
 | `Qwen/Qwen3-Embedding-4B` | Compares the PR with candidate issues and shortlists up to 15 by meaning. | [Issue discovery](src/regression_replay/investigate/discovery.py) · `/v1/encode` |
-| `Qwen/Qwen3-Reranker-4B` | Ranks related issues and existing regression tests against the reported problem. | [Issue ranking](src/regression_replay/investigate/discovery.py) · [Test ranking](src/regression_replay/ranking.py) · `/v1/score` |
-| `fastino/gliner2-large-v1` | Suggests the trigger, component, symptoms, expected result and versions. The agent keeps only text it can trace to the report. | [Field extraction](src/regression_replay/investigate/workflow.py) · `/v1/extract` |
-| `fastino/GLiNER2.5-Decide` | Checks whether a maintainer disputes the expected result. A dispute can add a question. | [Comment classification](src/regression_replay/investigate/workflow.py) · `/v1/extract` |
+| `fastino/gliner2-large-v1` | Suggests the trigger, component, symptoms, expected result and versions. The agent keeps only text it can trace to the report. **Off by default**; `--sie-experimental` turns it on. | [Field extraction](src/regression_replay/investigate/workflow.py) · `/v1/extract` |
+| `fastino/GLiNER2.5-Decide` | Checks whether a maintainer disputes the expected result. A dispute can add a question. **Off by default**; `--sie-experimental` turns it on. | [Comment classification](src/regression_replay/investigate/workflow.py) · `/v1/extract` |
 
 **Where SIE helped.** On Click, both searches found all four labelled issues. SIE also surfaced four unlinked
 reports that the keyword search missed, including #3085. The first experiment left out the option entirely and
@@ -53,6 +53,57 @@ missed the symptom. A second check passed `--name` without a value and caught th
 **Where it missed.** On Humanize, SIE filtered out an unrelated report but also missed [#534](https://github.com/python-humanize/humanize/issues/534).
 On the five original test-ranking queries, SIE and BM25 picked the same first test every time.
 [See the full comparison](#results).
+
+**Why two models are off by default.** We replayed all three investigations from the recordings with and without
+GLiNER2 extraction and GLiNER2.5-Decide classification. Both versions chose the same issues, planned the same
+experiments and produced the same plan digests. Without them the agent makes 35 fewer calls, about 185 estimated
+credits ([`experimental_stages_ablation`](benchmarks/v2/results.json)). The published runs used both models. We
+considered `Qwen/Qwen3Guard-Gen-4B` and left it out, because the agent never executes model output or follows it as
+an instruction.
+
+### How the reranker picks a test
+
+- **Input.** One `POST /v1/score/Qwen/Qwen3-Reranker-4B` request per bug report. The query is the public report
+  only: title, symptom, expected result, trigger and component (`Claim.query_text()`). It never names a test. The
+  items are every test discovered for the changed code (123 for Kestra #231, 94 for #208), each described by its
+  name, parameters, symbols, setup and assertions (`Candidate.rank_text()`).
+- **Output.** One relevance score per test, matched back by ID. If a test is missing, repeated or scored with a
+  non-finite number, the agent rejects the whole ranking (`validate_scores`).
+- **Decision.** The top test becomes the first attempt in the plan a person approves. If it passes on both commits,
+  the agent proposes the next untried test. The score never decides the verdict. The verdict comes from running the
+  test twice on each commit.
+- **Why a reranker.** A report and a test describe the same behaviour in different words. Issue #216 says `Load`
+  stores `{"$date": null}` as a plain object. The fix's test is called
+  `shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull`. A cross-encoder reads the report and each test
+  together. BM25 only counts shared words, and an embedding model encodes each text on its own. The pool is small
+  and fixed, so one request scores every test with no index to build. The five benchmark rankings scored 65 to 123
+  tests each in 1.4 to 2.2 s, for 63 to 153 credits.
+- **What it measured.** SIE and BM25 chose the same first test on all 5 frozen queries, so these cases show no
+  selection advantage for SIE. Choosing a test and judging it are measured separately. On #231 both rankers chose a
+  sibling test that a red-to-green check accepts, and Regression Replay returned `UNVERIFIED`.
+- **Code.** [`ranking.py`](src/regression_replay/ranking.py) (`sie()`, `SieClient.score`, `validate_scores`),
+  called from `Agent.plan` in [`agent.py`](src/regression_replay/agent.py).
+
+### Cold starts, rate limits and failures
+
+The [SIE client](src/regression_replay/ranking.py) follows the SIE [retry](https://superlinked.com/docs/cloud/retries)
+and [rate-limit](https://superlinked.com/docs/cloud/rate-limits/) guidance. Its [tests](tests/test_sie_reliability.py)
+use fake transports and a local fake server, so they send nothing to SIE.
+
+- **Warm-up.** `rr sie-warmup` shows the one request it would send. `rr sie-warmup --spend` sends it, waits through a
+  cold start (usually about 5 minutes, up to 15) and prints `ready` or `unavailable`. Warm-up costs go to
+  `runs/sie-warmup.ledger.jsonl`, never into the evaluation.
+- **Timeouts.** Each attempt waits up to 150 s (`--sie-timeout`, minimum 150). A timed-out attempt fails and is not
+  retried.
+- **Retries.** Only a 429 or 503 with `Retry-After` is retried, such as `PROVISIONING`, `MODEL_LOADING`,
+  `KEY_STATE_UNAVAILABLE` or a rate limit. The client waits for that many seconds (5 if the value is not a whole
+  number) and starts no new attempt after 900 s (`--sie-max-wait`). `502 MODEL_LOAD_FAILED` is never retried.
+- **Rate.** At most 4 requests per second (`--sie-rps` cannot go higher), or the server's `X-SIE-RateLimit-RPS` if
+  that is lower. One request runs at a time.
+- **States.** The terminal shows `provisioning`, `loading`, `key_pending`, `rate_limited`, `ready` or
+  `unavailable`. V2 reports record each call's attempts and waiting time.
+- **Explicit failure.** In V1, a failed SIE ranking ends the run `UNVERIFIED` and never switches to BM25. V2
+  discovery stops with an error unless you pass `--allow-sie-fallback`, which uses a labelled BM25 fallback.
 
 ## How it works
 
@@ -191,20 +242,22 @@ Open `runs/click-3030/report.html` to inspect your results. See the [investigati
 
 | Mode | Behaviour |
 | --- | --- |
-| `--sie recorded` | Reuse saved responses and flag missing recordings. |
+| `--sie recorded` | Reuse saved responses. Stop if a discovery recording is missing. |
 | `--sie off` | Use BM25 keyword ranking and rule-based extraction. |
 | `--sie plan` | Estimate requests and cost without sending them. |
 | `--sie live` | Send approved requests and label any reused responses. New requests can spend credits. |
 
-For a live investigation, keep `SIE_API_KEY` in your environment. Review the [example budget](evidence/v2/sie-budget.json)
+For a live investigation, keep `SIE_API_KEY` in your environment and run `rr sie-warmup --spend` first, because a
+cold model can take 5 to 15 minutes to load. Review the [example budget](evidence/v2/sie-budget.json)
 and create your own copy under `runs/` with your chosen limits. Approve it with
 `rr sie-approve --budget runs/budget.json --by "Your Name" --channel terminal`.
 In the example above, choose a fresh output directory and replace `--sie recorded --sie-store evidence/v2/click-3030/sie`
 with `--sie live --sie-budget runs/budget.json`. The `--offline` flag controls GitHub snapshots only.
 A fresh output directory keeps new SIE recordings separate from the published evidence.
 
-The [SIE client](src/regression_replay/investigate/sie.py) logs each call and any fallback. V2 can fall back to BM25 and rule-based extraction.
-In V1, a failed primary SIE ranking stops the run with `UNVERIFIED`. [V1 request format and costs](docs/sie-integration.md)
+The [SIE client](src/regression_replay/investigate/sie.py) logs each call. If an SIE discovery call fails, V2 stops unless you pass `--allow-sie-fallback`, which uses labelled BM25 ranking.
+Add `--sie-experimental` to run GLiNER2 extraction and GLiNER2.5-Decide classification.
+In V1, a failed primary SIE ranking stops the run with `UNVERIFIED`. [V1 request format and costs](docs/sie-integration.md) · [Live SIE demo on Kestra #231](docs/demo.md)
 
 </details>
 
@@ -281,7 +334,7 @@ The [offline comparison](benchmarks/v2/results.json) reuses the responses and se
 - **Click outcomes.** After the first run, three rules were added. Flag a change in a control at merge time, require preserved controls for closure, and exclude unreproduced or disputed cases from backport counts. The labelled recommendations stayed the same. The four additional SIE reports were #3085, #3084, #3069 and #3071.
 - **Humanize.** SIE omitted target #534 and excluded unrelated #423. In [the superseded run](evidence/v2/humanize-479/after_merge-run1/report.md), a test generator wrote the wrong experiment identifier for #524. The corrected plan was approved and run again.
 - **Kestra.** SIE matched 0 of 2 labelled input records to the right PR tests, compared with 2 of 2 for BM25. Matching is advisory. One failed extraction has no recording.
-- **Extraction and classification.** Four of 21 live extraction calls failed and fell back to rules. Successful calls added no new fields in the current cases. The 47 live classifications added no clarification question to the current investigations. An earlier Click recording crossed the dispute threshold, but its replaced investigation no longer identifies the comment.
+- **Extraction and classification.** Four of 21 live extraction calls failed and fell back to rules. Successful calls added no new fields in the current cases. The 47 live classifications added no clarification question to the current investigations. An earlier Click recording crossed the dispute threshold, but its replaced investigation no longer identifies the comment. Both models are now off by default.
 - **Backports.** Click 8.2.2 and Humanize 4.15.0 and 4.16.0 reproduced the relevant scenarios. Release support policy was unknown, so the agent left backport decisions to maintainers.
 
 To reproduce both search strategies, keep full clones with tags under `../workspaces/`. If you already cloned Click and Humanize above, only the MongoDB plugin clone remains.

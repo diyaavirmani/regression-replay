@@ -177,8 +177,10 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
     selected = select_issues(related, since, max_issues)
     sel_docs = {n: issue_docs[n] for n in selected if n in issue_docs}
     sel_scen = [s for n in selected for s in by_issue.get(n, [])]
-    sie_fields = _sie_fields(sie, sel_docs, sel_scen) if sie.enabled() or sie.mode == "plan" else []
-    sie_stance = _sie_stances(sie, sel_docs, sel_scen) if sie.enabled() or sie.mode == "plan" else []
+    # Experimental, opt-in (--sie-experimental): measured on the three cases, neither stage changed a decision.
+    experimental = (sie.enabled() or sie.mode == "plan") and sie.experimental
+    sie_fields = _sie_fields(sie, sel_docs, sel_scen) if experimental else []
+    sie_stance = _sie_stances(sie, sel_docs, sel_scen) if experimental else []
     # PR-derived scenarios (the PR's own new test rows) when the PR changed tests
     pr_scen: list[Scenario] = []
     if pr.merge_sha and profile is not None:

@@ -24,12 +24,44 @@ The `sie` strategy reranks the discovered test pool with a reranker hosted on th
 ## Response handling
 
 `validate_scores` accepts the response only when every candidate ID comes back exactly once with a finite numeric score.
-Unknown IDs, duplicates, omissions, booleans, NaN or infinity raise `RankingError`. HTTP errors, timeouts and non-JSON bodies
-also raise `RankingError`. The error message includes the `X-SIE-Error-Code` header, never the key. A failed SIE ranking is
-recorded in `rankings.json` and in the audit log, and if `sie` is the primary strategy the run stops as `UNVERIFIED`. It never
-falls back to BM25 silently.
+Unknown IDs, duplicates, omissions, booleans, NaN or infinity raise `RankingError`. Non-retryable HTTP errors, timeouts
+and non-JSON bodies also raise `RankingError` (`SieUnavailable` when the model cannot load, the wait limit passes or the
+attempt times out). The error message includes the `X-SIE-Error-Code` value, never the key. A failed SIE ranking is
+recorded in `rankings.json` and in the audit log, and if `sie` is the primary strategy the run stops as `UNVERIFIED`. It
+never falls back to BM25.
 
-The recorded data are the latency, the returned `usage`, any `x-…` timing headers and the trace ID when the server sends one.
+The recorded data are the latency, the returned `usage`, any `x-…` timing headers, the request ID (`X-SIE-Request-Id`)
+and the client's attempts and waiting time (`usage.client`).
+
+## Cold starts, retries and rate limits
+
+Following the SIE [retries](https://superlinked.com/docs/cloud/retries) and
+[rate-limit](https://superlinked.com/docs/cloud/rate-limits/) documentation:
+
+| Situation | What `SieClient` does |
+| --- | --- |
+| `503 PROVISIONING` or `503 MODEL_LOADING` with `Retry-After` | shows `provisioning` / `loading`, waits exactly `Retry-After` seconds (5 if it is not an integer), sends the identical request again |
+| `429 RATE_LIMIT` with `Retry-After` | shows `rate_limited`, waits, retries |
+| `503 KEY_STATE_UNAVAILABLE` with `Retry-After` | shows `key_pending`, waits, retries |
+| a retry would start after the wait limit (`--sie-max-wait`, default 900 s) | `unavailable`, raises `SieUnavailable` |
+| `502 MODEL_LOAD_FAILED` | `unavailable`, never retried |
+| 429/503 without `Retry-After`, other 4xx/5xx | not retried, raises `RankingError` |
+| no response within `--sie-timeout` (default and minimum 150 s) | `unavailable`, not retried |
+| any response with `X-SIE-RateLimit-RPS` below 4 | later requests start no faster than that rate |
+
+Requests start at most 4 per second (`--sie-rps`, which cannot be set higher) and one at a time. The options exist on
+`rr plan`, `rr discover`, `rr run`, `rr sie-warmup` and `rr investigate`.
+
+## Warm-up
+
+```sh
+rr sie-warmup                 # dry run: shows the one request it would send; sends nothing
+rr sie-warmup --spend         # sends it: POST /v1/score/Qwen/Qwen3-Reranker-4B with 1 query and 1 item
+```
+
+`--spend` prints each state as it happens and ends with `ready` (latency, credits, request ID) or `unavailable` (the
+reason), with exit code 0 or 3. Each warm-up appends one row to `runs/sie-warmup.ledger.jsonl` (`purpose: warm-up`,
+attempts, waiting time, credits). Evaluation totals never read that file, so warm-up costs stay separate.
 
 ## Key handling
 
@@ -68,7 +100,8 @@ the response's `usage` and timing headers into each `Ranking`, so every plan rec
   and `tests/unit/test_verifier_baseline.py` checks that the copies are identical.
 - The development session also made one `GET /v1/models` call and two 1-credit warm-up score calls. They are not in
   any repository file, so they are not in these totals.
-- Credits are reported as SIE returned them. They are not converted to money, because no verified price is recorded here.
+- Credits are reported as SIE returned them. The V2 README converts them with the SIE FAQ figure (one credit is
+  $0.00001); this page leaves them as credits.
 
 ## In reports
 

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from ..models import digest
 from ..policy import Approval, AuditLog, Policy
+from ..ranking import add_client_arguments
 
 
 def _now() -> str:
@@ -24,31 +25,39 @@ def _confirm(args, sd: str) -> bool:
 
 
 def _sie_service(args, out: Path):
-    from ..ranking import SieClient
+    from ..ranking import client_from_args
     from .sie import SieBudget, SieService
     store = Path(args.sie_store) if args.sie_store else out / "sie"
+    flags = {"allow_fallback": getattr(args, "allow_sie_fallback", False),
+             "experimental": getattr(args, "sie_experimental", False)}
     if args.sie != "live":
-        return SieService(args.sie, store)
+        return SieService(args.sie, store, **flags)
     if not args.sie_budget:
         raise ValueError("--sie live needs --sie-budget <budget.json> with a recorded approval (rr sie-approve)")
     budget = SieBudget.model_validate_json(Path(args.sie_budget).read_text())
     approval_file = Path(args.sie_budget).with_suffix(".approval.json")
     approvals = [Approval.model_validate(a) for a in json.loads(approval_file.read_text())] if approval_file.exists() else []
     policy = Policy(AuditLog(out / "audit.jsonl", out.name), approvals)
-    return SieService("live", store, SieClient(), policy, budget, ledger=Path(args.sie_budget).with_suffix(".ledger.jsonl"))
+    return SieService("live", store, client_from_args(args), policy, budget,
+                      ledger=Path(args.sie_budget).with_suffix(".ledger.jsonl"), **flags)
 
 
 def cmd_investigate(args) -> int:
     from ..profile import load_profile
     from .workflow import investigate
     out = Path(args.out)
+    from .discovery import SieRequiredError
     profile = load_profile(Path(args.profile)) if args.profile else None
     sie = _sie_service(args, out)
-    rec = investigate(args.url, Path(args.repo), out, perspective=args.perspective, cutoff=args.cutoff,
-                      release_tags=[t for t in (args.versions or "").split(",") if t], max_issues=args.max_issues,
-                      sie=sie, offline=args.offline, snapshots=Path(args.snapshots) if args.snapshots else None, profile=profile,
-                      repeats=args.repeats, max_repeats=args.max_repeats, time_budget_s=args.time_budget,
-                      v1_runs=[Path(x) for x in (args.v1_runs or [])])
+    try:
+        rec = investigate(args.url, Path(args.repo), out, perspective=args.perspective, cutoff=args.cutoff,
+                          release_tags=[t for t in (args.versions or "").split(",") if t], max_issues=args.max_issues,
+                          sie=sie, offline=args.offline, snapshots=Path(args.snapshots) if args.snapshots else None,
+                          profile=profile, repeats=args.repeats, max_repeats=args.max_repeats,
+                          time_budget_s=args.time_budget, v1_runs=[Path(x) for x in (args.v1_runs or [])])
+    except SieRequiredError as exc:
+        print(f"Stopped: {exc}")
+        return 3
     from .report import write
     page = write(out)
     print(f"related issues: {len(rec['related'])}; investigated: {rec['selected']}")
@@ -146,6 +155,11 @@ def register(sub) -> None:
     p.add_argument("--sie", choices=["live", "recorded", "plan", "off"], default="recorded")
     p.add_argument("--sie-store", help="directory of SIE recordings (default <out>/sie)")
     p.add_argument("--sie-budget", help="approved budget JSON (needed for --sie live)")
+    p.add_argument("--allow-sie-fallback", action="store_true",
+                   help="continue with a labelled BM25 fallback if SIE discovery gives no answer (default: stop)")
+    p.add_argument("--sie-experimental", action="store_true",
+                   help="also run GLiNER2 field extraction and GLiNER2.5-Decide stance (measured: changed no decision)")
+    add_client_arguments(p)
     p.add_argument("--snapshots", help="GitHub snapshot directory (default <out>/github)")
     p.add_argument("--offline", action="store_true", help="read GitHub snapshots only")
     p.add_argument("--repeats", type=int, default=2)
