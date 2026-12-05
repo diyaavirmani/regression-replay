@@ -1,0 +1,263 @@
+"""Static maintainer decision report for one investigation (HTML dashboard, Markdown and JSON).
+
+Labels are literal: SIE rows say live, recorded, plan, off or historical; evidence says whether it was
+executed by Regression Replay in this investigation or quoted from what people reported. Nothing is posted.
+"""
+from __future__ import annotations
+
+import html
+import json
+from pathlib import Path
+
+ACTION_TONE = {
+    "Evidence supports closure for the reported scenario": "ok",
+    "Clarify intended behaviour": "warn",
+    "Keep open for further investigation": "bad",
+    "Request additional reproduction information": "warn",
+    "Add a regression test for an uncovered scenario": "info",
+    "Review whether a release backport is required": "info",
+    "Consider linking related issues": "info",
+    "No action from this investigation": "muted",
+}
+STATUS_TONE = {"REPRODUCED": "bad", "EXPECTED": "ok", "OTHER": "warn", "INTERMITTENT": "warn", "INCOMPATIBLE": "muted",
+               "INCONCLUSIVE": "muted", "NOT_RUN": "muted"}
+OUTCOME_TONE = {"RESOLVED_FOR_SCENARIO": "ok", "PRESERVED": "ok", "STILL_REPRODUCIBLE": "bad", "REPRODUCED": "bad",
+                "NEEDS_CLARIFICATION": "warn", "INTERMITTENT": "warn", "INCONCLUSIVE": "muted", "INCOMPATIBLE": "muted",
+                "NOT_REPRODUCED": "info", "NOT_EXECUTED": "muted", "BLOCKED": "bad"}
+
+CSS = """
+:root{--bg:#f7f7f4;--panel:#fff;--ink:#1d2125;--muted:#5d6670;--line:#dfe2e5;--accent:#2457c5;
+--ok:#1f7a45;--ok-bg:#e5f4ea;--bad:#b3261e;--bad-bg:#fbe9e7;--warn:#8a5a00;--warn-bg:#fdf1d8;--info:#2457c5;--info-bg:#e7eefb;
+--muted-bg:#eef0f2;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181b;--panel:#1d2125;--ink:#e8eaed;--muted:#9aa3ad;
+--line:#30363d;--accent:#8ab4ff;--ok:#7bd69b;--ok-bg:#16301f;--bad:#ff9b92;--bad-bg:#3a1d1a;--warn:#f2c46d;--warn-bg:#352a12;
+--info:#8ab4ff;--info-bg:#18253d;--muted-bg:#262b31}}
+:root[data-theme="dark"]{--bg:#15181b;--panel:#1d2125;--ink:#e8eaed;--muted:#9aa3ad;--line:#30363d;--accent:#8ab4ff;--ok:#7bd69b;
+--ok-bg:#16301f;--bad:#ff9b92;--bad-bg:#3a1d1a;--warn:#f2c46d;--warn-bg:#352a12;--info:#8ab4ff;--info-bg:#18253d;--muted-bg:#262b31}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.7rem;margin:.2em 0}h2{font-size:1.2rem;margin:2.2em 0 .6em}
+h3{font-size:1rem;margin:1.4em 0 .4em}a{color:var(--accent)}code,.mono{font-family:var(--mono);font-size:.86em}
+.sub{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi b{display:block;font-size:1.5rem}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}.bad{background:var(--bad-bg);color:var(--bad)}.warn{background:var(--warn-bg);color:var(--warn)}
+.info{background:var(--info-bg);color:var(--info)}.muted{background:var(--muted-bg);color:var(--muted)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}td.c{text-align:center}ul{margin:.3em 0 .3em 1.2em;padding:0}
+.draft{white-space:pre-wrap;font-family:var(--mono);font-size:.82rem;background:var(--muted-bg);padding:10px;border-radius:8px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+button{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
+details summary{cursor:pointer;color:var(--accent)}.note{border-left:3px solid var(--warn);padding-left:10px}
+@media (max-width:640px){.matrix td,.matrix th{padding:4px 5px;font-size:.78rem}h1{font-size:1.35rem}}
+"""
+THEME_JS = """<script>(function(){var k='rr-theme',r=document.documentElement;try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('theme');if(!b)return;b.onclick=function(){
+var d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=d?'light':'dark';
+try{localStorage.setItem(k,r.dataset.theme)}catch(e){}}})})();</script>"""
+
+
+def e(x) -> str:
+    return html.escape(str(x), quote=True)
+
+
+def tag(text: str, tone: str) -> str:
+    return f'<span class="tag {tone}">{e(text)}</span>'
+
+
+def render(inv_dir: Path) -> tuple[str, str]:
+    rec = json.loads((inv_dir / "investigation.json").read_text())
+    res = json.loads((inv_dir / "outcomes.json").read_text()) if (inv_dir / "outcomes.json").exists() else \
+        {"executed": False, "runs": 0, "outcomes": [], "contrasts": [], "backport": [], "recommendations": []}
+    approvals = json.loads((inv_dir / "approvals.json").read_text()) if (inv_dir / "approvals.json").exists() else []
+    pr, sie = rec["pr"], rec["sie"]
+    outcomes = res["outcomes"]
+    by_scen: dict[str, list] = {}
+    for o in outcomes:
+        by_scen.setdefault(o["scenario_id"], []).append(o)
+    specs = {x["id"]: x for x in rec["experiments"]}
+    counts: dict[str, int] = {}
+    for o in outcomes:
+        if o["experiment_id"] is None or specs[o["experiment_id"]]["role"] == "scenario":
+            counts[o["outcome"]] = counts.get(o["outcome"], 0) + 1
+    title = f"Can we close this issue? {rec['repository']} #{pr['number']}"
+    h = [f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+         f"<title>Investigation {e(rec['repository'])} #{pr['number']}</title><style>{CSS}</style>{THEME_JS}</head><body><main>"]
+    h.append(f"<div class=top><div><div class=sub>Regression Replay V2 investigation</div><h1>{e(title)}</h1>"
+             f"<div class=sub>PR <a href='{e(rec['pr_url'])}'>#{pr['number']}</a> {e(pr['title'])}<br>merged {e(pr['merged_at'])} "
+             f"as <code>{e((pr['merge_sha'] or '')[:12])}</code> · perspective <b>{e(rec['perspective'])}</b>"
+             + (f" (cutoff {e(rec['cutoff'])})" if rec.get("cutoff") else "") + f" · generated {e(rec['created_at'])}</div></div>"
+             "<button id=theme type=button>Theme</button></div>")
+    executed = res["executed"]
+    h.append("<div class='panel note'>" + (
+        f"Executed by Regression Replay in this investigation: <b>{res['runs']}</b> isolated container runs on "
+        f"<b>{len(rec['versions'])}</b> exact commits (network disabled). Reported values are quoted separately and labelled."
+        if executed else "<b>Not executed yet.</b> This page shows discovery, extraction and the plan awaiting approval; "
+        "no outcome below is a measurement.") + " Recommendations are advisory; drafts are never posted.</div>")
+    h.append("<h2>Executive summary</h2><div class=kpis>")
+    h.append(f"<div class='panel kpi'><b>{len(rec['related'])}</b>related issues found</div>")
+    h.append(f"<div class='panel kpi'><b>{len(rec['selected'])}</b>investigated</div>")
+    h.append(f"<div class='panel kpi'><b>{len(rec['scenarios'])}</b>scenarios extracted</div>")
+    h.append(f"<div class='panel kpi'><b>{len(rec['experiments'])}</b>experiments</div>")
+    h.append(f"<div class='panel kpi'><b>{sie['summary']['calls']}</b>SIE calls ({e(sie['summary']['mode'])})</div></div>")
+    if counts:
+        h.append("<p>" + " ".join(tag(f"{k} {v}", OUTCOME_TONE.get(k, "muted")) for k, v in sorted(counts.items())) + "</p>")
+    h.append("<div class=scroll><table><tr><th>Issue</th><th>Recommendation</th><th>Why</th></tr>")
+    for r in res["recommendations"]:
+        who = f"<a href='https://github.com/{e(rec['repository'])}/issues/{r['issue']}'>#{r['issue']}</a>" if r["issue"] else "all"
+        h.append(f"<tr><td>{who}</td><td>{tag(r['action'], ACTION_TONE.get(r['action'], 'muted'))}</td>"
+                 f"<td><ul>{''.join(f'<li>{e(x)}</li>' for x in r['reasons'][:4])}</ul></td></tr>")
+    h.append("</table></div>")
+    # issue findings
+    h.append("<h2>Issue findings</h2>")
+    related = {r["number"]: r for r in rec["related"]}
+    vlabels = [v["label"] for v in rec["versions"]]
+    vfix = {v["label"]: v["contains_fix"] for v in rec["versions"]}
+    for n in rec["selected"]:
+        r = related.get(n, {})
+        h.append(f"<div class=panel><h3><a href='{e(r.get('url', ''))}'>#{n}</a> {e(r.get('title', ''))}</h3>"
+                 f"<div class=sub>{e(r.get('state', ''))} · opened {e(r.get('created_at', '')[:10])} by {e(r.get('author', ''))} · "
+                 f"reproduction information: {e(r.get('reproduction_info', ''))}"
+                 + (" · reported after the merge" if r.get("after_merge") else "") + "</div>"
+                 f"<p>{e(r.get('reported_symptom', ''))}</p><div class=sub>Why related: {e('; '.join(r.get('relationships', [])))}</div>")
+        for sc in [s for s in rec["scenarios"] if s["id"].startswith(f"i{n}_")]:
+            h.append(_scenario_html(sc, by_scen.get(sc["id"], []), specs, vlabels, vfix))
+        h.append("</div>")
+    pr_scen = [s for s in rec["scenarios"] if s["id"].startswith("pr")]
+    if pr_scen:
+        h.append("<h2>Scenarios from the PR's own tests</h2><div class=panel>")
+        for sc in pr_scen:
+            h.append(_scenario_html(sc, by_scen.get(sc["id"], []), specs, vlabels, vfix))
+        h.append("</div>")
+    if res["contrasts"] or rec.get("same_configuration"):
+        h.append("<h2>Distinguishing similar reports</h2><div class=panel>")
+        for c in res["contrasts"]:
+            tone = "info" if c["behaviour_changed"] else "muted"
+            h.append(f"<p>{tag('controlled pair', tone)} <b>{e(c['left'])}</b> vs <b>{e(c['right'])}</b> differ only in "
+                     f"<code>{e(c['field'])}</code> ({e(c['left_value'])} vs {e(c['right_value'])}). {e(c['finding'])}</p>")
+        for a, b in rec.get("same_configuration", []):
+            h.append(f"<p>{tag('same configuration', 'info')} {e(a)} and {e(b)} normalise to the same configuration.</p>")
+        h.append("</div>")
+    if res["backport"]:
+        h.append("<h2>Release and backport findings</h2><div class='panel scroll'><table><tr><th>Release</th><th>Contains fix</th>"
+                 "<th>Execution evidence</th><th>Recommendation</th><th>Notes</th></tr>")
+        for b in res["backport"]:
+            h.append(f"<tr><td>{e(b['version'])}<br><code>{e(b['sha'][:10])}</code></td><td>{'yes' if b['contains_fix'] else 'no'}</td>"
+                     f"<td>{e(b['symptom'])}</td><td>{tag(b['recommendation'], 'info')}</td><td>{e('; '.join(b['reasons']))}</td></tr>")
+        h.append("</table><p class=sub>Ancestry is read from Git; support status is unknown unless a documented policy is supplied. "
+                 "The maintainer decides; nothing changes a branch.</p></div>")
+    drafts = [r for r in res["recommendations"] if r.get("draft_response")]
+    if drafts:
+        h.append("<h2>Draft responses (not posted)</h2>")
+        for r in drafts:
+            h.append(f"<details class=panel><summary>#{r['issue']}: {e(r['action'])}</summary><div class=draft>{e(r['draft_response'])}</div></details>")
+    h.append(_sie_html(rec))
+    h.append(_discovery_html(rec))
+    h.append("<h2>Plan, approvals and reproducibility</h2><div class=panel>")
+    if rec.get("plan"):
+        h.append(f"<p>Approval scope digest <code>{e(rec['plan']['scope_digest'])}</code>; at most {rec['plan']['executions_max']} executions.</p>")
+    for a in approvals:
+        h.append(f"<p>{tag('approved', 'ok')} by {e(a['approved_by'])} via {e(a['channel'])} at {e(a['approved_at'])} "
+                 f"(<code>{e(a['scope_digest'][:16])}</code>)</p>")
+    h.append("<div class=scroll><table class=matrix><tr><th>Version</th><th>Commit</th><th>Kind</th><th>Contains the fix</th></tr>"
+             + "".join(f"<tr><td>{e(v['label'])}</td><td><code>{e(v['sha'][:12])}</code></td><td>{e(v['kind'])}</td>"
+                       f"<td>{'yes' if v['contains_fix'] else 'no'}</td></tr>" for v in rec["versions"]) + "</table></div>")
+    h.append(f"<p class=sub>GitHub reads: {rec['github_requests']} (read-only allow-list; {rec['github_from_snapshot']} served from "
+             "saved snapshots). Untrusted text was parsed, never executed.</p></div>")
+    h.append("</main></body></html>")
+    return "".join(h), _markdown(rec, res)
+
+
+def _scenario_html(sc: dict, outs: list, specs: dict, vlabels: list, vfix: dict) -> str:
+    ex = sc["extraction"]
+    cfg = ex.get("option") or ex.get("call") or {}
+    code = cfg.get("code", "")
+    parts = [f"<h3>{e(sc['id'])} <span class=sub>{e(ex.get('origin', ''))}{' · control' if ex.get('role') == 'control' else ''}</span></h3>"]
+    if code:
+        parts.append(f"<div class=draft>{e(code)}</div>")
+    facts = []
+    for f in sc["reported_versions"][:4] + sc["observed"][:3] + sc["expected"][:3]:
+        facts.append(f"<li>{e(f['field'])}: <code>{e(json.dumps(f['value'], default=str))[:120]}</code> {tag(f['basis'], 'muted')}</li>")
+    if facts:
+        parts.append("<ul>" + "".join(facts) + "</ul>")
+    for o in outs:
+        spec = specs.get(o["experiment_id"]) if o["experiment_id"] else None
+        role = spec["role"] if spec else "scenario"
+        parts.append(f"<p>{tag(o['outcome'], OUTCOME_TONE.get(o['outcome'], 'muted'))} <code>{e(o['experiment_id'] or sc['id'])}</code> "
+                     f"<span class=sub>{e(role)}{' · ' + e(spec['rationale']) if spec else ''}</span><br>{e('; '.join(o['reasons'][:3]))}</p>")
+        if o["versions"]:
+            row = "".join(f"<th>{e(v)}{'*' if vfix.get(v) else ''}</th>" for v in vlabels)
+            cells = []
+            for v in vlabels:
+                vr = next((x for x in o["versions"] if x["version"] == v), None)
+                if vr is None:
+                    cells.append("<td class=c>-</td>")
+                else:
+                    seen = vr["observed"][0] if vr["observed"] else ""
+                    cells.append(f"<td class=c title='{e(seen)}'>{tag(vr['status'], STATUS_TONE.get(vr['status'], 'muted'))}"
+                                 f"<div class='sub mono'>{e(seen[:40])}</div><div class=sub>{vr['executions']} run(s)</div></td>")
+            parts.append(f"<div class=scroll><table class=matrix><tr>{row}</tr><tr>{''.join(cells)}</tr></table></div>"
+                         "<div class=sub>* contains the fix</div>")
+        for c in o.get("claim_checks", []):
+            tone = {"confirmed": "ok", "differs": "warn"}.get(c["verdict"], "muted")
+            parts.append(f"<div class=sub>Reporter said {e(c['version'])}: {e(c['stated'])}; measured {e(', '.join(c['measured']) or 'nothing')} "
+                         f"{tag(c['verdict'], tone)}</div>")
+    if sc["questions"]:
+        parts.append("<div class=sub>Questions: " + e(" ".join(dict.fromkeys(sc["questions"]))) + "</div>")
+    if sc["uncertainty"]:
+        parts.append("<div class=sub>Uncertainty: " + e(" ".join(dict.fromkeys(sc["uncertainty"]))[:600]) + "</div>")
+    return "".join(parts)
+
+
+def _sie_html(rec: dict) -> str:
+    s = rec["sie"]["summary"]
+    rows = []
+    for c in rec["sie"]["calls"]:
+        mode_tone = {"live": "ok", "recorded": "info", "historical": "info"}.get(c["mode"], "muted")
+        st_tone = "ok" if c["status"] == "ok" else "warn" if c["status"] in ("planned", "skipped") else "bad"
+        tokens = c["input_tokens"] if c["input_tokens"] is not None else f"~{c['estimated_tokens']} (est.)"
+        credits = c["credits"] if c["credits"] is not None else f"~{c['estimated_credits']} (est.)"
+        rows.append(f"<tr><td>{e(c['call_id'])}</td><td>{tag(c['mode'], mode_tone)}</td><td>{tag(c['status'], st_tone)}</td>"
+                    f"<td>{e(c['stage'])}</td><td><code>{e(c['model'])}</code></td><td>{c['input_items']} / {c['output_items']}</td>"
+                    f"<td>{e(tokens)}</td><td>{e(credits)}</td><td>{e(c['latency_ms'] or '')}</td><td><code>{e((c['request_id'] or '')[:14])}</code></td>"
+                    f"<td>{e(c['influence'] or c['error'] or c['purpose'])}</td></tr>")
+    return ("<h2>SIE activity trace</h2><div class=panel><p>Mode <b>" + e(s["mode"]) + f"</b>: {s['live_requests']} live request(s), "
+            f"{s['recorded_reused']} recorded response(s) reused, {s['calls']} call(s) in total. Live means sent during this run; recorded "
+            "means replayed from a saved response to the identical request; plan and off mean nothing was sent. Credits are SIE's own "
+            "figures when reported, otherwise catalog estimates marked est.</p><div class=scroll><table><tr><th>Call</th><th>Mode</th>"
+            "<th>Status</th><th>Stage</th><th>Model</th><th>Items in/out</th><th>Tokens</th><th>Credits</th><th>ms</th><th>Request</th>"
+            "<th>Effect on the investigation</th></tr>" + "".join(rows) + "</table></div></div>")
+
+
+def _discovery_html(rec: dict) -> str:
+    d = rec["discovery"]
+    cands = sorted(d["candidates"], key=lambda c: (c.get("rerank_rank", 999), c.get("bm25_rank", 999)))[:25]
+    related = {r["number"] for r in rec["related"]}
+    rows = "".join(f"<tr><td>#{c['number']}</td><td>{e(c['title'][:80])}</td><td>{c.get('bm25_rank', '')}</td><td>{c.get('dense_rank', '')}</td>"
+                   f"<td>{c.get('rerank', '')}</td><td>{'yes' if c['number'] in related else ''}</td><td>{e(', '.join(dict.fromkeys(c['sources']))[:60])}</td></tr>"
+                   for c in cands)
+    return (f"<h2>Related-issue discovery</h2><div class=panel><p>Strategy <b>{e(d['strategy'])}</b>; {len(d['candidates'])} candidates "
+            f"from {len(d['queries'])} read-only queries; {len(d['excluded_after_cutoff'])} excluded as created after the cutoff.</p>"
+            + "".join(f"<div class='sub mono'>{e(q)}</div>" for q in d["queries"])
+            + "<div class=scroll><table><tr><th>Issue</th><th>Title</th><th>BM25</th><th>Dense</th><th>Rerank</th><th>Related</th><th>Found by</th></tr>"
+            + rows + "</table></div></div>")
+
+
+def _markdown(rec: dict, res: dict) -> str:
+    pr = rec["pr"]
+    lines = [f"# Can we close this issue? {rec['repository']} #{pr['number']}", "", f"PR: {rec['pr_url']} ({pr['title']})",
+             f"Perspective: {rec['perspective']}. Executed: {'yes, ' + str(res['runs']) + ' runs' if res['executed'] else 'no'}.", "",
+             "## Recommendations", ""]
+    for r in res["recommendations"]:
+        lines.append(f"- {'#' + str(r['issue']) if r['issue'] else 'all'}: **{r['action']}**. " + "; ".join(r["reasons"][:3]))
+    lines += ["", "## Outcomes", ""]
+    for o in res["outcomes"]:
+        lines.append(f"- {o['scenario_id']} `{o['experiment_id']}`: {o['outcome']}. " + "; ".join(o["reasons"][:2]))
+    lines += ["", "## SIE", "", json.dumps(rec["sie"]["summary"])]
+    return "\n".join(lines) + "\n"
+
+
+def write(inv_dir: Path) -> Path:
+    page, md = render(inv_dir)
+    (inv_dir / "report.html").write_text(page, encoding="utf-8")
+    (inv_dir / "report.md").write_text(md, encoding="utf-8")
+    return inv_dir / "report.html"

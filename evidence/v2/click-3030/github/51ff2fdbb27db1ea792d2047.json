@@ -1,0 +1,93 @@
+{
+ "data": {
+  "active_lock_reason": null,
+  "assignee": null,
+  "assignees": [],
+  "author_association": "NONE",
+  "body": "## Context \n\nI am generating some of my user-facing documentation using `get_info_dict()`, and was looking for a way to automate the usage as well without having to hardcode it in the docstrings. \n\n## Potential solution\n\nUsing the calls of `get_info_dict()` to add a `usage` key with the value being the output of `get_usage()`.\n\nOther relevant issues: #2762 \n\n## Workaround\n\nFor now I'm using `get_info_dict()`, then looping through the context to get groups and commands, and using `get_usage()` on each, then adding it to that dictionary. The code looks something like this (with the for loop matching the structure of my CLI):\n\n```python\n    info = ctx.to_info_dict()\n    for cmd_n1 in ctx.command.list_commands(ctx):\n        cmd2 = ctx.command.get_command(ctx, cmd_n1)\n        sub_ctx = ctx._make_sub_context(cmd2)\n        usage = cmd2.get_usage(sub_ctx).replace(\"Usage: \", \"\")\n        info[\"command\"][\"commands\"][cmd_n1][\"usage\"] = usage\n        if isinstance(cmd2, click.Group):\n            # Groups\n            for cmd_n2 in cmd2.list_commands(ctx):\n                cmd3 = cmd2.get_command(ctx, cmd_n2)\n                sub_ctx3 = sub_ctx._make_sub_context(cmd3)\n                usage = cmd3.get_usage(sub_ctx3).replace(\"Usage: \", \"\")\n                info[\"command\"][\"commands\"][cmd_n1][\"commands\"][cmd_n2][\"usage\"] = usage\n\n```\n\n",
+  "closed_at": null,
+  "closed_by": null,
+  "comments": 0,
+  "comments_url": "https://api.github.com/repos/pallets/click/issues/2992/comments",
+  "created_at": "2025-07-04T10:50:30Z",
+  "events_url": "https://api.github.com/repos/pallets/click/issues/2992/events",
+  "html_url": "https://github.com/pallets/click/issues/2992",
+  "id": 3202233577,
+  "issue_dependencies_summary": {
+   "blocked_by": 0,
+   "blocking": 0,
+   "total_blocked_by": 0,
+   "total_blocking": 0
+  },
+  "issue_field_values": [],
+  "labels": [
+   {
+    "archived_at": null,
+    "archived_by": null,
+    "color": "e8a44a",
+    "default": false,
+    "description": "Parsing, parameters, commands, chaining, context",
+    "id": 3864047481,
+    "name": "parsing",
+    "node_id": "LA_kwDOASN_zM7mUK95",
+    "url": "https://api.github.com/repos/pallets/click/labels/parsing"
+   }
+  ],
+  "labels_url": "https://api.github.com/repos/pallets/click/issues/2992/labels{/name}",
+  "locked": false,
+  "milestone": null,
+  "node_id": "I_kwDOASN_zM6-3jTp",
+  "number": 2992,
+  "performed_via_github_app": null,
+  "pinned_comment": null,
+  "reactions": {
+   "+1": 0,
+   "-1": 0,
+   "confused": 0,
+   "eyes": 0,
+   "heart": 0,
+   "hooray": 0,
+   "laugh": 0,
+   "rocket": 0,
+   "total_count": 0,
+   "url": "https://api.github.com/repos/pallets/click/issues/2992/reactions"
+  },
+  "repository_url": "https://api.github.com/repos/pallets/click",
+  "state": "open",
+  "state_reason": null,
+  "status": null,
+  "sub_issues_summary": {
+   "completed": 0,
+   "percent_completed": 0,
+   "total": 0
+  },
+  "timeline_url": "https://api.github.com/repos/pallets/click/issues/2992/timeline",
+  "title": "Add output of get_usage() to get_info_dict()",
+  "type": null,
+  "updated_at": "2026-08-29T13:04:20Z",
+  "url": "https://api.github.com/repos/pallets/click/issues/2992",
+  "user": {
+   "avatar_url": "https://avatars.githubusercontent.com/u/5426039?v=4",
+   "events_url": "https://api.github.com/users/argenos/events{/privacy}",
+   "followers_url": "https://api.github.com/users/argenos/followers",
+   "following_url": "https://api.github.com/users/argenos/following{/other_user}",
+   "gists_url": "https://api.github.com/users/argenos/gists{/gist_id}",
+   "gravatar_id": "",
+   "html_url": "https://github.com/argenos",
+   "id": 5426039,
+   "login": "argenos",
+   "node_id": "MDQ6VXNlcjU0MjYwMzk=",
+   "organizations_url": "https://api.github.com/users/argenos/orgs",
+   "received_events_url": "https://api.github.com/users/argenos/received_events",
+   "repos_url": "https://api.github.com/users/argenos/repos",
+   "site_admin": false,
+   "starred_url": "https://api.github.com/users/argenos/starred{/owner}{/repo}",
+   "subscriptions_url": "https://api.github.com/users/argenos/subscriptions",
+   "type": "User",
+   "url": "https://api.github.com/users/argenos",
+   "user_view_type": "public"
+  }
+ },
+ "retrieved_at": "2026-12-05T16:29:35+00:00",
+ "url": "https://api.github.com/repos/pallets/click/issues/2992"
+}

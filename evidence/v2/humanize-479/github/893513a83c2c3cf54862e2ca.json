@@ -1,0 +1,30 @@
+{
+ "data": [
+  {
+   "additions": 1,
+   "blob_url": "https://github.com/python-humanize/humanize/blob/df8ec3f01e914333995715ad3819eca837215833/src%2Fhumanize%2Ftime.py",
+   "changes": 5,
+   "contents_url": "https://api.github.com/repos/python-humanize/humanize/contents/src%2Fhumanize%2Ftime.py?ref=df8ec3f01e914333995715ad3819eca837215833",
+   "deletions": 4,
+   "filename": "src/humanize/time.py",
+   "patch": "@@ -61,10 +61,7 @@ def _abs_timedelta(delta: dt.timedelta) -> dt.timedelta:\n     Returns:\n         datetime.timedelta: Absolute timedelta.\n     \"\"\"\n-    if delta.days < 0:\n-        now = _now()\n-        return now - (now + delta)\n-    return delta\n+    return abs(delta)\n \n \n def _date_and_delta(",
+   "raw_url": "https://github.com/python-humanize/humanize/raw/df8ec3f01e914333995715ad3819eca837215833/src%2Fhumanize%2Ftime.py",
+   "sha": "f8e0a58a864a94791b4b828a7619670c39496004",
+   "status": "modified"
+  },
+  {
+   "additions": 7,
+   "blob_url": "https://github.com/python-humanize/humanize/blob/df8ec3f01e914333995715ad3819eca837215833/tests%2Ftest_time.py",
+   "changes": 7,
+   "contents_url": "https://api.github.com/repos/python-humanize/humanize/contents/tests%2Ftest_time.py?ref=df8ec3f01e914333995715ad3819eca837215833",
+   "deletions": 0,
+   "filename": "tests/test_time.py",
+   "patch": "@@ -196,6 +196,8 @@ def test_naturaldelta_too_large_value_raises() -> None:\n         (NOW - dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\n         (dt.timedelta(days=-10000), \"27 years from now\"),\n         (dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\n+        (dt.datetime(9999, 12, 31), \"7,995 years from now\"),\n+        (dt.timedelta(days=-800_000), \"2,192 years from now\"),\n         (22.5, \"22 seconds ago\"),\n         (23.5, \"24 seconds ago\"),\n         (23.9, \"24 seconds ago\"),\n@@ -645,6 +647,11 @@ def test_precisedelta_one_unit_enough(\n         (dt.timedelta(days=32), \"seconds\", \"1 month and 1 day\"),\n         (dt.timedelta(days=62), \"seconds\", \"2 months and 1 day\"),\n         (dt.timedelta(days=92), \"seconds\", \"3 months\"),\n+        (\n+            dt.timedelta(days=-800_000),\n+            \"seconds\",\n+            \"2,191 years, 9 months and 10 days\",\n+        ),\n         (dt.timedelta(days=31), \"days\", \"1 month\"),\n         (dt.timedelta(days=32), \"days\", \"1 month and 1 day\"),\n         (dt.timedelta(days=62), \"days\", \"2 months and 1 day\"),",
+   "raw_url": "https://github.com/python-humanize/humanize/raw/df8ec3f01e914333995715ad3819eca837215833/tests%2Ftest_time.py",
+   "sha": "1882acd3d09072515edc13802096431b9616c6aa",
+   "status": "modified"
+  }
+ ],
+ "retrieved_at": "2026-12-05T16:16:43+00:00",
+ "url": "https://api.github.com/repos/python-humanize/humanize/pulls/479/files?page=1&per_page=100"
+}

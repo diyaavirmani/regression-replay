@@ -128,9 +128,19 @@ class SieClient:
         body = {"query": {"text": query}, "items": [{"id": i, "text": t} for i, t in items]}
         if instruction:
             body["instruction"] = instruction
-        request = Request(f"{self.base_url}/v1/score/{quote(model, safe='/')}", data=json.dumps(body).encode(),
-                          method="POST", headers={"Authorization": "Bearer " + self.api_key,
-                                                  "Content-Type": "application/json", "Accept": "application/json"})
+        return self.post(f"/v1/score/{quote(model, safe='/')}", body)
+
+    def post(self, path: str, body: dict | None, method: str = "POST") -> tuple[dict, dict]:
+        """One JSON request to an SIE endpoint. Returns the payload and the non-credential ``x-*`` headers.
+        The API key is only ever placed in the Authorization header and never logged or returned."""
+        if not self.api_key:
+            raise RankingError("SIE_API_KEY is not set in the local environment; no SIE request was made")
+        if not path.startswith("/v1/") or any(ch in path for ch in "?#\\ ") or ".." in path:
+            raise RankingError("invalid SIE path")
+        data = json.dumps(body).encode() if body is not None else None
+        request = Request(f"{self.base_url}{path}", data=data, method=method,
+                          headers={"Authorization": "Bearer " + self.api_key,
+                                   "Content-Type": "application/json", "Accept": "application/json"})
         try:
             with self._open(request, timeout=self.timeout_s) as fh:
                 headers = {k: v for k, v in fh.headers.items()
