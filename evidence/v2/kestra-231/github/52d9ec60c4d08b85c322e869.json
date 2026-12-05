@@ -1,0 +1,88 @@
+{
+ "data": [
+  {
+   "author": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/203604786?v=4",
+    "events_url": "https://api.github.com/users/diyaavirmani/events{/privacy}",
+    "followers_url": "https://api.github.com/users/diyaavirmani/followers",
+    "following_url": "https://api.github.com/users/diyaavirmani/following{/other_user}",
+    "gists_url": "https://api.github.com/users/diyaavirmani/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/diyaavirmani",
+    "id": 203604786,
+    "login": "diyaavirmani",
+    "node_id": "U_kgDODCLDMg",
+    "organizations_url": "https://api.github.com/users/diyaavirmani/orgs",
+    "received_events_url": "https://api.github.com/users/diyaavirmani/received_events",
+    "repos_url": "https://api.github.com/users/diyaavirmani/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/diyaavirmani/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/diyaavirmani/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/diyaavirmani",
+    "user_view_type": "public"
+   },
+   "comments_url": "https://api.github.com/repos/kestra-io/plugin-mongodb/commits/b41bed164eab480f5bc1f29e606c0691a37c0fe1/comments",
+   "commit": {
+    "author": {
+     "date": "2026-11-16T18:16:44Z",
+     "email": "diyavirmani41@gmail.com",
+     "name": "diyaavirmani"
+    },
+    "comment_count": 0,
+    "committer": {
+     "date": "2026-11-16T18:16:44Z",
+     "email": "diyavirmani41@gmail.com",
+     "name": "diyaavirmani"
+    },
+    "message": "fix(mongodb): keep nulls when Load decodes Extended JSON wrappers\n\nLoad serialized a wrapper with JacksonMapper.ofJson() before handing it to\nthe driver's JSON reader, and that mapper drops null map entries. So\n{\"$date\": null} became {}, which decodes to a document, and the original\nobject was stored as is; and {\"$oid\": \"...\", \"x\": null} became a valid\n$oid wrapper, so x was dropped. Serialize the wrapper with the mapper that\nkeeps null map entries, so both fail with the record and field like any\nother malformed wrapper. Keys the driver reads as a document when they\nhold a null ($binary, $regex, $options, $type) are stored as before.\n\nCloses #216",
+    "tree": {
+     "sha": "49cd17815b4378670566bc6ee8cd7f07afe4f89d",
+     "url": "https://api.github.com/repos/kestra-io/plugin-mongodb/git/trees/49cd17815b4378670566bc6ee8cd7f07afe4f89d"
+    },
+    "url": "https://api.github.com/repos/kestra-io/plugin-mongodb/git/commits/b41bed164eab480f5bc1f29e606c0691a37c0fe1",
+    "verification": {
+     "payload": null,
+     "reason": "unsigned",
+     "signature": null,
+     "verified": false,
+     "verified_at": null
+    }
+   },
+   "committer": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/203604786?v=4",
+    "events_url": "https://api.github.com/users/diyaavirmani/events{/privacy}",
+    "followers_url": "https://api.github.com/users/diyaavirmani/followers",
+    "following_url": "https://api.github.com/users/diyaavirmani/following{/other_user}",
+    "gists_url": "https://api.github.com/users/diyaavirmani/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/diyaavirmani",
+    "id": 203604786,
+    "login": "diyaavirmani",
+    "node_id": "U_kgDODCLDMg",
+    "organizations_url": "https://api.github.com/users/diyaavirmani/orgs",
+    "received_events_url": "https://api.github.com/users/diyaavirmani/received_events",
+    "repos_url": "https://api.github.com/users/diyaavirmani/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/diyaavirmani/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/diyaavirmani/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/diyaavirmani",
+    "user_view_type": "public"
+   },
+   "html_url": "https://github.com/kestra-io/plugin-mongodb/commit/b41bed164eab480f5bc1f29e606c0691a37c0fe1",
+   "node_id": "C_kwDOU7UGQ9oAKGI0MWJlZDE2NGVhYjQ4MGY1YmMxZjI5ZTYwNmMwNjkxYTM3YzBmZTE",
+   "parents": [
+    {
+     "html_url": "https://github.com/kestra-io/plugin-mongodb/commit/bd7150a511f624d2f55f0251ababa6f08307cfde",
+     "sha": "bd7150a511f624d2f55f0251ababa6f08307cfde",
+     "url": "https://api.github.com/repos/kestra-io/plugin-mongodb/commits/bd7150a511f624d2f55f0251ababa6f08307cfde"
+    }
+   ],
+   "sha": "b41bed164eab480f5bc1f29e606c0691a37c0fe1",
+   "url": "https://api.github.com/repos/kestra-io/plugin-mongodb/commits/b41bed164eab480f5bc1f29e606c0691a37c0fe1"
+  }
+ ],
+ "retrieved_at": "2026-12-05T16:39:35+00:00",
+ "url": "https://api.github.com/repos/kestra-io/plugin-mongodb/pulls/231/commits?page=1&per_page=100"
+}

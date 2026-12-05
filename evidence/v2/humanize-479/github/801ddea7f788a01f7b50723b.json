@@ -1,0 +1,222 @@
+{
+ "data": [
+  {
+   "_links": {
+    "html": {
+     "href": "https://github.com/python-humanize/humanize/pull/479#discussion_r4548287676"
+    },
+    "pull_request": {
+     "href": "https://api.github.com/repos/python-humanize/humanize/pulls/479"
+    },
+    "self": {
+     "href": "https://api.github.com/repos/python-humanize/humanize/pulls/comments/4548287676"
+    }
+   },
+   "author_association": "MEMBER",
+   "body": "```suggestion\n```",
+   "commit_id": "ee0df744f7a794ce94ec1e4e879ddf7945636704",
+   "copilot_code_review_severity": null,
+   "copilot_code_review_sources": [],
+   "created_at": "2026-11-12T08:56:06Z",
+   "diff_hunk": "@@ -61,10 +61,10 @@ def _abs_timedelta(delta: dt.timedelta) -> dt.timedelta:\n     Returns:\n         datetime.timedelta: Absolute timedelta.\n     \"\"\"\n-    if delta.days < 0:\n-        now = _now()\n-        return now - (now + delta)\n-    return delta\n+    # Use abs() rather than round-tripping through the current datetime:\n+    # `now + delta` overflows (OverflowError) when a negative delta reaches back\n+    # past year 1, e.g. for naturaltime(dt.datetime(9999, 12, 31)).",
+   "html_url": "https://github.com/python-humanize/humanize/pull/479#discussion_r4548287676",
+   "id": 4548287676,
+   "is_copilot_code_review": false,
+   "line": null,
+   "node_id": "PRRC_kwDOG9EFvM8AAAABDxlcvA",
+   "original_commit_id": "0a607ed1578335408d0847c6e182e634b93facf2",
+   "original_line": 66,
+   "original_position": 10,
+   "original_start_line": 64,
+   "path": "src/humanize/time.py",
+   "position": 1,
+   "pull_request_review_id": 5871678105,
+   "pull_request_url": "https://api.github.com/repos/python-humanize/humanize/pulls/479",
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/python-humanize/humanize/pulls/comments/4548287676/reactions"
+   },
+   "side": "RIGHT",
+   "start_line": null,
+   "start_side": "RIGHT",
+   "subject_type": "line",
+   "updated_at": "2026-11-12T09:01:36Z",
+   "url": "https://api.github.com/repos/python-humanize/humanize/pulls/comments/4548287676",
+   "user": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/1324225?v=4",
+    "events_url": "https://api.github.com/users/hugovk/events{/privacy}",
+    "followers_url": "https://api.github.com/users/hugovk/followers",
+    "following_url": "https://api.github.com/users/hugovk/following{/other_user}",
+    "gists_url": "https://api.github.com/users/hugovk/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/hugovk",
+    "id": 1324225,
+    "login": "hugovk",
+    "node_id": "MDQ6VXNlcjEzMjQyMjU=",
+    "organizations_url": "https://api.github.com/users/hugovk/orgs",
+    "received_events_url": "https://api.github.com/users/hugovk/received_events",
+    "repos_url": "https://api.github.com/users/hugovk/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/hugovk/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/hugovk/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/hugovk",
+    "user_view_type": "public"
+   }
+  },
+  {
+   "_links": {
+    "html": {
+     "href": "https://github.com/python-humanize/humanize/pull/479#discussion_r4548288737"
+    },
+    "pull_request": {
+     "href": "https://api.github.com/repos/python-humanize/humanize/pulls/479"
+    },
+    "self": {
+     "href": "https://api.github.com/repos/python-humanize/humanize/pulls/comments/4548288737"
+    }
+   },
+   "author_association": "MEMBER",
+   "body": "```suggestion\n```",
+   "commit_id": "ee0df744f7a794ce94ec1e4e879ddf7945636704",
+   "copilot_code_review_severity": null,
+   "copilot_code_review_sources": [],
+   "created_at": "2026-11-12T08:56:13Z",
+   "diff_hunk": "@@ -196,6 +196,9 @@ def test_naturaldelta_too_large_value_raises() -> None:\n         (NOW - dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\n         (dt.timedelta(days=-10000), \"27 years from now\"),\n         (dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\n+        # far-future values used to raise OverflowError in _abs_timedelta",
+   "html_url": "https://github.com/python-humanize/humanize/pull/479#discussion_r4548288737",
+   "id": 4548288737,
+   "is_copilot_code_review": false,
+   "line": null,
+   "node_id": "PRRC_kwDOG9EFvM8AAAABDxlg4Q",
+   "original_commit_id": "0a607ed1578335408d0847c6e182e634b93facf2",
+   "original_line": 199,
+   "original_position": 4,
+   "original_start_line": null,
+   "path": "tests/test_time.py",
+   "position": 1,
+   "pull_request_review_id": 5871678105,
+   "pull_request_url": "https://api.github.com/repos/python-humanize/humanize/pulls/479",
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/python-humanize/humanize/pulls/comments/4548288737/reactions"
+   },
+   "side": "RIGHT",
+   "start_line": null,
+   "start_side": null,
+   "subject_type": "line",
+   "updated_at": "2026-11-12T09:01:36Z",
+   "url": "https://api.github.com/repos/python-humanize/humanize/pulls/comments/4548288737",
+   "user": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/1324225?v=4",
+    "events_url": "https://api.github.com/users/hugovk/events{/privacy}",
+    "followers_url": "https://api.github.com/users/hugovk/followers",
+    "following_url": "https://api.github.com/users/hugovk/following{/other_user}",
+    "gists_url": "https://api.github.com/users/hugovk/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/hugovk",
+    "id": 1324225,
+    "login": "hugovk",
+    "node_id": "MDQ6VXNlcjEzMjQyMjU=",
+    "organizations_url": "https://api.github.com/users/hugovk/orgs",
+    "received_events_url": "https://api.github.com/users/hugovk/received_events",
+    "repos_url": "https://api.github.com/users/hugovk/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/hugovk/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/hugovk/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/hugovk",
+    "user_view_type": "public"
+   }
+  },
+  {
+   "_links": {
+    "html": {
+     "href": "https://github.com/python-humanize/humanize/pull/479#discussion_r4548290045"
+    },
+    "pull_request": {
+     "href": "https://api.github.com/repos/python-humanize/humanize/pulls/479"
+    },
+    "self": {
+     "href": "https://api.github.com/repos/python-humanize/humanize/pulls/comments/4548290045"
+    }
+   },
+   "author_association": "MEMBER",
+   "body": "```suggestion\n```",
+   "commit_id": "ee0df744f7a794ce94ec1e4e879ddf7945636704",
+   "copilot_code_review_severity": null,
+   "copilot_code_review_sources": [],
+   "created_at": "2026-11-12T08:56:21Z",
+   "diff_hunk": "@@ -645,6 +648,12 @@ def test_precisedelta_one_unit_enough(\n         (dt.timedelta(days=32), \"seconds\", \"1 month and 1 day\"),\n         (dt.timedelta(days=62), \"seconds\", \"2 months and 1 day\"),\n         (dt.timedelta(days=92), \"seconds\", \"3 months\"),\n+        # a negative delta reaching back past year 1 used to raise OverflowError",
+   "html_url": "https://github.com/python-humanize/humanize/pull/479#discussion_r4548290045",
+   "id": 4548290045,
+   "is_copilot_code_review": false,
+   "line": null,
+   "node_id": "PRRC_kwDOG9EFvM8AAAABDxll_Q",
+   "original_commit_id": "0a607ed1578335408d0847c6e182e634b93facf2",
+   "original_line": 651,
+   "original_position": 14,
+   "original_start_line": null,
+   "path": "tests/test_time.py",
+   "position": 1,
+   "pull_request_review_id": 5871678105,
+   "pull_request_url": "https://api.github.com/repos/python-humanize/humanize/pulls/479",
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/python-humanize/humanize/pulls/comments/4548290045/reactions"
+   },
+   "side": "RIGHT",
+   "start_line": null,
+   "start_side": null,
+   "subject_type": "line",
+   "updated_at": "2026-11-12T09:01:36Z",
+   "url": "https://api.github.com/repos/python-humanize/humanize/pulls/comments/4548290045",
+   "user": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/1324225?v=4",
+    "events_url": "https://api.github.com/users/hugovk/events{/privacy}",
+    "followers_url": "https://api.github.com/users/hugovk/followers",
+    "following_url": "https://api.github.com/users/hugovk/following{/other_user}",
+    "gists_url": "https://api.github.com/users/hugovk/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/hugovk",
+    "id": 1324225,
+    "login": "hugovk",
+    "node_id": "MDQ6VXNlcjEzMjQyMjU=",
+    "organizations_url": "https://api.github.com/users/hugovk/orgs",
+    "received_events_url": "https://api.github.com/users/hugovk/received_events",
+    "repos_url": "https://api.github.com/users/hugovk/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/hugovk/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/hugovk/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/hugovk",
+    "user_view_type": "public"
+   }
+  }
+ ],
+ "retrieved_at": "2026-12-05T16:16:46+00:00",
+ "url": "https://api.github.com/repos/python-humanize/humanize/pulls/479/comments?page=1&per_page=100"
+}

@@ -408,11 +408,37 @@ b.addEventListener('click',function(){set(order[(order.indexOf(b.textContent.rep
 """
 
 
+def _v2() -> str:
+    """V2 investigation dashboards, listed separately from every V1 number on this page."""
+    rows = []
+    for inv in sorted((ROOT / "evidence" / "v2").glob("*/*/investigation.json")):
+        rec = json.loads(inv.read_text())
+        res_path = inv.parent / "outcomes.json"
+        res = json.loads(res_path.read_text()) if res_path.exists() else {"executed": False, "runs": 0, "recommendations": []}
+        rel = inv.parent.relative_to(ROOT / "evidence").as_posix()
+        sie = rec["sie"]["summary"]
+        actions = sorted({r["action"] for r in res["recommendations"] if r.get("issue")})
+        persp = rec["perspective"] if inv.parent.name == rec["perspective"] else f"{rec['perspective']} (folder {inv.parent.name})"
+        rows.append(f"<tr><td data-label='Investigation'><a href='{_href(rel + '/report.html')}'>{_e(rec['repository'])} "
+                    f"#{rec['pr']['number']}</a></td><td data-label='Perspective'>{_e(persp)}</td>"
+                    f"<td data-label='Issues'>{len(rec['related'])} related, {len(rec['selected'])} investigated</td>"
+                    f"<td data-label='Executed'>{_e(str(res['runs']) + ' runs' if res['executed'] else 'not executed')}</td>"
+                    f"<td data-label='SIE'>{sie['calls']} calls ({sie['live_requests']} live when recorded, {sie['recorded_reused']} replayed)</td>"
+                    f"<td data-label='Recommendations'>{_e('; '.join(actions) or '-')}</td></tr>")
+    if not rows:
+        return "<p>No V2 investigations recorded.</p>"
+    return ("<div class='card'><p>Each dashboard answers whether the issues related to a merged PR can be closed, from "
+            "scenarios extracted from the reports and executed on exact commits. These numbers are V2 only and are never "
+            "combined with the V1 results above.</p><div class=scroll><table class=runs><tr><th>Investigation</th><th>Perspective</th>"
+            "<th>Issues</th><th>Executed</th><th>SIE</th><th>Recommendations</th></tr>" + "".join(rows) + "</table></div></div>")
+
+
 def render(data: dict) -> str:
     m, c = data["metrics"], data["comparison"]
     sections = [
         ("results", "Results at a glance", "Generated from committed evidence by <code>python benchmarks/evaluate.py index</code>.",
          _kpis(m, c) + "<div class='card'><p class='label'>Verdicts</p>" + _legend() + "</div>"),
+        ("v2", "V2 investigations: can we close this issue?", "Separate from the V1 results.", _v2()),
         ("how", "How it works", "", _how_it_works()),
         ("featured", "Featured cases", "Three runs that show a refusal, an SIE-led success and a holdout in a second ecosystem.",
          _featured(data)),

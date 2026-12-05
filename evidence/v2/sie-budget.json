@@ -1,0 +1,8 @@
+{
+  "max_calls": 150,
+  "max_input_chars": 900000,
+  "max_estimated_credits": 2000,
+  "models": ["Qwen/Qwen3-Embedding-4B", "Qwen/Qwen3-Reranker-4B", "fastino/gliner2-large-v1", "fastino/GLiNER2.5-Decide"],
+  "stages": ["availability", "discovery", "extraction", "classification", "execution"],
+  "note": "Regression Replay V2: one model-availability check, then live investigations of pallets/click#3030, python-humanize/humanize#479 and kestra-io/plugin-mongodb#231 under the after_merge and at_merge perspectives. Every response is recorded for replay; with-SIE versus without-SIE comparisons reuse the recordings."
+}

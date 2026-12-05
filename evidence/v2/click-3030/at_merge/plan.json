@@ -1,0 +1,620 @@
+{
+  "investigation_id": "click-3030",
+  "created_at": "2026-12-05T16:54:17+00:00",
+  "repository": "pallets/click",
+  "repository_url": "https://github.com/pallets/click",
+  "pr_url": "https://github.com/pallets/click/pull/3030",
+  "perspective": "at_merge",
+  "package": "click",
+  "versions": [
+    {
+      "label": "7.1.2",
+      "ref": "refs/tags/7.1.2",
+      "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+      "kind": "release",
+      "date": "2020-04-27T13:12:27-07:00",
+      "contains_fix": false
+    },
+    {
+      "label": "8.0.1",
+      "ref": "refs/tags/8.0.1",
+      "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+      "kind": "release",
+      "date": "2021-05-19T13:59:47-07:00",
+      "contains_fix": false
+    },
+    {
+      "label": "8.1.8",
+      "ref": "refs/tags/8.1.8",
+      "sha": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "kind": "release",
+      "date": "2024-12-19T18:04:12+01:00",
+      "contains_fix": false
+    },
+    {
+      "label": "8.2.0",
+      "ref": "refs/tags/8.2.0",
+      "sha": "219206a18666624072fdbb803901e5eb7ce575a1",
+      "kind": "release",
+      "date": "2025-05-10T15:18:25-07:00",
+      "contains_fix": false
+    },
+    {
+      "label": "8.2.1",
+      "ref": "refs/tags/8.2.1",
+      "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+      "kind": "release",
+      "date": "2025-05-20T19:09:49-04:00",
+      "contains_fix": false
+    },
+    {
+      "label": "8.2.2",
+      "ref": "refs/tags/8.2.2",
+      "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+      "kind": "release",
+      "date": "2025-07-29T21:32:01-07:00",
+      "contains_fix": false
+    },
+    {
+      "label": "pre-fix",
+      "ref": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+      "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+      "kind": "pre_fix",
+      "date": "2025-08-23T23:48:47-07:00",
+      "contains_fix": false
+    },
+    {
+      "label": "fix",
+      "ref": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+      "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+      "kind": "fix",
+      "date": "2025-08-23T23:56:13-07:00",
+      "contains_fix": true
+    },
+    {
+      "label": "8.3.0",
+      "ref": "refs/tags/8.3.0",
+      "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+      "kind": "release",
+      "date": "2025-09-12T22:41:31-07:00",
+      "contains_fix": true
+    },
+    {
+      "label": "8.3.1",
+      "ref": "refs/tags/8.3.1",
+      "sha": "1d038f270701498433cb432f54db89f95f07a845",
+      "kind": "release",
+      "date": "2025-11-15T12:41:36-08:00",
+      "contains_fix": true
+    }
+  ],
+  "experiments": [
+    {
+      "id": "i3024_s1",
+      "scenario_id": "i3024_s1",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "--reload/--no-reload"
+        ],
+        "kwargs": {
+          "default": null
+        },
+        "argv": []
+      },
+      "symptom": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.2",
+        "resolved_from": null
+      },
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.1",
+        "resolved_from": null
+      },
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "reported configuration, invoked without the option"
+    },
+    {
+      "id": "i3024_s1_given",
+      "scenario_id": "i3024_s1",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "--reload/--no-reload"
+        ],
+        "kwargs": {
+          "default": null
+        },
+        "argv": [
+          "--reload"
+        ]
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.1",
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": "argv",
+      "derived_from": "i3024_s1",
+      "rationale": "control: the flag is passed, which the fix should not change"
+    },
+    {
+      "id": "i3024_s5",
+      "scenario_id": "i3024_s5",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "--var/--no-var"
+        ],
+        "kwargs": {
+          "default": null,
+          "show_default": true,
+          "is_flag": true
+        },
+        "argv": []
+      },
+      "symptom": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.2",
+        "resolved_from": null
+      },
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.1",
+        "resolved_from": null
+      },
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "reported configuration, invoked without the option"
+    },
+    {
+      "id": "i3024_s5_given",
+      "scenario_id": "i3024_s5",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "--var/--no-var"
+        ],
+        "kwargs": {
+          "default": null,
+          "show_default": true,
+          "is_flag": true
+        },
+        "argv": [
+          "--var"
+        ]
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.1",
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": "argv",
+      "derived_from": "i3024_s5",
+      "rationale": "control: the flag is passed, which the fix should not change"
+    },
+    {
+      "id": "i3025_s1",
+      "scenario_id": "i3025_s1",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "--use-directory-urls/--no-directory-urls"
+        ],
+        "kwargs": {
+          "is_flag": true,
+          "default": null
+        },
+        "argv": []
+      },
+      "symptom": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.2",
+        "resolved_from": null
+      },
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.1",
+        "resolved_from": null
+      },
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "reported configuration, invoked without the option"
+    },
+    {
+      "id": "i3025_s1_given",
+      "scenario_id": "i3025_s1",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "--use-directory-urls/--no-directory-urls"
+        ],
+        "kwargs": {
+          "is_flag": true,
+          "default": null
+        },
+        "argv": [
+          "--use-directory-urls"
+        ]
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.1",
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": "argv",
+      "derived_from": "i3025_s1",
+      "rationale": "control: the flag is passed, which the fix should not change"
+    },
+    {
+      "id": "i2012_s4",
+      "scenario_id": "i2012_s4",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "--integer"
+        ],
+        "kwargs": {
+          "flag_value": 1,
+          "default": true
+        },
+        "argv": []
+      },
+      "symptom": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.0.1",
+        "resolved_from": null
+      },
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "7.1.2",
+        "resolved_from": null
+      },
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "reported configuration, invoked without the option"
+    },
+    {
+      "id": "i2012_s4_given",
+      "scenario_id": "i2012_s4",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "--integer"
+        ],
+        "kwargs": {
+          "flag_value": 1,
+          "default": true
+        },
+        "argv": [
+          "--integer"
+        ]
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "7.1.2",
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": "argv",
+      "derived_from": "i2012_s4",
+      "rationale": "control: the flag is passed, which the fix should not change"
+    },
+    {
+      "id": "i2897_s1",
+      "scenario_id": "i2897_s1",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "-v",
+          "--version"
+        ],
+        "kwargs": {
+          "type": "bool",
+          "default": false,
+          "is_flag": true
+        },
+        "argv": []
+      },
+      "symptom": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.0",
+        "resolved_from": null
+      },
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.1.8",
+        "resolved_from": null
+      },
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "reported configuration, invoked without the option"
+    },
+    {
+      "id": "i2897_s1_given",
+      "scenario_id": "i2897_s1",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "-v",
+          "--version"
+        ],
+        "kwargs": {
+          "type": "bool",
+          "default": false,
+          "is_flag": true
+        },
+        "argv": [
+          "--version"
+        ]
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.1.8",
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": "argv",
+      "derived_from": "i2897_s1",
+      "rationale": "control: the flag is passed, which the fix should not change"
+    },
+    {
+      "id": "i2897_s2",
+      "scenario_id": "i2897_s2",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "-h",
+          "--help"
+        ],
+        "kwargs": {
+          "type": "bool",
+          "default": false,
+          "is_flag": true
+        },
+        "argv": []
+      },
+      "symptom": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.0",
+        "resolved_from": null
+      },
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.1.8",
+        "resolved_from": null
+      },
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "reported configuration, invoked without the option"
+    },
+    {
+      "id": "i2897_s2_given",
+      "scenario_id": "i2897_s2",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "-h",
+          "--help"
+        ],
+        "kwargs": {
+          "type": "bool",
+          "default": false,
+          "is_flag": true
+        },
+        "argv": [
+          "--help"
+        ]
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.1.8",
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": "argv",
+      "derived_from": "i2897_s2",
+      "rationale": "control: the flag is passed, which the fix should not change"
+    },
+    {
+      "id": "i2897_s3",
+      "scenario_id": "i2897_s3",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "-n",
+          "--name"
+        ],
+        "kwargs": {
+          "type": "str",
+          "default": "John Doe"
+        },
+        "argv": []
+      },
+      "symptom": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.0",
+        "resolved_from": null
+      },
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.1.8",
+        "resolved_from": null
+      },
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "reported configuration, invoked without the option"
+    },
+    {
+      "id": "i2897_s5",
+      "scenario_id": "i2897_s5",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "--insecure"
+        ],
+        "kwargs": {
+          "is_flag": true,
+          "required": false,
+          "type": "bool",
+          "default": false
+        },
+        "argv": []
+      },
+      "symptom": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.2.0",
+        "resolved_from": null
+      },
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.1.8",
+        "resolved_from": null
+      },
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "reported configuration, invoked without the option"
+    },
+    {
+      "id": "i2897_s5_given",
+      "scenario_id": "i2897_s5",
+      "template": "click_option",
+      "params": {
+        "decls": [
+          "--insecure"
+        ],
+        "kwargs": {
+          "is_flag": true,
+          "required": false,
+          "type": "bool",
+          "default": false
+        },
+        "argv": [
+          "--insecure"
+        ]
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "8.1.8",
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": "argv",
+      "derived_from": "i2897_s5",
+      "rationale": "control: the flag is passed, which the fix should not change"
+    }
+  ],
+  "test_file": ".rr/scenarios/test_rr_scenarios.py",
+  "test_file_sha256": "a4e0b297b3913e7a923b0b4e62d8d04ac16156d760266dd149efdc1e2ef4e5ec",
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "cache_volume": "rr-pyenv-click",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 300,
+    "tmpfs_mb": 1024
+  },
+  "services": [],
+  "repeats": 2,
+  "max_repeats": 2,
+  "time_budget_s": 900,
+  "max_executions": 20,
+  "operations": [
+    "prepare_workspace",
+    "execute_experiment"
+  ],
+  "notes": [
+    "every version is an immutable commit SHA",
+    "network: none during execution"
+  ]
+}

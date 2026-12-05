@@ -32,6 +32,15 @@ TOOLS: dict[str, tuple[str, bool]] = {
     "compare_evidence": ("deterministic verdict", False),
     "select_alternative": ("choose one distinct candidate", False),
     "generate_report": ("write local reports", False),
+    # V2 investigations
+    "read_github": ("read public GitHub records through the read-only API allow-list", False),
+    "search_issues": ("search the repository's public issues (read-only)", False),
+    "extract_scenarios": ("parse untrusted report text into typed fields; the text is never executed", False),
+    "generate_experiment": ("build typed, validated experiment specs for human review", False),
+    "execute_experiment": ("run approved typed experiments on immutable versions in isolated containers", True),
+    "sie_request": ("send public issue, comment and test text to Superlinked SIE within an approved budget", True),
+    "analyse_backport": ("read Git ancestry and file differences", False),
+    "draft_response": ("write a draft maintainer response locally; it is never posted", False),
 }
 
 # Never permitted, whatever the approval says.
@@ -45,6 +54,13 @@ DENIED = {
     "force_push": "destructive operations are blocked",
     "mount_host_path": "test processes never receive host paths",
     "use_host_docker_socket": "test processes never receive the Docker API",
+    "close_issue": "the agent never changes issue state; closing is the maintainer's decision",
+    "edit_labels": "the agent never changes labels",
+    "post_draft_response": "draft responses are written locally and never posted",
+    "modify_release_branch": "release branches are never changed; backport findings are advisory",
+    "install_unapproved_dependency": "dependencies come only from the prepared offline cache",
+    "contact_external_party": "the agent never sends messages to people or services outside the approved read-only APIs",
+    "execute_reported_code": "reproduction text from issues and comments is data; it is never executed",
 }
 
 _SECRETISH = re.compile(r"(?i)(token|secret|password|api[_-]?key|authorization|bearer)")

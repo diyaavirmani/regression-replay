@@ -1,0 +1,53 @@
+{
+ "data": [
+  {
+   "author_association": "NONE",
+   "body": "Hi @fdelbrayelle, I'd like to take this one if it's open for contributions.\n\nIt still happens on main: `Load.decodeExtendedJson` serializes the wrapper with `JacksonMapper.ofJson()`, which drops null entries, so `{\"$date\": null}` becomes `{}`. My plan is to serialize the wrapper with a mapper that keeps nulls, so these cases fail with the record and field like any other malformed wrapper, plus a test with the four records from the issue.\n",
+   "created_at": "2026-11-13T14:25:14Z",
+   "html_url": "https://github.com/kestra-io/plugin-mongodb/issues/216#issuecomment-6855754526",
+   "id": 6855754526,
+   "issue_url": "https://api.github.com/repos/kestra-io/plugin-mongodb/issues/216",
+   "minimized": null,
+   "node_id": "IC_kwDOGmgi_88AAAABmKKDHg",
+   "performed_via_github_app": null,
+   "pin": null,
+   "reactions": {
+    "+1": 0,
+    "-1": 0,
+    "confused": 0,
+    "eyes": 0,
+    "heart": 0,
+    "hooray": 0,
+    "laugh": 0,
+    "rocket": 0,
+    "total_count": 0,
+    "url": "https://api.github.com/repos/kestra-io/plugin-mongodb/issues/comments/6855754526/reactions"
+   },
+   "updated_at": "2026-11-13T14:25:14Z",
+   "url": "https://api.github.com/repos/kestra-io/plugin-mongodb/issues/comments/6855754526",
+   "user": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/142645487?v=4",
+    "events_url": "https://api.github.com/users/arnavgupta2004/events{/privacy}",
+    "followers_url": "https://api.github.com/users/arnavgupta2004/followers",
+    "following_url": "https://api.github.com/users/arnavgupta2004/following{/other_user}",
+    "gists_url": "https://api.github.com/users/arnavgupta2004/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/arnavgupta2004",
+    "id": 142645487,
+    "login": "arnavgupta2004",
+    "node_id": "U_kgDOCICY7w",
+    "organizations_url": "https://api.github.com/users/arnavgupta2004/orgs",
+    "received_events_url": "https://api.github.com/users/arnavgupta2004/received_events",
+    "repos_url": "https://api.github.com/users/arnavgupta2004/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/arnavgupta2004/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/arnavgupta2004/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/arnavgupta2004",
+    "user_view_type": "public"
+   }
+  }
+ ],
+ "retrieved_at": "2026-12-05T16:39:44+00:00",
+ "url": "https://api.github.com/repos/kestra-io/plugin-mongodb/issues/216/comments?page=1&per_page=100"
+}

@@ -21,7 +21,7 @@ rr = "regression_replay.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-regression_replay = ["adapters/assets/*"]
+regression_replay = ["adapters/assets/*", "investigate/assets/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

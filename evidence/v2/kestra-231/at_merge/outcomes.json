@@ -1,0 +1,89 @@
+{
+ "executed": false,
+ "runs": 0,
+ "outcomes": [
+  {
+   "scenario_id": "i216_s1",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "no safe template for this project (the templates run Python code); see matched existing tests"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i216_s2",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "no safe template for this project (the templates run Python code); see matched existing tests"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i216_s3",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "no safe template for this project (the templates run Python code); see matched existing tests"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i216_s4",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "no safe template for this project (the templates run Python code); see matched existing tests"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  }
+ ],
+ "contrasts": [],
+ "backport": [],
+ "recommendations": [
+  {
+   "issue": 216,
+   "scenario_ids": [
+    "i216_s1",
+    "i216_s2",
+    "i216_s3",
+    "i216_s4"
+   ],
+   "action": "Request additional reproduction information",
+   "reasons": [
+    "no safe template for this project (the templates run Python code); see matched existing tests",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation"
+   ],
+   "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of kestra-io/plugin-mongodb (each version below is an exact commit; the runs were isolated and offline).\n- `i216_s1`: not executed (no safe template for this project (the templates run Python code); see matched existing tests)\n- `i216_s2`: not executed (no safe template for this project (the templates run Python code); see matched existing tests)\n- `i216_s3`: not executed (no safe template for this project (the templates run Python code); see matched existing tests)\n- `i216_s4`: not executed (no safe template for this project (the templates run Python code); see matched existing tests)\n\nWe could not build a runnable scenario from the report. Could you share a minimal example and the exact versions where it fails and where it worked?"
+  }
+ ]
+}

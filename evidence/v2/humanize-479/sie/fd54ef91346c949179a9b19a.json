@@ -1,0 +1,113 @@
+{
+ "request_digest": "fd54ef91346c949179a9b19ac6a9fa7a32d89c87699168bf0e19770abf04b41d",
+ "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+ "model": "Qwen/Qwen3-Reranker-4B",
+ "stage": "discovery.rerank",
+ "recorded_at": "2026-12-05T16:54:51+00:00",
+ "request_id": "01a24721-414b-79a2-b469-193982dfb577",
+ "input_tokens": 6820,
+ "credits": 26.0,
+ "latency_ms": 1337.2,
+ "headers": {
+  "X-Inference-Time": "80.0",
+  "X-Queue-Publish-Time": "54.4",
+  "X-Queue-Time": "121.1",
+  "X-Queue-Wait-Time": "142.2",
+  "X-Sie-Credits-Debited": "26",
+  "X-Sie-Credits-Debited-Decimal": "26.000000",
+  "X-Sie-Request-Id": "01a24721-414b-79a2-b469-193982dfb577",
+  "X-Sie-Units-Content-Input-Tokens": "5935",
+  "X-Sie-Units-Input-Tokens": "6820",
+  "X-Sie-Units-Pairs": "15",
+  "X-Tokenization-Time": "0.0"
+ },
+ "response": {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "scores": [
+   {
+    "item_id": "333",
+    "score": 0.9604237079620361,
+    "rank": 0
+   },
+   {
+    "item_id": "176",
+    "score": 0.935469925403595,
+    "rank": 1
+   },
+   {
+    "item_id": "476",
+    "score": 0.01083560660481453,
+    "rank": 2
+   },
+   {
+    "item_id": "419",
+    "score": 0.00915761012583971,
+    "rank": 3
+   },
+   {
+    "item_id": "470",
+    "score": 0.0026030666194856167,
+    "rank": 4
+   },
+   {
+    "item_id": "400",
+    "score": 0.0018443664303049445,
+    "rank": 5
+   },
+   {
+    "item_id": "460",
+    "score": 0.0007599991513416171,
+    "rank": 6
+   },
+   {
+    "item_id": "431",
+    "score": 0.00047495419858023524,
+    "rank": 7
+   },
+   {
+    "item_id": "459",
+    "score": 0.00022069081023801118,
+    "rank": 8
+   },
+   {
+    "item_id": "438",
+    "score": 0.00020829029381275177,
+    "rank": 9
+   },
+   {
+    "item_id": "496",
+    "score": 0.000202317867660895,
+    "rank": 10
+   },
+   {
+    "item_id": "423",
+    "score": 0.00016920853522606194,
+    "rank": 11
+   },
+   {
+    "item_id": "466",
+    "score": 8.110170892905444e-05,
+    "rank": 12
+   },
+   {
+    "item_id": "512",
+    "score": 2.668392517080065e-05,
+    "rank": 13
+   },
+   {
+    "item_id": "430",
+    "score": 2.146985252693412e-06,
+    "rank": 14
+   }
+  ],
+  "usage": {
+   "input_tokens": 6820,
+   "input_tokens_details": {
+    "content_tokens": 5935
+   },
+   "credits_charged": 26,
+   "credits_charged_decimal": "26.000000",
+   "rate_book_version": "2026-12-03-production-bootstrap-v70"
+  }
+ }
+}

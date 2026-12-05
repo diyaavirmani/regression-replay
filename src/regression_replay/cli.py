@@ -334,6 +334,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("demo-blocked")
     p.add_argument("--runs-dir")
     p.set_defaults(func=cmd_demo_blocked)
+    from .investigate.cli import register as register_v2
+    register_v2(sub)
     args = parser.parse_args(argv)
     from .gitrepo import GitError
     from .ranking import RankingError

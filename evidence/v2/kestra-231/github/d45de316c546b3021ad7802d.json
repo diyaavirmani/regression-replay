@@ -1,0 +1,42 @@
+{
+ "data": [
+  {
+   "additions": 2,
+   "blob_url": "https://github.com/kestra-io/plugin-mongodb/blob/b41bed164eab480f5bc1f29e606c0691a37c0fe1/src%2Fmain%2Fjava%2Fio%2Fkestra%2Fplugin%2Fmongodb%2FLoad.java",
+   "changes": 4,
+   "contents_url": "https://api.github.com/repos/kestra-io/plugin-mongodb/contents/src%2Fmain%2Fjava%2Fio%2Fkestra%2Fplugin%2Fmongodb%2FLoad.java?ref=b41bed164eab480f5bc1f29e606c0691a37c0fe1",
+   "deletions": 2,
+   "filename": "src/main/java/io/kestra/plugin/mongodb/Load.java",
+   "patch": "@@ -32,7 +32,6 @@\n import io.kestra.core.models.property.Property;\n import io.kestra.core.runners.RunContext;\n import io.kestra.core.serializers.FileSerde;\n-import io.kestra.core.serializers.JacksonMapper;\n \n import io.swagger.v3.oas.annotations.media.Schema;\n import lombok.*;\n@@ -198,7 +197,8 @@ private static Object decodeExtendedJson(Object value, long record, String path,\n                 }\n                 BsonValue decoded;\n                 try {\n-                    decoded = BsonDocument.parse(JacksonMapper.ofJson().writeValueAsString(Map.of(\"value\", map))).get(\"value\");\n+                    // nulls are kept: dropping them would turn {\"$date\": null} into {} and hide a null next to a wrapper\n+                    decoded = BsonDocument.parse(MongoDbService.JSON_WITH_NULL_MAP_ENTRIES.writeValueAsString(Map.of(\"value\", map))).get(\"value\");\n                 } catch (RuntimeException e) {\n                     throw new IllegalArgumentException(\n                         \"Record \" + record + \", field '\" + path + \"': value looks like an Extended JSON \" + firstKey + \" wrapper but could not be decoded: \" + e.getMessage(),",
+   "raw_url": "https://github.com/kestra-io/plugin-mongodb/raw/b41bed164eab480f5bc1f29e606c0691a37c0fe1/src%2Fmain%2Fjava%2Fio%2Fkestra%2Fplugin%2Fmongodb%2FLoad.java",
+   "sha": "e93853d47badde262f216e61a3553a852ac9aa78",
+   "status": "modified"
+  },
+  {
+   "additions": 1,
+   "blob_url": "https://github.com/kestra-io/plugin-mongodb/blob/b41bed164eab480f5bc1f29e606c0691a37c0fe1/src%2Fmain%2Fjava%2Fio%2Fkestra%2Fplugin%2Fmongodb%2FMongoDbService.java",
+   "changes": 2,
+   "contents_url": "https://api.github.com/repos/kestra-io/plugin-mongodb/contents/src%2Fmain%2Fjava%2Fio%2Fkestra%2Fplugin%2Fmongodb%2FMongoDbService.java?ref=b41bed164eab480f5bc1f29e606c0691a37c0fe1",
+   "deletions": 1,
+   "filename": "src/main/java/io/kestra/plugin/mongodb/MongoDbService.java",
+   "patch": "@@ -48,7 +48,7 @@ public enum ObjectIdFormat {\n     }\n \n     // ofJson() drops null map entries, so {deletedAt: null} becomes {} and matches every document.\n-    private static final ObjectMapper JSON_WITH_NULL_MAP_ENTRIES = JacksonMapper.ofJson().copy()\n+    static final ObjectMapper JSON_WITH_NULL_MAP_ENTRIES = JacksonMapper.ofJson().copy()\n         .setDefaultPropertyInclusion(JsonInclude.Value.construct(JsonInclude.Include.NON_NULL, JsonInclude.Include.ALWAYS));\n \n     /**",
+   "raw_url": "https://github.com/kestra-io/plugin-mongodb/raw/b41bed164eab480f5bc1f29e606c0691a37c0fe1/src%2Fmain%2Fjava%2Fio%2Fkestra%2Fplugin%2Fmongodb%2FMongoDbService.java",
+   "sha": "2b99cd30259d10c79fde09e40099347db4b97c26",
+   "status": "modified"
+  },
+  {
+   "additions": 58,
+   "blob_url": "https://github.com/kestra-io/plugin-mongodb/blob/b41bed164eab480f5bc1f29e606c0691a37c0fe1/src%2Ftest%2Fjava%2Fio%2Fkestra%2Fplugin%2Fmongodb%2FLoadExtendedJsonTest.java",
+   "changes": 59,
+   "contents_url": "https://api.github.com/repos/kestra-io/plugin-mongodb/contents/src%2Ftest%2Fjava%2Fio%2Fkestra%2Fplugin%2Fmongodb%2FLoadExtendedJsonTest.java?ref=b41bed164eab480f5bc1f29e606c0691a37c0fe1",
+   "deletions": 1,
+   "filename": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+   "patch": "@@ -2,8 +2,10 @@\n \n import java.io.ByteArrayInputStream;\n import java.io.ByteArrayOutputStream;\n+import java.io.InputStream;\n import java.math.BigDecimal;\n import java.math.BigInteger;\n+import java.nio.charset.StandardCharsets;\n import java.time.OffsetDateTime;\n import java.time.ZonedDateTime;\n import java.util.HashMap;\n@@ -271,6 +273,52 @@ void shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed() {\n         assertThat(nested.getMessage(), containsString(\"$oid\"));\n     }\n \n+    @Test\n+    void shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull() {\n+        for (var wrapper : List.of(\"$date\", \"$numberLong\", \"$oid\", \"$numberDecimal\", \"$uuid\")) {\n+            var e = assertThrows(\n+                IllegalArgumentException.class,\n+                () -> encodeLines(\"{\\\"_id\\\": 1, \\\"name\\\": \\\"valid\\\"}\", \"{\\\"_id\\\": 2, \\\"value\\\": {\\\"\" + wrapper + \"\\\": null}}\"),\n+                wrapper\n+            );\n+\n+            assertThat(wrapper, e.getMessage(), containsString(\"Record 2, field 'value': value looks like an Extended JSON \" + wrapper + \" wrapper\"));\n+            assertThat(wrapper, e.getCause(), instanceOf(JsonParseException.class));\n+        }\n+    }\n+\n+    @Test\n+    void shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper() {\n+        // a null sibling fails like any other sibling instead of being dropped to leave a valid wrapper\n+        for (var sibling : List.of(\"1\", \"null\")) {\n+            var e = assertThrows(\n+                IllegalArgumentException.class,\n+                () -> encodeLines(\"{\\\"_id\\\": 2, \\\"o\\\": {\\\"$oid\\\": \\\"64b7f0a1c2d3e4f5a6b7c8d9\\\", \\\"x\\\": \" + sibling + \"}}\"),\n+                sibling\n+            );\n+\n+            assertThat(sibling, e.getMessage(), containsString(\"Record 1, field 'o': value looks like an Extended JSON $oid wrapper\"));\n+            assertThat(sibling, e.getCause(), instanceOf(JsonParseException.class));\n+        }\n+\n+        var nested = assertThrows(\n+            IllegalArgumentException.class,\n+            () -> encodeLines(\"{\\\"nested\\\": {\\\"at\\\": {\\\"$date\\\": {\\\"$numberLong\\\": \\\"1704067200000\\\", \\\"x\\\": null}}}}\")\n+        );\n+\n+        assertThat(nested.getMessage(), containsString(\"Record 1, field 'nested.at': value looks like an Extended JSON $date wrapper\"));\n+    }\n+\n+    @Test\n+    void shouldKeepNullWhenDriverReadsWrapperKeyAsDocument() throws Exception {\n+        // like a string value, a null under these keys is not a wrapper for the driver, so the object stays a document\n+        var encoded = encodeLines(\"{\\\"t\\\": {\\\"$type\\\": null}, \\\"r\\\": {\\\"$regex\\\": \\\"^a\\\", \\\"$options\\\": null}}\").getFirst();\n+\n+        assertThat(encoded.getDocument(\"t\").get(\"$type\").getBsonType(), is(BsonType.NULL));\n+        assertThat(encoded.getDocument(\"r\").getString(\"$regex\").getValue(), is(\"^a\"));\n+        assertThat(encoded.getDocument(\"r\").get(\"$options\").getBsonType(), is(BsonType.NULL));\n+    }\n+\n     @Test\n     void shouldEncodeOffsetDateTimeAsUtcBsonDate() throws Exception {\n         var encoded = encode(Map.of(\"createdAt\", OffsetDateTime.parse(\"2024-01-01T10:00:00+02:00\")));\n@@ -475,7 +523,16 @@ private List<BsonDocument> encode(Load load, List<Map<String, Object>> records)\n             FileSerde.write(output, record);\n         }\n \n-        return load.source(runContextFactory.of(), new ByteArrayInputStream(output.toByteArray()))\n+        return encode(load, new ByteArrayInputStream(output.toByteArray()));\n+    }\n+\n+    // records as a user's JSON lines file, so that null values reach Load as they are written\n+    private List<BsonDocument> encodeLines(String... lines) throws Exception {\n+        return encode(Load.builder().build(), new ByteArrayInputStream(String.join(\"\\n\", lines).getBytes(StandardCharsets.UTF_8)));\n+    }\n+\n+    private List<BsonDocument> encode(Load load, InputStream input) throws Exception {\n+        return load.source(runContextFactory.of(), input)\n             .map(model ->\n             {\n                 var document = (Document) ((InsertOneModel<?>) model).getDocument();",
+   "raw_url": "https://github.com/kestra-io/plugin-mongodb/raw/b41bed164eab480f5bc1f29e606c0691a37c0fe1/src%2Ftest%2Fjava%2Fio%2Fkestra%2Fplugin%2Fmongodb%2FLoadExtendedJsonTest.java",
+   "sha": "e1887caa9e5a4011a32d6bd5ef2f4704ec0a16f8",
+   "status": "modified"
+  }
+ ],
+ "retrieved_at": "2026-12-05T16:39:33+00:00",
+ "url": "https://api.github.com/repos/kestra-io/plugin-mongodb/pulls/231/files?page=1&per_page=100"
+}

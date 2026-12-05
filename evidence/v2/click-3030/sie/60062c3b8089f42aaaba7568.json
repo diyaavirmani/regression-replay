@@ -1,0 +1,41 @@
+{
+ "request_digest": "60062c3b8089f42aaaba7568322138c322143a8737902432546e893dfac6d9de",
+ "endpoint": "/v1/extract/fastino/gliner2-large-v1",
+ "model": "fastino/gliner2-large-v1",
+ "stage": "extraction.fields",
+ "recorded_at": "2026-12-05T16:49:52+00:00",
+ "request_id": "01a2471c-b1a7-7cc0-a513-27f1e3a97b39",
+ "input_tokens": 0,
+ "credits": 0.0,
+ "latency_ms": 928.5,
+ "headers": {
+  "X-Inference-Time": "5.8",
+  "X-Queue-Publish-Time": "24.0",
+  "X-Queue-Time": "35.0",
+  "X-Queue-Wait-Time": "55.2",
+  "X-Sie-Credits-Debited": "0",
+  "X-Sie-Credits-Debited-Decimal": "0.000000",
+  "X-Sie-Request-Id": "01a2471c-b1a7-7cc0-a513-27f1e3a97b39",
+  "X-Tokenization-Time": "0.0"
+ },
+ "response": {
+  "model": "fastino/gliner2-large-v1",
+  "items": [
+   {
+    "entities": [],
+    "classifications": [],
+    "relations": [],
+    "objects": [],
+    "data": {},
+    "error": {
+     "code": "INPUT_TOO_LONG",
+     "message": "GLiNER2 extraction requires the entire text to fit one word/subword window. Split the text into smaller items."
+    },
+    "id": "item-0"
+   }
+  ],
+  "usage": {
+   "input_tokens": 0
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "request_digest": "8b348f55814f941764e50189f20cbfcfb0a6dfe295c2e6128123f8bd611db938",
+ "endpoint": "/v1/extract/fastino/gliner2-large-v1",
+ "model": "fastino/gliner2-large-v1",
+ "stage": "extraction.fields",
+ "recorded_at": "2026-12-05T16:54:34+00:00",
+ "request_id": "01a24720-ff9f-7ad0-bfba-a9e50e7d2497",
+ "input_tokens": 389,
+ "credits": 8.0,
+ "latency_ms": 1048.4,
+ "headers": {
+  "X-Inference-Time": "74.3",
+  "X-Queue-Publish-Time": "0.1",
+  "X-Queue-Time": "106.3",
+  "X-Queue-Wait-Time": "129.1",
+  "X-Sie-Credits-Debited": "8",
+  "X-Sie-Credits-Debited-Decimal": "8.000000",
+  "X-Sie-Request-Id": "01a24720-ff9f-7ad0-bfba-a9e50e7d2497",
+  "X-Sie-Units-Input-Tokens": "389",
+  "X-Tokenization-Time": "0.0"
+ },
+ "response": {
+  "model": "fastino/gliner2-large-v1",
+  "items": [
+   {
+    "entities": [],
+    "classifications": [],
+    "relations": [],
+    "objects": [],
+    "data": {
+     "component": "click",
+     "expected": "offer three flags",
+     "versions": []
+    },
+    "id": "item-0"
+   }
+  ],
+  "usage": {
+   "input_tokens": 389,
+   "credits_charged": 8,
+   "credits_charged_decimal": "8.000000",
+   "rate_book_version": "2026-12-03-production-bootstrap-v70"
+  }
+ }
+}

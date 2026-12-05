@@ -1,0 +1,52 @@
+{
+  "schema": "regression-replay/v2-labels",
+  "frozen": "2026-12-05, committed before any live SIE run or execution scored against it",
+  "status": "development cases: the extractor and selection rules were developed while reading these threads, so these are NOT holdouts and their scores are not generalisation estimates",
+  "source": "each label restates what the GitHub discussion itself establishes (maintainer statements, reporter measurements, PR tests); no label was derived from a Regression Replay or SIE output",
+  "cases": {
+    "click-3030": {
+      "pr": "https://github.com/pallets/click/pull/3030",
+      "target_issues": [3024, 3025, 3050, 3054],
+      "not_explicitly_linked": [3025],
+      "after_merge_reports": [3050, 3054],
+      "issue_actions": {
+        "3024": "Evidence supports closure for the reported scenario",
+        "3025": "Evidence supports closure for the reported scenario",
+        "3050": "Evidence supports closure for the reported scenario",
+        "3054": "Clarify intended behaviour"
+      },
+      "reported_versions": {"3024": {"bad": "8.2.2", "good": "8.2.1"}, "3025": {"bad": "8.2.2", "good": "8.2.1"},
+                            "3050": {"bad": "8.2.2", "good": "8.2.1"}, "3054": {"bad": "8.2.2", "good": "8.2.1"}},
+      "disputed": {"3024": false, "3025": false, "3050": false, "3054": true},
+      "distinctions": [
+        {"pair": [3050, 3054], "field": "default", "note": "same string flag_value; #3054 adds an explicit default=False"},
+        {"pair": [3024, 3025], "same_configuration": true, "note": "secondary boolean flag with default=None; a maintainer closed #3025 as the same issue"}
+      ],
+      "fix_in": ["8.3.0", "8.3.1"], "fix_not_in": ["8.2.1", "8.2.2"]
+    },
+    "humanize-479": {
+      "pr": "https://github.com/python-humanize/humanize/pull/479",
+      "target_issues": [524, 534],
+      "distractors": [423],
+      "after_merge_reports": [524, 534],
+      "issue_actions": {"524": "Clarify intended behaviour", "534": "Clarify intended behaviour"},
+      "pr_scenarios": {"naturaltime far-future datetime": "RESOLVED_FOR_SCENARIO",
+                       "naturaltime negative timedelta": "RESOLVED_FOR_SCENARIO",
+                       "precisedelta negative timedelta": "RESOLVED_FOR_SCENARIO"},
+      "distinctions": [{"pair": [524, 479], "note": "same functions and exception (OverflowError) but a non-finite float input, which #479 does not change"},
+                       {"pair": [534, 479], "note": "negative timedeltas; sign normalisation is deliberate (prior art cited by the reporter)"}],
+      "fix_in": ["4.17.0"], "fix_not_in": ["4.15.0", "4.16.0"]
+    },
+    "kestra-231": {
+      "pr": "https://github.com/kestra-io/plugin-mongodb/pull/231",
+      "target_issues": [216],
+      "record_scenarios": {
+        "{\"$date\": null}": "shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+        "{\"$oid\": ..., \"x\": null}": "shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+        "{\"$numberLong\": null}": "shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull"
+      },
+      "v1_preserved": {"blind-sie": "UNVERIFIED", "blind-bm25": "UNVERIFIED", "blind-changed_first": "VERIFIED"},
+      "fix_in": ["v2.0.9"], "fix_not_in": ["v2.0.8"]
+    }
+  }
+}

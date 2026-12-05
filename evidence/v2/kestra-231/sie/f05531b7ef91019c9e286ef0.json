@@ -1,0 +1,53 @@
+{
+ "request_digest": "f05531b7ef91019c9e286ef0f4b78973029b0b3a069a3e2b5bfdc56abc49ccc1",
+ "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+ "model": "Qwen/Qwen3-Reranker-4B",
+ "stage": "execution.test_matching",
+ "recorded_at": "2026-12-05T16:53:39+00:00",
+ "request_id": "01a24720-2619-7312-82c6-36fd85c98f6a",
+ "input_tokens": 360,
+ "credits": 1.0,
+ "latency_ms": 935.8,
+ "headers": {
+  "X-Inference-Time": "25.1",
+  "X-Queue-Publish-Time": "0.1",
+  "X-Queue-Time": "50.5",
+  "X-Queue-Wait-Time": "66.7",
+  "X-Sie-Credits-Debited": "1",
+  "X-Sie-Credits-Debited-Decimal": "1.000000",
+  "X-Sie-Request-Id": "01a24720-2619-7312-82c6-36fd85c98f6a",
+  "X-Sie-Units-Content-Input-Tokens": "183",
+  "X-Sie-Units-Input-Tokens": "360",
+  "X-Sie-Units-Pairs": "3",
+  "X-Tokenization-Time": "0.0"
+ },
+ "response": {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "scores": [
+   {
+    "item_id": "shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+    "score": 0.9402797818183899,
+    "rank": 0
+   },
+   {
+    "item_id": "shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+    "score": 0.7996853590011597,
+    "rank": 1
+   },
+   {
+    "item_id": "shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+    "score": 0.5459259748458862,
+    "rank": 2
+   }
+  ],
+  "usage": {
+   "input_tokens": 360,
+   "input_tokens_details": {
+    "content_tokens": 183
+   },
+   "credits_charged": 1,
+   "credits_charged_decimal": "1.000000",
+   "rate_book_version": "2026-12-03-production-bootstrap-v70"
+  }
+ }
+}
