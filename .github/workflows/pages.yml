@@ -1,0 +1,57 @@
+name: demo site
+
+# Builds the public walkthrough of recorded runs from committed evidence. Pull requests build and validate it;
+# pushes to main also deploy it to GitHub Pages. Nothing here calls SIE or needs a secret.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0  # the site shows the commit that first added each run's evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and validate the site (standard library only)
+        run: python site/build.py --out _site --check
+      - name: Summarise the artifact
+        run: |
+          echo "files: $(find _site -type f | wc -l)"
+          du -sh _site
+          find _site -maxdepth 1 | sort
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: _site
+          # recorded pytest runs keep their JUnit XML in .rr-out folders; build.py --check rejects any other dot-path
+          include-hidden-files: true
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
