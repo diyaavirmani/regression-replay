@@ -132,6 +132,8 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
     retrieved = _now()
     for tool in ("read_github", "search_issues", "extract_scenarios", "generate_experiment"):
         policy.authorize(tool)
+    if sie.enabled():
+        sie.list_models()
     raw = gh.pull(owner, name, number)
     if perspective == "at_merge" and not cutoff:
         cutoff = raw.get("merged_at") or raw.get("created_at")
