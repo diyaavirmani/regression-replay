@@ -7,11 +7,29 @@ Proof: The test replay verified all 4 real fixes tried. When run on 4 control at
 
 **The fix merged. Which issues can you close?**
 
-**Demo:** [diyaavirmani.github.io/regression-replay](https://diyaavirmani.github.io/regression-replay/) is an interactive walkthrough of recorded runs.
-It shows the saved evidence in your browser, so there is nothing to install, no login and no API key. The site is built from the committed evidence by [`site/build.py`](site/build.py).
-
 Give Regression Replay a merged pull request. It finds related GitHub issues, replays the examples it can run
 on the versions people used, and drafts a reply for each issue. You decide what to post or close.
+
+## Links
+
+| What | Link |
+| --- | --- |
+| **Demo video** | Recording and upload pending |
+| **Deployed dashboard** | [Open Regression Replay](https://diyaavirmani.github.io/regression-replay/) |
+| Dashboard investigations | [Click #3030](https://diyaavirmani.github.io/regression-replay/#investigations/click) · [Kestra #231](https://diyaavirmani.github.io/regression-replay/#investigations/kestra) · [Humanize #479](https://diyaavirmani.github.io/regression-replay/#investigations/humanize) |
+| Recorded reports | [Click #3030](evidence/v2/click-3030/after_merge/report.md) · [Kestra #231](evidence/kestra-231-blind-sie-20261204T111441Z-096b44/report.md) · [Humanize #479](evidence/humanize-479-holdout-bm25-20261204T104059Z-869338/report.md) |
+| Screenshots | [Real runs](#real-runs) |
+| Demo script | [docs/demo.md](docs/demo.md) |
+| Setup and reproduction | [Quick start](#quick-start) · [Rebuild the Click investigation](#rebuild-the-click-plan) |
+| SIE models and usage | [Superlinked SIE Integration](#superlinked-sie-integration) · [Request ledger](evidence/v2/sie-budget.ledger.jsonl) |
+| Evaluation results | [Results](#results) · [With and without SIE](benchmarks/v2/results.json) · [Verifier comparison](benchmarks/results/verifier_comparison.md) |
+| Architecture | [How it works](#how-it-works) · [Architecture](#architecture) |
+| Deployment source | [Site builder](site/build.py) · [GitHub Pages workflow](.github/workflows/pages.yml) |
+| Safety | [Approval and blocked actions](#safety) |
+
+The deployed dashboard is an interactive walkthrough of recorded runs. It opens in your browser without installation, login or an API key.
+
+## A real investigation
 
 Two Click users left a command-line option out. In version 8.2.2, both got the text `'False'`.
 One had set `default=False` explicitly. That one setting changed what happened after [PR #3030](https://github.com/pallets/click/pull/3030).
@@ -26,17 +44,6 @@ a user **supplied** `--name` but left out its value. Before the merge, Click ret
 it exited with an error. The agent [flagged the change for review](evidence/v2/click-3030/after_merge/drafts/issue-3085.md).
 
 All three reports were filed after the merge. Use `--perspective at_merge` to limit the investigation to what maintainers knew at the time.
-
-## Links
-
-| What | Where to start |
-| --- | --- |
-| Read the evidence on GitHub | [Click #3030](evidence/v2/click-3030/after_merge/report.md) · [Humanize #479](evidence/v2/humanize-479/after_merge/report.md) · [Kestra #231](evidence/kestra-231-blind-sie-20261204T111441Z-096b44/report.md) |
-| See the dashboards | [Screenshots from real runs](#real-runs) · [Open the interactive reports locally](#quick-start) |
-| Try it without an API key | [Rebuild the Click investigation](#rebuild-the-click-plan) · [Run the safety demo](#safety) |
-| Inspect the models | [Superlinked SIE Integration](#superlinked-sie-integration) · [Request ledger](evidence/v2/sie-budget.ledger.jsonl) · [Recorded responses](evidence/v2/click-3030/sie) |
-| Check the numbers | [Results](#results) · [With and without SIE](benchmarks/v2/results.json) · [Verifier comparison](benchmarks/results/verifier_comparison.md) |
-| Explore the code | [Architecture](#architecture) · [Issue investigations](docs/v2.md) · [Test replay guide](docs/demo.md) |
 
 ## Superlinked SIE Integration
 
