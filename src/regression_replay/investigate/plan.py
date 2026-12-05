@@ -23,6 +23,7 @@ class InvestigationPlan(Strict):
     test_file: str = ""
     test_file_sha256: str = ""
     image: str = ""
+    profile_fingerprint: str = ""  # the reviewed repository profile: image, pins, build settings, limits, services
     cache_volume: str = ""
     limits: dict = Field(default_factory=dict)
     services: list[str] = Field(default_factory=list)
@@ -51,7 +52,7 @@ class InvestigationPlan(Strict):
 
     def scope(self) -> dict:
         """Everything the approval covers. Any change needs a new approval."""
-        return {"repository": self.repository, "pr": self.pr_url,
+        return {"repository": self.repository, "pr": self.pr_url, "profile_fingerprint": self.profile_fingerprint,
                 "versions": [(v.label, v.sha) for v in self.versions],
                 "experiments": sorted((e.id, e.template, e.fingerprint()) for e in self.experiments),
                 "test_file": self.test_file, "test_file_sha256": self.test_file_sha256,

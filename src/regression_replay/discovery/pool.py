@@ -25,7 +25,7 @@ def _under(path: str, roots: list[str]) -> bool:
 def changed_production_symbols(repo: Repo, profile: Profile, base: str, head: str) -> tuple[list[str], list[str]]:
     """Changed production files and the symbols (class or module/function names) they define."""
     files, symbols = [], []
-    for status, path in repo.changed_files(base, head):
+    for _status, path in repo.changed_files(base, head):
         if not _under(path, profile.adapter.source_roots):
             continue
         files.append(path)

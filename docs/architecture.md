@@ -36,8 +36,10 @@ profile (TOML) ├─> plan ──> approval ──> replay (baseline, candidate
    profile-level replacement fixture, such as `MongoDbContainer.java`, that reads a runner-provided service URI. Overlays are
    restricted to test roots, and build files are refused.
 5. **Approve** (`policy.py`). `prepare_workspace` and `execute_test` need an approval whose `scope_digest` equals
-   `sha256(canonical JSON of the attempt scope)`. Any change to the selector, overlays, image, limits or services changes the
-   digest, so the change needs a new approval. Some tools are denied outright and are never launched: `push_branch`,
+   `sha256(canonical JSON of the attempt scope)`. The scope includes the profile fingerprint, which covers the image,
+   dependency pins, build settings, limits, repeats, services (image, command, user, capabilities) and service overlays.
+   Any change to the selector, overlays or that environment changes the digest, so the change needs a new approval, and
+   `rr run` / `rr investigation-run` stop with BLOCKED when the profile on disk differs from the one the plan was made with. Some tools are denied outright and are never launched: `push_branch`,
    `force_push`, `run_shell`, `modify_production_code`, `mount_host_path`, `use_host_docker_socket` and others.
 6. **Replay** (`replay.py`, `sandbox.py`, `adapters/`). Each side and each repeat gets a fresh container (details below). The
    repeats are interleaved (baseline 1, candidate 1, baseline 2, candidate 2), and the run stops early when repeat 1 is invalid.

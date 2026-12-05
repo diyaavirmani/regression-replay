@@ -142,7 +142,7 @@ def _call_contrasts(scenarios: list[Scenario], out: Generated) -> None:
             sa, sb = a.signature, b.signature
             if sa["function"] != sb["function"] or sa["kwargs"] != sb["kwargs"] or len(sa["args"]) != len(sb["args"]):
                 continue
-            diff = [k for k, (x, y) in enumerate(zip(sa["args"], sb["args"])) if x != y]
+            diff = [k for k, (x, y) in enumerate(zip(sa["args"], sb["args"], strict=False)) if x != y]
             if len(diff) != 1 or len(out.contrast_pairs) >= MAX_CONTRASTS or \
                     sum(1 for c in out.contrast_pairs if c["left"] == a.id) >= 2:
                 continue

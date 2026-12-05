@@ -155,6 +155,7 @@ class RelatedIssue(Strict):
     reproduction_info: Literal["sufficient", "partial", "insufficient"] = "insufficient"
     ranks: dict[str, int] = Field(default_factory=dict)      # strategy -> 1-based rank
     scores: dict[str, float] = Field(default_factory=dict)   # strategy -> raw score
+    historical: dict = Field(default_factory=dict)            # at_merge: reconstructed state/title and their basis
 
 
 class VersionRef(Strict):

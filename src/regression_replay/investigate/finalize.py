@@ -11,8 +11,9 @@ import json
 from pathlib import Path
 
 from ..gitrepo import Repo
-from .models import BackportFinding, Contrast, ExecutionRun, ExperimentSpec, Recommendation, ScenarioOutcome, VersionRef
-from .outcomes import contrast_finding, measured, scenario_outcome
+from .models import (BackportFinding, Contrast, ExecutionRun, Expectation, ExperimentSpec, Recommendation, ScenarioOutcome,
+                     VersionRef)
+from .outcomes import contrast_finding, measured, same_behaviour, scenario_outcome
 from .versions import backport_findings
 
 DRAFT_NOTE = "DRAFT for a maintainer to edit. Not posted anywhere by Regression Replay."
@@ -23,21 +24,26 @@ def load_runs(inv_dir: Path) -> list[ExecutionRun]:
 
 
 def claim_checks(scenario: dict, spec: ExperimentSpec, runs: list[ExecutionRun]) -> list[dict]:
-    """Compare what the reporter said a version returned with what was measured on that version."""
+    """Compare what the reporter said a version returned with what was measured on that version. Values are
+    compared as values with their types (``returns 1`` is not confirmed by a measured ``returns 10``)."""
     out = []
     for c in scenario.get("extraction", {}).get("claims", []):
         obs = [o for r in runs if r.version == c["version"] for o in r.observations if o.experiment_id == spec.id]
-        found = {m.describe() for m in (measured(o) for o in obs) if m is not None}
-        stated = f"returns {c['value']!r} ({c['type_name']})" if not c.get("exception") else f"raises {c['exception']}"
+        found = {m.model_dump_json(): m for m in (measured(o) for o in obs) if m is not None}
+        if c.get("exception"):
+            stated_e = Expectation(kind="raises", exception=c["exception"])
+            stated = f"raises {c['exception']}"
+        else:
+            stated_e = Expectation(kind="equals", value=c["value"], type_name=c.get("type_name"))
+            stated = f"returns {c['value']!r} ({c.get('type_name')})"
         if not obs:
             verdict = "not measured (version not run)"
         elif len(found) != 1:
             verdict = "not measured consistently"
         else:
-            m = next(iter(found))
-            same = m.startswith(f"returns {c['value']!r}") and f"({c['type_name']})" in m if not c.get("exception") else c["exception"] in m
-            verdict = "confirmed" if same else "differs"
-        out.append({"version": c["version"], "subject": c["subject"], "stated": stated, "measured": sorted(found),
+            verdict = "confirmed" if same_behaviour(stated_e, next(iter(found.values()))) else "differs"
+        out.append({"version": c["version"], "subject": c["subject"], "stated": stated,
+                    "measured": sorted(m.describe() for m in found.values()),
                     "verdict": verdict, "quote": c.get("quote", ""), "source_url": c.get("source_url", "")})
     return out
 

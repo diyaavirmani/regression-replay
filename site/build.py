@@ -17,7 +17,6 @@ from __future__ import annotations
 import argparse
 import html
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -279,7 +278,7 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
         "investigated": r["number"] in selected} for r in inv["related"]]
     scenarios = {}
     for s in inv["scenarios"]:
-        def facts(field):
+        def facts(field, s=s):
             return [{"value": f.get("value"), "basis": f.get("basis"), "quote": clip(f.get("quote"), 400),
                      "source_url": f.get("source_url"), "field": f.get("field")} for f in s.get(field, [])]
         scenarios[s["id"]] = {"id": s["id"], "title": s.get("title"), "sources": s.get("sources", []),
@@ -394,6 +393,7 @@ def results(metrics: dict, verifier: dict, v2: dict) -> dict:
                 "dedup_rule": verifier.get("dedup_rule")},
             "verified_executions": metrics["verified_executions"],
             "distinct_fixes_verified": metrics["distinct_fixes_verified"],
+            "distinct_fixes_executed": metrics["distinct_fixes_executed"],
             "control_attempts": metrics["control_attempts"], "distinct_control_tests": metrics["distinct_control_tests"],
             "sie_costs": metrics["sie_costs"],
             "median_execution_seconds": metrics["median_execution_seconds_per_verified_run"],
@@ -544,7 +544,7 @@ def rewrite_outbound(out: Path, commit: str | None, tracked: set[str] | None = N
     for page in (out / "evidence").rglob("*.html"):
         text = page.read_text()
 
-        def fix(m):
+        def fix(m, page=page):
             nonlocal changed
             url = m.group("url")
             if not url or url.startswith(("http:", "https:", "mailto:", "#", "data:", "javascript:")):
@@ -614,8 +614,32 @@ def write_listings(out: Path, commit: str | None) -> int:
     return count
 
 
+SITE_MARKERS = ("index.html", "assets/app.js", "assets/data.js")
+
+
+def replaceable(out: Path) -> str | None:
+    """Why ``out`` must not be deleted, or None. Only an empty folder or a previous site build is replaced."""
+    target = out.resolve()
+    protected = {Path("/").resolve(), Path.home().resolve(), ROOT.resolve(), *ROOT.resolve().parents}
+    if target in protected:
+        return f"refusing to replace {out}: it is the repository, one of its parents, the home folder or /"
+    if not target.exists():
+        return None
+    if not target.is_dir():
+        return f"refusing to replace {out}: it is not a folder"
+    entries = list(target.iterdir())
+    if not entries:
+        return None
+    if all((target / m).is_file() for m in SITE_MARKERS) and not any((target / x).exists() for x in (".git", "pyproject.toml", "src")):
+        return None
+    return f"refusing to replace {out}: it is not empty and is not a previous site build"
+
+
 def build(out: Path) -> dict:
     info = git_info()
+    problem = replaceable(out)
+    if problem:
+        raise SystemExit(problem)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)

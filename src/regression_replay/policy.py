@@ -34,6 +34,7 @@ TOOLS: dict[str, tuple[str, bool]] = {
     "generate_report": ("write local reports", False),
     # V2 investigations
     "read_github": ("read public GitHub records through the read-only API allow-list", False),
+    "read_public_reference": ("read a file another repository publishes, anonymously and without credentials", False),
     "search_issues": ("search the repository's public issues (read-only)", False),
     "extract_scenarios": ("parse untrusted report text into typed fields; the text is never executed", False),
     "generate_experiment": ("build typed, validated experiment specs for human review", False),

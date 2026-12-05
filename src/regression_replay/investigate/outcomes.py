@@ -13,6 +13,23 @@ from collections import Counter
 from .models import Expectation, ExecutionRun, ExperimentSpec, Observation, ScenarioOutcome, VersionRef, VersionResult
 
 
+def _type_of(e: Expectation) -> str:
+    return e.type_name or type(e.value).__name__
+
+
+def same_behaviour(a: Expectation | None, b: Expectation | None) -> bool:
+    """Whether two concrete predicates describe the same behaviour, compared by meaning rather than by how they
+    were written: a measured ``returns 5 (int)`` equals a literal ``returns 5``; ``returns 1`` never equals
+    ``returns 10`` or ``returns True``; relative predicates are never equal to anything."""
+    if a is None or b is None or a.relative or b.relative or a.kind != b.kind:
+        return False
+    if a.kind == "raises":
+        return a.exception == b.exception
+    if a.kind == "no_exception":
+        return True
+    return _type_of(a) == _type_of(b) and a.value == b.value
+
+
 def satisfies(raw: dict, e: Expectation | None) -> bool:
     if e is None or e.relative:
         return False
@@ -195,8 +212,7 @@ def scenario_outcome(spec: ExperimentSpec, versions: list[VersionRef], runs: lis
             return done("PRESERVED", "the control behaviour was observed on every tested version")
         changed = [r.version for r in usable if r.status != "EXPECTED"]
         return done("INCONCLUSIVE", "the control behaviour differed on " + ", ".join(changed))
-    if original.symptom is not None and original.symptom.relative and spec.symptom is not None and \
-            spec.expected is not None and spec.symptom == spec.expected.model_copy(update={"resolved_from": spec.symptom.resolved_from}):
+    if original.symptom is not None and original.symptom.relative and same_behaviour(spec.symptom, spec.expected):
         return done("NOT_REPRODUCED", f"the version the reporter called bad ({original.symptom.version}) and the version "
                     f"they called good ({original.expected.version if original.expected else '?'}) behaved the same here")
     if spec.expected is None or (original.symptom is not None and original.symptom.relative and spec.symptom is None):
@@ -231,7 +247,7 @@ def contrast_finding(left: ExperimentSpec, right: ExperimentSpec, versions: list
     """Compare a controlled pair that differs in one field, version by version."""
     changed, same, unknown = [], [], []
     for v in versions:
-        def seen(spec):
+        def seen(spec, v=v):
             obs = [o for r in runs if r.version == v.label for o in r.observations
                    if o.experiment_id == spec.id and o.classification not in ("invalid", "incompatible")]
             return {observed_text(o) for o in obs}

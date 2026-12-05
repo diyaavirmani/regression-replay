@@ -22,9 +22,10 @@ from . import discovery as disc
 from .experiments import generate
 from .extract import extract_issue, extract_pr
 from .github import GitHub, parse_pr_url
-from .ingest import fetch_permalink, ingest_issue, ingest_pr, permalinks
+from .ingest import fetch_permalink, historical_view, ingest_issue, ingest_pr, permalinks
 from .models import RelatedIssue, Scenario, VersionRef
 from .plan import InvestigationPlan
+from .public_refs import PublicRefs
 from .sie import SieService
 from .templates import TEST_FILE, render
 from .versions import commit_date, is_ancestor, resolve_ref
@@ -42,6 +43,11 @@ FIELD_SCHEMA = {"type": "object", "properties": {
     "expected": {"type": "string", "description": "what the reporter expected to happen"},
     "trigger": {"type": "string", "description": "the input or action that triggers the problem"},
     "versions": {"type": "array", "items": {"type": "string"}, "description": "library versions mentioned"}}}
+
+
+# Files and folders an investigation writes. Their presence means --out already holds results.
+RESULT_FILES = ("investigation.json", "plan.json", "test_rr_scenarios.py", "approvals.json", "outcomes.json",
+                "executions", "drafts", "report.html", "report.md", "audit.jsonl")
 
 
 def _now() -> str:
@@ -124,13 +130,19 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
                 offline: bool = False, snapshots: Path | None = None, profile=None, repeats: int = 2, max_repeats: int = 2,
                 time_budget_s: int = 900, v1_runs: list[Path] = (), log=print) -> dict:
     owner, name, number = parse_pr_url(pr_url)
+    leftovers = [n for n in RESULT_FILES if (out / n).exists()]
+    if leftovers:
+        raise ValueError(f"{out} already holds an investigation ({', '.join(leftovers[:4])}); use a new --out so "
+                         "earlier and new results are never mixed (saved GitHub snapshots and SIE recordings may be "
+                         "reused through --snapshots and --sie-store)")
     out.mkdir(parents=True, exist_ok=True)
-    gh = GitHub(snapshot_dir=snapshots or out / "github", offline=offline)
+    gh = GitHub(snapshot_dir=snapshots or out / "github", offline=offline, home=(owner, name))
+    public = PublicRefs((snapshots or out / "github").parent / "public-refs", offline=offline)
     audit = AuditLog(out / "audit.jsonl", f"{name}-{number}")
     policy = Policy(audit)
     sie = sie or SieService("off", None)
     retrieved = _now()
-    for tool in ("read_github", "search_issues", "extract_scenarios", "generate_experiment"):
+    for tool in ("read_github", "search_issues", "extract_scenarios", "generate_experiment", "read_public_reference"):
         policy.authorize(tool)
     if sie.enabled():
         sie.list_models()
@@ -146,6 +158,8 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
     repo = Repo(repo_path)
     tags = list_tags(repo)
     issue_docs, events, scenarios, stances, linked_docs = {}, {}, [], {}, {}
+    extraction_errors: dict[int, str] = {}
+    history: dict[int, dict] = {}
     queue = list(d.related)
     seen: set[int] = set()
     while queue:
@@ -155,23 +169,37 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
         seen.add(rel.number)
         issue, docs, evs = ingest_issue(gh, owner, name, rel.number, cutoff if perspective == "at_merge" else None, retrieved)
         issue_docs[rel.number], events[rel.number] = docs, evs
+        title = rel.title
+        if perspective == "at_merge" and cutoff:
+            history[rel.number] = historical_view(gh, owner, name, rel.number, issue, cutoff)
+            title = history[rel.number]["title"] or rel.title
         urls = list(dict.fromkeys(u for doc in docs if doc.source.author_association not in ("MEMBER", "OWNER", "COLLABORATOR")
                                   for u in permalinks(doc.text)))[:6]
-        linked = [x for u in urls for x in [fetch_permalink(gh, u, retrieved)] if x]
+        linked = [x for u in urls for x in [fetch_permalink(gh, u, retrieved, public=public, home=(owner, name))] if x]
         linked_docs[rel.number] = linked
-        scs, st = extract_issue(rel.number, rel.title, docs, linked, perspective, _package(profile, name),
-                                tags, rel.author)
+        try:
+            scs, st = extract_issue(rel.number, title, docs, linked, perspective, _package(profile, name),
+                                    tags, rel.author)
+        except (RecursionError, MemoryError, TypeError, ValueError) as exc:
+            # hostile or malformed report text: this issue gets no scenarios, the investigation continues
+            scs, st = [], []
+            extraction_errors[rel.number] = f"{type(exc).__name__}: {str(exc)[:160]}"
+            log(f"  #{rel.number}: report text could not be parsed safely ({type(exc).__name__}); no scenarios")
         scenarios += scs
         stances[rel.number] = st
         strong = any(k in " ".join(rel.relationships) for k in ("closing keyword", "cross-referenced"))
         if rel in d.related and strong:
             for n in disc.add_linked(d, pr, rel.number, evs, gh, cutoff if perspective == "at_merge" else None):
                 queue.append(next(r for r in d.related if r.number == n))
+    for ref in public.records:
+        audit.record("read_public_reference", "permitted" if ref["status"] == "used" else "denied", "not required",
+                     ref["reason"], result=ref["status"], inputs={"url": ref["url"], "access": "anonymous"})
     by_issue: dict[int, list[Scenario]] = {}
     for sc in scenarios:
         by_issue.setdefault(int(sc.id[1:].split("_")[0]), []).append(sc)
     related = [r.model_copy(update={"reproduction_info": reproduction_info(by_issue.get(r.number, [])),
-                                    "reported_symptom": _symptom(issue_docs.get(r.number))}) for r in d.related]
+                                    "reported_symptom": _symptom(issue_docs.get(r.number)),
+                                    **_as_of_cutoff(history.get(r.number), perspective)}) for r in d.related]
     since = _last_release_before(repo, tags, pr.merged_at or retrieved)
     related.sort(key=lambda r: disc.priority(r, since))
     selected = select_issues(related, since, max_issues)
@@ -211,6 +239,7 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
         "same_configuration": gen.same_configuration, "contrast_pairs": gen.contrast_pairs,
         "versions": [v.model_dump() for v in versions],
         "github_requests": len(gh.requests), "github_from_snapshot": sum(1 for r in gh.requests if r.get("from") == "snapshot"),
+        "external_references": public.records, "extraction_errors": {str(k): v for k, v in extraction_errors.items()},
     }
     plan = None
     if gen.specs and profile is not None:
@@ -219,7 +248,7 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
                                  repository_url=f"https://github.com/{owner}/{name}", pr_url=pr_url, perspective=perspective,
                                  package=_package(profile, name), versions=versions, experiments=gen.specs, test_file=TEST_FILE,
                                  test_file_sha256=digest(test_source), image=profile.runtime.image,
-                                 cache_volume=profile.runtime.cache_volume, limits=dataclasses.asdict(pytest_adapter.limits(profile)),
+                                 profile_fingerprint=profile.fingerprint(), cache_volume=profile.runtime.cache_volume, limits=dataclasses.asdict(pytest_adapter.limits(profile)),
                                  repeats=repeats, max_repeats=max_repeats, time_budget_s=time_budget_s,
                                  notes=["every version is an immutable commit SHA", "network: none during execution"])
         (out / "plan.json").write_text(plan.model_dump_json(indent=2))
@@ -322,6 +351,20 @@ def _v1_evidence(run_dirs) -> list[dict]:
         r = json.loads(p.read_text())
         out.append({"run_id": r.get("run_id"), "state": r.get("state"), "verdict": r.get("final_verdict"),
                     "headline": r.get("headline", "")[:240], "dir": str(d), "label": "historical (V1 recorded run)"})
+    return out
+
+
+def _as_of_cutoff(view: dict | None, perspective: str) -> dict:
+    """Under at_merge, an issue's state and title are what the timeline says they were at the cutoff (or unknown),
+    never today's values."""
+    if perspective != "at_merge":
+        return {}
+    if not view:
+        return {"state": "unknown", "closed_at": None,
+                "historical": {"state_basis": "the issue was not read, so its state at the cutoff is unknown"}}
+    out = {"state": view["state"], "closed_at": view["closed_at"], "historical": view}
+    if view.get("title"):
+        out["title"] = view["title"]
     return out
 
 

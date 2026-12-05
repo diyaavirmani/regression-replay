@@ -76,6 +76,7 @@ def cmd_approve(args) -> int:
     plan = InvestigationPlan.model_validate_json((inv / "plan.json").read_text())
     sd = digest(plan.scope())
     print(json.dumps({"versions": [(v.label, v.sha[:12]) for v in plan.versions], "experiments": [e.id for e in plan.experiments],
+                      "image": plan.image, "profile_fingerprint": plan.profile_fingerprint[:16], "limits": plan.limits,
                       "repeats": plan.repeats, "max_repeats": plan.max_repeats, "time_budget_s": plan.time_budget_s,
                       "max_executions": plan.max_executions, "network": "none", "scope_digest": sd}, indent=1))
     audit = AuditLog(inv / "audit.jsonl", plan.investigation_id)
@@ -125,7 +126,12 @@ def cmd_run(args) -> int:
     policy = Policy(AuditLog(inv / "audit.jsonl", plan.investigation_id), approvals)
     repo, profile = Repo(Path(args.repo)), load_profile(Path(args.profile))
     test_source = (inv / "test_rr_scenarios.py").read_text()
-    runs = execute(repo, profile, plan, test_source, inv, Docker(), policy)
+    from .execute import ExecutionBlocked
+    try:
+        runs = execute(repo, profile, plan, test_source, inv, Docker(), policy)
+    except ExecutionBlocked as exc:
+        print(f"BLOCKED: {exc}")
+        return 3
     finalize(inv, repo, runs)
     print(f"{len(runs)} runs; report: {write(inv)}")
     return 0
@@ -136,7 +142,11 @@ def cmd_report(args) -> int:
     from .finalize import finalize
     from .report import write
     inv = Path(args.investigation)
-    if (inv / "executions").exists() or args.repo:
+    if (inv / "executions").exists() and not args.repo:
+        print("investigation-report: this investigation has executions; pass --repo <clone> to recompute outcomes "
+              "(release ancestry is read from Git)", file=sys.stderr)
+        return 2
+    if args.repo:
         finalize(inv, Repo(Path(args.repo)))
     print(write(inv))
     return 0
@@ -167,7 +177,7 @@ def register(sub) -> None:
     p.add_argument("--time-budget", type=int, default=900)
     p.add_argument("--v1-runs", nargs="*", help="recorded V1 run directories to show as historical evidence")
     p.set_defaults(func=cmd_investigate)
-    p = sub.add_parser("investigation-approve")
+    p = sub.add_parser("investigation-approve", help="V2: record a human approval of an investigation plan")
     p.add_argument("investigation")
     p.add_argument("--by", required=True)
     p.add_argument("--channel", required=True)
@@ -186,7 +196,7 @@ def register(sub) -> None:
     p.add_argument("--repo", required=True)
     p.add_argument("--profile", required=True)
     p.set_defaults(func=cmd_run)
-    p = sub.add_parser("investigation-report")
+    p = sub.add_parser("investigation-report", help="V2: recompute outcomes and write the investigation report")
     p.add_argument("investigation")
     p.add_argument("--repo")
     p.set_defaults(func=cmd_report)

@@ -13,9 +13,11 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from ..adapters import pytest_adapter
 from ..evidence import EvidenceError, parse_junit_xml
-from ..gitrepo import Repo
+from ..gitrepo import GitError, Repo, contained, write_into
 from ..policy import Policy
 from ..profile import Profile
 from ..replay import expected_package_hashes
@@ -41,6 +43,26 @@ def _ts(value: str | None):
     except ValueError:
         return None
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+def environment_changes(profile: Profile, plan: InvestigationPlan) -> list[str]:
+    """Differences between the profile used now and the one the approved plan was made with."""
+    import dataclasses
+    if profile is None:
+        return ["no repository profile was supplied"]
+    changes = []
+    if not plan.profile_fingerprint:
+        changes.append("the plan does not record the profile it was made with (made by an older version); plan again")
+    elif profile.fingerprint() != plan.profile_fingerprint:
+        changes.append(f"the repository profile changed after planning (fingerprint {plan.profile_fingerprint[:12]} -> "
+                       f"{profile.fingerprint()[:12]})")
+    if profile.runtime.image != plan.image:
+        changes.append(f"runtime image {plan.image} -> {profile.runtime.image}")
+    if profile.runtime.cache_volume != plan.cache_volume:
+        changes.append(f"dependency cache {plan.cache_volume} -> {profile.runtime.cache_volume}")
+    if dataclasses.asdict(pytest_adapter.limits(profile)) != plan.limits:
+        changes.append("execution limits changed")
+    return changes
 
 
 def container_spec(profile: Profile, plan: InvestigationPlan) -> ContainerSpec:
@@ -71,7 +93,7 @@ def validate_run(run: ExecutionRun, export: Path | None, specs: list[ExperimentS
         return run.model_copy(update={"problems": problems})
     try:
         outcomes, stamps = parse_junit_xml(xml)
-    except EvidenceError as exc:
+    except (EvidenceError, ValueError, OSError) as exc:
         return run.model_copy(update={"problems": problems + [str(exc)]})
     lo, hi = _ts(started), _ts(finished)
     if lo and hi and stamps and not all(lo - _SKEW <= s <= hi + _SKEW for s in stamps):
@@ -80,9 +102,8 @@ def validate_run(run: ExecutionRun, export: Path | None, specs: list[ExperimentS
     imported = None
     origin_file = next(iter(export.rglob("origin.json")), None)
     if origin_file is not None:
-        try:
-            imported = json.loads(origin_file.read_text())
-        except json.JSONDecodeError:
+        imported = pytest_adapter.read_origin(origin_file)
+        if "error" in imported:
             imported = None
     problems += pytest_adapter.origin_problems(imported, expected_hashes)
     obs_dir = next((p for p in export.rglob("observations") if p.is_dir()), None)
@@ -92,14 +113,21 @@ def validate_run(run: ExecutionRun, export: Path | None, specs: list[ExperimentS
         raw = None
         if obs_dir is not None and (obs_dir / f"{spec.id}.json").exists():
             try:
-                raw = json.loads((obs_dir / f"{spec.id}.json").read_text())
-            except json.JSONDecodeError:
+                raw = json.loads((obs_dir / f"{spec.id}.json").read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError, ValueError, RecursionError):
+                raw = None
+            if not isinstance(raw, dict):
                 raw = None
         if case is None or raw is None:
             observations.append(Observation(experiment_id=spec.id, spec_digest=spec.fingerprint(), classification="invalid",
                                             note="the experiment did not run or recorded no observation"))
             continue
-        obs = classify(raw, spec)
+        try:
+            obs = classify(raw, spec)
+        except (ValidationError, TypeError, ValueError):
+            observations.append(Observation(experiment_id=spec.id, spec_digest=spec.fingerprint(), classification="invalid",
+                                            note="the observation record is malformed"))
+            continue
         if raw.get("spec_digest") != spec.fingerprint():
             obs = obs.model_copy(update={"classification": "invalid", "note": "observation does not carry the approved spec digest"})
         elif spec.expected is not None and not spec.expected.relative and obs.classification != "incompatible":
@@ -124,18 +152,18 @@ def run_once(repo: Repo, profile: Profile, plan: InvestigationPlan, test_source:
     workdir = out / "workspace" / "work"
     base = dict(version=version.label, sha=version.sha, repeat=repeat, image=profile.runtime.image,
                 test_file=plan.test_file, test_file_sha256=digest(test_source), evidence_dir=str(out))
+    if (out / "workspace").exists():  # never reuse a snapshot left behind by an earlier failure
+        shutil.rmtree(out / "workspace")
     try:
         repo.export(version.sha, workdir)
-        target = workdir / plan.test_file
-        if target.exists():
+        target = contained(workdir, plan.test_file)
+        if target.exists() or target.is_symlink():
             raise ExecutionBlocked(f"{plan.test_file} already exists in {version.label}; refusing to overwrite repository files")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(test_source, encoding="utf-8")
-        (workdir / ".rr").mkdir(exist_ok=True)
-        shutil.copyfile(DRIVER, workdir / ".rr" / "scenario_driver.py")
+        write_into(workdir, plan.test_file, test_source)
+        write_into(workdir, ".rr/scenario_driver.py", DRIVER.read_bytes())
         policy.launched()
         result = docker.run(container_spec(profile, plan), workdir, out)
-    except (SandboxError, OSError, ValueError, ExecutionBlocked) as exc:
+    except (SandboxError, OSError, ValueError, ExecutionBlocked, GitError) as exc:
         now = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
         return ExecutionRun(**base, started_at=now, finished_at=now, duration_s=0, exit_code=None, timed_out=False,
                             problems=[f"infrastructure: {exc}"], infrastructure=True)
@@ -167,6 +195,13 @@ def execute(repo: Repo, profile: Profile, plan: InvestigationPlan, test_source: 
     from ..models import digest
     if digest(test_source) != plan.test_file_sha256:
         raise ExecutionBlocked("the rendered test file differs from the approved one")
+    changes = environment_changes(profile, plan)
+    if changes:
+        reason = "; ".join(changes) + ". Execution uses only the approved environment: plan and approve again."
+        policy.audit.record("execute_experiment", "denied", "scope changed", reason,
+                            inputs={"plan_profile_fingerprint": plan.profile_fingerprint,
+                                    "profile_fingerprint": profile.fingerprint() if profile is not None else None})
+        raise ExecutionBlocked(reason)
     decision = policy.authorize("execute_experiment", plan.scope(), {"versions": [v.label for v in plan.versions],
                                                                      "experiments": [e.id for e in plan.experiments]})
     if not decision.allowed:

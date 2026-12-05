@@ -25,7 +25,15 @@
     return esc(d.toISOString().replace("T", " ").slice(0, 16) + " UTC");
   };
   const day = (iso) => (iso ? esc(String(iso).slice(0, 10)) : NR);
-  const a = (href, text, attrs = "") => `<a href="${esc(href)}"${attrs}>${text}</a>`;
+  // Only in-page anchors, relative paths and https links are rendered as links; anything else (javascript:, data:)
+  // becomes an inert "#". Every href in the data passes through here.
+  const safeHref = (href) => {
+    const h = String(href ?? "").trim();
+    if (/^#[\w\-/.:]*$/.test(h) || /^https:\/\/[\w.-]+(:\d+)?(\/[^\s"'<>`]*)?$/.test(h)) return h;
+    if (h && !/^[a-z][a-z0-9+.-]*:/i.test(h) && !h.startsWith("//") && !/[\s"'<>`]/.test(h)) return h;
+    return "#";
+  };
+  const a = (href, text, attrs = "") => `<a href="${esc(safeHref(href))}"${attrs}>${text}</a>`;
   const code = (s) => `<code>${esc(s)}</code>`;
   // verdict codes such as RESOLVED_FOR_SCENARIO read as words; the code itself is kept in the title
   const tag = (text, tone = "neutral") => {
@@ -354,10 +362,17 @@
       `<div class="views" role="tablist" aria-label="${esc(c.label)} views">${c.views.map(([k, l]) =>
         `<button class="view-tab" role="tab" id="view-${k}" data-key="${k}" aria-controls="view-panel" aria-selected="${k === state.view}" tabindex="${k === state.view ? 0 : -1}">${esc(l)}</button>`).join("")}</div>` +
       `<div class="view-panel" id="view-panel" role="tabpanel" aria-labelledby="view-${state.view}" tabindex="0"></div>`;
-    const vt = tabs($(".views", panel), (key) => { if (key === state.view && $("#view-panel").innerHTML) return; state.view = key; renderView(); syncHash(); });
+    const vt = tabs($(".views", panel), (key) => { if (key === state.view && $("#view-panel").innerHTML) return; state.view = key; renderView(); syncHash(); announce(); });
     panel._views = vt;
     $("#walk-start").addEventListener("click", () => startWalk(c.key));
     renderView();
+  }
+
+  // The case panel is not a live region (that read the whole panel aloud on every switch); a short status line is.
+  function announce() {
+    const c = CASES.find((x) => x.key === state.case), v = c && c.views.find(([k]) => k === state.view);
+    const live = $("#case-status");
+    if (live && c) live.textContent = `${c.label}: ${v ? v[1] : state.view}`;
   }
 
   function renderView() {
@@ -610,7 +625,7 @@
 
   // ------------------------------------------------------------------------------------------------ V1 shared views
   function runsTable(r, att) {
-    return `<div class="scroll"><table><thead><tr><th>Run</th><th>Commit</th><th>Result</th><th class="num">Exit</th><th class="num">Duration</th><th>Failure</th><th>Matches the claim</th></tr></thead><tbody>` +
+    return `<div class="scroll"><table class="runs-table"><thead><tr><th>Run</th><th>Commit</th><th>Result</th><th class="num">Exit</th><th class="num">Duration</th><th>Failure</th><th>Matches the claim</th></tr></thead><tbody>` +
       att.runs.map((x, i) => {
         const id = `run-${r.run_id}-${i}`;
         return `<tr><td class="nowrap"><button class="expander" type="button" aria-expanded="false" aria-controls="${esc(id)}">${esc(x.side)} ${esc(x.repeat)}</button></td>` +
@@ -802,7 +817,7 @@
       return [
         { view: "summary", target: "#kestra-steps", title: "The claim and the candidate tests", text: `${r.pool_size} candidate tests for the reported bug: ${r.claim.issue_title}.` },
         { view: "sie", target: ".grid3", title: "SIE picks a test", text: `The reranker put ${att.test} first. BM25 picked the same one.` },
-        { view: "execution", target: ".matrix, table", title: "Red before, green after", text: `Baseline: ${sideSummary(att, "baseline")}. Fix: ${sideSummary(att, "candidate")}. A plain red-to-green check would accept this.` },
+        { view: "execution", target: ".runs-table", title: "Red before, green after", text: `Baseline: ${sideSummary(att, "baseline")}. Fix: ${sideSummary(att, "candidate")}. A plain red-to-green check would accept this.` },
         { view: "summary", target: "#kestra-compare", title: "But the failure concerns a different condition", text: att.observed?.detail || "" },
         { view: "summary", target: "#verdict", title: `Verdict: ${att.verdict}`, text: att.reasons.join(" ") },
         { view: "summary", target: "#kestra-verified", title: "The right test, in other recorded runs", text: "The test chosen in diff order (changed_first) and the operator-guided test both verified the claim." },
@@ -813,7 +828,7 @@
       return [
         { view: "summary", target: "#humanize-steps", title: "A frozen holdout", text: r.purpose || "" },
         { view: "sie", target: ".grid3", title: "BM25 chooses the test", text: att.selection_reason },
-        { view: "execution", target: "table", title: "Fails before, passes after", text: `Baseline: ${sideSummary(att, "baseline")} with ${att.runs[0].failure_type}. Fix: ${sideSummary(att, "candidate")}.` },
+        { view: "execution", target: ".runs-table", title: "Fails before, passes after", text: `Baseline: ${sideSummary(att, "baseline")} with ${att.runs[0].failure_type}. Fix: ${sideSummary(att, "candidate")}.` },
         { view: "execution", target: ".panel", title: "The code that ran is the code under test", text: "Same test file on every run, and every imported module equalled its commit's Git blob." },
         { view: "summary", target: "#verdict", title: `Verdict: ${att.verdict}`, text: r.headline },
       ];
@@ -909,7 +924,7 @@
       ${esc(R.v1.distinct_control_tests)} distinct control tests: both red-to-green false verifications are the same Kestra test, chosen once by BM25 and once by SIE. ${esc(v.note)}</p>
       </div><div><h4 style="margin-top:0">Verification accuracy is not selection accuracy</h4>
       <p>Verified executions: ${esc(ve.all)} (${esc(ve.excluding_post_freeze)} excluding the post-freeze reproduction). Distinct real fixes verified:
-      ${esc(R.v1.distinct_fixes_verified.length)} of ${esc(R.v1.distinct_fixes_verified.length)} (${R.v1.distinct_fixes_verified.map(code).join(", ")}).
+      ${esc(R.v1.distinct_fixes_verified.length)} of ${esc(R.v1.distinct_fixes_executed.length)} executed (${R.v1.distinct_fixes_verified.map(code).join(", ")}).
       Choosing the right test first is a separate measurement:</p>
       <div class="scroll"><table><thead><tr><th>Strategy</th><th>Main cases</th><th>Development (#354)</th><th>Holdout (#479)</th></tr></thead><tbody>
       ${Object.entries(sel).map(([k, x]) => `<tr><td>${code(k)}</td><td>${x.main[0]} of ${x.main[1]}</td><td>${x.development[0]} of ${x.development[1]}</td><td>${x.holdout[0]} of ${x.holdout[1]}</td></tr>`).join("")}

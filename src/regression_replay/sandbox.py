@@ -33,6 +33,8 @@ NETWORK_NAME = re.compile(r"^rr-net-[a-z0-9][a-z0-9-]{0,60}$")
 ENV_NAME = re.compile(r"^[A-Z_][A-Z0-9_]{0,63}$")
 CONTAINER_PATH = re.compile(r"^/[A-Za-z0-9._/-]{1,200}$")
 SENSITIVE_ENV = re.compile(r"(?i)(KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|AUTH)")
+SERVICE_USER = re.compile(r"^[1-9][0-9]{0,8}(:[1-9][0-9]{0,8})?$")  # numeric and never root
+SERVICE_CAPS = frozenset({"CHOWN", "DAC_OVERRIDE", "FOWNER", "SETUID", "SETGID"})
 _DOCKER_FALLBACK = "/Applications/Docker.app/Contents/Resources/bin/docker"
 
 
@@ -157,7 +159,12 @@ class Docker:
 
     def _run(self, args: list[str], *, input: bytes | None = None, timeout: float = 120,
              check: bool = True) -> subprocess.CompletedProcess:
-        proc = subprocess.run([self.binary, *args], input=input, capture_output=True, timeout=timeout)
+        try:
+            proc = subprocess.run([self.binary, *args], input=input, capture_output=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            raise SandboxError(f"docker {args[0]} did not finish within {timeout:.0f} s") from None
+        except OSError as exc:
+            raise SandboxError(f"docker {args[0]} could not be started: {exc}") from None
         if check and proc.returncode != 0:
             message = proc.stderr.decode(errors="replace").strip()[-600:]
             raise SandboxError(f"docker {args[0]} failed: {message}")
@@ -188,10 +195,17 @@ class Docker:
         self._run(["network", "create", "--internal", "--label", "regression-replay=run", name])
 
     def remove_network(self, name: str) -> None:
-        self._run(["network", "rm", name], check=False)
+        try:
+            self._run(["network", "rm", name], check=False, timeout=60)
+        except SandboxError:
+            pass  # labelled regression-replay=run; `docker network prune --filter label=regression-replay` cleans up
 
     def remove(self, container: str) -> None:
-        self._run(["rm", "-f", "-v", container], check=False)
+        """Force-remove a container and its anonymous volumes. Never raises: cleanup must not hide the real error."""
+        try:
+            self._run(["rm", "-f", "-v", container], check=False, timeout=60)
+        except SandboxError:
+            pass
 
     def run(self, spec: ContainerSpec, snapshot: Path | None, out_dir: Path,
             allow_network: bool = False) -> ContainerResult:
@@ -215,8 +229,8 @@ class Docker:
         args += [image_id, *spec.command]
         stdout_path = out_dir / "stdout.txt"
         stderr_path = out_dir / "stderr.txt"
-        self._run(args)
         try:
+            self._run(args)  # a create that times out may still have created the container: removed below
             if snapshot is not None:
                 parent = Path(spec.workdir).parent.as_posix()
                 data = _tar_directory(snapshot, Path(spec.workdir).name)
@@ -229,12 +243,24 @@ class Docker:
                     proc.wait(timeout=limits.timeout_s)
                 except subprocess.TimeoutExpired:
                     timed_out = True
-                    self._run(["kill", name], check=False)
-                    proc.wait(timeout=60)
+                    try:
+                        self._run(["kill", name], check=False, timeout=60)
+                    except SandboxError:
+                        pass  # the forced removal below stops it either way
+                    try:
+                        proc.wait(timeout=60)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                        proc.wait(timeout=30)
             duration = time.monotonic() - start
             finished_at = _now()
-            state = self._run(["inspect", "--format", "{{.State.ExitCode}}", name], check=False)
-            exit_code = None if timed_out else int(state.stdout.decode().strip() or -1)
+            exit_code = None
+            if not timed_out:
+                state = self._run(["inspect", "--format", "{{.State.ExitCode}}", name], check=False)
+                try:
+                    exit_code = int(state.stdout.decode().strip())
+                except ValueError:
+                    exit_code = -1
             exported, missing = {}, []
             for path in spec.copy_out:
                 cp = self._run(["cp", f"{name}:{path}", "-"], timeout=300, check=False)
@@ -242,7 +268,10 @@ class Docker:
                     missing.append(path)
                     continue
                 target = out_dir / "export" / path.strip("/").replace("/", "__")
-                _safe_extract(cp.stdout, target)
+                try:
+                    _safe_extract(cp.stdout, target)
+                except (tarfile.TarError, OSError) as exc:
+                    raise SandboxError(f"refused to extract {path} from the container: {exc}") from None
                 exported[path] = str(target)
             return ContainerResult(name, image_id, exit_code, timed_out, started_at, finished_at,
                                    round(duration, 3), str(stdout_path), str(stderr_path), exported, missing)
@@ -250,16 +279,38 @@ class Docker:
             self.remove(name)
 
     def start_service(self, image: str, name: str, network: str, command: list[str],
-                      limits: Limits, alias: str) -> str:
-        """Start a declared service container on an internal run network."""
+                      limits: Limits, alias: str, user: str | None = None, cap_add: tuple[str, ...] = ()) -> str:
+        """Start a declared service container on an internal run network.
+
+        Services get the test container's restrictions: all capabilities dropped (a reviewed profile may add back
+        a few file-ownership capabilities), no privilege escalation, memory without swap, CPU and PID limits, a
+        read-only image file system with a private /tmp, and an optional non-root user. The network is internal, so
+        a service can reach the test container and nothing else. Anonymous data volumes are removed with it."""
         if not re.match(r"^[a-z][a-z0-9-]{0,30}$", alias):
             raise ValueError("invalid service alias")
+        if not NETWORK_NAME.match(network):
+            raise ValueError("services only run on an internal Regression Replay network")
+        if user is not None and not SERVICE_USER.match(user):
+            raise ValueError(f"invalid service user {user!r}")
+        bad = [c for c in cap_add if c not in SERVICE_CAPS]
+        if bad:
+            raise ValueError(f"capabilities {bad} are not allowed for service containers")
+        limits.validate()
         args = ["run", "-d", "--name", name, "--label", "regression-replay=service",
                 "--network", network, "--network-alias", alias,
                 "--cpus", str(limits.cpus), "--memory", f"{limits.memory_mb}m",
-                "--pids-limit", str(limits.pids), "--security-opt", "no-new-privileges",
-                self.image_id(image), *command]
-        self._run(args)
+                "--memory-swap", f"{limits.memory_mb}m", "--pids-limit", str(limits.pids),
+                "--cap-drop", "ALL", *[x for c in cap_add for x in ("--cap-add", c)],
+                "--security-opt", "no-new-privileges", "--read-only",
+                "--tmpfs", f"/tmp:rw,size={limits.tmpfs_mb}m"]
+        if user is not None:
+            args += ["--user", user]
+        args += [self.image_id(image), *command]
+        try:
+            self._run(args)
+        except SandboxError:
+            self.remove(name)  # a timed-out `run -d` may have created it
+            raise
         return name
 
     def exec(self, container: str, command: list[str], timeout: float = 120) -> subprocess.CompletedProcess:

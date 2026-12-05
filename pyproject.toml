@@ -12,7 +12,7 @@ requires-python = ">=3.11"
 dependencies = ["pydantic>=2.7,<3"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
 rr = "regression_replay.cli:main"
@@ -25,3 +25,11 @@ regression_replay = ["adapters/assets/*", "investigate/assets/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["evidence"]
+
+[tool.ruff.lint]
+# Pyflakes, syntax errors and bugbear: real defects, not style.
+select = ["F", "E9", "B"]

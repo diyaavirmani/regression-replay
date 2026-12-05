@@ -1,5 +1,4 @@
 """V2 outcomes, plans, policy, SIE layer, GitHub allow-list and recommendations."""
-import json
 
 import pytest
 
@@ -16,7 +15,7 @@ from regression_replay.models import digest
 from regression_replay.policy import Approval, AuditLog, Policy
 from regression_replay.ranking import RankingError
 
-SHA = {k: (c * 40) for k, c in zip(["a", "b", "c", "d"], "abcd")}
+SHA = {k: (c * 40) for k, c in zip(["a", "b", "c", "d"], "abcd", strict=False)}
 VERSIONS = [VersionRef(label="1.1.0", ref="t", sha=SHA["a"], kind="release", contains_fix=False),
             VersionRef(label="1.2.0", ref="t", sha=SHA["b"], kind="release", contains_fix=False),
             VersionRef(label="fix", ref="f", sha=SHA["c"], kind="fix", contains_fix=True),

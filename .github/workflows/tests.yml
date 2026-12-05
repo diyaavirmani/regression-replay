@@ -21,5 +21,6 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]"
+      - run: ruff check .
       - run: git config --global user.email ci@example.invalid && git config --global user.name ci
       - run: python -m pytest -q

@@ -45,7 +45,7 @@ def assert_links_match_records(bundle: Path) -> int:
             assert (stored["side"], stored["repeat"], stored["revision"], stored["selector"]) == \
                    (run["side"], run["repeat"], run["revision"], selector)
             assert stored["revision"] == report["plan"]["baseline" if run["side"] == "baseline" else "candidate"]
-            for link, xml in zip(ev["junit"], stored["xml_files"]):
+            for link, xml in zip(ev["junit"], stored["xml_files"], strict=False):
                 assert hashlib.sha256((bundle / link).read_bytes()).hexdigest() == xml["sha256"]
             assert len(ev["junit"]) == len(stored["xml_files"]) >= 1
             seen.add(ev["side_json"])

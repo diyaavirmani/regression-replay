@@ -84,17 +84,25 @@ def imported_module(result, profile: Profile) -> dict | None:
     found = list(Path(export).rglob("origin.json"))
     if not found:
         return None
+    return read_origin(found[0])
+
+
+def read_origin(path: Path) -> dict:
+    """The driver's origin record. Anything but a JSON object with a string ``file`` and a ``files`` map is unreadable."""
     try:
-        return json.loads(found[0].read_text())
-    except json.JSONDecodeError:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError, RecursionError):
         return {"error": "unreadable origin record"}
+    if not isinstance(data, dict) or not isinstance(data.get("file", ""), str) or not isinstance(data.get("files", {}), dict):
+        return {"error": "unreadable origin record"}
+    return data
 
 
 def origin_problems(imported: dict | None, expected: dict[str, str]) -> list[str]:
     """The imported package must be this revision's own source, file by file."""
-    if not imported or "files" not in imported:
+    if not isinstance(imported, dict) or not isinstance(imported.get("files"), dict):
         return ["could not establish which package was imported"]
-    if not imported.get("file", "").startswith("/tmp/rr-site/"):
+    if not str(imported.get("file") or "").startswith("/tmp/rr-site/"):
         return [f"the package was imported from {imported.get('file')} instead of this revision's installation"]
     mismatched = [name for name, sha in expected.items() if imported["files"].get(name) != sha]
     if mismatched:

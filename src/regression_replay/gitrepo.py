@@ -2,8 +2,10 @@
 remote URL or credential helper ever reaches the execution container."""
 from __future__ import annotations
 
+import io
 import re
 import subprocess
+import tarfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -40,37 +42,58 @@ class Repo:
         except GitError:
             return None
 
-    def exists(self, revision: str, path: str) -> bool:
-        try:
-            self._git("cat-file", "-e", f"{revision}:{path}")
-            return True
-        except GitError:
-            return False
-
     def changed_files(self, base: str, head: str) -> list[tuple[str, str]]:
-        """(status, path) in Git's diff order."""
-        out = self._git("diff", "--name-status", "--no-renames", base, head)
+        """(status, path) in Git's diff order. ``-z`` keeps non-ASCII and unusual names unquoted."""
+        fields = [f for f in self._git("diff", "--name-status", "--no-renames", "-z", base, head).split("\0")]
         rows = []
-        for line in out.splitlines():
-            status, _, path = line.partition("\t")
-            rows.append((status[:1], path))
+        for status, path in zip(fields[0::2], fields[1::2], strict=False):
+            if status and path:
+                rows.append((status[:1], path))
         return rows
 
     def list_files(self, revision: str, prefix: str) -> list[str]:
-        out = self._git("ls-tree", "-r", "--name-only", revision, "--", prefix)
-        return [p for p in out.splitlines() if p]
+        out = self._git("ls-tree", "-r", "-z", "--name-only", revision, "--", prefix)
+        return [p for p in out.split("\0") if p]
 
     def diff(self, base: str, head: str, paths: list[str] | None = None) -> str:
         return self._git("diff", base, head, "--", *(paths or []))
 
     def export(self, revision: str, destination: Path) -> None:
+        """Unpack ``git archive`` with Python's ``data`` filter: links that point outside the snapshot, absolute
+        paths, device files and special permissions are refused, so later writes into the snapshot (overlays,
+        driver files) can never follow a repository symlink onto the host."""
         destination.mkdir(parents=True, exist_ok=False)
         archive = self._git("archive", "--format=tar", revision, binary=True)
-        proc = subprocess.run(["tar", "-x", "-C", str(destination)], input=archive, capture_output=True)
-        if proc.returncode != 0:
-            raise GitError("could not extract the revision snapshot")
+        try:
+            with tarfile.open(fileobj=io.BytesIO(archive), mode="r:") as tar:
+                tar.extractall(destination, filter="data")
+        except (tarfile.TarError, OSError) as exc:
+            raise GitError(f"refused to unpack the revision snapshot safely: {exc}") from None
 
     def commit_summary(self, revision: str) -> dict:
         fmt = "%H%x00%an%x00%aI%x00%s"
         sha, author, date, subject = self._git("show", "-s", f"--format={fmt}", revision).strip().split("\0", 3)
         return {"sha": sha, "author": author, "date": date, "subject": subject}
+
+
+def contained(root: Path, relative: str) -> Path:
+    """``root / relative``, refused when the path is absolute, climbs out, or resolves (through any link) outside root."""
+    if not relative or relative.startswith(("/", "\\")) or ".." in Path(relative).parts:
+        raise GitError(f"path {relative[:120]!r} is not a plain relative path inside the snapshot")
+    base = root.resolve()
+    target = (root / relative).resolve()
+    if target != base and base not in target.parents:
+        raise GitError(f"path {relative[:120]!r} resolves outside the snapshot")
+    return root / relative
+
+
+def write_into(root: Path, relative: str, data: bytes | str) -> Path:
+    """Write a file inside a snapshot after checking containment of the target and its parent folders."""
+    target = contained(root, relative)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    contained(root, relative)  # a parent created above could not have been a link, but check again after mkdir
+    if isinstance(data, str):
+        target.write_text(data, encoding="utf-8")
+    else:
+        target.write_bytes(data)
+    return target

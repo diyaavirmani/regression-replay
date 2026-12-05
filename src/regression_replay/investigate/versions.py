@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import re
 import subprocess
-from pathlib import Path
 
 from ..gitrepo import GitError, Repo
 from .models import BackportFinding, ScenarioOutcome, VersionRef

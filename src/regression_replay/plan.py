@@ -60,8 +60,10 @@ class ReplayPlan(Strict):
     notes: list[str] = Field(default_factory=list)
 
     def scope(self, attempt: AttemptPlan) -> dict:
-        """What an approval covers. Any change here needs a new approval."""
+        """What an approval covers. Any change here needs a new approval. ``profile_fingerprint`` binds the whole
+        reviewed environment (image, dependency pins, build settings, limits, services and their users, overlays)."""
         return {"repository": self.repository, "baseline": self.baseline, "candidate": self.candidate,
+                "profile_fingerprint": self.profile_fingerprint,
                 "selector": attempt.selector, "test_file": attempt.test_file,
                 "test_file_sha256": attempt.test_file_sha256,
                 "overlays": sorted((o.path, o.kind, o.applies_to, o.sha256) for o in attempt.overlays),
@@ -101,11 +103,9 @@ def build_overlays(repo: Repo, profile: Profile, pool: CandidatePool, candidate:
         overlays.append(Overlay(path=path, kind="test", applies_to="baseline", sha256=digest(new),
                                 reason="give the baseline the candidate's test source so the identical test runs on both revisions",
                                 diff=diff[:20000]))
-    uses_service = False
     for so in profile.service_overlays:
         stem = PurePosixPath(so.path).stem
         if stem in test_source:
-            uses_service = True
             overlays.append(Overlay(path=so.path, kind="service", applies_to="both",
                                     sha256=profile.overlay_bytes_digest(so), reason=so.reason))
     if any(o.path.endswith(p) for o in overlays if o.kind == "test" for p in ("build.gradle", "pom.xml", "pyproject.toml")):

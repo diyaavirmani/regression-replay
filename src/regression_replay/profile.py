@@ -71,6 +71,27 @@ class ServiceSection(Strict):
     uri_env: str
     uri: str
     memory_mb: int = 1024
+    # Service containers drop every capability and run read-only. A reviewed profile may name a non-root
+    # numeric user and add back file-ownership capabilities from a short allow-list (see sandbox.SERVICE_CAPS).
+    user: str | None = None
+    cap_add: list[str] = Field(default_factory=list)
+
+    @field_validator("user")
+    @classmethod
+    def _user(cls, user: str | None) -> str | None:
+        from .sandbox import SERVICE_USER
+        if user is not None and not SERVICE_USER.match(user):
+            raise ValueError("service user must be a numeric, non-root uid[:gid]")
+        return user
+
+    @field_validator("cap_add")
+    @classmethod
+    def _caps(cls, caps: list[str]) -> list[str]:
+        from .sandbox import SERVICE_CAPS
+        bad = [c for c in caps if c not in SERVICE_CAPS]
+        if bad:
+            raise ValueError(f"capabilities {bad} are not allowed for service containers")
+        return caps
 
 
 class OverlaySection(Strict):
