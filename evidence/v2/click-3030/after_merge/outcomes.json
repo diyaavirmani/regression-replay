@@ -1,0 +1,3844 @@
+{
+ "executed": true,
+ "runs": 20,
+ "outcomes": [
+  {
+   "scenario_id": "i3054_s2",
+   "experiment_id": "i3054_s2",
+   "outcome": "NEEDS_CLARIFICATION",
+   "reasons": [
+    "the expected behaviour is not defined or is disputed in the sources",
+    "observed 7.1.2: returned None (NoneType); 8.0.1: returned None (NoneType); 8.2.1: returned None (NoneType); reported-9caedb92: returned 'False' (str); 8.2.2: returned 'False' (str); pre-fix: returned 'False' (str); fix: returned 'False' (str); reported-10b77f98: returned 'False' (str); 8.3.0: returned 'False' (str); 8.3.1: returned 'False' (str)",
+    "symptom resolved from 8.2.2: returns 'False' (str)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3054_s2",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 2,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "OTHER",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 2,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "OTHER",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 2,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "OTHER",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'False' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'False' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'False' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'False' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'False' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'False' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'False' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": null,
+   "resolved_symptom": "returns 'False' (str) (as measured on 8.2.2)",
+   "resolved_expected": null,
+   "claim_checks": [
+    {
+     "version": "8.2.1",
+     "subject": "allmd",
+     "stated": "returns False (bool)",
+     "measured": [
+      "returns None (NoneType)"
+     ],
+     "verdict": "differs",
+     "quote": "rasterio has [the following code](https://github.com/rasterio/rasterio/blob/main/rasterio/rio/edit_info.py#L123-L125):\n \nWith click 8.2.1, this produced `allmd=False` (i.e., a boolean value) when call",
+     "source_url": "https://github.com/pallets/click/issues/3054"
+    },
+    {
+     "version": "8.2.2",
+     "subject": "allmd",
+     "stated": "returns 'False' (str)",
+     "measured": [
+      "returns 'False' (str)"
+     ],
+     "verdict": "confirmed",
+     "quote": "in 8.2.2 is produces `allmd='False'` (i.e., a string).",
+     "source_url": "https://github.com/pallets/click/issues/3054"
+    }
+   ],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3054_s2",
+   "experiment_id": "i3054_s2_given",
+   "outcome": "PRESERVED",
+   "reasons": [
+    "the control behaviour was observed on every tested version",
+    "expected resolved from 8.2.1: returns 'like' (str)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3054_s2_given",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'like' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2_given",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'like' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2_given",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'like' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2_given",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'like' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2_given",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'like' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2_given",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'like' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2_given",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'like' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2_given",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'like' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2_given",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'like' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3054_s2_given",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'like' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "7.1.2",
+   "resolved_symptom": null,
+   "resolved_expected": "returns 'like' (str) (as measured on 8.2.1)",
+   "claim_checks": [
+    {
+     "version": "8.2.1",
+     "subject": "allmd",
+     "stated": "returns False (bool)",
+     "measured": [
+      "returns 'like' (str)"
+     ],
+     "verdict": "differs",
+     "quote": "rasterio has [the following code](https://github.com/rasterio/rasterio/blob/main/rasterio/rio/edit_info.py#L123-L125):\n \nWith click 8.2.1, this produced `allmd=False` (i.e., a boolean value) when call",
+     "source_url": "https://github.com/pallets/click/issues/3054"
+    },
+    {
+     "version": "8.2.2",
+     "subject": "allmd",
+     "stated": "returns 'False' (str)",
+     "measured": [
+      "returns 'like' (str)"
+     ],
+     "verdict": "differs",
+     "quote": "in 8.2.2 is produces `allmd='False'` (i.e., a string).",
+     "source_url": "https://github.com/pallets/click/issues/3054"
+    }
+   ],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3024_s1",
+   "experiment_id": "i3024_s1",
+   "outcome": "RESOLVED_FOR_SCENARIO",
+   "reasons": [
+    "reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on every tested version with the fix: fix, reported-10b77f98, 8.3.0, 8.3.1",
+    "symptom resolved from 8.2.2: returns False (bool)",
+    "expected resolved from 8.2.1: returns None (NoneType)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3024_s1",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "fix",
+   "resolved_symptom": "returns False (bool) (as measured on 8.2.2)",
+   "resolved_expected": "returns None (NoneType) (as measured on 8.2.1)",
+   "claim_checks": [],
+   "changed_by_pr": "behaviour changed between the PR's parent and its merge commit: pre-fix returned False (bool); fix returned None (NoneType)",
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3024_s1",
+   "experiment_id": "i3024_s1_given",
+   "outcome": "PRESERVED",
+   "reasons": [
+    "the control behaviour was observed on every tested version",
+    "expected resolved from 8.2.1: returns True (bool)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3024_s1_given",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1_given",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1_given",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1_given",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1_given",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1_given",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1_given",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1_given",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1_given",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s1_given",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "7.1.2",
+   "resolved_symptom": null,
+   "resolved_expected": "returns True (bool) (as measured on 8.2.1)",
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3024_s5",
+   "experiment_id": "i3024_s5",
+   "outcome": "RESOLVED_FOR_SCENARIO",
+   "reasons": [
+    "reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on every tested version with the fix: fix, reported-10b77f98, 8.3.0, 8.3.1",
+    "symptom resolved from 8.2.2: returns False (bool)",
+    "expected resolved from 8.2.1: returns None (NoneType)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3024_s5",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "fix",
+   "resolved_symptom": "returns False (bool) (as measured on 8.2.2)",
+   "resolved_expected": "returns None (NoneType) (as measured on 8.2.1)",
+   "claim_checks": [],
+   "changed_by_pr": "behaviour changed between the PR's parent and its merge commit: pre-fix returned False (bool); fix returned None (NoneType)",
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3024_s5",
+   "experiment_id": "i3024_s5_given",
+   "outcome": "PRESERVED",
+   "reasons": [
+    "the control behaviour was observed on every tested version",
+    "expected resolved from 8.2.1: returns True (bool)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3024_s5_given",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5_given",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5_given",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5_given",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5_given",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5_given",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5_given",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5_given",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5_given",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3024_s5_given",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "7.1.2",
+   "resolved_symptom": null,
+   "resolved_expected": "returns True (bool) (as measured on 8.2.1)",
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3050_s1",
+   "experiment_id": "i3050_s1",
+   "outcome": "PRESERVED",
+   "reasons": [
+    "the control behaviour was observed on every tested version",
+    "expected resolved from 8.2.1: returns False (bool)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3050_s1",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s1",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s1",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s1",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s1",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s1",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s1",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s1",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s1",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s1",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "7.1.2",
+   "resolved_symptom": null,
+   "resolved_expected": "returns False (bool) (as measured on 8.2.1)",
+   "claim_checks": [
+    {
+     "version": "8.2.2",
+     "subject": "a_flag",
+     "stated": "returns False (bool)",
+     "measured": [
+      "returns False (bool)"
+     ],
+     "verdict": "confirmed",
+     "quote": "a_flag: False <class 'bool'>",
+     "source_url": "https://github.com/pallets/click/issues/3050"
+    },
+    {
+     "version": "8.2.1",
+     "subject": "a_flag",
+     "stated": "returns False (bool)",
+     "measured": [
+      "returns False (bool)"
+     ],
+     "verdict": "confirmed",
+     "quote": "a_flag: False <class 'bool'>",
+     "source_url": "https://github.com/pallets/click/issues/3050"
+    }
+   ],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3050_s2",
+   "experiment_id": "i3050_s2",
+   "outcome": "RESOLVED_FOR_SCENARIO",
+   "reasons": [
+    "reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on every tested version with the fix: fix, reported-10b77f98, 8.3.0, 8.3.1",
+    "symptom resolved from 8.2.2: returns 'False' (str)",
+    "expected resolved from 8.2.1: returns None (NoneType)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3050_s2",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'False' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'False' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'False' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "fix",
+   "resolved_symptom": "returns 'False' (str) (as measured on 8.2.2)",
+   "resolved_expected": "returns None (NoneType) (as measured on 8.2.1)",
+   "claim_checks": [
+    {
+     "version": "8.2.2",
+     "subject": "a_flag_with_value",
+     "stated": "returns 'False' (str)",
+     "measured": [
+      "returns 'False' (str)"
+     ],
+     "verdict": "confirmed",
+     "quote": "a_flag_with_value: False <class 'str'>",
+     "source_url": "https://github.com/pallets/click/issues/3050"
+    },
+    {
+     "version": "8.2.1",
+     "subject": "a_flag_with_value",
+     "stated": "returns None (NoneType)",
+     "measured": [
+      "returns None (NoneType)"
+     ],
+     "verdict": "confirmed",
+     "quote": "a_flag_with_value: None <class 'NoneType'>",
+     "source_url": "https://github.com/pallets/click/issues/3050"
+    }
+   ],
+   "changed_by_pr": "behaviour changed between the PR's parent and its merge commit: pre-fix returned 'False' (str); fix returned None (NoneType)",
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3050_s2",
+   "experiment_id": "i3050_s2_given",
+   "outcome": "PRESERVED",
+   "reasons": [
+    "the control behaviour was observed on every tested version",
+    "expected resolved from 8.2.1: returns 'hello world' (str)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3050_s2_given",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'hello world' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2_given",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'hello world' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2_given",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'hello world' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2_given",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'hello world' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2_given",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'hello world' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2_given",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'hello world' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2_given",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'hello world' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2_given",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'hello world' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2_given",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'hello world' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3050_s2_given",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'hello world' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "7.1.2",
+   "resolved_symptom": null,
+   "resolved_expected": "returns 'hello world' (str) (as measured on 8.2.1)",
+   "claim_checks": [
+    {
+     "version": "8.2.2",
+     "subject": "a_flag_with_value",
+     "stated": "returns 'False' (str)",
+     "measured": [
+      "returns 'hello world' (str)"
+     ],
+     "verdict": "differs",
+     "quote": "a_flag_with_value: False <class 'str'>",
+     "source_url": "https://github.com/pallets/click/issues/3050"
+    },
+    {
+     "version": "8.2.1",
+     "subject": "a_flag_with_value",
+     "stated": "returns None (NoneType)",
+     "measured": [
+      "returns 'hello world' (str)"
+     ],
+     "verdict": "differs",
+     "quote": "a_flag_with_value: None <class 'NoneType'>",
+     "source_url": "https://github.com/pallets/click/issues/3050"
+    }
+   ],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3025_s1",
+   "experiment_id": "i3025_s1",
+   "outcome": "RESOLVED_FOR_SCENARIO",
+   "reasons": [
+    "reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on every tested version with the fix: fix, reported-10b77f98, 8.3.0, 8.3.1",
+    "symptom resolved from 8.2.2: returns False (bool)",
+    "expected resolved from 8.2.1: returns None (NoneType)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3025_s1",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned False (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned None (NoneType)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "fix",
+   "resolved_symptom": "returns False (bool) (as measured on 8.2.2)",
+   "resolved_expected": "returns None (NoneType) (as measured on 8.2.1)",
+   "claim_checks": [],
+   "changed_by_pr": "behaviour changed between the PR's parent and its merge commit: pre-fix returned False (bool); fix returned None (NoneType)",
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3025_s1",
+   "experiment_id": "i3025_s1_given",
+   "outcome": "PRESERVED",
+   "reasons": [
+    "the control behaviour was observed on every tested version",
+    "expected resolved from 8.2.1: returns True (bool)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3025_s1_given",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1_given",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1_given",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1_given",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1_given",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1_given",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1_given",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1_given",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1_given",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3025_s1_given",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned True (bool)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "7.1.2",
+   "resolved_symptom": null,
+   "resolved_expected": "returns True (bool) (as measured on 8.2.1)",
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3085_s1",
+   "experiment_id": "i3085_s1",
+   "outcome": "NOT_REPRODUCED",
+   "reasons": [
+    "the version the reporter called bad (8.3.0) and the version they called good (8.2.1) behaved the same here",
+    "symptom resolved from 8.3.0: returns 'Default' (str)",
+    "expected resolved from 8.2.1: returns 'Default' (str)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3085_s1",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'Default' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'Default' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'Default' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'Default' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'Default' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'Default' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'Default' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'Default' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'Default' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 'Default' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": null,
+   "resolved_symptom": "returns 'Default' (str) (as measured on 8.3.0)",
+   "resolved_expected": "returns 'Default' (str) (as measured on 8.2.1)",
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3085_s1",
+   "experiment_id": "i3085_s1_given",
+   "outcome": "INCONCLUSIVE",
+   "reasons": [
+    "the control behaviour differed on 7.1.2, fix, reported-10b77f98, 8.3.0, 8.3.1",
+    "behaviour changed between the PR's parent and its merge commit: pre-fix returned 'Flag' (str); fix exited 2 before receiving a value: Error: Option '--name' requires an argument.",
+    "expected resolved from 8.2.1: returns 'Flag' (str)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i3085_s1_given",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 2,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "OTHER",
+     "observed": [
+      "exited 2 before receiving a value: Error: --name option requires an argument"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1_given",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'Flag' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1_given",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'Flag' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1_given",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'Flag' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1_given",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'Flag' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1_given",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'Flag' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1_given",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 2,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "OTHER",
+     "observed": [
+      "exited 2 before receiving a value: Error: Option '--name' requires an argument."
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1_given",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 2,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "OTHER",
+     "observed": [
+      "exited 2 before receiving a value: Error: Option '--name' requires an argument."
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1_given",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 2,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "OTHER",
+     "observed": [
+      "exited 2 before receiving a value: Error: Option '--name' requires an argument."
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i3085_s1_given",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 2,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "OTHER",
+     "observed": [
+      "exited 2 before receiving a value: Error: Option '--name' requires an argument."
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": "returns 'Flag' (str) (as measured on 8.2.1)",
+   "claim_checks": [],
+   "changed_by_pr": "behaviour changed between the PR's parent and its merge commit: pre-fix returned 'Flag' (str); fix exited 2 before receiving a value: Error: Option '--name' requires an argument.",
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i2012_s4",
+   "experiment_id": "i2012_s4",
+   "outcome": "NOT_REPRODUCED",
+   "reasons": [
+    "the version the reporter called bad (8.0.1) and the version they called good (7.1.2) behaved the same here",
+    "symptom resolved from 8.0.1: returns 1 (int)",
+    "expected resolved from 7.1.2: returns 1 (int)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i2012_s4",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": null,
+   "resolved_symptom": "returns 1 (int) (as measured on 8.0.1)",
+   "resolved_expected": "returns 1 (int) (as measured on 7.1.2)",
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i2012_s4",
+   "experiment_id": "i2012_s4_given",
+   "outcome": "PRESERVED",
+   "reasons": [
+    "the control behaviour was observed on every tested version",
+    "expected resolved from 7.1.2: returns 1 (int)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i2012_s4_given",
+     "version": "7.1.2",
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4_given",
+     "version": "8.0.1",
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4_given",
+     "version": "8.2.1",
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4_given",
+     "version": "reported-9caedb92",
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4_given",
+     "version": "8.2.2",
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4_given",
+     "version": "pre-fix",
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4_given",
+     "version": "fix",
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/fix/run-1",
+      "evidence/v2/click-3030/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4_given",
+     "version": "reported-10b77f98",
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1",
+      "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4_given",
+     "version": "8.3.0",
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i2012_s4_given",
+     "version": "8.3.1",
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 1 (int)"
+     ],
+     "evidence": [
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1",
+      "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "7.1.2",
+   "resolved_symptom": null,
+   "resolved_expected": "returns 1 (int) (as measured on 7.1.2)",
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3054_s1",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: callback= is not supported by the click_option template; is_eager= is not supported by the click_option template"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3024_s2",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: shares the destination 'transformation' with another option (the template runs one option)"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3024_s3",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: flag_value=Mode.FOO is not a literal; type=click.UNPROCESSED (only str, int, float and bool are supported); shares the destination 'mode' with another option (the template runs one option); flag_value=Mode.BAR is not a literal"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3024_s4",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: type=ConfigParamType() (only str, int, float and bool are supported); shares the destination 'config' with another option (the template runs one option); flag_value=NO_CONFIG is not a literal"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3028_s1",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: type=click.Choice(MyOpt) (only str, int, float and bool are supported); prompt= is not supported by the click_option template"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3084_s1",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "no version where the problem occurs is among the investigated versions"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3084_s2",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "no version where the problem occurs is among the investigated versions"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3084_s3",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "no version where the problem occurs is among the investigated versions"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3084_s4",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: shares the destination 'livereload' with another option (the template runs one option)"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3084_s5",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: shares the destination 'build_type' with another option (the template runs one option)"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3084_s6",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "no version where the problem occurs is among the investigated versions"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i3084_s7",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: type=click.Path(exists=True) (only str, int, float and bool are supported)"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i2012_s1",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: flag_value=Class1 is not a literal; shares the destination 'config_cls' with another option (the template runs one option); flag_value=Class2 is not a literal"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i2012_s2",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: flag_value=EnumClass.FOO is not a literal"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i2012_s3",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: flag_value=EnumClass.FOO is not a literal; type=EnumClass (only str, int, float and bool are supported)"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i2012_s5",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: shares the destination 'multitype_borked' with another option (the template runs one option)"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i2012_s6",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: shares the destination 'multitype_borked2' with another option (the template runs one option)"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i1992_s1",
+   "experiment_id": null,
+   "outcome": "NOT_EXECUTED",
+   "reasons": [
+    "no code the safe templates can parse (a call or option declaration)"
+   ],
+   "versions": [],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": null,
+   "claim_checks": [],
+   "changed_by_pr": null,
+   "v1_verdicts": [],
+   "limits": []
+  }
+ ],
+ "contrasts": [
+  {
+   "left": "i3054_s2",
+   "right": "i3050_s2",
+   "field": "default",
+   "left_value": "False",
+   "right_value": "omitted",
+   "experiments": [
+    "i3054_s2",
+    "i3054_s2_vs_default"
+   ],
+   "finding": "changing only this condition changed the behaviour on fix: returned 'False' (str) vs returned None (NoneType); reported-10b77f98: returned 'False' (str) vs returned None (NoneType); 8.3.0: returned 'False' (str) vs returned None (NoneType); 8.3.1: returned 'False' (str) vs returned None (NoneType); no change on 7.1.2, 8.0.1, 8.2.1, reported-9caedb92, 8.2.2, pre-fix",
+   "behaviour_changed": true
+  },
+  {
+   "left": "i3085_s1",
+   "right": "i3050_s2",
+   "field": "default",
+   "left_value": "str",
+   "right_value": "omitted",
+   "experiments": [
+    "i3085_s1",
+    "i3085_s1_vs_default"
+   ],
+   "finding": "changing only this condition changed the behaviour on 7.1.2: returned 'Default' (str) vs returned None (NoneType); 8.0.1: returned 'Default' (str) vs returned None (NoneType); 8.2.1: returned 'Default' (str) vs returned None (NoneType); reported-9caedb92: returned 'Default' (str) vs returned None (NoneType); 8.2.2: returned 'Default' (str) vs returned None (NoneType); pre-fix: returned 'Default' (str) vs returned None (NoneType); fix: returned 'Default' (str) vs returned None (NoneType); reported-10b77f98: returned 'Default' (str) vs returned None (NoneType); 8.3.0: returned 'Default' (str) vs returned None (NoneType); 8.3.1: returned 'Default' (str) vs returned None (NoneType)",
+   "behaviour_changed": true
+  }
+ ],
+ "backport": [
+  {
+   "version": "7.1.2",
+   "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+   "contains_fix": false,
+   "supported": "unknown",
+   "symptom": "0 scenario(s) reproduced, 4 showed the expected behaviour",
+   "implementation": "files changed by the fix are missing in this release",
+   "recommendation": "Not affected in the tested scenarios",
+   "reasons": [
+    "files changed by the fix are missing in this release: src/click/_utils.py",
+    "no tested scenario reproduced here; untested scenarios may still be affected"
+   ]
+  },
+  {
+   "version": "8.0.1",
+   "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+   "contains_fix": false,
+   "supported": "unknown",
+   "symptom": "0 scenario(s) reproduced, 4 showed the expected behaviour",
+   "implementation": "files changed by the fix are missing in this release",
+   "recommendation": "Not affected in the tested scenarios",
+   "reasons": [
+    "files changed by the fix are missing in this release: src/click/_utils.py",
+    "no tested scenario reproduced here; untested scenarios may still be affected"
+   ]
+  },
+  {
+   "version": "8.2.1",
+   "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+   "contains_fix": false,
+   "supported": "unknown",
+   "symptom": "0 scenario(s) reproduced, 4 showed the expected behaviour",
+   "implementation": "files changed by the fix are missing in this release",
+   "recommendation": "Not affected in the tested scenarios",
+   "reasons": [
+    "files changed by the fix are missing in this release: src/click/_utils.py",
+    "no tested scenario reproduced here; untested scenarios may still be affected"
+   ]
+  },
+  {
+   "version": "8.2.2",
+   "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+   "contains_fix": false,
+   "supported": "unknown",
+   "symptom": "4 scenario(s) reproduced, 0 showed the expected behaviour",
+   "implementation": "files changed by the fix are missing in this release",
+   "recommendation": "Release support status unknown",
+   "reasons": [
+    "files changed by the fix are missing in this release: src/click/_utils.py",
+    "the fix is available in 8.3.0, 8.3.1"
+   ]
+  },
+  {
+   "version": "8.3.0",
+   "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+   "contains_fix": true,
+   "supported": "unknown",
+   "symptom": "0 scenario(s) reproduced, 4 showed the expected behaviour",
+   "implementation": "files changed by the fix differ from the release's copies; a direct backport may not apply",
+   "recommendation": "Verified in the tested release",
+   "reasons": [
+    "files changed by the fix differ from the release's copies; a direct backport may not apply: src/click/_utils.py, src/click/core.py, src/click/parser.py",
+    "the fix commit is an ancestor of this release"
+   ]
+  },
+  {
+   "version": "8.3.1",
+   "sha": "1d038f270701498433cb432f54db89f95f07a845",
+   "contains_fix": true,
+   "supported": "unknown",
+   "symptom": "0 scenario(s) reproduced, 4 showed the expected behaviour",
+   "implementation": "files changed by the fix differ from the release's copies; a direct backport may not apply",
+   "recommendation": "Verified in the tested release",
+   "reasons": [
+    "files changed by the fix differ from the release's copies; a direct backport may not apply: src/click/_utils.py, src/click/core.py, src/click/parser.py",
+    "the fix commit is an ancestor of this release"
+   ]
+  }
+ ],
+ "recommendations": [
+  {
+   "issue": 3054,
+   "scenario_ids": [
+    "i3054_s2",
+    "i3054_s1"
+   ],
+   "action": "Clarify intended behaviour",
+   "reasons": [
+    "the expected behaviour is not defined or is disputed in the sources",
+    "observed 7.1.2: returned None (NoneType); 8.0.1: returned None (NoneType); 8.2.1: returned None (NoneType); reported-9caedb92: returned 'False' (str); 8.2.2: returned 'False' (str); pre-fix: returned 'False' (str); fix: returned 'False' (str); reported-10b77f98: returned 'False' (str); 8.3.0: returned 'False' (str); 8.3.1: returned 'False' (str)",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation"
+   ],
+   "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of pallets/click (each version below is an exact commit; the runs were isolated and offline).\n- `i3054_s2`: 7.1.2: returned None (NoneType); 8.0.1: returned None (NoneType); 8.2.1: returned None (NoneType); reported-9caedb92: returned 'False' (str); 8.2.2: returned 'False' (str); pre-fix: returned 'False' (str); fix: returned 'False' (str); reported-10b77f98: returned 'False' (str); 8.3.0: returned 'False' (str); 8.3.1: returned 'False' (str)\n- `i3054_s1`: not executed (the configuration uses features the safe template cannot express: callback= is not supported by the click_option template; is_eager= is not supported by the cli)\n\nThe measurements show what each version does, but the expected behaviour for this configuration is disputed in the discussion. Could a maintainer confirm the intended behaviour (or the supported usage)?"
+  },
+  {
+   "issue": 3054,
+   "scenario_ids": [
+    "i3054_s1"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: callback= is not supported by the click_option template; is_eager= is not supported by the click_option template"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3024,
+   "scenario_ids": [
+    "i3024_s1",
+    "i3024_s5",
+    "i3024_s2",
+    "i3024_s3",
+    "i3024_s4"
+   ],
+   "action": "Evidence supports closure for the reported scenario",
+   "reasons": [
+    "i3024_s1: reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on 7.1.2, 8.0.1, 8.2.1, fix, reported-10b77f98, 8.3.0, 8.3.1"
+   ],
+   "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of pallets/click (each version below is an exact commit; the runs were isolated and offline).\n- `i3024_s1`: 7.1.2: returned None (NoneType); 8.0.1: returned None (NoneType); 8.2.1: returned None (NoneType); reported-9caedb92: returned False (bool); 8.2.2: returned False (bool); pre-fix: returned False (bool); fix: returned None (NoneType); reported-10b77f98: returned None (NoneType); 8.3.0: returned None (NoneType); 8.3.1: returned None (NoneType)\n\nWith #3030 the scenario above behaves as expected on every tested version that contains the change. If your case differs from this scenario, please share a minimal example.\n\nRelated: i3024_s1 / i3025_s1, i3024_s5 / i3025_s1 use the same configuration."
+  },
+  {
+   "issue": 3024,
+   "scenario_ids": [
+    "i3024_s2",
+    "i3024_s3",
+    "i3024_s4"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: shares the destination 'transformation' with another option (the template runs one option)",
+    "the configuration uses features the safe template cannot express: flag_value=Mode.FOO is not a literal; type=click.UNPROCESSED (only str, int, float and bool are supported); shares the destination 'mo",
+    "the configuration uses features the safe template cannot express: type=ConfigParamType() (only str, int, float and bool are supported); shares the destination 'config' with another option (the templat"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3050,
+   "scenario_ids": [
+    "i3050_s2"
+   ],
+   "action": "Evidence supports closure for the reported scenario",
+   "reasons": [
+    "i3050_s2: reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on 7.1.2, 8.0.1, 8.2.1, fix, reported-10b77f98, 8.3.0, 8.3.1"
+   ],
+   "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of pallets/click (each version below is an exact commit; the runs were isolated and offline).\n- `i3050_s2`: 7.1.2: returned None (NoneType); 8.0.1: returned None (NoneType); 8.2.1: returned None (NoneType); reported-9caedb92: returned 'False' (str); 8.2.2: returned 'False' (str); pre-fix: returned 'False' (str); fix: returned None (NoneType); reported-10b77f98: returned None (NoneType); 8.3.0: returned None (NoneType); 8.3.1: returned None (NoneType)\n\nWith #3030 the scenario above behaves as expected on every tested version that contains the change. If your case differs from this scenario, please share a minimal example."
+  },
+  {
+   "issue": 3025,
+   "scenario_ids": [
+    "i3025_s1"
+   ],
+   "action": "Evidence supports closure for the reported scenario",
+   "reasons": [
+    "i3025_s1: reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on 7.1.2, 8.0.1, 8.2.1, fix, reported-10b77f98, 8.3.0, 8.3.1"
+   ],
+   "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of pallets/click (each version below is an exact commit; the runs were isolated and offline).\n- `i3025_s1`: 7.1.2: returned None (NoneType); 8.0.1: returned None (NoneType); 8.2.1: returned None (NoneType); reported-9caedb92: returned False (bool); 8.2.2: returned False (bool); pre-fix: returned False (bool); fix: returned None (NoneType); reported-10b77f98: returned None (NoneType); 8.3.0: returned None (NoneType); 8.3.1: returned None (NoneType)\n\nWith #3030 the scenario above behaves as expected on every tested version that contains the change. If your case differs from this scenario, please share a minimal example.\n\nRelated: i3024_s1 / i3025_s1, i3024_s5 / i3025_s1 use the same configuration."
+  },
+  {
+   "issue": 3085,
+   "scenario_ids": [
+    "i3085_s1"
+   ],
+   "action": "Keep open for further investigation",
+   "reasons": [
+    "i3085_s1: NOT_REPRODUCED (the version the reporter called bad (8.3.0) and the version they called good (8.2.1) behaved the same here)",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation",
+    "a control from this report changed behaviour at the PR (see the separate recommendation)"
+   ],
+   "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of pallets/click (each version below is an exact commit; the runs were isolated and offline).\n- `i3085_s1`: 7.1.2: returned 'Default' (str); 8.0.1: returned 'Default' (str); 8.2.1: returned 'Default' (str); reported-9caedb92: returned 'Default' (str); 8.2.2: returned 'Default' (str); pre-fix: returned 'Default' (str); fix: returned 'Default' (str); reported-10b77f98: returned 'Default' (str); 8.3.0: returned 'Default' (str); 8.3.1: returned 'Default' (str)\n\nThe scenario above behaved the same on the version you called bad and the version you called good, so it may not match your case.\n\nA related configuration from this report (`i3085_s1_given`) changed behaviour at #3030: pre-fix returned 'Flag' (str); fix exited 2 before receiving a value: Error: Option '--name' requires an argument. A maintainer should confirm whether that change is intended."
+  },
+  {
+   "issue": 3085,
+   "scenario_ids": [
+    "i3085_s1"
+   ],
+   "action": "Review a behaviour change introduced by the PR",
+   "reasons": [
+    "i3085_s1_given: behaviour changed between the PR's parent and its merge commit: pre-fix returned 'Flag' (str); fix exited 2 before receiving a value: Error: Option '--name' requires an argument."
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3028,
+   "scenario_ids": [
+    "i3028_s1"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: type=click.Choice(MyOpt) (only str, int, float and bool are supported); prompt= is not supported by the click_option template",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation"
+   ],
+   "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of pallets/click (each version below is an exact commit; the runs were isolated and offline).\n- `i3028_s1`: not executed (the configuration uses features the safe template cannot express: type=click.Choice(MyOpt) (only str, int, float and bool are supported); prompt= is not support)\n\nThis configuration is outside what our safe templates can express, so it was not executed. A maintainer-written regression test would cover it."
+  },
+  {
+   "issue": 3084,
+   "scenario_ids": [
+    "i3084_s1",
+    "i3084_s2",
+    "i3084_s3",
+    "i3084_s4",
+    "i3084_s5",
+    "i3084_s6",
+    "i3084_s7"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "no version where the problem occurs is among the investigated versions",
+    "no version where the problem occurs is among the investigated versions",
+    "no version where the problem occurs is among the investigated versions",
+    "the configuration uses features the safe template cannot express: shares the destination 'livereload' with another option (the template runs one option)",
+    "the configuration uses features the safe template cannot express: shares the destination 'build_type' with another option (the template runs one option)",
+    "no version where the problem occurs is among the investigated versions"
+   ],
+   "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of pallets/click (each version below is an exact commit; the runs were isolated and offline).\n- `i3084_s1`: not executed (no version where the problem occurs is among the investigated versions)\n- `i3084_s2`: not executed (no version where the problem occurs is among the investigated versions)\n- `i3084_s3`: not executed (no version where the problem occurs is among the investigated versions)\n- `i3084_s4`: not executed (the configuration uses features the safe template cannot express: shares the destination 'livereload' with another option (the template runs one option))\n- `i3084_s5`: not executed (the configuration uses features the safe template cannot express: shares the destination 'build_type' with another option (the template runs one option))\n- `i3084_s6`: not executed (no version where the problem occurs is among the investigated versions)\n- `i3084_s7`: not executed (the configuration uses features the safe template cannot express: type=click.Path(exists=True) (only str, int, float and bool are supported))\n\nThis configuration is outside what our safe templates can express, so it was not executed. A maintainer-written regression test would cover it."
+  },
+  {
+   "issue": 2012,
+   "scenario_ids": [
+    "i2012_s4",
+    "i2012_s1",
+    "i2012_s2",
+    "i2012_s3",
+    "i2012_s5",
+    "i2012_s6"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: flag_value=Class1 is not a literal; shares the destination 'config_cls' with another option (the template runs one option); flag_value=Class2 is not a literal",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation"
+   ],
+   "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of pallets/click (each version below is an exact commit; the runs were isolated and offline).\n- `i2012_s1`: not executed (the configuration uses features the safe template cannot express: flag_value=Class1 is not a literal; shares the destination 'config_cls' with another option (t)\n\nThis configuration is outside what our safe templates can express, so it was not executed. A maintainer-written regression test would cover it."
+  },
+  {
+   "issue": 1992,
+   "scenario_ids": [
+    "i1992_s1"
+   ],
+   "action": "Request additional reproduction information",
+   "reasons": [
+    "no code the safe templates can parse (a call or option declaration)",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation"
+   ],
+   "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of pallets/click (each version below is an exact commit; the runs were isolated and offline).\n- `i1992_s1`: not executed (no code the safe templates can parse (a call or option declaration))\n\nWe could not build a runnable scenario from the report. Could you share a minimal example and the exact versions where it fails and where it worked?"
+  },
+  {
+   "issue": null,
+   "scenario_ids": [
+    "i3024_s1",
+    "i3025_s1"
+   ],
+   "action": "Consider linking related issues",
+   "reasons": [
+    "i3024_s1 and i3025_s1 use the same normalised configuration"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": null,
+   "scenario_ids": [
+    "i3024_s5",
+    "i3025_s1"
+   ],
+   "action": "Consider linking related issues",
+   "reasons": [
+    "i3024_s5 and i3025_s1 use the same normalised configuration"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": null,
+   "scenario_ids": [],
+   "action": "Review whether a release backport is required",
+   "reasons": [
+    "8.2.2: 4 scenario(s) reproduced, 0 showed the expected behaviour; Release support status unknown"
+   ],
+   "draft_response": ""
+  }
+ ]
+}

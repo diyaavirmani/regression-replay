@@ -96,7 +96,7 @@ def _estimate_tokens(chars: int) -> int:
 
 class SieService:
     def __init__(self, mode: Mode, store: Path | None, client: SieClient | None = None, policy=None,
-                 budget: SieBudget | None = None, clock=time.perf_counter):
+                 budget: SieBudget | None = None, clock=time.perf_counter, ledger: Path | None = None):
         self.mode = mode
         self.store = store
         self.client = client
@@ -105,9 +105,14 @@ class SieService:
         self._clock = clock
         self.calls: list[SieCall] = []
         self._approved: bool | None = None
-        self._sent_calls = 0
-        self._sent_chars = 0
-        self._sent_credits = 0.0
+        self.ledger = ledger  # spend across every run under one approved budget (JSON lines, no credentials)
+        self._sent_calls, self._sent_chars, self._sent_credits = 0, 0, 0.0
+        if ledger is not None and ledger.exists():
+            for line in ledger.read_text().splitlines():
+                row = json.loads(line)
+                self._sent_calls += 1
+                self._sent_chars += row["chars"]
+                self._sent_credits += row["estimated_credits"]
 
     # ------------------------------------------------------------------ core
     def enabled(self) -> bool:
@@ -163,6 +168,10 @@ class SieService:
         self._sent_calls += 1
         self._sent_chars += chars
         self._sent_credits += credits
+        if self.ledger is not None:
+            with self.ledger.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"at": _now(), "stage": stage, "model": model, "chars": chars,
+                                     "estimated_credits": credits, "request_digest": rdigest[:24]}) + "\n")
         start = self._clock()
         try:
             payload, headers = self.client.post(endpoint, body if body else None, method="POST" if body else "GET")

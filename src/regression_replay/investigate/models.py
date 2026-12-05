@@ -236,6 +236,7 @@ class ScenarioOutcome(Strict):
     resolved_symptom: str | None = None
     resolved_expected: str | None = None
     claim_checks: list[dict] = Field(default_factory=list)  # reporter's literal claims compared with measurements
+    changed_by_pr: str | None = None  # set when the PR's parent (pre-fix) and merge commit (fix) behaved differently
     v1_verdicts: list[dict] = Field(default_factory=list)  # V1 verdicts reused, never changed
     limits: list[str] = Field(default_factory=list)
 
@@ -273,6 +274,7 @@ class Recommendation(Strict):
     action: Literal["Evidence supports closure for the reported scenario", "Keep open for further investigation",
                     "Request additional reproduction information", "Clarify intended behaviour",
                     "Review whether a release backport is required", "Add a regression test for an uncovered scenario",
-                    "Consider linking related issues", "No action from this investigation"]
+                    "Consider linking related issues", "Review a behaviour change introduced by the PR",
+                    "No action from this investigation"]
     reasons: list[str]
     draft_response: str = ""

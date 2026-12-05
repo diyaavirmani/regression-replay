@@ -164,7 +164,7 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
         scenarios += scs
         stances[rel.number] = st
         strong = any(k in " ".join(rel.relationships) for k in ("closing keyword", "cross-referenced"))
-        if rel in d.related and (strong or rel.after_merge):
+        if rel in d.related and strong:
             for n in disc.add_linked(d, pr, rel.number, evs, gh, cutoff if perspective == "at_merge" else None):
                 queue.append(next(r for r in d.related if r.number == n))
     by_issue: dict[int, list[Scenario]] = {}
@@ -174,9 +174,7 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
                                     "reported_symptom": _symptom(issue_docs.get(r.number))}) for r in d.related]
     since = _last_release_before(repo, tags, pr.merged_at or retrieved)
     related.sort(key=lambda r: disc.priority(r, since))
-    selected = [r.number for r in related if r.reproduction_info != "insufficient"][:max_issues]
-    selected += [r.number for r in related if r.number not in selected and
-                 (r.after_merge or any("closing keyword" in x for x in r.relationships))][:2]
+    selected = select_issues(related, since, max_issues)
     sel_docs = {n: issue_docs[n] for n in selected if n in issue_docs}
     sel_scen = [s for n in selected for s in by_issue.get(n, [])]
     sie_fields = _sie_fields(sie, sel_docs, sel_scen) if sie.enabled() or sie.mode == "plan" else []
@@ -228,6 +226,24 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
     record["sie"] = {"summary": sie.summary(), "calls": [c.model_dump() for c in sie.calls]}
     (out / "investigation.json").write_text(json.dumps(record, indent=1, default=str))
     return record
+
+
+def select_issues(related: list[RelatedIssue], since: str | None, max_issues: int) -> list[int]:
+    """Alternate between reports opened after the merge (does the fix hold? did it cause new reports?) and the
+    issues the PR links (did it fix them?), so neither group crowds out the other; then fill with the rest.
+    Issues without enough reproduction information are skipped unless a closing keyword links them."""
+    usable = [r for r in related if r.reproduction_info != "insufficient"]
+    after = [r for r in usable if r.after_merge]
+    linked = [r for r in usable if not r.after_merge and disc.priority(r, since)[0] <= 2]
+    rest = [r for r in usable if r not in after and r not in linked]
+    picked: list[int] = []
+    while (after or linked) and len(picked) < max_issues:
+        for group in (after, linked):
+            if group and len(picked) < max_issues:
+                picked.append(group.pop(0).number)
+    picked += [r.number for r in rest][:max(0, max_issues - len(picked))]
+    picked += [r.number for r in related if r.number not in picked and any("closing keyword" in x for x in r.relationships)][:2]
+    return picked
 
 
 def _last_release_before(repo: Repo, tags: set[str], when: str) -> str | None:

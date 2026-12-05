@@ -1,0 +1,1542 @@
+{
+ "executed": true,
+ "runs": 10,
+ "outcomes": [
+  {
+   "scenario_id": "i524_s1",
+   "experiment_id": "i524_s1",
+   "outcome": "INCONCLUSIVE",
+   "reasons": [
+    "no version produced usable evidence",
+    "4.15.0: no valid evidence (infrastructure, setup or validation problem)",
+    "4.16.0: no valid evidence (infrastructure, setup or validation problem)",
+    "pre-fix: no valid evidence (infrastructure, setup or validation problem)",
+    "fix: no valid evidence (infrastructure, setup or validation problem)",
+    "4.17.0: no valid evidence (infrastructure, setup or validation problem)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i524_s1",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s1",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s1",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s1",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s1",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": "returns 'inf'",
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i524_s2",
+   "experiment_id": "i524_s2",
+   "outcome": "INCONCLUSIVE",
+   "reasons": [
+    "no version produced usable evidence",
+    "4.15.0: no valid evidence (infrastructure, setup or validation problem)",
+    "4.16.0: no valid evidence (infrastructure, setup or validation problem)",
+    "pre-fix: no valid evidence (infrastructure, setup or validation problem)",
+    "fix: no valid evidence (infrastructure, setup or validation problem)",
+    "4.17.0: no valid evidence (infrastructure, setup or validation problem)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i524_s2",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s2",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s2",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s2",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s2",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": "returns 'nan'",
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i524_s3",
+   "experiment_id": "i524_s3",
+   "outcome": "INCONCLUSIVE",
+   "reasons": [
+    "no version produced usable evidence",
+    "4.15.0: no valid evidence (infrastructure, setup or validation problem)",
+    "4.16.0: no valid evidence (infrastructure, setup or validation problem)",
+    "pre-fix: no valid evidence (infrastructure, setup or validation problem)",
+    "fix: no valid evidence (infrastructure, setup or validation problem)",
+    "4.17.0: no valid evidence (infrastructure, setup or validation problem)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i524_s3",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s3",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s3",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s3",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s3",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": null,
+   "resolved_symptom": "raises OverflowError",
+   "resolved_expected": null,
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i524_s4",
+   "experiment_id": "i524_s4",
+   "outcome": "INCONCLUSIVE",
+   "reasons": [
+    "no version produced usable evidence",
+    "4.15.0: no valid evidence (infrastructure, setup or validation problem)",
+    "4.16.0: no valid evidence (infrastructure, setup or validation problem)",
+    "pre-fix: no valid evidence (infrastructure, setup or validation problem)",
+    "fix: no valid evidence (infrastructure, setup or validation problem)",
+    "4.17.0: no valid evidence (infrastructure, setup or validation problem)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i524_s4",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s4",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s4",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s4",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s4",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": "returns 'nan'",
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i524_s5",
+   "experiment_id": "i524_s5",
+   "outcome": "INCONCLUSIVE",
+   "reasons": [
+    "no version produced usable evidence",
+    "4.15.0: no valid evidence (infrastructure, setup or validation problem)",
+    "4.16.0: no valid evidence (infrastructure, setup or validation problem)",
+    "pre-fix: no valid evidence (infrastructure, setup or validation problem)",
+    "fix: no valid evidence (infrastructure, setup or validation problem)",
+    "4.17.0: no valid evidence (infrastructure, setup or validation problem)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i524_s5",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s5",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s5",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s5",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s5",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": null,
+   "resolved_symptom": "raises OverflowError",
+   "resolved_expected": null,
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "i524_s6",
+   "experiment_id": "i524_s6",
+   "outcome": "INCONCLUSIVE",
+   "reasons": [
+    "no version produced usable evidence",
+    "4.15.0: no valid evidence (infrastructure, setup or validation problem)",
+    "4.16.0: no valid evidence (infrastructure, setup or validation problem)",
+    "pre-fix: no valid evidence (infrastructure, setup or validation problem)",
+    "fix: no valid evidence (infrastructure, setup or validation problem)",
+    "4.17.0: no valid evidence (infrastructure, setup or validation problem)"
+   ],
+   "versions": [
+    {
+     "experiment_id": "i524_s6",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s6",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s6",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s6",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "i524_s6",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 2,
+     "status": "INCONCLUSIVE",
+     "observed": [],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": null,
+   "resolved_symptom": null,
+   "resolved_expected": "returns 'nan'",
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "pr479_t1",
+   "experiment_id": "pr479_t1",
+   "outcome": "RESOLVED_FOR_SCENARIO",
+   "reasons": [
+    "reproduced on 4.15.0, 4.16.0, pre-fix; expected behaviour on every tested version with the fix: fix, 4.17.0",
+    "symptom resolved from pre-fix: raises OverflowError"
+   ],
+   "versions": [
+    {
+     "experiment_id": "pr479_t1",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "raised OverflowError: date value out of range"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t1",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "raised OverflowError: date value out of range"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t1",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "raised OverflowError: date value out of range"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t1",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '7,995 years from now' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t1",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '7,995 years from now' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "fix",
+   "resolved_symptom": "raises OverflowError (as measured on pre-fix)",
+   "resolved_expected": "returns '7,995 years from now'",
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "pr479_t2",
+   "experiment_id": "pr479_t2",
+   "outcome": "RESOLVED_FOR_SCENARIO",
+   "reasons": [
+    "reproduced on 4.15.0, 4.16.0, pre-fix; expected behaviour on every tested version with the fix: fix, 4.17.0",
+    "symptom resolved from pre-fix: raises OverflowError"
+   ],
+   "versions": [
+    {
+     "experiment_id": "pr479_t2",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "raised OverflowError: date value out of range"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t2",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "raised OverflowError: date value out of range"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t2",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "raised OverflowError: date value out of range"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t2",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '2,192 years from now' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t2",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '2,192 years from now' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "fix",
+   "resolved_symptom": "raises OverflowError (as measured on pre-fix)",
+   "resolved_expected": "returns '2,192 years from now'",
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "pr479_t3",
+   "experiment_id": "pr479_t3",
+   "outcome": "RESOLVED_FOR_SCENARIO",
+   "reasons": [
+    "reproduced on 4.15.0, 4.16.0, pre-fix; expected behaviour on every tested version with the fix: fix, 4.17.0",
+    "symptom resolved from pre-fix: raises OverflowError"
+   ],
+   "versions": [
+    {
+     "experiment_id": "pr479_t3",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "raised OverflowError: date value out of range"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t3",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "raised OverflowError: date value out of range"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t3",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 2,
+     "expected": 0,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "REPRODUCED",
+     "observed": [
+      "raised OverflowError: date value out of range"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t3",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '2,191 years, 9 months and 10 days' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_t3",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '2,191 years, 9 months and 10 days' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "fix",
+   "resolved_symptom": "raises OverflowError (as measured on pre-fix)",
+   "resolved_expected": "returns '2,191 years, 9 months and 10 days'",
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "pr479_c4",
+   "experiment_id": "pr479_c4",
+   "outcome": "PRESERVED",
+   "reasons": [
+    "the control behaviour was observed on every tested version"
+   ],
+   "versions": [
+    {
+     "experiment_id": "pr479_c4",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'now' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c4",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'now' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c4",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'now' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c4",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'now' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c4",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'now' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "4.15.0",
+   "resolved_symptom": null,
+   "resolved_expected": "returns 'now'",
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "pr479_c5",
+   "experiment_id": "pr479_c5",
+   "outcome": "PRESERVED",
+   "reasons": [
+    "the control behaviour was observed on every tested version"
+   ],
+   "versions": [
+    {
+     "experiment_id": "pr479_c5",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'a second ago' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c5",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'a second ago' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c5",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'a second ago' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c5",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'a second ago' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c5",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned 'a second ago' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "4.15.0",
+   "resolved_symptom": null,
+   "resolved_expected": "returns 'a second ago'",
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "pr479_c6",
+   "experiment_id": "pr479_c6",
+   "outcome": "PRESERVED",
+   "reasons": [
+    "the control behaviour was observed on every tested version"
+   ],
+   "versions": [
+    {
+     "experiment_id": "pr479_c6",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '1 millisecond and 1 microsecond' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c6",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '1 millisecond and 1 microsecond' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c6",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '1 millisecond and 1 microsecond' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c6",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '1 millisecond and 1 microsecond' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c6",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '1 millisecond and 1 microsecond' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "4.15.0",
+   "resolved_symptom": null,
+   "resolved_expected": "returns '1 millisecond and 1 microsecond'",
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  },
+  {
+   "scenario_id": "pr479_c7",
+   "experiment_id": "pr479_c7",
+   "outcome": "PRESERVED",
+   "reasons": [
+    "the control behaviour was observed on every tested version"
+   ],
+   "versions": [
+    {
+     "experiment_id": "pr479_c7",
+     "version": "4.15.0",
+     "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '2 milliseconds and 2 microseconds' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.15.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c7",
+     "version": "4.16.0",
+     "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '2 milliseconds and 2 microseconds' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.16.0/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c7",
+     "version": "pre-fix",
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '2 milliseconds and 2 microseconds' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/pre-fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c7",
+     "version": "fix",
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '2 milliseconds and 2 microseconds' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/fix/run-2"
+     ]
+    },
+    {
+     "experiment_id": "pr479_c7",
+     "version": "4.17.0",
+     "sha": "a95004512dde4e8f0269946bb4af754382347441",
+     "executions": 2,
+     "symptom": 0,
+     "expected": 2,
+     "other": 0,
+     "incompatible": 0,
+     "invalid": 0,
+     "status": "EXPECTED",
+     "observed": [
+      "returned '2 milliseconds and 2 microseconds' (str)"
+     ],
+     "evidence": [
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-1",
+      "evidence/v2/humanize-479/after_merge/executions/4.17.0/run-2"
+     ]
+    }
+   ],
+   "earliest_expected_tested": "4.15.0",
+   "resolved_symptom": null,
+   "resolved_expected": "returns '2 milliseconds and 2 microseconds'",
+   "claim_checks": [],
+   "v1_verdicts": [],
+   "limits": []
+  }
+ ],
+ "contrasts": [
+  {
+   "left": "i524_s3",
+   "right": "pr479_t1",
+   "field": "argument 1",
+   "left_value": "float-inf",
+   "right_value": "datetime",
+   "experiments": [
+    "i524_s3",
+    "pr479_t1"
+   ],
+   "finding": "not enough consistent evidence to compare (4.15.0, 4.16.0, pre-fix, fix, 4.17.0)",
+   "behaviour_changed": null
+  },
+  {
+   "left": "i524_s3",
+   "right": "pr479_t2",
+   "field": "argument 1",
+   "left_value": "float-inf",
+   "right_value": "timedelta-negative",
+   "experiments": [
+    "i524_s3",
+    "pr479_t2"
+   ],
+   "finding": "not enough consistent evidence to compare (4.15.0, 4.16.0, pre-fix, fix, 4.17.0)",
+   "behaviour_changed": null
+  },
+  {
+   "left": "pr479_t1",
+   "right": "pr479_t2",
+   "field": "argument 1",
+   "left_value": "datetime",
+   "right_value": "timedelta-negative",
+   "experiments": [
+    "pr479_t1",
+    "pr479_t2"
+   ],
+   "finding": "changing only this condition changed the behaviour on fix: returned '7,995 years from now' (str) vs returned '2,192 years from now' (str); 4.17.0: returned '7,995 years from now' (str) vs returned '2,192 years from now' (str); no change on 4.15.0, 4.16.0, pre-fix",
+   "behaviour_changed": true
+  },
+  {
+   "left": "i524_s5",
+   "right": "i524_s6",
+   "field": "argument 1",
+   "left_value": "float-inf",
+   "right_value": "float-nan",
+   "experiments": [
+    "i524_s5",
+    "i524_s6"
+   ],
+   "finding": "not enough consistent evidence to compare (4.15.0, 4.16.0, pre-fix, fix, 4.17.0)",
+   "behaviour_changed": null
+  }
+ ],
+ "backport": [
+  {
+   "version": "4.15.0",
+   "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+   "contains_fix": false,
+   "supported": "unknown",
+   "symptom": "3 scenario(s) reproduced, 0 showed the expected behaviour",
+   "implementation": "files changed by the fix differ from the release's copies; a direct backport may not apply",
+   "recommendation": "Release support status unknown",
+   "reasons": [
+    "files changed by the fix differ from the release's copies; a direct backport may not apply: src/humanize/time.py",
+    "the fix is available in 4.17.0"
+   ]
+  },
+  {
+   "version": "4.16.0",
+   "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+   "contains_fix": false,
+   "supported": "unknown",
+   "symptom": "3 scenario(s) reproduced, 0 showed the expected behaviour",
+   "implementation": "files changed by the fix differ from the release's copies; a direct backport may not apply",
+   "recommendation": "Release support status unknown",
+   "reasons": [
+    "files changed by the fix differ from the release's copies; a direct backport may not apply: src/humanize/time.py",
+    "the fix is available in 4.17.0"
+   ]
+  },
+  {
+   "version": "4.17.0",
+   "sha": "a95004512dde4e8f0269946bb4af754382347441",
+   "contains_fix": true,
+   "supported": "unknown",
+   "symptom": "0 scenario(s) reproduced, 3 showed the expected behaviour",
+   "implementation": "files changed by the fix differ from the release's copies; a direct backport may not apply",
+   "recommendation": "Verified in the tested release",
+   "reasons": [
+    "files changed by the fix differ from the release's copies; a direct backport may not apply: src/humanize/time.py",
+    "the fix commit is an ancestor of this release"
+   ]
+  }
+ ],
+ "recommendations": [
+  {
+   "issue": 524,
+   "scenario_ids": [
+    "i524_s3",
+    "i524_s5"
+   ],
+   "action": "Keep open for further investigation",
+   "reasons": [
+    "i524_s3: INCONCLUSIVE (no version produced usable evidence)",
+    "i524_s5: INCONCLUSIVE (no version produced usable evidence)"
+   ],
+   "draft_response": "Thanks for the report. We re-ran the scenario from this issue against specific commits of python-humanize/humanize (each version below is an exact commit; the runs were isolated and offline).\n- `i524_s3`: 4.15.0: INCONCLUSIVE; 4.16.0: INCONCLUSIVE; pre-fix: INCONCLUSIVE; fix: INCONCLUSIVE; 4.17.0: INCONCLUSIVE\n- `i524_s5`: 4.15.0: INCONCLUSIVE; 4.16.0: INCONCLUSIVE; pre-fix: INCONCLUSIVE; fix: INCONCLUSIVE; 4.17.0: INCONCLUSIVE\n\nThe reported behaviour was still measured on versions that contain #479, so this does not look resolved by that change."
+  },
+  {
+   "issue": null,
+   "scenario_ids": [],
+   "action": "Review whether a release backport is required",
+   "reasons": [
+    "4.15.0: 3 scenario(s) reproduced, 0 showed the expected behaviour; Release support status unknown",
+    "4.16.0: 3 scenario(s) reproduced, 0 showed the expected behaviour; Release support status unknown"
+   ],
+   "draft_response": ""
+  }
+ ]
+}

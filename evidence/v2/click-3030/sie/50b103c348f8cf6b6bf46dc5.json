@@ -1,0 +1,54 @@
+{
+ "request_digest": "50b103c348f8cf6b6bf46dc5904df892f445c519239b4dc76e3bf09cb06a8054",
+ "endpoint": "/v1/extract/fastino/GLiNER2.5-Decide",
+ "model": "fastino/GLiNER2.5-Decide",
+ "stage": "classification.stance",
+ "recorded_at": "2026-12-05T16:50:15+00:00",
+ "request_id": "01a2471d-0be3-79a1-9594-d68662a19c13",
+ "input_tokens": 269,
+ "credits": 8.0,
+ "latency_ms": 929.6,
+ "headers": {
+  "X-Inference-Time": "15.3",
+  "X-Queue-Publish-Time": "0.1",
+  "X-Queue-Time": "52.7",
+  "X-Queue-Wait-Time": "74.1",
+  "X-Sie-Credits-Debited": "8",
+  "X-Sie-Credits-Debited-Decimal": "8.000000",
+  "X-Sie-Request-Id": "01a2471d-0be3-79a1-9594-d68662a19c13",
+  "X-Sie-Units-Input-Tokens": "269",
+  "X-Tokenization-Time": "0.0"
+ },
+ "response": {
+  "model": "fastino/GLiNER2.5-Decide",
+  "items": [
+   {
+    "entities": [],
+    "classifications": [],
+    "relations": [],
+    "objects": [],
+    "data": {
+     "stance": {
+      "type": "choice",
+      "choice": "fixed",
+      "probabilities": {
+       "disputes": 0.027864203893533175,
+       "fixed": 0.8155051149785673,
+       "confirms_bug": 0.02808274555325044,
+       "asks_information": 0.00798322807618764,
+       "other": 0.12056470749846152
+      },
+      "confidence": 0.5898945506598507
+     }
+    },
+    "id": "item-0"
+   }
+  ],
+  "usage": {
+   "input_tokens": 269,
+   "credits_charged": 8,
+   "credits_charged_decimal": "8.000000",
+   "rate_book_version": "2026-12-03-production-bootstrap-v70"
+  }
+ }
+}

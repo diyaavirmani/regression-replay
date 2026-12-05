@@ -227,4 +227,5 @@ def priority(r: RelatedIssue, recent_since: str | None = None) -> tuple:
         tier = 4
     else:
         tier = 5
-    return (tier, REPRO_ORDER.get(r.reproduction_info, 2), -r.scores.get("rerank", -1.0), r.ranks.get("bm25", 999), r.number)
+    return (tier, not r.explicit, REPRO_ORDER.get(r.reproduction_info, 2), -r.scores.get("rerank", -1.0),
+            r.ranks.get("bm25", 999), r.number)

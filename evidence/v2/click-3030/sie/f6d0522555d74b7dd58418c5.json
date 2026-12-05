@@ -1,0 +1,48 @@
+{
+ "request_digest": "f6d0522555d74b7dd58418c5a80bf49315d6bb86da6db685c1272e5fa78f39c8",
+ "endpoint": "/v1/extract/fastino/gliner2-large-v1",
+ "model": "fastino/gliner2-large-v1",
+ "stage": "extraction.fields",
+ "recorded_at": "2026-12-05T16:52:02+00:00",
+ "request_id": "01a2471e-aba0-7b13-8657-d049b8554615",
+ "input_tokens": 342,
+ "credits": 7.0,
+ "latency_ms": 1096.7,
+ "headers": {
+  "X-Inference-Time": "64.9",
+  "X-Queue-Publish-Time": "0.1",
+  "X-Queue-Time": "92.8",
+  "X-Queue-Wait-Time": "118.2",
+  "X-Sie-Credits-Debited": "7",
+  "X-Sie-Credits-Debited-Decimal": "7.000000",
+  "X-Sie-Request-Id": "01a2471e-aba0-7b13-8657-d049b8554615",
+  "X-Sie-Units-Input-Tokens": "342",
+  "X-Tokenization-Time": "0.0"
+ },
+ "response": {
+  "model": "fastino/gliner2-large-v1",
+  "items": [
+   {
+    "entities": [],
+    "classifications": [],
+    "relations": [],
+    "objects": [],
+    "data": {
+     "component": "click-based CLI",
+     "observed": "failing with type errors",
+     "versions": [
+      "8.0.1",
+      "click 7.1.2"
+     ]
+    },
+    "id": "item-0"
+   }
+  ],
+  "usage": {
+   "input_tokens": 342,
+   "credits_charged": 7,
+   "credits_charged_decimal": "7.000000",
+   "rate_book_version": "2026-12-03-production-bootstrap-v70"
+  }
+ }
+}

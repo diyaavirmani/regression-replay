@@ -169,6 +169,8 @@ def _contrasts(scenarios: list[Scenario], out: Generated, package: str | None) -
                 continue
             fld = diff[0]
             base, other = (a, b) if sa[fld] != "omitted" else (b, a)
+            if any(c["left"] == base.id and c["field"] == fld for c in out.contrast_pairs):
+                continue  # one controlled variation per scenario and field
             spec = by_id[base.id]
             kwargs = dict(spec.params["kwargs"])
             other_kwargs = other.extraction["option"]["kwargs"]

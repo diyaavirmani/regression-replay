@@ -35,7 +35,7 @@ def _sie_service(args, out: Path):
     approval_file = Path(args.sie_budget).with_suffix(".approval.json")
     approvals = [Approval.model_validate(a) for a in json.loads(approval_file.read_text())] if approval_file.exists() else []
     policy = Policy(AuditLog(out / "audit.jsonl", out.name), approvals)
-    return SieService("live", store, SieClient(), policy, budget)
+    return SieService("live", store, SieClient(), policy, budget, ledger=Path(args.sie_budget).with_suffix(".ledger.jsonl"))
 
 
 def cmd_investigate(args) -> int:
@@ -142,7 +142,7 @@ def register(sub) -> None:
     p.add_argument("--perspective", choices=["after_merge", "at_merge"], default="after_merge")
     p.add_argument("--cutoff", help="ISO timestamp; with at_merge, nothing created later is read")
     p.add_argument("--versions", help="comma-separated release tags to include")
-    p.add_argument("--max-issues", type=int, default=6)
+    p.add_argument("--max-issues", type=int, default=8)
     p.add_argument("--sie", choices=["live", "recorded", "plan", "off"], default="recorded")
     p.add_argument("--sie-store", help="directory of SIE recordings (default <out>/sie)")
     p.add_argument("--sie-budget", help="approved budget JSON (needed for --sie live)")

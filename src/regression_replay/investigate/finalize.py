@@ -72,7 +72,10 @@ def finalize(inv_dir: Path, repo: Repo, runs: list[ExecutionRun] | None = None) 
     pre = next((v for v in versions if v.kind == "pre_fix"), None)
     if fix and pre and executed:
         production = [f for f in record["pr"]["files"] if f.endswith(".py") and "test" not in f.lower() and not f.startswith("docs")]
-        scenario_outcomes = [o for o in outcomes if o.experiment_id and by_id[o.experiment_id].role == "scenario"]
+        # Only scenarios whose symptom and expected behaviour are defined and distinct count towards a release's
+        # symptom tally; a NOT_REPRODUCED or NEEDS_CLARIFICATION scenario says nothing about whether a release is affected.
+        scenario_outcomes = [o for o in outcomes if o.experiment_id and by_id[o.experiment_id].role == "scenario"
+                             and o.outcome not in ("NOT_REPRODUCED", "NEEDS_CLARIFICATION")]
         backport = backport_findings(repo, versions, fix.sha, pre.sha, production, scenario_outcomes)
     recs = recommendations(record, outcomes, by_id, backport, contrasts)
     result = {"executed": executed, "runs": len(runs), "outcomes": [o.model_dump() for o in outcomes],
@@ -105,6 +108,10 @@ def recommendations(record: dict, outcomes: list[ScenarioOutcome], specs: dict[s
         ids = [o.scenario_id for o in mine]
         reasons: list[str] = []
         state = related.get(number, {}).get("state", "")
+        controls = [o for o in outcomes if o.scenario_id.startswith(f"i{number}_") and o.experiment_id
+                    and specs[o.experiment_id].role == "control"]
+        unpreserved = [o for o in controls if o.outcome != "PRESERVED"]
+        changed = [o for o in controls if o.changed_by_pr]
         if not report_side:
             action, reasons = "Request additional reproduction information", ["no scenario could be extracted from the report"]
         elif "STILL_REPRODUCIBLE" in kinds:
@@ -114,6 +121,9 @@ def recommendations(record: dict, outcomes: list[ScenarioOutcome], specs: dict[s
         elif "NEEDS_CLARIFICATION" in kinds:
             action = "Clarify intended behaviour"
             reasons = [r for o in report_side if o.outcome == "NEEDS_CLARIFICATION" for r in o.reasons[:2]]
+        elif kinds and kinds <= {"RESOLVED_FOR_SCENARIO", "PRESERVED"} and "RESOLVED_FOR_SCENARIO" in kinds and unpreserved:
+            action = "Keep open for further investigation"
+            reasons = [f"{o.experiment_id}: control {o.outcome} ({o.reasons[0]})" for o in unpreserved]
         elif kinds and kinds <= {"RESOLVED_FOR_SCENARIO", "PRESERVED"} and "RESOLVED_FOR_SCENARIO" in kinds:
             action = "Evidence supports closure for the reported scenario"
             reasons = [f"{o.scenario_id}: reproduced on {_versions_text(o, 'REPRODUCED')}; expected behaviour on "
@@ -128,8 +138,14 @@ def recommendations(record: dict, outcomes: list[ScenarioOutcome], specs: dict[s
         if state == "closed" and action != "Evidence supports closure for the reported scenario":
             reasons.append("the issue is already closed; this finding suggests revisiting that decision or its explanation")
         dup = [s for s in record.get("same_configuration", []) if any(x.startswith(f"i{number}_") for x in s)]
-        draft = _draft(number, action, report_side, pr, record, dup)
+        if changed:
+            reasons.append("a control from this report changed behaviour at the PR (see the separate recommendation)")
+        draft = _draft(number, action, report_side, pr, record, dup, changed)
         recs.append(Recommendation(issue=number, scenario_ids=ids, action=action, reasons=reasons[:6], draft_response=draft))
+        if changed:
+            recs.append(Recommendation(issue=number, scenario_ids=[o.scenario_id for o in changed],
+                                       action="Review a behaviour change introduced by the PR",
+                                       reasons=[f"{o.experiment_id}: {o.changed_by_pr}" for o in changed][:4]))
         uncovered = [o for o in mine if o.outcome == "NOT_EXECUTED" and any("cannot express" in r for r in o.reasons)]
         if uncovered and action != "Add a regression test for an uncovered scenario":
             recs.append(Recommendation(issue=number, scenario_ids=[o.scenario_id for o in uncovered],
@@ -145,7 +161,8 @@ def recommendations(record: dict, outcomes: list[ScenarioOutcome], specs: dict[s
     return recs
 
 
-def _draft(number: int, action: str, outcomes: list[ScenarioOutcome], pr: dict, record: dict, dup) -> str:
+def _draft(number: int, action: str, outcomes: list[ScenarioOutcome], pr: dict, record: dict, dup,
+           changed: list[ScenarioOutcome] = ()) -> str:
     lines = [f"Thanks for the report. We re-ran the scenario from this issue against specific commits of "
              f"{record['repository']} (each version below is an exact commit; the runs were isolated and offline)."]
     for o in outcomes:
@@ -161,14 +178,24 @@ def _draft(number: int, action: str, outcomes: list[ScenarioOutcome], pr: dict, 
         lines.append("\nThe measurements show what each version does, but the expected behaviour for this configuration is "
                      "disputed in the discussion. Could a maintainer confirm the intended behaviour (or the supported usage)?")
     elif action == "Keep open for further investigation":
-        lines.append(f"\nThe reported behaviour was still measured on versions that contain #{pr['number']}, so this does not "
-                     "look resolved by that change.")
+        kinds = {o.outcome for o in outcomes}
+        if "STILL_REPRODUCIBLE" in kinds:
+            lines.append(f"\nThe reported behaviour was still measured on versions that contain #{pr['number']}, so this does not "
+                         "look resolved by that change.")
+        elif "NOT_REPRODUCED" in kinds:
+            lines.append("\nThe scenario above behaved the same on the version you called bad and the version you called good, "
+                         "so it may not match your case.")
+        else:
+            lines.append("\nThe evidence above is not enough to say whether this is resolved.")
     elif action == "Request additional reproduction information":
         lines.append("\nWe could not build a runnable scenario from the report. Could you share a minimal example and the "
                      "exact versions where it fails and where it worked?")
     elif action == "Add a regression test for an uncovered scenario":
         lines.append("\nThis configuration is outside what our safe templates can express, so it was not executed. "
                      "A maintainer-written regression test would cover it.")
+    for o in changed:
+        lines.append(f"\nA related configuration from this report (`{o.experiment_id}`) changed behaviour at #{pr['number']}: "
+                     f"{o.changed_by_pr.split(': ', 1)[1].rstrip('.')}. A maintainer should confirm whether that change is intended.")
     if dup:
         lines.append("\nRelated: " + ", ".join(f"{a} / {b}" for a, b in dup) + " use the same configuration.")
     return "\n".join(lines)

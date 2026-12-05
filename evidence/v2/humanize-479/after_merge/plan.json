@@ -1,0 +1,497 @@
+{
+  "investigation_id": "humanize-479",
+  "created_at": "2026-12-05T17:02:32+00:00",
+  "repository": "python-humanize/humanize",
+  "repository_url": "https://github.com/python-humanize/humanize",
+  "pr_url": "https://github.com/python-humanize/humanize/pull/479",
+  "perspective": "after_merge",
+  "package": "humanize",
+  "versions": [
+    {
+      "label": "4.15.0",
+      "ref": "refs/tags/4.15.0",
+      "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+      "kind": "release",
+      "date": "2025-12-20T22:03:38+02:00",
+      "contains_fix": false
+    },
+    {
+      "label": "4.16.0",
+      "ref": "refs/tags/4.16.0",
+      "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+      "kind": "release",
+      "date": "2026-06-30T19:12:53+03:00",
+      "contains_fix": false
+    },
+    {
+      "label": "pre-fix",
+      "ref": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+      "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+      "kind": "pre_fix",
+      "date": "2026-11-02T20:59:51Z",
+      "contains_fix": false
+    },
+    {
+      "label": "fix",
+      "ref": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+      "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+      "kind": "fix",
+      "date": "2026-11-12T11:13:41+02:00",
+      "contains_fix": true
+    },
+    {
+      "label": "4.17.0",
+      "ref": "refs/tags/4.17.0",
+      "sha": "a95004512dde4e8f0269946bb4af754382347441",
+      "kind": "release",
+      "date": "2026-11-12T12:21:16Z",
+      "contains_fix": true
+    }
+  ],
+  "experiments": [
+    {
+      "id": "i524_s1",
+      "scenario_id": "i524_s1",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "naturaldelta",
+        "args": [
+          {
+            "float": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "equals",
+        "value": "inf",
+        "exception": null,
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "an unchanged row of the project's own test table"
+    },
+    {
+      "id": "i524_s2",
+      "scenario_id": "i524_s2",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "naturaldelta",
+        "args": [
+          {
+            "float": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "equals",
+        "value": "nan",
+        "exception": null,
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "an unchanged row of the project's own test table"
+    },
+    {
+      "id": "i524_s3",
+      "scenario_id": "i524_s3",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "naturaltime",
+        "args": [
+          {
+            "float": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      "symptom": {
+        "kind": "raises",
+        "value": null,
+        "exception": "OverflowError",
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "expected": null,
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "reported call"
+    },
+    {
+      "id": "i524_s4",
+      "scenario_id": "i524_s4",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "naturaltime",
+        "args": [
+          {
+            "float": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "equals",
+        "value": "nan",
+        "exception": null,
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "an unchanged row of the project's own test table"
+    },
+    {
+      "id": "i524_s5",
+      "scenario_id": "i524_s5",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "precisedelta",
+        "args": [
+          {
+            "float": "inf"
+          }
+        ],
+        "kwargs": {}
+      },
+      "symptom": {
+        "kind": "raises",
+        "value": null,
+        "exception": "OverflowError",
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "expected": null,
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "reported call"
+    },
+    {
+      "id": "i524_s6",
+      "scenario_id": "i524_s6",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "precisedelta",
+        "args": [
+          {
+            "float": "nan"
+          }
+        ],
+        "kwargs": {}
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "equals",
+        "value": "nan",
+        "exception": null,
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "an unchanged row of the project's own test table"
+    },
+    {
+      "id": "pr479_t1",
+      "scenario_id": "pr479_t1",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "naturaltime",
+        "args": [
+          {
+            "datetime": [
+              9999,
+              12,
+              31
+            ]
+          }
+        ],
+        "kwargs": {},
+        "clock": "2010-02-02T00:00:00"
+      },
+      "symptom": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "pre-fix",
+        "resolved_from": null
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "7,995 years from now",
+        "exception": null,
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "row added by the PR's tests"
+    },
+    {
+      "id": "pr479_t2",
+      "scenario_id": "pr479_t2",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "naturaltime",
+        "args": [
+          {
+            "timedelta": {
+              "days": -800000
+            }
+          }
+        ],
+        "kwargs": {},
+        "clock": "2010-02-02T00:00:00"
+      },
+      "symptom": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "pre-fix",
+        "resolved_from": null
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "2,192 years from now",
+        "exception": null,
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "row added by the PR's tests"
+    },
+    {
+      "id": "pr479_t3",
+      "scenario_id": "pr479_t3",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "precisedelta",
+        "args": [
+          {
+            "timedelta": {
+              "days": -800000
+            }
+          }
+        ],
+        "kwargs": {
+          "minimum_unit": {
+            "lit": "seconds"
+          }
+        },
+        "clock": "2010-02-02T00:00:00"
+      },
+      "symptom": {
+        "kind": "as_observed_on",
+        "value": null,
+        "exception": null,
+        "type_name": null,
+        "version": "pre-fix",
+        "resolved_from": null
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "2,191 years, 9 months and 10 days",
+        "exception": null,
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "role": "scenario",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "row added by the PR's tests"
+    },
+    {
+      "id": "pr479_c4",
+      "scenario_id": "pr479_c4",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "naturaltime",
+        "args": [
+          {
+            "clock_offset": {
+              "seconds": 0
+            }
+          }
+        ],
+        "kwargs": {},
+        "clock": "2010-02-02T00:00:00"
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "equals",
+        "value": "now",
+        "exception": null,
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "an unchanged row of the project's own test table"
+    },
+    {
+      "id": "pr479_c5",
+      "scenario_id": "pr479_c5",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "naturaltime",
+        "args": [
+          {
+            "clock_offset": {
+              "seconds": -1
+            }
+          }
+        ],
+        "kwargs": {},
+        "clock": "2010-02-02T00:00:00"
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "equals",
+        "value": "a second ago",
+        "exception": null,
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "an unchanged row of the project's own test table"
+    },
+    {
+      "id": "pr479_c6",
+      "scenario_id": "pr479_c6",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "precisedelta",
+        "args": [
+          {
+            "timedelta": {
+              "microseconds": 1001
+            }
+          }
+        ],
+        "kwargs": {
+          "minimum_unit": {
+            "lit": "microseconds"
+          }
+        },
+        "clock": "2010-02-02T00:00:00"
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "equals",
+        "value": "1 millisecond and 1 microsecond",
+        "exception": null,
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "an unchanged row of the project's own test table"
+    },
+    {
+      "id": "pr479_c7",
+      "scenario_id": "pr479_c7",
+      "template": "python_call",
+      "params": {
+        "module": "humanize",
+        "function": "precisedelta",
+        "args": [
+          {
+            "timedelta": {
+              "microseconds": 2002
+            }
+          }
+        ],
+        "kwargs": {
+          "minimum_unit": {
+            "lit": "microseconds"
+          }
+        },
+        "clock": "2010-02-02T00:00:00"
+      },
+      "symptom": null,
+      "expected": {
+        "kind": "equals",
+        "value": "2 milliseconds and 2 microseconds",
+        "exception": null,
+        "type_name": null,
+        "version": null,
+        "resolved_from": null
+      },
+      "role": "control",
+      "varies": null,
+      "derived_from": null,
+      "rationale": "an unchanged row of the project's own test table"
+    }
+  ],
+  "test_file": ".rr/scenarios/test_rr_scenarios.py",
+  "test_file_sha256": "8b91ca2d1acb4849387832645f674022230fa8cf8957d0ae6f6551f9481ee3d5",
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "cache_volume": "rr-pyenv-humanize",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 600,
+    "tmpfs_mb": 1024
+  },
+  "services": [],
+  "repeats": 2,
+  "max_repeats": 2,
+  "time_budget_s": 900,
+  "max_executions": 10,
+  "operations": [
+    "prepare_workspace",
+    "execute_experiment"
+  ],
+  "notes": [
+    "every version is an immutable commit SHA",
+    "network: none during execution"
+  ]
+}

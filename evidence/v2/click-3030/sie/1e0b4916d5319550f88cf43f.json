@@ -1,0 +1,47 @@
+{
+ "request_digest": "1e0b4916d5319550f88cf43f362013298f848b5c2ca85d75b03d57ce533fa8e4",
+ "endpoint": "/v1/extract/fastino/gliner2-large-v1",
+ "model": "fastino/gliner2-large-v1",
+ "stage": "extraction.fields",
+ "recorded_at": "2026-12-05T16:49:56+00:00",
+ "request_id": "01a2471c-c15e-7663-a542-c2134a497731",
+ "input_tokens": 361,
+ "credits": 7.0,
+ "latency_ms": 990.7,
+ "headers": {
+  "X-Inference-Time": "65.6",
+  "X-Queue-Publish-Time": "0.1",
+  "X-Queue-Time": "96.3",
+  "X-Queue-Wait-Time": "115.9",
+  "X-Sie-Credits-Debited": "7",
+  "X-Sie-Credits-Debited-Decimal": "7.000000",
+  "X-Sie-Request-Id": "01a2471c-c15e-7663-a542-c2134a497731",
+  "X-Sie-Units-Input-Tokens": "361",
+  "X-Tokenization-Time": "0.0"
+ },
+ "response": {
+  "model": "fastino/gliner2-large-v1",
+  "items": [
+   {
+    "entities": [],
+    "classifications": [],
+    "relations": [],
+    "objects": [],
+    "data": {
+     "observed": "not correctly working",
+     "trigger": "python example.py --number",
+     "versions": [
+      "8.3.1"
+     ]
+    },
+    "id": "item-0"
+   }
+  ],
+  "usage": {
+   "input_tokens": 361,
+   "credits_charged": 7,
+   "credits_charged_decimal": "7.000000",
+   "rate_book_version": "2026-12-03-production-bootstrap-v70"
+  }
+ }
+}

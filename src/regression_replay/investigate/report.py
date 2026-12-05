@@ -17,6 +17,7 @@ ACTION_TONE = {
     "Add a regression test for an uncovered scenario": "info",
     "Review whether a release backport is required": "info",
     "Consider linking related issues": "info",
+    "Review a behaviour change introduced by the PR": "bad",
     "No action from this investigation": "muted",
 }
 STATUS_TONE = {"REPRODUCED": "bad", "EXPECTED": "ok", "OTHER": "warn", "INTERMITTENT": "warn", "INCOMPATIBLE": "muted",

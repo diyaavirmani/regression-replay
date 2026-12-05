@@ -1,0 +1,128 @@
+{
+ "request_digest": "3dfd1e620b3c8a9b5a86c65d71492f1cde73e09d5d40730cf804bf8c8b6d8f94",
+ "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+ "model": "Qwen/Qwen3-Reranker-4B",
+ "stage": "discovery.rerank",
+ "recorded_at": "2026-12-05T16:49:09+00:00",
+ "request_id": "01a2471c-079e-7b73-a74f-955427ee45e2",
+ "input_tokens": 15292,
+ "credits": 61.0,
+ "latency_ms": 1437.9,
+ "headers": {
+  "X-Inference-Time": "156.9",
+  "X-Queue-Publish-Time": "94.1",
+  "X-Queue-Time": "192.5",
+  "X-Queue-Wait-Time": "211.0",
+  "X-Sie-Credits-Debited": "61",
+  "X-Sie-Credits-Debited-Decimal": "61.000000",
+  "X-Sie-Request-Id": "01a2471c-079e-7b73-a74f-955427ee45e2",
+  "X-Sie-Units-Content-Input-Tokens": "14230",
+  "X-Sie-Units-Input-Tokens": "15292",
+  "X-Sie-Units-Pairs": "18",
+  "X-Tokenization-Time": "0.0"
+ },
+ "response": {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "scores": [
+   {
+    "item_id": "2514",
+    "score": 0.9968529343605042,
+    "rank": 0
+   },
+   {
+    "item_id": "2610",
+    "score": 0.9967923760414124,
+    "rank": 1
+   },
+   {
+    "item_id": "3085",
+    "score": 0.9950269460678101,
+    "rank": 2
+   },
+   {
+    "item_id": "2894",
+    "score": 0.9917783141136169,
+    "rank": 3
+   },
+   {
+    "item_id": "2897",
+    "score": 0.9885035157203674,
+    "rank": 4
+   },
+   {
+    "item_id": "2746",
+    "score": 0.9809126853942871,
+    "rank": 5
+   },
+   {
+    "item_id": "3054",
+    "score": 0.9661603569984436,
+    "rank": 6
+   },
+   {
+    "item_id": "3084",
+    "score": 0.957586944103241,
+    "rank": 7
+   },
+   {
+    "item_id": "3069",
+    "score": 0.9418947696685791,
+    "rank": 8
+   },
+   {
+    "item_id": "3050",
+    "score": 0.9312406778335571,
+    "rank": 9
+   },
+   {
+    "item_id": "2952",
+    "score": 0.9304153323173523,
+    "rank": 10
+   },
+   {
+    "item_id": "3071",
+    "score": 0.8762239217758179,
+    "rank": 11
+   },
+   {
+    "item_id": "1992",
+    "score": 0.7320811152458191,
+    "rank": 12
+   },
+   {
+    "item_id": "3024",
+    "score": 0.22650246322155,
+    "rank": 13
+   },
+   {
+    "item_id": "2012",
+    "score": 0.10149937868118286,
+    "rank": 14
+   },
+   {
+    "item_id": "2164",
+    "score": 0.04890317842364311,
+    "rank": 15
+   },
+   {
+    "item_id": "2483",
+    "score": 0.0293692946434021,
+    "rank": 16
+   },
+   {
+    "item_id": "3036",
+    "score": 0.005865077488124371,
+    "rank": 17
+   }
+  ],
+  "usage": {
+   "input_tokens": 15292,
+   "input_tokens_details": {
+    "content_tokens": 14230
+   },
+   "credits_charged": 61,
+   "credits_charged_decimal": "61.000000",
+   "rate_book_version": "2026-12-03-production-bootstrap-v70"
+  }
+ }
+}

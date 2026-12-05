@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: ../dev/null
+collected 17 items
+
+.rr/scenarios/test_rr_scenarios.py .................                     [100%]
+
+==================================== PASSES ====================================
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i2012_s4
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i2012_s4_given
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3024_s1
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3024_s1_given
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3024_s5
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3024_s5_given
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3025_s1
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3025_s1_given
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3050_s1
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3050_s2
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3050_s2_given
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3054_s2
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3054_s2_given
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3054_s2_vs_default
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3085_s1
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3085_s1_given
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i3085_s1_vs_default
+============================== 17 passed in 0.21s ==============================

@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: ../dev/null
+collected 13 items
+
+.rr/scenarios/test_rr_scenarios.py .............                         [100%]
+
+==================================== PASSES ====================================
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i524_s1
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i524_s2
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i524_s3
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i524_s4
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i524_s5
+PASSED .rr/scenarios/test_rr_scenarios.py::test_i524_s6
+PASSED .rr/scenarios/test_rr_scenarios.py::test_pr479_c4
+PASSED .rr/scenarios/test_rr_scenarios.py::test_pr479_c5
+PASSED .rr/scenarios/test_rr_scenarios.py::test_pr479_c6
+PASSED .rr/scenarios/test_rr_scenarios.py::test_pr479_c7
+PASSED .rr/scenarios/test_rr_scenarios.py::test_pr479_t1
+PASSED .rr/scenarios/test_rr_scenarios.py::test_pr479_t2
+PASSED .rr/scenarios/test_rr_scenarios.py::test_pr479_t3
+============================== 13 passed in 1.72s ==============================

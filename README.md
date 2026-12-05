@@ -21,6 +21,117 @@ fails *for the reported reason* and the candidate passes. Any other outcome is l
 | **UNVERIFIED** | invalid, inconsistent or non-matching evidence, so no claim is supported |
 | **BLOCKED** | the policy refused the action before anything was launched |
 
+## Superlinked SIE Integration
+
+Superlinked SIE does the language work in both versions; every decision that follows from it is deterministic and
+recorded. All SIE calls go through one layer (`src/regression_replay/investigate/sie.py` for V2,
+`src/regression_replay/ranking.py` for V1). Each call becomes a row in the SIE activity trace shown in every V2
+report: capability, model, stage, items in and out, tokens and credits as SIE reports them, latency, request ID,
+mode (live, recorded, plan, off) and what the result changed.
+
+| Model | Capability | Workflow stage | Input | Output | Engineering decision | Implementation link |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Qwen/Qwen3-Reranker-4B` | Rerank (`POST /v1/score`) | V1 test ranking; V2 `discovery.rerank` and `execution.test_matching` | the claim and candidate tests (V1); the PR and shortlisted issues, or a data record and the PR's tests (V2) | one relevance score per item, mapped back by `item_id` | V1 ranks the frozen pool against changed-first and BM25. V2 marks an issue "semantically similar" at 0.50 or more (the cookbook default, not tuned); below that, or on any SIE failure, BM25 is used and labelled | [`ranking.py`](src/regression_replay/ranking.py), [`discovery.py`](src/regression_replay/investigate/discovery.py) |
+| `Qwen/Qwen3-Embedding-4B` | Dense embedding (`POST /v1/encode`) | V2 `discovery.recall` | the PR (as a query) and every candidate issue from search and the time window | one vector per text | Cosine similarity picks a 15-issue shortlist for the reranker, so reports that share no keywords with the code still reach it | [`discovery.py`](src/regression_replay/investigate/discovery.py) |
+| `fastino/gliner2-large-v1` | Structured extraction (`POST /v1/extract`, `output_schema`) | V2 `extraction.fields` | the first 1,600 characters of each investigated report | component, observed, expected, trigger, versions | A value is kept only if it appears verbatim in the report; kept values fill empty fields as `inferred`. HTTP 500 on an empty result (a documented quirk) falls back to the deterministic extractor | [`workflow.py`](src/regression_replay/investigate/workflow.py) |
+| `fastino/GLiNER2.5-Decide` | Classification (`POST /v1/extract`, choice question) | V2 `classification.stance` | maintainer comments, with quoted text removed | a probability for disputes, fixed, confirms bug, asks for information, other | It can only add caution: "disputes" at 0.5 or more adds a clarification question. It never supports closing an issue | [`workflow.py`](src/regression_replay/investigate/workflow.py) |
+
+Considered and not used: `Qwen/Qwen3Guard-Gen-4B` for screening untrusted text. No model output is executed or
+acted on as an instruction (untrusted text is only parsed), so a guard model would not change any decision.
+
+**How SIE changed V2 decisions** (measured; the with-SIE and without-SIE reruns replay the recorded live responses,
+see [`benchmarks/v2/results.json`](benchmarks/v2/results.json)):
+
+- **It widened discovery on Click #3030.** Dense recall plus rerank added four reports opened after the merge that
+  the PR does not link: #3085 (0.99), #3084 (0.96), #3069 (0.94) and #3071 (0.88). None of them is reachable
+  without SIE. #3085 mattered: running it showed that #3030 itself changed the behaviour that issue reports (see
+  the V2 results below).
+- **It narrowed discovery on Humanize #479.** SIE kept #524 (1.00) and left out the labelled distractor #423, which
+  BM25 includes. It also left out target #534, which BM25 finds. With SIE, 1 of 2 targets and no distractor;
+  without SIE, 2 of 2 targets plus the distractor.
+- **It missed things too.** The reranker scored the linked Click target #3024 at 0.23; it is investigated only
+  because the PR links it. On Kestra, SIE test matching chose the wrong PR test for both labelled records (0 of 2),
+  where BM25 chose the right one (2 of 2). Test matching stays advisory.
+- **Extraction and stance changed no decision.** GLiNER2 extraction filled no field in any current investigation.
+  Grounded values only repeated what the deterministic extractor already had. 4 of 21 live calls returned errors
+  and fell back to the deterministic extractor; the two whose records survive are HTTP 500, the documented quirk. GLiNER2.5-Decide made 47 live classifications. In the current
+  investigations none scored "disputes" at 0.5 or more, so it added no question. One recording from the first live
+  Click run scores 0.65. That run's investigation record was replaced when the selection rule changed (see the
+  disclosures below), so which comment it refers to is not in the current evidence.
+- **Spend.** 88 live requests under an approved budget of 150 requests and 2,000 estimated credits, all in the
+  ledger [`evidence/v2/sie-budget.ledger.jsonl`](evidence/v2/sie-budget.ledger.jsonl). SIE reported 880 credits
+  across the 84 recorded responses (about $0.009 at $0.00001 per credit); the pre-call estimate was 916. Every
+  rerun since then replays recordings and sends nothing.
+
+## V2: can we close this issue?
+
+V2 starts from a merged pull request URL. It reads the PR and its related issues (read-only), finds related reports
+(explicit links, bounded search and SIE ranking), extracts each report's scenario with provenance, runs typed
+test-only experiments on exact commits after human approval, and recommends an action per issue with a draft reply
+that is never posted. Details: [docs/v2.md](docs/v2.md).
+
+```
+rr investigate https://github.com/pallets/click/pull/3030 --repo ../workspaces/click \
+   --profile profiles/pallets-click/profile.toml --out evidence/v2/click-3030/after_merge \
+   --versions 8.2.1,8.2.2,8.3.0,8.3.1 --sie recorded --snapshots evidence/v2/click-3030/github --offline
+```
+
+### V2 results (development cases, not holdouts; kept separate from the V1 numbers below)
+
+The labels in [`benchmarks/v2/labels.json`](benchmarks/v2/labels.json) were frozen (commit 1913425) before any
+live SIE call or execution. The same three cases were also used to develop the extraction and selection rules,
+so these are development scores. Dashboards: [Click](evidence/v2/click-3030/after_merge/report.html) ·
+[Humanize](evidence/v2/humanize-479/after_merge/report.html) ·
+[Kestra](evidence/v2/kestra-231/after_merge/report.html).
+
+| Case | Execution (approved plan, network none, 2 repeats) | Labelled issue actions matched | Notes |
+| --- | --- | --- | --- |
+| Click #3030 | 20 runs: 10 exact commits × 2 | 4 of 4 | closure supported for #3024, #3025, #3050; #3054 needs clarification |
+| Humanize #479 | 10 runs: 5 exact commits × 2 | 1 of 2 | #524 needs clarification; #534 was not investigated because SIE left it out; the PR's 3 scenarios are RESOLVED_FOR_SCENARIO and its 4 controls PRESERVED |
+| Kestra plugin-mongodb #231 | not executed by V2 (Java; V1 runs its tests) | none labelled | #216 found; V1 verdicts shown as historical and unchanged: blind-sie UNVERIFIED, blind-bm25 UNVERIFIED, blind-changed_first VERIFIED |
+
+| Discovery (after merge) | with SIE | without SIE |
+| --- | --- | --- |
+| Click #3030 | 4 of 4 targets, plus 4 unlinked post-merge reports | 4 of 4 targets |
+| Humanize #479 | 1 of 2 targets (#534 left out), distractor left out | 2 of 2 targets, distractor #423 included |
+| Kestra #231 | 1 of 1 | 1 of 1 |
+
+From the at-merge perspective only issues that already existed can be found: Click 2 of 2 (#3050 and #3054 were
+opened later), Humanize 0 of 0 (both targets were opened later), Kestra 1 of 1. The leakage check found nothing
+after the cutoff in any of the 6 at-merge runs. Rerunning with recordings reproduces the live selection and
+experiments for all three cases. On Kestra one call has no recording: it is the GLiNER2 call that returned HTTP
+500 live, and errors are not recorded. No run showed disagreeing repeats. Intermittent handling is exercised
+only by synthetic unit tests (kestra-io/kestra#20852 was not reproduced).
+
+**Findings worth a maintainer's attention:**
+
+- **Click #3085** (not labelled; found only with SIE). The scenario I extracted from the report (option omitted)
+  behaved the same on every version, so it is NOT_REPRODUCED: the extractor chose the wrong invocation. Its
+  control (`--name` passed without a value) returned `'Flag'` on 8.2.1, 8.2.2 and the PR's parent commit. On
+  #3030's merge commit, 8.3.0 and 8.3.1 it exited 2 with `Error: Option '--name' requires an argument.`, which is
+  what #3085 reports. The dashboard raises "Review a behaviour change introduced by the PR".
+- **Click #3054** needs clarification. It returns `None` on 7.1.2, 8.0.1 and 8.2.1, and `'False'` (a string) from
+  8.2.2 on, including the fix, and a maintainer disputes what the expected behaviour should be. In the contrast
+  with #3050, changing only `default=False` changes the result on every tested version that has the fix.
+- **Humanize #524** needs clarification. An `inf` input raises `OverflowError: cannot convert float infinity to
+  integer` on every tested version, including 4.17.0, so #479 does not change it. The `nan` controls are
+  preserved.
+- **Backport.** Click 8.2.2 reproduces all 4 resolved scenarios and does not contain the fix; 8.3.0 and 8.3.1 are
+  verified. Humanize 4.15.0 and 4.16.0 reproduce the PR's 3 scenarios; 4.17.0 is verified. No support policy was
+  supplied, so support status is "unknown" and backporting is a human decision. Draft replies are local files and
+  are never posted.
+
+**Disclosures.**
+- **Selection rule revised.** The first live Click run's selection let SIE-similar post-merge reports crowd out
+  #3024 and #3025. I changed selection to alternate between post-merge and linked issues and investigated again.
+- **Humanize run 1 superseded.** Run 1 is kept unchanged in
+  [`after_merge-run1`](evidence/v2/humanize-479/after_merge-run1/report.html). Its #524 observations were invalid
+  because the renderer stamped the wrong spec digest. The bug was fixed and the corrected plan was approved again
+  and re-run.
+- **Outcome rules added after seeing the Click run.** Three generic, unit-tested rules: a control that changes
+  between the PR's parent and its merge commit is named, a closure needs preserved controls, and NOT_REPRODUCED
+  or NEEDS_CLARIFICATION scenarios are left out of backport tallies. None of them changed a labelled action.
+
 ## How it works
 
 ```
@@ -34,7 +145,9 @@ claim + profile + 2 SHAs → discover tests → rank (changed_first | bm25 | sie
 - **Ranking**: all three strategies get the same query and the same candidate text, over the same frozen pool. A
   failed SIE call is recorded, and the agent never falls back to another strategy silently.
 - **Replay**: snapshots come from `git archive` and are copied in with no bind mounts. Containers run with
-  `--network none` (or an internal network holding only a MongoDB service), `--cap-drop ALL`, no Docker socket, CPU,
+  `--network none`, or, when a test needs MongoDB, a per-run Docker `--internal` network that only the test
+  container and its MongoDB service container join (no route to the host network or the internet; both are
+  removed after the run). Test containers get `--cap-drop ALL`, no Docker socket, CPU,
   memory and PID limits and a host-side timeout. Dependencies are prepared once in a separate networked step and then
   used offline.
 - **Verification** is a fixed decision table over parsed JUnit XML. It checks for stale or missing XML, the wrong
@@ -57,8 +170,9 @@ exported run in [`evidence/`](evidence), with its JUnit XML, logs, plan, approva
 **Start with the evidence overview**, [`evidence/index.html`](evidence/index.html). It shows the featured cases, the
 guided retry, both comparisons, the blocked action, the limitations and every run, with links to each report and its
 raw records. It is a static page with no external resources. GitHub shows HTML as source, so open it from a clone:
-`open evidence/index.html` on macOS, `xdg-open evidence/index.html` on Linux, or
-`python -m http.server -d evidence 8000` and then visit `http://localhost:8000/`.
+`open evidence/index.html` on macOS, `xdg-open evidence/index.html` on Linux, or serve the repository root with
+`python -m http.server 8000` and visit `http://localhost:8000/evidence/`. Serve the root, not `evidence/`: the
+overview links to `../docs` and the V2 dashboards, which a server rooted at `evidence/` cannot reach.
 
 [![Evidence overview: results at a glance, featured cases and verdicts](docs/img/index.png)](evidence/index.html)
 

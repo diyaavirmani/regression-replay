@@ -91,6 +91,9 @@ def reclassify(runs: list[ExecutionRun], spec: ExperimentSpec) -> list[Execution
 
 
 def observed_text(o: Observation) -> str:
+    if o.exception == "NoValueRecorded" and o.exit_code not in (None, 0):
+        last = next((line.strip() for line in reversed((o.output or "").splitlines()) if line.strip()), "")
+        return f"exited {o.exit_code} before receiving a value" + (f": {last[:120]}" if last else "")
     if o.exception:
         return f"raised {o.exception}" + (f": {o.message[:120]}" if o.message else "")
     if o.returned is not None:
@@ -137,6 +140,22 @@ def earliest_expected(results: list[VersionResult], versions: list[VersionRef]) 
     return answer
 
 
+def changed_by_pr(results: list[VersionResult], versions: list[VersionRef]) -> str | None:
+    """Text describing a behaviour change between the PR's parent and its merge commit, when both gave one
+    consistent valid result and those results differ. Holds for any experiment; for a control it means the PR
+    changed behaviour the report did not ask to change."""
+    kinds = {v.label: v.kind for v in versions}
+    by_kind = {kinds.get(r.version): r for r in results}
+    pre, fix = by_kind.get("pre_fix"), by_kind.get("fix")
+    usable = ("REPRODUCED", "EXPECTED", "OTHER")
+    if not pre or not fix or pre.status not in usable or fix.status not in usable:
+        return None
+    if len(pre.observed) != 1 or len(fix.observed) != 1 or pre.observed == fix.observed:
+        return None
+    return (f"behaviour changed between the PR's parent and its merge commit: {pre.version} {pre.observed[0]}; "
+            f"{fix.version} {fix.observed[0]}")
+
+
 def scenario_outcome(spec: ExperimentSpec, versions: list[VersionRef], runs: list[ExecutionRun]) -> ScenarioOutcome:
     original = spec
     spec, notes = resolve(spec, runs)
@@ -145,10 +164,13 @@ def scenario_outcome(spec: ExperimentSpec, versions: list[VersionRef], runs: lis
     fix = {v.label: v.contains_fix for v in versions}
     executed = [r for r in results if r.status not in ("NOT_RUN",)]
     reasons: list[str] = list(notes)
+    change = changed_by_pr(results, versions)
+    if change and spec.role == "control":
+        reasons.insert(0, change)
 
     def done(outcome, *why):
         return ScenarioOutcome(scenario_id=spec.scenario_id, experiment_id=spec.id, outcome=outcome,
-                               reasons=list(why) + reasons, versions=results,
+                               reasons=list(why) + reasons, versions=results, changed_by_pr=change,
                                resolved_symptom=spec.symptom.describe() if spec.symptom else None,
                                resolved_expected=spec.expected.describe() if spec.expected else None,
                                earliest_expected_tested=earliest_expected(results, versions) if spec.expected else None)

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="13" time="1.171" timestamp="2026-12-05T17:13:10.381091+00:00" hostname="a95c37262dd8"><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_i524_s1" time="0.012"><failure message="AssertionError: observed {&quot;phase&quot;: &quot;invoke&quot;, &quot;exception&quot;: &quot;OverflowError&quot;, &quot;message&quot;: &quot;cannot convert float infinity to integer&quot;, &quot;warnings&quot;: []}&#10;assert False&#10; +  where False = _satisfies({'phase': 'invoke', 'exception': 'OverflowError', 'message': 'cannot convert float infinity to integer', 'warnings': []}, {'kind': 'equals', 'value': 'inf', 'exception': None, 'type_name': None, ...})">def test_i524_s1():
+        import importlib
+    
+        observation = {"phase": "setup"}
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            try:
+                function = getattr(importlib.import_module('humanize'), 'naturaldelta')
+                clock = None
+                frozen = None
+                if clock is not None:
+                    import freezegun
+                    frozen = freezegun.freeze_time(clock)
+                    frozen.start()
+                try:
+                    observation["phase"] = "invoke"
+                    args = [float('inf')]
+                    kwargs = {}
+                    observation.update(_describe(function(*args, **kwargs)))
+                except Exception as exc:
+                    observation["exception"] = type(exc).__name__
+                    observation["message"] = str(exc)[:300]
+                finally:
+                    if frozen is not None:
+                        frozen.stop()
+            except Exception as exc:
+                observation["exception"] = type(exc).__name__
+                observation["message"] = str(exc)[:300]
+        observation["warnings"] = sorted({type(w.message).__name__ + ": " + str(w.message)[:160] for w in caught})
+        _record('i524_s1', '8de832459307cca285adeccccc5eabe9eb50713cb0ecb0351a48d515f443935b', observation)
+&gt;       assert _satisfies(observation, {'kind': 'equals', 'value': 'inf', 'exception': None, 'type_name': None, 'version': None, 'resolved_from': None}), "observed " + json.dumps(observation, default=repr)[:600]
+E       AssertionError: observed {"phase": "invoke", "exception": "OverflowError", "message": "cannot convert float infinity to integer", "warnings": []}
+E       assert False
+E        +  where False = _satisfies({'phase': 'invoke', 'exception': 'OverflowError', 'message': 'cannot convert float infinity to integer', 'warnings': []}, {'kind': 'equals', 'value': 'inf', 'exception': None, 'type_name': None, ...})
+
+.rr/scenarios/test_rr_scenarios.py:73: AssertionError</failure></testcase><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_i524_s2" time="0.001" /><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_i524_s3" time="0.001" /><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_i524_s4" time="0.002" /><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_i524_s5" time="0.003" /><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_i524_s6" time="0.002" /><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_pr479_c4" time="0.654" /><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_pr479_c5" time="0.024" /><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_pr479_c6" time="0.015" /><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_pr479_c7" time="0.017" /><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_pr479_t1" time="0.029"><failure message="AssertionError: observed {&quot;phase&quot;: &quot;invoke&quot;, &quot;exception&quot;: &quot;OverflowError&quot;, &quot;message&quot;: &quot;date value out of range&quot;, &quot;warnings&quot;: []}&#10;assert False&#10; +  where False = _satisfies({'phase': 'invoke', 'exception': 'OverflowError', 'message': 'date value out of range', 'warnings': []}, {'kind': 'equals', 'value': '7,995 years from now', 'exception': None, 'type_name': None, ...})">def test_pr479_t1():
+        import importlib
+    
+        observation = {"phase": "setup"}
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            try:
+                function = getattr(importlib.import_module('humanize'), 'naturaltime')
+                clock = '2010-02-02T00:00:00'
+                frozen = None
+                if clock is not None:
+                    import freezegun
+                    frozen = freezegun.freeze_time(clock)
+                    frozen.start()
+                try:
+                    observation["phase"] = "invoke"
+                    args = [datetime.datetime(9999, 12, 31)]
+                    kwargs = {}
+                    observation.update(_describe(function(*args, **kwargs)))
+                except Exception as exc:
+                    observation["exception"] = type(exc).__name__
+                    observation["message"] = str(exc)[:300]
+                finally:
+                    if frozen is not None:
+                        frozen.stop()
+            except Exception as exc:
+                observation["exception"] = type(exc).__name__
+                observation["message"] = str(exc)[:300]
+        observation["warnings"] = sorted({type(w.message).__name__ + ": " + str(w.message)[:160] for w in caught})
+        _record('pr479_t1', '7bbc7b6615a5f9b1b94ffffc2ad47427a428e5bf37079997e16075317caa335b', observation)
+&gt;       assert _satisfies(observation, {'kind': 'equals', 'value': '7,995 years from now', 'exception': None, 'type_name': None, 'version': None, 'resolved_from': None}), "observed " + json.dumps(observation, default=repr)[:600]
+E       AssertionError: observed {"phase": "invoke", "exception": "OverflowError", "message": "date value out of range", "warnings": []}
+E       assert False
+E        +  where False = _satisfies({'phase': 'invoke', 'exception': 'OverflowError', 'message': 'date value out of range', 'warnings': []}, {'kind': 'equals', 'value': '7,995 years from now', 'exception': None, 'type_name': None, ...})
+
+.rr/scenarios/test_rr_scenarios.py:403: AssertionError</failure></testcase><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_pr479_t2" time="0.015"><failure message="AssertionError: observed {&quot;phase&quot;: &quot;invoke&quot;, &quot;exception&quot;: &quot;OverflowError&quot;, &quot;message&quot;: &quot;date value out of range&quot;, &quot;warnings&quot;: []}&#10;assert False&#10; +  where False = _satisfies({'phase': 'invoke', 'exception': 'OverflowError', 'message': 'date value out of range', 'warnings': []}, {'kind': 'equals', 'value': '2,192 years from now', 'exception': None, 'type_name': None, ...})">def test_pr479_t2():
+        import importlib
+    
+        observation = {"phase": "setup"}
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            try:
+                function = getattr(importlib.import_module('humanize'), 'naturaltime')
+                clock = '2010-02-02T00:00:00'
+                frozen = None
+                if clock is not None:
+                    import freezegun
+                    frozen = freezegun.freeze_time(clock)
+                    frozen.start()
+                try:
+                    observation["phase"] = "invoke"
+                    args = [datetime.timedelta(days=-800000)]
+                    kwargs = {}
+                    observation.update(_describe(function(*args, **kwargs)))
+                except Exception as exc:
+                    observation["exception"] = type(exc).__name__
+                    observation["message"] = str(exc)[:300]
+                finally:
+                    if frozen is not None:
+                        frozen.stop()
+            except Exception as exc:
+                observation["exception"] = type(exc).__name__
+                observation["message"] = str(exc)[:300]
+        observation["warnings"] = sorted({type(w.message).__name__ + ": " + str(w.message)[:160] for w in caught})
+        _record('pr479_t2', '48b35f37b8259102cc878e5b2b6d3ee05480ebe63a1fb9d13c5d4a0be704e3ed', observation)
+&gt;       assert _satisfies(observation, {'kind': 'equals', 'value': '2,192 years from now', 'exception': None, 'type_name': None, 'version': None, 'resolved_from': None}), "observed " + json.dumps(observation, default=repr)[:600]
+E       AssertionError: observed {"phase": "invoke", "exception": "OverflowError", "message": "date value out of range", "warnings": []}
+E       assert False
+E        +  where False = _satisfies({'phase': 'invoke', 'exception': 'OverflowError', 'message': 'date value out of range', 'warnings': []}, {'kind': 'equals', 'value': '2,192 years from now', 'exception': None, 'type_name': None, ...})
+
+.rr/scenarios/test_rr_scenarios.py:436: AssertionError</failure></testcase><testcase classname=".rr.scenarios.test_rr_scenarios" name="test_pr479_t3" time="0.015"><failure message="AssertionError: observed {&quot;phase&quot;: &quot;invoke&quot;, &quot;exception&quot;: &quot;OverflowError&quot;, &quot;message&quot;: &quot;date value out of range&quot;, &quot;warnings&quot;: []}&#10;assert False&#10; +  where False = _satisfies({'phase': 'invoke', 'exception': 'OverflowError', 'message': 'date value out of range', 'warnings': []}, {'kind': 'equals', 'value': '2,191 years, 9 months and 10 days', 'exception': None, 'type_name': None, ...})">def test_pr479_t3():
+        import importlib
+    
+        observation = {"phase": "setup"}
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            try:
+                function = getattr(importlib.import_module('humanize'), 'precisedelta')
+                clock = '2010-02-02T00:00:00'
+                frozen = None
+                if clock is not None:
+                    import freezegun
+                    frozen = freezegun.freeze_time(clock)
+                    frozen.start()
+                try:
+                    observation["phase"] = "invoke"
+                    args = [datetime.timedelta(days=-800000)]
+                    kwargs = {'minimum_unit': 'seconds'}
+                    observation.update(_describe(function(*args, **kwargs)))
+                except Exception as exc:
+                    observation["exception"] = type(exc).__name__
+                    observation["message"] = str(exc)[:300]
+                finally:
+                    if frozen is not None:
+                        frozen.stop()
+            except Exception as exc:
+                observation["exception"] = type(exc).__name__
+                observation["message"] = str(exc)[:300]
+        observation["warnings"] = sorted({type(w.message).__name__ + ": " + str(w.message)[:160] for w in caught})
+        _record('pr479_t3', 'efbe192fe8d02b2ac83a693452fcb4366cf42d30fded85f714e743281c6adf70', observation)
+&gt;       assert _satisfies(observation, {'kind': 'equals', 'value': '2,191 years, 9 months and 10 days', 'exception': None, 'type_name': None, 'version': None, 'resolved_from': None}), "observed " + json.dumps(observation, default=repr)[:600]
+E       AssertionError: observed {"phase": "invoke", "exception": "OverflowError", "message": "date value out of range", "warnings": []}
+E       assert False
+E        +  where False = _satisfies({'phase': 'invoke', 'exception': 'OverflowError', 'message': 'date value out of range', 'warnings': []}, {'kind': 'equals', 'value': '2,191 years, 9 months and 10 days', 'exception': None, 'type_name': None, ...})
+
+.rr/scenarios/test_rr_scenarios.py:469: AssertionError</failure></testcase></testsuite></testsuites>

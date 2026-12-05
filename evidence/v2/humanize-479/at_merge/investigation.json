@@ -1,0 +1,1845 @@
+{
+ "schema": "regression-replay/v2-investigation",
+ "created_at": "2026-12-05T16:54:43+00:00",
+ "pr_url": "https://github.com/python-humanize/humanize/pull/479",
+ "repository": "python-humanize/humanize",
+ "perspective": "at_merge",
+ "cutoff": "2026-11-12T09:13:42Z",
+ "pr": {
+  "number": 479,
+  "title": "Fix `OverflowError` in `naturaltime`/`precisedelta` for far-future dates",
+  "author": "tamsk-91",
+  "created_at": "2026-10-25T08:30:50Z",
+  "merged_at": "2026-11-12T09:13:42Z",
+  "merge_sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+  "base_sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+  "files": [
+   "src/humanize/time.py",
+   "tests/test_time.py"
+  ],
+  "symbols": [
+   "_abs_timedelta"
+  ],
+  "explicit": {}
+ },
+ "discovery": {
+  "strategy": "sie",
+  "queries": [
+   "repo:python-humanize/humanize is:issue overflowerror naturaltime precisedelta future dates created:<=2026-11-12",
+   "repo:python-humanize/humanize is:issue OverflowError created:<=2026-11-12",
+   "repo:python-humanize/humanize is:issue created:2026-09-10..2026-11-12"
+  ],
+  "candidates": [
+   {
+    "number": 419,
+    "title": "Several number functions raise OverflowError on integers larger than a float",
+    "body": "## Summary\n\nMost functions in `humanize.number` convert the input with `float()` before trying `int()`, purely to test for NaN/infinity. For an integer larger than the float range that conversion raises `OverflowError`, which escapes the `except (TypeError, ValueError)` clause and propagates to the caller \u2014 even though the value is a perfectly ordinary Python `int`.\n\n## Reproduction\n\n```python\n>>> import humanize\n>>> humanize.apnumber(10**400)\nOverflowError: int too large to convert to float\n>>> humanize.fractional(10**400)\nOverflowError: int too large to convert to float\n```\n\n## Scope\n\nPassing `10**400 + 123` on `main`:\n\n| function | as `int` | as `str` |\n|---|---|---|\n| `ordinal` | `OverflowError` | `+Inf` |\n| `intcomma` | correct | `+Inf` |\n| `intword` | `OverflowError` | `+Inf` |\n| `apnumber` | `OverflowError` | `+Inf` |\n| `fractional` | `OverflowError` | `+Inf` |\n| `scientific` | `OverflowError` | `+Inf` |\n| `clamp` | `OverflowError` | `TypeError` |\n| `metric` | `OverflowError` | `TypeError` |\n\nThe `+Inf` results are the same root cause seen from the string side: `float(\"1\" + \"0\"*400)` returns `inf` rather than raising, so a finite integer is reported as infinite.\n\n## Why these are bugs rather than out-of-contract input\n\n`apnumber` documents the fallback explicitly:\n\n> This always returns a string unless the value was not `int`-able, then `str(value)` is returned.\n\n`10**400` *is* int-able \u2014 it is already an `int` \u2014 so by the documented contract it must return a string. `ordinal` carries the same wording. The others follow the same `except ...: return str(value)` shape, so graceful degradation is clearly the intent throughout; `OverflowError` simply isn't in the tuple.\n\n`clamp` and `metric` annotate `value: float`, so arguably a large `int` is outside their contract \u2014 I've listed them for completeness rather than as a claim.\n\n## Related work already in flight\n\n- #414 fixes `ordinal` by trying `int()` before `float()`\n- #404 fixes the `intcomma` string case\n- #415 / #332 touch `intword`\n\nSo `apnumber`, `fractional` and `scientific` are the ones not currently covered by an open PR. I'll put up a PR for `apnumber` and `fractional`, where the correct result is unambiguous.\n\n`scientific` is worth separating: falling back to `str(value)` there would return 401 digits from a function whose purpose is compact notation, so it probably wants `Decimal`-based formatting (`1.00 x 10\u2074\u2070\u2070`) rather than a fallback. Happy to follow up with that if the approach sounds right.\n\nVerified on `main` at 392aef7, Python 3.12.",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-10-01T00:32:37Z",
+    "closed_at": null,
+    "author": "itzzdev09",
+    "url": "https://github.com/python-humanize/humanize/issues/419",
+    "sources": [
+     "search: OverflowError",
+     "time window"
+    ],
+    "bm25": 6.007,
+    "bm25_rank": 4,
+    "dense": 0.5981,
+    "dense_rank": 4,
+    "rerank": 0.0092,
+    "rerank_rank": 4
+   },
+   {
+    "number": 333,
+    "title": "naturaldelta() raises OverflowError on float('inf') instead of returning it unchanged",
+    "body": "### Summary\n`naturaldelta()` documents that a non-finite float value is \"returned unchanged.\" `nan` is handled (its `int()` raises `ValueError`, which is caught), but `float('inf')`/`float('-inf')` raise an uncaught `OverflowError` from `int(value)`, because the `except (ValueError, TypeError)` clause omits `OverflowError`. The behavior is asymmetric and contradicts the docstring.\n\n### Reproduction\n```python\nimport humanize\nprint(humanize.naturaldelta(float(\"nan\")))   # 'nan'   (handled)\nprint(humanize.naturaldelta(float(\"inf\")))   # OverflowError: cannot convert float infinity to integer\n```\n\n### Expected\n`naturaldelta(float(\"inf\"))` returns the value unchanged (symmetric with `nan`), per the docstring.\n\n### Actual\nUncaught `OverflowError`.\n\n### Fix sketch\nInclude `OverflowError` in the caught exceptions around the `int(value)` guard (time.py ~L149).\n\n### Environment\nhumanize 4.15.1.dev (main @ c2c410c), Python 3.12.\n",
+    "state": "closed",
+    "state_reason": "completed",
+    "created_at": "2026-06-28T21:11:07Z",
+    "closed_at": "2026-08-29T17:27:06Z",
+    "author": "pramodavansaber",
+    "url": "https://github.com/python-humanize/humanize/issues/333",
+    "sources": [
+     "search: OverflowError"
+    ],
+    "bm25": 7.3834,
+    "bm25_rank": 3,
+    "dense": 0.7144,
+    "dense_rank": 1,
+    "rerank": 0.9604,
+    "rerank_rank": 1
+   },
+   {
+    "number": 176,
+    "title": "\"27 years from now\" tests fail on platforms with 32-bit `time_t` (y2k38 problem)",
+    "body": "### What did you do?\r\n\r\n`tox -e py311` on a 32-bit x86 system.\r\n\r\n### What did you expect to happen?\r\n\r\nTests passing (possibly by skipping these tests on `OverflowError`).\r\n\r\n### What actually happened?\r\n\r\n```pytb\r\n.pkg: install_requires> python -I -m pip install hatch-vcs hatchling\r\n.pkg: _optional_hooks> python /usr/lib/python3.11/site-packages/pyproject_api/_backend.py True hatchling.build\r\n.pkg: get_requires_for_build_sdist> python /usr/lib/python3.11/site-packages/pyproject_api/_backend.py True hatchling.build\r\n.pkg: build_sdist> python /usr/lib/python3.11/site-packages/pyproject_api/_backend.py True hatchling.build\r\npy311: install_package_deps> python -I -m pip install freezegun pytest pytest-cov\r\npy311: install_package> python -I -m pip install --force-reinstall --no-deps /home/mgorny/humanize/.tox/.tmp/package/1/humanize-4.9.1.dev38.tar.gz\r\npy311: commands[0]> .tox/py311/bin/python -m pytest --cov humanize --cov tests --cov-report html --cov-report term --cov-report xml\r\n========================================================= test session starts =========================================================\r\nplatform linux -- Python 3.11.7, pytest-8.0.2, pluggy-1.4.0\r\ncachedir: .tox/py311/.pytest_cache\r\nrootdir: /home/mgorny/humanize\r\nconfigfile: pyproject.toml\r\nplugins: cov-4.1.0\r\ncollected 572 items                                                                                                                   \r\n\r\ntests/test_filesize.py ....................                                                                                     [  3%]\r\ntests/test_i18n.py sssssssssssssssssssssss.....                                                                                 [  8%]\r\ntests/test_number.py .......................................................................................................... [ 26%]\r\n..........................................................................................................                      [ 45%]\r\ntests/test_time.py ............................................................................................................ [ 64%]\r\n............................................................................................................................... [ 86%]\r\n..F......................F...................................................                                                   [100%]\r\n\r\n============================================================== FAILURES ===============================================================\r\n______________________________________ test_naturaltime_timezone[test_input19-27 years from now] ______________________________________\r\n\r\ntest_input = FakeDatetime(2047, 6, 20, 0, 0, tzinfo=datetime.timezone.utc), expected = '27 years from now'\r\n\r\n    @freeze_time(\"2020-02-02\")\r\n    @pytest.mark.parametrize(\r\n        \"test_input, expected\",\r\n        [\r\n            (NOW_UTC, \"now\"),\r\n            (NOW_UTC - dt.timedelta(seconds=1), \"a second ago\"),\r\n            (NOW_UTC - dt.timedelta(seconds=30), \"30 seconds ago\"),\r\n            (NOW_UTC - dt.timedelta(minutes=1, seconds=30), \"a minute ago\"),\r\n            (NOW_UTC - dt.timedelta(minutes=2), \"2 minutes ago\"),\r\n            (NOW_UTC - dt.timedelta(hours=1, minutes=30, seconds=30), \"an hour ago\"),\r\n            (NOW_UTC - dt.timedelta(hours=23, minutes=50, seconds=50), \"23 hours ago\"),\r\n            (NOW_UTC - dt.timedelta(days=1), \"a day ago\"),\r\n            (NOW_UTC - dt.timedelta(days=500), \"1 year, 4 months ago\"),\r\n            (NOW_UTC - dt.timedelta(days=365 * 2 + 35), \"2 years ago\"),\r\n            (NOW_UTC + dt.timedelta(seconds=1), \"a second from now\"),\r\n            (NOW_UTC + dt.timedelta(seconds=30), \"30 seconds from now\"),\r\n            (NOW_UTC + dt.timedelta(minutes=1, seconds=30), \"a minute from now\"),\r\n            (NOW_UTC + dt.timedelta(minutes=2), \"2 minutes from now\"),\r\n            (NOW_UTC + dt.timedelta(hours=1, minutes=30, seconds=30), \"an hour from now\"),\r\n            (NOW_UTC + dt.timedelta(hours=23, minutes=50, seconds=50), \"23 hours from now\"),\r\n            (NOW_UTC + dt.timedelta(days=1), \"a day from now\"),\r\n            (NOW_UTC + dt.timedelta(days=500), \"1 year, 4 months from now\"),\r\n            (NOW_UTC + dt.timedelta(days=365 * 2 + 35), \"2 years from now\"),\r\n            # regression tests for bugs in post-release humanize\r\n            (NOW_UTC + dt.timedelta(days=10000), \"27 years from now\"),\r\n            (NOW_UTC - dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\r\n            (NOW_UTC - dt.timedelta(days=365 * 2 + 65), \"2 years ago\"),\r\n            (NOW_UTC - dt.timedelta(days=365 + 4), \"1 year, 4 days ago\"),\r\n        ],\r\n    )\r\n    def test_naturaltime_timezone(test_input: dt.datetime, expected: str) -> None:\r\n>       assert humanize.naturaltime(test_input) == expected\r\n\r\ntests/test_time.py:449: \r\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\r\n.tox/py311/lib/python3.11/site-packages/humanize/time.py:249: in naturaltime\r\n    value = _convert_aware_datetime(value)\r\n.tox/py311/lib/python3.11/site-packages/humanize/time.py:275: in _convert_aware_datetime\r\n    value = dt.datetime.fromtimestamp(value.timestamp())\r\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\r\n\r\ncls = <class 'freezegun.api.FakeDatetime'>, t = 2444601600.0, tz = None\r\n\r\n    @classmethod\r\n    def fromtimestamp(cls, t, tz=None):\r\n        if tz is None:\r\n>           return real_datetime.fromtimestamp(\r\n                    t, tz=dateutil.tz.tzoffset(\"freezegun\", cls._tz_offset())\r\n                ).replace(tzinfo=None)\r\nE           OverflowError: timestamp out of range for platform time_t\r\n\r\n.tox/py311/lib/python3.11/site-packages/freezegun/api.py:375: OverflowError\r\n___________________________________ test_naturaltime_timezone_when[test_input19-27 years from now] ____________________________________\r\n\r\ntest_input = FakeDatetime(2047, 6, 20, 0, 0, tzinfo=datetime.timezone.utc), expected = '27 years from now'\r\n\r\n    @freeze_time(\"2020-02-02\")\r\n    @pytest.mark.parametrize(\r\n        \"test_input, expected\",\r\n        [\r\n            (NOW_UTC, \"now\"),\r\n            (NOW_UTC - dt.timedelta(seconds=1), \"a second ago\"),\r\n            (NOW_UTC - dt.timedelta(seconds=30), \"30 seconds ago\"),\r\n            (NOW_UTC - dt.timedelta(minutes=1, seconds=30), \"a minute ago\"),\r\n            (NOW_UTC - dt.timedelta(minutes=2), \"2 minutes ago\"),\r\n            (NOW_UTC - dt.timedelta(hours=1, minutes=30, seconds=30), \"an hour ago\"),\r\n            (NOW_UTC - dt.timedelta(hours=23, minutes=50, seconds=50), \"23 hours ago\"),\r\n            (NOW_UTC - dt.timedelta(days=1), \"a day ago\"),\r\n            (NOW_UTC - dt.timedelta(days=500), \"1 year, 4 months ago\"),\r\n            (NOW_UTC - dt.timedelta(days=365 * 2 + 35), \"2 years ago\"),\r\n            (NOW_UTC + dt.timedelta(seconds=1), \"a second from now\"),\r\n            (NOW_UTC + dt.timedelta(seconds=30), \"30 seconds from now\"),\r\n            (NOW_UTC + dt.timedelta(minutes=1, seconds=30), \"a minute from now\"),\r\n            (NOW_UTC + dt.timedelta(minutes=2), \"2 minutes from now\"),\r\n            (NOW_UTC + dt.timedelta(hours=1, minutes=30, seconds=30), \"an hour from now\"),\r\n            (NOW_UTC + dt.timedelta(hours=23, minutes=50, seconds=50), \"23 hours from now\"),\r\n            (NOW_UTC + dt.timedelta(days=1), \"a day from now\"),\r\n            (NOW_UTC + dt.timedelta(days=500), \"1 year, 4 months from now\"),\r\n            (NOW_UTC + dt.timedelta(days=365 * 2 + 35), \"2 years from now\"),\r\n            # regression tests for bugs in post-release humanize\r\n            (NOW_UTC + dt.timedelta(days=10000), \"27 years from now\"),\r\n            (NOW_UTC - dt.timedelta(days=365 + 35), \"1 year, 1 month ago\"),\r\n            (NOW_UTC - dt.timedelta(days=365 * 2 + 65), \"2 years ago\"),\r\n            (NOW_UTC - dt.timedelta(days=365 + 4), \"1 year, 4 days ago\"),\r\n        ],\r\n    )\r\n    def test_naturaltime_timezone_when(test_input: dt.datetime, expected: str) -> None:\r\n>       assert humanize.naturaltime(test_input, when=NOW_UTC) == expected\r\n\r\ntests/test_time.py:483: \r\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\r\n.tox/py311/lib/python3.11/site-packages/humanize/time.py:249: in naturaltime\r\n    value = _convert_aware_datetime(value)\r\n.tox/py311/lib/python3.11/site-packages/humanize/time.py:275: in _convert_aware_datetime\r\n    value = dt.datetime.fromtimestamp(value.timestamp())\r\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\r\n\r\ncls = <class 'freezegun.api.FakeDatetime'>, t = 2444601600.0, tz = None\r\n\r\n    @classmethod\r\n    def fromtimestamp(cls, t, tz=None):\r\n        if tz is None:\r\n>           return real_datetime.fromtimestamp(\r\n                    t, tz=dateutil.tz.tzoffset(\"freezegun\", cls._tz_offset())\r\n                ).replace(tzinfo=None)\r\nE           OverflowError: timestamp out of range for platform time_t\r\n\r\n.tox/py311/lib/python3.11/site-packages/freezegun/api.py:375: OverflowError\r\n\r\n---------- coverage: platform linux, python 3.11.7-final-0 -----------\r\nName                                                           Stmts   Miss  Cover\r\n----------------------------------------------------------------------------------\r\n.tox/py311/lib/python3.11/site-packages/humanize/__init__.py       8      0   100%\r\n.tox/py311/lib/python3.11/site-packages/humanize/filesize.py      24      0   100%\r\n.tox/py311/lib/python3.11/site-packages/humanize/i18n.py          56      4    93%\r\n.tox/py311/lib/python3.11/site-packages/humanize/number.py       165      7    96%\r\n.tox/py311/lib/python3.11/site-packages/humanize/time.py         224      0   100%\r\ntests/__init__.py                                                  0      0   100%\r\ntests/test_filesize.py                                            10      0   100%\r\ntests/test_i18n.py                                               106     19    82%\r\ntests/test_number.py                                              32      0   100%\r\ntests/test_time.py                                               124      0   100%\r\n----------------------------------------------------------------------------------\r\nTOTAL                                                            749     30    96%\r\nCoverage HTML written to dir htmlcov\r\nCoverage XML written to file coverage.xml\r\n\r\n======================================================= short test summary info =======================================================\r\nFAILED tests/test_time.py::test_naturaltime_timezone[test_input19-27 years from now] - OverflowError: timestamp out of range for platform time_t\r\nFAILED tests/test_time.py::test_naturaltime_timezone_when[test_input19-27 years from now] - OverflowError: timestamp out of range for platform time_t\r\n============================================== 2 failed, 547 passed, 23 skipped in 4.97s ==============================================\r\npy311: exit 1 (5.42 seconds) /home/mgorny/humanize> .tox/py311/bin/python -m pytest --cov humanize --cov tests --cov-report html --cov-report term --cov-report xml pid=37634\r\n.pkg: _exit> python /usr/lib/python3.11/site-packages/pyproject_api/_backend.py True hatchling.build\r\n  py311: FAIL code 1 (21.29=setup[15.87]+cmd[5.42] seconds)\r\n  evaluation failed :( (21.38 seconds)\r\n```\r\n\r\n### What versions are you using?\r\n\r\n* OS: Gentoo Linux x86\r\n* Python: 3.11.7\r\n* Humanize: 218a86ecf1e87802ec6ce31299c5933f0870c7d6",
+    "state": "closed",
+    "state_reason": "completed",
+    "created_at": "2024-02-29T17:01:01Z",
+    "closed_at": "2024-03-01T06:35:57Z",
+    "author": "mgorny",
+    "url": "https://github.com/python-humanize/humanize/issues/176",
+    "sources": [
+     "search: OverflowError"
+    ],
+    "bm25": 4.325,
+    "bm25_rank": 7,
+    "dense": 0.6095,
+    "dense_rank": 3,
+    "rerank": 0.9355,
+    "rerank_rank": 2
+   },
+   {
+    "number": 512,
+    "title": "Low quality duplicate PRs caused by agent projects that name Humanize",
+    "body": "Like many other projects, I've been getting many low-quality, LLM-generated PRs.\n\nI've also been getting many duplicate PRs to fix an issue when there are already open PRs.\n\nLikely because LLMs, the author doesn't bother checking the issue: if they did, they might see half a dozen existing PRs already there and not waste my time by opening yet another duplicate.\n\nI've noticed Humanize has been referenced as a live demo for some LLM-based tools, and people have been replicating these without care. This also explains why they likely haven't even opened the issue.\n\nIf you have written such a tool, please remove Humanize (and my other projects) as demos from your projects. I've been blocking your users for creating low quality PRs.\n\nI'll use this issue to log some reports I'll make to such tools.",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-12T08:14:07Z",
+    "closed_at": null,
+    "author": "hugovk",
+    "url": "https://github.com/python-humanize/humanize/issues/512",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 4.8397,
+    "bm25_rank": 6,
+    "dense": 0.3478,
+    "dense_rank": 13,
+    "rerank": 0.0,
+    "rerank_rank": 14
+   },
+   {
+    "number": 496,
+    "title": "intcomma() loses digits from large decimal strings",
+    "body": "`intcomma()` silently loses a fractional digit when given a large decimal **string**, even with `ndigits` omitted. The equivalent `Decimal` input preserves it.\n\nReproduced on current `main` (`6b817b963dbb091b9ad20a746cb6a26653a93b95`; 42 commits after 4.16.0) with Python 3.14.8 on Windows:\n\n```python\nfrom decimal import Decimal\nfrom humanize import intcomma\n\nprint(intcomma('1234.12'))\nprint(intcomma('1234567890123456.78'))\nprint(intcomma(Decimal('1234567890123456.78')))\n```\n\nObserved:\n```text\n1,234.12\n1,234,567,890,123,456.8\n1,234,567,890,123,456.78\n```\n\nExpected: grouping the large decimal string should retain its input digits, yielding `1,234,567,890,123,456.78`. This is formatting without an explicit rounding request.\n\nThe string branch in `src/humanize/number.py` converts values containing a decimal point with `float(value)`, then formats that rounded binary float. The final `7` is lost before grouping. The `Decimal` control shows the formatting path can preserve the value.",
+    "state": "closed",
+    "state_reason": "not_planned",
+    "created_at": "2026-11-01T01:27:16Z",
+    "closed_at": "2026-11-12T08:53:01Z",
+    "author": "agammann",
+    "url": "https://github.com/python-humanize/humanize/issues/496",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 0,
+    "bm25_rank": 13,
+    "dense": 0.3937,
+    "dense_rank": 12,
+    "rerank": 0.0002,
+    "rerank_rank": 11
+   },
+   {
+    "number": 476,
+    "title": "README naturaldelta example shows 16 minutes instead of 17 minutes",
+    "body": "I ran the example from the README\u2019s \u201cDate & time humanization\u201d section using a local installation of the repository.\n\nThis is the code I ran:\n```\nimport datetime\nimport humanize\n\nresult = humanize.naturaldelta(datetime.timedelta(seconds=1001))\nprint(result)\n```\nI expected the README example and the program output to match. The README currently shows 16 minutes.\n\nThe current implementation rounds to the nearest minute, so the example\u2019s expected output appears to need an update to 17 minutes.\n\nThe program printed:\n`17 minutes`\n\nThe README shows:\n`16 minutes`\n\nA new user following the example could think their installation is behaving incorrectly because the documented result is different.",
+    "state": "closed",
+    "state_reason": "completed",
+    "created_at": "2026-10-24T22:52:05Z",
+    "closed_at": "2026-10-25T13:12:45Z",
+    "author": "cadenshokat",
+    "url": "https://github.com/python-humanize/humanize/issues/476",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 9.9165,
+    "bm25_rank": 2,
+    "dense": 0.6458,
+    "dense_rank": 2,
+    "rerank": 0.0108,
+    "rerank_rank": 3
+   },
+   {
+    "number": 470,
+    "title": "Complete the Bengali (bn_BD) translation",
+    "body": "The bn_BD catalog hasn't been updated since 2023. The filesize labels (`%d Byte` / `%d Bytes`) added in #294 are missing, and `nonillion`, `decillion` and `googol` are untranslated. `million` is marked fuzzy, so it gets skipped at runtime and `intword(2_000_000)` returns \"2.0 million\" in English. `1 year, %d day` is also mistranslated, so `naturaldelta(timedelta(days=370))` returns \"5 \u09ac\u099b\u09b0\" (5 years).\n\nI'm a native Bengali speaker and would like to send a PR fixing these.",
+    "state": "closed",
+    "state_reason": "completed",
+    "created_at": "2026-10-22T11:32:55Z",
+    "closed_at": "2026-10-22T12:24:12Z",
+    "author": "Drakunal",
+    "url": "https://github.com/python-humanize/humanize/issues/470",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 2.3879,
+    "bm25_rank": 11,
+    "dense": 0.5009,
+    "dense_rank": 7,
+    "rerank": 0.0026,
+    "rerank_rank": 5
+   },
+   {
+    "number": 466,
+    "title": "intcomma(num, ndigits=-1) ValueError: Format specifier missing precision",
+    "body": "What did you do?\nRun a call like humanize.intcomma(12345.111, ndigits=-1).\n\nWhat did you expect to happen?\nI'm not sure what the intended behavior is, but I would expect a clear error message, e.g. `ValueError: ndigits must be >= 0`.\n\nWhat actually happened?\nValueError: Format specifier missing precision\n\nWhat versions are you using?\nOS: Windows 10\nPython: 3.14.3\nHumanize: 4.16.0",
+    "state": "closed",
+    "state_reason": "not_planned",
+    "created_at": "2026-10-21T18:31:00Z",
+    "closed_at": "2026-11-12T08:23:36Z",
+    "author": "fate-lab",
+    "url": "https://github.com/python-humanize/humanize/issues/466",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 3.9058,
+    "bm25_rank": 8,
+    "dense": 0.5134,
+    "dense_rank": 6,
+    "rerank": 0.0001,
+    "rerank_rank": 13
+   },
+   {
+    "number": 460,
+    "title": "naturalsize() ignores the locale decimal separator",
+    "body": "On current main, with a locale whose decimal separator is a comma:\n\n```python\n>>> import humanize\n>>> humanize.i18n.activate(\"fr_FR\")\n>>> humanize.intcomma(1.5)\n'1,5'\n>>> humanize.naturalsize(1_500_000)\n'1.5 Mo'\n```\n\nThe same happens for every locale with \",\" as the decimal separator (de_DE, fr_FR, hu_HU, it_IT, lv, pt_BR). `intword()` and `intcomma()` use `decimal_separator()`, but `naturalsize()` does not.\n\n#378 mentioned that `naturalsize` was left untouched as \"the one loose end\", and #357 got a ~10% CodSpeed regression on `test_naturalsize` when it tried to fix this.\n\nProposal: use `decimal_separator()` in `naturalsize()`, but skip the extra work when the separator is \".\" so the default path is not slowed down, and check the result against the existing benchmarks.\n\nOpen PRs #403, #457 and #367 also touch `naturalsize()`. Would you prefer us to wait for them, or go ahead and rebase later?",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-10-20T05:49:52Z",
+    "closed_at": null,
+    "author": "uvrvuoon",
+    "url": "https://github.com/python-humanize/humanize/issues/460",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 3.5032,
+    "bm25_rank": 9,
+    "dense": 0.4889,
+    "dense_rank": 8,
+    "rerank": 0.0008,
+    "rerank_rank": 7
+   },
+   {
+    "number": 459,
+    "title": "naturalsize() truncates non-integer byte counts below the base (\"1 Bytes\")",
+    "body": "On current main:\n\n```python\n>>> import humanize\n>>> humanize.naturalsize(1.5)\n'1 Bytes'\n>>> humanize.naturalsize(1.9)\n'1 Bytes'\n>>> humanize.naturalsize(1500)\n'1.5 kB'\n```\n\nFrom 1 kB upwards the fraction is kept using `format`, but below the base the value is truncated with `int()`. The singular check also compares the untruncated value with 1, so 1.5 is shown as \"1 Bytes\".\n\nIn #239 you mentioned that \"1.1 Bytes\" would be better than \"1 Bytes\" for non-integer input, and that tests for non-integer input were missing.\n\nProposal:\n- Format non-integer values below the base with `format`, like larger units (e.g. \"1.5 Bytes\", and \"1.5B\" with `gnu=True`).\n- Keep integer input unchanged (\"300 Bytes\", \"1 Byte\").\n- Add tests for non-integer input.\n\nWould you be happy with this? If so, we'd like to send a PR.",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-10-20T05:49:27Z",
+    "closed_at": null,
+    "author": "uvrvuoon",
+    "url": "https://github.com/python-humanize/humanize/issues/459",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 2.9873,
+    "bm25_rank": 10,
+    "dense": 0.4574,
+    "dense_rank": 10,
+    "rerank": 0.0002,
+    "rerank_rank": 9
+   },
+   {
+    "number": 438,
+    "title": "docs: document the contributor testing workflow",
+    "body": "## Problem\n\nAs a first-time contributor, I found it difficult to determine the\nexpected workflow for adding and verifying tests.\n\nWhile working on #429, I had to figure out:\n\n- how to find the appropriate test file\n- how to follow the repository's existing pytest conventions\n- how to run focused tests\n- how to run the full test suite\n- how to verify that a regression test actually fails when the\n  protected behavior is broken\n\nThe current contributor documentation does not explain this workflow\nfor someone making their first test contribution.\n\n## Proposed change\n\nAdd a short contributor-testing section explaining how to:\n\n1. Find the relevant existing test file.\n2. Follow the repository's existing test patterns.\n3. Add parameterized test cases where appropriate.\n4. Run the relevant tests locally.\n5. Intentionally verify that the test catches a regression.\n6. Run the full test suite before opening a PR.\n\nThe section would use a small example based on the existing test suite.\n\n## Motivation\n\nI encountered this while working on #429, where I added parameterized\ntests for two-sided `humanize.clamp()` boundary behavior.\n\nI also intentionally introduced a regression to verify that the new\ntest failed, then restored the implementation and ran the full suite.\n\nRelated PR: #429",
+    "state": "closed",
+    "state_reason": "duplicate",
+    "created_at": "2026-10-03T15:04:05Z",
+    "closed_at": "2026-11-12T12:28:20Z",
+    "author": "rudyy07",
+    "url": "https://github.com/python-humanize/humanize/issues/438",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 5.0869,
+    "bm25_rank": 5,
+    "dense": 0.2764,
+    "dense_rank": 14,
+    "rerank": 0.0002,
+    "rerank_rank": 10
+   },
+   {
+    "number": 431,
+    "title": "intcomma returns scientific notation for large floats",
+    "body": "`intcomma()` returns scientific notation for floats of 1e16 and above, with no commas added:\n\n```pycon\n>>> humanize.intcomma(1e15)\n'1,000,000,000,000,000.0'\n>>> humanize.intcomma(1e16)\n'1e+16'\n>>> humanize.intcomma(1.5e20)\n'1.5e+20'\n```\n\nI expected `'10,000,000,000,000,000.0'` and `'150,000,000,000,000,000,000.0'`. Passing `ndigits` works around it (`intcomma(1e16, 0)` gives `'10,000,000,000,000,000'`).\n\nThis happens because `f\"{value:,}\"` on a float uses the same formatting as `repr()`, and that switches to an exponent at 1e16. Small floats hit the same thing, e.g. `intcomma(0.00001)` returns `'1e-05'`.\n",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-10-02T19:06:46Z",
+    "closed_at": null,
+    "author": "TheNetherWatcher",
+    "url": "https://github.com/python-humanize/humanize/issues/431",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 0,
+    "bm25_rank": 14,
+    "dense": 0.4137,
+    "dense_rank": 11,
+    "rerank": 0.0005,
+    "rerank_rank": 8
+   },
+   {
+    "number": 430,
+    "title": "docs: document how to run the test suite locally",
+    "body": "## Problem\n\nWhen working on a test contribution, I had to inspect the repository's test configuration and CI workflow to determine how to run the same test suite locally.\n\nThe project has an established pytest-based test suite, but as a new contributor, I initially had to investigate the repository configuration to understand the expected local testing workflow.\n\n## Proposed documentation\n\nAdd a short section to the contributor/development documentation explaining:\n\n* how to install the test dependencies\n* how to run the complete test suite\n* how to run a specific test file\n* how to run a focused test using pytest's `-k` option\n* why some tests may be skipped\n* where contributors can find the CI test configuration\n\n## Who this is for\n\nThis is intended for new contributors making their first test-related change who need to verify their changes locally before opening a pull request.\n\n## Why I am proposing this\n\nThis is based on a real point where I was confused during my test contribution. I had to inspect the project's test configuration and CI workflow to understand how local pytest execution related to the automated checks on a pull request.\n",
+    "state": "closed",
+    "state_reason": "completed",
+    "created_at": "2026-10-02T18:25:47Z",
+    "closed_at": "2026-10-25T13:17:36Z",
+    "author": "rudyy07",
+    "url": "https://github.com/python-humanize/humanize/issues/430",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 2.2028,
+    "bm25_rank": 12,
+    "dense": 0.1524,
+    "dense_rank": 15,
+    "rerank": 0.0,
+    "rerank_rank": 15
+   },
+   {
+    "number": 423,
+    "title": "metric() adds a digit when a value rounds into quetta",
+    "body": "### What did you do?\n\n```python\nimport humanize\nprint(humanize.metric(9.996e30))\nprint(humanize.metric(9.996e31))\nprint(humanize.metric(9.996e32))\nprint(humanize.metric(9999))\n```\n\n### What did you expect to happen?\n\nThree digits, same as `9999`, which is already `10.0 k` and not `10.00 k`.\n\n```\n10.0 Q\n100 Q\n1.00 x 10\u00b3\u00b3\n10.0 k\n```\n\n`9.996e32` has no prefix after quetta, so scientific notation.\n\n### What actually happened?\n\n```\n10.00 Q\n100.0 Q\n1000 Q\n10.0 k\n```\n\nThe rounding carry stops at exponent 30. `2.596e32` is still `260 QF`.\n\n### What versions are you using?\n\n* OS: macOS\n* Python: 3.14\n* Humanize: main",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-10-01T13:30:51Z",
+    "closed_at": null,
+    "author": "SashaMIT",
+    "url": "https://github.com/python-humanize/humanize/issues/423",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 10.2741,
+    "bm25_rank": 1,
+    "dense": 0.4689,
+    "dense_rank": 9,
+    "rerank": 0.0002,
+    "rerank_rank": 12
+   },
+   {
+    "number": 400,
+    "title": "intword() drops the rounding carry for values >= 10^24 (renders '1000.0 sextillion' instead of '1.0 septillion')",
+    "body": "`intword()` has a rounding-carry step so that a value just under a power boundary reads as the next unit: `999_999` becomes `\"1.0 million\"`, not `\"1000.0 thousand\"`. That carry silently stops working from **septillion (10^24) upward**, so large numbers just under a boundary render as `\"1000.0 <smaller unit>\"`.\n\n**Version:** humanize main (4.x). Python 3.10+ (independent of version; it is a float-representation issue).\n\n## Repro\n\n```python\nfrom humanize import intword\n\nprint(intword(10**24 - 1))   # '1000.0 sextillion'   <- want '1.0 septillion'\nprint(intword(10**27 - 1))   # '1000.0 septillion'   <- want '1.0 octillion'\nprint(intword(10**30 - 1))   # '1000.0 octillion'    <- want '1.0 nonillion'\nprint(intword(10**33 - 1))   # '1000.0 nonillion'    <- want '1.0 decillion'\n```\n\nFor comparison, the same shape one bucket lower is fine, because the carry still fires there:\n\n```python\nprint(intword(10**9 - 1))    # '1.0 billion'   (correct)\nprint(intword(10**21 - 1))   # '1.0 sextillion' (correct)\n```\n\nSo the boundary is exactly `10**24`: `10**6 .. 10**21` carry, `10**24 .. 10**33` do not.\n\n## Root cause\n\nThe carry check multiplies the rounded mantissa (a float) by the power and compares it to the next power as an exact `int`:\n\n```python\nif not largest_ordinal and rounded_value * power == powers[ordinal + 1]:\n```\n\n`powers` holds Python ints (`10**24`, `10**27`, ...), but `float(10**k) != 10**k` once `k >= 24` (a float has 52 bits of mantissa, and `10**24` needs more). So for `10**24 - 1`:\n\n```python\nrounded_value = 1000.0            # float(\"%.1f\" % 999.999...)\npower         = 10**21\nrounded_value * power == 10**24   # -> False: LHS is an inexact float, RHS an exact int\n```\n\nThe equality is `False`, the carry is skipped, and the output keeps the smaller unit with a `1000.0` mantissa. Below `10**24` the intermediate `float(10**k)` is exact, so the same expression is `True` and the carry works, which is why this went unnoticed.\n\n```python\n>>> 1000.0 * 10**21 == 10**24\nFalse\n>>> 1000.0 * 10**18 == 10**21\nTrue\n```\n\n## Not the same as #356\n\n#356 is about the gap between decillion (`10**33`) and googol (`10**100`), where there is no unit to use and values render as large decillion counts (e.g. `10**36` -> `\"1000.0 decillion\"`). That is a missing-unit question. This issue is a plain carry that should fire and does not, purely because of the float-vs-int comparison; `10**24` through `10**33` all have a real next unit to carry into.\n\n## Fix\n\nCompare the rounded mantissa against the integer ratio between adjacent powers instead of multiplying a float by a large int:\n\n```python\nif not largest_ordinal and rounded_value >= powers[ordinal + 1] // power:\n    ordinal += 1\n    rounded_value = 1.0\n```\n\nEvery entry in `powers` is a power of ten, so `powers[ordinal + 1] // power` is exact, and it stays large (`10**67`) across the decillion-to-googol gap, so `10**36` is still left as `\"1000.0 decillion\"` (the #356 behaviour is unchanged). PR with tests to follow.\n",
+    "state": "closed",
+    "state_reason": "not_planned",
+    "created_at": "2026-09-16T03:18:12Z",
+    "closed_at": "2026-09-16T03:43:37Z",
+    "author": "Sreekant13",
+    "url": "https://github.com/python-humanize/humanize/issues/400",
+    "sources": [
+     "time window"
+    ],
+    "bm25": 0,
+    "bm25_rank": 15,
+    "dense": 0.5304,
+    "dense_rank": 5,
+    "rerank": 0.0018,
+    "rerank_rank": 6
+   }
+  ],
+  "excluded_after_cutoff": [],
+  "skipped_pull_requests": [],
+  "notes": []
+ },
+ "related": [
+  {
+   "number": 333,
+   "title": "naturaldelta() raises OverflowError on float('inf') instead of returning it unchanged",
+   "url": "https://github.com/python-humanize/humanize/issues/333",
+   "state": "closed",
+   "created_at": "2026-06-28T21:11:07Z",
+   "closed_at": "2026-08-29T17:27:06Z",
+   "author": "pramodavansaber",
+   "reported_symptom": "`naturaldelta()` documents that a non-finite float value is \"returned unchanged.\" `nan` is handled (its `int()` raises `ValueError`, which is caught), but `float('inf')`/`float('-inf')` raise an uncaught `OverflowError` from `int(value)`, b",
+   "relationships": [
+    "semantically similar to the PR (SIE rerank 0.96 >= 0.5)"
+   ],
+   "evidence": [
+    "search: OverflowError"
+   ],
+   "explicit": false,
+   "after_merge": false,
+   "reproduction_info": "insufficient",
+   "ranks": {
+    "bm25": 3,
+    "dense": 1,
+    "rerank": 1
+   },
+   "scores": {
+    "bm25": 7.3834,
+    "dense": 0.7144,
+    "rerank": 0.9604
+   }
+  },
+  {
+   "number": 176,
+   "title": "\"27 years from now\" tests fail on platforms with 32-bit `time_t` (y2k38 problem)",
+   "url": "https://github.com/python-humanize/humanize/issues/176",
+   "state": "closed",
+   "created_at": "2024-02-29T17:01:01Z",
+   "closed_at": "2024-03-01T06:35:57Z",
+   "author": "mgorny",
+   "reported_symptom": "`tox -e py311` on a 32-bit x86 system.",
+   "relationships": [
+    "semantically similar to the PR (SIE rerank 0.94 >= 0.5)"
+   ],
+   "evidence": [
+    "search: OverflowError"
+   ],
+   "explicit": false,
+   "after_merge": false,
+   "reproduction_info": "insufficient",
+   "ranks": {
+    "bm25": 7,
+    "dense": 3,
+    "rerank": 2
+   },
+   "scores": {
+    "bm25": 4.325,
+    "dense": 0.6095,
+    "rerank": 0.9355
+   }
+  }
+ ],
+ "selected": [],
+ "scenarios": [
+  {
+   "id": "pr479_t1",
+   "title": "PR #479 test case naturaltime",
+   "perspective": "at_merge",
+   "sources": [
+    "https://github.com/python-humanize/humanize/pull/479/files"
+   ],
+   "component": [
+    {
+     "field": "api",
+     "value": "humanize.naturaltime",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (dt.datetime(9999, 12, 31), '7,995 years from now')"
+    }
+   ],
+   "reported_versions": [],
+   "runtime": [],
+   "trigger": [],
+   "preconditions": [
+    {
+     "field": "clock",
+     "value": "2010-02-02T00:00:00",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "frozen clock from the test module"
+    }
+   ],
+   "configuration": [
+    {
+     "field": "call",
+     "value": {
+      "args": [
+       {
+        "datetime": [
+         9999,
+         12,
+         31
+        ]
+       }
+      ],
+      "kwargs": {}
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (dt.datetime(9999, 12, 31), '7,995 years from now')"
+    }
+   ],
+   "actions": [],
+   "observed": [
+    {
+     "field": "exception",
+     "value": "OverflowError",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479",
+     "quote": "the PR says it fixes OverflowError"
+    }
+   ],
+   "expected": [
+    {
+     "field": "result",
+     "value": {
+      "value": "7,995 years from now"
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (dt.datetime(9999, 12, 31), '7,995 years from now')"
+    }
+   ],
+   "observable_failure": [],
+   "exception": [],
+   "missing": [],
+   "questions": [],
+   "uncertainty": [],
+   "extraction": {
+    "template": "python_call",
+    "call": {
+     "module": "humanize",
+     "function": "naturaltime",
+     "args": [
+      {
+       "datetime": [
+        9999,
+        12,
+        31
+       ]
+      }
+     ],
+     "kwargs": {},
+     "clock": "2010-02-02T00:00:00",
+     "code": "test_naturaltime: (dt.datetime(9999, 12, 31), '7,995 years from now')",
+     "observed": null,
+     "expected": {
+      "value": "7,995 years from now"
+     },
+     "unsupported": []
+    },
+    "bad_versions": [
+     "pre-fix"
+    ],
+    "good_versions": [
+     "fix"
+    ],
+    "role": "scenario",
+    "origin": "test"
+   },
+   "signature": {
+    "template": "python_call",
+    "function": "humanize.naturaltime",
+    "args": [
+     "datetime"
+    ],
+    "kwargs": []
+   }
+  },
+  {
+   "id": "pr479_t2",
+   "title": "PR #479 test case naturaltime",
+   "perspective": "at_merge",
+   "sources": [
+    "https://github.com/python-humanize/humanize/pull/479/files"
+   ],
+   "component": [
+    {
+     "field": "api",
+     "value": "humanize.naturaltime",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (dt.timedelta(days=-800000), '2,192 years from now')"
+    }
+   ],
+   "reported_versions": [],
+   "runtime": [],
+   "trigger": [],
+   "preconditions": [
+    {
+     "field": "clock",
+     "value": "2010-02-02T00:00:00",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "frozen clock from the test module"
+    }
+   ],
+   "configuration": [
+    {
+     "field": "call",
+     "value": {
+      "args": [
+       {
+        "timedelta": {
+         "days": -800000
+        }
+       }
+      ],
+      "kwargs": {}
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (dt.timedelta(days=-800000), '2,192 years from now')"
+    }
+   ],
+   "actions": [],
+   "observed": [
+    {
+     "field": "exception",
+     "value": "OverflowError",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479",
+     "quote": "the PR says it fixes OverflowError"
+    }
+   ],
+   "expected": [
+    {
+     "field": "result",
+     "value": {
+      "value": "2,192 years from now"
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (dt.timedelta(days=-800000), '2,192 years from now')"
+    }
+   ],
+   "observable_failure": [],
+   "exception": [],
+   "missing": [],
+   "questions": [],
+   "uncertainty": [],
+   "extraction": {
+    "template": "python_call",
+    "call": {
+     "module": "humanize",
+     "function": "naturaltime",
+     "args": [
+      {
+       "timedelta": {
+        "days": -800000
+       }
+      }
+     ],
+     "kwargs": {},
+     "clock": "2010-02-02T00:00:00",
+     "code": "test_naturaltime: (dt.timedelta(days=-800000), '2,192 years from now')",
+     "observed": null,
+     "expected": {
+      "value": "2,192 years from now"
+     },
+     "unsupported": []
+    },
+    "bad_versions": [
+     "pre-fix"
+    ],
+    "good_versions": [
+     "fix"
+    ],
+    "role": "scenario",
+    "origin": "test"
+   },
+   "signature": {
+    "template": "python_call",
+    "function": "humanize.naturaltime",
+    "args": [
+     "timedelta-negative"
+    ],
+    "kwargs": []
+   }
+  },
+  {
+   "id": "pr479_t3",
+   "title": "PR #479 test case precisedelta",
+   "perspective": "at_merge",
+   "sources": [
+    "https://github.com/python-humanize/humanize/pull/479/files"
+   ],
+   "component": [
+    {
+     "field": "api",
+     "value": "humanize.precisedelta",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_precisedelta_multiple_units: (dt.timedelta(days=-800000), 'seconds', '2,191 years, 9 months and 10 days')"
+    }
+   ],
+   "reported_versions": [],
+   "runtime": [],
+   "trigger": [],
+   "preconditions": [
+    {
+     "field": "clock",
+     "value": "2010-02-02T00:00:00",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "frozen clock from the test module"
+    }
+   ],
+   "configuration": [
+    {
+     "field": "call",
+     "value": {
+      "args": [
+       {
+        "timedelta": {
+         "days": -800000
+        }
+       }
+      ],
+      "kwargs": {
+       "minimum_unit": {
+        "lit": "seconds"
+       }
+      }
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_precisedelta_multiple_units: (dt.timedelta(days=-800000), 'seconds', '2,191 years, 9 months and 10 days')"
+    }
+   ],
+   "actions": [],
+   "observed": [
+    {
+     "field": "exception",
+     "value": "OverflowError",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479",
+     "quote": "the PR says it fixes OverflowError"
+    }
+   ],
+   "expected": [
+    {
+     "field": "result",
+     "value": {
+      "value": "2,191 years, 9 months and 10 days"
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_precisedelta_multiple_units: (dt.timedelta(days=-800000), 'seconds', '2,191 years, 9 months and 10 days')"
+    }
+   ],
+   "observable_failure": [],
+   "exception": [],
+   "missing": [],
+   "questions": [],
+   "uncertainty": [],
+   "extraction": {
+    "template": "python_call",
+    "call": {
+     "module": "humanize",
+     "function": "precisedelta",
+     "args": [
+      {
+       "timedelta": {
+        "days": -800000
+       }
+      }
+     ],
+     "kwargs": {
+      "minimum_unit": {
+       "lit": "seconds"
+      }
+     },
+     "clock": "2010-02-02T00:00:00",
+     "code": "test_precisedelta_multiple_units: (dt.timedelta(days=-800000), 'seconds', '2,191 years, 9 months and 10 days')",
+     "observed": null,
+     "expected": {
+      "value": "2,191 years, 9 months and 10 days"
+     },
+     "unsupported": []
+    },
+    "bad_versions": [
+     "pre-fix"
+    ],
+    "good_versions": [
+     "fix"
+    ],
+    "role": "scenario",
+    "origin": "test"
+   },
+   "signature": {
+    "template": "python_call",
+    "function": "humanize.precisedelta",
+    "args": [
+     "timedelta-negative"
+    ],
+    "kwargs": [
+     "minimum_unit"
+    ]
+   }
+  },
+  {
+   "id": "pr479_c4",
+   "title": "PR #479 unchanged test case naturaltime",
+   "perspective": "at_merge",
+   "sources": [
+    "https://github.com/python-humanize/humanize/pull/479/files"
+   ],
+   "component": [
+    {
+     "field": "api",
+     "value": "humanize.naturaltime",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (NOW, 'now')"
+    }
+   ],
+   "reported_versions": [],
+   "runtime": [],
+   "trigger": [],
+   "preconditions": [
+    {
+     "field": "clock",
+     "value": "2010-02-02T00:00:00",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "frozen clock from the test module"
+    }
+   ],
+   "configuration": [
+    {
+     "field": "call",
+     "value": {
+      "args": [
+       {
+        "clock_offset": {
+         "seconds": 0
+        }
+       }
+      ],
+      "kwargs": {}
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (NOW, 'now')"
+    }
+   ],
+   "actions": [],
+   "observed": [],
+   "expected": [
+    {
+     "field": "result",
+     "value": {
+      "value": "now"
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (NOW, 'now')"
+    }
+   ],
+   "observable_failure": [],
+   "exception": [],
+   "missing": [],
+   "questions": [],
+   "uncertainty": [],
+   "extraction": {
+    "template": "python_call",
+    "call": {
+     "module": "humanize",
+     "function": "naturaltime",
+     "args": [
+      {
+       "clock_offset": {
+        "seconds": 0
+       }
+      }
+     ],
+     "kwargs": {},
+     "clock": "2010-02-02T00:00:00",
+     "code": "test_naturaltime: (NOW, 'now')",
+     "observed": null,
+     "expected": {
+      "value": "now"
+     },
+     "unsupported": []
+    },
+    "bad_versions": [],
+    "good_versions": [],
+    "role": "control",
+    "origin": "test"
+   },
+   "signature": {
+    "template": "python_call",
+    "function": "humanize.naturaltime",
+    "args": [
+     "clock_offset-positive"
+    ],
+    "kwargs": []
+   }
+  },
+  {
+   "id": "pr479_c5",
+   "title": "PR #479 unchanged test case naturaltime",
+   "perspective": "at_merge",
+   "sources": [
+    "https://github.com/python-humanize/humanize/pull/479/files"
+   ],
+   "component": [
+    {
+     "field": "api",
+     "value": "humanize.naturaltime",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (NOW - dt.timedelta(seconds=1), 'a second ago')"
+    }
+   ],
+   "reported_versions": [],
+   "runtime": [],
+   "trigger": [],
+   "preconditions": [
+    {
+     "field": "clock",
+     "value": "2010-02-02T00:00:00",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "frozen clock from the test module"
+    }
+   ],
+   "configuration": [
+    {
+     "field": "call",
+     "value": {
+      "args": [
+       {
+        "clock_offset": {
+         "seconds": -1
+        }
+       }
+      ],
+      "kwargs": {}
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (NOW - dt.timedelta(seconds=1), 'a second ago')"
+    }
+   ],
+   "actions": [],
+   "observed": [],
+   "expected": [
+    {
+     "field": "result",
+     "value": {
+      "value": "a second ago"
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_naturaltime: (NOW - dt.timedelta(seconds=1), 'a second ago')"
+    }
+   ],
+   "observable_failure": [],
+   "exception": [],
+   "missing": [],
+   "questions": [],
+   "uncertainty": [],
+   "extraction": {
+    "template": "python_call",
+    "call": {
+     "module": "humanize",
+     "function": "naturaltime",
+     "args": [
+      {
+       "clock_offset": {
+        "seconds": -1
+       }
+      }
+     ],
+     "kwargs": {},
+     "clock": "2010-02-02T00:00:00",
+     "code": "test_naturaltime: (NOW - dt.timedelta(seconds=1), 'a second ago')",
+     "observed": null,
+     "expected": {
+      "value": "a second ago"
+     },
+     "unsupported": []
+    },
+    "bad_versions": [],
+    "good_versions": [],
+    "role": "control",
+    "origin": "test"
+   },
+   "signature": {
+    "template": "python_call",
+    "function": "humanize.naturaltime",
+    "args": [
+     "clock_offset-negative"
+    ],
+    "kwargs": []
+   }
+  },
+  {
+   "id": "pr479_c6",
+   "title": "PR #479 unchanged test case precisedelta",
+   "perspective": "at_merge",
+   "sources": [
+    "https://github.com/python-humanize/humanize/pull/479/files"
+   ],
+   "component": [
+    {
+     "field": "api",
+     "value": "humanize.precisedelta",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_precisedelta_multiple_units: (dt.timedelta(microseconds=1001), 'microseconds', '1 millisecond and 1 microsecond')"
+    }
+   ],
+   "reported_versions": [],
+   "runtime": [],
+   "trigger": [],
+   "preconditions": [
+    {
+     "field": "clock",
+     "value": "2010-02-02T00:00:00",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "frozen clock from the test module"
+    }
+   ],
+   "configuration": [
+    {
+     "field": "call",
+     "value": {
+      "args": [
+       {
+        "timedelta": {
+         "microseconds": 1001
+        }
+       }
+      ],
+      "kwargs": {
+       "minimum_unit": {
+        "lit": "microseconds"
+       }
+      }
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_precisedelta_multiple_units: (dt.timedelta(microseconds=1001), 'microseconds', '1 millisecond and 1 microsecond')"
+    }
+   ],
+   "actions": [],
+   "observed": [],
+   "expected": [
+    {
+     "field": "result",
+     "value": {
+      "value": "1 millisecond and 1 microsecond"
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_precisedelta_multiple_units: (dt.timedelta(microseconds=1001), 'microseconds', '1 millisecond and 1 microsecond')"
+    }
+   ],
+   "observable_failure": [],
+   "exception": [],
+   "missing": [],
+   "questions": [],
+   "uncertainty": [],
+   "extraction": {
+    "template": "python_call",
+    "call": {
+     "module": "humanize",
+     "function": "precisedelta",
+     "args": [
+      {
+       "timedelta": {
+        "microseconds": 1001
+       }
+      }
+     ],
+     "kwargs": {
+      "minimum_unit": {
+       "lit": "microseconds"
+      }
+     },
+     "clock": "2010-02-02T00:00:00",
+     "code": "test_precisedelta_multiple_units: (dt.timedelta(microseconds=1001), 'microseconds', '1 millisecond and 1 microsecond')",
+     "observed": null,
+     "expected": {
+      "value": "1 millisecond and 1 microsecond"
+     },
+     "unsupported": []
+    },
+    "bad_versions": [],
+    "good_versions": [],
+    "role": "control",
+    "origin": "test"
+   },
+   "signature": {
+    "template": "python_call",
+    "function": "humanize.precisedelta",
+    "args": [
+     "timedelta-positive"
+    ],
+    "kwargs": [
+     "minimum_unit"
+    ]
+   }
+  },
+  {
+   "id": "pr479_c7",
+   "title": "PR #479 unchanged test case precisedelta",
+   "perspective": "at_merge",
+   "sources": [
+    "https://github.com/python-humanize/humanize/pull/479/files"
+   ],
+   "component": [
+    {
+     "field": "api",
+     "value": "humanize.precisedelta",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_precisedelta_multiple_units: (dt.timedelta(microseconds=2002), 'microseconds', '2 milliseconds and 2 microseconds')"
+    }
+   ],
+   "reported_versions": [],
+   "runtime": [],
+   "trigger": [],
+   "preconditions": [
+    {
+     "field": "clock",
+     "value": "2010-02-02T00:00:00",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "frozen clock from the test module"
+    }
+   ],
+   "configuration": [
+    {
+     "field": "call",
+     "value": {
+      "args": [
+       {
+        "timedelta": {
+         "microseconds": 2002
+        }
+       }
+      ],
+      "kwargs": {
+       "minimum_unit": {
+        "lit": "microseconds"
+       }
+      }
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_precisedelta_multiple_units: (dt.timedelta(microseconds=2002), 'microseconds', '2 milliseconds and 2 microseconds')"
+    }
+   ],
+   "actions": [],
+   "observed": [],
+   "expected": [
+    {
+     "field": "result",
+     "value": {
+      "value": "2 milliseconds and 2 microseconds"
+     },
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/pull/479/files",
+     "quote": "test_precisedelta_multiple_units: (dt.timedelta(microseconds=2002), 'microseconds', '2 milliseconds and 2 microseconds')"
+    }
+   ],
+   "observable_failure": [],
+   "exception": [],
+   "missing": [],
+   "questions": [],
+   "uncertainty": [],
+   "extraction": {
+    "template": "python_call",
+    "call": {
+     "module": "humanize",
+     "function": "precisedelta",
+     "args": [
+      {
+       "timedelta": {
+        "microseconds": 2002
+       }
+      }
+     ],
+     "kwargs": {
+      "minimum_unit": {
+       "lit": "microseconds"
+      }
+     },
+     "clock": "2010-02-02T00:00:00",
+     "code": "test_precisedelta_multiple_units: (dt.timedelta(microseconds=2002), 'microseconds', '2 milliseconds and 2 microseconds')",
+     "observed": null,
+     "expected": {
+      "value": "2 milliseconds and 2 microseconds"
+     },
+     "unsupported": []
+    },
+    "bad_versions": [],
+    "good_versions": [],
+    "role": "control",
+    "origin": "test"
+   },
+   "signature": {
+    "template": "python_call",
+    "function": "humanize.precisedelta",
+    "args": [
+     "timedelta-positive"
+    ],
+    "kwargs": [
+     "minimum_unit"
+    ]
+   }
+  }
+ ],
+ "other_scenarios": [
+  {
+   "id": "i333_s1",
+   "title": "#333: naturaldelta() raises OverflowError on float('inf') instead of returning it unch",
+   "perspective": "at_merge",
+   "sources": [
+    "https://github.com/python-humanize/humanize/issues/333"
+   ],
+   "component": [],
+   "reported_versions": [],
+   "runtime": [],
+   "trigger": [],
+   "preconditions": [],
+   "configuration": [],
+   "actions": [],
+   "observed": [],
+   "expected": [],
+   "observable_failure": [],
+   "exception": [
+    {
+     "field": "exception",
+     "value": "ValueError",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/issues/333",
+     "quote": "ValueError"
+    }
+   ],
+   "missing": [
+    "no code the safe templates can parse (a call or option declaration)"
+   ],
+   "questions": [
+    "Please share a minimal reproducible example (the smallest code that shows the problem)."
+   ],
+   "uncertainty": [],
+   "extraction": {
+    "template": null,
+    "bad_versions": [],
+    "good_versions": [],
+    "origin": "report"
+   },
+   "signature": {}
+  },
+  {
+   "id": "i176_s1",
+   "title": "#176: \"27 years from now\" tests fail on platforms with 32-bit `time_t` (y2k38 problem)",
+   "perspective": "at_merge",
+   "sources": [
+    "https://github.com/python-humanize/humanize/issues/176"
+   ],
+   "component": [],
+   "reported_versions": [],
+   "runtime": [],
+   "trigger": [],
+   "preconditions": [],
+   "configuration": [],
+   "actions": [],
+   "observed": [],
+   "expected": [],
+   "observable_failure": [],
+   "exception": [
+    {
+     "field": "exception",
+     "value": "OverflowError",
+     "basis": "reported",
+     "source_url": "https://github.com/python-humanize/humanize/issues/176",
+     "quote": "OverflowError"
+    }
+   ],
+   "missing": [
+    "no code the safe templates can parse (a call or option declaration)"
+   ],
+   "questions": [
+    "Please share a minimal reproducible example (the smallest code that shows the problem)."
+   ],
+   "uncertainty": [],
+   "extraction": {
+    "template": null,
+    "bad_versions": [],
+    "good_versions": [],
+    "origin": "report",
+    "reported_shas": [
+     "218a86ecf1e87802ec6ce31299c5933f0870c7d6"
+    ]
+   },
+   "signature": {}
+  }
+ ],
+ "stances": {
+  "333": [],
+  "176": [
+   {
+    "url": "https://github.com/python-humanize/humanize/issues/176#issuecomment-1971862295",
+    "author": "hugovk",
+    "association": "MEMBER",
+    "maintainer": true,
+    "created_at": "2024-02-29T19:59:34Z",
+    "disputes_expected": false,
+    "fixed_by": [],
+    "duplicate_of": [],
+    "contradicts_fix_claim": false,
+    "quote": "T",
+    "quotes_text": [
+     ".tox/py311/lib/python3.11/site-packages/freezegun/api.py:375: OverflowError"
+    ]
+   },
+   {
+    "url": "https://github.com/python-humanize/humanize/issues/176#issuecomment-1971883319",
+    "author": "mgorny",
+    "association": "CONTRIBUTOR",
+    "maintainer": false,
+    "created_at": "2024-02-29T20:14:47Z",
+    "disputes_expected": false,
+    "fixed_by": [],
+    "duplicate_of": [],
+    "contradicts_fix_claim": false,
+    "quote": "",
+    "quotes_text": [
+     "Thanks for the report!",
+     ".tox/py311/lib/python3.11/site-packages/freezegun/api.py:375: OverflowError",
+     "Looks like the exception is coming from the https://github.com/spulec/freezegun test library, so might be worth reporting something there.",
+     "Anyway, skipping sounds reasonable in this case, would you like to create a PR? I don't have a setup to test it."
+    ]
+   },
+   {
+    "url": "https://github.com/python-humanize/humanize/issues/176#issuecomment-1971911727",
+    "author": "mgorny",
+    "association": "CONTRIBUTOR",
+    "maintainer": false,
+    "created_at": "2024-02-29T20:33:34Z",
+    "disputes_expected": false,
+    "fixed_by": [],
+    "duplicate_of": [],
+    "contradicts_fix_claim": false,
+    "quote": "F",
+    "quotes_text": []
+   }
+  ]
+ },
+ "events": {
+  "333": [
+   {
+    "event": "cross-referenced",
+    "created_at": "2026-06-29T15:17:31Z",
+    "actor": "uttam12331",
+    "source_number": 334,
+    "source_repo": "python-humanize/humanize",
+    "source_is_pr": true
+   },
+   {
+    "event": "cross-referenced",
+    "created_at": "2026-08-02T09:24:57Z",
+    "actor": "MeiSiristhebest",
+    "source_number": 373,
+    "source_repo": "python-humanize/humanize",
+    "source_is_pr": true
+   },
+   {
+    "event": "cross-referenced",
+    "created_at": "2026-08-09T06:38:17Z",
+    "actor": "Manushprajwal7",
+    "source_number": 375,
+    "source_repo": "python-humanize/humanize",
+    "source_is_pr": true
+   },
+   {
+    "event": "closed",
+    "created_at": "2026-08-29T17:27:06Z",
+    "actor": "hugovk",
+    "source_number": null,
+    "source_repo": null,
+    "source_is_pr": false
+   },
+   {
+    "event": "cross-referenced",
+    "created_at": "2026-10-31T21:09:58Z",
+    "actor": "yoya9933",
+    "source_number": 15,
+    "source_repo": "yoya9933/ai-research-lab",
+    "source_is_pr": true
+   },
+   {
+    "event": "cross-referenced",
+    "created_at": "2026-10-31T23:30:13Z",
+    "actor": "yoya9933",
+    "source_number": 7,
+    "source_repo": "yoya9933/ai-research-lab",
+    "source_is_pr": false
+   }
+  ],
+  "176": [
+   {
+    "event": "cross-referenced",
+    "created_at": "2024-02-29T20:33:06Z",
+    "actor": "mgorny",
+    "source_number": 177,
+    "source_repo": "python-humanize/humanize",
+    "source_is_pr": true
+   },
+   {
+    "event": "closed",
+    "created_at": "2024-03-01T06:35:57Z",
+    "actor": "hugovk",
+    "source_number": null,
+    "source_repo": null,
+    "source_is_pr": false
+   }
+  ]
+ },
+ "sie_fields": [],
+ "sie_stances": [],
+ "test_matches": [],
+ "v1_evidence": [],
+ "experiments": [
+  {
+   "id": "pr479_t1",
+   "scenario_id": "pr479_t1",
+   "template": "python_call",
+   "params": {
+    "module": "humanize",
+    "function": "naturaltime",
+    "args": [
+     {
+      "datetime": [
+       9999,
+       12,
+       31
+      ]
+     }
+    ],
+    "kwargs": {},
+    "clock": "2010-02-02T00:00:00"
+   },
+   "symptom": {
+    "kind": "as_observed_on",
+    "value": null,
+    "exception": null,
+    "type_name": null,
+    "version": "pre-fix",
+    "resolved_from": null
+   },
+   "expected": {
+    "kind": "equals",
+    "value": "7,995 years from now",
+    "exception": null,
+    "type_name": null,
+    "version": null,
+    "resolved_from": null
+   },
+   "role": "scenario",
+   "varies": null,
+   "derived_from": null,
+   "rationale": "row added by the PR's tests"
+  },
+  {
+   "id": "pr479_t2",
+   "scenario_id": "pr479_t2",
+   "template": "python_call",
+   "params": {
+    "module": "humanize",
+    "function": "naturaltime",
+    "args": [
+     {
+      "timedelta": {
+       "days": -800000
+      }
+     }
+    ],
+    "kwargs": {},
+    "clock": "2010-02-02T00:00:00"
+   },
+   "symptom": {
+    "kind": "as_observed_on",
+    "value": null,
+    "exception": null,
+    "type_name": null,
+    "version": "pre-fix",
+    "resolved_from": null
+   },
+   "expected": {
+    "kind": "equals",
+    "value": "2,192 years from now",
+    "exception": null,
+    "type_name": null,
+    "version": null,
+    "resolved_from": null
+   },
+   "role": "scenario",
+   "varies": null,
+   "derived_from": null,
+   "rationale": "row added by the PR's tests"
+  },
+  {
+   "id": "pr479_t3",
+   "scenario_id": "pr479_t3",
+   "template": "python_call",
+   "params": {
+    "module": "humanize",
+    "function": "precisedelta",
+    "args": [
+     {
+      "timedelta": {
+       "days": -800000
+      }
+     }
+    ],
+    "kwargs": {
+     "minimum_unit": {
+      "lit": "seconds"
+     }
+    },
+    "clock": "2010-02-02T00:00:00"
+   },
+   "symptom": {
+    "kind": "as_observed_on",
+    "value": null,
+    "exception": null,
+    "type_name": null,
+    "version": "pre-fix",
+    "resolved_from": null
+   },
+   "expected": {
+    "kind": "equals",
+    "value": "2,191 years, 9 months and 10 days",
+    "exception": null,
+    "type_name": null,
+    "version": null,
+    "resolved_from": null
+   },
+   "role": "scenario",
+   "varies": null,
+   "derived_from": null,
+   "rationale": "row added by the PR's tests"
+  },
+  {
+   "id": "pr479_c4",
+   "scenario_id": "pr479_c4",
+   "template": "python_call",
+   "params": {
+    "module": "humanize",
+    "function": "naturaltime",
+    "args": [
+     {
+      "clock_offset": {
+       "seconds": 0
+      }
+     }
+    ],
+    "kwargs": {},
+    "clock": "2010-02-02T00:00:00"
+   },
+   "symptom": null,
+   "expected": {
+    "kind": "equals",
+    "value": "now",
+    "exception": null,
+    "type_name": null,
+    "version": null,
+    "resolved_from": null
+   },
+   "role": "control",
+   "varies": null,
+   "derived_from": null,
+   "rationale": "an unchanged row of the project's own test table"
+  },
+  {
+   "id": "pr479_c5",
+   "scenario_id": "pr479_c5",
+   "template": "python_call",
+   "params": {
+    "module": "humanize",
+    "function": "naturaltime",
+    "args": [
+     {
+      "clock_offset": {
+       "seconds": -1
+      }
+     }
+    ],
+    "kwargs": {},
+    "clock": "2010-02-02T00:00:00"
+   },
+   "symptom": null,
+   "expected": {
+    "kind": "equals",
+    "value": "a second ago",
+    "exception": null,
+    "type_name": null,
+    "version": null,
+    "resolved_from": null
+   },
+   "role": "control",
+   "varies": null,
+   "derived_from": null,
+   "rationale": "an unchanged row of the project's own test table"
+  },
+  {
+   "id": "pr479_c6",
+   "scenario_id": "pr479_c6",
+   "template": "python_call",
+   "params": {
+    "module": "humanize",
+    "function": "precisedelta",
+    "args": [
+     {
+      "timedelta": {
+       "microseconds": 1001
+      }
+     }
+    ],
+    "kwargs": {
+     "minimum_unit": {
+      "lit": "microseconds"
+     }
+    },
+    "clock": "2010-02-02T00:00:00"
+   },
+   "symptom": null,
+   "expected": {
+    "kind": "equals",
+    "value": "1 millisecond and 1 microsecond",
+    "exception": null,
+    "type_name": null,
+    "version": null,
+    "resolved_from": null
+   },
+   "role": "control",
+   "varies": null,
+   "derived_from": null,
+   "rationale": "an unchanged row of the project's own test table"
+  },
+  {
+   "id": "pr479_c7",
+   "scenario_id": "pr479_c7",
+   "template": "python_call",
+   "params": {
+    "module": "humanize",
+    "function": "precisedelta",
+    "args": [
+     {
+      "timedelta": {
+       "microseconds": 2002
+      }
+     }
+    ],
+    "kwargs": {
+     "minimum_unit": {
+      "lit": "microseconds"
+     }
+    },
+    "clock": "2010-02-02T00:00:00"
+   },
+   "symptom": null,
+   "expected": {
+    "kind": "equals",
+    "value": "2 milliseconds and 2 microseconds",
+    "exception": null,
+    "type_name": null,
+    "version": null,
+    "resolved_from": null
+   },
+   "role": "control",
+   "varies": null,
+   "derived_from": null,
+   "rationale": "an unchanged row of the project's own test table"
+  }
+ ],
+ "not_executed": {},
+ "same_configuration": [],
+ "contrast_pairs": [
+  {
+   "left": "pr479_t1",
+   "right": "pr479_t2",
+   "field": "argument 1",
+   "left_value": "datetime",
+   "right_value": "timedelta-negative",
+   "experiments": [
+    "pr479_t1",
+    "pr479_t2"
+   ]
+  },
+  {
+   "left": "pr479_t1",
+   "right": "pr479_c4",
+   "field": "argument 1",
+   "left_value": "datetime",
+   "right_value": "clock_offset-positive",
+   "experiments": [
+    "pr479_t1",
+    "pr479_c4"
+   ]
+  },
+  {
+   "left": "pr479_t2",
+   "right": "pr479_c4",
+   "field": "argument 1",
+   "left_value": "timedelta-negative",
+   "right_value": "clock_offset-positive",
+   "experiments": [
+    "pr479_t2",
+    "pr479_c4"
+   ]
+  },
+  {
+   "left": "pr479_t2",
+   "right": "pr479_c5",
+   "field": "argument 1",
+   "left_value": "timedelta-negative",
+   "right_value": "clock_offset-negative",
+   "experiments": [
+    "pr479_t2",
+    "pr479_c5"
+   ]
+  }
+ ],
+ "versions": [
+  {
+   "label": "4.15.0",
+   "ref": "refs/tags/4.15.0",
+   "sha": "2ddb5903cdc1c7e6eb6b083f4f99f73db50aecd9",
+   "kind": "release",
+   "date": "2025-12-20T22:03:38+02:00",
+   "contains_fix": false
+  },
+  {
+   "label": "4.16.0",
+   "ref": "refs/tags/4.16.0",
+   "sha": "3c577d7650508d52aa2982e930b0e744c343082f",
+   "kind": "release",
+   "date": "2026-06-30T19:12:53+03:00",
+   "contains_fix": false
+  },
+  {
+   "label": "pre-fix",
+   "ref": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+   "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+   "kind": "pre_fix",
+   "date": "2026-11-02T20:59:51Z",
+   "contains_fix": false
+  },
+  {
+   "label": "fix",
+   "ref": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+   "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+   "kind": "fix",
+   "date": "2026-11-12T11:13:41+02:00",
+   "contains_fix": true
+  },
+  {
+   "label": "4.17.0",
+   "ref": "refs/tags/4.17.0",
+   "sha": "a95004512dde4e8f0269946bb4af754382347441",
+   "kind": "release",
+   "date": "2026-11-12T12:21:16Z",
+   "contains_fix": true
+  }
+ ],
+ "github_requests": 16,
+ "github_from_snapshot": 13,
+ "plan": {
+  "scope_digest": "67ee14311d65c5739402a817bf960857820f6c11835da1fffe18cb3c0ab428ce",
+  "executions_max": 10
+ },
+ "sie": {
+  "summary": {
+   "mode": "live",
+   "calls": 4,
+   "by_status": {
+    "ok": 4
+   },
+   "live_requests": 2,
+   "recorded_reused": 2,
+   "input_tokens_reported": 11293,
+   "credits_reported": 53.0,
+   "estimated_tokens": 8728,
+   "estimated_credits": 43.88,
+   "models": [
+    "-",
+    "Qwen/Qwen3-Embedding-4B",
+    "Qwen/Qwen3-Reranker-4B"
+   ]
+  },
+  "calls": [
+   {
+    "call_id": "sie-001",
+    "stage": "availability.models",
+    "capability": "model_listing",
+    "model": "-",
+    "endpoint": "/v1/models",
+    "mode": "recorded",
+    "status": "ok",
+    "request_digest": "81418ef5b70fc720e8b49539dcfe67dfcb6e835e5f314ce1c7f203492c10d807",
+    "input_items": 0,
+    "input_chars": 0,
+    "output_items": 55,
+    "estimated_tokens": 0,
+    "estimated_credits": 0.0,
+    "input_tokens": null,
+    "credits": null,
+    "latency_ms": 1249.9,
+    "request_id": null,
+    "recorded_at": "2026-12-05T16:52:44+00:00",
+    "recording": "81418ef5b70fc720e8b49539.json",
+    "purpose": "confirm that the configured models are available",
+    "influence": "all configured models listed",
+    "error": ""
+   },
+   {
+    "call_id": "sie-002",
+    "stage": "discovery.recall",
+    "capability": "dense_embedding",
+    "model": "Qwen/Qwen3-Embedding-4B",
+    "endpoint": "/v1/encode/Qwen/Qwen3-Embedding-4B",
+    "mode": "recorded",
+    "status": "ok",
+    "request_digest": "06b7dcae3915b5960a0d552aa6c0cfed3e13b0efc05b79e81bf903f0ed3af46d",
+    "input_items": 1,
+    "input_chars": 276,
+    "output_items": 1,
+    "estimated_tokens": 69,
+    "estimated_credits": 0.414,
+    "input_tokens": 98,
+    "credits": 1.0,
+    "latency_ms": 1344.7,
+    "request_id": "01a2471f-557f-7ac3-bde7-6191f23655e8",
+    "recorded_at": "2026-12-05T16:52:46+00:00",
+    "recording": "06b7dcae3915b5960a0d552a.json",
+    "purpose": "embed the PR for similarity recall",
+    "influence": "",
+    "error": ""
+   },
+   {
+    "call_id": "sie-003",
+    "stage": "discovery.recall",
+    "capability": "dense_embedding",
+    "model": "Qwen/Qwen3-Embedding-4B",
+    "endpoint": "/v1/encode/Qwen/Qwen3-Embedding-4B",
+    "mode": "live",
+    "status": "ok",
+    "request_digest": "7264dcc4f3ad5e9eeeffbbccf688a29763ee2d85f8526a6eb033ca90da953563",
+    "input_items": 15,
+    "input_chars": 15236,
+    "output_items": 15,
+    "estimated_tokens": 3809,
+    "estimated_credits": 22.854,
+    "input_tokens": 4375,
+    "credits": 27.0,
+    "latency_ms": 3670.1,
+    "request_id": "01a24721-3222-7522-85b0-432bb6c8a787",
+    "recorded_at": "2026-12-05T16:54:50+00:00",
+    "recording": "7264dcc4f3ad5e9eeeffbbcc.json",
+    "purpose": "embed 15 candidate issues",
+    "influence": "dense recall shortlisted 15 issues; 12 were not found by explicit links or keyword search: #476, #400, #466, #470, #460, #423, #459, #431",
+    "error": ""
+   },
+   {
+    "call_id": "sie-004",
+    "stage": "discovery.rerank",
+    "capability": "rerank",
+    "model": "Qwen/Qwen3-Reranker-4B",
+    "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+    "mode": "live",
+    "status": "ok",
+    "request_digest": "fd54ef91346c949179a9b19ac6a9fa7a32d89c87699168bf0e19770abf04b41d",
+    "input_items": 15,
+    "input_chars": 15512,
+    "output_items": 15,
+    "estimated_tokens": 4850,
+    "estimated_credits": 20.613,
+    "input_tokens": 6820,
+    "credits": 26.0,
+    "latency_ms": 1337.2,
+    "request_id": "01a24721-414b-79a2-b469-193982dfb577",
+    "recorded_at": "2026-12-05T16:54:51+00:00",
+    "recording": "fd54ef91346c949179a9b19a.json",
+    "purpose": "rerank 15 shortlisted issues",
+    "influence": "2 of 15 scored at or above 0.5; added as similar (not explicitly linked): #333, #176",
+    "error": ""
+   }
+  ]
+ }
+}

@@ -300,7 +300,8 @@ def _expected_literal(e: Expectation | None) -> str:
 
 
 def render(specs: list[ExperimentSpec], package: str | None) -> str:
-    """Render validated specs into one deterministic test file."""
+    """Render validated specs into one deterministic test file. Each test records the fingerprint of the spec as
+    approved (not of its normalised copy), so observations can be matched to the approved plan."""
     seen, parts = set(), [HEADER.format(obs=OBSERVATIONS)]
     for raw in sorted(specs, key=lambda s: s.id):
         spec = validate(raw, package)
@@ -311,13 +312,13 @@ def render(specs: list[ExperimentSpec], package: str | None) -> str:
         if spec.template == "click_option":
             kwargs = "{" + ", ".join(f"{k!r}: " + (CLICK_TYPES[v] if k == "type" else repr(v)) for k, v in sorted(p["kwargs"].items())) + "}"
             parts.append(CLICK_TEST.format(id=spec.id, decls=", ".join(repr(d) for d in p["decls"]), kwargs=kwargs,
-                                           argv=repr(p["argv"]), digest=spec.fingerprint(),
+                                           argv=repr(p["argv"]), digest=raw.fingerprint(),
                                            expected=_expected_literal(spec.expected)))
         else:
             parts.append(CALL_TEST.format(id=spec.id, module=p["module"], function=p["function"],
                                           clock=repr(p["clock"]), args=", ".join(_py_value(a) for a in p["args"]),
                                           kwargs=", ".join(f"{k!r}: {_py_value(v)}" for k, v in p["kwargs"].items()),
-                                          digest=spec.fingerprint(), expected=_expected_literal(spec.expected)))
+                                          digest=raw.fingerprint(), expected=_expected_literal(spec.expected)))
     return "".join(parts)
 
 
