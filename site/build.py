@@ -509,10 +509,23 @@ def build_data(info: dict) -> dict:
     }
 
 
-def copy_public(out: Path) -> None:
+def tracked_files() -> set[str] | None:
+    """Paths Git tracks, so a local build publishes the same files as CI. None outside a Git checkout."""
+    listing = git("ls-files", "-z")
+    return {p for p in listing.split("\0") if p} or None
+
+
+def copy_public(out: Path, tracked: set[str] | None) -> None:
     for d in PUBLISH_DIRS:
-        shutil.copytree(ROOT / d, out / d, symlinks=False, dirs_exist_ok=True,
-                        ignore=shutil.ignore_patterns(".DS_Store", "__pycache__"))
+        if tracked is None:
+            shutil.copytree(ROOT / d, out / d, symlinks=False, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns(".DS_Store", "__pycache__"))
+            continue
+        for p in sorted(t for t in tracked if t.startswith(d + "/")):
+            if (ROOT / p).is_symlink() or not (ROOT / p).is_file():
+                continue
+            (out / p).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / p, out / p)
     for f in PUBLISH_FILES:
         (out / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / f, out / f)
@@ -524,7 +537,7 @@ def copy_public(out: Path) -> None:
 LINK = re.compile(r"""(?P<attr>\b(?:href|src))=(?P<q>["'])(?P<url>[^"']*)(?P=q)""")
 
 
-def rewrite_outbound(out: Path, commit: str | None) -> int:
+def rewrite_outbound(out: Path, commit: str | None, tracked: set[str] | None = None) -> int:
     """In the copied evidence pages, point links to repository files that are not published at GitHub instead."""
     changed = 0
     for page in (out / "evidence").rglob("*.html"):
@@ -543,7 +556,7 @@ def rewrite_outbound(out: Path, commit: str | None) -> int:
                 repo_path = target.relative_to(out.resolve()).as_posix()
             except ValueError:
                 return m.group(0)
-            if (ROOT / repo_path).exists():
+            if (repo_path in tracked) if tracked is not None else (ROOT / repo_path).exists():
                 changed += 1
                 new = blob_url(repo_path, commit) + (f"#{frag}" if frag else "")
                 return f'{m.group("attr")}={m.group("q")}{new}{m.group("q")}'
@@ -605,7 +618,8 @@ def build(out: Path) -> dict:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    copy_public(out)
+    tracked = tracked_files()
+    copy_public(out, tracked)
     data = build_data(info)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=False)
     (out / "assets/data.js").write_text("window.RR_DATA = " + payload.replace("</", "<\\/") + ";\n")
@@ -614,9 +628,10 @@ def build(out: Path) -> dict:
     page = page.replace("{{BUILD_COMMIT}}", info["short"] or "unknown").replace(
         "{{BUILD_TREE_URL}}", info["tree_url"])
     (out / "index.html").write_text(page)
-    rewritten = rewrite_outbound(out, info["commit"])
+    rewritten = rewrite_outbound(out, info["commit"], tracked)
     listings = write_listings(out, info["commit"])
-    return {"out": str(out), "commit": info["commit"], "rewritten_links": rewritten, "listings": listings}
+    return {"out": str(out), "commit": info["commit"], "rewritten_links": rewritten, "listings": listings,
+            "tracked_only": tracked is not None}
 
 
 # --------------------------------------------------------------------------------------------------------- checks
@@ -696,7 +711,8 @@ def main(argv=None) -> int:
     files = sum(1 for p in out.rglob("*") if p.is_file())
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     print(f"built {files} files ({size / 1e6:.1f} MB) into {out} from commit {summary['commit']}; "
-          f"{summary['listings']} folder pages; {summary['rewritten_links']} links pointed at GitHub")
+          f"{summary['listings']} folder pages; {summary['rewritten_links']} links pointed at GitHub; "
+          f"{'Git-tracked files only' if summary['tracked_only'] else 'not a Git checkout: copied the working tree'}")
     if args.check:
         problems = check(out)
         for p in problems:

@@ -2,6 +2,7 @@
 figure it shows can be traced to the source files."""
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -43,6 +44,20 @@ def test_artifact_holds_only_public_files(site):
         assert not {"private", "runs", ".git", ".venv", "__pycache__"} & set(rel.parts), rel
         assert not p.name.endswith(".env") and p.name != ".env", rel
         assert all(not part.startswith(".") or part == ".rr-out" for part in rel.parts), rel
+
+
+def test_only_committed_files_are_published(site):
+    _, out, _ = site
+    if not (ROOT / ".git").exists():
+        pytest.skip("not a Git checkout")
+    tracked = set(subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, text=True,
+                                 check=True).stdout.split("\0"))
+    generated = {"index.html", "assets/data.js", "assets/data.json"}
+    for p in out.rglob("*"):
+        rel = p.relative_to(out).as_posix()
+        if p.is_file() and rel not in generated and not rel.endswith("/index.html"):
+            source = rel if not rel.startswith("assets/") else f"site/{rel}"
+            assert source in tracked, rel
 
 
 def test_pages_use_relative_links_only(site):
