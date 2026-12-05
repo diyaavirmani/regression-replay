@@ -1,197 +1,315 @@
-Workflow: Maintainers manually check whether a regression test in a bug-fix pull request would actually have caught the original bug.
-Input: A bug report or review comment, a repository profile and two commit SHAs (before and after the fix).
-Action: An agent discovers existing tests from the diff, ranks them with a Superlinked SIE reranker (compared against changed-first and BM25 on the same pool), waits for human approval, runs the identical test on both commits in disposable network-isolated containers, and retries one alternative when the first test cannot tell them apart.
-Proof: Execution evidence verified all 4 real fixes tried (Kestra plugin-mongodb and Humanize, including a frozen holdout); on 4 control attempts covering 3 distinct tests it gave 0 false verifications, where a plain red-to-green check gave 2; every report lists what it does not prove.
+Workflow: Maintainers replay bug reports by hand to decide which issues a merged pull request fixes.<br>
+Input: A merged PR or a bug report with two commits, plus a local clone and a repository profile.<br>
+Action: A Superlinked SIE reranker helps select reports and tests. You approve the plan. The agent runs the checks in isolated containers and writes up the evidence.<br>
+Proof: The test replay verified all 4 real fixes tried. When run on 4 control attempts covering 3 distinct tests, it gave 0 false verifications while a plain red-to-green check gave 2.
 
 # Regression Replay
 
-**Superlinked × Geek Room Infer-a-Thon 2026 · Track 2, Agentic Engineering**
+**The fix merged. Which issues can you close?**
 
-A green check on a bug-fix pull request does not tell a reviewer whether the regression test would have caught the
-original bug. Regression Replay answers that question with execution evidence. It finds an existing test, runs the
-*identical* test on the commit before the fix and the commit with it, and reports **VERIFIED** only when the baseline
-fails *for the reported reason* and the candidate passes. Any other outcome is labelled exactly:
+Give Regression Replay a merged pull request. It finds related GitHub issues, replays the examples it can run
+on the versions people used, and drafts a reply for each issue. You decide what to post or close.
 
-| Verdict | Meaning |
+Two Click users left a command-line option out. In version 8.2.2, both got the text `'False'`.
+One had set `default=False` explicitly. That one setting changed what happened after [PR #3030](https://github.com/pallets/click/pull/3030).
+
+| Report | Before the fix | After the fix | What the maintainer gets |
+| --- | --- | --- | --- |
+| [#3050](https://github.com/pallets/click/issues/3050) · no explicit default | `'False'` | `None` | [Evidence supporting closure](evidence/v2/click-3030/after_merge/drafts/issue-3050.md) for this scenario |
+| [#3054](https://github.com/pallets/click/issues/3054) · `default=False` | `'False'` | `'False'` | [A question for the maintainer](evidence/v2/click-3030/after_merge/drafts/issue-3054.md) about the intended behaviour |
+
+Regression Replay found a third case through Superlinked SIE. In [#3085](https://github.com/pallets/click/issues/3085),
+a user **supplied** `--name` but left out its value. Before the merge, Click returned `'Flag'`. After the merge,
+it exited with an error. The agent [flagged the change for review](evidence/v2/click-3030/after_merge/drafts/issue-3085.md).
+
+All three reports were filed after the merge. Use `--perspective at_merge` to limit the investigation to what maintainers knew at the time.
+
+## Links
+
+| What | Where to start |
 | --- | --- |
-| **VERIFIED** | the baseline failed with the claimed symptom, and the candidate passed the identical test |
-| **NOT_DEMONSTRATED** | the test passed on both commits, so it cannot detect the bug (the agent may try one alternative) |
-| **STILL_FAILING** | both commits fail with the claimed symptom |
-| **POSSIBLE_REGRESSION** | the baseline passed, and the candidate fails with the claimed symptom |
-| **UNVERIFIED** | invalid, inconsistent or non-matching evidence, so no claim is supported |
-| **BLOCKED** | the policy refused the action before anything was launched |
+| Read the evidence on GitHub | [Click #3030](evidence/v2/click-3030/after_merge/report.md) · [Humanize #479](evidence/v2/humanize-479/after_merge/report.md) · [Kestra #231](evidence/kestra-231-blind-sie-20261204T111441Z-096b44/report.md) |
+| See the dashboards | [Screenshots from real runs](#real-runs) · [Open the interactive reports locally](#quick-start) |
+| Try it without an API key | [Rebuild the Click investigation](#rebuild-the-click-plan) · [Run the safety demo](#safety) |
+| Inspect the models | [Superlinked SIE Integration](#superlinked-sie-integration) · [Request ledger](evidence/v2/sie-budget.ledger.jsonl) · [Recorded responses](evidence/v2/click-3030/sie) |
+| Check the numbers | [Results](#results) · [With and without SIE](benchmarks/v2/results.json) · [Verifier comparison](benchmarks/results/verifier_comparison.md) |
+| Explore the code | [Architecture](#architecture) · [Issue investigations](docs/v2.md) · [Test replay guide](docs/demo.md) |
 
 ## Superlinked SIE Integration
 
-Superlinked SIE does the language work in both versions; every decision that follows from it is deterministic and
-recorded. All SIE calls go through one layer (`src/regression_replay/investigate/sie.py` for V2,
-`src/regression_replay/ranking.py` for V1). Each call becomes a row in the SIE activity trace shown in every V2
-report: capability, model, stage, items in and out, tokens and credits as SIE reports them, latency, request ID,
-mode (live, recorded, plan, off) and what the result changed.
+SIE helps the agent find reports and choose what to test. The agent checks the actual output of the code before it recommends closing anything.
 
-| Model | Capability | Workflow stage | Input | Output | Engineering decision | Implementation link |
-| --- | --- | --- | --- | --- | --- | --- |
-| `Qwen/Qwen3-Reranker-4B` | Rerank (`POST /v1/score`) | V1 test ranking; V2 `discovery.rerank` and `execution.test_matching` | the claim and candidate tests (V1); the PR and shortlisted issues, or a data record and the PR's tests (V2) | one relevance score per item, mapped back by `item_id` | V1 ranks the frozen pool against changed-first and BM25. V2 marks an issue "semantically similar" at 0.50 or more (the cookbook default, not tuned); below that, or on any SIE failure, BM25 is used and labelled | [`ranking.py`](src/regression_replay/ranking.py), [`discovery.py`](src/regression_replay/investigate/discovery.py) |
-| `Qwen/Qwen3-Embedding-4B` | Dense embedding (`POST /v1/encode`) | V2 `discovery.recall` | the PR (as a query) and every candidate issue from search and the time window | one vector per text | Cosine similarity picks a 15-issue shortlist for the reranker, so reports that share no keywords with the code still reach it | [`discovery.py`](src/regression_replay/investigate/discovery.py) |
-| `fastino/gliner2-large-v1` | Structured extraction (`POST /v1/extract`, `output_schema`) | V2 `extraction.fields` | the first 1,600 characters of each investigated report | component, observed, expected, trigger, versions | A value is kept only if it appears verbatim in the report; kept values fill empty fields as `inferred`. HTTP 500 on an empty result (a documented quirk) falls back to the deterministic extractor | [`workflow.py`](src/regression_replay/investigate/workflow.py) |
-| `fastino/GLiNER2.5-Decide` | Classification (`POST /v1/extract`, choice question) | V2 `classification.stance` | maintainer comments, with quoted text removed | a probability for disputes, fixed, confirms bug, asks for information, other | It can only add caution: "disputes" at 0.5 or more adds a clarification question. It never supports closing an issue | [`workflow.py`](src/regression_replay/investigate/workflow.py) |
-
-Considered and not used: `Qwen/Qwen3Guard-Gen-4B` for screening untrusted text. No model output is executed or
-acted on as an instruction (untrusted text is only parsed), so a guard model would not change any decision.
-
-**Status.** All four models are implemented and were measured with live calls (88 requests, listed in the ledger).
-None is waiting for live evaluation and none is experimental. To reproduce without spending credits, the command
-in the V2 section replays the sanitized recordings in `evidence/v2/<case>/sie/` (only SIE's `x-*` timing and
-credit headers are kept). For Click it rebuilds the approved plan with the same scope digest. `python
-benchmarks/v2/evaluate.py` reruns the with-SIE and without-SIE comparison. A live run needs `SIE_API_KEY` in the
-environment, `--sie live` and a budget approved with `rr sie-approve --budget <file>`. Without SIE (`--sie off`, or
-any SIE failure) discovery falls back to BM25 and extraction to the deterministic rules, and each fallback is
-labelled.
-
-**How SIE changed V2 decisions** (measured; the with-SIE and without-SIE reruns replay the recorded live responses,
-see [`benchmarks/v2/results.json`](benchmarks/v2/results.json)):
-
-- **It widened discovery on Click #3030.** Dense recall plus rerank added four reports opened after the merge that
-  the PR does not link: #3085 (0.99), #3084 (0.96), #3069 (0.94) and #3071 (0.88). None of them is reachable
-  without SIE. #3085 mattered: running it showed that #3030 itself changed the behaviour that issue reports (see
-  the V2 results below).
-- **It narrowed discovery on Humanize #479.** SIE kept #524 (1.00) and left out the labelled distractor #423, which
-  BM25 includes. It also left out target #534, which BM25 finds. With SIE, 1 of 2 targets and no distractor;
-  without SIE, 2 of 2 targets plus the distractor.
-- **It missed things too.** The reranker scored the linked Click target #3024 at 0.23; it is investigated only
-  because the PR links it. On Kestra, SIE test matching chose the wrong PR test for both labelled records (0 of 2),
-  where BM25 chose the right one (2 of 2). Test matching stays advisory.
-- **Extraction and stance changed no decision.** GLiNER2 extraction filled no field in any current investigation.
-  Grounded values only repeated what the deterministic extractor already had. 4 of 21 live calls returned errors
-  and fell back to the deterministic extractor; the two whose records survive are HTTP 500, the documented quirk. GLiNER2.5-Decide made 47 live classifications. In the current
-  investigations none scored "disputes" at 0.5 or more, so it added no question. One recording from the first live
-  Click run scores 0.65. That run's investigation record was replaced when the selection rule changed (see the
-  disclosures below), so which comment it refers to is not in the current evidence.
-- **Spend.** 88 live requests under an approved budget of 150 requests and 2,000 estimated credits, all in the
-  ledger [`evidence/v2/sie-budget.ledger.jsonl`](evidence/v2/sie-budget.ledger.jsonl). SIE reported 880 credits
-  across the 84 recorded responses (about $0.009 at $0.00001 per credit); the pre-call estimate was 916. Every
-  rerun since then replays recordings and sends nothing.
-
-## V2: can we close this issue?
-
-V2 starts from a merged pull request URL. It reads the PR and its related issues (read-only), finds related reports
-(explicit links, bounded search and SIE ranking), extracts each report's scenario with provenance, runs typed
-test-only experiments on exact commits after human approval, and recommends an action per issue with a draft reply
-that is never posted. Details: [docs/v2.md](docs/v2.md).
-
-```
-rr investigate https://github.com/pallets/click/pull/3030 --repo ../workspaces/click \
-   --profile profiles/pallets-click/profile.toml --out /tmp/rr-click-3030 \
-   --versions 8.2.1,8.2.2,8.3.0,8.3.1 --sie recorded --sie-store evidence/v2/click-3030/sie \
-   --snapshots evidence/v2/click-3030/github --offline
-```
-
-### V2 results (development cases, not holdouts; kept separate from the V1 numbers below)
-
-The labels in [`benchmarks/v2/labels.json`](benchmarks/v2/labels.json) were frozen (commit 1913425) before any
-live SIE call or execution. The same three cases were also used to develop the extraction and selection rules,
-so these are development scores. Dashboards: [Click](evidence/v2/click-3030/after_merge/report.html) ·
-[Humanize](evidence/v2/humanize-479/after_merge/report.html) ·
-[Kestra](evidence/v2/kestra-231/after_merge/report.html) (screenshots:
-[Click](docs/img/v2-click-3030.png), [Humanize](docs/img/v2-humanize-479.png), [Kestra](docs/img/v2-kestra-231.png)).
-
-| Case | Execution (approved plan, network none, 2 repeats) | Labelled issue actions matched | Notes |
-| --- | --- | --- | --- |
-| Click #3030 | 20 runs: 10 exact commits × 2 | 4 of 4 | closure supported for #3024, #3025, #3050; #3054 needs clarification |
-| Humanize #479 | 10 runs: 5 exact commits × 2 | 1 of 2 | #524 needs clarification; #534 was not investigated because SIE left it out; the PR's 3 scenarios are RESOLVED_FOR_SCENARIO and its 4 controls PRESERVED |
-| Kestra plugin-mongodb #231 | not executed by V2 (Java; V1 runs its tests) | none labelled | #216 found; V1 verdicts shown as historical and unchanged: blind-sie UNVERIFIED, blind-bm25 UNVERIFIED, blind-changed_first VERIFIED |
-
-| Discovery (after merge) | with SIE | without SIE |
+| Model on Superlinked SIE | What it does | Where it runs |
 | --- | --- | --- |
-| Click #3030 | 4 of 4 targets, plus 4 unlinked post-merge reports | 4 of 4 targets |
-| Humanize #479 | 1 of 2 targets (#534 left out), distractor left out | 2 of 2 targets, distractor #423 included |
-| Kestra #231 | 1 of 1 | 1 of 1 |
+| `Qwen/Qwen3-Embedding-4B` | Compares the PR with candidate issues and shortlists up to 15 by meaning. | [Issue discovery](src/regression_replay/investigate/discovery.py) · `/v1/encode` |
+| `Qwen/Qwen3-Reranker-4B` | Ranks related issues and existing regression tests against the reported problem. | [Issue ranking](src/regression_replay/investigate/discovery.py) · [Test ranking](src/regression_replay/ranking.py) · `/v1/score` |
+| `fastino/gliner2-large-v1` | Suggests the trigger, component, symptoms, expected result and versions. The agent keeps only text it can trace to the report. | [Field extraction](src/regression_replay/investigate/workflow.py) · `/v1/extract` |
+| `fastino/GLiNER2.5-Decide` | Checks whether a maintainer disputes the expected result. A dispute can add a question. | [Comment classification](src/regression_replay/investigate/workflow.py) · `/v1/extract` |
 
-From the at-merge perspective only issues that already existed can be found: Click 2 of 2 (#3050 and #3054 were
-opened later), Humanize 0 of 0 (both targets were opened later), Kestra 1 of 1. The leakage check found nothing
-after the cutoff in any of the 6 at-merge runs. Rerunning with recordings reproduces the live selection and
-experiments for all three cases. On Kestra one call has no recording: it is the GLiNER2 call that returned HTTP
-500 live, and errors are not recorded. No run showed disagreeing repeats. Intermittent handling is exercised
-only by synthetic unit tests (kestra-io/kestra#20852 was not reproduced).
+**Where SIE helped.** On Click, both searches found all four labelled issues. SIE also surfaced four unlinked
+reports that the keyword search missed, including #3085. The first experiment left out the option entirely and
+missed the symptom. A second check passed `--name` without a value and caught the change at the merge.
 
-**Findings worth a maintainer's attention:**
-
-- **Click #3085** (not labelled; found only with SIE). The scenario I extracted from the report (option omitted)
-  behaved the same on every version, so it is NOT_REPRODUCED: the extractor chose the wrong invocation. Its
-  control (`--name` passed without a value) returned `'Flag'` on 8.2.1, 8.2.2 and the PR's parent commit. On
-  #3030's merge commit, 8.3.0 and 8.3.1 it exited 2 with `Error: Option '--name' requires an argument.`, which is
-  what #3085 reports. The dashboard raises "Review a behaviour change introduced by the PR".
-- **Click #3054** needs clarification. It returns `None` on 7.1.2, 8.0.1 and 8.2.1, and `'False'` (a string) from
-  8.2.2 on, including the fix, and a maintainer disputes what the expected behaviour should be. In the contrast
-  with #3050, changing only `default=False` changes the result on every tested version that has the fix.
-- **Humanize #524** needs clarification. An `inf` input raises `OverflowError: cannot convert float infinity to
-  integer` on every tested version, including 4.17.0, so #479 does not change it. The `nan` controls are
-  preserved.
-- **Backport.** Click 8.2.2 reproduces all 4 resolved scenarios and does not contain the fix; 8.3.0 and 8.3.1 are
-  verified. Humanize 4.15.0 and 4.16.0 reproduce the PR's 3 scenarios; 4.17.0 is verified. No support policy was
-  supplied, so support status is "unknown" and backporting is a human decision. Draft replies are local files and
-  are never posted.
-
-**Disclosures.**
-- **Selection rule revised.** The first live Click run's selection let SIE-similar post-merge reports crowd out
-  #3024 and #3025. I changed selection to alternate between post-merge and linked issues and investigated again.
-- **Humanize run 1 superseded.** Run 1 is kept unchanged in
-  [`after_merge-run1`](evidence/v2/humanize-479/after_merge-run1/report.html). Its #524 observations were invalid
-  because the renderer stamped the wrong spec digest. The bug was fixed and the corrected plan was approved again
-  and re-run.
-- **Outcome rules added after seeing the Click run.** Three generic, unit-tested rules: a control that changes
-  between the PR's parent and its merge commit is named, a closure needs preserved controls, and NOT_REPRODUCED
-  or NEEDS_CLARIFICATION scenarios are left out of backport tallies. None of them changed a labelled action.
+**Where it missed.** On Humanize, SIE filtered out an unrelated report but also missed [#534](https://github.com/python-humanize/humanize/issues/534).
+On the five original test-ranking queries, SIE and BM25 picked the same first test every time.
+[See the full comparison](#results).
 
 ## How it works
 
-```
-claim + profile + 2 SHAs → discover tests → rank (changed_first | bm25 | sie) → plan
-      → human approval (bound to a scope digest) → replay baseline & candidate in fresh containers
-      → JUnit XML → deterministic verdict → one alternative after pass/pass → report + audit trail
+1. **Read the PR.** Collect the diff, linked issues, comments and release tags. Choose what was known at merge time or include reports that arrived later.
+2. **Find related reports.** Follow direct links and use SIE to find similar descriptions. Keep the source of each claim so a reviewer can check it.
+3. **Turn each report into a check.** Extract the input, expected result and affected versions. Add a control that changes one detail, such as whether a flag has a default.
+4. **Review the plan.** A person approves the exact commits, tests, container image and limits. Changing the plan requires fresh approval.
+5. **Replay and compare.** Run each version in a fresh container. Check the result, the code that actually ran and whether repeated runs agree.
+6. **Give the maintainer a next step.** Show which scenarios the fix covers, which still need checking and which need a clearer definition. Save the report and draft replies locally.
+
+## Architecture
+
+The command-line tool has two entry points. A maintainer can investigate a whole PR or check one existing regression test.
+
+```mermaid
+flowchart TD
+    PR["Merged pull request"] --> Issues["Find related issues with SIE"]
+    Claim["Bug report and two commits"] --> Tests["Rank existing tests"]
+    Issues --> Cases["Build scenarios and controls"]
+    Cases --> Plan{"Approve the exact plan?"}
+    Tests --> Plan
+    Plan -->|No| Stop["Stop and log the decision"]
+    Plan -->|Yes| Run["Replay in isolated containers"]
+    Run --> Verify["Check observed results"]
+    Verify -->|Investigation| Advice["Issue recommendations and drafts"]
+    Verify -->|Test replay| Verdict["Test verdict and failure evidence"]
+    classDef model fill:#deebff,stroke:#5676aa,color:#173b73
+    classDef check fill:#d6f3e7,stroke:#338162,color:#144f3b
+    classDef human fill:#fff1cc,stroke:#b77b18,color:#704400
+    class Issues,Tests model
+    class Advice,Verdict check
+    class Plan human
 ```
 
-- **Discovery** reads the diff and the test sources. Java uses a brace-matching scanner for JUnit 5. Python uses
-  `ast` plus a sandboxed `pytest --collect-only` for exact parameter IDs.
-- **Ranking**: all three strategies get the same query and the same candidate text, over the same frozen pool. A
-  failed SIE call is recorded, and the agent never falls back to another strategy silently.
-- **Replay**: snapshots come from `git archive` and are copied in with no bind mounts. Containers run with
-  `--network none`, or, when a test needs MongoDB, a per-run Docker `--internal` network that only the test
-  container and its MongoDB service container join (no route to the host network or the internet; both are
-  removed after the run). Test containers get `--cap-drop ALL`, no Docker socket, CPU,
-  memory and PID limits and a host-side timeout. Dependencies are prepared once in a separate networked step and then
-  used offline.
-- **Verification** is a fixed decision table over parsed JUnit XML. It checks for stale or missing XML, the wrong
-  test, skips and exit-code mismatches. For Python it also checks that the imported module's hash equals the Git blob
-  of that revision. A language model never decides a verdict.
+| Part | Code | Responsibility |
+| --- | --- | --- |
+| GitHub reader | [GitHub client](src/regression_replay/investigate/github.py) · [Discovery](src/regression_replay/investigate/discovery.py) | Read approved GitHub paths and save snapshots for offline replay. |
+| Model calls | [SIE client and budget](src/regression_replay/investigate/sie.py) · [Ranking](src/regression_replay/ranking.py) | Record model, latency, usage and how each result affected the plan. |
+| Experiment builder | [Extraction](src/regression_replay/investigate/extract.py) · [Templates](src/regression_replay/investigate/templates.py) | Turn supported inputs into tests. Record why other cases could not run. |
+| Approval and execution | [Policy](src/regression_replay/policy.py) · [Sandbox](src/regression_replay/sandbox.py) · [Runner](src/regression_replay/investigate/execute.py) | Bind approval to the plan, isolate the run and validate its output. |
+| Decisions | [Investigation outcomes](src/regression_replay/investigate/outcomes.py) · [Test verifier](src/regression_replay/verify.py) | Apply fixed rules to the observed behaviour and flag conflicting evidence. |
 
-Details: [architecture](docs/architecture.md) · [verification](docs/verification.md) ·
-[SIE integration](docs/sie-integration.md) · [evaluation](docs/evaluation.md) · [demo](docs/demo.md) ·
-[limitations](docs/limitations.md)
+## Real runs
+
+These screenshots come from the saved reports. Select an image to open it at full size.
+
+### Click and Humanize · Which reports did the fix cover?
+
+| [Click #3030](evidence/v2/click-3030/after_merge/report.md) | [Humanize #479](evidence/v2/humanize-479/after_merge/report.md) |
+| --- | --- |
+| [![Click report with separate recommendations for each issue](docs/img/v2-click-3030.png)](docs/img/v2-click-3030.png) | [![Humanize report comparing dates, time intervals and infinity](docs/img/v2-humanize-479.png)](docs/img/v2-humanize-479.png) |
+| **20 runs on 10 commits.** The agent found 21 related issues, investigated 9 and planned 17 experiments. | **10 runs on 5 commits.** The three PR scenarios were resolved. An infinite input in [#524](evidence/v2/humanize-479/after_merge/drafts/issue-524.md) still raised `OverflowError` on every version tested. |
+
+### Kestra MongoDB · Would the test have caught the original bug?
+
+In [#231](https://github.com/kestra-io/plugin-mongodb/pull/231), two tests each failed twice before the fix and passed twice afterwards.
+Only one caught the bug under review. The claim concerned a `null` **inside** a JSON wrapper. The test SIE picked failed
+on a `null` **next to** it. The [test picked in diff order](evidence/kestra-231-blind-changed_first-20261204T101742Z-21b075/report.md) caught the right failure.
+
+```mermaid
+flowchart LR
+    Pool["123 tests"] --> A["SIE and BM25"]
+    Pool --> B["Diff order"]
+    A --> C["Null beside wrapper"]
+    B --> D["Null inside wrapper"]
+    C --> E["UNVERIFIED"]
+    D --> F["VERIFIED"]
+    style E fill:#fff1cc,stroke:#b77b18,color:#704400
+    style F fill:#d6f3e7,stroke:#338162,color:#144f3b
+```
+
+| [#231 · Wrong failure](evidence/kestra-231-blind-sie-20261204T111441Z-096b44/report.md) | [#208 · Matching failure](evidence/kestra-208-blind-sie-20261204T111447Z-483061/report.md) |
+| --- | --- |
+| [![The failing assertion checks a different null condition](docs/img/report-231-sie.png)](docs/img/report-231-sie.png) | [![The selected test reproduces the reported JSON size warning](docs/img/report-208-sie.png)](docs/img/report-208-sie.png) |
+| SIE ranked 123 tests. The first choice exercised a neighbouring bug in the same issue. | SIE ranked 94 tests. The first choice used 7,000 documents and verified the missing size warning. |
+
+The original test replay engine (V1) ran these Java tests. The issue investigation engine (V2) [links the earlier Kestra evidence](docs/img/v2-kestra-231.png) and marks its own unsupported scenarios `NOT_EXECUTED`.
+
+## Quick start
+
+### Open the reports
+
+With Git and Python 3.11 or later, you can browse all the saved runs without Docker or an API key.
+
+```bash
+git clone https://github.com/diyaavirmani/regression-replay.git
+cd regression-replay
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the evidence overview](http://localhost:8000/evidence/) or jump to the [Click dashboard](http://localhost:8000/evidence/v2/click-3030/after_merge/report.html).
+Serve from the repository root so the links to screenshots, reports and logs work. Press `Ctrl+C` to stop the server.
+
+### Rebuild the Click plan
+
+Run these commands from the repository root in a macOS or Linux shell. The install and clone need internet access.
+The investigation uses saved GitHub snapshots and recorded SIE responses.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+git clone https://github.com/pallets/click.git ../workspaces/click
+
+rr investigate https://github.com/pallets/click/pull/3030 \
+  --repo ../workspaces/click --profile profiles/pallets-click/profile.toml \
+  --out runs/click-3030 --versions 8.2.1,8.2.2,8.3.0,8.3.1 \
+  --sie recorded --sie-store evidence/v2/click-3030/sie \
+  --snapshots evidence/v2/click-3030/github --offline
+```
+
+Look for **21 related issues, 9 investigated, 17 experiments and 0 live requests**.
+The command stops at the approval step. Compare `runs/click-3030/plan.json` with the [original plan](evidence/v2/click-3030/after_merge/plan.json)
+or read the [completed run](evidence/v2/click-3030/after_merge/report.md).
+
+<details>
+<summary>Run the experiments yourself with Docker</summary>
+
+Review `runs/click-3030/plan.json` and `runs/click-3030/test_rr_scenarios.py` first.
+Dependency preparation uses the network. The approved experiments run offline. The terminal asks you to confirm the plan.
+
+```bash
+P=profiles/pallets-click/profile.toml
+rr doctor
+rr prepare --repo ../workspaces/click --profile "$P" --revision 00fadb8904387158ce6e9aa1573be770446895c1
+rr investigation-approve runs/click-3030 --by "Your Name" --channel terminal
+rr investigation-run runs/click-3030 --repo ../workspaces/click --profile "$P"
+```
+
+Open `runs/click-3030/report.html` to inspect your results. See the [investigation guide](docs/v2.md) for supported cases and outcomes.
+
+</details>
+
+<details>
+<summary>Use live Superlinked SIE or compare against keyword search</summary>
+
+| Mode | Behaviour |
+| --- | --- |
+| `--sie recorded` | Reuse saved responses and flag missing recordings. |
+| `--sie off` | Use BM25 keyword ranking and rule-based extraction. |
+| `--sie plan` | Estimate requests and cost without sending them. |
+| `--sie live` | Send approved requests and label any reused responses. New requests can spend credits. |
+
+For a live investigation, keep `SIE_API_KEY` in your environment. Review the [example budget](evidence/v2/sie-budget.json)
+and create your own copy under `runs/` with your chosen limits. Approve it with
+`rr sie-approve --budget runs/budget.json --by "Your Name" --channel terminal`.
+In the example above, choose a fresh output directory and replace `--sie recorded --sie-store evidence/v2/click-3030/sie`
+with `--sie live --sie-budget runs/budget.json`. The `--offline` flag controls GitHub snapshots only.
+A fresh output directory keeps new SIE recordings separate from the published evidence.
+
+The [SIE client](src/regression_replay/investigate/sie.py) logs each call and any fallback. V2 can fall back to BM25 and rule-based extraction.
+In V1, a failed primary SIE ranking stops the run with `UNVERIFIED`. [V1 request format and costs](docs/sie-integration.md)
+
+</details>
+
+<details>
+<summary>Replay one existing test with Humanize #479</summary>
+
+With Docker running, prepare the dependencies and plan the replay. Leave `SIE_API_KEY` unset for this example.
+It uses the same BM25 strategy as the frozen holdout.
+
+```bash
+git clone https://github.com/python-humanize/humanize.git ../workspaces/humanize
+P=profiles/python-humanize/profile.toml
+BASE=d16e6352c9785c5ab86de0133222bd22e89b0db2
+FIX=318888db38ac12e5aaf3144546a11b8ebe60555d
+rr prepare --repo ../workspaces/humanize --profile "$P" --revision "$FIX"
+rr plan --repo ../workspaces/humanize --profile "$P" \
+  --claim examples/cases/humanize-479.claim.toml \
+  --baseline "$BASE" --candidate "$FIX" --strategy bm25
+```
+
+Review the test, diff and limits. Use the run directory printed by `rr plan` in place of `runs/RUN_ID`.
+
+```bash
+rr approve runs/RUN_ID --by "Your Name"
+rr run runs/RUN_ID --repo ../workspaces/humanize --profile "$P" --report
+```
+
+The [frozen replay](evidence/humanize-479-holdout-bm25-20261204T104059Z-869338/report.md) and
+[later SIE replay](evidence/humanize-479-postfreeze-sie-20261204T111453Z-2b17f1/report.md) are separate runs.
+
+</details>
+
+## Safety
+
+GitHub access is read-only. The agent keeps drafts on disk and blocks pushes, production edits, arbitrary shell commands and access to the host Docker socket.
+Every approval is tied to the exact plan. The [audit log](evidence/v2/click-3030/after_merge/audit.jsonl) records decisions.
+
+```bash
+rr demo-blocked --runs-dir runs/demo
+```
+
+The [recorded demo](evidence/blocked-push-20261204T104424Z-1e1696/blocked.json) denied all four requests and launched zero workers,
+even with approval for the attempted push. [View the safety report](docs/img/report-blocked.png)
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+The product tests run offline without Docker or SIE credentials. They also check the model list, benchmark numbers and report links.
 
 ## Results
 
-The cases are real upstream fixes, replayed at their real commits:
-[Kestra plugin-mongodb #231](https://github.com/kestra-io/plugin-mongodb/pull/231),
-[#208](https://github.com/kestra-io/plugin-mongodb/pull/208#issuecomment-6521679225),
-[Humanize #354](https://github.com/python-humanize/humanize/pull/354) (development case) and
-[Humanize #479](https://github.com/python-humanize/humanize/pull/479) (holdout). Every row below is backed by the
-exported run in [`evidence/`](evidence), with its JUnit XML, logs, plan, approvals and audit trail.
+### Issue investigations · V2
 
-**Start with the evidence overview**, [`evidence/index.html`](evidence/index.html). It shows the featured cases, the
-guided retry, both comparisons, the blocked action, the limitations and every run, with links to each report and its
-raw records. It is a static page with no external resources. GitHub shows HTML as source, so open it from a clone:
-`open evidence/index.html` on macOS, `xdg-open evidence/index.html` on Linux, or serve the repository root with
-`python -m http.server 8000` and visit `http://localhost:8000/evidence/`. Serve the root, not `evidence/`: the
-overview links to `../docs` and the V2 dashboards, which a server rooted at `evidence/` cannot reach.
+The evaluation compares the saved reports with [labels](benchmarks/v2/labels.json) written before live scoring.
+These are **development cases**. The same discussions informed the selection and extraction rules.
 
-[![Evidence overview: results at a glance, featured cases and verdicts](docs/img/index.png)](evidence/index.html)
+| Project | Labelled reports found with SIE | Without SIE | Recommendations matching the labels |
+| --- | --- | --- | --- |
+| [Click #3030](https://github.com/pallets/click/pull/3030) | 4 of 4 | 4 of 4 | 4 of 4 |
+| [Humanize #479](https://github.com/python-humanize/humanize/pull/479) | 1 of 2 | 2 of 2 | 1 of 2 |
+| [Kestra MongoDB #231](https://github.com/kestra-io/plugin-mongodb/pull/231) | 1 of 1 | 1 of 1 | No labelled actions. V2 did not execute Java tests. |
 
-Each run's `report.html` is self-contained too. Report screenshots:
-[#231 chosen by SIE, refused](docs/img/report-231-sie.png), [#208 chosen by SIE](docs/img/report-208-sie.png),
-[#208 with its guided retry](docs/img/report-208.png), [#479 holdout](docs/img/report-479.png),
-[#231 BM25 UNVERIFIED](docs/img/report-231-bm25.png), [blocked actions](docs/img/report-blocked.png),
-[dark mode](docs/img/report-479-dark.png) and [phone width](docs/img/report-479-mobile.png).
+The [V2 ledger](evidence/v2/sie-budget.ledger.jsonl) lists **88 live requests**. The 84 recorded responses reported **880 credits** in total. Three recordings had no credit figure.
+The [offline comparison](benchmarks/v2/results.json) reuses the responses and sends no new requests.
+
+<details>
+<summary>What changed during development and how to reproduce the comparison</summary>
+
+- **Timing matters.** The table uses reports available after the merge. At merge time, only two Click targets, no Humanize targets and one Kestra target existed. The six cutoff checks found no later evidence.
+- **Click discovery.** The initial selection crowded out linked issues. Selection now alternates linked issues and later reports. SIE scored linked target #3024 at 0.23, below the 0.50 similarity threshold. The direct link kept it in consideration.
+- **Click outcomes.** After the first run, three rules were added. Flag a change in a control at merge time, require preserved controls for closure, and exclude unreproduced or disputed cases from backport counts. The labelled recommendations stayed the same. The four additional SIE reports were #3085, #3084, #3069 and #3071.
+- **Humanize.** SIE omitted target #534 and excluded unrelated #423. In [the superseded run](evidence/v2/humanize-479/after_merge-run1/report.md), a test generator wrote the wrong experiment identifier for #524. The corrected plan was approved and run again.
+- **Kestra.** SIE matched 0 of 2 labelled input records to the right PR tests, compared with 2 of 2 for BM25. Matching is advisory. One failed extraction has no recording.
+- **Extraction and classification.** Four of 21 live extraction calls failed and fell back to rules. Successful calls added no new fields in the current cases. The 47 live classifications added no clarification question to the current investigations. An earlier Click recording crossed the dispute threshold, but its replaced investigation no longer identifies the comment.
+- **Backports.** Click 8.2.2 and Humanize 4.15.0 and 4.16.0 reproduced the relevant scenarios. Release support policy was unknown, so the agent left backport decisions to maintainers.
+
+To reproduce both search strategies, keep full clones with tags under `../workspaces/`. If you already cloned Click and Humanize above, only the MongoDB plugin clone remains.
+
+```bash
+git clone https://github.com/kestra-io/plugin-mongodb.git ../workspaces/plugin-mongodb
+python benchmarks/v2/evaluate.py
+```
+
+The script reads local clones, snapshots and saved outcomes. It recomputes discovery, planning and scoring without rerunning the containers.
+
+</details>
+
+### Existing regression tests · V1
+
+Each replay put the same test on both commits. A verified run had to fail for the reported reason before the fix and pass afterwards.
+
+| Check | Regression Replay | Plain fail-to-pass check |
+| --- | --- | --- |
+| False verifications on 4 control attempts | **0** | 2 |
+| False verifications on 3 distinct control tests | **0** | 1 |
+| Distinct acceptable tests verified | **4 of 4** | 4 of 4 |
+
+Both false verifications came from the **same Kestra test** selected twice, once by BM25 and once by SIE.
+This small comparison shows one specific failure mode. [Evaluation method](docs/evaluation.md) · [Run records](evidence)
+
+<details>
+<summary>All 11 attempts, ranking results, costs and timing</summary>
 
 <!-- results:start (generated by benchmarks/evaluate.py readme) -->
 
@@ -246,85 +364,31 @@ Deduplication: one distinct example per (claim query, selector, baseline SHA, ca
 
 <!-- results:end -->
 
-How to read this:
+</details>
 
-- **The sample is small.** These are counts from 4 real fixes, not benchmark rates. The verifier comparison is
-  descriptive: it shows what each rule says about the same recorded runs, not a general improvement rate.
-- **The #479 holdout was frozen.** The code was frozen at `b9e5def`, and the label was committed at `9071db6` before
-  any #479 ranking existed. That first result is final. A later run led by SIE, which chose the same test, reproduced it
-  and is labelled `post-freeze`.
-- **#354 is a development case.** BM25's number tokens were made sign-aware after it picked `-2.9999999` there. That
-  plan was superseded before approval and never ran. #354 is kept out of the main-case numbers.
-- **The #208 retry was operator-guided.** The operator chose the ordinary 1,100-row test first, to exercise the retry.
-  It passed on both commits (NOT_DEMONSTRATED). The agent then proposed the 7,000-document ObjectId/date test, which
-  verified. In blind mode all three strategies rank that test first, and the SIE-led blind run verified it on its first
-  attempt.
-- **On #231, BM25 and SIE both picked a sibling test** about a neighbouring bug from the same issue, and SIE gave it its
-  highest score. It failed before the fix and passed after it, but its failing assertion is not about the claimed `$date`
-  symptom. Regression Replay returned UNVERIFIED both times. A plain red-to-green check would have called both runs VERIFIED,
-  and those two runs are the only place the two rules disagree. These two attempts are one distinct control test run twice,
-  not two independent examples. The claim's `$date`/`$numberLong` terms, quoted from the issue, were added after an earlier
-  control run exposed this risk (see [evaluation](docs/evaluation.md)). The comparison therefore depends on a claim written
-  with the reported observable.
-- **The blind first-attempt counts have different denominators.** On #231, each strategy's choice was replayed. On
-  #208, all three strategies chose the same test, so it was replayed once, with SIE as the primary strategy.
-- **On these cases, SIE ranked no better than BM25.** It chose the same top test as BM25 on all 5 queries, which
-  cover 4 PRs ([SIE integration](docs/sie-integration.md) lists its latency and cost).
-- **The headline numbers leave out the post-freeze reproduction.** It is counted only in "verified executions in total".
+<details>
+<summary>How to read the test results</summary>
 
-## Safety
+- **Humanize [#479](https://github.com/python-humanize/humanize/pull/479)** was the frozen V1 holdout. The code was frozen at `b9e5def` and the label committed at `9071db6`. Its later SIE reproduction is counted separately. The V2 investigation uses #479 as a development case.
+- **Humanize [#354](https://github.com/python-humanize/humanize/pull/354)** was a development case. BM25's treatment of negative numbers changed after an initial ranking mistake.
+- **Kestra [#208](https://github.com/kestra-io/plugin-mongodb/pull/208)** included a [guided retry](docs/img/report-208.png). An operator picked the 1,100-row test first. It passed on both revisions. The approved alternative verified the fix. In the blind runs all three strategies picked the 7,000-document test first, so it ran once under SIE.
+- **Kestra #231** used assertion terms `$date` and `$numberLong` from the issue. Those terms were added after a control run exposed the ambiguity. The refusal depends on how precisely the claim describes the symptom.
+- **Scope.** A successful test covers only the input it exercises. Repeated runs can miss intermittent failures. The motivating [Kestra #20852](https://github.com/kestra-io/kestra/issues/20852) was not reproduced here. Intermittent handling has synthetic test coverage only.
 
-- The agent can call only the tools in an allow-list (`src/regression_replay/policy.py`). `prepare_workspace` and
-  `execute_test` need a human approval bound to the SHA-256 of the exact scope: selector, overlays with their diffs
-  and hashes, image digest, limits and services. Any change to that scope needs a new approval.
-- `push_branch`, `force_push`, `open_pull_request`, `modify_production_code`, `run_shell`, `mount_host_path` and
-  `use_host_docker_socket` are denied even with an approval. `rr demo-blocked` demonstrates this with an approval
-  bound to the exact push scope present. All four requests are denied, and zero workers launch
-  ([evidence](evidence/blocked-push-20261204T104424Z-1e1696)).
-- Overlays may only touch test roots. Production code is never edited to make a test pass.
-- Every authorisation, permitted or denied, goes to an append-only `audit.jsonl` with secret-like values scrubbed.
+[Verification rules](docs/verification.md) · [Replay architecture](docs/architecture.md) · [Known limits](docs/limitations.md) · [Evidence overview](docs/img/index.png)
 
-## Quick start
-
-Requirements: Python 3.11+, Git and Docker. Docker is needed to collect Python tests and to replay, but not for the test suite.
-
-```bash
-python -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev]"
-python -m pytest -q        # offline product tests: no Docker, network or keys
-rr doctor
-rr demo-blocked            # policy demonstration, launches nothing
-```
-
-A replay, using Humanize #479 as the example:
-
-```bash
-git clone https://github.com/python-humanize/humanize ../humanize
-P=profiles/python-humanize/profile.toml
-rr prepare --repo ../humanize --profile $P --revision 318888db38ac12e5aaf3144546a11b8ebe60555d   # networked, fills the cache
-rr plan    --repo ../humanize --profile $P --claim examples/cases/humanize-479.claim.toml \
-           --baseline d16e6352c9785c5ab86de0133222bd22e89b0db2 \
-           --candidate 318888db38ac12e5aaf3144546a11b8ebe60555d --strategy bm25
-rr approve runs/<run-id> --by "Your Name"     # shows the test, overlay diff, digest and limits
-rr run     runs/<run-id> --repo ../humanize --profile $P --report
-open runs/<run-id>/report.html
-```
-
-To use SIE, export `SIE_API_KEY` in the shell that runs `rr plan --strategy sie`, then follow
-[docs/sie-integration.md](docs/sie-integration.md). To recompute the evaluation from the committed evidence, see
-[docs/evaluation.md](docs/evaluation.md).
+</details>
 
 ## Upstream projects
 
-The replayed fixes and their tests belong to their authors:
-[kestra-io/plugin-mongodb](https://github.com/kestra-io/plugin-mongodb) (Apache License 2.0) and
-[python-humanize/humanize](https://github.com/python-humanize/humanize) (MIT). This repository contains no copy of
-their repositories. It holds commit references and claims written from the public issues and PRs. The evidence
-bundles include excerpts of their test sources (overlay diffs and the test text that was ranked), JUnit XML and logs,
-all under the upstream licenses. `profiles/kestra-plugin-mongodb/MongoDbContainer.java` is a replacement test fixture
-derived from the upstream fixture, and it keeps the same public API.
+The upstream fixes, tests and excerpts belong to their authors. See [Pallets Click](https://github.com/pallets/click) (BSD-3-Clause),
+[Python Humanize](https://github.com/python-humanize/humanize) (MIT) and
+[Kestra MongoDB](https://github.com/kestra-io/plugin-mongodb) (Apache-2.0).
+The evidence includes test excerpts, diffs, logs and JUnit XML. The [MongoDB test fixture](profiles/kestra-plugin-mongodb/MongoDbContainer.java) is adapted from upstream.
 
 ## License and permission
+
+Built for **Superlinked × Geek Room Infer-a-Thon 2026 · Track 2, Agentic Engineering**.
 
 Released under the [MIT License](LICENSE).
 
