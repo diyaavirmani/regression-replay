@@ -24,16 +24,124 @@ def _confirm(args, sd: str) -> bool:
     return False
 
 
+SIE_HELP = (
+    "how to use Superlinked SIE. "
+    "recorded (default): replay saved responses from --sie-store that match each exact request; sends nothing and "
+    "needs no API key; stops if a discovery recording is missing. "
+    "live: send requests within the --sie-budget a person approved with `rr sie-approve` and record the responses; "
+    "spends credits and needs SIE_API_KEY. "
+    "plan: estimation only; counts the SIE requests and estimated credits and sends nothing (the run itself uses the "
+    "labelled BM25 fallbacks). "
+    "off: no SIE; BM25 ranking and deterministic fallbacks, labelled as such in the output."
+)
+PUBLISHED_RECORDINGS = Path("evidence") / "v2"  # published runs keep <case>/sie and <case>/github here
+NO_SPEND_OPTIONS = ("--sie recorded --sie-store DIR (saved responses), --sie plan (estimate requests and credits) or "
+                    "--sie off (labelled BM25 baseline)")
+
+
+def _sie_store(args, out: Path) -> Path:
+    return Path(args.sie_store) if args.sie_store else out / "sie"
+
+
+def sie_mode_line(mode: str, store: Path, budget: str | None = None) -> str:
+    """The one line printed before an investigation: the SIE mode, what it does, the recording store and whether an
+    API key is needed. It never contains a key or any other environment value."""
+    if mode == "recorded":
+        return (f"SIE mode: recorded. Replays saved responses from {store} that match each exact request; sends "
+                "nothing and spends no credits; no API key needed.")
+    if mode == "live":
+        return (f"SIE mode: live. Sends requests within the approved budget {budget or '(no --sie-budget given)'}, "
+                f"records responses in {store} and spends credits. API key read from SIE_API_KEY, never printed.")
+    if mode == "plan":
+        return (f"SIE mode: plan. Counts the SIE requests and estimated credits this run would need and sends nothing "
+                f"(recordings in {store} are not read; the run uses the labelled BM25 fallbacks); no API key needed.")
+    return (f"SIE mode: off. No SIE: BM25 ranking and deterministic fallbacks, labelled in the output; sends nothing "
+            f"(recordings in {store} are not read); no API key needed.")
+
+
+def _describe_store(store: Path | None) -> str:
+    if store is None:
+        return "no recording store was configured"
+    if not store.is_dir():
+        return f"{store} (the directory does not exist)"
+    count = sum(1 for _ in store.glob("*.json"))
+    noun = "recording" if count == 1 else "recordings"
+    return f"{store} (empty)" if not count else f"{store} ({count} {noun}, none for this exact request)"
+
+
+def _example_recordings(root: Path) -> tuple[str, list[Path]]:
+    """An example --sie-store argument built from the published recordings found under ``root`` (relative to the
+    working directory), or a placeholder when there are none."""
+    stores = sorted(p for p in root.glob("*/sie") if p.is_dir()) if root.is_dir() else []
+    first = stores[0] if stores else root / "<case>" / "sie"
+    return f"--sie-store {first} --snapshots {first.parent / 'github'} --offline", stores
+
+
+def sie_stop_message(sie, store: Path | None, budget: str | None = None,
+                     published: Path = PUBLISHED_RECORDINGS) -> str | None:
+    """What to do when SIE discovery stopped the investigation because a recording is missing (recorded mode) or a
+    live request was not allowed (no key, no approval, outside the budget). Returns None for other failures, whose
+    SieRequiredError text is printed as it is."""
+    failed = [c for c in sie.calls if c.status != "ok"]
+    if not failed:
+        return None
+    stop = failed[-1]  # the call that stopped the run: discovery raises right after it
+    sent = [c for c in sie.calls if c.mode == "live" and c.status in ("ok", "error", "invalid_response")]
+    spent = ("No request was sent to SIE and no credits were spent." if not sent else
+             f"{len(sent)} live SIE request(s) were sent before the stop; the budget ledger counts them.")
+    if stop.status == "missing_recording":
+        stages = list(dict.fromkeys(c.stage for c in sie.calls if c.status == "missing_recording"))
+        example, found = _example_recordings(published)
+        listed = ["                     (published recordings: " + ", ".join(str(p) for p in found) + ")"] \
+            if len(found) > 1 else []
+        return "\n".join([
+            f"Stopped: SIE stage {stop.stage} has no recorded response for this exact request (--sie {sie.mode}).",
+            f"  Store searched: {_describe_store(store)}",
+            "  Stages without a recording: " + ", ".join(stages),
+            "  Recordings match the exact request, so a different PR, --versions, --max-issues, --perspective or GitHub "
+            "data (live GitHub instead of the matching --snapshots with --offline) produces different requests.",
+            f"  Nothing was switched to BM25 or to another mode. {spent}",
+            "  Options (rerun with a new --out):",
+            "    --sie-store DIR  point at the recordings for this exact run, for example",
+            f"                     {example}",
+            *listed,
+            "    --sie off        the labelled BM25 baseline, no SIE",
+            "    --sie plan       estimate the requests and credits without sending anything",
+            "    --sie live --sie-budget FILE  send requests within a budget approved with `rr sie-approve` "
+            "(spends credits; needs that approval and SIE_API_KEY)",
+        ])
+    if stop.status in ("not_approved", "budget_exceeded"):
+        path = budget or "<budget.json>"
+        fix = ("The request is outside the approved budget (calls, characters, credits, models or stages); write a "
+               "budget that covers it and have a person approve it:" if stop.status == "budget_exceeded" else
+               "--sie live sends requests only with SIE_API_KEY set in the environment (never printed) and a budget "
+               "a person approved:")
+        return "\n".join([
+            f"Stopped: the SIE request for stage {stop.stage} was not sent ({stop.status}: {stop.error}).",
+            f"  {spent} Nothing was switched to BM25 or to another mode.",
+            f"  {fix}",
+            f'    rr sie-approve --budget {path} --by "<name>" --channel <how>',
+            f"  then rerun with --sie live --sie-budget {path} and a new --out.",
+            f"  To run without spending: {NO_SPEND_OPTIONS}.",
+        ])
+    return None
+
+
 def _sie_service(args, out: Path):
     from ..ranking import client_from_args
     from .sie import SieBudget, SieService
-    store = Path(args.sie_store) if args.sie_store else out / "sie"
+    store = _sie_store(args, out)
     flags = {"allow_fallback": getattr(args, "allow_sie_fallback", False),
              "experimental": getattr(args, "sie_experimental", False)}
     if args.sie != "live":
         return SieService(args.sie, store, **flags)
     if not args.sie_budget:
-        raise ValueError("--sie live needs --sie-budget <budget.json> with a recorded approval (rr sie-approve)")
+        raise ValueError("--sie live needs --sie-budget <budget.json> approved with `rr sie-approve --budget "
+                         "<budget.json> --by <name> --channel <how>` (example budget: evidence/v2/sie-budget.json). "
+                         f"No SIE request was sent and no credits were spent. To run without spending, use {NO_SPEND_OPTIONS}.")
+    if not Path(args.sie_budget).is_file():
+        raise ValueError(f"SIE budget {args.sie_budget} not found. No SIE request was sent and no credits were spent. "
+                         "Write a budget (example: evidence/v2/sie-budget.json) and approve it with `rr sie-approve`.")
     budget = SieBudget.model_validate_json(Path(args.sie_budget).read_text())
     approval_file = Path(args.sie_budget).with_suffix(".approval.json")
     approvals = [Approval.model_validate(a) for a in json.loads(approval_file.read_text())] if approval_file.exists() else []
@@ -47,6 +155,8 @@ def cmd_investigate(args) -> int:
     from .workflow import investigate
     out = Path(args.out)
     from .discovery import SieRequiredError
+    store = _sie_store(args, out)
+    print(sie_mode_line(args.sie, store, args.sie_budget))
     profile = load_profile(Path(args.profile)) if args.profile else None
     sie = _sie_service(args, out)
     try:
@@ -56,7 +166,7 @@ def cmd_investigate(args) -> int:
                           profile=profile, repeats=args.repeats, max_repeats=args.max_repeats,
                           time_budget_s=args.time_budget, v1_runs=[Path(x) for x in (args.v1_runs or [])])
     except SieRequiredError as exc:
-        print(f"Stopped: {exc}")
+        print(sie_stop_message(sie, store, args.sie_budget) or f"Stopped: {exc}")
         return 3
     from .report import write
     page = write(out)
@@ -162,9 +272,9 @@ def register(sub) -> None:
     p.add_argument("--cutoff", help="ISO timestamp; with at_merge, nothing created later is read")
     p.add_argument("--versions", help="comma-separated release tags to include")
     p.add_argument("--max-issues", type=int, default=8)
-    p.add_argument("--sie", choices=["live", "recorded", "plan", "off"], default="recorded")
-    p.add_argument("--sie-store", help="directory of SIE recordings (default <out>/sie)")
-    p.add_argument("--sie-budget", help="approved budget JSON (needed for --sie live)")
+    p.add_argument("--sie", choices=["live", "recorded", "plan", "off"], default="recorded", help=SIE_HELP)
+    p.add_argument("--sie-store", help="directory of SIE recordings: read by recorded, written by live (default <out>/sie)")
+    p.add_argument("--sie-budget", help="approved budget JSON (needed for --sie live; approve it with rr sie-approve)")
     p.add_argument("--allow-sie-fallback", action="store_true",
                    help="continue with a labelled BM25 fallback if SIE discovery gives no answer (default: stop)")
     p.add_argument("--sie-experimental", action="store_true",
