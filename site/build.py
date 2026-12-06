@@ -346,6 +346,7 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
         if (d / "approvals.json").exists() else []
     perspectives = sorted(p.name for p in case.iterdir() if (p / "report.html").exists())
     coverage, regenerated = v2_coverage(d, base, inv, out, plan)
+    runs = [(rel(p.parent) + "/", load(p)) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
     return {
         "key": key, "slug": slug, "perspective": perspective, "created_at": inv.get("created_at"),
         "repository": inv["repository"], "repository_url": plan.get("repository_url"),
@@ -357,6 +358,8 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
         "related": related, "selected": inv["selected"], "scenarios": scenarios, "experiments": experiments,
         "not_executed": {k: v for k, v in (inv.get("not_executed") or {}).items()},
         "outcomes": outcomes, "contrasts": out.get("contrasts", []), "backport": out.get("backport", []),
+        "contrast_runs": contrast_results(inv, runs),
+        "experiments_per_run": sorted({len({o.get("experiment_id") for o in r.get("observations", [])}) for _, r in runs}),
         "recommendations": recs, "drafts": drafts, "versions": versions, "runs": out.get("runs"),
         "executed": out.get("executed"), "sie_summary": inv["sie"]["summary"], "sie_calls": calls,
         "approvals": approvals, "coverage": coverage, "regenerated": regenerated,
@@ -375,6 +378,50 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
             "github_snapshots": f"evidence/v2/{slug}/github/", "sie_recordings": f"evidence/v2/{slug}/sie/"}.items()
             if v.startswith("https:") or (ROOT / v.rstrip("/")).exists()},
     }
+
+
+def observed_text(o: dict) -> str:
+    """One recorded observation in words, exactly as investigate/outcomes.observed_text writes it (that module needs
+    pydantic, which the build does not install; tests/test_site.py compares the two)."""
+    if o.get("exception") == "NoValueRecorded" and o.get("exit_code") not in (None, 0):
+        last = next((line.strip() for line in reversed((o.get("output") or "").splitlines()) if line.strip()), "")
+        return f"exited {o['exit_code']} before receiving a value" + (f": {last[:120]}" if last else "")
+    if o.get("exception"):
+        return f"raised {o['exception']}" + (f": {o['message'][:120]}" if o.get("message") else "")
+    if o.get("returned") is not None:
+        return f"returned {o['returned']} ({o.get('returned_type')})"
+    return o.get("note") or o.get("classification") or ""
+
+
+def contrast_results(inv: dict, runs: list[tuple[str, dict]]) -> list[dict]:
+    """Per-version results of the contrast experiments. outcomes.json keeps only a one-line finding for them, so the
+    rows are rebuilt from the recorded run.json files the way investigate/outcomes.version_results builds them."""
+    out = []
+    for e in inv.get("experiments", []):
+        if e.get("role") != "contrast":
+            continue
+        versions = []
+        for v in inv.get("versions", []):
+            mine = [(path, r) for path, r in runs if r.get("version") == v["label"]]
+            obs = [o for _, r in mine for o in r.get("observations", []) if o.get("experiment_id") == e["id"]]
+            valid = [o for o in obs if o.get("classification") != "invalid"]
+            kinds = {o.get("classification") for o in valid}
+            if not mine:
+                status = "NOT_RUN"
+            elif not valid:
+                status = "INCONCLUSIVE"
+            elif kinds == {"incompatible"}:
+                status = "INCOMPATIBLE"
+            elif len(kinds) > 1:
+                status = "INTERMITTENT"
+            else:
+                status = {"symptom": "REPRODUCED", "expected": "EXPECTED", "other": "OTHER"}.get(kinds.pop(), "INCONCLUSIVE")
+            versions.append({"version": v["label"], "sha": v["sha"], "status": status,
+                             "observed": sorted({observed_text(o) for o in valid})[:4], "executions": len(obs),
+                             "evidence": sorted({path for path, _ in mine})})
+        out.append({"experiment_id": e["id"], "derived_from": e.get("derived_from"), "varies": e.get("varies"),
+                    "versions": versions})
+    return out
 
 
 def v2_coverage(d: Path, base: str, inv: dict, out: dict, plan: dict) -> tuple[dict, dict]:
