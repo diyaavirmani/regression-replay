@@ -121,7 +121,7 @@ def test_contrast_results_match_the_engine(site):
         versions = [VersionRef.model_validate(v) for v in inv["versions"]]
         specs = [ExperimentSpec.model_validate(e) for e in inv["experiments"] if e["role"] == "contrast"]
         assert [r["experiment_id"] for r in c["contrast_runs"]] == [s.id for s in specs], key
-        for spec, got in zip(specs, c["contrast_runs"]):
+        for spec, got in zip(specs, c["contrast_runs"], strict=True):
             want = version_results(spec, versions, runs)
             assert [(v["version"], v["sha"], v["status"], v["observed"], v["executions"]) for v in got["versions"]] == \
                 [(w.version, w.sha, w.status, w.observed, w.executions) for w in want], spec.id
@@ -133,7 +133,7 @@ def test_contrast_results_match_the_engine(site):
     for k in click["contrasts"]:
         left = next(o for o in click["outcomes"] if o["experiment_id"] == k["experiments"][0])
         variant = next(r for r in click["contrast_runs"] if r["experiment_id"] == k["experiments"][1])
-        changed = [v["version"] for v, w in zip(left["versions"], variant["versions"]) if v["observed"] != w["observed"]]
+        changed = [v["version"] for v, w in zip(left["versions"], variant["versions"], strict=True) if v["observed"] != w["observed"]]
         assert changed == re.findall(r"(?:on |; )([\w.-]+): ", k["finding"]), k["experiments"]
     assert click["experiments_per_run"] == [click["counts"]["experiments"]]
 
