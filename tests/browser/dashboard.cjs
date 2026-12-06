@@ -27,9 +27,12 @@ const check = (ok, what) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if
     const label = `${width}px ${scheme}`;
     const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
-    // pages and deep links, each loaded directly (as after a refresh)
-    for (const hash of ["overview", "investigations/click/summary", "investigations/click/drafts", "audit", "audit/click",
-      "audit/click/review", "audit/humanize", "audit/kestra", ...cov.issues.map((i) => `audit/click/${i.number}`), "sie", "results", "safety", "run", "all-runs"]) {
+    // pages and deep links, each loaded directly (as after a refresh); old case views (summary, drafts, ...) redirect to the new ones
+    const views = ["decisions", "experiments", "files"], oldViews = ["summary", "issues", "drafts", "execution", "sie", "evidence"];
+    for (const hash of ["overview", "investigations", ...["click", "kestra", "humanize"].flatMap((k) => [...views, ...oldViews].map((v) => `investigations/${k}/${v}`)),
+      "audit", "audit/click", "audit/click/review", "audit/click/candidates", "audit/humanize", "audit/kestra",
+      ...cov.issues.map((i) => `audit/click/${i.number}`), ...cov.issues.map((i) => `investigations/click/experiments/${i.number}`),
+      "sie", "results", "safety", "run", "all-runs"]) {
       await page.goto(base + "#" + hash, { waitUntil: "load" });
       await page.waitForTimeout(150);
       const o = await overflow();
@@ -67,13 +70,19 @@ const check = (ok, what) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if
     await page.keyboard.press("Enter");
     await page.waitForTimeout(200);
     check(page.url().endsWith(`#audit/click/${first}`) && await page.isVisible("#audit-detail"), `${label} keyboard opens #${first} at a stable link`);
-    check((await page.$$("#audit-detail .audit-sec")).length === 13, `${label} detail panel has the 13 sections`);
+    // the detail leads with what changed, what remains uncertain and the next action; the draft follows; the rest sits in disclosures
+    const secs = await page.$$eval("#audit-detail [data-sec]", (els) => els.map((e) => e.dataset.sec));
+    const wantSecs = ["What changed", "What remains uncertain", "Next action", "Draft reply", "Why it was selected", "The problem, in plain English",
+      "Configuration", "Experiments and controls", "Show test results", "Unsupported or untested configurations", "Raw evidence and audit trail"];
+    check(JSON.stringify(secs) === JSON.stringify(wantSecs), `${label} detail panel has exactly these sections in order: ${secs.join(" / ")}`);
+    const stateWant = `${cov.issues[0].recorded_state?.state === "closed" ? "Closed" : "Open"} at recording`;
+    check((await page.textContent("#audit-detail .state-line")).includes(stateWant), `${label} detail states "${stateWant}" with the snapshot time`);
     await page.reload({ waitUntil: "load" });
     check(await page.isVisible(`#audit-detail >> text=#${first}`), `${label} detail survives a refresh`);
 
     // copy reply and copy link (clipboard), exports (download, generated locally)
     if (width === 1440 && scheme === "light") {
-      await page.click('#audit-detail [data-copy]:has-text("Copy reply")');
+      await page.click("#audit-detail [data-copy-reply]");
       const copied = await page.evaluate(() => navigator.clipboard.readText());
       check(copied === click.regenerated.drafts[first].text, `${label} copy reply puts the regenerated draft on the clipboard`);
       await page.click('#audit-detail [data-copy]:has-text("Copy investigation link")');
@@ -87,8 +96,9 @@ const check = (ok, what) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if
         } else check(text.includes("| Issue |") && text.includes("never posted"), `${label} Markdown export`);
       }
       // external links are marked; the overview feed links to internal evidence first
-      const unmarked = await page.$$eval("#audit a.ext", (as) => as.filter((x) => !/external/i.test(x.textContent)).length);
-      check(unmarked === 0, `${label} every GitHub link in the audit is marked external`);
+      const outside = await page.$$eval("#investigations a[href^='http']", (as) => as.map((x) => [x.href, `${x.textContent} ${x.getAttribute("aria-label") || ""}`]));
+      const unmarked = outside.filter(([, t]) => !/external/i.test(t));
+      check(outside.length > 0 && unmarked.length === 0, `${label} every outside link on the case page is marked external (${outside.length} links)${unmarked.length ? ": " + unmarked.map(([h]) => h).join(" ") : ""}`);
       await page.goto(base + "#overview", { waitUntil: "load" });
       const feed = await page.$$eval("#overview-recs .feed-item", (items) => items.map((x) => [x.querySelector(".fi-main")?.getAttribute("href"), x.querySelector("a.ext")?.textContent]));
       check(feed.length > 0 && feed.every(([h, e]) => /^#audit\/click\/\d+$/.test(h) && /external/i.test(e || "")), `${label} recommendation feed: internal link first, GitHub marked external`);
