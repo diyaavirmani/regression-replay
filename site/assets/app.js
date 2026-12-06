@@ -166,71 +166,222 @@
 
   // ------------------------------------------------------------------------------------------- version planner
   // One row per experiment, one column per tested commit in date order. Consecutive versions that returned the same
-  // thing merge into one bar; hatched cells were not run; the dashed line is the PR's merge.
+  // thing merge into one bar; hatched cells were not run; the dashed line is the PR's merge. Each row is labelled with
+  // the condition it tested, read from the experiment's recorded parameters; each bar carries its value and a state
+  // icon. Selecting a bar pins its details in a panel under that row, so the column dates and the neighbouring bars
+  // stay in view. At 640px and narrower the grid opens as Before / After / Decision, with every version one tap away.
   const OUT_LABEL = { REPRODUCED: "reported symptom", EXPECTED: "expected", OTHER: "other result" };
+  const STATUS_WORDS = { INTERMITTENT: "differed between runs", INCOMPATIBLE: "could not be set up on this version",
+    INCONCLUSIVE: "no valid observation", NOT_RUN: "not run" };
+  const stWord = (s) => OUT_LABEL[s] || STATUS_WORDS[s] || String(s || "").toLowerCase();
+  const stClass = (s) => (OUT_LABEL[s] ? s : "OTHER");
   const OUT_ICON = { REPRODUCED: "bug", EXPECTED: "check", OTHER: "wave" };
   const KIND_LABEL = { release: "release", reported: "reported", pre_fix: "parent", fix: "merge" };
+  const kindKey = (c, k) => ({ release: "a tagged release", reported: "a commit named in a bug report",
+    pre_fix: `the last commit before PR #${c.pr.number}`, fix: `the merge commit of PR #${c.pr.number}, the first with the fix` })[k] || k;
+  const kindName = (c, v) => ({ release: `Release ${v.label}`, reported: "Commit named in a bug report",
+    pre_fix: `Parent of the merge (last commit without PR #${c.pr.number})`, fix: `Merge commit of PR #${c.pr.number} (first with the fix)` })[v.kind] || v.kind;
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const monthYear = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
   const shortVer = (v) => (v.kind === "reported" ? v.label.replace(/^reported-/, "").slice(0, 7) : v.label);
   const issueOf = (id) => Number((String(id).match(/^i(\d+)_/) || [])[1]) || null;
-  const tips = new Map();
-  let tipSeq = 0;
+  const repeatsOf = (c) => c.plan?.repeats ?? c.coverage?.counts?.repeats ?? null;
+  const beforeVer = (c) => c.versions.find((v) => v.kind === "pre_fix") || [...c.versions].reverse().find((v) => v.contains_fix === false);
+  const afterVer = (c) => c.versions.find((v) => v.kind === "fix") || c.versions.find((v) => v.contains_fix);
+  const ran = (x) => !!x && x.status !== "NOT_RUN";
+  const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
+  const tips = new Map(), pins = new Map();
+  let tipSeq = 0, gridMode = "compact", pinned = null, quietFocus = false;
 
-  function plannerLegend() {
-    return `<div class="legend" aria-label="Legend">${["REPRODUCED", "EXPECTED", "OTHER"].map((s) => `<span><i class="sw ${s}"></i>${esc(OUT_LABEL[s])}</span>`).join("")}` +
-      `<span><i class="sw none"></i>not run on this version</span><span><i class="sw merge"></i>PR merged</span></div>`;
+  // values as Python prints them: 'False' is a string, False a boolean, None no value
+  const pyLit = (v) => (v === null || v === undefined ? "None" : v === true ? "True" : v === false ? "False"
+    : typeof v === "number" ? String(v) : typeof v === "string" ? `'${v.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'` : JSON.stringify(v));
+  // "returned 'False' (str)" -> "'False'"; "exited 2 before receiving a value: ..." -> "exit 2"; "raised X: ..." -> "X"
+  const shortVal = (t) => {
+    const s = String(t ?? "");
+    let m = /^returned ([\s\S]*) \((\w+)\)$/.exec(s);
+    if (m) return m[1];
+    m = /^exited (\d+) before receiving a value/.exec(s);
+    if (m) return `exit ${m[1]}`;
+    m = /^raised (\w+)/.exec(s);
+    return m ? m[1] : s;
+  };
+  const typeOf = (t) => (/^returned [\s\S]* \((\w+)\)$/.exec(String(t ?? "")) || [])[1] || null;
+  // a condition keeps every token whole (an option name never splits at its hyphens); lines break between tokens
+  const condHTML = (s) => String(s).split(" ").map((t) => `<span class="tk">${esc(t)}</span>`).join(" ");
+  const valOf = (x) => (x && x.observed && x.observed.length ? x.observed.map(shortVal).join(" / ") : "not run");
+  // NOT REPRODUCED although every version returned the same thing: the scenario cannot tell good from bad versions
+  const sameEverywhere = (o) => o.outcome === "NOT_REPRODUCED" &&
+    new Set(o.versions.filter((v) => (v.observed || []).length).map((v) => v.observed.join("; "))).size === 1;
+
+  // The condition an experiment tested, from its recorded parameters: the setting the investigation's contrast tests
+  // vary (for Click, `default`) and how the option was invoked. The option name is added only when one report's
+  // experiments use different options, so rows of the same report can be told apart.
+  const optOf = (decls) => (decls || []).map((d) => String(d).split("/")[0]).find((d) => d.startsWith("--")) || (decls || [])[0] || "the option";
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const variedFields = (c) => [...new Set((c.contrasts || []).map((x) => x.field))]
+    .filter((f) => (c.experiments || []).some((e) => e.params?.kwargs && own(e.params.kwargs, f)));
+  function conditionOf(c, e) {
+    const p = e?.params || {};
+    if (e?.template === "click_option") {
+      const kw = p.kwargs || {}, decls = (p.decls || []).map(String), argv = (p.argv || []).map(String), opt = optOf(decls);
+      const named = new Set((c.experiments || []).filter((x) => issueOf(x.id) === issueOf(e.id) && x.template === "click_option")
+        .map((x) => optOf(x.params?.decls))).size > 1;
+      const setting = variedFields(c).map((f) => (own(kw, f) ? `${f}=${pyLit(kw[f])}` : `${f} omitted`));
+      let short, long;
+      if (!argv.length) { short = named ? `${opt} left out` : "option left out"; long = `${opt} left out`; }
+      else if (argv.length === 1 && decls.map((d) => d.split("/")[0]).includes(argv[0])) {
+        // an option declared with is_flag=False and a flag_value accepts a value, but was given none
+        const bare = kw.is_flag === false && own(kw, "flag_value") && !decls.some((d) => d.includes("/"));
+        short = bare ? `${argv[0]} alone` : `${argv[0]} passed`;
+        long = bare ? `${argv[0]} passed without a value` : `${argv[0]} passed`;
+      } else short = long = argv.join(" ");
+      return { short: [...setting, short].join(" · "), long: [...setting, long].join(", ") };
+    }
+    if (e?.template === "python_call") {
+      const s = `${p.function || ""}(${(p.args || []).map(pyLit).join(", ")})`;
+      return { short: s, long: `${p.module ? p.module + "." : ""}${s}` };
+    }
+    const s = String(p.test || p.node_id || e?.id || "");
+    return { short: s, long: s };
+  }
+
+  function plannerLegend(c = click) {
+    const reps = repeatsOf(c), kinds = [...new Set(c.versions.map((v) => v.kind))];
+    return `<div class="legend-wrap"><div class="legend" role="group" aria-label="Legend">` +
+      ["REPRODUCED", "EXPECTED", "OTHER"].map((s) => `<span><i class="sw ${s}">${icon(OUT_ICON[s])}</i>${esc(OUT_LABEL[s])}</span>`).join("") +
+      `<span><i class="sw none"></i>not run on this version</span><span><i class="sw merge"></i>PR #${esc(c.pr.number)} merged</span></div>` +
+      `<p class="legend-key">${kinds.map((k) => `<b>${esc(cap(KIND_LABEL[k] || k))}</b>: ${esc(kindKey(c, k))}`).join(" · ")}. ` +
+      `Each column is one exact commit${has(reps) ? `, run ${esc(reps)} times in fresh containers` : ""}. ` +
+      `Values are shown as Python prints them: quotes mean text, None means no value.</p></div>`;
   }
 
   function plannerHTML(c, outcomes, opts = {}) {
     const vers = c.versions, n = vers.length, fixIdx = vers.findIndex((v) => v.contains_fix);
+    const pfx = opts.id || `pl${++tipSeq}`, reps = repeatsOf(c), bv = beforeVer(c), fv = afterVer(c);
     const col = (i) => i + 2;
-    const merge = fixIdx >= 0 ? `<i class="pmerge" style="grid-column:${col(fixIdx)}" aria-hidden="true"></i>` : "";
-    const repeats = c.plan?.repeats || 2;
+    const merge = fixIdx >= 0 ? `<i class="pmerge" style="--c:${col(fixIdx)}" aria-hidden="true"></i>` : "";
+    const edgeHead = (v, side) => (v ? `<div class="pbah ${side}"><span class="k">${side === "before" ? "Before" : "After"}</span>` +
+      `<span class="v">${esc(shortVer(v))}</span><span class="d">${esc(KIND_LABEL[v.kind] || v.kind)} · ${esc(monthYear(v.date))}</span></div>` : "");
     const head = `<div class="prow phead" aria-hidden="true"><div class="plabel">${esc(opts.labelHead || "Experiment")}</div>` +
-      vers.map((v, i) => `<div class="pcol${i === fixIdx ? " fixcol" : ""}" style="grid-column:${col(i)}" title="${esc(`${v.label} · ${v.kind.replace("_", " ")} · ${String(v.date || "").slice(0, 10)}${v.sha ? " · " + v.sha.slice(0, 7) : ""}`)}">` +
+      vers.map((v, i) => `<div class="pcol${i === fixIdx ? " fixcol" : ""}" style="--c:${col(i)}" title="${esc(`${kindName(c, v)} · ${String(v.date || "").slice(0, 10)}${v.sha ? " · " + v.sha.slice(0, 7) : ""}`)}">` +
         `<span class="k">${esc(KIND_LABEL[v.kind] || v.kind)}</span><span class="v">${esc(shortVer(v))}</span><span class="d">${esc(monthYear(v.date))}</span></div>`).join("") +
-      `<div class="pend" style="grid-column:${n + 2}">Outcome</div>${merge}</div>`;
+      edgeHead(bv, "before") + edgeHead(fv, "after") +
+      `<div class="pend"><span class="full-only">Outcome</span><span class="compact-only">Decision</span></div>${merge}</div>`;
     const rows = outcomes.map((o) => {
       const e = experiment(c, o.experiment_id) || {};
-      const num_ = issueOf(o.experiment_id), r = num_ ? relatedBy(c, num_) : null;
+      const num_ = issueOf(o.experiment_id), r = num_ ? relatedBy(c, num_) : null, cond = conditionOf(c, e);
+      const name = `${num_ ? "#" + num_ : o.experiment_id} · ${o.contrast ? "contrast" : e.role || "experiment"}`;
+      const pid = `${pfx}-pb-${o.experiment_id}`, did = `${pfx}-pd-${o.experiment_id}`;
       const groups = [];
       vers.forEach((v, i) => {
         const x = atVersion(o, v.label);
-        if (!x) return;
+        if (!ran(x)) return;
         const text = obsText(x), last = groups[groups.length - 1];
         if (last && last.end === i - 1 && last.status === x.status && last.text === text) last.end = i;
-        else groups.push({ start: i, end: i, status: x.status, text });
+        else groups.push({ start: i, end: i, status: x.status, text, full: (x.observed || []).join("; "), short: valOf(x) });
       });
-      const name = `${num_ ? "#" + num_ : o.experiment_id} · ${e.role || "experiment"}`;
-      const sub = opts.titles && r ? r.title : `${o.experiment_id} · ${argvText(e.params?.argv)}`;
-      const did = `pd-${o.experiment_id}`;
-      const labelInner = `${num_ ? issueAv(num_) : av("·", 0)}<span class="t"><b>${esc(name)}</b><span class="s">${esc(sub)}</span></span>`;
+      groups.forEach((g, gi) => {
+        const w = g.end - g.start + 1;
+        g.id = `tp${++tipSeq}`;
+        g.range = w === 1 ? vers[g.start].label : `${vers[g.start].label} → ${vers[g.end].label}`;
+        tips.set(g.id, `<b>${esc(name)}</b><span class="tip-cond">${esc(cond.short)}</span>${esc(g.range)} (${esc(plural(w, "version"))}): ` +
+          `<code>${esc(g.short)}</code> · ${esc(stWord(g.status))}<br><span class="tip-hint">Select to pin the dates, commits and logs</span>`);
+        pins.set(g.id, () => barDetail(c, o, groups, gi, { name, cond, title: r?.title, reps }));
+      });
+      const said = (g, where) => `${name} (${cond.long}), ${where}: ${g.full || g.text}, ${stWord(g.status)}`;
+      const bar = (g, cls, style, label) => `<button type="button" class="${cls} ${stClass(g.status)}"${style} data-tip="${g.id}" data-pin="${g.id}"` +
+        ` aria-expanded="false" aria-controls="${esc(pid)}" aria-label="${esc(label)}"><span class="ico">${icon(OUT_ICON[stClass(g.status)])}</span>` +
+        `<span class="txt">${esc(g.short)}</span></button>`;
+      const spans = groups.map((g) => bar(g, `pspan${g.start === g.end ? " one" : ""}`, ` style="--c:${col(g.start)};--e:${col(g.end) + 1}"`, said(g, g.range))).join("");
+      const edge = (v, side) => {
+        if (!v) return "";
+        const i = vers.indexOf(v), g = groups.find((x) => i >= x.start && i <= x.end);
+        return g ? bar(g, `pba ${side}`, "", said(g, `${side} the merge, ${v.label}`)) : `<span class="pba ${side} none">not run</span>`;
+      };
+      const notes = [];
+      if (o.changed_by_pr) notes.push(e.role === "control" ? ["control changed at the merge", "bad"] : ["changed at the merge", "info"]);
+      if (sameEverywhere(o)) notes.push(["Same on good and bad versions", "same"]);
+      if (o.contrast) notes.push([`differs from ${o.contrast.leftName} on ${o.contrast.differs} of ${o.contrast.of} versions`, "info"]);
+      const end = `<div class="pend">${o.outcome ? tag(o.outcome, tone(o.outcome)) : o.contrast ? tag("contrast test", "neutral") : ""}` +
+        notes.map(([t, k]) => `<span class="pnote ${k}">${esc(t)}</span>`).join("") + `</div>`;
+      const inner = `<span class="t"><b>${esc(name)}</b><span class="cond">${condHTML(cond.short)}</span></span>`;
       const label = opts.expandable
-        ? `<div class="plabel"><button class="expander" type="button" aria-expanded="false" aria-controls="${esc(did)}" title="Show configuration, provenance and raw runs">${labelInner}<span class="chev">${icon("chev")}</span></button></div>`
-        : `<div class="plabel">${r ? `<a href="${esc(r.url)}" style="all:unset;display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer" title="${esc(r.title)}">${labelInner}</a>` : labelInner}</div>`;
-      const cells = vers.map((v, i) => `<i class="pcell${atVersion(o, v.label) ? "" : " none"}" style="grid-column:${col(i)}" aria-hidden="true"></i>`).join("");
-      const spans = groups.map((g) => {
-        const id = `tp${++tipSeq}`, w = g.end - g.start + 1;
-        const range = w === 1 ? vers[g.start].label : `${vers[g.start].label} → ${vers[g.end].label}`;
-        tips.set(id, `<b>${esc(name)}${r ? ": " + esc(r.title) : ""}</b>${esc(range)} (${plural(w, "version")}, ${esc(repeats)} runs each)<br><code>${esc(g.text)}</code><br>${esc(OUT_LABEL[g.status] || g.status)}`);
-        return `<span class="pspan ${esc(g.status)}" style="grid-column:${col(g.start)} / ${col(g.end) + 1}" data-tip="${id}" role="img"` +
-          ` aria-label="${esc(`${name}, ${range}: ${g.text}, ${OUT_LABEL[g.status] || g.status}`)}"${opts.focusable ? ' tabindex="0"' : ""}>` +
-          `<span class="ico">${icon(OUT_ICON[g.status] || "wave")}</span><span class="txt">${esc(g.text)}</span>${w >= 3 ? `<span class="st">${esc(OUT_LABEL[g.status] || g.status)}</span>` : ""}</span>`;
-      }).join("");
-      const end = `<div class="pend" style="grid-column:${n + 2};flex-direction:column;align-items:flex-start;justify-content:center;gap:4px">${tag(o.outcome, tone(o.outcome))}` +
-        `${o.changed_by_pr ? `<span class="small" style="color:${e.role === "control" ? "var(--bad-ink)" : "var(--info-ink)"};font-weight:600;font-size:.72rem">${e.role === "control" ? "control changed at the merge" : "changed at the merge"}</span>` : ""}</div>`;
-      return `<div class="prow" id="row-${esc(o.experiment_id)}">${label}${cells}${spans}${end}${merge}</div>` +
-        (opts.expandable ? `<div class="pdetail" id="${esc(did)}" hidden>${experimentDetail(c, o)}</div>` : "");
+        ? `<div class="plabel"><button class="expander" type="button" aria-expanded="false" aria-controls="${esc(did)}" title="Show configuration, provenance and raw runs">${inner}<span class="chev">${icon("chev")}</span></button></div>`
+        : `<div class="plabel">${num_ && c.key && auditIssue(c, num_) ? a(`#audit/${c.key}/${num_}`, inner, ` class="plink" title="${esc(`#${num_}${r?.title ? " " + r.title : ""}: open in the Closure Audit`)}"`) : inner}</div>`;
+      const cells = vers.map((v, i) => `<i class="pcell${ran(atVersion(o, v.label)) ? "" : " none"}" style="--c:${col(i)}" aria-hidden="true"></i>`).join("");
+      return `<div class="prow" id="row-${esc(o.experiment_id)}">${label}${cells}${spans}${edge(bv, "before")}${edge(fv, "after")}${end}${merge}</div>` +
+        (opts.expandable ? `<div class="pdetail" id="${esc(did)}" hidden>${experimentDetail(c, o)}</div>` : "") +
+        `<div class="pbar" id="${esc(pid)}" role="region" aria-label="${esc(`Selected result for ${name}`)}" hidden></div>`;
     }).join("");
-    return `<div class="planner-scroll"${opts.id ? ` id="${opts.id}"` : ""} tabindex="0" aria-label="${esc(opts.aria || "Results by version")}"><div class="planner" style="--cols:${n}">${head}${rows}</div></div>`;
+    const all = gridMode === "all";
+    const modes = `<div class="pmodes" role="group" aria-label="Columns shown"><button type="button" class="chip" data-pmode="compact" aria-pressed="${!all}">Before / After / Decision</button>` +
+      `<button type="button" class="chip" data-pmode="all" aria-pressed="${all}">All ${esc(n)} versions</button></div>` +
+      `<p class="pscroll-hint">${icon("arrow")}Scroll sideways inside the grid for all ${esc(n)} versions. The experiment names stay on the left.</p>`;
+    return `<div class="pwrap" data-mode="${all ? "all" : "compact"}"${opts.id ? ` id="${esc(opts.id)}"` : ""}>${modes}` +
+      `<div class="planner-scroll" tabindex="0" role="region" aria-label="${esc(opts.aria || "Results by version")}"><div class="planner" style="--cols:${n}">${head}${rows}</div></div></div>`;
   }
 
-  // tooltips for planner bars: hover or keyboard focus
+  // the pinned panel for one bar: every version it spans with commit, date, exact output and run logs, plus its neighbours
+  function barDetail(c, o, groups, gi, m) {
+    const g = groups[gi], vs = c.versions.slice(g.start, g.end + 1);
+    const rows = vs.map((v) => {
+      const x = atVersion(o, v.label), logs = (x?.evidence || []).map((p, i) => a(p, `run ${i + 1}`)).join(" · ");
+      return `<tr><td class="pv"><b class="mono">${esc(v.label)}</b><span class="small">${esc(kindName(c, v))}</span></td><td data-label="Commit">${commit(c.repository_url, v.sha)}</td>` +
+        `<td class="nowrap" data-label="Date">${day(v.date)}</td><td class="mono pr" data-label="Recorded result">${esc((x?.observed || []).join("; ") || "not run")}</td>` +
+        `<td class="nowrap pe" data-label="Evidence">${x ? esc(plural(x.executions, "container run")) : NR}${logs ? `<br>${logs}` : ""}</td></tr>`;
+    }).join("");
+    const nb = (x, word) => (x ? `<li><b>${esc(word)}</b> ${esc(x.range)}: <code>${esc(x.short)}</code> (${esc(stWord(x.status))})</li>` : "");
+    return `<div class="pbar-head"><div><b>${esc(m.name)}</b><span class="cond">${condHTML(m.cond.long)}</span>${m.title ? `<span class="small">${esc(m.title)}</span>` : ""}</div>` +
+      `<button type="button" class="pin-close" data-unpin aria-label="Close the details (Escape)">${icon("x")}</button></div>` +
+      `<p class="pbar-sum">${tag(stWord(g.status), tone(g.status))} <code>${esc(g.short)}</code> on ${esc(plural(vs.length, "version"))}: ${esc(g.range)}` +
+      `${has(m.reps) ? `, ${esc(m.reps)} container runs each` : ""}</p>` +
+      `<div class="scroll"><table class="pbar-table"><thead><tr><th>Version</th><th>Commit</th><th>Date</th><th>Recorded result</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+      (groups[gi - 1] || groups[gi + 1] ? `<ul class="pbar-nb">${nb(groups[gi - 1], "Before this bar")}${nb(groups[gi + 1], "After this bar")}</ul>` : "");
+  }
+
+  // pinning: a bar (or a Before/After cell) toggles its row's panel; Escape or the close button unpins and returns focus
+  function unpin(refocus) {
+    const b = pinned;
+    pinned = null;
+    $$('[data-pin][aria-expanded="true"]').forEach((x) => x.setAttribute("aria-expanded", "false"));
+    $$(".pbar").forEach((r) => { if (!r.hidden) { r.hidden = true; r.innerHTML = ""; } });
+    if (refocus && b && b.isConnected) { quietFocus = true; b.focus(); quietFocus = false; }
+  }
+  function pin(b) {
+    const same = b === pinned, region = document.getElementById(b.getAttribute("aria-controls")), html = pins.get(b.dataset.pin);
+    unpin(false);
+    hideTip();
+    if (same || !region || !html) return;
+    region.innerHTML = html();
+    region.hidden = false;
+    b.setAttribute("aria-expanded", "true");
+    pinned = b;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pin]");
+    if (b) { pin(b); return; }
+    if (e.target.closest("[data-unpin]")) { unpin(true); return; }
+    const m = e.target.closest("[data-pmode]");
+    if (m) {
+      gridMode = m.dataset.pmode === "all" ? "all" : "compact";
+      $$(".pwrap").forEach((w) => { w.dataset.mode = gridMode; });
+      $$("[data-pmode]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.pmode === gridMode)));
+    }
+  });
+  // registered before the walkthrough's handler, so Escape closes a pinned panel without ending a tour
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !pinned) return;
+    if (!pinned.isConnected) { pinned = null; return; }
+    e.stopImmediatePropagation();
+    unpin(true);
+  });
+
+  // tooltips for planner bars: hover or keyboard focus previews; selecting pins
   const tipEl = () => $("#tip");
   function showTip(el) {
     const html = tips.get(el.dataset.tip), t = tipEl();
-    if (!html || !t) return;
+    if (!html || !t || el === pinned) return;
     t.innerHTML = html; t.hidden = false;
     const r = el.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
     let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
@@ -240,7 +391,7 @@
   }
   const hideTip = () => { const t = tipEl(); if (t) t.hidden = true; };
   document.addEventListener("mouseover", (e) => { const s = e.target.closest("[data-tip]"); if (s) showTip(s); else hideTip(); });
-  document.addEventListener("focusin", (e) => { const s = e.target.closest("[data-tip]"); if (s) showTip(s); else hideTip(); });
+  document.addEventListener("focusin", (e) => { const s = !quietFocus && e.target.closest("[data-tip]"); if (s) showTip(s); else hideTip(); });
   document.addEventListener("scroll", hideTip, { passive: true, capture: true });
 
   // ------------------------------------------------------------------------------------------------- overview
@@ -502,9 +653,10 @@
   }
 
   function versionsTable(c) {
-    return `<div class="scroll"><table><thead><tr><th>Version</th><th>Kind</th><th>Commit</th><th>Date</th><th>Contains the fix</th></tr></thead><tbody>` +
-      c.versions.map((v) => `<tr><td>${code(v.label)}</td><td>${esc(v.kind)}</td><td>${commit(c.repository_url, v.sha)}</td><td>${day(v.date)}</td>` +
-        `<td>${v.contains_fix ? tag("yes", "ok") : '<span class="muted">no</span>'}</td></tr>`).join("") + `</tbody></table></div>`;
+    const runsAt = (v) => Math.max(0, ...c.outcomes.map((o) => atVersion(o, v.label)?.executions || 0));
+    return `<div class="scroll"><table class="vers-table"><thead><tr><th>Version</th><th>What it is</th><th>Commit</th><th>Date</th><th>Contains the fix</th><th class="num">Container runs</th></tr></thead><tbody>` +
+      c.versions.map((v) => `<tr><td>${code(v.label)}</td><td>${esc(kindName(c, v))}</td><td>${commit(c.repository_url, v.sha)}</td><td class="nowrap">${day(v.date)}</td>` +
+        `<td>${v.contains_fix ? tag("yes", "ok") : '<span class="muted">no</span>'}</td><td class="num">${esc(runsAt(v))}</td></tr>`).join("") + `</tbody></table></div>`;
   }
 
   function experimentDetail(c, o) {
@@ -513,42 +665,202 @@
     const facts = sc ? [...sc.configuration, ...sc.actions, ...sc.reported_versions].map((f) =>
       `<li>${tag(f.basis || "fact", f.basis === "reported" ? "info" : "neutral")} ${f.field ? code(f.field) + ": " : ""}${esc(typeof f.value === "object" ? JSON.stringify(f.value) : f.value)}` +
       (f.quote ? `<br><span class="small muted">“${esc(f.quote)}”</span>` : "") + `</li>`).join("") : "";
-    return `<div class="grid2"><div><p><b>Role</b> ${tag(e.role || "", e.role === "control" ? "info" : "neutral")} · template ${code(e.template || "")}</p>` +
+    return `<div class="grid2"><div><p><b>Condition</b> <span class="cond">${condHTML(conditionOf(c, e).long)}</span></p>` +
+      `<p><b>Role</b> ${tag(e.role || "", e.role === "control" ? "info" : "neutral")} · template ${code(e.template || "")}</p>` +
       `<p><b>Configuration</b></p><div class="code">${esc(JSON.stringify(e.params, null, 2))}</div>` +
       `<p class="small">${esc(e.rationale || "")}</p></div>` +
-      `<div><p><b>Outcome</b> ${tag(o.outcome, tone(o.outcome))}${o.changed_by_pr ? " " + tag("changed at the PR's merge", e.role === "control" ? "bad" : "info") : ""}</p><ul class="small">${o.reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` +
+      `<div><p><b>${o.outcome ? "Outcome" : "Finding"}</b> ${o.outcome ? tag(o.outcome, tone(o.outcome)) : ""}${o.changed_by_pr ? " " + tag("changed at the PR's merge", e.role === "control" ? "bad" : "info") : ""}</p>` +
+      `<ul class="small">${(o.reasons || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` +
       (facts ? `<p><b>Where the facts came from</b></p><ul class="small">${facts}</ul>` : "") +
-      `<p><b>Raw runs</b> ${o.versions.map((v) => v.evidence.map((p, i) => a(p, `${esc(v.version)} run ${i + 1}`)).join(" · ")).join(" · ")}</p></div></div>`;
+      `<p><b>Raw runs</b> ${o.versions.map((v) => (v.evidence || []).map((p, i) => a(p, `${esc(v.version)} run ${i + 1}`)).join(" · ")).join(" · ")}</p></div></div>`;
   }
 
-  function clickExecution() {
-    const c = click;
-    const executed = c.outcomes.filter((o) => o.versions.length);
+  // Contrast experiments have no outcome of their own in outcomes.json; their per-version rows come from run.json
+  // (contrast_runs, rebuilt at build time) and are compared with the experiment they were derived from.
+  function contrastOutcomes(c) {
+    return (c.contrast_runs || []).map((r) => {
+      const e = experiment(c, r.experiment_id) || {};
+      const k = (c.contrasts || []).find((x) => (x.experiments || [])[1] === r.experiment_id);
+      const leftId = k ? k.experiments[0] : r.derived_from, left = leftId && outcome(c, leftId);
+      const both = left ? r.versions.filter((v) => (v.observed || []).length && (atVersion(left, v.version)?.observed || []).length) : [];
+      const differs = both.filter((v) => atVersion(left, v.version).observed.join("; ") !== v.observed.join("; ")).length;
+      return { experiment_id: r.experiment_id, scenario_id: e.scenario_id, outcome: null, changed_by_pr: false,
+        reasons: k ? [k.finding] : [], versions: r.versions,
+        contrast: left ? { left: leftId, leftName: `${issueOf(leftId) ? "#" + issueOf(leftId) : leftId} · ${experiment(c, leftId)?.role || "experiment"}`, differs, of: both.length } : null };
+    });
+  }
+
+  // Compare defaults: two reports that returned the same thing on the parent of the merge and different things with
+  // the fix, side by side. The pair is the recorded contrast whose experiments agree before the merge and disagree on it.
+  const settingText = (field, value) => (value === "omitted" ? `${field} omitted` : `${field}=${value}`);
+  function compareDefaults(c) {
+    const pre = beforeVer(c), fix = afterVer(c);
+    if (!pre || !fix) return "";
+    const at = (id, v) => atVersion(outcome(c, id), v.label);
+    const k = (c.contrasts || []).find((x) => outcome(c, x.left) && outcome(c, x.right) &&
+      obsText(at(x.left, pre)) === obsText(at(x.right, pre)) && obsText(at(x.left, fix)) !== obsText(at(x.right, fix)));
+    if (!k) return "";
+    const shown = [], ln = issueOf(k.left), rn = issueOf(k.right);
+    const action = (n) => auditIssue(c, n)?.action || (c.recommendations || []).find((r) => r.issue === n)?.action;
+    const val = (x, hl, label) => {
+      (x?.observed || []).forEach((t) => shown.push(t));
+      return `<td class="cd-val${hl ? " hl" : ""}" data-label="${esc(label)}"><code class="v">${esc(valOf(x))}</code></td>`;
+    };
+    const rows = [[k.right, k.right_value], [k.left, k.left_value]].map(([id, setting]) => {
+      const n = issueOf(id), act = action(n), r = relatedBy(c, n);
+      return `<tr data-exp="${esc(id)}"><th scope="row">${n ? a(`#audit/${c.key}/${n}`, "#" + esc(n)) : code(id)}${r ? `<span class="small">${esc(r.title)}</span>` : ""}</th>` +
+        `<td class="hl cd-set" data-label="${esc(cap(k.field))}">${setting === "omitted" ? "omitted" : `<code class="v">${esc(setting)}</code>`}</td>` +
+        val(at(id, pre), false, "Pre-fix") + val(at(id, fix), true, "With fix") +
+        `<td class="cd-dec" data-label="Decision">${act ? tag(act, ACTION_TONE(act)) : NR}</td></tr>`;
+    }).join("");
+    const str = shown.find((t) => typeOf(t) === "str"), none = shown.some((t) => typeOf(t) === "NoneType");
+    const note = [str ? `${shortVal(str)} is text` : "", none ? "None means no value" : ""].filter(Boolean);
+    const variant = (c.contrast_runs || []).find((r) => r.experiment_id === (k.experiments || [])[1]);
+    const left = outcome(c, (k.experiments || [])[0]);
+    let controlled = "";
+    if (variant && left) {
+      const vr = c.versions.map((v) => {
+        const x = atVersion(left, v.label), y = variant.versions.find((w) => w.version === v.label);
+        return { v, x, y, diff: ran(x) && ran(y) && (x.observed || []).join("; ") !== (y.observed || []).join("; ") };
+      });
+      const nd = vr.filter((r) => r.diff).length, nb = vr.filter((r) => ran(r.x) && ran(r.y)).length;
+      const ve = experiment(c, variant.experiment_id) || {}, le = experiment(c, left.experiment_id) || {};
+      controlled = expander("See controlled test", `<p>${code(variant.experiment_id)} repeats #${esc(ln)}'s scenario ${code(left.experiment_id)} with one change,
+        ${code(settingText(k.field, k.left_value))} → ${code(settingText(k.field, k.right_value))} (as in #${esc(rn)}), and holds every other input fixed.
+        Changing only that setting changed the result on <b class="cd-nd">${esc(nd)}</b> of ${esc(nb)} versions.</p>` +
+        `<div class="scroll"><table class="cd-ctl"><thead><tr><th>Version</th><th>#${esc(ln)} as reported<span>${esc(conditionOf(c, le).short)}</span></th>` +
+        `<th>Only ${esc(k.field)} changed<span>${esc(conditionOf(c, ve).short)}</span></th><th>Result</th></tr></thead><tbody>` +
+        vr.map(({ v, x, y, diff }) => `<tr${diff ? ' class="diff"' : ""}><td class="pv"><b class="mono">${esc(v.label)}</b><span class="small">${esc(KIND_LABEL[v.kind] || v.kind)} · ${day(v.date)}</span></td>` +
+          `<td class="mono" data-label="#${esc(ln)} as reported">${esc(valOf(x))}</td><td class="mono" data-label="Only ${esc(k.field)} changed">${esc(valOf(y))}</td>` +
+          `<td data-label="Result">${diff ? tag("changed", "info") : ran(x) && ran(y) ? '<span class="muted-2">same</span>' : NR}</td></tr>`).join("") +
+        `</tbody></table></div><p class="small">Source: the contrast finding in ${c.links?.outcomes ? a(c.links.outcomes, "outcomes.json") : "outcomes.json"} and the` +
+        ` ${c.links?.executions ? a(c.links.executions, "raw runs") : "raw runs"} it was computed from.</p>`);
+    }
+    return `<section class="panel cd" id="click-contrast" aria-labelledby="cd-title"><div class="cd-grid"><div class="cd-main">` +
+      `<h4 id="cd-title">Compare defaults: similar reports, different decisions</h4>` +
+      `<p class="small">#${esc(rn)} and #${esc(ln)} returned the same value on the parent of the merge and different values with the fix.
+        Only the changed setting and the result are highlighted.</p>` +
+      `<div class="scroll"><table class="cd-table"><thead><tr><th>Issue</th><th>${esc(k.field)}</th>` +
+      `<th>Pre-fix<span>parent ${esc((pre.sha || "").slice(0, 7))}</span></th><th>With fix<span>merge ${esc((fix.sha || "").slice(0, 7))}</span></th><th>Decision</th></tr></thead>` +
+      `<tbody>${rows}</tbody></table></div>` +
+      (note.length ? `<p class="cd-note">In this output, ${note.map(esc).join(". ")}.</p>` : "") + `</div>` +
+      `<aside class="cd-aside"><p class="cd-k">Why it matters</p><p class="cd-lead">The replay shows what changed. The maintainer still decides what the ${esc(k.field)} should mean.</p></aside></div>` +
+      controlled + `</section>`;
+  }
+
+  // What each total counts. Every figure is read from data.json; each total is shown next to the parts it adds up from.
+  const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const say = (n) => WORDS[n] || String(n);
+  const nouns = (n, one, many) => (n === 1 ? one : many);
+  const andList = (xs, word = "and") => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${word} ${xs[xs.length - 1]}`);
+  function metricDefinitions(c) {
+    const k = c.coverage?.counts;
+    if (!k) return "";
+    const ref = (n) => (auditIssue(c, n) ? a(`#audit/${c.key}/${n}`, "#" + esc(n)) : "#" + esc(n));
+    const ex = c.experiments || [], role = (x) => ex.filter((e) => e.role === x).length;
+    const sc = role("scenario"), ct = role("control"), cs = role("contrast");
+    const gridRows = c.outcomes.filter((o) => o.versions.length).length;
+    const noPlan = (c.coverage.issues || []).filter((i) => !i.planned).map((i) => i.number);
+    const recs = c.recommendations || [], forIssue = recs.filter((r) => has(r.issue)), forPr = recs.filter((r) => !has(r.issue));
+    const issues = [...new Set(forIssue.map((r) => r.issue))];
+    const multi = issues.filter((n) => forIssue.filter((r) => r.issue === n).length > 1);
+    const prActs = Object.entries(forPr.reduce((m, r) => ((m[r.action] = (m[r.action] || 0) + 1), m), {}));
+    const reps = repeatsOf(c), per = c.experiments_per_run || [];
+    const row = (key, total, unit, parts, op, shows) => {
+      const sum = op === "×" ? parts.reduce((x, [n]) => x * n, 1) : parts.reduce((x, [n]) => x + n, 0);
+      return `<tr data-metric="${key}" data-total="${esc(total)}" data-op="${op}" data-parts="${parts.map(([n]) => esc(n)).join(",")}">` +
+        `<th scope="row"><b class="mt-n">${esc(total)}</b> ${esc(unit)}</th>` +
+        `<td data-label="What it counts">${parts.map(([n, w]) => `<b>${esc(n)}</b> ${esc(w)}`).join(` <span class="op">${op}</span> `)}` +
+        `${sum !== total ? ` ${tag(`the parts add up to ${sum}`, "warn")}` : ""}</td><td data-label="What the page shows">${shows}</td></tr>`;
+    };
+    const rows = [
+      row("experiments", c.counts.experiments, nouns(c.counts.experiments, "experiment", "experiments"),
+        [[sc, nouns(sc, "scenario", "scenarios")], [ct, nouns(ct, "control", "controls")], [cs, nouns(cs, "contrast test", "contrast tests")]], "+",
+        `The grid shows the ${esc(gridRows)} scenario and control rows.` +
+        (cs ? ` <button type="button" class="linkish" data-open-contrast>View ${esc(cs)} ${nouns(cs, "contrast test", "contrast tests")}</button> beside it shows the other ${esc(cs)}.` : "") +
+        ` ${esc(k.experiments_observed)} of ${esc(c.counts.experiments)} ran.`),
+      row("reports", k.selected, "reports reviewed",
+        [[k.with_planned_experiments, "with runnable checks"], [k.without_executable_scenarios, "without"]], "+",
+        `“${esc(k.selected)} reviewed, ${esc(k.with_observations)} tested.”` +
+        (noPlan.length ? ` The plan contains no experiment for ${andList(noPlan.map(ref), "or")}.` : "") +
+        ` Discovery found ${esc(k.discovered)} related reports; these ${esc(k.selected)} were selected for review.`),
+      row("recommendations", c.counts.recommendations, nouns(c.counts.recommendations, "recommendation", "recommendations"),
+        [[forIssue.length, "issue actions"], [forPr.length, "actions for the PR"]], "+",
+        `Several actions can apply to one issue. The ${esc(issues.length)} issues come first, one main action each` +
+        (multi.length ? `; ${andList(multi.map(ref))} also ${multi.length === 1 ? "has" : "have"} a second action` : "") + `.` +
+        (prActs.length ? ` For the PR as a whole: ${prActs.map(([act, n]) => `${esc(act)}${n > 1 ? ` (${esc(n)} times)` : ""}`).join("; ")}.` : "")),
+      row("runs", c.counts.runs, "container runs", [[c.counts.versions, "commits"], [reps, "repetitions"]], "×",
+        `A container runs the suite: ${per.length === 1 ? `all ${esc(per[0])} experiments` : "every experiment"} on one commit, once. ` +
+        `The experiment count and the container count measure different things.`),
+    ].join("");
+    const none = k.without_executable_scenarios, notRun = k.planned_not_run;
+    const summary = `${esc(k.discovered)} reports found. We reviewed ${esc(k.selected)} and ran checks for ${esc(k.with_observations)}. ` +
+      (none ? `${cap(say(none))} ${nouns(none, "report", "reports")} had no runnable test.` : "Every reviewed report had a runnable test.") +
+      (notRun ? ` ${cap(say(notRun))} had a planned check that did not run.` : "");
+    return `<section class="metrics" id="metric-defs" aria-labelledby="mt-title"><h4 id="mt-title">What each total counts</h4>` +
+      `<p class="mt-sum" id="metric-summary">${summary}</p>` +
+      `<div class="scroll"><table class="mt-table"><thead><tr><th>Total</th><th>What it counts</th><th>What the page shows</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+  }
+
+  // The Experiments view of the Click case. The compare-defaults block and the metric definitions live inside it.
+  function clickExecution(arg) {
+    const c = arg && arg.outcomes ? arg : click;
+    const executed = c.outcomes.filter((o) => o.versions.length), contrasts = contrastOutcomes(c), reps = repeatsOf(c);
     const vers = c.versions.map((v) => v.label);
     const opts = (sel) => vers.map((v) => `<option value="${esc(v)}"${v === sel ? " selected" : ""}>${esc(v)}</option>`).join("");
-    return `<p>Every experiment ran ${esc(c.plan.repeats || 2)} times on each version in a fresh container with no network.
-      Each bar is what the code actually returned across consecutive versions; the dashed line is the PR's merge. Select an
-      experiment for its configuration, where its facts came from, and the raw logs.</p>
-      <div class="filters" style="justify-content:space-between">${plannerLegend()}</div>` +
-      plannerHTML(c, executed, { id: "matrix-wrap", expandable: true, aria: `Click #${c.pr.number}: every executed experiment by version` }) +
-      `<h4>Tested versions</h4>` + expander(`Show the ${c.versions.length} versions with their commits and dates`, versionsTable(c)) +
+    const pre = beforeVer(c), fix = afterVer(c);
+    return `<p class="ex-lede">Each row is one experiment, run on ${esc(c.versions.length)} exact commits${has(reps) ? `, ${esc(reps)} times each` : ""}, in fresh
+      containers with no network. Select a bar to pin its dates, commits and logs; select a row name for its configuration.
+      <span class="ex-rec">Recorded ${when(c.created_at)} · read-only · nothing is posted to GitHub.</span></p>` +
+      `<div class="grid-tools">${plannerLegend(c)}` +
+      (contrasts.length ? `<button class="chip" type="button" id="contrast-toggle" data-contrast-toggle data-n="${esc(contrasts.length)}" aria-expanded="false" aria-controls="contrast-rows">` +
+        `${icon("flask")}<span class="lbl">View ${esc(contrasts.length)} contrast tests</span></button>` : "") + `</div>` +
+      plannerHTML(c, executed, { id: "matrix-wrap", expandable: true, aria: `${c.repository} PR #${c.pr.number}: every executed scenario and control by version` }) +
+      (contrasts.length ? `<div class="contrast-rows" id="contrast-rows" hidden><h4>Contrast tests</h4><p class="small">Each copies one report's
+        configuration and changes a single setting, so a different result can only come from that setting. They have no expected
+        value, so they get no verdict.</p>` +
+        plannerHTML(c, contrasts, { id: "contrast-grid", expandable: true, aria: `${c.repository} PR #${c.pr.number}: contrast tests by version` }) + `</div>` : "") +
+      compareDefaults(c) + metricDefinitions(c) +
+      `<h4>Tested versions</h4>` + expander(`Show the ${esc(c.versions.length)} versions with their commits and dates`, versionsTable(c)) +
       `<h4 id="compare-versions">Compare two versions</h4>
-      <div class="filters"><label class="inline">From <select id="cmp-a">${opts("pre-fix")}</select></label>
-      <label class="inline">To <select id="cmp-b">${opts("fix")}</select></label></div><div id="cmp-out"></div>
+      <div class="filters"><label class="inline">From <select id="cmp-a">${opts(pre?.label)}</select></label>
+      <label class="inline">To <select id="cmp-b">${opts(fix?.label)}</select></label></div><div id="cmp-out" aria-live="polite"></div>
       <h4>Not executed</h4><p>${esc(Object.keys(c.not_executed).length)} scenarios could not be expressed by a safe experiment template and were reported instead of guessed.</p>` +
       expander("Show the reasons", `<ul class="small">${Object.entries(c.not_executed).map(([k, v]) => `<li>${code(k)}: ${esc(v)}</li>`).join("")}</ul>`);
   }
   function clickExecutionAfter(el) {
+    const root = el && el.querySelector ? el : document, c = click;
+    const sa = $("#cmp-a", root), sb = $("#cmp-b", root);
+    if (!sa || !sb) return;
+    const kindOf = (label) => { const v = c.versions.find((x) => x.label === label); return v ? KIND_LABEL[v.kind] || v.kind : ""; };
     const draw = () => {
-      const va = $("#cmp-a", el).value, vb = $("#cmp-b", el).value;
-      const rows = click.outcomes.filter((o) => o.versions.length).map((o) => [o, obsText(atVersion(o, va)), obsText(atVersion(o, vb))]);
+      const va = sa.value, vb = sb.value;
+      const rows = c.outcomes.filter((o) => o.versions.length).map((o) => [o, obsText(atVersion(o, va)), obsText(atVersion(o, vb))]);
       const diff = rows.filter((r) => r[1] !== r[2]);
-      $("#cmp-out", el).innerHTML = `<p>${esc(diff.length)} of ${esc(rows.length)} experiments behaved differently between ${code(va)} and ${code(vb)}.</p>` +
-        (diff.length ? `<div class="scroll"><table><thead><tr><th>Experiment</th><th>${esc(va)}</th><th>${esc(vb)}</th></tr></thead><tbody>${diff.map(([o, x, y]) =>
-          `<tr><td>${code(o.experiment_id)}</td><td class="mono small">${esc(x)}</td><td class="mono small">${esc(y)}</td></tr>`).join("")}</tbody></table></div>` : "");
+      $("#cmp-out", root).innerHTML = `<p>${esc(diff.length)} of ${esc(rows.length)} scenario and control experiments behaved differently between ${code(va)} (${esc(kindOf(va))}) and ${code(vb)} (${esc(kindOf(vb))}).</p>` +
+        (diff.length ? `<div class="scroll"><table class="cmp-table"><thead><tr><th>Experiment</th><th>${esc(va)}</th><th>${esc(vb)}</th></tr></thead><tbody>${diff.map(([o, x, y]) =>
+          `<tr><td>${code(o.experiment_id)}<span class="small cond">${condHTML(conditionOf(c, experiment(c, o.experiment_id)).short)}</span></td><td class="mono small">${esc(x)}</td><td class="mono small">${esc(y)}</td></tr>`).join("")}</tbody></table></div>` : "");
     };
-    $("#cmp-a", el).addEventListener("change", draw); $("#cmp-b", el).addEventListener("change", draw); draw();
+    sa.addEventListener("change", draw); sb.addEventListener("change", draw); draw();
   }
+  // the contrast rows sit beside the grid behind one toggle; the metric definitions can open them too
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-contrast-toggle]");
+    if (t) {
+      const open = t.getAttribute("aria-expanded") !== "true", region = document.getElementById(t.getAttribute("aria-controls"));
+      t.setAttribute("aria-expanded", String(open));
+      if (region) region.hidden = !open;
+      $(".lbl", t).textContent = `${open ? "Hide" : "View"} ${t.dataset.n} contrast tests`;
+      return;
+    }
+    if (e.target.closest("[data-open-contrast]")) {
+      const b = $("#contrast-toggle");
+      if (!b) return;
+      if (b.getAttribute("aria-expanded") !== "true") b.click();
+      $("#contrast-rows")?.scrollIntoView({ block: "start" });
+      b.focus({ preventScroll: true });
+    }
+  });
 
   function clickDrafts() {
     const issues = Object.keys(click.regenerated.drafts).map(Number);
