@@ -231,6 +231,11 @@ def test_closure_only_when_every_report_scenario_is_resolved():
     assert recommendations(record, mixed, specs, [], [])[0].action != "Evidence supports closure for the reported scenario"
     still = [ok[0], ok[1].model_copy(update={"outcome": "STILL_REPRODUCIBLE"})]
     assert recommendations(record, still, specs, [], [])[0].action == "Keep open for further investigation"
+    # the same evidence on an issue that was already closed asks for a review of the closure, never to keep it open
+    closed = {**record, "related": [{"number": 1, "state": "closed"}]}
+    rec = recommendations(closed, still, specs, [], [])[0]
+    assert rec.action == "Review the closure decision"
+    assert any("already closed" in r for r in rec.reasons)
 
 
 def test_generated_experiments_drop_expectation_when_disputed():

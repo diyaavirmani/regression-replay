@@ -163,6 +163,9 @@ def recommendations(record: dict, outcomes: list[ScenarioOutcome], specs: dict[s
         else:
             action = "Keep open for further investigation"
             reasons = [f"{o.scenario_id}: {o.outcome}" + (f" ({o.reasons[0]})" if o.reasons else "") for o in report_side]
+        if state == "closed" and action == "Keep open for further investigation":
+            # a closed issue cannot be kept open: the finding is a reason to review the closure, not to reopen it
+            action = "Review the closure decision"
         if state == "closed" and action != "Evidence supports closure for the reported scenario":
             measured_any = any(v.status != "NOT_RUN" for o in mine for v in o.versions)
             reasons.append("the issue is already closed; this finding suggests revisiting that decision or its explanation"

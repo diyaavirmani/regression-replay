@@ -16,6 +16,7 @@ ACTION_TONE = {
     "Evidence supports closure for the reported scenario": "ok",
     "Clarify intended behaviour": "warn",
     "Keep open for further investigation": "bad",
+    "Review the closure decision": "bad",
     "Request additional reproduction information": "warn",
     "Add a regression test for an uncovered scenario": "info",
     "Review whether a release backport is required": "info",

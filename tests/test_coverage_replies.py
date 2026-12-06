@@ -149,6 +149,26 @@ def test_closed_issue_is_never_described_as_open():
         assert "already closed" in text
 
 
+def test_no_recommendation_or_draft_tells_anyone_to_keep_a_closed_issue_open():
+    """A recommendation must make sense for the issue's recorded state (design review, decision integrity)."""
+    checked = 0
+    for inv in regenerate.investigations():
+        record = json.loads((inv / "investigation.json").read_text())
+        state = {r["number"]: r.get("state") for r in record["related"]}
+        recs = json.loads((inv / "regenerated" / "recommendations.json").read_text())["recommendations"]
+        for r in recs:
+            if r["issue"] is not None and state.get(r["issue"]) == "closed":
+                checked += 1
+                assert "keep open" not in r["action"].lower(), (inv, r)
+        for p in (inv / "regenerated" / "drafts").glob("issue-*.md"):
+            if state.get(int(p.stem.split("-")[1])) == "closed":
+                assert not re.search(r"keep (this|it) open|reopen it", p.read_text(), re.I), p
+    assert checked
+    issue_3085 = [r for r in recorded("click-3030")[4] if r["issue"] == 3085]
+    assert issue_3085[0]["action"] == "Review the closure decision"
+    assert any("already closed" in reason for reason in issue_3085[0]["reasons"])
+
+
 def test_engine_limitations_are_not_blamed_on_the_reporter():
     cov, record, out, runs = click_summary()
     for issue in cov["issues"]:

@@ -3,7 +3,7 @@
 
 We reproduced the reported behaviour on Click 8.2.2, where omitting `--a-flag-with-value` returned the string `'False'`. After PR #3030, the same configuration returned `None`, and so did Click 8.3.0 and Click 8.3.1. The evidence supports closure for this specific scenario.
 
-No change to the issue is needed: it was already closed when the snapshot was recorded.
+No change to the issue is needed: it was already closed when the snapshot was recorded. If you still see this, could you share your Click version and the exact command?
 
 **Limits:** This covers only the configuration above. Each version is an exact commit, run twice in an isolated, offline container.
 

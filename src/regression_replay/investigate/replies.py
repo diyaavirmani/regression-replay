@@ -254,6 +254,7 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
         next_step = ("No change to the issue is needed: it was already closed when the snapshot was recorded."
                      if issue["recorded_state"]["state"] == "closed" else
                      f"Suggested next step: close this issue as fixed by #{pr}, if the maintainers agree.")
+        next_step += f" If you still see this, could you share your {project} version and the exact command?"
         uncertainty.append("This covers only the configuration above.")
     elif kind == "still_reproducible":
         k, o = pick("STILL_REPRODUCIBLE")
@@ -261,7 +262,10 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
         para.append(f"We ran the configuration from this report ({invocation(exps.get(k))}). It still "
                     f"{value_phrase((with_fix[0].get('observed') or [''])[0]) if with_fix else 'showed the reported behaviour'} "
                     f"on {span(with_fix)}, which contain PR #{pr}, so the evidence suggests that change does not resolve it.")
-        next_step = "Suggested next step: keep this open (or reopen it) and investigate further."
+        next_step = ("Suggested next step: review whether the closure should stand, because the reported behaviour was "
+                     "still measured on versions that contain the fix."
+                     if issue["recorded_state"]["state"] == "closed" else
+                     "Suggested next step: keep this open and investigate further.")
     elif kind == "expected_disputed":
         k, o = pick("NEEDS_CLARIFICATION") or report_first[0]
         groups = _groups(o)
