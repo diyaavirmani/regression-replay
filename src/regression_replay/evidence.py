@@ -69,10 +69,19 @@ def parse_junit_xml(path: Path) -> tuple[list[TestOutcome], list[datetime]]:
     return outcomes, stamps
 
 
+def _seconds(value: str | None) -> float:
+    """A JUnit ``time`` attribute; anything that is not a finite, non-negative number counts as 0."""
+    try:
+        seconds = float(value or 0)
+    except (TypeError, ValueError):
+        return 0.0
+    return seconds if seconds == seconds and 0 <= seconds < 1e9 else 0.0
+
+
 def _outcome(case: ET.Element) -> TestOutcome:
     name = _strip_call(case.get("name", ""))
     classname = case.get("classname", "")
-    duration = float(case.get("time") or 0)
+    duration = _seconds(case.get("time"))
     failure, error, skipped = case.find("failure"), case.find("error"), case.find("skipped")
     if skipped is not None:
         return TestOutcome(classname=classname, name=name, status="skipped", duration_s=duration,
@@ -186,7 +195,7 @@ def validate_side(run: SideRun, xml_paths: list[Path], classname: str, name: str
         files.append({"name": path.name, "sha256": digest(path.read_bytes())})
         try:
             parsed, stamps = parse_junit_xml(path)
-        except EvidenceError as exc:
+        except (EvidenceError, ValueError, OSError) as exc:
             problems.append(str(exc))
             continue
         for stamp in stamps:

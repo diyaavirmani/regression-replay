@@ -11,7 +11,7 @@ import shutil
 from pathlib import Path, PurePosixPath
 
 from ..adapters import pytest_adapter
-from ..gitrepo import Repo
+from ..gitrepo import Repo, write_into
 from ..models import Candidate, CandidatePool, digest
 from ..profile import Profile
 from ..sandbox import Docker
@@ -56,12 +56,13 @@ def collect(repo: Repo, profile: Profile, head: str, files: list[str], docker: D
     snapshot = work / "work"
     if work.exists():
         shutil.rmtree(work)
-    repo.export(head, snapshot)
-    for target, source in pytest_adapter.driver_files().items():
-        (snapshot / target).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, snapshot / target)
-    result = docker.run(pytest_adapter.collect_spec(profile, files), snapshot, work / "out")
-    shutil.rmtree(snapshot, ignore_errors=True)
+    try:
+        repo.export(head, snapshot)
+        for target, source in pytest_adapter.driver_files().items():
+            write_into(snapshot, target, Path(source).read_bytes())
+        result = docker.run(pytest_adapter.collect_spec(profile, files), snapshot, work / "out")
+    finally:
+        shutil.rmtree(snapshot, ignore_errors=True)
     export = result.exported.get(pytest_adapter.RESULTS)
     listing = Path(export) / ".rr-out" / "collected.txt" if export else None
     if not listing or not listing.exists():
@@ -86,11 +87,16 @@ def discover_python(repo: Repo, profile: Profile, base: str, head: str, docker: 
             source = repo.show(head, path) or ""
             try:
                 functions = parse_module(source)
-            except SyntaxError:
+            except (SyntaxError, ValueError, RecursionError, MemoryError):
                 notes.append(f"{path}: not parseable")
                 continue
             old_source = repo.show(base, path)
-            old = parse_module(old_source) if old_source else {}
+            try:
+                old = parse_module(old_source) if old_source else {}
+            except (SyntaxError, ValueError, RecursionError, MemoryError):
+                # an old version that does not parse (for example Python 2 syntax) counts as "every test changed"
+                notes.append(f"{path}: the baseline version is not parseable; treating its tests as new")
+                old = {}
             keep = []
             for name, fn in functions.items():
                 modified = name not in old or old[name].full != fn.full

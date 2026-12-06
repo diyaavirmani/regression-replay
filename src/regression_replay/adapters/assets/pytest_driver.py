@@ -9,7 +9,6 @@ usage: driver.py run <package> <node-id>
    host can prove that this revision's own source ran.
 3. Run pytest on exactly the requested node ID with JUnit XML output (or collect node IDs).
 """
-import hashlib
 import json
 import os
 import subprocess

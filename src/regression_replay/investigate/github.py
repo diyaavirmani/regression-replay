@@ -47,9 +47,13 @@ def _now() -> str:
 
 class GitHub:
     def __init__(self, snapshot_dir: Path | None = None, offline: bool = False, runner=subprocess.run,
-                 gh: str = "gh", timeout_s: float = 30, retries: int = 2, sleep=time.sleep):
+                 gh: str = "gh", timeout_s: float = 30, retries: int = 2, sleep=time.sleep,
+                 home: tuple[str, str] | None = None):
         if offline and snapshot_dir is None:
             raise GitHubError("offline mode needs a snapshot directory")
+        # The repository under investigation. File contents of any other repository are never read through this
+        # authenticated client (or from its snapshots); public_refs.py reads those anonymously.
+        self.home = (home[0].lower(), home[1].lower()) if home else None
         self.snapshot_dir = snapshot_dir
         self.offline = offline
         self._run = runner
@@ -70,6 +74,9 @@ class GitHub:
         params = {k: str(v) for k, v in (params or {}).items()}
         if not _ALLOWED.match(path):
             raise GitHubError(f"GitHub path {path!r} is not on the read-only allow-list")
+        contents = re.match(r"^repos/([\w.-]+)/([\w.-]+)/contents/", path)
+        if contents and self.home and (contents.group(1).lower(), contents.group(2).lower()) != self.home:
+            raise GitHubError("files in other repositories are read anonymously (public_refs), never with these credentials")
         for key in params:
             if not _PARAM_KEY.match(key):
                 raise GitHubError(f"invalid query parameter {key!r}")

@@ -17,7 +17,6 @@ from __future__ import annotations
 import argparse
 import html
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -32,7 +31,7 @@ REPO_URL = f"https://github.com/{REPO}"
 
 # Public files copied into the site, relative to the repository root. Nothing else is published.
 PUBLISH_DIRS = ["evidence", "docs/img", "benchmarks/results"]
-PUBLISH_FILES = ["benchmarks/v2/results.json", "benchmarks/v2/labels.json", "benchmarks/labels.json",
+PUBLISH_FILES = ["benchmarks/v2/results.json", "benchmarks/v2/labels.json", "benchmarks/v2/sie_comparison.json", "benchmarks/labels.json",
                  "benchmarks/runs.json", "LICENSE"]
 SITE_ASSETS = ["index.html", "assets/site.css", "assets/app.js", "assets/favicon.svg",
                "assets/fonts/PlusJakartaSans-latin.woff2", "assets/fonts/OFL.txt"]
@@ -55,6 +54,24 @@ V2_CASES = {"click": "click-3030", "humanize": "humanize-479", "kestra": "kestra
 BLOCKED_RUN = "blocked-push-20261204T104424Z-1e1696"
 # Stages gated by SieService(experimental=...) in investigate/workflow.py: GLiNER2 extraction and GLiNER2.5-Decide.
 EXPERIMENTAL_CAPABILITIES = {"structured_extraction", "classification"}
+
+
+
+
+def _load_coverage():
+    """investigate/coverage.py uses only the standard library; it is loaded by path so the build needs no install."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("rr_coverage", ROOT / "src/regression_replay/investigate/coverage.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+COVERAGE = _load_coverage()
+ISSUE_FIELDS = ("number", "title", "url", "recorded_state", "discovered_by", "discovery_label", "relationships", "ranks",
+                "scores", "after_merge", "reproduction_info", "scenarios", "experiments", "counts", "planned", "observed",
+                "valid_evidence", "coverage", "gaps", "controls_changed", "action", "secondary_actions", "reasons", "group",
+                "flags", "reply")
 
 
 # --------------------------------------------------------------------------------------------------------- helpers
@@ -276,10 +293,11 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
         "created_at": r.get("created_at"), "after_merge": r.get("after_merge"), "explicit": r.get("explicit"),
         "relationships": r.get("relationships", []), "evidence": r.get("evidence", []),
         "reproduction_info": r.get("reproduction_info"), "scores": r.get("scores", {}), "ranks": r.get("ranks", {}),
+        "reported_symptom": clip(r.get("reported_symptom"), 600), "closed_at": r.get("closed_at"),
         "investigated": r["number"] in selected} for r in inv["related"]]
     scenarios = {}
     for s in inv["scenarios"]:
-        def facts(field):
+        def facts(field, s=s):
             return [{"value": f.get("value"), "basis": f.get("basis"), "quote": clip(f.get("quote"), 400),
                      "source_url": f.get("source_url"), "field": f.get("field")} for f in s.get(field, [])]
         scenarios[s["id"]] = {"id": s["id"], "title": s.get("title"), "sources": s.get("sources", []),
@@ -288,7 +306,9 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
                               "reported_versions": facts("reported_versions"), "component": facts("component"),
                               "trigger": facts("trigger"), "questions": s.get("questions", []),
                               "role": (s.get("extraction") or {}).get("role"),
-                              "origin": (s.get("extraction") or {}).get("origin")}
+                              "origin": (s.get("extraction") or {}).get("origin"),
+                              "code": clip(((s.get("extraction") or {}).get("option") or {}).get("code"), 400),
+                              "missing": s.get("missing", [])}
     experiments = [{"id": e["id"], "scenario_id": e["scenario_id"], "role": e["role"], "template": e["template"],
                     "params": e["params"], "varies": e.get("varies"), "rationale": e.get("rationale"),
                     "symptom": e.get("symptom"), "expected": e.get("expected"), "derived_from": e.get("derived_from")}
@@ -325,6 +345,8 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
                   "digest": x.get("scope_digest")} for x in load(d / "approvals.json")] \
         if (d / "approvals.json").exists() else []
     perspectives = sorted(p.name for p in case.iterdir() if (p / "report.html").exists())
+    coverage, regenerated = v2_coverage(d, base, inv, out, plan)
+    runs = [(rel(p.parent) + "/", load(p)) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
     return {
         "key": key, "slug": slug, "perspective": perspective, "created_at": inv.get("created_at"),
         "repository": inv["repository"], "repository_url": plan.get("repository_url"),
@@ -336,9 +358,11 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
         "related": related, "selected": inv["selected"], "scenarios": scenarios, "experiments": experiments,
         "not_executed": {k: v for k, v in (inv.get("not_executed") or {}).items()},
         "outcomes": outcomes, "contrasts": out.get("contrasts", []), "backport": out.get("backport", []),
+        "contrast_runs": contrast_results(inv, runs),
+        "experiments_per_run": sorted({len({o.get("experiment_id") for o in r.get("observations", [])}) for _, r in runs}),
         "recommendations": recs, "drafts": drafts, "versions": versions, "runs": out.get("runs"),
         "executed": out.get("executed"), "sie_summary": inv["sie"]["summary"], "sie_calls": calls,
-        "approvals": approvals,
+        "approvals": approvals, "coverage": coverage, "regenerated": regenerated,
         "plan": {k: plan.get(k) for k in ("image", "limits", "repeats", "max_repeats", "time_budget_s",
                                           "max_executions", "test_file_sha256", "operations", "notes")},
         "counts": {"related": len(inv["related"]), "investigated": len(inv["selected"]),
@@ -354,6 +378,77 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
             "github_snapshots": f"evidence/v2/{slug}/github/", "sie_recordings": f"evidence/v2/{slug}/sie/"}.items()
             if v.startswith("https:") or (ROOT / v.rstrip("/")).exists()},
     }
+
+
+def observed_text(o: dict) -> str:
+    """One recorded observation in words, exactly as investigate/outcomes.observed_text writes it (that module needs
+    pydantic, which the build does not install; tests/test_site.py compares the two)."""
+    if o.get("exception") == "NoValueRecorded" and o.get("exit_code") not in (None, 0):
+        last = next((line.strip() for line in reversed((o.get("output") or "").splitlines()) if line.strip()), "")
+        return f"exited {o['exit_code']} before receiving a value" + (f": {last[:120]}" if last else "")
+    if o.get("exception"):
+        return f"raised {o['exception']}" + (f": {o['message'][:120]}" if o.get("message") else "")
+    if o.get("returned") is not None:
+        return f"returned {o['returned']} ({o.get('returned_type')})"
+    return o.get("note") or o.get("classification") or ""
+
+
+def contrast_results(inv: dict, runs: list[tuple[str, dict]]) -> list[dict]:
+    """Per-version results of the contrast experiments. outcomes.json keeps only a one-line finding for them, so the
+    rows are rebuilt from the recorded run.json files the way investigate/outcomes.version_results builds them."""
+    out = []
+    for e in inv.get("experiments", []):
+        if e.get("role") != "contrast":
+            continue
+        versions = []
+        for v in inv.get("versions", []):
+            mine = [(path, r) for path, r in runs if r.get("version") == v["label"]]
+            obs = [o for _, r in mine for o in r.get("observations", []) if o.get("experiment_id") == e["id"]]
+            valid = [o for o in obs if o.get("classification") != "invalid"]
+            kinds = {o.get("classification") for o in valid}
+            if not mine:
+                status = "NOT_RUN"
+            elif not valid:
+                status = "INCONCLUSIVE"
+            elif kinds == {"incompatible"}:
+                status = "INCOMPATIBLE"
+            elif len(kinds) > 1:
+                status = "INTERMITTENT"
+            else:
+                status = {"symptom": "REPRODUCED", "expected": "EXPECTED", "other": "OTHER"}.get(kinds.pop(), "INCONCLUSIVE")
+            versions.append({"version": v["label"], "sha": v["sha"], "status": status,
+                             "observed": sorted({observed_text(o) for o in valid})[:4], "executions": len(obs),
+                             "evidence": sorted({path for path, _ in mine})})
+        out.append({"experiment_id": e["id"], "derived_from": e.get("derived_from"), "varies": e.get("varies"),
+                    "versions": versions})
+    return out
+
+
+def v2_coverage(d: Path, base: str, inv: dict, out: dict, plan: dict) -> tuple[dict, dict]:
+    """The coverage summary and the regenerated drafts for one investigation. The committed regenerated/coverage.json
+    must match a fresh computation from the recorded files, or the build stops: the dashboard never shows stale totals."""
+    regen = d / "regenerated"
+    if not (regen / "coverage.json").exists() or not (regen / "recommendations.json").exists():
+        raise SystemExit(f"{rel(regen)} is missing; run python benchmarks/v2/regenerate.py")
+    stored = load(regen / "coverage.json")
+    recs = load(regen / "recommendations.json")["recommendations"]
+    runs = [load(p) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
+    times = {i["number"]: i["recorded_state"].get("retrieved_at") for i in stored["issues"]}
+    fresh = COVERAGE.summarise(inv, out, recs, runs, plan, times)
+    if fresh["counts"] != stored["counts"] or [i["coverage"] for i in fresh["issues"]] != [i["coverage"] for i in stored["issues"]]:
+        raise SystemExit(f"{rel(regen)} is stale; run python benchmarks/v2/regenerate.py")
+    if fresh["checks"]:
+        raise SystemExit(f"{rel(regen)}: inconsistent coverage: {'; '.join(fresh['checks'])}")
+    drafts = {}
+    for p in sorted((regen / "drafts").glob("issue-*.md")):
+        text = re.sub(r"^(<!--.*?-->\s*)+", "", p.read_text(), flags=re.S)
+        drafts[p.stem.split("-", 1)[1]] = {"text": text.strip(), "path": base + "regenerated/drafts/" + p.name}
+    coverage = {"execution_status": stored["execution_status"], "counts": stored["counts"], "label": stored.get("label"),
+                "issues": [{k: i.get(k) for k in ISSUE_FIELDS} for i in stored["issues"]]}
+    regenerated = {"drafts": drafts, "folder": base + "regenerated/", "summary": base + "regenerated/summary.md",
+                   "coverage": base + "regenerated/coverage.json", "recommendations": base + "regenerated/recommendations.json",
+                   "label": stored.get("label")}
+    return coverage, regenerated
 
 
 # ---------------------------------------------------------------------------------------------- results and safety
@@ -394,6 +489,7 @@ def results(metrics: dict, verifier: dict, v2: dict) -> dict:
                 "dedup_rule": verifier.get("dedup_rule")},
             "verified_executions": metrics["verified_executions"],
             "distinct_fixes_verified": metrics["distinct_fixes_verified"],
+            "distinct_fixes_executed": metrics["distinct_fixes_executed"],
             "control_attempts": metrics["control_attempts"], "distinct_control_tests": metrics["distinct_control_tests"],
             "sie_costs": metrics["sie_costs"],
             "median_execution_seconds": metrics["median_execution_seconds_per_verified_run"],
@@ -475,7 +571,39 @@ def models() -> list[dict]:
              "experimental": k in EXPERIMENTAL_CAPABILITIES} for k, v in configured.items()]
     if default and all(r["model"] != default.group(1) for r in rows):
         rows.append({"capability": "rerank", "model": default.group(1), "default_on": True, "experimental": False})
+    recordings = [load(p) for p in sorted((ROOT / "evidence/v2").glob("*/sie/*.json"))]
+    for r in rows:
+        mine = [x for x in recordings if x.get("model") == r["model"]]
+        lat = sorted(x["latency_ms"] for x in mine if isinstance(x.get("latency_ms"), (int, float)))
+        r["recorded"] = {"requests": len(mine), "endpoints": sorted({x.get("endpoint") for x in mine if x.get("endpoint")}),
+                         "stages": sorted({x.get("stage") for x in mine if x.get("stage")}),
+                         "median_latency_ms": lat[len(lat) // 2] if lat else None,
+                         "credits_reported": sum(x.get("credits") or 0 for x in mine),
+                         "without_credit_figure": sum(1 for x in mine if x.get("credits") is None)}
+        r["implementation"] = [{"path": path, "line": line, "what": what} for path, line, what in model_call_sites(r["capability"])]
     return rows
+
+
+# where each capability is called, found in the source at build time so the links follow the code
+CALL_SITES = {
+    "dense_embedding": [("src/regression_replay/investigate/discovery.py", r'sie\.encode\("discovery\.recall"', "discovery recall")],
+    "rerank": [("src/regression_replay/investigate/discovery.py", r'sie\.score\("discovery\.rerank"', "discovery rerank"),
+               ("src/regression_replay/investigate/workflow.py", r'sie\.score\("execution\.test_matching"', "existing-test matching"),
+               ("src/regression_replay/ranking.py", r"DEFAULT_MODEL\s*=", "V1 test ranking")],
+    "structured_extraction": [("src/regression_replay/investigate/workflow.py", r'extract_fields\("extraction\.fields"', "report field extraction")],
+    "classification": [("src/regression_replay/investigate/workflow.py", r'sie\.decide\("classification\.stance"', "comment stance")],
+}
+
+
+def model_call_sites(capability: str) -> list[tuple[str, int, str]]:
+    out = []
+    for path, pattern, what in CALL_SITES.get(capability, []):
+        lines = (ROOT / path).read_text().splitlines()
+        line = next((i for i, text in enumerate(lines, 1) if re.search(pattern, text)), None)
+        if line is None:
+            raise SystemExit(f"model call site for {capability} not found in {path}; update CALL_SITES")
+        out.append((path, line, what))
+    return out
 
 
 # --------------------------------------------------------------------------------------------------------- build
@@ -507,7 +635,20 @@ def build_data(info: dict) -> dict:
         "results": results(metrics, verifier, v2res),
         "sie_ledger": {"requests": len(ledger), "path": "evidence/v2/sie-budget.ledger.jsonl"},
         "safety": safety(), "runs": runs_index(registry, commits),
+        "sie_comparison": sie_comparison(v2res),
     }
+
+
+def sie_comparison(v2res: dict) -> dict:
+    """benchmarks/v2/sie_comparison.json, checked against results.json so the two can never disagree on the site."""
+    comp = load(ROOT / "benchmarks/v2/sie_comparison.json")
+    for case, row in comp["cases"].items():
+        for arm in ("with_sie", "without_sie"):
+            ref = v2res["cases"][case][f"{arm}/after_merge"]
+            if (len(row[arm]["related"]), row[arm]["experiments"], row[arm]["selected"]) != \
+                    (ref["discovery"]["related"], ref["experiments"], ref["selected"]):
+                raise SystemExit(f"benchmarks/v2/sie_comparison.json disagrees with results.json for {case} {arm}")
+    return comp
 
 
 def tracked_files() -> set[str] | None:
@@ -544,7 +685,7 @@ def rewrite_outbound(out: Path, commit: str | None, tracked: set[str] | None = N
     for page in (out / "evidence").rglob("*.html"):
         text = page.read_text()
 
-        def fix(m):
+        def fix(m, page=page):
             nonlocal changed
             url = m.group("url")
             if not url or url.startswith(("http:", "https:", "mailto:", "#", "data:", "javascript:")):
@@ -614,8 +755,32 @@ def write_listings(out: Path, commit: str | None) -> int:
     return count
 
 
+SITE_MARKERS = ("index.html", "assets/app.js", "assets/data.js")
+
+
+def replaceable(out: Path) -> str | None:
+    """Why ``out`` must not be deleted, or None. Only an empty folder or a previous site build is replaced."""
+    target = out.resolve()
+    protected = {Path("/").resolve(), Path.home().resolve(), ROOT.resolve(), *ROOT.resolve().parents}
+    if target in protected:
+        return f"refusing to replace {out}: it is the repository, one of its parents, the home folder or /"
+    if not target.exists():
+        return None
+    if not target.is_dir():
+        return f"refusing to replace {out}: it is not a folder"
+    entries = list(target.iterdir())
+    if not entries:
+        return None
+    if all((target / m).is_file() for m in SITE_MARKERS) and not any((target / x).exists() for x in (".git", "pyproject.toml", "src")):
+        return None
+    return f"refusing to replace {out}: it is not empty and is not a previous site build"
+
+
 def build(out: Path) -> dict:
     info = git_info()
+    problem = replaceable(out)
+    if problem:
+        raise SystemExit(problem)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)

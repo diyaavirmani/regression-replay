@@ -311,7 +311,7 @@ RUN_COLUMNS = ("Run", "Claim query", "Role", "Attempts, chooser and verdict", "P
 
 def _run_row(run_id: str, query: str, role: str, attempts: str, plain: str, files: str) -> str:
     cells = [f"<a class='mono' href='{_href(run_id + '/report.html')}'>{_e(run_id)}</a>", _e(query), _e(role), attempts, plain, files]
-    return "<tr>" + "".join(f"<td data-label='{_e(h)}'><div>{c}</div></td>" for h, c in zip(RUN_COLUMNS, cells)) + "</tr>"
+    return "<tr>" + "".join(f"<td data-label='{_e(h)}'><div>{c}</div></td>" for h, c in zip(RUN_COLUMNS, cells, strict=False)) + "</tr>"
 
 
 def _all_runs(data: dict) -> str:

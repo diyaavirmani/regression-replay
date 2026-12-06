@@ -1,0 +1,220 @@
+{
+ "checks": [],
+ "counts": {
+  "behaviour_changed": 0,
+  "clarification": 1,
+  "closure_supported": 0,
+  "complete_coverage": 1,
+  "container_runs": 10,
+  "discovered": 3,
+  "expected_container_runs": 10,
+  "experiments": 13,
+  "experiments_observed": 13,
+  "explicitly_linked": 0,
+  "found_through_sie": 1,
+  "further_investigation": 0,
+  "infrastructure_runs": 0,
+  "not_executed": 0,
+  "partial_coverage": 0,
+  "planned_not_run": 0,
+  "recorded_closed": 0,
+  "repeats": 2,
+  "review_recommended": 1,
+  "scenarios": 13,
+  "scenarios_not_executed": 0,
+  "selected": 1,
+  "valid_container_runs": 10,
+  "versions": 5,
+  "with_observations": 1,
+  "with_planned_experiments": 1,
+  "with_valid_evidence": 1,
+  "without_executable_scenarios": 0
+ },
+ "execution_status": "complete",
+ "issues": [
+  {
+   "action": "Clarify intended behaviour",
+   "after_merge": true,
+   "controls_changed": [],
+   "counts": {
+    "complete_experiments": 6,
+    "observations": 60,
+    "observed_experiments": 6,
+    "planned_experiments": 6,
+    "planned_observations": 60,
+    "valid_experiments": 6,
+    "valid_observations": 60
+   },
+   "coverage": "complete",
+   "discovered_by": [
+    "sie"
+   ],
+   "discovery_label": "Found through SIE",
+   "experiments": [
+    {
+     "complete": true,
+     "id": "i524_s1",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 10,
+     "role": "control",
+     "scenario_id": "i524_s1",
+     "template": "python_call",
+     "valid": 10,
+     "versions_with_valid": 5
+    },
+    {
+     "complete": true,
+     "id": "i524_s2",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 10,
+     "role": "control",
+     "scenario_id": "i524_s2",
+     "template": "python_call",
+     "valid": 10,
+     "versions_with_valid": 5
+    },
+    {
+     "complete": true,
+     "id": "i524_s3",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 10,
+     "role": "scenario",
+     "scenario_id": "i524_s3",
+     "template": "python_call",
+     "valid": 10,
+     "versions_with_valid": 5
+    },
+    {
+     "complete": true,
+     "id": "i524_s4",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 10,
+     "role": "control",
+     "scenario_id": "i524_s4",
+     "template": "python_call",
+     "valid": 10,
+     "versions_with_valid": 5
+    },
+    {
+     "complete": true,
+     "id": "i524_s5",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 10,
+     "role": "scenario",
+     "scenario_id": "i524_s5",
+     "template": "python_call",
+     "valid": 10,
+     "versions_with_valid": 5
+    },
+    {
+     "complete": true,
+     "id": "i524_s6",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 10,
+     "role": "control",
+     "scenario_id": "i524_s6",
+     "template": "python_call",
+     "valid": 10,
+     "versions_with_valid": 5
+    }
+   ],
+   "flags": {
+    "already_closed": false,
+    "behaviour_changed": false,
+    "clarification": true,
+    "closure_supported": false,
+    "explicitly_linked": false,
+    "found_through_sie": true,
+    "further_investigation": false,
+    "missing_execution": false,
+    "partial_coverage": false,
+    "review_recommended": true
+   },
+   "gaps": [],
+   "group": "clarification",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 524,
+   "observed": true,
+   "outcomes": {
+    "i524_s1": "INCONCLUSIVE",
+    "i524_s2": "PRESERVED",
+    "i524_s3": "NEEDS_CLARIFICATION",
+    "i524_s4": "PRESERVED",
+    "i524_s5": "NEEDS_CLARIFICATION",
+    "i524_s6": "PRESERVED"
+   },
+   "planned": true,
+   "ranks": {
+    "bm25": 1,
+    "dense": 1,
+    "rerank": 1
+   },
+   "reasons": [
+    "the expected behaviour is not defined or is disputed in the sources",
+    "observed 4.15.0: raised OverflowError: cannot convert float infinity to integer; 4.16.0: raised OverflowError: cannot convert float infinity to integer; pre-fix: raised OverflowError: cannot convert float infinity to integer; fix: raised OverflowError: cannot convert float infinity to integer; 4.17.0: raised OverflowError: cannot convert float infinity to integer"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": null,
+    "retrieved_at": "2026-12-05T16:35:24+00:00",
+    "state": "open"
+   },
+   "rejected_observations": [],
+   "relationships": [
+    "semantically similar to the PR (SIE rerank 1.00 >= 0.5)"
+   ],
+   "reply": {
+    "kind": "expected_disputed",
+    "labels": [
+     "Expected behaviour disputed"
+    ],
+    "modifiers": [],
+    "path": "regenerated/drafts/issue-524.md"
+   },
+   "reproduction_info": "partial",
+   "scenarios": {
+    "from_comments": [],
+    "from_report": [
+     "i524_s1",
+     "i524_s2",
+     "i524_s3",
+     "i524_s4",
+     "i524_s5",
+     "i524_s6"
+    ],
+    "not_executed": [],
+    "tested": [
+     "i524_s1",
+     "i524_s2",
+     "i524_s3",
+     "i524_s4",
+     "i524_s5",
+     "i524_s6"
+    ],
+    "total": 6
+   },
+   "scores": {
+    "bm25": 21.0687,
+    "dense": 0.7908,
+    "rerank": 0.9995
+   },
+   "secondary_actions": [],
+   "title": "naturaltime() and precisedelta() raise OverflowError on float('inf'), unlike naturaldelta()",
+   "url": "https://github.com/python-humanize/humanize/issues/524",
+   "valid_evidence": true
+  }
+ ],
+ "label": "REGENERATED. Recomputed from the recorded evidence by benchmarks/v2/regenerate.py with the current evidence-aware rules. The original outcomes.json, drafts/ and report files from the run are unchanged.",
+ "perspective": "after_merge",
+ "pr": 479,
+ "repository": "python-humanize/humanize",
+ "source": "evidence/v2/humanize-479/after_merge"
+}

@@ -277,7 +277,7 @@ class SieService:
             self._invalid(call, "encode returned a different number of items")
             return None, call
         vectors, dims = {}, None
-        for (iid, _), row in zip(items, rows):
+        for (iid, _), row in zip(items, rows, strict=False):
             values = ((row or {}).get("dense") or {}).get("values")
             if not isinstance(values, list) or not values or not all(isinstance(x, (int, float)) and math.isfinite(x) for x in values):
                 self._invalid(call, f"encode returned an invalid vector for {iid}")
@@ -341,6 +341,6 @@ class SieService:
 
 
 def cosine(a: list[float], b: list[float]) -> float:
-    dot = sum(x * y for x, y in zip(a, b))
+    dot = sum(x * y for x, y in zip(a, b, strict=False))
     na, nb = math.sqrt(sum(x * x for x in a)), math.sqrt(sum(y * y for y in b))
     return dot / (na * nb) if na and nb else 0.0

@@ -155,7 +155,7 @@ def test_requests_start_at_most_four_per_second_and_follow_a_lower_server_limit(
     for _ in range(11):
         c.post("/v1/score/m", {})
         starts.append(c._last_start)
-    gaps = [round(b - a, 6) for a, b in zip(starts, starts[1:])]
+    gaps = [round(b - a, 6) for a, b in zip(starts, starts[1:], strict=False)]
     assert all(g >= 1 / SIE_MAX_RPS for g in gaps)          # never faster than 4 per second
     assert gaps[5:8] == [0.5, 0.5, 0.5]                      # the server said 2 per second
     assert c.effective_rps == SIE_MAX_RPS and c.server_rps == 50  # a higher server limit does not raise ours

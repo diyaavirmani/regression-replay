@@ -34,6 +34,8 @@ init_command = ["mongosh", "--quiet", "--eval", "rs.initiate({_id: 'rr', members
 uri_env = "RR_MONGODB_URI"
 uri = "mongodb://mongodb:27017/test"
 memory_mb = 1536
+# The image's own mongodb user (uid 999 owns /data/db), so the service needs no capabilities at all.
+user = "999:999"
 
 [[service_overlays]]
 path = "src/test/java/io/kestra/plugin/mongodb/MongoDbContainer.java"

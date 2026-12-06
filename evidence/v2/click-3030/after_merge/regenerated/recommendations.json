@@ -1,0 +1,202 @@
+{
+ "label": "REGENERATED. Recomputed from the recorded evidence by benchmarks/v2/regenerate.py with the current evidence-aware rules. The original outcomes.json, drafts/ and report files from the run are unchanged.",
+ "source": "evidence/v2/click-3030/after_merge",
+ "recommendations": [
+  {
+   "issue": 3054,
+   "scenario_ids": [
+    "i3054_s2",
+    "i3054_s1"
+   ],
+   "action": "Clarify intended behaviour",
+   "reasons": [
+    "the expected behaviour is not defined or is disputed in the sources",
+    "observed 7.1.2: returned None (NoneType); 8.0.1: returned None (NoneType); 8.2.1: returned None (NoneType); reported-9caedb92: returned 'False' (str); 8.2.2: returned 'False' (str); pre-fix: returned 'False' (str); fix: returned 'False' (str); reported-10b77f98: returned 'False' (str); 8.3.0: returned 'False' (str); 8.3.1: returned 'False' (str)",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3054,
+   "scenario_ids": [
+    "i3054_s1"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: callback= is not supported by the click_option template; is_eager= is not supported by the click_option template"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3024,
+   "scenario_ids": [
+    "i3024_s1",
+    "i3024_s5",
+    "i3024_s2",
+    "i3024_s3",
+    "i3024_s4"
+   ],
+   "action": "Evidence supports closure for the reported scenario",
+   "reasons": [
+    "i3024_s1: reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on 7.1.2, 8.0.1, 8.2.1, fix, reported-10b77f98, 8.3.0, 8.3.1"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3024,
+   "scenario_ids": [
+    "i3024_s2",
+    "i3024_s3",
+    "i3024_s4"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: shares the destination 'transformation' with another option (the template runs one option)",
+    "the configuration uses features the safe template cannot express: flag_value=Mode.FOO is not a literal; type=click.UNPROCESSED (only str, int, float and bool are supported); shares the destination 'mo",
+    "the configuration uses features the safe template cannot express: type=ConfigParamType() (only str, int, float and bool are supported); shares the destination 'config' with another option (the templat"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3050,
+   "scenario_ids": [
+    "i3050_s2"
+   ],
+   "action": "Evidence supports closure for the reported scenario",
+   "reasons": [
+    "i3050_s2: reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on 7.1.2, 8.0.1, 8.2.1, fix, reported-10b77f98, 8.3.0, 8.3.1"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3025,
+   "scenario_ids": [
+    "i3025_s1"
+   ],
+   "action": "Evidence supports closure for the reported scenario",
+   "reasons": [
+    "i3025_s1: reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on 7.1.2, 8.0.1, 8.2.1, fix, reported-10b77f98, 8.3.0, 8.3.1"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3085,
+   "scenario_ids": [
+    "i3085_s1"
+   ],
+   "action": "Review the closure decision",
+   "reasons": [
+    "i3085_s1: NOT_REPRODUCED (the version the reporter called bad (8.3.0) and the version they called good (8.2.1) behaved the same here)",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation",
+    "a control from this report changed behaviour at the PR (see the separate recommendation)"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3085,
+   "scenario_ids": [
+    "i3085_s1"
+   ],
+   "action": "Review a behaviour change introduced by the PR",
+   "reasons": [
+    "i3085_s1_given: behaviour changed between the PR's parent and its merge commit: pre-fix returned 'Flag' (str); fix exited 2 before receiving a value: Error: Option '--name' requires an argument."
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3028,
+   "scenario_ids": [
+    "i3028_s1"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: type=click.Choice(MyOpt) (only str, int, float and bool are supported); prompt= is not supported by the click_option template",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 3084,
+   "scenario_ids": [
+    "i3084_s1",
+    "i3084_s2",
+    "i3084_s3",
+    "i3084_s4",
+    "i3084_s5",
+    "i3084_s6",
+    "i3084_s7"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "no version where the problem occurs is among the investigated versions",
+    "the configuration uses features the safe template cannot express: shares the destination 'livereload' with another option (the template runs one option)",
+    "the configuration uses features the safe template cannot express: shares the destination 'build_type' with another option (the template runs one option)",
+    "the configuration uses features the safe template cannot express: type=click.Path(exists=True) (only str, int, float and bool are supported)",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 2012,
+   "scenario_ids": [
+    "i2012_s4",
+    "i2012_s1",
+    "i2012_s2",
+    "i2012_s3",
+    "i2012_s5",
+    "i2012_s6"
+   ],
+   "action": "Add a regression test for an uncovered scenario",
+   "reasons": [
+    "the configuration uses features the safe template cannot express: flag_value=Class1 is not a literal; shares the destination 'config_cls' with another option (the template runs one option); flag_value=Class2 is not a literal",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": 1992,
+   "scenario_ids": [
+    "i1992_s1"
+   ],
+   "action": "Request additional reproduction information",
+   "reasons": [
+    "no code the safe templates can parse (a call or option declaration)",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": null,
+   "scenario_ids": [
+    "i3024_s1",
+    "i3025_s1"
+   ],
+   "action": "Consider linking related issues",
+   "reasons": [
+    "i3024_s1 and i3025_s1 use the same normalised configuration"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": null,
+   "scenario_ids": [
+    "i3024_s5",
+    "i3025_s1"
+   ],
+   "action": "Consider linking related issues",
+   "reasons": [
+    "i3024_s5 and i3025_s1 use the same normalised configuration"
+   ],
+   "draft_response": ""
+  },
+  {
+   "issue": null,
+   "scenario_ids": [],
+   "action": "Review whether a release backport is required",
+   "reasons": [
+    "8.2.2: 4 scenario(s) reproduced, 0 showed the expected behaviour; Release support status unknown"
+   ],
+   "draft_response": ""
+  }
+ ]
+}

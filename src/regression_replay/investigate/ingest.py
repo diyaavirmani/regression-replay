@@ -1,7 +1,10 @@
 """Turn GitHub API records into an investigation's inputs, with provenance and time perspective.
 
 ``at_merge``     only what existed when the PR merged (or before an explicit cutoff): documents, comments and
-                 issues created later are excluded, so a historical evaluation cannot see the future.
+                 issues created later are excluded, so a historical evaluation cannot see the future. Issue state and
+                 title are reconstructed from timeline events (closed/reopened/renamed) where GitHub provides them and
+                 are marked ``unknown`` where it does not. Text edits cannot be undone: the REST API has no edit
+                 history, so bodies and comments are the current text, and comments edited after the cutoff are listed.
 ``after_merge``  everything retrieved, with each item marked as before or after the merge.
 All text is untrusted data: it is parsed, never executed.
 """
@@ -151,6 +154,48 @@ def ingest_issue(gh: GitHub, owner: str, repo: str, number: int, cutoff: str | N
     return issue, docs, events
 
 
+def historical_view(gh: GitHub, owner: str, repo: str, number: int, issue: dict, cutoff: str) -> dict:
+    """What can be reconstructed about an issue as it was at ``cutoff`` from recorded timeline events.
+
+    * state: the last ``closed``/``reopened`` event at or before the cutoff; ``open`` if there is none; ``unknown`` when
+      the timeline cannot be read.
+    * title: undone through ``renamed`` events after the cutoff (each records the previous title).
+    * body and comment text: GitHub's REST API keeps no edit history, so the current text is used and labelled; comments
+      whose ``updated_at`` is after the cutoff are listed as possibly edited later.
+    Events after the cutoff are used only to undo later changes; their content is never read as evidence."""
+    out = {"cutoff": cutoff, "state": "unknown", "state_basis": "timeline unavailable", "closed_at": None,
+           "title": issue.get("title", ""), "title_basis": "current title (no rename recorded after the cutoff)",
+           "body_basis": "current text; GitHub's REST API keeps no edit history, so edits cannot be undone",
+           "comments_edited_after_cutoff": []}
+    try:
+        timeline = gh.timeline(owner, repo, number)
+    except GitHubError:
+        return out
+    state, closed_at = "open", None
+    renames = []
+    for ev in timeline:
+        at = ev.get("created_at") or ""
+        if ev.get("event") in ("closed", "reopened") and visible(at, cutoff):
+            state, closed_at = ("closed", at) if ev["event"] == "closed" else ("open", None)
+        elif ev.get("event") == "renamed" and at and not visible(at, cutoff):
+            renames.append((at, (ev.get("rename") or {}).get("from")))
+    out.update(state=state, closed_at=closed_at, state_basis="closed/reopened timeline events up to the cutoff")
+    if renames:
+        earliest = min(renames)[1]
+        if isinstance(earliest, str) and earliest:
+            out.update(title=earliest, title_basis="renamed after the cutoff; the title before the first later rename")
+        else:
+            out.update(title_basis="renamed after the cutoff, but the earlier title is not recorded (unknown)")
+    try:
+        comments = gh.issue_comments(owner, repo, number)
+    except GitHubError:
+        comments = []
+    out["comments_edited_after_cutoff"] = [c.get("html_url", "") for c in comments
+                                           if visible(c.get("created_at", ""), cutoff)
+                                           and not visible(c.get("updated_at") or c.get("created_at", ""), cutoff)][:20]
+    return out
+
+
 def permalinks(text: str) -> list[str]:
     return list(dict.fromkeys(m.group(0) for m in PERMALINK.finditer(text or "")))
 
@@ -167,22 +212,39 @@ def _balanced_end(lines: list[str], start: int, end: int, max_lines: int) -> int
     return end
 
 
-def fetch_permalink(gh: GitHub, url: str, retrieved: str, max_lines: int = 40) -> Document | None:
-    """Read the source lines a report links to with a commit permalink (read-only contents API)."""
+def fetch_permalink(gh: GitHub, url: str, retrieved: str, max_lines: int = 40, public=None,
+                    home: tuple[str, str] | None = None) -> Document | None:
+    """Read the source lines a report links to with a commit permalink.
+
+    Links into the investigated repository itself use the read-only GitHub contents API. Links into any other
+    repository go through ``public`` (an anonymous, public-only reader, see public_refs.py) and never through ``gh``,
+    so the operator's credentials are never used for them; without ``public`` they are skipped."""
     m = PERMALINK.match(url)
     if not m:
         return None
     owner, repo, sha, path, start, end = m.groups()
     start_i, end_i = int(start), int(end or start)
     if end_i < start_i or end_i - start_i > max_lines:
+        if public is not None and home and (owner.lower(), repo.lower()) != (home[0].lower(), home[1].lower()):
+            public.records.append({"url": url, "status": "skipped", "reason": f"line range longer than {max_lines} lines",
+                                   "access": "anonymous"})
         return None
-    try:
-        blob = gh.get(f"repos/{owner}/{repo}/contents/{path}", {"ref": sha})
-    except GitHubError:
-        return None
-    if not isinstance(blob, dict) or blob.get("encoding") != "base64":
-        return None
-    lines = base64.b64decode(blob.get("content", "")).decode(errors="replace").splitlines()
+    external = home is not None and (owner.lower(), repo.lower()) != (home[0].lower(), home[1].lower())
+    if external:
+        if public is None:
+            return None
+        text = public.read(url, owner, repo, sha, path)
+        if text is None:
+            return None
+        lines = text.splitlines()
+    else:
+        try:
+            blob = gh.get(f"repos/{owner}/{repo}/contents/{path}", {"ref": sha})
+        except GitHubError:
+            return None
+        if not isinstance(blob, dict) or blob.get("encoding") != "base64":
+            return None
+        lines = base64.b64decode(blob.get("content", "")).decode(errors="replace").splitlines()
     end_i = _balanced_end(lines, start_i, end_i, max_lines)
     excerpt = "\n".join(lines[start_i - 1:end_i])
     return Document(Source(url=url, kind="commit", author=f"{owner}/{repo}", retrieved_at=retrieved),

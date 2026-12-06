@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .adapters import gradle, pytest_adapter
 from .evidence import validate_side
-from .gitrepo import Repo
+from .gitrepo import GitError, Repo, contained, write_into
 from .models import Claim, SideRun, digest
 from .plan import AttemptPlan, ReplayPlan
 from .policy import Policy
@@ -33,20 +33,26 @@ def materialise(repo: Repo, profile: Profile, plan: ReplayPlan, attempt: Attempt
     for overlay in attempt.overlays:
         if overlay.applies_to == "baseline" and side != "baseline":
             continue
-        target = destination / overlay.path
-        if overlay.kind == "test":
-            content = repo.show(plan.candidate, overlay.path)
-            if content is None or digest(content) != overlay.sha256:
-                raise ReplayBlocked(f"overlay content for {overlay.path} no longer matches the approved digest")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(content, encoding="utf-8")
-        else:
-            spec = next(s for s in profile.service_overlays if s.path == overlay.path)
-            data = profile.overlay_file(spec).read_bytes()
-            if digest(data) != overlay.sha256:
-                raise ReplayBlocked(f"service overlay {overlay.path} changed after approval")
-            target.write_bytes(data)
-    test_file = destination / attempt.test_file
+        try:
+            if overlay.kind == "test":
+                content = repo.show(plan.candidate, overlay.path)
+                if content is None or digest(content) != overlay.sha256:
+                    raise ReplayBlocked(f"overlay content for {overlay.path} no longer matches the approved digest")
+                write_into(destination, overlay.path, content)
+            else:
+                spec = next((s for s in profile.service_overlays if s.path == overlay.path), None)
+                if spec is None:
+                    raise ReplayBlocked(f"service overlay {overlay.path} is no longer in the profile")
+                data = profile.overlay_file(spec).read_bytes()
+                if digest(data) != overlay.sha256:
+                    raise ReplayBlocked(f"service overlay {overlay.path} changed after approval")
+                write_into(destination, overlay.path, data)
+        except GitError as exc:
+            raise ReplayBlocked(f"overlay {overlay.path} refused: {exc}") from None
+    try:
+        test_file = contained(destination, attempt.test_file)
+    except GitError as exc:
+        raise ReplayBlocked(str(exc)) from None
     if not test_file.is_file():
         raise ReplayBlocked(f"{attempt.test_file} does not exist on {side} even after the approved overlays")
     return digest(test_file.read_text(encoding="utf-8"))
@@ -63,13 +69,18 @@ def _start_services(docker: Docker, profile: Profile, attempt: AttemptPlan, tag:
             if svc.name not in attempt.services:
                 continue
             name = f"rr-svc-{svc.name}-{tag}"
+            started.append(name)  # recorded before the start so a partial start is still removed
             docker.start_service(svc.image, name, network, svc.command,
-                                 Limits(cpus=2, memory_mb=svc.memory_mb, pids=2048), alias=svc.name)
-            started.append(name)
+                                 Limits(cpus=2, memory_mb=svc.memory_mb, pids=2048), alias=svc.name,
+                                 user=svc.user, cap_add=tuple(svc.cap_add))
             deadline = time.monotonic() + 90
             while True:
-                probe = docker.exec(name, svc.ready_command, timeout=30)
-                if probe.returncode == 0 and probe.stdout.strip():
+                try:
+                    probe = docker.exec(name, svc.ready_command, timeout=30)
+                    ready = probe.returncode == 0 and bool(probe.stdout.strip())
+                except SandboxError:
+                    ready = False  # a probe that hangs counts as "not ready yet"
+                if ready:
                     break
                 if time.monotonic() > deadline:
                     raise SandboxError(f"service {svc.name} did not become ready")
@@ -103,10 +114,18 @@ def run_side(repo: Repo, profile: Profile, plan: ReplayPlan, attempt: AttemptPla
              repeat: int, out: Path, docker: Docker, policy: Policy) -> SideRun:
     adapter = _adapter(profile)
     workdir = out / "workspace"
-    test_hash = materialise(repo, profile, plan, attempt, side, workdir / "work")
-    for target, source in adapter.driver_files().items():
-        (workdir / "work" / target).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, workdir / "work" / target)
+    if workdir.exists():  # left behind by an earlier refused attempt; never reuse a snapshot
+        shutil.rmtree(workdir)
+    try:
+        test_hash = materialise(repo, profile, plan, attempt, side, workdir / "work")
+        for target, source in adapter.driver_files().items():
+            write_into(workdir / "work", target, Path(source).read_bytes())
+    except GitError as exc:
+        shutil.rmtree(workdir, ignore_errors=True)
+        raise ReplayBlocked(f"the {side} snapshot could not be prepared safely: {exc}") from None
+    except BaseException:
+        shutil.rmtree(workdir, ignore_errors=True)
+        raise
     revision = plan.baseline if side == "baseline" else plan.candidate
     test_overlay = next((o.sha256 for o in attempt.overlays if o.kind == "test" and o.path == attempt.test_file), None)
     record = dict(side=side, repeat=repeat, revision=revision, selector=attempt.selector, test_file=attempt.test_file,

@@ -221,9 +221,31 @@ class Agent:
         return run
 
     # ---------------------------------------------------------------- execution
+    def environment_changes(self, plan: ReplayPlan) -> list[str]:
+        """Differences between the profile used now and the one the plan (and so the approval) was made with."""
+        changes = []
+        if self.profile.fingerprint() != plan.profile_fingerprint:
+            changes.append("the repository profile changed after planning (fingerprint "
+                           f"{plan.profile_fingerprint[:12]} -> {self.profile.fingerprint()[:12]})")
+        if self.profile.runtime.image != plan.image:
+            changes.append(f"runtime image {plan.image} -> {self.profile.runtime.image}")
+        if self.profile.limits.model_dump() != plan.limits:
+            changes.append("execution limits changed")
+        if self.profile.repeats != plan.repeats:
+            changes.append(f"repeats {plan.repeats} -> {self.profile.repeats}")
+        return changes
+
     def execute(self, run: Run) -> str:
         plan = run.plan()
         policy = Policy(run.audit, run.approvals())
+        changes = self.environment_changes(plan)
+        if changes:
+            reason = "; ".join(changes) + ". Execution uses only the approved environment: plan and approve again."
+            run.audit.record("execute_test", "denied", "scope changed", reason,
+                             inputs={"plan_profile_fingerprint": plan.profile_fingerprint,
+                                     "profile_fingerprint": self.profile.fingerprint()})
+            run.transition("BLOCKED", reason, changes=changes)
+            return "BLOCKED"
         docker = self.docker or Docker()
         while True:
             attempt = plan.attempts[-1]
@@ -255,7 +277,13 @@ class Agent:
                     run.transition(final, "; ".join(decision.reasons))
                 return final
             run.transition("ALTERNATIVE_REQUIRED", "the test passed on both revisions; choosing one distinct alternative")
-            alternative = self.select_alternative(run, plan, policy)
+            try:
+                alternative = self.select_alternative(run, plan, policy)
+            except RankingError as exc:
+                # The ranking service failed, so nothing can be said about alternatives: one final state, UNVERIFIED.
+                run.transition("UNVERIFIED", f"the first test passed on both revisions and the alternative ranking is "
+                                             f"unavailable ({exc}); no alternative was tried")
+                return "UNVERIFIED"
             if alternative is None:
                 run.transition("NOT_DEMONSTRATED", "no distinct alternative candidate is available")
                 return "NOT_DEMONSTRATED"
@@ -275,11 +303,7 @@ class Agent:
             ", ".join(missing)
         policy.authorize("select_alternative", inputs={"excluded": sorted(tried), "missing": missing})
         strategy = plan.primary_strategy
-        try:
-            ranking = rank(strategy, query, pool, self.sie, self.model, exclude=tried)
-        except RankingError as exc:
-            run.transition("UNVERIFIED", f"alternative ranking unavailable: {exc}")
-            return None
+        ranking = rank(strategy, query, pool, self.sie, self.model, exclude=tried)  # RankingError: caller decides
         plan.rankings.append(ranking)
         (run.dir / "rankings.json").write_text(json.dumps([r.model_dump() for r in plan.rankings], indent=2))
         chosen = by_id[ranking.top()]

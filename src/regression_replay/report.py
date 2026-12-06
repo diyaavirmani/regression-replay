@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
+from .text import md_code, md_text, safe_url
 from .models import Candidate, Claim, SideRun
 from .verify import _identity_problems, decide
 
@@ -257,7 +258,7 @@ def _short(sha: str | None) -> str:
 
 def _md_links(ev: dict) -> str:
     if ev.get("status") != "ok":
-        return ev.get("detail", "no evidence")
+        return md_text(ev.get("detail", "no evidence"))
     parts = [f"[side.json]({quote(ev['side_json'])})"]
     parts += [f"[JUnit XML]({quote(x)})" for x in ev["junit"]]
     if ev.get("stdout"):
@@ -266,42 +267,47 @@ def _md_links(ev: dict) -> str:
 
 
 def render_markdown(s: dict) -> str:
+    """Markdown report. Text that comes from reports, repositories or test output is escaped (md_text, md_code)
+    so it cannot add links, HTML, table cells or headings."""
     plan = s["plan"]
     if plan is None:
-        return f"# Regression Replay {s['run_id']}\n\nState: {s['state']}\n"
-    lines = [f"# Regression Replay: {plan['repository']}", "",
-             f"**Verdict: {s['final_verdict'] or s['state']}**. {s.get('headline', '')}", "",
-             f"- Claim: {plan['claim']['observable_assertion']}", f"- Source: {plan['claim']['source_url']}",
-             f"- Baseline: `{plan['baseline']}`", f"- Candidate: `{plan['candidate']}`",
-             f"- Candidate pool: {s['pool_size']} tests; primary ranking: {plan['primary_strategy']}", ""]
+        return f"# Regression Replay {md_text(s['run_id'])}\n\nState: {md_text(s['state'])}\n"
+    source = plan["claim"]["source_url"]
+    lines = [f"# Regression Replay: {md_text(plan['repository'])}", "",
+             f"**Verdict: {md_text(s['final_verdict'] or s['state'])}**. {md_text(s.get('headline', ''))}", "",
+             f"- Claim: {md_text(plan['claim']['observable_assertion'])}",
+             f"- Source: {safe_url(source) or md_code(source)}",
+             f"- Baseline: {md_code(plan['baseline'])}", f"- Candidate: {md_code(plan['candidate'])}",
+             f"- Candidate pool: {s['pool_size']} tests; primary ranking: {md_text(plan['primary_strategy'])}", ""]
     for a in s["attempts"]:
         att, dec = a["attempt"], a["decision"]
-        lines += [f"## Attempt {att['attempt']}: {dec['verdict']}", "", a["headline"], "",
-                  f"- Test: `{att['selector']}` ({'guided, ' if att['guided'] else ''}{att['selection_reason']})",
-                  f"- Test file sha256: `{att['test_file_sha256']}`",
-                  f"- Overlays: " + (", ".join(f"{o['kind']} {o['path']} ({o['sha256'][:12]})" for o in att["overlays"]) or "none"),
+        lines += [f"## Attempt {att['attempt']}: {md_text(dec['verdict'])}", "", md_text(a["headline"]), "",
+                  f"- Test: {md_code(att['selector'])} ({'guided, ' if att['guided'] else ''}{md_text(att['selection_reason'])})",
+                  f"- Test file sha256: {md_code(att['test_file_sha256'])}",
+                  "- Overlays: " + (", ".join(f"{md_text(o['kind'])} {md_text(o['path'])} ({md_text(o['sha256'][:12])})"
+                                              for o in att["overlays"]) or "none"),
                   "", "| Evidence step | Finding |", "|---|---|",
-                  f"| Text overlap ({a['overlap']['status']}) | {a['overlap']['detail']}. Text overlap alone does not show the input was exercised. |",
-                  f"| Observed failure ({a['observed']['status']}) | {a['observed']['detail']} |",
-                  f"| Verdict | **{dec['verdict']}** |", ""]
+                  f"| Text overlap ({md_text(a['overlap']['status'])}) | {md_text(a['overlap']['detail'])}. Text overlap alone does not show the input was exercised. |",
+                  f"| Observed failure ({md_text(a['observed']['status'])}) | {md_text(a['observed']['detail'])} |",
+                  f"| Verdict | **{md_text(dec['verdict'])}** |", ""]
         if a.get("sie"):
             sie = a["sie"]
-            lines += [f"**{sie['engine']}** (`{sie['model']}`) ranked {sie['ranked']} of {sie['discovered']} discovered tests"
+            lines += [f"**{md_text(sie['engine'])}** ({md_code(sie['model'])}) ranked {sie['ranked']} of {sie['discovered']} discovered tests"
                       f" in {sie['latency_ms']} ms ({_count(sie['input_tokens'])} input tokens, {_count(sie['credits'])} credits). {SCORE_NOTE}", "",
                       "| Rank | Test | Raw score |", "|---|---|---|",
-                      *[f"| {e['rank']} | `{e['id']}` | {e['score']} |" for e in sie["top"]],
-                      "", f"Execution evidence supported the selection: {sie['supported']}.", ""]
+                      *[f"| {e['rank']} | {md_code(e['id'])} | {e['score']} |" for e in sie["top"]],
+                      "", f"Execution evidence supported the selection: {md_text(sie['supported'])}.", ""]
         lines += ["| Side | Run | Result | Exit | Duration | Failure | Evidence |", "|---|---|---|---|---|---|---|"]
         for r in a["runs"]:
             o = r["outcome"] or {}
             failure = (o.get("failure_type") or "") + (f" at {o.get('failure_location')}" if o.get("failure_location") else "")
-            lines.append(f"| {r['side']} `{_short(r['revision'])}` | {r['repeat']} | {SYMBOL[r['status']]} | {r['exit_code']} | "
-                         f"{r['duration_s']} s | {failure or '-'} | {_md_links(r['evidence'])} |")
-        lines += ["", "Reasons: " + "; ".join(dec["reasons"]), ""]
+            lines.append(f"| {md_text(r['side'])} {md_code(_short(r['revision']))} | {r['repeat']} | {SYMBOL[r['status']]} | {r['exit_code']} | "
+                         f"{r['duration_s']} s | {md_text(failure) or '-'} | {_md_links(r['evidence'])} |")
+        lines += ["", "Reasons: " + "; ".join(md_text(x) for x in dec["reasons"]), ""]
         if dec["proves"]:
-            lines += ["**What this proves**", *[f"- {p}" for p in dec["proves"]], ""]
-        lines += ["**What remains unverified**", *[f"- {p}" for p in dec["does_not_prove"]], "",
-                  f"Next action: {dec['next_action']}", ""]
+            lines += ["**What this proves**", *[f"- {md_text(p)}" for p in dec["proves"]], ""]
+        lines += ["**What remains unverified**", *[f"- {md_text(p)}" for p in dec["does_not_prove"]], "",
+                  f"Next action: {md_text(dec['next_action'])}", ""]
         if not a["consistent"]:
             lines += ["> WARNING: re-checking the stored evidence gives a different verdict. Treat this run as unverified.", ""]
     return "\n".join(lines) + "\n"

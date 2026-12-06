@@ -184,7 +184,7 @@ def compare_verifiers(rows: list[dict]) -> dict:
     for members in groups.values():
         first = members[0]
 
-        def agreed(key):
+        def agreed(key, members=members):
             values = {m[key] for m in members}
             return values.pop() if len(values) == 1 else "MIXED"
         distinct.append({"query_id": first["query_id"], "selected_test": first["selected_test"], "role": first["role"],

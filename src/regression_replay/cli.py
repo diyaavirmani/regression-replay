@@ -140,7 +140,10 @@ def cmd_discover(args) -> int:
     agent = _agent(args)
     base, head = agent.repo.resolve(args.baseline), agent.repo.resolve(args.candidate)
     work = Path(tempfile.mkdtemp(prefix="rr-discover-"))
-    pool = discover(agent.repo, agent.profile, base, head, None, work)
+    try:
+        pool = discover(agent.repo, agent.profile, base, head, None, work)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
     if args.json:
         print(pool.model_dump_json(indent=2))
     else:
@@ -166,6 +169,8 @@ def print_approval(run: Run, attempt_number: int | None = None) -> str:
     print(f"Test           {attempt.selector}")
     print(f"Test file      {attempt.test_file}  sha256 {attempt.test_file_sha256[:16]}")
     print(f"Environment    {plan.image}")
+    print(f"Profile        fingerprint {plan.profile_fingerprint[:16]} (image, pins, limits, services; any change "
+          "needs a new approval)")
     print(f"Limits         {plan.limits['cpus']} CPU, {plan.limits['memory_mb']} MB, {plan.limits['timeout_s']} s per run, "
           f"{plan.repeats} fresh run(s) per revision, network: {'internal service network' if attempt.services else 'none'}")
     print(f"Services       {', '.join(attempt.services) or 'none'}")
@@ -253,9 +258,9 @@ def cmd_approve(args) -> int:
 
 def cmd_run(args) -> int:
     run = Run(Path(args.run))
-    plan = run.plan()
     profile = Path(args.profile)
-    agent = Agent(Path(args.repo), profile, run.dir.parent, model=args.model)
+    # The SIE client options (timeout, waiting, rate) matter here: a pass/pass attempt reranks for an alternative.
+    agent = Agent(Path(args.repo), profile, run.dir.parent, model=args.model, sie_client=client_from_args(args, log=_stderr))
     state = agent.execute(run)
     print(f"state: {state}")
     if state == "AWAITING_APPROVAL":
@@ -284,6 +289,8 @@ def export_run(run_dir: Path, dest_root: Path) -> Path:
     """Copy a run's evidence without local paths, raw workspaces or full logs."""
     run_dir = run_dir.resolve()
     dest = dest_root.resolve() / run_dir.name
+    if dest.exists() and any(dest.iterdir()):
+        raise ValueError(f"{dest} already exists; exporting into it would mix two copies of the evidence")
     home = str(Path.home())
 
     def clean(text: str) -> str:
@@ -355,7 +362,9 @@ def cmd_demo_blocked(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="rr", description="Regression Replay")
+    parser = argparse.ArgumentParser(prog="rr", description="Regression Replay: verify which reports a merged fix "
+                                     "resolves, with execution evidence")
+    parser.add_argument("--version", action="version", version=f"rr {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     def common(p, needs_case=False):
@@ -365,26 +374,26 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--model", default=DEFAULT_MODEL)
         add_client_arguments(p)
 
-    sub.add_parser("doctor").set_defaults(func=cmd_doctor)
+    sub.add_parser("doctor", help="check git, Docker and whether SIE_API_KEY is set (never prints it)").set_defaults(func=cmd_doctor)
     p = sub.add_parser("sie-warmup", help="wake an SIE model before a run (dry run unless --spend)")
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--spend", action="store_true", help="send the request (spends SIE credits)")
     p.add_argument("--ledger", default="runs/sie-warmup.ledger.jsonl")
     add_client_arguments(p)
     p.set_defaults(func=cmd_sie_warmup)
-    p = sub.add_parser("prepare")
+    p = sub.add_parser("prepare", help="fill a profile's dependency cache (the only networked stage)")
     p.add_argument("--repo", required=True)
     p.add_argument("--profile", required=True)
     p.add_argument("--revision", required=True)
     p.add_argument("--out")
     p.set_defaults(func=cmd_prepare)
-    p = sub.add_parser("discover")
+    p = sub.add_parser("discover", help="V1: list the candidate tests for a fix (read-only)")
     common(p)
     p.add_argument("--baseline", required=True)
     p.add_argument("--candidate", required=True)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_discover)
-    p = sub.add_parser("plan")
+    p = sub.add_parser("plan", help="V1: rank candidate tests and write a replay plan for approval")
     common(p)
     p.add_argument("--claim", required=True)
     p.add_argument("--baseline", required=True)
@@ -393,11 +402,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--start-with", help="a reviewer-supplied test selector for the first attempt (guided)")
     p.add_argument("--case", default="run")
     p.set_defaults(func=cmd_plan)
-    p = sub.add_parser("approval")
+    p = sub.add_parser("approval", help="V1: show what an approval would cover")
     p.add_argument("run")
     p.add_argument("--attempt", type=int)
     p.set_defaults(func=cmd_approval)
-    p = sub.add_parser("approve")
+    p = sub.add_parser("approve", help="V1: record a human approval bound to the scope digest")
     p.add_argument("run")
     p.add_argument("--by", required=True)
     p.add_argument("--attempt", type=int)
@@ -405,7 +414,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--channel", default="cli")
     p.add_argument("--note")
     p.set_defaults(func=cmd_approve)
-    p = sub.add_parser("run")
+    p = sub.add_parser("run", help="V1: execute an approved replay plan in isolated containers")
     p.add_argument("run")
     p.add_argument("--repo", required=True)
     p.add_argument("--profile", required=True)
@@ -413,17 +422,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--report", action="store_true")
     add_client_arguments(p)
     p.set_defaults(func=cmd_run)
-    p = sub.add_parser("report")
+    p = sub.add_parser("report", help="V1: write the JSON, Markdown and HTML reports for a run")
     p.add_argument("run")
     p.set_defaults(func=cmd_report)
-    p = sub.add_parser("history")
+    p = sub.add_parser("history", help="V1: list local runs and their verdicts")
     p.add_argument("--runs-dir")
     p.set_defaults(func=cmd_history)
-    p = sub.add_parser("export")
+    p = sub.add_parser("export", help="V1: copy a run's evidence without local paths or full logs")
     p.add_argument("run")
     p.add_argument("--dest", default="evidence")
     p.set_defaults(func=cmd_export)
-    p = sub.add_parser("demo-blocked")
+    p = sub.add_parser("demo-blocked", help="ask the policy for destructive actions and record the denials")
     p.add_argument("--runs-dir")
     p.set_defaults(func=cmd_demo_blocked)
     from .investigate.cli import register as register_v2

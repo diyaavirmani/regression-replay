@@ -48,6 +48,12 @@ These are known and are stated here rather than left for a reviewer to discover.
 
 ## Environment
 
+- Service containers (the MongoDB replica set for Kestra) get the test container's restrictions: every capability
+  dropped, `no-new-privileges`, memory without swap, CPU and PID limits, a read-only image file system with a private
+  `/tmp`, and the image's own non-root user (`999:999` for `mongo`). Their data lives in anonymous volumes removed with
+  the container. They share an internal network with the test container and nothing else. A profile may add back only
+  `CHOWN`, `DAC_OVERRIDE`, `FOWNER`, `SETUID` or `SETGID`; none of the current profiles does.
+
 - Docker Desktop on macOS, which uses a Linux VM. Images are pinned by digest. Gradle runs take about 1 to 2 minutes each.
 - Dependency preparation needs network access and runs the repository's build configuration in a sandbox with network,
   without credentials. A malicious build script could still use that network.

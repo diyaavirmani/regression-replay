@@ -43,7 +43,7 @@ def opener(payload, capture=None):
 
 def scores_for(ids, order):
     return {"model": "Qwen/Qwen3-Reranker-4B", "scores": [{"item_id": i, "score": s, "rank": r}
-                                                       for r, (i, s) in enumerate(zip(order, [0.9, 0.5, 0.2, 0.1]))],
+                                                       for r, (i, s) in enumerate(zip(order, [0.9, 0.5, 0.2, 0.1], strict=False))],
             "usage": {"input_tokens": 321}}
 
 

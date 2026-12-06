@@ -38,6 +38,12 @@ NOT_GIVEN = re.compile(r"(?i)without (?:any )?(?:argument|arguments|the (?:flag|
                        r"not (?:given|passed|present|provided)|called without|when it is not")
 OUTPUT_LINE = re.compile(r"^\s*(?:[\w ]*?\b)?([A-Za-z_]\w*)\s*(?::|=(?!=))\s*(.+?)\s*(?:<class '(\w+)'>)?\s*$")
 INLINE_ASSIGN = re.compile(r"^([A-Za-z_]\w*)\s*=\s*(.+)$")
+# Reports abbreviate 24-hex-digit identifiers (MongoDB ObjectIds and similar) in tables, so a record's full
+# identifier is blanked before its table row is looked up. Any such identifier, not one copied from a benchmark.
+OBJECT_ID = re.compile(r'"[0-9a-fA-F]{24}"')
+# Report text is hostile input: literal_eval raises TypeError for {[1]: 2} and RecursionError/MemoryError for very
+# deep expressions. Each is "not a literal we can use", never a crash.
+LITERAL_ERRORS = (ValueError, SyntaxError, TypeError, MemoryError, RecursionError)
 
 NEUTRAL_KWARGS = {"help", "metavar", "hidden", "show_envvar", "show_choices"}  # documentation only
 CLICK_TYPE_NAMES = {"str": "str", "int": "int", "float": "float", "bool": "bool",
@@ -105,7 +111,7 @@ def parse_snippet(code: str) -> ast.Module | None:
     for c in candidates:
         try:
             return ast.parse(c)
-        except (SyntaxError, ValueError):
+        except LITERAL_ERRORS:
             continue
     return None
 
@@ -178,7 +184,7 @@ def click_options(code: str) -> list[OptionConfig]:
             else:
                 try:
                     kwargs[kw.arg] = _const(kw.value)
-                except Unsupported:
+                except (Unsupported, RecursionError, MemoryError):
                     unsupported.append(f"{kw.arg}={ast.unparse(kw.value)[:40]} is not a literal")
         if not decls:
             continue
@@ -217,7 +223,7 @@ class _Values:
             raise Unsupported("expected a timedelta")
         call = kind[1]
         out: dict[str, int] = {}
-        for name, arg in zip(DELTA_ARGS, call.args):
+        for name, arg in zip(DELTA_ARGS, call.args, strict=False):
             out[name] = _const(arg)
         for kw in call.keywords:
             if kw.arg not in DELTA_ARGS:
@@ -288,7 +294,7 @@ def _call_config(call: ast.Call, target: tuple[str, str], values: _Values, clock
         cfg.kwargs = {kw.arg: values.value(kw.value) for kw in call.keywords if kw.arg}
         if any(kw.arg is None for kw in call.keywords):
             cfg.unsupported.append("**kwargs expansion")
-    except Unsupported as exc:
+    except (Unsupported, RecursionError, MemoryError) as exc:
         cfg.unsupported.append(str(exc))
     if any("clock_offset" in v for v in [*cfg.args, *cfg.kwargs.values()]) and not clock:
         cfg.unsupported.append("relative to the current time but no clock is stated")
@@ -324,7 +330,7 @@ def repl_calls(code: str, package: str, clock: str | None = None) -> list[CallCo
         elif following and following[0].strip():
             try:
                 cfg.observed = {"value": ast.literal_eval(following[0].strip())}
-            except (ValueError, SyntaxError):
+            except LITERAL_ERRORS:
                 pass
         out.append(cfg)
     return out
@@ -345,7 +351,7 @@ def arrow_claims(text: str) -> dict[tuple[str, str], dict]:
             exc = re.match(r"^([A-Z]\w*(?:Error|Exception))\b", result)
             try:
                 value = {"exception": exc.group(1)} if exc else {"value": ast.literal_eval(result)}
-            except (ValueError, SyntaxError):
+            except LITERAL_ERRORS:
                 continue
             for rendered in _arg_renderings(arg):
                 out[(fn, rendered)] = value
@@ -358,7 +364,7 @@ def _arg_renderings(arg: str) -> list[str]:
         return [repr([{"float": low}])]
     try:
         return [repr([{"lit": ast.literal_eval(arg)}])]
-    except (ValueError, SyntaxError):
+    except LITERAL_ERRORS:
         return []
 
 
@@ -380,7 +386,7 @@ def script_calls(code: str, package: str, clock: str | None = None, limit: int =
             return None
         try:
             return {"value": ast.literal_eval(m.group(1).strip())}
-        except (ValueError, SyntaxError):
+        except LITERAL_ERRORS:
             exc = re.match(r"^([A-Z]\w*(?:Error|Exception))\b", m.group(1).strip())
             return {"exception": exc.group(1)} if exc else None
 
@@ -471,14 +477,14 @@ def parametrize_cases(test_source: str, added_lines: set[int], package: str, con
             added = any(line in added_lines for line in range(row.lineno, (row.end_lineno or row.lineno) + 1))
             if not added and kept_controls >= controls:
                 continue
-            bound = dict(zip(names, row.elts))
+            bound = dict(zip(names, row.elts, strict=False))
             call = ast.Call(func=test.left.func, args=[bound.get(a.id, a) if isinstance(a, ast.Name) else a for a in test.left.args],
                             keywords=[ast.keyword(arg=k.arg, value=bound.get(k.value.id, k.value) if isinstance(k.value, ast.Name) else k.value)
                                       for k in test.left.keywords])
             cfg = _call_config(call, target, values, clock, f"{fn.name}: {ast.unparse(row)}")
             try:
                 cfg.expected = {"value": _const(bound[test.comparators[0].id])}
-            except Unsupported:
+            except (Unsupported, RecursionError, MemoryError):
                 cfg.unsupported.append("expected value is not a literal")
             if added:
                 cases.append(cfg)
@@ -558,7 +564,7 @@ def _typed(text: str, type_name: str | None):
     text = text.strip().strip("`")
     try:
         value = ast.literal_eval(text)
-    except (ValueError, SyntaxError):
+    except LITERAL_ERRORS:
         value = text
     if type_name == "str" and not isinstance(value, str):
         value = text
@@ -783,13 +789,13 @@ def record_scenarios(number: int, title: str, body: Document, perspective: str, 
         for line in code.splitlines():
             try:
                 record = _json.loads(line)
-            except ValueError:
+            except (ValueError, RecursionError):
                 continue
             if not isinstance(record, dict) or len(out) >= MAX_SCENARIOS_PER_ISSUE:
                 continue
             flat = re.sub(r"\s+", "", _json.dumps(record))
             row = next((r for r in rows if r[0].strip("`").split(" (")[0] and
-                        re.sub(r"\s+|`|\.\.\.", "", r[0].split(" (")[0]) in flat.replace('"64b7f0a1c2d3e4f5a6b7c8d9"', '""')), None)
+                        re.sub(r"\s+|`|\.\.\.", "", r[0].split(" (")[0]) in OBJECT_ID.sub('""', flat)), None)
             sc = Scenario(id=f"i{number}_s{len(out) + 1}", title=f"#{number} record {line.strip()[:70]}", perspective=perspective,
                           sources=[body.source.url], reported_versions=list(vfacts))
             sc.configuration.append(_fact("record", record, "reported", body, line.strip()[:200]))

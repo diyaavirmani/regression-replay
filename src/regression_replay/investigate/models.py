@@ -155,6 +155,7 @@ class RelatedIssue(Strict):
     reproduction_info: Literal["sufficient", "partial", "insufficient"] = "insufficient"
     ranks: dict[str, int] = Field(default_factory=dict)      # strategy -> 1-based rank
     scores: dict[str, float] = Field(default_factory=dict)   # strategy -> raw score
+    historical: dict = Field(default_factory=dict)            # at_merge: reconstructed state/title and their basis
 
 
 class VersionRef(Strict):
@@ -275,6 +276,7 @@ class Recommendation(Strict):
                     "Request additional reproduction information", "Clarify intended behaviour",
                     "Review whether a release backport is required", "Add a regression test for an uncovered scenario",
                     "Consider linking related issues", "Review a behaviour change introduced by the PR",
+                    "Run the planned experiments before deciding", "Review the closure decision",
                     "No action from this investigation"]
     reasons: list[str]
     draft_response: str = ""

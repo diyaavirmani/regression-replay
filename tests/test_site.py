@@ -2,6 +2,7 @@
 figure it shows can be traced to the source files."""
 import importlib.util
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -104,6 +105,37 @@ def test_click_figures_come_from_the_evidence(site):
     recording = json.loads((ROOT / rerank["recording"]).read_text())
     assert [s["score"] for s in rerank["output"]["items"]] == [s["score"] for s in recording["response"]["scores"]]
     assert rerank["request_id"] == recording["request_id"]
+
+
+def test_contrast_results_match_the_engine(site):
+    """The per-version contrast rows the build rebuilds from run.json equal what the engine computes from the same
+    runs, and for Click they agree with the recorded contrast finding."""
+    from regression_replay.investigate.models import ExecutionRun, ExperimentSpec, VersionRef
+    from regression_replay.investigate.outcomes import version_results
+    _, _, data = site
+    for key, c in data["v2"].items():
+        d = ROOT / "evidence" / "v2" / c["slug"] / c["perspective"]
+        inv = json.loads((d / "investigation.json").read_text())
+        paths = sorted((d / "executions").glob("*/run-*/run.json"))
+        runs = [ExecutionRun.model_validate(json.loads(p.read_text())) for p in paths]
+        versions = [VersionRef.model_validate(v) for v in inv["versions"]]
+        specs = [ExperimentSpec.model_validate(e) for e in inv["experiments"] if e["role"] == "contrast"]
+        assert [r["experiment_id"] for r in c["contrast_runs"]] == [s.id for s in specs], key
+        for spec, got in zip(specs, c["contrast_runs"], strict=True):
+            want = version_results(spec, versions, runs)
+            assert [(v["version"], v["sha"], v["status"], v["observed"], v["executions"]) for v in got["versions"]] == \
+                [(w.version, w.sha, w.status, w.observed, w.executions) for w in want], spec.id
+            for v in got["versions"]:
+                assert v["evidence"] == sorted(f"{p.parent.relative_to(ROOT).as_posix()}/" for p in paths
+                                               if json.loads(p.read_text())["version"] == v["version"])
+        assert c["experiments_per_run"] == sorted({len({o.experiment_id for o in r.observations}) for r in runs}), key
+    click = data["v2"]["click"]
+    for k in click["contrasts"]:
+        left = next(o for o in click["outcomes"] if o["experiment_id"] == k["experiments"][0])
+        variant = next(r for r in click["contrast_runs"] if r["experiment_id"] == k["experiments"][1])
+        changed = [v["version"] for v, w in zip(left["versions"], variant["versions"], strict=True) if v["observed"] != w["observed"]]
+        assert changed == re.findall(r"(?:on |; )([\w.-]+): ", k["finding"]), k["experiments"]
+    assert click["experiments_per_run"] == [click["counts"]["experiments"]]
 
 
 def test_v1_cases_come_from_the_evidence(site):

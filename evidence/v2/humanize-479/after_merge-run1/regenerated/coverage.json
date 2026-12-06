@@ -1,0 +1,261 @@
+{
+ "checks": [],
+ "counts": {
+  "behaviour_changed": 0,
+  "clarification": 0,
+  "closure_supported": 0,
+  "complete_coverage": 0,
+  "container_runs": 10,
+  "discovered": 3,
+  "expected_container_runs": 10,
+  "experiments": 13,
+  "experiments_observed": 13,
+  "explicitly_linked": 0,
+  "found_through_sie": 1,
+  "further_investigation": 1,
+  "infrastructure_runs": 0,
+  "not_executed": 0,
+  "partial_coverage": 1,
+  "planned_not_run": 0,
+  "recorded_closed": 0,
+  "repeats": 2,
+  "review_recommended": 1,
+  "scenarios": 13,
+  "scenarios_not_executed": 0,
+  "selected": 1,
+  "valid_container_runs": 10,
+  "versions": 5,
+  "with_observations": 1,
+  "with_planned_experiments": 1,
+  "with_valid_evidence": 0,
+  "without_executable_scenarios": 0
+ },
+ "execution_status": "complete",
+ "issues": [
+  {
+   "action": "Keep open for further investigation",
+   "after_merge": true,
+   "controls_changed": [],
+   "counts": {
+    "complete_experiments": 0,
+    "observations": 60,
+    "observed_experiments": 6,
+    "planned_experiments": 6,
+    "planned_observations": 60,
+    "valid_experiments": 0,
+    "valid_observations": 0
+   },
+   "coverage": "partial",
+   "discovered_by": [
+    "sie"
+   ],
+   "discovery_label": "Found through SIE",
+   "experiments": [
+    {
+     "complete": false,
+     "id": "i524_s1",
+     "incompatible": 0,
+     "invalid": 10,
+     "observations": 10,
+     "role": "control",
+     "scenario_id": "i524_s1",
+     "template": "python_call",
+     "valid": 0,
+     "versions_with_valid": 0
+    },
+    {
+     "complete": false,
+     "id": "i524_s2",
+     "incompatible": 0,
+     "invalid": 10,
+     "observations": 10,
+     "role": "control",
+     "scenario_id": "i524_s2",
+     "template": "python_call",
+     "valid": 0,
+     "versions_with_valid": 0
+    },
+    {
+     "complete": false,
+     "id": "i524_s3",
+     "incompatible": 0,
+     "invalid": 10,
+     "observations": 10,
+     "role": "scenario",
+     "scenario_id": "i524_s3",
+     "template": "python_call",
+     "valid": 0,
+     "versions_with_valid": 0
+    },
+    {
+     "complete": false,
+     "id": "i524_s4",
+     "incompatible": 0,
+     "invalid": 10,
+     "observations": 10,
+     "role": "control",
+     "scenario_id": "i524_s4",
+     "template": "python_call",
+     "valid": 0,
+     "versions_with_valid": 0
+    },
+    {
+     "complete": false,
+     "id": "i524_s5",
+     "incompatible": 0,
+     "invalid": 10,
+     "observations": 10,
+     "role": "scenario",
+     "scenario_id": "i524_s5",
+     "template": "python_call",
+     "valid": 0,
+     "versions_with_valid": 0
+    },
+    {
+     "complete": false,
+     "id": "i524_s6",
+     "incompatible": 0,
+     "invalid": 10,
+     "observations": 10,
+     "role": "control",
+     "scenario_id": "i524_s6",
+     "template": "python_call",
+     "valid": 0,
+     "versions_with_valid": 0
+    }
+   ],
+   "flags": {
+    "already_closed": false,
+    "behaviour_changed": false,
+    "clarification": false,
+    "closure_supported": false,
+    "explicitly_linked": false,
+    "found_through_sie": true,
+    "further_investigation": true,
+    "missing_execution": false,
+    "partial_coverage": true,
+    "review_recommended": true
+   },
+   "gaps": [
+    {
+     "category": "execution_incomplete",
+     "experiment_id": "i524_s1",
+     "origin": "report",
+     "reason": "10 of 10 planned observations have no valid evidence",
+     "scenario_id": "i524_s1"
+    },
+    {
+     "category": "execution_incomplete",
+     "experiment_id": "i524_s2",
+     "origin": "report",
+     "reason": "10 of 10 planned observations have no valid evidence",
+     "scenario_id": "i524_s2"
+    },
+    {
+     "category": "execution_incomplete",
+     "experiment_id": "i524_s3",
+     "origin": "report",
+     "reason": "10 of 10 planned observations have no valid evidence",
+     "scenario_id": "i524_s3"
+    },
+    {
+     "category": "execution_incomplete",
+     "experiment_id": "i524_s4",
+     "origin": "report",
+     "reason": "10 of 10 planned observations have no valid evidence",
+     "scenario_id": "i524_s4"
+    },
+    {
+     "category": "execution_incomplete",
+     "experiment_id": "i524_s5",
+     "origin": "report",
+     "reason": "10 of 10 planned observations have no valid evidence",
+     "scenario_id": "i524_s5"
+    },
+    {
+     "category": "execution_incomplete",
+     "experiment_id": "i524_s6",
+     "origin": "report",
+     "reason": "10 of 10 planned observations have no valid evidence",
+     "scenario_id": "i524_s6"
+    }
+   ],
+   "group": "further_investigation",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 524,
+   "observed": true,
+   "outcomes": {
+    "i524_s1": "INCONCLUSIVE",
+    "i524_s2": "INCONCLUSIVE",
+    "i524_s3": "INCONCLUSIVE",
+    "i524_s4": "INCONCLUSIVE",
+    "i524_s5": "INCONCLUSIVE",
+    "i524_s6": "INCONCLUSIVE"
+   },
+   "planned": true,
+   "ranks": {
+    "bm25": 1,
+    "dense": 1,
+    "rerank": 1
+   },
+   "reasons": [
+    "i524_s3: INCONCLUSIVE (no version produced usable evidence)",
+    "i524_s5: INCONCLUSIVE (no version produced usable evidence)"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": null,
+    "retrieved_at": "2026-12-05T16:35:24+00:00",
+    "state": "open"
+   },
+   "rejected_observations": [
+    "observation does not carry the approved spec digest"
+   ],
+   "relationships": [
+    "semantically similar to the PR (SIE rerank 1.00 >= 0.5)"
+   ],
+   "reply": {
+    "kind": "invalid_evidence",
+    "labels": [
+     "No valid evidence",
+     "Partial execution"
+    ],
+    "modifiers": [
+     "partial_execution"
+    ],
+    "path": "regenerated/drafts/issue-524.md"
+   },
+   "reproduction_info": "partial",
+   "scenarios": {
+    "from_comments": [],
+    "from_report": [
+     "i524_s1",
+     "i524_s2",
+     "i524_s3",
+     "i524_s4",
+     "i524_s5",
+     "i524_s6"
+    ],
+    "not_executed": [],
+    "tested": [],
+    "total": 6
+   },
+   "scores": {
+    "bm25": 21.0687,
+    "dense": 0.7908,
+    "rerank": 0.9995
+   },
+   "secondary_actions": [],
+   "title": "naturaltime() and precisedelta() raise OverflowError on float('inf'), unlike naturaldelta()",
+   "url": "https://github.com/python-humanize/humanize/issues/524",
+   "valid_evidence": false
+  }
+ ],
+ "label": "REGENERATED. Recomputed from the recorded evidence by benchmarks/v2/regenerate.py with the current evidence-aware rules. The original outcomes.json, drafts/ and report files from the run are unchanged.",
+ "perspective": "after_merge",
+ "pr": 479,
+ "repository": "python-humanize/humanize",
+ "source": "evidence/v2/humanize-479/after_merge-run1"
+}

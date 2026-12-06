@@ -30,3 +30,28 @@ def test_fixed_content_is_preserved():
     assert "Released under the [MIT License](LICENSE)." in README
     assert "Superlinked has permission to republish this project as an example." in README
     assert "PLACEHOLDER" not in README
+
+
+def test_sections_follow_the_judging_order():
+    order = ["# Regression Replay", "## Links", "## Closure Audit", "## Quick start", "## Superlinked SIE Integration",
+             "## How it works", "## Results", "## Safety and approval", "## Limitations", "## Architecture",
+             "## Upstream projects", "## License and permission"]
+    positions = [README.index("\n" + heading) for heading in order]
+    assert positions == sorted(positions)
+    assert "\n## Results\n" in README  # docs/evaluation.md links README.md#results
+
+
+def test_links_table_keeps_the_video_and_the_dashboard_apart():
+    rows = README.splitlines()
+    demo = next(line for line in rows if line.startswith("| **Demo video** |"))
+    assert "github.io" not in demo
+    assert ("| **Deployed dashboard** | [Open Regression Replay](https://diyaavirmani.github.io/regression-replay/) |"
+            in rows)
+
+
+def test_relative_links_resolve():
+    root = Path(__file__).resolve().parents[1]
+    prose = re.sub(r"```.*?```", "", README, flags=re.S)
+    for target in re.findall(r"\]\(([^)\s]+)\)", prose):
+        if not target.startswith(("http:", "https:", "#", "mailto:")):
+            assert (root / target.split("#", 1)[0]).exists(), target

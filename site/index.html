@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Regression Replay · Which issues can you close?</title>
-<meta name="description" content="An interactive walkthrough of recorded Regression Replay runs: an agent that checks which issue reports a merged fix actually resolves, with execution evidence.">
+<meta name="description" content="Recorded Regression Replay runs: replay a bug report before and after a fix, see what changed, and which decisions still need a maintainer.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,142 +15,145 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="app">
-  <aside class="rail" aria-label="Sections">
-    <a class="rail-logo" href="#overview" aria-label="Regression Replay overview" title="Regression Replay">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M21.5 11.2A7.5 7.5 0 1 0 23.4 17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21.9 7.6v4.2h-4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 16.4l2.3 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <nav class="rail-nav" aria-label="Sections, icons">
-      <a href="#overview" data-nav="overview" title="Overview" aria-label="Overview"><span data-icon="grid"></span></a>
-      <a href="#investigations" data-nav="investigations" title="Investigations" aria-label="Investigations"><span data-icon="flask"></span></a>
-      <a href="#sie" data-nav="sie" title="SIE activity" aria-label="SIE activity"><span data-icon="sparkle"></span></a>
-      <a href="#results" data-nav="results" title="Results" aria-label="Results"><span data-icon="chart"></span></a>
-      <a href="#safety" data-nav="safety" title="Safety" aria-label="Safety"><span data-icon="shield"></span></a>
-      <a href="#run" data-nav="run" title="Run it yourself" aria-label="Run it yourself"><span data-icon="terminal"></span></a>
-      <a href="#all-runs" data-nav="all-runs" title="Every recorded run" aria-label="Every recorded run"><span data-icon="list"></span></a>
-    </nav>
-    <a class="rail-foot" href="https://github.com/diyaavirmani/regression-replay" title="Source on GitHub" aria-label="Source on GitHub"><span data-icon="github"></span></a>
-  </aside>
-
   <div class="main-col">
+    <!-- Single labelled menu (review page 2, step 1): the product name sits beside the logo; no second rail. -->
     <header class="topbar">
-      <a class="brand" href="#overview" aria-label="Regression Replay overview">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M21.5 11.2A7.5 7.5 0 1 0 23.4 17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21.9 7.6v4.2h-4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 16.4l2.3 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Regression Replay</span>
+      <a class="brand" href="#overview" title="Regression Replay overview">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M21.5 11.2A7.5 7.5 0 1 0 23.4 17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21.9 7.6v4.2h-4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 16.4l2.3 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">Regression Replay</span>
       </a>
-      <nav class="pills" aria-label="Sections">
-        <a href="#overview" data-nav="overview"><span data-icon="grid"></span>Overview</a>
-        <a href="#investigations" data-nav="investigations"><span data-icon="flask"></span>Investigations</a>
-        <a href="#sie" data-nav="sie"><span data-icon="sparkle"></span>SIE activity</a>
-        <a href="#results" data-nav="results"><span data-icon="chart"></span>Results</a>
-        <a href="#safety" data-nav="safety"><span data-icon="shield"></span>Safety</a>
-        <a href="#run" data-nav="run"><span data-icon="terminal"></span>Run it yourself</a>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="site-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Menu</span>
+      </button>
+      <nav class="menu" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="#overview" data-nav="overview">Overview</a></li>
+          <li><a href="#investigations" data-nav="investigations">Investigations</a></li>
+          <li><a href="#results" data-nav="results">Results</a></li>
+          <li><a href="#how" data-nav="how">How it works</a></li>
+          <li><a href="#run" data-nav="run">Run locally</a></li>
+          <li class="menu-ext"><a href="https://github.com/diyaavirmani/regression-replay" rel="noopener">GitHub<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (external)</span></a></li>
+        </ul>
       </nav>
-      <div class="top-right">
-        <a class="model-stack" href="#sie" id="model-stack" aria-label="The Superlinked SIE models used"></a>
-        <a class="pill-btn" href="https://github.com/diyaavirmani/regression-replay"><span data-icon="github"></span><span class="lbl">GitHub</span></a>
-        <button class="round-btn" type="button" id="theme-toggle" aria-label="Switch colour theme"><span data-icon="moon"></span></button>
-      </div>
+      <button class="round-btn" type="button" id="theme-toggle" aria-label="Switch colour theme"><span data-icon="moon"></span></button>
     </header>
 
     <main id="main" tabindex="-1">
+      <!-- Overview: one sentence, one start, then the first real decisions (review pages 2, 3 and 4). -->
       <section class="page" id="overview" data-page="overview" aria-labelledby="hero-title">
-        <div class="bento bento-hero">
-          <div class="card hero-card">
-            <div class="hero-top">
-              <span class="eyebrow"><i class="dot" aria-hidden="true"></i>Interactive walkthrough of recorded runs</span>
-              <span class="hero-brand">Regression Replay</span>
+        <div class="intro">
+          <p class="status-line"><span class="status-pill">Recorded demo · read-only</span><span class="status-more">Nothing here runs, and nothing is posted to GitHub.</span></p>
+          <h1 id="hero-title">The fix merged. Which issues can you close?</h1>
+          <div class="intro-row">
+            <p class="lede">Replay a bug report before and after a fix. See what changed and which decisions still need a maintainer.</p>
+            <div class="intro-actions">
+              <a class="btn primary" id="main-action" href="#investigations/click/decisions">Review the Click investigation</a>
+              <div class="tour">
+                <button class="btn ghost" type="button" id="tour-action" data-walk="click" aria-describedby="tour-note"><span data-icon="play"></span>Guided tour</button>
+                <p class="tour-note" id="tour-note">Interactive walkthrough of recorded runs</p>
+              </div>
             </div>
-            <h1 id="hero-title">The fix merged. Which issues can you close?</h1>
-            <p class="lede">A pull request fixes a bug, but the tracker still holds reports that look related. Some are fixed,
-              some only look similar, and some describe behaviour the pull request itself changed. Regression Replay is an
-              agent that finds those reports, turns each one into a small experiment, runs it on the exact versions people
-              used, and tells the maintainer what the evidence supports.</p>
-            <div class="cta">
-              <a class="btn primary" href="#investigations/click/summary">Explore a real investigation<span data-icon="arrow"></span></a>
-              <a class="btn" href="https://github.com/diyaavirmani/regression-replay"><span data-icon="github"></span>View GitHub</a>
-              <a class="btn" href="#run"><span data-icon="terminal"></span>Run it yourself</a>
-            </div>
-            <div class="stat-row" id="hero-kpis" aria-label="Headline numbers from the recorded runs"></div>
-          </div>
-          <div class="card orb-card">
-            <div class="orb" aria-hidden="true"><i></i></div>
-            <h2 class="orb-title">Recorded, not live.</h2>
-            <p class="orb-text">Everything on this site is playback of runs saved in the repository. Nothing runs here,
-              nothing calls SIE and nothing is posted to GitHub.</p>
-            <div class="chip-row" id="orb-chips" aria-label="Play a recorded walkthrough"></div>
-            <div class="orb-cmd" id="orb-cmd"></div>
           </div>
         </div>
-        <div class="card planner-card" id="overview-planner"></div>
-        <div class="bento bento-3">
-          <div class="card list-card" id="overview-recs"></div>
+        <div class="card decisions" id="overview-decisions" aria-labelledby="decisions-title"></div>
+        <div class="bento bento-3 overview-more">
           <div class="card" id="overview-cases"></div>
           <div class="card" id="overview-steps"></div>
+          <div class="card note-card">
+            <h2 class="card-title sm">Recorded, not live.</h2>
+            <p>Everything on this site is playback of runs saved in the repository. Nothing runs here, nothing calls SIE and
+              nothing is posted to GitHub. Draft replies stay local.</p>
+            <p class="small"><a href="#run">Run it on your own machine</a> · <a href="#how">How it works</a></p>
+          </div>
         </div>
+        <div class="card" id="overview-recs"></div>
       </section>
 
       <section class="page" id="investigations" data-page="investigations" aria-labelledby="inv-title">
-        <div class="page-head">
-          <h2 id="inv-title" class="page-title">Investigations</h2>
-          <p class="page-sub">Three recorded runs on real upstream projects. Pick one, then switch between the summary, the
-            SIE activity, the execution evidence and the raw files. <b>Play walkthrough</b> steps through the recorded run
-            one decision at a time.</p>
+        <div class="inv-index" id="inv-index">
+          <div class="page-head">
+            <h2 id="inv-title" class="page-title">Investigations</h2>
+            <p class="page-sub">Recorded runs of Regression Replay on merged pull requests in real upstream projects.
+              Recorded · read-only · nothing is posted to GitHub.</p>
+          </div>
+          <ul class="cases" id="case-tabs" aria-label="Recorded investigations"></ul>
         </div>
-        <div class="cases" role="tablist" aria-label="Featured investigations" id="case-tabs"></div>
-        <div id="case-panel" class="card case-card" role="tabpanel" tabindex="-1" aria-live="polite"></div>
+        <p class="sr-only" id="case-status" role="status" aria-live="polite"></p>
+        <div id="walk" class="walk" role="region" aria-label="Walkthrough" hidden></div>
+        <div id="case-panel" class="card case-card" tabindex="-1"></div>
       </section>
 
-      <section class="page" id="sie" data-page="sie" aria-labelledby="sie-title">
+      <!-- How it works groups the SIE activity and Safety pages; #sie and #safety still land here. -->
+      <section class="page" id="how" data-page="how" aria-labelledby="how-title">
         <div class="page-head">
-          <h2 id="sie-title" class="page-title">SIE activity</h2>
-          <p class="page-sub">Superlinked SIE does the language work: finding related reports and ranking tests. The agent
-            never treats a model score as proof; every recommendation and verdict comes from running code. The figures
-            below are copied from the saved request records.</p>
+          <h2 id="how-title" class="page-title">How it works</h2>
+          <p class="page-sub">The agent reads a merged pull request, finds the reports that look related, replays each one on the
+            exact commits people used and recommends a next step. A person approves the plan before anything runs, and every
+            verdict comes from running code, never from a model score.</p>
+          <nav class="subnav" aria-label="On this page"><a href="#how-steps">The four steps</a><a href="#sie">SIE activity</a><a href="#safety">Safety</a></nav>
         </div>
-        <div class="model-grid" id="sie-models"></div>
-        <div class="bento bento-2">
-          <div class="card" id="sie-ablation-card"></div>
+        <div class="card" id="how-steps"></div>
+
+        <section class="subpage" id="sie" aria-labelledby="sie-title">
+          <div class="sub-head">
+            <p class="kicker">SIE activity</p>
+            <h3 id="sie-title" class="section-title">What the models contributed</h3>
+            <p class="page-sub">Superlinked SIE does the language work: finding related reports and ranking tests. The agent never
+              treats a model score as proof. The figures below are copied from the saved request records.</p>
+          </div>
+          <div class="card" id="sie-finding"></div>
+          <div class="model-grid" id="sie-models"></div>
+          <div class="card" id="sie-changed"></div>
+          <div class="bento bento-2">
+            <div class="card" id="sie-trace"></div>
+            <div class="card" id="sie-fails"></div>
+          </div>
           <div class="card" id="sie-spend"></div>
-        </div>
-        <div class="card" id="sie-explorer"></div>
+          <div class="card" id="sie-explorer"></div>
+        </section>
+
+        <section class="subpage" id="safety" aria-labelledby="safety-title">
+          <div class="sub-head">
+            <p class="kicker">Safety</p>
+            <h3 id="safety-title" class="section-title">Who stays in control</h3>
+            <p class="page-sub">The agent reads, plans and runs experiments. A person approves the exact plan, GitHub access is
+              read-only and draft replies stay on disk. It does not change anyone's repository.</p>
+          </div>
+          <div id="safety-body"></div>
+        </section>
       </section>
 
       <section class="page" id="results" data-page="results" aria-labelledby="results-title">
         <div class="page-head">
           <h2 id="results-title" class="page-title">Results</h2>
-          <p class="page-sub">Two separate evaluations, never combined. V1 asks whether a fix's regression test catches the
-            reported bug. V2 asks which related issues a merged PR resolves. Every number is generated from the committed
-            results files; the samples are small, so they are reported as counts, not rates.</p>
+          <p class="page-sub">Two separate evaluations, never combined: <b>test verification</b> (V1) asks whether a fix's
+            regression test catches the reported bug, and <b>issue resolution</b> (V2) asks which related reports a merged PR
+            resolves. Every number is generated from the committed results files. The samples are small, so they are reported
+            as counts, not rates, and these recorded comparisons do not establish a general accuracy advantage.</p>
         </div>
-        <div class="bento results-grid">
-          <div class="card" id="results-v1"></div>
-          <div class="card" id="results-v2"></div>
-        </div>
+        <div class="findings" id="results-findings"></div>
+        <div class="card" id="results-v1"></div>
+        <div class="card" id="results-v2"></div>
         <div class="card" id="results-limits"></div>
-      </section>
-
-      <section class="page" id="safety" data-page="safety" aria-labelledby="safety-title">
-        <div class="page-head">
-          <h2 id="safety-title" class="page-title">Safety</h2>
-          <p class="page-sub">The agent reads, plans and runs experiments. It does not change anyone's repository.</p>
-        </div>
-        <div id="safety-body"></div>
       </section>
 
       <section class="page" id="run" data-page="run" aria-labelledby="run-title">
         <div class="page-head">
-          <h2 id="run-title" class="page-title">Run it yourself</h2>
-          <p class="page-sub">This site only replays saved evidence. To investigate a pull request yourself, use the
-            command-line tool on your own machine. The first three steps need no API key and spend no credits.</p>
+          <h2 id="run-title" class="page-title">Run locally</h2>
+          <p class="page-sub">This site only replays saved evidence. On your own machine you can browse the recordings, rerun the
+            Click experiments in Docker, or use live Superlinked SIE. Each path lists what it needs and whether it spends
+            credits before any command.</p>
         </div>
         <div id="run-body"></div>
       </section>
 
-      <section class="page" id="all-runs" data-page="all-runs" aria-labelledby="runs-title">
-        <div class="page-head">
-          <h2 id="runs-title" class="page-title">Every recorded run</h2>
-          <p class="page-sub">Each run with the time it was recorded and the repository commit that first added its
-            evidence. Folders open as plain file listings, so raw logs and JUnit XML are one click away.</p>
+      <!-- Run archive: shown inside Investigations (its index and #all-runs), rendered by runsSection(). -->
+      <section class="page-part" id="all-runs" data-part-of="investigations" aria-labelledby="runs-title" hidden>
+        <div class="sub-head">
+          <h2 id="runs-title" class="section-title">Run archive</h2>
+          <p class="page-sub">Every recorded run, newest last, with its verdict, the time it was recorded and the commit that first
+            added its evidence. Folders open as plain file listings, so raw logs and JUnit XML are one click away.</p>
         </div>
         <div class="card" id="runs-table"></div>
       </section>

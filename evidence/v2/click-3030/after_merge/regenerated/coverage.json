@@ -1,0 +1,1273 @@
+{
+ "checks": [],
+ "counts": {
+  "behaviour_changed": 1,
+  "clarification": 1,
+  "closure_supported": 3,
+  "complete_coverage": 3,
+  "container_runs": 20,
+  "discovered": 21,
+  "expected_container_runs": 20,
+  "experiments": 17,
+  "experiments_observed": 17,
+  "explicitly_linked": 5,
+  "found_through_sie": 2,
+  "further_investigation": 5,
+  "infrastructure_runs": 0,
+  "not_executed": 3,
+  "partial_coverage": 3,
+  "planned_not_run": 0,
+  "recorded_closed": 9,
+  "repeats": 2,
+  "review_recommended": 7,
+  "scenarios": 26,
+  "scenarios_not_executed": 18,
+  "selected": 9,
+  "valid_container_runs": 20,
+  "versions": 10,
+  "with_observations": 6,
+  "with_planned_experiments": 6,
+  "with_valid_evidence": 6,
+  "without_executable_scenarios": 3
+ },
+ "execution_status": "complete",
+ "issues": [
+  {
+   "action": "Clarify intended behaviour",
+   "after_merge": true,
+   "controls_changed": [],
+   "counts": {
+    "complete_experiments": 3,
+    "observations": 60,
+    "observed_experiments": 3,
+    "planned_experiments": 3,
+    "planned_observations": 60,
+    "valid_experiments": 3,
+    "valid_observations": 60
+   },
+   "coverage": "partial",
+   "discovered_by": [
+    "explicit"
+   ],
+   "discovery_label": "Explicitly linked",
+   "experiments": [
+    {
+     "complete": true,
+     "id": "i3054_s2",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "scenario",
+     "scenario_id": "i3054_s2",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    },
+    {
+     "complete": true,
+     "id": "i3054_s2_given",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "control",
+     "scenario_id": "i3054_s2",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    },
+    {
+     "complete": true,
+     "id": "i3054_s2_vs_default",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "contrast",
+     "scenario_id": "i3054_s2",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    }
+   ],
+   "flags": {
+    "already_closed": true,
+    "behaviour_changed": false,
+    "clarification": true,
+    "closure_supported": false,
+    "explicitly_linked": true,
+    "found_through_sie": false,
+    "further_investigation": false,
+    "missing_execution": false,
+    "partial_coverage": true,
+    "review_recommended": true
+   },
+   "gaps": [
+    {
+     "category": "unsupported_configuration",
+     "origin": "report",
+     "reason": "the configuration uses features the safe template cannot express: callback= is not supported by the click_option template; is_eager= is not supported by the click_option template",
+     "scenario_id": "i3054_s1"
+    }
+   ],
+   "group": "clarification",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 3054,
+   "observed": true,
+   "outcomes": {
+    "i3054_s1": "NOT_EXECUTED",
+    "i3054_s2": "NEEDS_CLARIFICATION",
+    "i3054_s2_given": "PRESERVED"
+   },
+   "planned": true,
+   "ranks": {
+    "bm25": 14,
+    "dense": 5,
+    "rerank": 7
+   },
+   "reasons": [
+    "the expected behaviour is not defined or is disputed in the sources",
+    "observed 7.1.2: returned None (NoneType); 8.0.1: returned None (NoneType); 8.2.1: returned None (NoneType); reported-9caedb92: returned 'False' (str); 8.2.2: returned 'False' (str); pre-fix: returned 'False' (str); fix: returned 'False' (str); reported-10b77f98: returned 'False' (str); 8.3.0: returned 'False' (str); 8.3.1: returned 'False' (str)",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": "2025-09-02T03:55:30Z",
+    "retrieved_at": "2026-12-05T16:14:02+00:00",
+    "state": "closed"
+   },
+   "rejected_observations": [],
+   "relationships": [
+    "cross-referenced from the issue"
+   ],
+   "reply": {
+    "kind": "expected_disputed",
+    "labels": [
+     "Expected behaviour disputed",
+     "Partial execution",
+     "Already closed: review recommended"
+    ],
+    "modifiers": [
+     "partial_execution",
+     "already_closed_review"
+    ],
+    "path": "regenerated/drafts/issue-3054.md"
+   },
+   "reproduction_info": "sufficient",
+   "scenarios": {
+    "from_comments": [],
+    "from_report": [
+     "i3054_s1",
+     "i3054_s2"
+    ],
+    "not_executed": [
+     "i3054_s1"
+    ],
+    "tested": [
+     "i3054_s2"
+    ],
+    "total": 2
+   },
+   "scores": {
+    "bm25": 28.0859,
+    "dense": 0.6858,
+    "rerank": 0.9662
+   },
+   "secondary_actions": [
+    "Add a regression test for an uncovered scenario"
+   ],
+   "title": "flag_value:str and default=False produces str value",
+   "url": "https://github.com/pallets/click/issues/3054",
+   "valid_evidence": true
+  },
+  {
+   "action": "Evidence supports closure for the reported scenario",
+   "after_merge": false,
+   "controls_changed": [],
+   "counts": {
+    "complete_experiments": 4,
+    "observations": 80,
+    "observed_experiments": 4,
+    "planned_experiments": 4,
+    "planned_observations": 80,
+    "valid_experiments": 4,
+    "valid_observations": 80
+   },
+   "coverage": "partial",
+   "discovered_by": [
+    "explicit"
+   ],
+   "discovery_label": "Explicitly linked",
+   "experiments": [
+    {
+     "complete": true,
+     "id": "i3024_s1",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "scenario",
+     "scenario_id": "i3024_s1",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    },
+    {
+     "complete": true,
+     "id": "i3024_s1_given",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "control",
+     "scenario_id": "i3024_s1",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    },
+    {
+     "complete": true,
+     "id": "i3024_s5",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "scenario",
+     "scenario_id": "i3024_s5",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    },
+    {
+     "complete": true,
+     "id": "i3024_s5_given",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "control",
+     "scenario_id": "i3024_s5",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    }
+   ],
+   "flags": {
+    "already_closed": true,
+    "behaviour_changed": false,
+    "clarification": false,
+    "closure_supported": true,
+    "explicitly_linked": true,
+    "found_through_sie": false,
+    "further_investigation": false,
+    "missing_execution": false,
+    "partial_coverage": true,
+    "review_recommended": true
+   },
+   "gaps": [
+    {
+     "category": "unsupported_configuration",
+     "origin": "comment",
+     "reason": "the configuration uses features the safe template cannot express: shares the destination 'transformation' with another option (the template runs one option)",
+     "scenario_id": "i3024_s2"
+    },
+    {
+     "category": "unsupported_configuration",
+     "origin": "comment",
+     "reason": "the configuration uses features the safe template cannot express: flag_value=Mode.FOO is not a literal; type=click.UNPROCESSED (only str, int, float and bool are supported); shares the destination 'mode' with another option (the template runs one option); flag_value=Mode.BAR is not a literal",
+     "scenario_id": "i3024_s3"
+    },
+    {
+     "category": "unsupported_configuration",
+     "origin": "comment",
+     "reason": "the configuration uses features the safe template cannot express: type=ConfigParamType() (only str, int, float and bool are supported); shares the destination 'config' with another option (the template runs one option); flag_value=NO_CONFIG is not a literal",
+     "scenario_id": "i3024_s4"
+    }
+   ],
+   "group": "closure_supported",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 3024,
+   "observed": true,
+   "outcomes": {
+    "i3024_s1": "RESOLVED_FOR_SCENARIO",
+    "i3024_s1_given": "PRESERVED",
+    "i3024_s2": "NOT_EXECUTED",
+    "i3024_s3": "NOT_EXECUTED",
+    "i3024_s4": "NOT_EXECUTED",
+    "i3024_s5": "RESOLVED_FOR_SCENARIO",
+    "i3024_s5_given": "PRESERVED"
+   },
+   "planned": true,
+   "ranks": {
+    "bm25": 51,
+    "dense": 38,
+    "rerank": 14
+   },
+   "reasons": [
+    "i3024_s1: reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on 7.1.2, 8.0.1, 8.2.1, fix, reported-10b77f98, 8.3.0, 8.3.1"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": "2025-08-24T06:56:16Z",
+    "retrieved_at": "2026-12-05T16:13:53+00:00",
+    "state": "closed"
+   },
+   "rejected_observations": [],
+   "relationships": [
+    "PR description (mention)",
+    "commit message (mention)",
+    "cross-referenced from the issue"
+   ],
+   "reply": {
+    "kind": "reproduced_and_resolved",
+    "labels": [
+     "Reproduced and resolved",
+     "Partial execution"
+    ],
+    "modifiers": [
+     "partial_execution"
+    ],
+    "path": "regenerated/drafts/issue-3024.md"
+   },
+   "reproduction_info": "sufficient",
+   "scenarios": {
+    "from_comments": [
+     "i3024_s2",
+     "i3024_s3",
+     "i3024_s4",
+     "i3024_s5"
+    ],
+    "from_report": [
+     "i3024_s1"
+    ],
+    "not_executed": [
+     "i3024_s2",
+     "i3024_s3",
+     "i3024_s4"
+    ],
+    "tested": [
+     "i3024_s1",
+     "i3024_s5"
+    ],
+    "total": 5
+   },
+   "scores": {
+    "bm25": 14.781,
+    "dense": 0.4027,
+    "rerank": 0.2265
+   },
+   "secondary_actions": [
+    "Add a regression test for an uncovered scenario"
+   ],
+   "title": "Click 8.2.2 breaks auto-reloader-active on flask --debug",
+   "url": "https://github.com/pallets/click/issues/3024",
+   "valid_evidence": true
+  },
+  {
+   "action": "Evidence supports closure for the reported scenario",
+   "after_merge": true,
+   "controls_changed": [],
+   "counts": {
+    "complete_experiments": 3,
+    "observations": 60,
+    "observed_experiments": 3,
+    "planned_experiments": 3,
+    "planned_observations": 60,
+    "valid_experiments": 3,
+    "valid_observations": 60
+   },
+   "coverage": "complete",
+   "discovered_by": [
+    "explicit"
+   ],
+   "discovery_label": "Explicitly linked",
+   "experiments": [
+    {
+     "complete": true,
+     "id": "i3050_s1",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "control",
+     "scenario_id": "i3050_s1",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    },
+    {
+     "complete": true,
+     "id": "i3050_s2",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "scenario",
+     "scenario_id": "i3050_s2",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    },
+    {
+     "complete": true,
+     "id": "i3050_s2_given",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "control",
+     "scenario_id": "i3050_s2",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    }
+   ],
+   "flags": {
+    "already_closed": true,
+    "behaviour_changed": false,
+    "clarification": false,
+    "closure_supported": true,
+    "explicitly_linked": true,
+    "found_through_sie": false,
+    "further_investigation": false,
+    "missing_execution": false,
+    "partial_coverage": false,
+    "review_recommended": false
+   },
+   "gaps": [],
+   "group": "closure_supported",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 3050,
+   "observed": true,
+   "outcomes": {
+    "i3050_s1": "PRESERVED",
+    "i3050_s2": "RESOLVED_FOR_SCENARIO",
+    "i3050_s2_given": "PRESERVED"
+   },
+   "planned": true,
+   "ranks": {
+    "bm25": 13,
+    "dense": 9,
+    "rerank": 10
+   },
+   "reasons": [
+    "i3050_s2: reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on 7.1.2, 8.0.1, 8.2.1, fix, reported-10b77f98, 8.3.0, 8.3.1"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": "2025-08-26T13:56:43Z",
+    "retrieved_at": "2026-12-05T16:13:59+00:00",
+    "state": "closed"
+   },
+   "rejected_observations": [],
+   "relationships": [
+    "cross-referenced from the issue"
+   ],
+   "reply": {
+    "kind": "reproduced_and_resolved",
+    "labels": [
+     "Reproduced and resolved"
+    ],
+    "modifiers": [],
+    "path": "regenerated/drafts/issue-3050.md"
+   },
+   "reproduction_info": "sufficient",
+   "scenarios": {
+    "from_comments": [],
+    "from_report": [
+     "i3050_s1",
+     "i3050_s2"
+    ],
+    "not_executed": [],
+    "tested": [
+     "i3050_s1",
+     "i3050_s2"
+    ],
+    "total": 2
+   },
+   "scores": {
+    "bm25": 28.3173,
+    "dense": 0.6581,
+    "rerank": 0.9312
+   },
+   "secondary_actions": [],
+   "title": "flag_value is a string \"False\"",
+   "url": "https://github.com/pallets/click/issues/3050",
+   "valid_evidence": true
+  },
+  {
+   "action": "Evidence supports closure for the reported scenario",
+   "after_merge": false,
+   "controls_changed": [],
+   "counts": {
+    "complete_experiments": 2,
+    "observations": 40,
+    "observed_experiments": 2,
+    "planned_experiments": 2,
+    "planned_observations": 40,
+    "valid_experiments": 2,
+    "valid_observations": 40
+   },
+   "coverage": "complete",
+   "discovered_by": [
+    "linked"
+   ],
+   "discovery_label": "Linked from a related issue",
+   "experiments": [
+    {
+     "complete": true,
+     "id": "i3025_s1",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "scenario",
+     "scenario_id": "i3025_s1",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    },
+    {
+     "complete": true,
+     "id": "i3025_s1_given",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "control",
+     "scenario_id": "i3025_s1",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    }
+   ],
+   "flags": {
+    "already_closed": true,
+    "behaviour_changed": false,
+    "clarification": false,
+    "closure_supported": true,
+    "explicitly_linked": false,
+    "found_through_sie": false,
+    "further_investigation": false,
+    "missing_execution": false,
+    "partial_coverage": false,
+    "review_recommended": false
+   },
+   "gaps": [],
+   "group": "closure_supported",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 3025,
+   "observed": true,
+   "outcomes": {
+    "i3025_s1": "RESOLVED_FOR_SCENARIO",
+    "i3025_s1_given": "PRESERVED"
+   },
+   "planned": true,
+   "ranks": {},
+   "reasons": [
+    "i3025_s1: reproduced on reported-9caedb92, 8.2.2, pre-fix; expected behaviour on 7.1.2, 8.0.1, 8.2.1, fix, reported-10b77f98, 8.3.0, 8.3.1"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": "2025-08-02T22:35:38Z",
+    "retrieved_at": "2026-12-05T16:13:57+00:00",
+    "state": "closed"
+   },
+   "rejected_observations": [],
+   "relationships": [
+    "links to related issue #3024 (timeline cross-reference)"
+   ],
+   "reply": {
+    "kind": "reproduced_and_resolved",
+    "labels": [
+     "Reproduced and resolved"
+    ],
+    "modifiers": [],
+    "path": "regenerated/drafts/issue-3025.md"
+   },
+   "reproduction_info": "sufficient",
+   "scenarios": {
+    "from_comments": [],
+    "from_report": [
+     "i3025_s1"
+    ],
+    "not_executed": [],
+    "tested": [
+     "i3025_s1"
+    ],
+    "total": 1
+   },
+   "scores": {},
+   "secondary_actions": [],
+   "title": "MkDocs `use_directory_urls: true` bug with `click==8.2.2`",
+   "url": "https://github.com/pallets/click/issues/3025",
+   "valid_evidence": true
+  },
+  {
+   "action": "Review the closure decision",
+   "after_merge": true,
+   "controls_changed": [
+    {
+     "experiment_id": "i3085_s1_given",
+     "finding": "behaviour changed between the PR's parent and its merge commit: pre-fix returned 'Flag' (str); fix exited 2 before receiving a value: Error: Option '--name' requires an argument."
+    }
+   ],
+   "counts": {
+    "complete_experiments": 3,
+    "observations": 60,
+    "observed_experiments": 3,
+    "planned_experiments": 3,
+    "planned_observations": 60,
+    "valid_experiments": 3,
+    "valid_observations": 60
+   },
+   "coverage": "complete",
+   "discovered_by": [
+    "sie"
+   ],
+   "discovery_label": "Found through SIE",
+   "experiments": [
+    {
+     "complete": true,
+     "id": "i3085_s1",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "scenario",
+     "scenario_id": "i3085_s1",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    },
+    {
+     "complete": true,
+     "id": "i3085_s1_given",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "control",
+     "scenario_id": "i3085_s1",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    },
+    {
+     "complete": true,
+     "id": "i3085_s1_vs_default",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "contrast",
+     "scenario_id": "i3085_s1",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    }
+   ],
+   "flags": {
+    "already_closed": true,
+    "behaviour_changed": true,
+    "clarification": false,
+    "closure_supported": false,
+    "explicitly_linked": false,
+    "found_through_sie": true,
+    "further_investigation": true,
+    "missing_execution": false,
+    "partial_coverage": false,
+    "review_recommended": true
+   },
+   "gaps": [],
+   "group": "further_investigation",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 3085,
+   "observed": true,
+   "outcomes": {
+    "i3085_s1": "NOT_REPRODUCED",
+    "i3085_s1_given": "INCONCLUSIVE"
+   },
+   "planned": true,
+   "ranks": {
+    "bm25": 21,
+    "dense": 3,
+    "rerank": 3
+   },
+   "reasons": [
+    "i3085_s1: NOT_REPRODUCED (the version the reporter called bad (8.3.0) and the version they called good (8.2.1) behaved the same here)",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation",
+    "a control from this report changed behaviour at the PR (see the separate recommendation)"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": "2025-09-24T14:34:41Z",
+    "retrieved_at": "2026-12-05T16:49:10+00:00",
+    "state": "closed"
+   },
+   "rejected_observations": [],
+   "relationships": [
+    "semantically similar to the PR (SIE rerank 0.99 >= 0.5)"
+   ],
+   "reply": {
+    "kind": "behaviour_change_via_control",
+    "labels": [
+     "Behaviour change found through a control",
+     "Already closed: review recommended"
+    ],
+    "modifiers": [
+     "already_closed_review"
+    ],
+    "path": "regenerated/drafts/issue-3085.md"
+   },
+   "reproduction_info": "sufficient",
+   "scenarios": {
+    "from_comments": [],
+    "from_report": [
+     "i3085_s1"
+    ],
+    "not_executed": [],
+    "tested": [
+     "i3085_s1"
+    ],
+    "total": 1
+   },
+   "scores": {
+    "bm25": 25.6141,
+    "dense": 0.7074,
+    "rerank": 0.995
+   },
+   "secondary_actions": [
+    "Review a behaviour change introduced by the PR"
+   ],
+   "title": "Optional Value does not work anymore",
+   "url": "https://github.com/pallets/click/issues/3085",
+   "valid_evidence": true
+  },
+  {
+   "action": "Add a regression test for an uncovered scenario",
+   "after_merge": false,
+   "controls_changed": [],
+   "counts": {
+    "complete_experiments": 0,
+    "observations": 0,
+    "observed_experiments": 0,
+    "planned_experiments": 0,
+    "planned_observations": 0,
+    "valid_experiments": 0,
+    "valid_observations": 0
+   },
+   "coverage": "none",
+   "discovered_by": [
+    "linked"
+   ],
+   "discovery_label": "Linked from a related issue",
+   "experiments": [],
+   "flags": {
+    "already_closed": true,
+    "behaviour_changed": false,
+    "clarification": false,
+    "closure_supported": false,
+    "explicitly_linked": false,
+    "found_through_sie": false,
+    "further_investigation": true,
+    "missing_execution": true,
+    "partial_coverage": false,
+    "review_recommended": true
+   },
+   "gaps": [
+    {
+     "category": "unsupported_configuration",
+     "origin": "report",
+     "reason": "the configuration uses features the safe template cannot express: type=click.Choice(MyOpt) (only str, int, float and bool are supported); prompt= is not supported by the click_option template",
+     "scenario_id": "i3028_s1"
+    }
+   ],
+   "group": "further_investigation",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 3028,
+   "observed": false,
+   "outcomes": {
+    "i3028_s1": "NOT_EXECUTED"
+   },
+   "planned": false,
+   "ranks": {},
+   "reasons": [
+    "the configuration uses features the safe template cannot express: type=click.Choice(MyOpt) (only str, int, float and bool are supported); prompt= is not supported by the click_option template",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": "2025-08-06T06:51:34Z",
+    "retrieved_at": "2026-12-05T16:29:15+00:00",
+    "state": "closed"
+   },
+   "rejected_observations": [],
+   "relationships": [
+    "links to related issue #3024 (timeline cross-reference)"
+   ],
+   "reply": {
+    "kind": "unsupported_configuration",
+    "labels": [
+     "Unsupported configuration",
+     "Already closed in the recorded snapshot"
+    ],
+    "modifiers": [
+     "already_closed"
+    ],
+    "path": "regenerated/drafts/issue-3028.md"
+   },
+   "reproduction_info": "partial",
+   "scenarios": {
+    "from_comments": [],
+    "from_report": [
+     "i3028_s1"
+    ],
+    "not_executed": [
+     "i3028_s1"
+    ],
+    "tested": [],
+    "total": 1
+   },
+   "scores": {},
+   "secondary_actions": [],
+   "title": "`click.Choice` prompt with `StrEnum` displays enum values but requires enum names",
+   "url": "https://github.com/pallets/click/issues/3028",
+   "valid_evidence": false
+  },
+  {
+   "action": "Add a regression test for an uncovered scenario",
+   "after_merge": true,
+   "controls_changed": [],
+   "counts": {
+    "complete_experiments": 0,
+    "observations": 0,
+    "observed_experiments": 0,
+    "planned_experiments": 0,
+    "planned_observations": 0,
+    "valid_experiments": 0,
+    "valid_observations": 0
+   },
+   "coverage": "none",
+   "discovered_by": [
+    "sie"
+   ],
+   "discovery_label": "Found through SIE",
+   "experiments": [],
+   "flags": {
+    "already_closed": true,
+    "behaviour_changed": false,
+    "clarification": false,
+    "closure_supported": false,
+    "explicitly_linked": false,
+    "found_through_sie": true,
+    "further_investigation": true,
+    "missing_execution": true,
+    "partial_coverage": false,
+    "review_recommended": true
+   },
+   "gaps": [
+    {
+     "category": "versions_not_covered",
+     "origin": "report",
+     "reason": "no version where the problem occurs is among the investigated versions",
+     "scenario_id": "i3084_s1"
+    },
+    {
+     "category": "versions_not_covered",
+     "origin": "report",
+     "reason": "no version where the problem occurs is among the investigated versions",
+     "scenario_id": "i3084_s2"
+    },
+    {
+     "category": "versions_not_covered",
+     "origin": "report",
+     "reason": "no version where the problem occurs is among the investigated versions",
+     "scenario_id": "i3084_s3"
+    },
+    {
+     "category": "unsupported_configuration",
+     "origin": "report",
+     "reason": "the configuration uses features the safe template cannot express: shares the destination 'livereload' with another option (the template runs one option)",
+     "scenario_id": "i3084_s4"
+    },
+    {
+     "category": "unsupported_configuration",
+     "origin": "report",
+     "reason": "the configuration uses features the safe template cannot express: shares the destination 'build_type' with another option (the template runs one option)",
+     "scenario_id": "i3084_s5"
+    },
+    {
+     "category": "versions_not_covered",
+     "origin": "report",
+     "reason": "no version where the problem occurs is among the investigated versions",
+     "scenario_id": "i3084_s6"
+    },
+    {
+     "category": "unsupported_configuration",
+     "origin": "report",
+     "reason": "the configuration uses features the safe template cannot express: type=click.Path(exists=True) (only str, int, float and bool are supported)",
+     "scenario_id": "i3084_s7"
+    }
+   ],
+   "group": "further_investigation",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 3084,
+   "observed": false,
+   "outcomes": {
+    "i3084_s1": "NOT_EXECUTED",
+    "i3084_s2": "NOT_EXECUTED",
+    "i3084_s3": "NOT_EXECUTED",
+    "i3084_s4": "NOT_EXECUTED",
+    "i3084_s5": "NOT_EXECUTED",
+    "i3084_s6": "NOT_EXECUTED",
+    "i3084_s7": "NOT_EXECUTED"
+   },
+   "planned": false,
+   "ranks": {
+    "bm25": 29,
+    "dense": 4,
+    "rerank": 8
+   },
+   "reasons": [
+    "no version where the problem occurs is among the investigated versions",
+    "the configuration uses features the safe template cannot express: shares the destination 'livereload' with another option (the template runs one option)",
+    "the configuration uses features the safe template cannot express: shares the destination 'build_type' with another option (the template runs one option)",
+    "the configuration uses features the safe template cannot express: type=click.Path(exists=True) (only str, int, float and bool are supported)",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": "2025-11-20T03:50:23Z",
+    "retrieved_at": "2026-12-05T16:49:13+00:00",
+    "state": "closed"
+   },
+   "rejected_observations": [],
+   "relationships": [
+    "semantically similar to the PR (SIE rerank 0.96 >= 0.5)"
+   ],
+   "reply": {
+    "kind": "unsupported_configuration",
+    "labels": [
+     "Unsupported configuration",
+     "Already closed in the recorded snapshot"
+    ],
+    "modifiers": [
+     "already_closed"
+    ],
+    "path": "regenerated/drafts/issue-3084.md"
+   },
+   "reproduction_info": "partial",
+   "scenarios": {
+    "from_comments": [],
+    "from_report": [
+     "i3084_s1",
+     "i3084_s2",
+     "i3084_s3",
+     "i3084_s4",
+     "i3084_s5",
+     "i3084_s6",
+     "i3084_s7"
+    ],
+    "not_executed": [
+     "i3084_s1",
+     "i3084_s2",
+     "i3084_s3",
+     "i3084_s4",
+     "i3084_s5",
+     "i3084_s6",
+     "i3084_s7"
+    ],
+    "tested": [],
+    "total": 7
+   },
+   "scores": {
+    "bm25": 22.7985,
+    "dense": 0.7023,
+    "rerank": 0.9576
+   },
+   "secondary_actions": [],
+   "title": "Bug: Optional value not optional anymore",
+   "url": "https://github.com/pallets/click/issues/3084",
+   "valid_evidence": false
+  },
+  {
+   "action": "Add a regression test for an uncovered scenario",
+   "after_merge": false,
+   "controls_changed": [],
+   "counts": {
+    "complete_experiments": 2,
+    "observations": 40,
+    "observed_experiments": 2,
+    "planned_experiments": 2,
+    "planned_observations": 40,
+    "valid_experiments": 2,
+    "valid_observations": 40
+   },
+   "coverage": "partial",
+   "discovered_by": [
+    "explicit"
+   ],
+   "discovery_label": "Explicitly linked",
+   "experiments": [
+    {
+     "complete": true,
+     "id": "i2012_s4",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "scenario",
+     "scenario_id": "i2012_s4",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    },
+    {
+     "complete": true,
+     "id": "i2012_s4_given",
+     "incompatible": 0,
+     "invalid": 0,
+     "observations": 20,
+     "role": "control",
+     "scenario_id": "i2012_s4",
+     "template": "click_option",
+     "valid": 20,
+     "versions_with_valid": 10
+    }
+   ],
+   "flags": {
+    "already_closed": true,
+    "behaviour_changed": false,
+    "clarification": false,
+    "closure_supported": false,
+    "explicitly_linked": true,
+    "found_through_sie": false,
+    "further_investigation": true,
+    "missing_execution": false,
+    "partial_coverage": true,
+    "review_recommended": true
+   },
+   "gaps": [
+    {
+     "category": "unsupported_configuration",
+     "origin": "report",
+     "reason": "the configuration uses features the safe template cannot express: flag_value=Class1 is not a literal; shares the destination 'config_cls' with another option (the template runs one option); flag_value=Class2 is not a literal",
+     "scenario_id": "i2012_s1"
+    },
+    {
+     "category": "unsupported_configuration",
+     "origin": "comment",
+     "reason": "the configuration uses features the safe template cannot express: flag_value=EnumClass.FOO is not a literal",
+     "scenario_id": "i2012_s2"
+    },
+    {
+     "category": "unsupported_configuration",
+     "origin": "comment",
+     "reason": "the configuration uses features the safe template cannot express: flag_value=EnumClass.FOO is not a literal; type=EnumClass (only str, int, float and bool are supported)",
+     "scenario_id": "i2012_s3"
+    },
+    {
+     "category": "unsupported_configuration",
+     "origin": "comment",
+     "reason": "the configuration uses features the safe template cannot express: shares the destination 'multitype_borked' with another option (the template runs one option)",
+     "scenario_id": "i2012_s5"
+    },
+    {
+     "category": "unsupported_configuration",
+     "origin": "comment",
+     "reason": "the configuration uses features the safe template cannot express: shares the destination 'multitype_borked2' with another option (the template runs one option)",
+     "scenario_id": "i2012_s6"
+    }
+   ],
+   "group": "further_investigation",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 2012,
+   "observed": true,
+   "outcomes": {
+    "i2012_s1": "NOT_EXECUTED",
+    "i2012_s2": "NOT_EXECUTED",
+    "i2012_s3": "NOT_EXECUTED",
+    "i2012_s4": "NOT_REPRODUCED",
+    "i2012_s4_given": "PRESERVED",
+    "i2012_s5": "NOT_EXECUTED",
+    "i2012_s6": "NOT_EXECUTED"
+   },
+   "planned": true,
+   "ranks": {
+    "bm25": 32,
+    "dense": 12,
+    "rerank": 15
+   },
+   "reasons": [
+    "the configuration uses features the safe template cannot express: flag_value=Class1 is not a literal; shares the destination 'config_cls' with another option (the template runs one option); flag_value=Class2 is not a literal",
+    "the issue is already closed; this finding suggests revisiting that decision or its explanation"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": "2026-04-29T06:47:37Z",
+    "retrieved_at": "2026-12-05T16:28:39+00:00",
+    "state": "closed"
+   },
+   "rejected_observations": [],
+   "relationships": [
+    "PR description (mention)",
+    "commit message (mention)",
+    "cross-referenced from the issue"
+   ],
+   "reply": {
+    "kind": "partial_execution",
+    "labels": [
+     "Partial execution",
+     "Already closed: review recommended"
+    ],
+    "modifiers": [
+     "already_closed_review"
+    ],
+    "path": "regenerated/drafts/issue-2012.md"
+   },
+   "reproduction_info": "sufficient",
+   "scenarios": {
+    "from_comments": [
+     "i2012_s2",
+     "i2012_s3",
+     "i2012_s4",
+     "i2012_s5",
+     "i2012_s6"
+    ],
+    "from_report": [
+     "i2012_s1"
+    ],
+    "not_executed": [
+     "i2012_s1",
+     "i2012_s2",
+     "i2012_s3",
+     "i2012_s5",
+     "i2012_s6"
+    ],
+    "tested": [
+     "i2012_s4"
+    ],
+    "total": 6
+   },
+   "scores": {
+    "bm25": 21.729,
+    "dense": 0.6371,
+    "rerank": 0.1015
+   },
+   "secondary_actions": [],
+   "title": "`flag_value` is passed through `ParamType.convert`",
+   "url": "https://github.com/pallets/click/issues/2012",
+   "valid_evidence": true
+  },
+  {
+   "action": "Request additional reproduction information",
+   "after_merge": false,
+   "controls_changed": [],
+   "counts": {
+    "complete_experiments": 0,
+    "observations": 0,
+    "observed_experiments": 0,
+    "planned_experiments": 0,
+    "planned_observations": 0,
+    "valid_experiments": 0,
+    "valid_observations": 0
+   },
+   "coverage": "none",
+   "discovered_by": [
+    "explicit"
+   ],
+   "discovery_label": "Explicitly linked",
+   "experiments": [],
+   "flags": {
+    "already_closed": true,
+    "behaviour_changed": false,
+    "clarification": false,
+    "closure_supported": false,
+    "explicitly_linked": true,
+    "found_through_sie": false,
+    "further_investigation": true,
+    "missing_execution": true,
+    "partial_coverage": false,
+    "review_recommended": true
+   },
+   "gaps": [
+    {
+     "category": "no_parseable_code",
+     "origin": "report",
+     "reason": "no code the safe templates can parse (a call or option declaration)",
+     "scenario_id": "i1992_s1"
+    }
+   ],
+   "group": "further_investigation",
+   "infrastructure_problems": [],
+   "infrastructure_runs": 0,
+   "number": 1992,
+   "observed": false,
+   "outcomes": {
+    "i1992_s1": "NOT_EXECUTED"
+   },
+   "planned": false,
+   "ranks": {
+    "bm25": 8,
+    "dense": 6,
+    "rerank": 13
+   },
+   "reasons": [
+    "no code the safe templates can parse (a call or option declaration)",
+    "the issue is already closed; nothing executed here confirms or contradicts that decision"
+   ],
+   "recorded_state": {
+    "as_of": "snapshot",
+    "basis": "GitHub API snapshot recorded by this investigation",
+    "closed_at": "2025-08-24T06:56:14Z",
+    "retrieved_at": "2026-12-05T16:28:38+00:00",
+    "state": "closed"
+   },
+   "rejected_observations": [],
+   "relationships": [
+    "PR description (mention)",
+    "commit message (closing keyword)",
+    "cross-referenced from the issue"
+   ],
+   "reply": {
+    "kind": "insufficient_information",
+    "labels": [
+     "Insufficient reproduction information",
+     "Already closed in the recorded snapshot"
+    ],
+    "modifiers": [
+     "already_closed"
+    ],
+    "path": "regenerated/drafts/issue-1992.md"
+   },
+   "reproduction_info": "insufficient",
+   "scenarios": {
+    "from_comments": [],
+    "from_report": [
+     "i1992_s1"
+    ],
+    "not_executed": [
+     "i1992_s1"
+    ],
+    "tested": [],
+    "total": 1
+   },
+   "scores": {
+    "bm25": 29.5285,
+    "dense": 0.683,
+    "rerank": 0.7321
+   },
+   "secondary_actions": [],
+   "title": "Binary flags vs `default=None`: semantics and issue with prompt",
+   "url": "https://github.com/pallets/click/issues/1992",
+   "valid_evidence": false
+  }
+ ],
+ "label": "REGENERATED. Recomputed from the recorded evidence by benchmarks/v2/regenerate.py with the current evidence-aware rules. The original outcomes.json, drafts/ and report files from the run are unchanged.",
+ "perspective": "after_merge",
+ "pr": 3030,
+ "repository": "pallets/click",
+ "source": "evidence/v2/click-3030/after_merge"
+}
