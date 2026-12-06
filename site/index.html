@@ -71,31 +71,17 @@
       </section>
 
       <section class="page" id="investigations" data-page="investigations" aria-labelledby="inv-title">
-        <div class="page-head">
-          <h2 id="inv-title" class="page-title">Investigations</h2>
-          <p class="page-sub">Three recorded runs on real upstream projects. Pick one, then switch between the summary, the
-            SIE activity, the execution evidence and the raw files. <b>Play walkthrough</b> steps through the recorded run
-            one decision at a time.</p>
+        <div class="inv-index" id="inv-index">
+          <div class="page-head">
+            <h2 id="inv-title" class="page-title">Investigations</h2>
+            <p class="page-sub">Recorded runs of Regression Replay on merged pull requests in real upstream projects.
+              Recorded · read-only · nothing is posted to GitHub.</p>
+          </div>
+          <ul class="cases" id="case-tabs" aria-label="Recorded investigations"></ul>
         </div>
-        <div class="cases" role="tablist" aria-label="Featured investigations" id="case-tabs"></div>
         <p class="sr-only" id="case-status" role="status" aria-live="polite"></p>
-        <div id="case-panel" class="card case-card" role="tabpanel" tabindex="-1"></div>
-      </section>
-
-      <section class="page" id="audit" data-page="audit" aria-labelledby="audit-title">
-        <div class="page-head">
-          <h2 id="audit-title" class="page-title">Closure Audit</h2>
-          <p class="page-sub">The fix merged. Which issue closures can the evidence actually support? For each report the
-            agent selected, this page shows what ran, what did not, what the measurements say and what a maintainer should
-            do next. It is a recorded investigation: GitHub statuses are the ones in the saved snapshot, not live, and
-            nothing here is posted anywhere.</p>
-        </div>
-        <div class="filters audit-cases" role="group" aria-label="Choose an investigation" id="audit-cases"></div>
-        <p class="sr-only" id="audit-status" role="status" aria-live="polite"></p>
-        <div class="card" id="audit-summary"></div>
-        <div class="bento bento-3" id="audit-highlights"></div>
-        <div class="card" id="audit-table-card"></div>
-        <div class="card audit-detail" id="audit-detail" tabindex="-1" hidden></div>
+        <div id="walk" class="walk" role="region" aria-label="Walkthrough" hidden></div>
+        <div id="case-panel" class="card case-card" tabindex="-1"></div>
       </section>
 
       <!-- How it works groups the SIE activity and Safety pages; #sie and #safety still land here. -->
