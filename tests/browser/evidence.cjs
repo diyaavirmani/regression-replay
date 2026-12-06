@@ -219,11 +219,14 @@ const pyLit = (v) => (v === null ? "None" : v === true ? "True" : v === false ? 
       await page.locator("#metric-defs").screenshot({ path: `${shots}/evidence-metrics-${width}-${scheme}.png` });
     }
 
-    // the overview reuses the grid: no badges there either, and no errors
+    // the design review moved the ten-version grid off the overview (it lives in the Experiments view); the overview's
+    // decisions table names the condition on every row instead, with no issue-number badges and no overflow
     await page.goto(base + "#overview", { waitUntil: "load" });
     await page.waitForTimeout(150);
-    check(await page.locator("#overview-planner .plabel .av").count() === 0 && await page.locator("#overview-planner .plabel .cond").count() > 0 && await overflow() <= 0,
-      `${label} overview grid uses condition labels, no overflow`);
+    const decRows = await page.locator(".dec-table tbody tr").count();
+    const decConds = await page.$$eval(".dec-table tbody tr .cond", (els) => els.filter((e) => e.textContent.trim()).length);
+    check(await page.locator("#overview .plabel .av").count() === 0 && decRows > 0 && decConds === decRows && await overflow() <= 0,
+      `${label} overview decisions name the condition on all ${decRows} rows, no overflow`);
     check(errors.length === 0, `${label} no console errors${errors.length ? ": " + errors.join(" | ") : ""}`);
     await ctx.close();
   }
