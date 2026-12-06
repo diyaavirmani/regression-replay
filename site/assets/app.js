@@ -900,6 +900,85 @@
     structured_extraction: ["extraction.fields (V2)", "Suggests trigger, component, symptom, expected result and versions; only text found verbatim in the report is kept."],
     classification: ["classification.stance (V2)", "Classifies maintainer comments; a dispute can only add a clarification question."],
   };
+  // ------------------------------------------------------------------------------------ SIE: what it changed
+  // Everything below reads benchmarks/v2/sie_comparison.json (offline reruns, checked against results.json at build
+  // time), the recorded V2 investigations and the recordings. The without-SIE arm was never executed, so only
+  // discovery and planning are compared.
+  const SIE_CASES = [["click-3030", "click"], ["humanize-479", "humanize"], ["kestra-231", "kestra"]].filter(([s]) => D.sie_comparison?.cases?.[s]);
+  const issueTitle = (row, n) => (row.with_sie.related.find((r) => r.number === n) || row.without_sie.related.find((r) => r.number === n) || {}).title || "";
+  const issueList = (row, ns, key) => ns.length ? ns.map((n) => {
+    const ai = V2[key] && auditIssue(V2[key], n);
+    return `<li>${ai ? a(`#audit/${key}/${n}`, "#" + esc(n)) : "#" + esc(n)} ${esc(issueTitle(row, n))}</li>`;
+  }).join("") : `<li class="muted">none</li>`;
+
+  function sieChanged(slug) {
+    const row = D.sie_comparison.cases[slug], key = SIE_CASES.find((x) => x[0] === slug)[1], c = V2[key];
+    const w = row.with_sie, wo = row.without_sie, T = row.targets.length;
+    const lines = [
+      ["Related reports found", w.related.length, wo.related.length],
+      ["Labelled target reports among them", `${row.targets_related_with_sie.length} of ${T}`, `${row.targets_related_without_sie.length} of ${T}`],
+      ["Labelled targets selected for investigation", `${row.targets_selected_with_sie.length} of ${T}`, `${row.targets_selected_without_sie.length} of ${T}`],
+      ["Reports selected", w.selected.length, wo.selected.length],
+      ["Experiments planned (not a result)", w.experiments, wo.experiments],
+      ["SIE calls in the rerun", `${w.sie_calls} (replayed, ${w.live_requests} live)`, `${wo.sie_calls} (${esc(wo.sie_mode)}: none sent)`],
+    ];
+    const extra = Object.entries(w.experiments_by_issue).map(([n, k]) => [Number(n), k - (wo.experiments_by_issue[n] || 0)]).filter(([, d]) => d > 0);
+    const missing = Object.entries(wo.experiments_by_issue).map(([n, k]) => [Number(n), k - (w.experiments_by_issue[n] || 0)]).filter(([, d]) => d > 0);
+    const sem = row.found_by_sie_similarity.map((n) => w.related.find((r) => r.number === n)).filter(Boolean);
+    return `<div class="scroll"><table class="side-by-side" aria-label="${esc(caseName(c))}: discovery and planning with and without SIE"><thead><tr><th></th><th class="num">With SIE</th><th class="num">Without SIE (BM25)</th></tr></thead><tbody>` +
+      lines.map(([l, x, y]) => `<tr><td>${esc(l)}</td><td class="num">${x}</td><td class="num">${y}</td></tr>`).join("") + `</tbody></table></div>` +
+      `<div class="grid2"><div><h4>Found only with SIE</h4><ul class="small">${issueList(row, row.related_only_with_sie, key)}</ul>` +
+      `<h4>Found only without SIE</h4><ul class="small">${issueList(row, row.related_only_without_sie, key)}</ul></div>` +
+      `<div><h4>Selected only with SIE</h4><ul class="small">${issueList(row, row.selected_only_with_sie, key)}</ul>` +
+      `<h4>Selected only without SIE</h4><ul class="small">${issueList(row, row.selected_only_without_sie, key)}</ul></div></div>` +
+      `<h4>Reports SIE found by similarity, not by links</h4>` + (sem.length ? `<div class="scroll"><table><thead><tr><th>Report</th><th class="num">Reranker score</th><th class="num">Rank</th><th>Selected</th><th>What the evidence then showed</th></tr></thead><tbody>` +
+        sem.map((r) => { const ai = c && auditIssue(c, r.number); return `<tr><td>${ai ? a(`#audit/${key}/${r.number}`, "#" + esc(r.number)) : "#" + esc(r.number)} ${esc(r.title)}</td><td class="num">${num(r.rerank, 3)}</td><td class="num">${has(r.rerank_rank) ? esc(r.rerank_rank) : NR}</td>` +
+          `<td>${w.selected.includes(r.number) ? tag("yes", "info") : '<span class="muted">no</span>'}</td><td class="small">${ai ? (ai.reply?.labels || []).slice(0, 1).map((l) => tag(l, KIND_TONE[ai.reply.kind] || "neutral")).join("") + " " + esc(COVERAGE_TEXT[ai.coverage]) : '<span class="muted">not investigated</span>'}</td></tr>`; }).join("") + `</tbody></table></div>` : `<p class="muted small">None in this case.</p>`) +
+      `<p class="notice small"><strong>More experiments is not more accuracy.</strong> ${extra.length ? `The with-SIE arm plans ${extra.map(([n, d]) => `${d} more for #${n}`).join(", ")}` : "No extra experiments with SIE"}` +
+      `${missing.length ? `; without SIE, ${missing.map(([n, d]) => `${d} are planned for #${n}`).join(", ")} instead` : ""}. Planned experiments only show what would be tested. ` +
+      `Neither column above is an execution result: the without-SIE arm was never executed, so executed outcomes are not compared.</p>` +
+      `<p class="prov">From ${a("benchmarks/v2/sie_comparison.json", code("benchmarks/v2/sie_comparison.json"))}: offline reruns of the recorded evidence, perspective ${code(D.sie_comparison.perspective)}, checked against ${a("benchmarks/v2/results.json", code("results.json"))} when the site is built.</p>`;
+  }
+
+  function sieTrace(key) {
+    const c = V2[key], recall = c.sie_calls.find((x) => x.stage === "discovery.recall"), rr = c.sie_calls.find((x) => x.stage === "discovery.rerank");
+    if (!rr) return `<p class="muted">No SIE reranking call is recorded for this investigation.</p>`;
+    const scores = rr.output?.kind === "scores" ? rr.output.items : [];
+    const sieIssues = (c.coverage?.issues || []).filter((i) => i.flags.found_through_sie);
+    const step = (n, title, body) => `<li><span class="secn">${n}</span><div><b>${esc(title)}</b><div class="small">${body}</div></div></li>`;
+    return `<ol class="trace">` +
+      step(1, "Query", `The pull request's title, description and changed symbols (${num(rr.input_chars)} characters sent with ${num(rr.input_items)} candidate texts). Searches: ${(c.discovery.queries || []).slice(0, 3).map(code).join(" ")}${c.discovery.queries.length > 3 ? ` and ${c.discovery.queries.length - 3} more` : ""}.`) +
+      step(2, "Candidates", `${esc(c.discovery.candidates)} candidate issues from read-only GitHub search${recall ? `; ${code(recall.model)} embedded them and cosine similarity shortlisted the closest` : ""}.`) +
+      step(3, "Model, endpoint, capability", `${code(rr.model)} via ${code(rr.endpoint)} (${esc(rr.capability)}), ${esc(rr.mode)} call ${code(rr.call_id)}, ${ms(rr.latency_ms)}${has(rr.credits) ? `, ${num(rr.credits)} credits reported` : ""}.`) +
+      step(4, "Ranking", scores.length ? scores.slice(0, 6).map((x) => `${esc(x.rank)}. #${esc(x.id)} ${num(x.score, 3)}`).join(" · ") + (scores.length > 6 ? ` · … ${scores.length} in all` : "") : "no score output recorded") +
+      step(5, "Selected", sieIssues.length ? `${sieIssues.map((i) => a(`#audit/${key}/${i.number}`, "#" + esc(i.number))).join(", ")} entered the investigation through similarity alone (no link from the PR).` : "No report was selected through similarity alone; the selected reports were all linked.") +
+      step(6, "Why it mattered", esc(rr.influence || "not recorded")) +
+      step(7, "Experiments", sieIssues.length ? sieIssues.map((i) => `#${esc(i.number)}: ${esc(i.counts.planned_experiments)} planned`).join("; ") : "none from similarity-only reports") +
+      step(8, "Evidence", sieIssues.length ? sieIssues.map((i) => `#${esc(i.number)}: ${esc(COVERAGE_TEXT[i.coverage])}, ${esc(i.counts.valid_observations)} valid observations`).join("; ") : "not applicable") +
+      step(9, "Deterministic verdict", sieIssues.length ? sieIssues.map((i) => `#${esc(i.number)}: ${(i.reply?.labels || []).slice(0, 1).map((l) => tag(l, KIND_TONE[i.reply.kind] || "neutral")).join("")} ${esc(i.action || "")}`).join("<br>") : "not applicable") +
+      `</ol><p class="small muted">SIE decided which reports were looked at. What they showed was decided by running code: the score above never enters an outcome.</p>` +
+      (rr.recording ? `<p class="prov">${a(rr.recording, "Recorded request and response")} · ${a(`#investigations/${key}/sie`, "every SIE call in this investigation")}</p>` : "");
+  }
+
+  function sieFails() {
+    const ag = R.v1.top1_agreement, ab = R.v2.ablation_total;
+    const h = D.sie_comparison.cases["humanize-479"];
+    const humMissed = h ? h.targets_related_without_sie.filter((n) => !h.targets_related_with_sie.includes(n)) : [];
+    const ctl = (click.coverage?.issues || []).find((i) => i.flags.found_through_sie && i.reply?.kind === "behaviour_change_via_control");
+    return `<ul class="fails">` +
+      `<li><b>No V1 selection advantage.</b> SIE and BM25 chose the same first test on ${esc(ag.same_top1)} of ${esc(ag.queries)} V1 queries.</li>` +
+      (humMissed.length ? `<li><b>SIE missed a labelled report.</b> On Humanize #479 the SIE arm did not find ${humMissed.map((n) => "#" + esc(n)).join(", ")}; the BM25 arm found and selected it (${esc(h.targets_selected_without_sie.length)} of ${esc(h.targets.length)} targets without SIE, ${esc(h.targets_selected_with_sie.length)} of ${esc(h.targets.length)} with).</li>` : "") +
+      (ctl ? `<li><b>A similar report, a mismatched experiment.</b> SIE surfaced ${a(`#audit/click/${ctl.number}`, "#" + esc(ctl.number))}, but the experiment extracted from it did not reproduce the report. Only a control caught the behaviour change, so the report itself is not verified.</li>` : "") +
+      `<li><b>The experimental stages changed nothing.</b> Field extraction and comment stance (GLiNER) left selection, experiments and plan digest ${ab.all_identical ? "identical" : "<b>different</b>"} in all ${esc(ab.cases)} cases, so they are off by default.</li></ul>` +
+      `<h4>Why a model mistake cannot become a wrong verdict</h4><p class="small">A model only decides what is looked at. Every outcome comes from typed experiments run on exact commits in network-less containers, compared deterministically with what the report says; a missed report stays unexamined (a recall loss), and a wrongly included one is measured like any other and gets the evidence it earns. The Closure Audit shows both.</p>`;
+  }
+
+  const MODEL_IO = {
+    dense_embedding: ["PR and issue text", "one vector per text"],
+    rerank: ["a query and candidate texts", "one relevance score per candidate"],
+    structured_extraction: ["report text and a field schema", "extracted spans, kept only if found verbatim"],
+    classification: ["a maintainer comment and labels", "label probabilities"],
+  };
   function sieSection() {
     const allCalls = Object.values(V2).flatMap((c) => c.sie_calls);
     const count = (m) => allCalls.filter((x) => x.model === m).length;
@@ -909,9 +988,26 @@
       return `<article class="card model-card"><div class="mc-top">${av(ab_, t, "lg")}${m.default_on ? tag("on by default", "ok") : tag("off: experimental", "warn")}</div>` +
         `<h3>${esc(name)}</h3><div class="model-id">${esc(m.model)}</div><p>${esc(STAGE_ROLE[m.capability]?.[1] || "")}</p>` +
         `<p class="small muted">Stage: ${esc(STAGE_ROLE[m.capability]?.[0] || "")}</p>` +
+        `<dl class="mc-facts"><dt>Input</dt><dd>${esc(MODEL_IO[m.capability]?.[0] || "")}</dd><dt>Output</dt><dd>${esc(MODEL_IO[m.capability]?.[1] || "")}</dd>` +
+        `<dt>Recorded</dt><dd>${esc(m.recorded?.requests ?? 0)} V2 requests${has(m.recorded?.median_latency_ms) ? `, median ${ms(m.recorded.median_latency_ms)}` : ""}, ${num(m.recorded?.credits_reported)} credits reported</dd>` +
+        `<dt>Default</dt><dd>${m.default_on ? "on" : "off (opt in with --sie-experimental)"}</dd>` +
+        `<dt>Code</dt><dd>${(m.implementation || []).map((x) => a(`${D.build.repo_url}/blob/${D.build.commit || "main"}/${x.path}#L${x.line}`, `${esc(x.what)}<span class="ext-mark"> (GitHub)</span>`, ' class="ext" rel="noopener"')).join(", ")}</dd></dl>` +
         `<div class="mc-foot"><span class="count-chip">${icon("sparkle")}${esc(count(m.model))} calls in the V2 runs shown</span></div></article>`;
     }).join("") +
       `<p class="small muted" style="grid-column:1/-1;margin:0 6px">The model list and the on/off defaults are read from the source code at build time. ${code("--sie-experimental")} turns extraction and classification back on. The recorded investigations on this site were made while they were on.</p>`;
+    const cmpOpts = SIE_CASES.map(([s, k]) => `<button class="chip" type="button" data-cmp="${s}" aria-pressed="${s === "click-3030"}">${esc(caseName(V2[k]))}</button>`).join("");
+    $("#sie-changed").innerHTML = `<div class="card-head wrap"><div><h3 class="card-title sm" id="sie-changed-title">What changed because of SIE?</h3>` +
+      `<p class="card-sub">The same recorded investigation rerun offline twice: once replaying the recorded SIE responses, once with BM25 only.</p></div>` +
+      `<div class="filters" role="group" aria-label="Choose an investigation">${cmpOpts}</div></div><div id="sie-changed-body"></div>`;
+    const drawCmp = (slug) => { $$("[data-cmp]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cmp === slug))); $("#sie-changed-body").innerHTML = sieChanged(slug); };
+    $("#sie-changed").addEventListener("click", (e) => { const b = e.target.closest("[data-cmp]"); if (b) drawCmp(b.dataset.cmp); });
+    if (SIE_CASES.length) drawCmp("click-3030");
+    const traceOpts = ["click", "humanize", "kestra"].filter((k) => V2[k]);
+    $("#sie-trace").innerHTML = `<div class="card-head wrap"><div><h3 class="card-title sm">SIE decision trace</h3><p class="card-sub">From the query to the deterministic verdict, for one recorded investigation.</p></div>` +
+      `<label class="inline">Investigation <select id="sie-trace-case">${traceOpts.map((k) => `<option value="${k}">${esc(caseName(V2[k]))}</option>`).join("")}</select></label></div><div id="sie-trace-body"></div>`;
+    const drawTrace = () => { $("#sie-trace-body").innerHTML = sieTrace($("#sie-trace-case").value); };
+    $("#sie-trace-case").addEventListener("change", drawTrace); drawTrace();
+    $("#sie-fails").innerHTML = `<div class="card-head"><h3 class="card-title sm">Where SIE fell short</h3>${tag("measured", "neutral")}</div>` + sieFails();
     const ab = R.v2.ablation_total;
     $("#sie-ablation-card").innerHTML = `<div class="card-head"><div><h3 class="card-title sm" id="sie-ablation">Why two models are off by default</h3></div>${tag("same decisions, fewer calls", "ok")}</div>
       <p>The recorded investigations were replayed with and without the extraction and classification stages. In all ${esc(ab.cases)} cases the

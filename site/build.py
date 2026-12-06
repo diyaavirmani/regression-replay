@@ -31,7 +31,7 @@ REPO_URL = f"https://github.com/{REPO}"
 
 # Public files copied into the site, relative to the repository root. Nothing else is published.
 PUBLISH_DIRS = ["evidence", "docs/img", "benchmarks/results"]
-PUBLISH_FILES = ["benchmarks/v2/results.json", "benchmarks/v2/labels.json", "benchmarks/labels.json",
+PUBLISH_FILES = ["benchmarks/v2/results.json", "benchmarks/v2/labels.json", "benchmarks/v2/sie_comparison.json", "benchmarks/labels.json",
                  "benchmarks/runs.json", "LICENSE"]
 SITE_ASSETS = ["index.html", "assets/site.css", "assets/app.js", "assets/favicon.svg",
                "assets/fonts/PlusJakartaSans-latin.woff2", "assets/fonts/OFL.txt"]
@@ -524,7 +524,39 @@ def models() -> list[dict]:
              "experimental": k in EXPERIMENTAL_CAPABILITIES} for k, v in configured.items()]
     if default and all(r["model"] != default.group(1) for r in rows):
         rows.append({"capability": "rerank", "model": default.group(1), "default_on": True, "experimental": False})
+    recordings = [load(p) for p in sorted((ROOT / "evidence/v2").glob("*/sie/*.json"))]
+    for r in rows:
+        mine = [x for x in recordings if x.get("model") == r["model"]]
+        lat = sorted(x["latency_ms"] for x in mine if isinstance(x.get("latency_ms"), (int, float)))
+        r["recorded"] = {"requests": len(mine), "endpoints": sorted({x.get("endpoint") for x in mine if x.get("endpoint")}),
+                         "stages": sorted({x.get("stage") for x in mine if x.get("stage")}),
+                         "median_latency_ms": lat[len(lat) // 2] if lat else None,
+                         "credits_reported": sum(x.get("credits") or 0 for x in mine),
+                         "without_credit_figure": sum(1 for x in mine if x.get("credits") is None)}
+        r["implementation"] = [{"path": path, "line": line, "what": what} for path, line, what in model_call_sites(r["capability"])]
     return rows
+
+
+# where each capability is called, found in the source at build time so the links follow the code
+CALL_SITES = {
+    "dense_embedding": [("src/regression_replay/investigate/discovery.py", r'sie\.encode\("discovery\.recall"', "discovery recall")],
+    "rerank": [("src/regression_replay/investigate/discovery.py", r'sie\.score\("discovery\.rerank"', "discovery rerank"),
+               ("src/regression_replay/investigate/workflow.py", r'sie\.score\("execution\.test_matching"', "existing-test matching"),
+               ("src/regression_replay/ranking.py", r"DEFAULT_MODEL\s*=", "V1 test ranking")],
+    "structured_extraction": [("src/regression_replay/investigate/workflow.py", r'extract_fields\("extraction\.fields"', "report field extraction")],
+    "classification": [("src/regression_replay/investigate/workflow.py", r'sie\.decide\("classification\.stance"', "comment stance")],
+}
+
+
+def model_call_sites(capability: str) -> list[tuple[str, int, str]]:
+    out = []
+    for path, pattern, what in CALL_SITES.get(capability, []):
+        lines = (ROOT / path).read_text().splitlines()
+        line = next((i for i, text in enumerate(lines, 1) if re.search(pattern, text)), None)
+        if line is None:
+            raise SystemExit(f"model call site for {capability} not found in {path}; update CALL_SITES")
+        out.append((path, line, what))
+    return out
 
 
 # --------------------------------------------------------------------------------------------------------- build
@@ -556,7 +588,20 @@ def build_data(info: dict) -> dict:
         "results": results(metrics, verifier, v2res),
         "sie_ledger": {"requests": len(ledger), "path": "evidence/v2/sie-budget.ledger.jsonl"},
         "safety": safety(), "runs": runs_index(registry, commits),
+        "sie_comparison": sie_comparison(v2res),
     }
+
+
+def sie_comparison(v2res: dict) -> dict:
+    """benchmarks/v2/sie_comparison.json, checked against results.json so the two can never disagree on the site."""
+    comp = load(ROOT / "benchmarks/v2/sie_comparison.json")
+    for case, row in comp["cases"].items():
+        for arm in ("with_sie", "without_sie"):
+            ref = v2res["cases"][case][f"{arm}/after_merge"]
+            if (len(row[arm]["related"]), row[arm]["experiments"], row[arm]["selected"]) != \
+                    (ref["discovery"]["related"], ref["experiments"], ref["selected"]):
+                raise SystemExit(f"benchmarks/v2/sie_comparison.json disagrees with results.json for {case} {arm}")
+    return comp
 
 
 def tracked_files() -> set[str] | None:

@@ -1,0 +1,626 @@
+{
+ "schema": "regression-replay/v2-sie-comparison",
+ "note": "Derived from offline reruns of the recorded evidence (with SIE: recorded responses replayed; without SIE: BM25). Discovery and planning only: the without-SIE arm was never executed, so no executed outcome is compared, and more planned experiments does not mean more accuracy.",
+ "perspective": "after_merge",
+ "cases": {
+  "click-3030": {
+   "with_sie": {
+    "related": [
+     {
+      "number": 3054,
+      "title": "flag_value:str and default=False produces str value",
+      "basis": "explicit",
+      "rerank": 0.9662,
+      "rerank_rank": 7,
+      "bm25_rank": 14
+     },
+     {
+      "number": 3050,
+      "title": "flag_value is a string \"False\"",
+      "basis": "explicit",
+      "rerank": 0.9312,
+      "rerank_rank": 10,
+      "bm25_rank": 13
+     },
+     {
+      "number": 3085,
+      "title": "Optional Value does not work anymore",
+      "basis": "sie_similarity",
+      "rerank": 0.995,
+      "rerank_rank": 3,
+      "bm25_rank": 21
+     },
+     {
+      "number": 3084,
+      "title": "Bug: Optional value not optional anymore",
+      "basis": "sie_similarity",
+      "rerank": 0.9576,
+      "rerank_rank": 8,
+      "bm25_rank": 29
+     },
+     {
+      "number": 3069,
+      "title": "`Sentinel` is passed to `type_cast_value`",
+      "basis": "sie_similarity",
+      "rerank": 0.9419,
+      "rerank_rank": 9,
+      "bm25_rank": 5
+     },
+     {
+      "number": 3071,
+      "title": "`default=True` on feature flags is order-sensitive",
+      "basis": "sie_similarity",
+      "rerank": 0.8762,
+      "rerank_rank": 12,
+      "bm25_rank": 38
+     },
+     {
+      "number": 3024,
+      "title": "Click 8.2.2 breaks auto-reloader-active on flask --debug",
+      "basis": "explicit",
+      "rerank": 0.2265,
+      "rerank_rank": 14,
+      "bm25_rank": 51
+     },
+     {
+      "number": 3036,
+      "title": "Add support for `set` and `frozenset` (and `dict`?) as native Click types",
+      "basis": "explicit",
+      "rerank": 0.0059,
+      "rerank_rank": 18,
+      "bm25_rank": 23
+     },
+     {
+      "number": 3025,
+      "title": "MkDocs `use_directory_urls: true` bug with `click==8.2.2`",
+      "basis": "linked",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": null
+     },
+     {
+      "number": 3028,
+      "title": "`click.Choice` prompt with `StrEnum` displays enum values but requires enum names",
+      "basis": "linked",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": null
+     },
+     {
+      "number": 2012,
+      "title": "`flag_value` is passed through `ParamType.convert`",
+      "basis": "explicit",
+      "rerank": 0.1015,
+      "rerank_rank": 15,
+      "bm25_rank": 32
+     },
+     {
+      "number": 2514,
+      "title": "make `flag_value=None` actually set flag value to `None`",
+      "basis": "explicit",
+      "rerank": 0.9969,
+      "rerank_rank": 1,
+      "bm25_rank": 2
+     },
+     {
+      "number": 2610,
+      "title": "The `flag_value` shadows `default` in `click.option()`",
+      "basis": "explicit",
+      "rerank": 0.9968,
+      "rerank_rank": 2,
+      "bm25_rank": 3
+     },
+     {
+      "number": 1992,
+      "title": "Binary flags vs `default=None`: semantics and issue with prompt",
+      "basis": "explicit",
+      "rerank": 0.7321,
+      "rerank_rank": 13,
+      "bm25_rank": 8
+     },
+     {
+      "number": 2164,
+      "title": "Support default for arguments with multiple values",
+      "basis": "explicit",
+      "rerank": 0.0489,
+      "rerank_rank": 16,
+      "bm25_rank": 22
+     },
+     {
+      "number": 2205,
+      "title": "rewrite the parser",
+      "basis": "linked",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": null
+     },
+     {
+      "number": 2897,
+      "title": "Boolean flags are always False",
+      "basis": "explicit",
+      "rerank": 0.9885,
+      "rerank_rank": 5,
+      "bm25_rank": 30
+     },
+     {
+      "number": 2894,
+      "title": "Click 8.2.0 ignores is_flag options that have a type",
+      "basis": "explicit",
+      "rerank": 0.9918,
+      "rerank_rank": 4,
+      "bm25_rank": 4
+     },
+     {
+      "number": 2746,
+      "title": "`flag_value` is not taken into account with `envvar`",
+      "basis": "explicit",
+      "rerank": 0.9809,
+      "rerank_rank": 6,
+      "bm25_rank": 17
+     },
+     {
+      "number": 2952,
+      "title": "Flag value is always true when setting any envvar",
+      "basis": "explicit",
+      "rerank": 0.9304,
+      "rerank_rank": 11,
+      "bm25_rank": 26
+     },
+     {
+      "number": 2483,
+      "title": "Missing auto-generated environment variables in help screen & case-sensitivity",
+      "basis": "explicit",
+      "rerank": 0.0294,
+      "rerank_rank": 17,
+      "bm25_rank": 9
+     }
+    ],
+    "selected": [
+     3054,
+     3024,
+     3050,
+     3025,
+     3085,
+     3028,
+     3084,
+     2012,
+     1992
+    ],
+    "experiments": 17,
+    "experiments_by_issue": {
+     "2012": 2,
+     "3024": 4,
+     "3025": 2,
+     "3050": 3,
+     "3054": 3,
+     "3085": 3
+    },
+    "sie_mode": "recorded",
+    "sie_calls": 37,
+    "live_requests": 0
+   },
+   "without_sie": {
+    "related": [
+     {
+      "number": 3050,
+      "title": "flag_value is a string \"False\"",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 13
+     },
+     {
+      "number": 3054,
+      "title": "flag_value:str and default=False produces str value",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 14
+     },
+     {
+      "number": 3024,
+      "title": "Click 8.2.2 breaks auto-reloader-active on flask --debug",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 51
+     },
+     {
+      "number": 3036,
+      "title": "Add support for `set` and `frozenset` (and `dict`?) as native Click types",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 23
+     },
+     {
+      "number": 3025,
+      "title": "MkDocs `use_directory_urls: true` bug with `click==8.2.2`",
+      "basis": "linked",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": null
+     },
+     {
+      "number": 3028,
+      "title": "`click.Choice` prompt with `StrEnum` displays enum values but requires enum names",
+      "basis": "linked",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": null
+     },
+     {
+      "number": 2012,
+      "title": "`flag_value` is passed through `ParamType.convert`",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 32
+     },
+     {
+      "number": 2514,
+      "title": "make `flag_value=None` actually set flag value to `None`",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 2
+     },
+     {
+      "number": 2610,
+      "title": "The `flag_value` shadows `default` in `click.option()`",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 3
+     },
+     {
+      "number": 1992,
+      "title": "Binary flags vs `default=None`: semantics and issue with prompt",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 8
+     },
+     {
+      "number": 2164,
+      "title": "Support default for arguments with multiple values",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 22
+     },
+     {
+      "number": 2205,
+      "title": "rewrite the parser",
+      "basis": "linked",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": null
+     },
+     {
+      "number": 2897,
+      "title": "Boolean flags are always False",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 30
+     },
+     {
+      "number": 2894,
+      "title": "Click 8.2.0 ignores is_flag options that have a type",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 4
+     },
+     {
+      "number": 2483,
+      "title": "Missing auto-generated environment variables in help screen & case-sensitivity",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 9
+     },
+     {
+      "number": 2746,
+      "title": "`flag_value` is not taken into account with `envvar`",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 17
+     },
+     {
+      "number": 2952,
+      "title": "Flag value is always true when setting any envvar",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 26
+     },
+     {
+      "number": 2992,
+      "title": "Add output of get_usage() to get_info_dict()",
+      "basis": "other",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 1
+     }
+    ],
+    "selected": [
+     3050,
+     3024,
+     3054,
+     3025,
+     3028,
+     2012,
+     2514,
+     2610,
+     1992
+    ],
+    "experiments": 14,
+    "experiments_by_issue": {
+     "2012": 2,
+     "3024": 4,
+     "3025": 2,
+     "3050": 3,
+     "3054": 3
+    },
+    "sie_mode": "off",
+    "sie_calls": 2,
+    "live_requests": 0
+   },
+   "related_only_with_sie": [
+    3069,
+    3071,
+    3084,
+    3085
+   ],
+   "related_only_without_sie": [
+    2992
+   ],
+   "related_in_both": 17,
+   "selected_only_with_sie": [
+    3084,
+    3085
+   ],
+   "selected_only_without_sie": [
+    2514,
+    2610
+   ],
+   "found_by_sie_similarity": [
+    3085,
+    3084,
+    3069,
+    3071
+   ],
+   "targets": [
+    3024,
+    3025,
+    3050,
+    3054
+   ],
+   "targets_selected_with_sie": [
+    3024,
+    3025,
+    3050,
+    3054
+   ],
+   "targets_selected_without_sie": [
+    3024,
+    3025,
+    3050,
+    3054
+   ],
+   "targets_related_with_sie": [
+    3024,
+    3025,
+    3050,
+    3054
+   ],
+   "targets_related_without_sie": [
+    3024,
+    3025,
+    3050,
+    3054
+   ]
+  },
+  "humanize-479": {
+   "with_sie": {
+    "related": [
+     {
+      "number": 524,
+      "title": "naturaltime() and precisedelta() raise OverflowError on float('inf'), unlike naturaldelta()",
+      "basis": "sie_similarity",
+      "rerank": 0.9995,
+      "rerank_rank": 1,
+      "bm25_rank": 1
+     },
+     {
+      "number": 333,
+      "title": "naturaldelta() raises OverflowError on float('inf') instead of returning it unchanged",
+      "basis": "sie_similarity",
+      "rerank": 0.9604,
+      "rerank_rank": 2,
+      "bm25_rank": 6
+     },
+     {
+      "number": 176,
+      "title": "\"27 years from now\" tests fail on platforms with 32-bit `time_t` (y2k38 problem)",
+      "basis": "sie_similarity",
+      "rerank": 0.9355,
+      "rerank_rank": 3,
+      "bm25_rank": 9
+     }
+    ],
+    "selected": [
+     524
+    ],
+    "experiments": 13,
+    "experiments_by_issue": {
+     "524": 6
+    },
+    "sie_mode": "recorded",
+    "sie_calls": 5,
+    "live_requests": 0
+   },
+   "without_sie": {
+    "related": [
+     {
+      "number": 524,
+      "title": "naturaltime() and precisedelta() raise OverflowError on float('inf'), unlike naturaldelta()",
+      "basis": "other",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 1
+     },
+     {
+      "number": 534,
+      "title": "precisedelta() erases the sign of negative timedeltas",
+      "basis": "other",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 3
+     },
+     {
+      "number": 423,
+      "title": "metric() adds a digit when a value rounds into quetta",
+      "basis": "other",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 2
+     }
+    ],
+    "selected": [
+     524,
+     534
+    ],
+    "experiments": 16,
+    "experiments_by_issue": {
+     "524": 6,
+     "534": 3
+    },
+    "sie_mode": "off",
+    "sie_calls": 2,
+    "live_requests": 0
+   },
+   "related_only_with_sie": [
+    176,
+    333
+   ],
+   "related_only_without_sie": [
+    423,
+    534
+   ],
+   "related_in_both": 1,
+   "selected_only_with_sie": [],
+   "selected_only_without_sie": [
+    534
+   ],
+   "found_by_sie_similarity": [
+    524,
+    333,
+    176
+   ],
+   "targets": [
+    524,
+    534
+   ],
+   "targets_selected_with_sie": [
+    524
+   ],
+   "targets_selected_without_sie": [
+    524,
+    534
+   ],
+   "targets_related_with_sie": [
+    524
+   ],
+   "targets_related_without_sie": [
+    524,
+    534
+   ]
+  },
+  "kestra-231": {
+   "with_sie": {
+    "related": [
+     {
+      "number": 216,
+      "title": "Load stores {\"$date\": null} as a plain object and drops a null next to an $oid wrapper without an error",
+      "basis": "explicit",
+      "rerank": 0.9997,
+      "rerank_rank": 1,
+      "bm25_rank": 1
+     }
+    ],
+    "selected": [
+     216
+    ],
+    "experiments": 0,
+    "experiments_by_issue": {},
+    "sie_mode": "recorded",
+    "sie_calls": 9,
+    "live_requests": 0
+   },
+   "without_sie": {
+    "related": [
+     {
+      "number": 216,
+      "title": "Load stores {\"$date\": null} as a plain object and drops a null next to an $oid wrapper without an error",
+      "basis": "explicit",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 1
+     },
+     {
+      "number": 141,
+      "title": "Load no longer preserves Extended JSON BSON types after the direct Document conversion",
+      "basis": "other",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 2
+     },
+     {
+      "number": 193,
+      "title": "Find with store: true then Load silently converts every ObjectId to a string, so references stop matching",
+      "basis": "other",
+      "rerank": null,
+      "rerank_rank": null,
+      "bm25_rank": 3
+     }
+    ],
+    "selected": [
+     216
+    ],
+    "experiments": 0,
+    "experiments_by_issue": {},
+    "sie_mode": "off",
+    "sie_calls": 6,
+    "live_requests": 0
+   },
+   "related_only_with_sie": [],
+   "related_only_without_sie": [
+    141,
+    193
+   ],
+   "related_in_both": 1,
+   "selected_only_with_sie": [],
+   "selected_only_without_sie": [],
+   "found_by_sie_similarity": [],
+   "targets": [
+    216
+   ],
+   "targets_selected_with_sie": [
+    216
+   ],
+   "targets_selected_without_sie": [
+    216
+   ],
+   "targets_related_with_sie": [
+    216
+   ],
+   "targets_related_without_sie": [
+    216
+   ]
+  }
+ }
+}

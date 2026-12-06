@@ -655,6 +655,19 @@ a.fi-chip:hover { background: var(--panel); color: var(--ink); }
 .secn { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--panel);
   border: 1px solid var(--line); font-size: .72rem; font-weight: 600; color: var(--ink-3); flex: none; }
 
+/* ------------------------------------------------------------------------------------------ SIE: what it changed */
+#sie-changed { margin-bottom: 14px; }
+.side-by-side td:first-child { color: var(--ink-2); }
+.side-by-side th.num, .side-by-side td.num { width: 26%; }
+.model-card .mc-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; margin: 6px 0 0; font-size: .8rem; }
+.model-card .mc-facts dt { color: var(--ink-3); }
+.model-card .mc-facts dd { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.model-card .mc-facts a { color: inherit; }
+.trace { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.trace li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; overflow-wrap: anywhere; }
+.trace li b { font-size: .9rem; }
+.fails { padding-left: 1.1em; display: grid; gap: 8px; font-size: .9rem; }
+
 @media (max-width: 1280px) {
   .model-grid, .icon-cards, .limit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .model-stack .more { display: none; }
