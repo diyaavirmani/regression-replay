@@ -1,13 +1,13 @@
 # Regression Replay 
 <br>
 
-Workflow: Maintainers replay bug reports by hand to decide which issues a merged pull request fixes.<br>
+<strong><ins>Workflow</ins></strong>: Maintainers replay bug reports by hand to decide which issues a merged pull request fixes.<br>
 <br>
-Input: A merged PR or a bug report with two commits, plus a local clone and a repository profile.<br>
+<strong><ins>Input</ins></strong>: A merged PR or a bug report with two commits, plus a local clone and a repository profile.<br>
 <br>
-Action: A Superlinked SIE reranker helps select reports and tests. You approve the plan. The agent runs the checks in isolated containers and writes up the evidence.<br>
+<strong><ins>Action</ins></strong>: A Superlinked SIE reranker helps select reports and tests. You approve the plan. The agent runs the checks in isolated containers and writes up the evidence.<br>
 <br>
-Proof: The test replay verified all 4 real fixes tried. When run on 4 control attempts covering 3 distinct tests, it gave 0 false verifications while a plain red-to-green check gave 2.
+<strong><ins>Proof</ins></strong>: The test replay verified all 4 real fixes tried. When run on 4 control attempts covering 3 distinct tests, it gave 0 false verifications while a plain red-to-green check gave 2.
 
 
 **The tests passed. Would they have caught the bug the user reported?**
