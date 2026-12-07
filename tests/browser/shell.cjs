@@ -1,4 +1,4 @@
-// Browser checks for the dashboard shell: menu, overview first screen, How it works, Results, Safety, Run locally
+// Browser checks for the dashboard shell: detailed walkthrough, How it works, Results, Safety, Run locally
 // and the run archive. Not part of the Python suite (CI has no browser).
 //
 //   python site/build.py --out /tmp/rr-site
@@ -13,7 +13,7 @@ let failures = 0;
 const check = (ok, what) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if (!ok) failures++; };
 
 // The parts of the page this file covers; investigations and audit views are checked by dashboard.cjs.
-const SCOPES = { overview: ".topbar, #overview", how: "#how", results: "#results", run: "#run", "all-runs": "#all-runs" };
+const SCOPES = { overview: "#workspace", walkthrough: ".topbar, #overview", how: "#how", results: "#results", run: "#run", "all-runs": "#all-runs" };
 const KEY_CLASSES = [".muted", ".card-sub", ".kpi span", "th", ".tag", ".lede", ".page-sub", ".menu a", ".dec-meta", ".dec-note",
   ".dec-counts", ".tour-note", ".small", ".kicker", ".cond", ".verdict", ".next", ".status-pill", ".filter-label", ".rid", ".record dt",
   ".credit", ".mk-who", ".chip", ".cfg-name code"];
@@ -41,7 +41,7 @@ function audit({ scope, keys }) {
     for (const c of layers.reverse()) bg = over(c, bg);
     return bg;
   };
-  const visible = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && !el.closest(".sr-only, [hidden]"); };
+  const visible = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && !el.closest(".sr-only, .sr, [hidden]"); };
   const ownText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || (el.matches("td, th") && el.textContent.trim());
   const roots = [...document.querySelectorAll(scope)];
   const els = roots.flatMap((r) => [r, ...r.querySelectorAll("*")]).filter((el) => !(el instanceof SVGElement) && ownText(el) && visible(el));
@@ -84,8 +84,8 @@ function audit({ scope, keys }) {
     const shownPage = () => page.$eval("main", (m) => [...m.querySelectorAll(":scope > [data-page]")].filter((s) => !s.hidden).map((s) => s.id).join(","));
     const current = () => page.$$eval("[data-nav][aria-current='page']", (as) => as.map((x) => x.dataset.nav).join(","));
 
-    // one labelled menu, no rail
-    await go("overview");
+    // The full walkthrough keeps its original menu and comparison table. See review.cjs for the default workspace.
+    await go("walkthrough");
     const menu = await page.evaluate(() => ({
       navs: [...document.querySelectorAll("nav")].filter((n) => n.querySelector("[data-nav]")).length,
       rail: document.querySelectorAll(".rail, .side-rail").length,
@@ -161,7 +161,7 @@ function audit({ scope, keys }) {
 
     // routes: #how, #sie and #safety land in How it works; #all-runs in Investigations
     for (const [hash, pg, nav, part] of [["how", "how", "how", false], ["sie", "how", "how", false], ["safety", "how", "how", false], ["results", "results", "results", false],
-      ["run", "run", "run", false], ["all-runs", "investigations", "investigations", true], ["investigations", "investigations", "investigations", true], ["overview", "overview", "overview", false]]) {
+      ["run", "run", "run", false], ["all-runs", "investigations", "investigations", true], ["investigations", "investigations", "investigations", true], ["walkthrough", "overview", "overview", false]]) {
       await go(hash);
       const ok = (await shownPage()) === pg && (await current()) === nav && (await page.isVisible("#all-runs")) === part;
       check(ok, `${label} #${hash} shows ${pg}${part ? " with the run archive" : ""}, menu marks ${nav}`);
@@ -261,7 +261,7 @@ function audit({ scope, keys }) {
 
     // focus ring on the main action, reached by keyboard
     if (width >= 1280) {
-      await go("overview");
+      await go("walkthrough");
       let tabs = 0;
       while (tabs++ < 30 && !(await page.evaluate(() => document.activeElement?.id === "main-action"))) await page.keyboard.press("Tab");
       const ring = await page.$eval("#main-action", (b) => { const s = getComputedStyle(b); return [s.outlineStyle, s.outlineWidth, b.matches(":focus-visible")]; });
@@ -269,7 +269,7 @@ function audit({ scope, keys }) {
     }
     // the theme toggle switches the page
     if (width === 1440) {
-      await go("overview");
+      await go("walkthrough");
       await page.click("#theme-toggle");
       const dark = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
       const bg = await page.$eval("body", (b) => getComputedStyle(b).backgroundColor);

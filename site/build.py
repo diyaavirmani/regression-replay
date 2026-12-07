@@ -34,7 +34,8 @@ PUBLISH_DIRS = ["evidence", "docs/img", "benchmarks/results"]
 PUBLISH_FILES = ["benchmarks/v2/results.json", "benchmarks/v2/labels.json", "benchmarks/v2/sie_comparison.json", "benchmarks/labels.json",
                  "benchmarks/runs.json", "LICENSE"]
 SITE_ASSETS = ["index.html", "assets/site.css", "assets/app.js", "assets/favicon.svg",
-               "assets/fonts/PlusJakartaSans-latin.woff2", "assets/fonts/OFL.txt"]
+               "assets/fonts/PlusJakartaSans-latin.woff2", "assets/fonts/OFL.txt",
+               "assets/review.css", "assets/review.js", "assets/replay.svg"]
 # Hidden directories that recorded runs legitimately contain (pytest JUnit output); any other dot-path fails the check.
 ALLOWED_DOT_NAMES = {".rr-out"}
 FORBIDDEN_PARTS = {"private", "runs", ".git", ".github", ".venv", "node_modules", "__pycache__", ".pytest_cache"}
@@ -626,8 +627,14 @@ def build_data(info: dict) -> dict:
     verifier = load(ROOT / "benchmarks/results/verifier_comparison.json")
     v2res = load(ROOT / "benchmarks/v2/results.json")
     ledger = [json.loads(x) for x in (ROOT / "evidence/v2/sie-budget.ledger.jsonl").read_text().splitlines() if x]
+    # Use the same offline quick start as the reproduction guide. Never embed a live or spending command.
+    guide = (ROOT / "docs/reproduce.md").read_text()
+    command = guide.split("```bash\n", 1)[1].split("\n```", 1)[0]
+    if "--sie recorded" not in command or "--offline" not in command or "--sie live" in command:
+        raise ValueError("The first reproduction example must be the offline Click plan")
     return {
         "schema": "regression-replay/dashboard/1",
+        "offline_plan": command,
         "build": {"commit": info["commit"], "short": info["short"], "tree_url": info["tree_url"],
                   "repo_url": REPO_URL, "shallow_history": info["shallow"]},
         "models": models(),
@@ -860,7 +867,7 @@ def check(out: Path) -> list[str]:
             problems.append(f"data points at a missing file: {p}")
         elif target.is_dir() and not (target / "index.html").exists():
             problems.append(f"data points at a folder without an index page: {p}")
-    for asset in ("assets/app.js", "assets/site.css", "index.html"):
+    for asset in ("assets/app.js", "assets/site.css", "assets/review.js", "assets/review.css", "index.html"):
         text = (root / asset).read_text()
         for m in re.finditer(r"""(?:url\(|fetch\(|src=|href=)\s*["']?(/[^/"'][^"')]*)""", text):
             problems.append(f"root-relative reference in {asset}: {m.group(1)}")

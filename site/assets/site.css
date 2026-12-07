@@ -707,7 +707,7 @@ button.expander[aria-expanded="true"]::before { transform: rotate(45deg); }
   display: grid; place-items: center; background: var(--accent-soft); color: var(--info-ink); font-weight: 700; font-size: var(--fs-label);
 }
 .run-steps h4 { margin: 4px 0 4px; }
-.run-steps p { color: var(--ink-2); margin: .3em 0; }
+.run-steps p { color: var(--ink-2); margin: .3em 0; overflow-wrap: anywhere; }
 .view-panel .run-steps > li { box-shadow: none; background: var(--soft); border-color: var(--line-2); }
 
 /* commands */
@@ -933,6 +933,7 @@ details.why { margin-top: 6px; }
   .segbar { flex-direction: column; }
   .seg { flex: none !important; white-space: normal; }
   .audit-detail { padding: 14px; }
+  .audit-actions .mini { min-width: 0; max-width: 100%; white-space: normal; padding-block: 6px; }
   .detail-head { flex-direction: column-reverse; }
   .issue-pager { flex-direction: column; }
   .issue-pager a { max-width: none; }

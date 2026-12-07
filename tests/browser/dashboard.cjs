@@ -95,11 +95,11 @@ const check = (ok, what) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if
           check(j.issues.length === cov.issues.length && j.counts.selected === k.selected && /nothing was posted/.test(j.source), `${label} JSON export (${j.issues.length} issues)`);
         } else check(text.includes("| Issue |") && text.includes("never posted"), `${label} Markdown export`);
       }
-      // external links are marked; the overview feed links to internal evidence first
+      // external links are marked; the detailed walkthrough feed links to internal evidence first
       const outside = await page.$$eval("#investigations a[href^='http']", (as) => as.map((x) => [x.href, `${x.textContent} ${x.getAttribute("aria-label") || ""}`]));
       const unmarked = outside.filter(([, t]) => !/external/i.test(t));
       check(outside.length > 0 && unmarked.length === 0, `${label} every outside link on the case page is marked external (${outside.length} links)${unmarked.length ? ": " + unmarked.map(([h]) => h).join(" ") : ""}`);
-      await page.goto(base + "#overview", { waitUntil: "load" });
+      await page.goto(base + "#walkthrough", { waitUntil: "load" });
       const feed = await page.$$eval("#overview-recs .feed-item", (items) => items.map((x) => [x.querySelector(".fi-main")?.getAttribute("href"), x.querySelector("a.ext")?.textContent]));
       check(feed.length > 0 && feed.every(([h, e]) => /^#audit\/click\/\d+$/.test(h) && /external/i.test(e || "")), `${label} recommendation feed: internal link first, GitHub marked external`);
       // missing data: an investigation where nothing ran still renders, with no outcome claims
