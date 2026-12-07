@@ -219,14 +219,14 @@ const pyLit = (v) => (v === null ? "None" : v === true ? "True" : v === false ? 
       await page.locator("#metric-defs").screenshot({ path: `${shots}/evidence-metrics-${width}-${scheme}.png` });
     }
 
-    // the design review moved the ten-version grid off the overview (it lives in the Experiments view); the overview's
+    // the design review moved the ten-version grid off the overview (it lives in the Experiments view); the walkthrough's
     // decisions table names the condition on every row instead, with no issue-number badges and no overflow
-    await page.goto(base + "#overview", { waitUntil: "load" });
+    await page.goto(base + "#walkthrough", { waitUntil: "load" });
     await page.waitForTimeout(150);
     const decRows = await page.locator(".dec-table tbody tr").count();
     const decConds = await page.$$eval(".dec-table tbody tr .cond", (els) => els.filter((e) => e.textContent.trim()).length);
     check(await page.locator("#overview .plabel .av").count() === 0 && decRows > 0 && decConds === decRows && await overflow() <= 0,
-      `${label} overview decisions name the condition on all ${decRows} rows, no overflow`);
+      `${label} walkthrough decisions name the condition on all ${decRows} rows, no overflow`);
     check(errors.length === 0, `${label} no console errors${errors.length ? ": " + errors.join(" | ") : ""}`);
     await ctx.close();
   }
