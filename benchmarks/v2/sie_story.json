@@ -1,0 +1,1739 @@
+{
+ "budget_comparison": {
+  "arms_described": {
+   "bm25": "BM25 over every discovery candidate (the ranking the without-SIE arm uses)",
+   "bm25_on_shortlist": "BM25 order restricted to the shortlist the reranker scored",
+   "sie_dense": "Qwen/Qwen3-Embedding-4B cosine similarity over every discovery candidate, recomputed from the recorded embeddings",
+   "sie_rerank": "Qwen/Qwen3-Reranker-4B raw score over the shortlist only, from the recorded scores"
+  },
+  "budget": 8,
+  "budget_sources": {
+   "15": "dense recall shortlist size SHORTLIST (src/regression_replay/investigate/discovery.py#L30)",
+   "3": "BM25 fallback relates the top 3 (src/regression_replay/investigate/discovery.py#L187)",
+   "8": "--max-issues default and the V2 evaluation's max_issues (src/regression_replay/investigate/cli.py#L274, benchmarks/v2/evaluate.py#L47)"
+  },
+  "budgets": [
+   3,
+   8,
+   15
+  ],
+  "cases": {
+   "click-3030": {
+    "arms": {
+     "bm25": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         3050,
+         3054
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [
+         3024,
+         3025
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2992,
+         2514,
+         2610,
+         2894,
+         3069,
+         3045,
+         3065,
+         1992,
+         2483,
+         3089,
+         3019,
+         3097,
+         2995
+        ]
+       },
+       "3": {
+        "hits": [],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [
+         3024,
+         3025,
+         3050,
+         3054
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2992,
+         2514,
+         2610
+        ]
+       },
+       "8": {
+        "hits": [],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [
+         3024,
+         3025,
+         3050,
+         3054
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2992,
+         2514,
+         2610,
+         2894,
+         3069,
+         3045,
+         3065,
+         1992
+        ]
+       }
+      },
+      "candidates": 61,
+      "scored": 61,
+      "target_ranks": {
+       "3024": 51,
+       "3025": 52,
+       "3050": 13,
+       "3054": 14
+      }
+     },
+     "bm25_on_shortlist": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         3050,
+         3054
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [
+         3025
+        ],
+        "misses_ranked_below_budget": [
+         3024
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2514,
+         2610,
+         2894,
+         3069,
+         1992,
+         2483,
+         2746,
+         3085,
+         2164,
+         3036,
+         2952,
+         3084,
+         2897
+        ]
+       },
+       "3": {
+        "hits": [],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [
+         3025
+        ],
+        "misses_ranked_below_budget": [
+         3024,
+         3050,
+         3054
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2514,
+         2610,
+         2894
+        ]
+       },
+       "8": {
+        "hits": [
+         3050,
+         3054
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [
+         3025
+        ],
+        "misses_ranked_below_budget": [
+         3024
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2514,
+         2610,
+         2894,
+         3069,
+         1992,
+         2483
+        ]
+       }
+      },
+      "candidates": 61,
+      "scored": 18,
+      "target_ranks": {
+       "3024": 18,
+       "3025": null,
+       "3050": 7,
+       "3054": 8
+      }
+     },
+     "sie_dense": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         3050,
+         3054
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [
+         3024,
+         3025
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2514,
+         2610,
+         3085,
+         3084,
+         1992,
+         2894,
+         3071,
+         2746,
+         2897,
+         2012,
+         2952,
+         3069,
+         2164
+        ]
+       },
+       "3": {
+        "hits": [],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [
+         3024,
+         3025,
+         3050,
+         3054
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2514,
+         2610,
+         3085
+        ]
+       },
+       "8": {
+        "hits": [
+         3054
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [
+         3024,
+         3025,
+         3050
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2514,
+         2610,
+         3085,
+         3084,
+         1992,
+         2894,
+         3071
+        ]
+       }
+      },
+      "candidates": 61,
+      "scored": 61,
+      "target_ranks": {
+       "3024": 38,
+       "3025": 40,
+       "3050": 9,
+       "3054": 5
+      }
+     },
+     "sie_rerank": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         3024,
+         3050,
+         3054
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [
+         3025
+        ],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2514,
+         2610,
+         3085,
+         2894,
+         2897,
+         2746,
+         3084,
+         3069,
+         2952,
+         3071,
+         1992,
+         2012
+        ]
+       },
+       "3": {
+        "hits": [],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [
+         3025
+        ],
+        "misses_ranked_below_budget": [
+         3024,
+         3050,
+         3054
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2514,
+         2610,
+         3085
+        ]
+       },
+       "8": {
+        "hits": [
+         3054
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [
+         3025
+        ],
+        "misses_ranked_below_budget": [
+         3024,
+         3050
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         2514,
+         2610,
+         3085,
+         2894,
+         2897,
+         2746,
+         3084
+        ]
+       }
+      },
+      "candidates": 61,
+      "scored": 18,
+      "target_ranks": {
+       "3024": 14,
+       "3025": null,
+       "3050": 10,
+       "3054": 7
+      }
+     }
+    },
+    "candidates": 61,
+    "cutoff": null,
+    "explicit_references": 14,
+    "labelled_distractors": [],
+    "perspective": "after_merge",
+    "retrieved": "2026-12-05T16:51:47+00:00",
+    "shortlist": 18,
+    "source": "evidence/v2/click-3030/after_merge/investigation.json",
+    "targets": [
+     3024,
+     3025,
+     3050,
+     3054
+    ]
+   },
+   "humanize-479": {
+    "arms": {
+     "bm25": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         524,
+         534
+        ],
+        "labelled_distractors_within_budget": [
+         423
+        ],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         476,
+         535,
+         333,
+         438,
+         419,
+         176,
+         512,
+         460,
+         466,
+         459,
+         430,
+         538
+        ]
+       },
+       "3": {
+        "hits": [
+         524,
+         534
+        ],
+        "labelled_distractors_within_budget": [
+         423
+        ],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": []
+       },
+       "8": {
+        "hits": [
+         524,
+         534
+        ],
+        "labelled_distractors_within_budget": [
+         423
+        ],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         476,
+         535,
+         333,
+         438,
+         419
+        ]
+       }
+      },
+      "candidates": 23,
+      "scored": 23,
+      "target_ranks": {
+       "524": 1,
+       "534": 3
+      }
+     },
+     "bm25_on_shortlist": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         524,
+         534
+        ],
+        "labelled_distractors_within_budget": [
+         423
+        ],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         476,
+         535,
+         333,
+         419,
+         176,
+         460,
+         466,
+         459,
+         538,
+         470,
+         536,
+         400
+        ]
+       },
+       "3": {
+        "hits": [
+         524,
+         534
+        ],
+        "labelled_distractors_within_budget": [
+         423
+        ],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": []
+       },
+       "8": {
+        "hits": [
+         524,
+         534
+        ],
+        "labelled_distractors_within_budget": [
+         423
+        ],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         476,
+         535,
+         333,
+         419,
+         176
+        ]
+       }
+      },
+      "candidates": 23,
+      "scored": 15,
+      "target_ranks": {
+       "524": 1,
+       "534": 3
+      }
+     },
+     "sie_dense": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         524,
+         534
+        ],
+        "labelled_distractors_within_budget": [
+         423
+        ],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         333,
+         535,
+         476,
+         176,
+         419,
+         400,
+         466,
+         538,
+         470,
+         460,
+         536,
+         459
+        ]
+       },
+       "3": {
+        "hits": [
+         524,
+         534
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         333
+        ]
+       },
+       "8": {
+        "hits": [
+         524,
+         534
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         333,
+         535,
+         476,
+         176,
+         419,
+         400
+        ]
+       }
+      },
+      "candidates": 23,
+      "scored": 23,
+      "target_ranks": {
+       "524": 1,
+       "534": 3
+      }
+     },
+     "sie_rerank": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         524,
+         534
+        ],
+        "labelled_distractors_within_budget": [
+         423
+        ],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         333,
+         176,
+         535,
+         476,
+         419,
+         470,
+         400,
+         538,
+         460,
+         536,
+         459,
+         466
+        ]
+       },
+       "3": {
+        "hits": [
+         524
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [
+         534
+        ],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         333,
+         176
+        ]
+       },
+       "8": {
+        "hits": [
+         524,
+         534
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         333,
+         176,
+         535,
+         476,
+         419,
+         470
+        ]
+       }
+      },
+      "candidates": 23,
+      "scored": 15,
+      "target_ranks": {
+       "524": 1,
+       "534": 4
+      }
+     }
+    },
+    "candidates": 23,
+    "cutoff": null,
+    "explicit_references": 0,
+    "labelled_distractors": [
+     423
+    ],
+    "perspective": "after_merge",
+    "retrieved": "2026-12-05T17:02:32+00:00",
+    "shortlist": 15,
+    "source": "evidence/v2/humanize-479/after_merge/investigation.json",
+    "targets": [
+     524,
+     534
+    ]
+   },
+   "kestra-231": {
+    "arms": {
+     "bm25": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         141,
+         193,
+         191,
+         162,
+         214,
+         189,
+         207,
+         165,
+         149,
+         217,
+         171,
+         174,
+         220,
+         140
+        ]
+       },
+       "3": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         141,
+         193
+        ]
+       },
+       "8": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         141,
+         193,
+         191,
+         162,
+         214,
+         189,
+         207
+        ]
+       }
+      },
+      "candidates": 43,
+      "scored": 43,
+      "target_ranks": {
+       "216": 1
+      }
+     },
+     "bm25_on_shortlist": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         141,
+         193,
+         191,
+         162,
+         189,
+         165,
+         149,
+         217,
+         171,
+         220,
+         140,
+         225,
+         190,
+         160
+        ]
+       },
+       "3": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         141,
+         193
+        ]
+       },
+       "8": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         141,
+         193,
+         191,
+         162,
+         189,
+         165,
+         149
+        ]
+       }
+      },
+      "candidates": 43,
+      "scored": 15,
+      "target_ranks": {
+       "216": 1
+      }
+     },
+     "sie_dense": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         141,
+         162,
+         217,
+         140,
+         193,
+         165,
+         190,
+         225,
+         220,
+         171,
+         149,
+         191,
+         160,
+         189
+        ]
+       },
+       "3": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         141,
+         162
+        ]
+       },
+       "8": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         141,
+         162,
+         217,
+         140,
+         193,
+         165,
+         190
+        ]
+       }
+      },
+      "candidates": 43,
+      "scored": 43,
+      "target_ranks": {
+       "216": 1
+      }
+     },
+     "sie_rerank": {
+      "by_budget": {
+       "15": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         225,
+         141,
+         217,
+         162,
+         191,
+         165,
+         160,
+         220,
+         193,
+         149,
+         190,
+         171,
+         189,
+         140
+        ]
+       },
+       "3": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         225,
+         141
+        ]
+       },
+       "8": {
+        "hits": [
+         216
+        ],
+        "labelled_distractors_within_budget": [],
+        "misses_not_scored": [],
+        "misses_ranked_below_budget": [],
+        "tie_at_budget_boundary": false,
+        "unlabelled_within_budget": [
+         225,
+         141,
+         217,
+         162,
+         191,
+         165,
+         160
+        ]
+       }
+      },
+      "candidates": 43,
+      "scored": 15,
+      "target_ranks": {
+       "216": 1
+      }
+     }
+    },
+    "candidates": 43,
+    "cutoff": null,
+    "explicit_references": 1,
+    "labelled_distractors": [],
+    "perspective": "after_merge",
+    "retrieved": "2026-12-05T16:53:13+00:00",
+    "shortlist": 15,
+    "source": "evidence/v2/kestra-231/after_merge/investigation.json",
+    "targets": [
+     216
+    ]
+   }
+  },
+  "comparisons": [
+   {
+    "arms": [
+     "bm25",
+     "sie_dense"
+    ],
+    "kind": "ranking comparison, same pool (every candidate, scored by both)",
+    "largest_difference": 1,
+    "total_hits_by_budget": {
+     "15": [
+      5,
+      5
+     ],
+     "3": [
+      3,
+      3
+     ],
+     "8": [
+      3,
+      4
+     ]
+    }
+   },
+   {
+    "arms": [
+     "bm25_on_shortlist",
+     "sie_rerank"
+    ],
+    "kind": "ranking comparison, same pool (the shortlist)",
+    "largest_difference": 1,
+    "total_hits_by_budget": {
+     "15": [
+      5,
+      6
+     ],
+     "3": [
+      3,
+      2
+     ],
+     "8": [
+      5,
+      4
+     ]
+    }
+   },
+   {
+    "arms": [
+     "bm25",
+     "sie_rerank"
+    ],
+    "kind": "pipeline comparison, different pools (all candidates vs the shortlist)",
+    "largest_difference": 1,
+    "total_hits_by_budget": {
+     "15": [
+      5,
+      6
+     ],
+     "3": [
+      3,
+      2
+     ],
+     "8": [
+      3,
+      4
+     ]
+    }
+   }
+  ],
+  "explicit_link_handling": "the same in every arm: explicit references get no bonus and are ordered by the arm's own score like any other candidate, and the one-hop timeline links the pipeline adds after ranking are applied in no arm.",
+  "hit_rule": "a labelled target ranked within the budget is a hit; a target outside it is a miss, split into ranked below the budget and not scored by that arm; unlabelled reports are listed, never counted",
+  "kind": "pipeline comparison, with two same-pool ranking checks",
+  "limitations": [
+   "Development cases, not holdouts (benchmarks/v2/labels.json: \"development cases: the extractor and selection rules were developed while reading these threads, so these are NOT holdouts and their scores are not generalisation estimates\"). 7 labelled targets in total; read the counts as counts, not rates.",
+   "#3085 is not a labelled target. Where an arm ranks it within the budget it is listed as unlabelled and counted neither as a hit nor as a miss.",
+   "The reranker scored only the shortlist (Click #3030 18 of 61, Humanize #479 15 of 23, Kestra #231 15 of 43). Candidates it did not score are not ranked by it and no score is filled in; a target it did not score is a miss (not scored).",
+   "The shortlist was built from explicit references, keyword-search hits and the SIE dense top 15, so the same-shortlist check ranks a pool a BM25-only run would not build.",
+   "BM25 over every candidate against the reranker over the shortlist ranks different pools: that row is a pipeline comparison, not a model comparison.",
+   "Ranking only: here explicit references get no bonus, unlike the shipped pipeline, which relates every explicit reference regardless of score. In the shipped Click selections the with-SIE arm selected 4 and the without-SIE arm 4 of the 4 labelled targets (benchmarks/v2/sie_comparison.json).",
+   "One after_merge snapshot per case; the budgets come from constants in the code and were not tuned. BM25 scores are recorded rounded to 4 decimals, and ties at a budget boundary are flagged per arm."
+  ],
+  "supported": true,
+  "totals": {
+   "hits": {
+    "bm25": {
+     "15": 5,
+     "3": 3,
+     "8": 3
+    },
+    "bm25_on_shortlist": {
+     "15": 5,
+     "3": 3,
+     "8": 5
+    },
+    "sie_dense": {
+     "15": 5,
+     "3": 3,
+     "8": 4
+    },
+    "sie_rerank": {
+     "15": 6,
+     "3": 2,
+     "8": 4
+    }
+   },
+   "targets": 7
+  }
+ },
+ "generated_by": "benchmarks/v2/sie_story.py",
+ "inputs": [
+  "benchmarks/results/metrics.json",
+  "benchmarks/v2/evaluate.py",
+  "benchmarks/v2/labels.json",
+  "benchmarks/v2/results.json",
+  "benchmarks/v2/sie_comparison.json",
+  "evidence/v2/click-3030/after_merge/drafts/issue-3085.md",
+  "evidence/v2/click-3030/after_merge/executions/7.1.2/run-1/run.json",
+  "evidence/v2/click-3030/after_merge/executions/7.1.2/run-2/run.json",
+  "evidence/v2/click-3030/after_merge/executions/8.0.1/run-1/run.json",
+  "evidence/v2/click-3030/after_merge/executions/8.0.1/run-2/run.json",
+  "evidence/v2/click-3030/after_merge/executions/8.2.1/run-1/run.json",
+  "evidence/v2/click-3030/after_merge/executions/8.2.1/run-2/run.json",
+  "evidence/v2/click-3030/after_merge/executions/8.2.2/run-1/run.json",
+  "evidence/v2/click-3030/after_merge/executions/8.2.2/run-2/run.json",
+  "evidence/v2/click-3030/after_merge/executions/8.3.0/run-1/run.json",
+  "evidence/v2/click-3030/after_merge/executions/8.3.0/run-2/run.json",
+  "evidence/v2/click-3030/after_merge/executions/8.3.1/run-1/run.json",
+  "evidence/v2/click-3030/after_merge/executions/8.3.1/run-2/run.json",
+  "evidence/v2/click-3030/after_merge/executions/fix/run-1/run.json",
+  "evidence/v2/click-3030/after_merge/executions/fix/run-2/run.json",
+  "evidence/v2/click-3030/after_merge/executions/pre-fix/run-1/run.json",
+  "evidence/v2/click-3030/after_merge/executions/pre-fix/run-2/run.json",
+  "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-1/run.json",
+  "evidence/v2/click-3030/after_merge/executions/reported-10b77f98/run-2/run.json",
+  "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-1/run.json",
+  "evidence/v2/click-3030/after_merge/executions/reported-9caedb92/run-2/run.json",
+  "evidence/v2/click-3030/after_merge/investigation.json",
+  "evidence/v2/click-3030/after_merge/outcomes.json",
+  "evidence/v2/click-3030/after_merge/plan.json",
+  "evidence/v2/click-3030/after_merge/regenerated/coverage.json",
+  "evidence/v2/click-3030/after_merge/regenerated/drafts/issue-3085.md",
+  "evidence/v2/click-3030/after_merge/regenerated/recommendations.json",
+  "evidence/v2/click-3030/after_merge/test_rr_scenarios.py",
+  "evidence/v2/click-3030/github/01e7cb1aab44cc958ae8d6c0.json",
+  "evidence/v2/click-3030/github/4e7d636822d0983726293411.json",
+  "evidence/v2/click-3030/sie/3dfd1e620b3c8a9b5a86c65d.json",
+  "evidence/v2/click-3030/sie/4353bb5fc0d98cfeba61f081.json",
+  "evidence/v2/click-3030/sie/ce22e7f4a91d33b84b3606dc.json",
+  "evidence/v2/humanize-479/after_merge/investigation.json",
+  "evidence/v2/humanize-479/sie/06b7dcae3915b5960a0d552a.json",
+  "evidence/v2/humanize-479/sie/3eb78b2442a9827dd3370854.json",
+  "evidence/v2/humanize-479/sie/68256e80ebba030bf1d61f79.json",
+  "evidence/v2/kestra-231/after_merge/investigation.json",
+  "evidence/v2/kestra-231/sie/392eb2d3c7feb9ca17a5fb01.json",
+  "evidence/v2/kestra-231/sie/708cba579237a0f4457dbac3.json",
+  "evidence/v2/kestra-231/sie/8ddb664ab5fbfd2f096df9a5.json",
+  "evidence/v2/sie-budget.ledger.jsonl",
+  "src/regression_replay/investigate/cli.py",
+  "src/regression_replay/investigate/discovery.py",
+  "src/regression_replay/investigate/sie.py",
+  "src/regression_replay/investigate/workflow.py"
+ ],
+ "invocations": [
+  {
+   "argv": [],
+   "changed_by_pr": null,
+   "command": "@click.option('--name', **{'default': 'Default', 'flag_value': 'Flag', 'is_flag': False}) then CliRunner().invoke(cli, [], catch_exceptions=True)",
+   "definition": "evidence/v2/click-3030/after_merge/test_rr_scenarios.py",
+   "description": "omits --name",
+   "experiment_id": "i3085_s1",
+   "invoke": "CliRunner().invoke(cli, [], catch_exceptions=True)",
+   "label": "Original check",
+   "option": "@click.option('--name', **{'default': 'Default', 'flag_value': 'Flag', 'is_flag': False})",
+   "outcome": "NOT_REPRODUCED",
+   "outcomes": "evidence/v2/click-3030/after_merge/outcomes.json",
+   "reasons": [
+    "the version the reporter called bad (8.3.0) and the version they called good (8.2.1) behaved the same here",
+    "symptom resolved from 8.3.0: returns 'Default' (str)",
+    "expected resolved from 8.2.1: returns 'Default' (str)"
+   ],
+   "results": [
+    {
+     "cli_output": "",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/7.1.2",
+     "exit_code": 0,
+     "kind": "release",
+     "output": "returned 'Default' (str)",
+     "runs": 2,
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "status": "REPRODUCED",
+     "version": "7.1.2"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/8.0.1",
+     "exit_code": 0,
+     "kind": "release",
+     "output": "returned 'Default' (str)",
+     "runs": 2,
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "status": "REPRODUCED",
+     "version": "8.0.1"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/8.2.1",
+     "exit_code": 0,
+     "kind": "release",
+     "output": "returned 'Default' (str)",
+     "runs": 2,
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "status": "REPRODUCED",
+     "version": "8.2.1"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/reported-9caedb92",
+     "exit_code": 0,
+     "kind": "reported",
+     "output": "returned 'Default' (str)",
+     "runs": 2,
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "status": "REPRODUCED",
+     "version": "reported-9caedb92"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/8.2.2",
+     "exit_code": 0,
+     "kind": "release",
+     "output": "returned 'Default' (str)",
+     "runs": 2,
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "status": "REPRODUCED",
+     "version": "8.2.2"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/pre-fix",
+     "exit_code": 0,
+     "kind": "pre_fix",
+     "output": "returned 'Default' (str)",
+     "runs": 2,
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "status": "REPRODUCED",
+     "version": "pre-fix"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": true,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/fix",
+     "exit_code": 0,
+     "kind": "fix",
+     "output": "returned 'Default' (str)",
+     "runs": 2,
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "status": "REPRODUCED",
+     "version": "fix"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": true,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/reported-10b77f98",
+     "exit_code": 0,
+     "kind": "reported",
+     "output": "returned 'Default' (str)",
+     "runs": 2,
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "status": "REPRODUCED",
+     "version": "reported-10b77f98"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": true,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/8.3.0",
+     "exit_code": 0,
+     "kind": "release",
+     "output": "returned 'Default' (str)",
+     "runs": 2,
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "status": "REPRODUCED",
+     "version": "8.3.0"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": true,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/8.3.1",
+     "exit_code": 0,
+     "kind": "release",
+     "output": "returned 'Default' (str)",
+     "runs": 2,
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "status": "REPRODUCED",
+     "version": "8.3.1"
+    }
+   ],
+   "role": "scenario",
+   "source": "evidence/v2/click-3030/after_merge/executions",
+   "summary": "returned 'Default' (str) on all 10 tested versions"
+  },
+  {
+   "argv": [
+    "--name"
+   ],
+   "changed_by_pr": "behaviour changed between the PR's parent and its merge commit: pre-fix returned 'Flag' (str); fix exited 2 before receiving a value: Error: Option '--name' requires an argument.",
+   "command": "@click.option('--name', **{'default': 'Default', 'flag_value': 'Flag', 'is_flag': False}) then CliRunner().invoke(cli, ['--name'], catch_exceptions=True)",
+   "definition": "evidence/v2/click-3030/after_merge/test_rr_scenarios.py",
+   "description": "passes --name with no value",
+   "experiment_id": "i3085_s1_given",
+   "invoke": "CliRunner().invoke(cli, ['--name'], catch_exceptions=True)",
+   "label": "Control",
+   "option": "@click.option('--name', **{'default': 'Default', 'flag_value': 'Flag', 'is_flag': False})",
+   "outcome": "INCONCLUSIVE",
+   "outcomes": "evidence/v2/click-3030/after_merge/outcomes.json",
+   "reasons": [
+    "the control behaviour differed on 7.1.2, fix, reported-10b77f98, 8.3.0, 8.3.1",
+    "behaviour changed between the PR's parent and its merge commit: pre-fix returned 'Flag' (str); fix exited 2 before receiving a value: Error: Option '--name' requires an argument.",
+    "expected resolved from 8.2.1: returns 'Flag' (str)"
+   ],
+   "results": [
+    {
+     "cli_output": "Error: --name option requires an argument",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/7.1.2",
+     "exit_code": 2,
+     "kind": "release",
+     "output": "exited 2 before receiving a value: Error: --name option requires an argument",
+     "runs": 2,
+     "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+     "status": "OTHER",
+     "version": "7.1.2"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/8.0.1",
+     "exit_code": 0,
+     "kind": "release",
+     "output": "returned 'Flag' (str)",
+     "runs": 2,
+     "sha": "baea6233ea2f5b6c40f40edde6e297e25e3d2b94",
+     "status": "EXPECTED",
+     "version": "8.0.1"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/8.2.1",
+     "exit_code": 0,
+     "kind": "release",
+     "output": "returned 'Flag' (str)",
+     "runs": 2,
+     "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+     "status": "EXPECTED",
+     "version": "8.2.1"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/reported-9caedb92",
+     "exit_code": 0,
+     "kind": "reported",
+     "output": "returned 'Flag' (str)",
+     "runs": 2,
+     "sha": "9caedb9206103dfb5465e1916bc2f13b9c10c0e4",
+     "status": "EXPECTED",
+     "version": "reported-9caedb92"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/8.2.2",
+     "exit_code": 0,
+     "kind": "release",
+     "output": "returned 'Flag' (str)",
+     "runs": 2,
+     "sha": "f7cdff5cfc614f34025d1fc238642be029dca1f3",
+     "status": "EXPECTED",
+     "version": "8.2.2"
+    },
+    {
+     "cli_output": "",
+     "contains_fix": false,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/pre-fix",
+     "exit_code": 0,
+     "kind": "pre_fix",
+     "output": "returned 'Flag' (str)",
+     "runs": 2,
+     "sha": "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
+     "status": "EXPECTED",
+     "version": "pre-fix"
+    },
+    {
+     "cli_output": "Error: Option '--name' requires an argument.",
+     "contains_fix": true,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/fix",
+     "exit_code": 2,
+     "kind": "fix",
+     "output": "exited 2 before receiving a value: Error: Option '--name' requires an argument.",
+     "runs": 2,
+     "sha": "2170eecdfd69bbda55e160ae9212848e1ec33525",
+     "status": "OTHER",
+     "version": "fix"
+    },
+    {
+     "cli_output": "Error: Option '--name' requires an argument.",
+     "contains_fix": true,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/reported-10b77f98",
+     "exit_code": 2,
+     "kind": "reported",
+     "output": "exited 2 before receiving a value: Error: Option '--name' requires an argument.",
+     "runs": 2,
+     "sha": "10b77f98f2b2334943cd80b14717a935650cb3d6",
+     "status": "OTHER",
+     "version": "reported-10b77f98"
+    },
+    {
+     "cli_output": "Error: Option '--name' requires an argument.",
+     "contains_fix": true,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/8.3.0",
+     "exit_code": 2,
+     "kind": "release",
+     "output": "exited 2 before receiving a value: Error: Option '--name' requires an argument.",
+     "runs": 2,
+     "sha": "00fadb8904387158ce6e9aa1573be770446895c1",
+     "status": "OTHER",
+     "version": "8.3.0"
+    },
+    {
+     "cli_output": "Error: Option '--name' requires an argument.",
+     "contains_fix": true,
+     "evidence": "evidence/v2/click-3030/after_merge/executions/8.3.1",
+     "exit_code": 2,
+     "kind": "release",
+     "output": "exited 2 before receiving a value: Error: Option '--name' requires an argument.",
+     "runs": 2,
+     "sha": "1d038f270701498433cb432f54db89f95f07a845",
+     "status": "OTHER",
+     "version": "8.3.1"
+    }
+   ],
+   "role": "control",
+   "source": "evidence/v2/click-3030/after_merge/executions",
+   "summary": "7.1.2: exited 2 before receiving a value: Error: --name option requires an argument; 8.0.1, 8.2.1, reported-9caedb92, 8.2.2, pre-fix: returned 'Flag' (str); fix, reported-10b77f98, 8.3.0, 8.3.1: exited 2 before receiving a value: Error: Option '--name' requires an argument."
+  }
+ ],
+ "issue": 3085,
+ "issue_is_labelled_target": false,
+ "issue_title": "Optional Value does not work anymore",
+ "outcome": {
+  "action": "Review the closure decision",
+  "action_in_recorded_run": "Keep open for further investigation",
+  "action_rules": "regenerated with the current rules by benchmarks/v2/regenerate.py",
+  "action_source": "evidence/v2/click-3030/after_merge/regenerated/recommendations.json",
+  "changed_by_pr": "behaviour changed between the PR's parent and its merge commit: pre-fix returned 'Flag' (str); fix exited 2 before receiving a value: Error: Option '--name' requires an argument.",
+  "closed_at": "2025-09-24T14:34:41Z",
+  "closed_by_reporter": true,
+  "closing_comment": "Closed as duplicate of #3084",
+  "comments_source": "evidence/v2/click-3030/github/01e7cb1aab44cc958ae8d6c0.json",
+  "conclusion": "Inconclusive. The extracted scenario i3085_s1 (omits --name) was NOT_REPRODUCED, and the control i3085_s1_given (passes --name with no value) was INCONCLUSIVE with a behaviour change at PR #3030",
+  "control_outcome": "INCONCLUSIVE",
+  "draft_path": "evidence/v2/click-3030/after_merge/regenerated/drafts/issue-3085.md",
+  "draft_posted": false,
+  "draft_question": "Could a maintainer confirm whether that change is intended?",
+  "duplicate_of": {
+   "action": "Add a regression test for an uncovered scenario",
+   "coverage": "none",
+   "issue": 3084,
+   "related_with_sie": true,
+   "rerank_rank": 8,
+   "selected": true,
+   "source": "evidence/v2/click-3030/after_merge/regenerated/coverage.json"
+  },
+  "opened_at": "2025-09-24T14:31:35Z",
+  "recorded_draft_path": "evidence/v2/click-3030/after_merge/drafts/issue-3085.md",
+  "recorded_draft_request": "A maintainer should confirm whether that change is intended.",
+  "scenario_outcome": "NOT_REPRODUCED",
+  "secondary_actions": [
+   "Review a behaviour change introduced by the PR"
+  ],
+  "snapshot_retrieved_at": "2026-12-05T16:49:10+00:00",
+  "source": "evidence/v2/click-3030/github/4e7d636822d0983726293411.json",
+  "state_at_recording": "closed",
+  "state_reason": "completed"
+ },
+ "perspective": "after_merge",
+ "pr": 3030,
+ "repository": "pallets/click",
+ "retrieval": {
+  "explicit_links": {
+   "code": "src/regression_replay/investigate/discovery.py#L184",
+   "note": "every explicitly referenced issue is related in both arms, whatever its score",
+   "rule": "rel = list(pr.explicit.get(n, []))"
+  },
+  "note": "raw scores are not probabilities: the BM25 score is an unbounded term-match score, the dense score is a cosine similarity and the rerank score is the reranker's raw relevance output. Ranks come from different pools: BM25 and dense ranks are positions among all 61 candidates; the rerank rank is a position among the 18 shortlisted candidates.",
+  "pools": {
+   "candidates": 61,
+   "related_with_sie": 21,
+   "selected_with_sie": 9,
+   "shortlist": 18
+  },
+  "steps": [
+   {
+    "code": "src/regression_replay/investigate/workflow.py#L154",
+    "endpoint": null,
+    "id": "candidates",
+    "included": true,
+    "model": null,
+    "pool": "61 candidate issues (a candidate can have several sources): 14 explicit references, 0 keyword-search hits, 51 from the time window",
+    "rank": null,
+    "raw_score": null,
+    "recorded": null,
+    "rule": "#3085 came only from the time-window search (sources: time window): `repo:pallets/click is:issue created:2025-06-22..2025-10-08` (from 45 days before the PR was opened to 45 days after it merged); the PR does not link it",
+    "source": "evidence/v2/click-3030/after_merge/investigation.json",
+    "step": "Candidate pool (GitHub, read-only snapshot)",
+    "window_code": [
+     "src/regression_replay/investigate/discovery.py#L100",
+     "src/regression_replay/investigate/discovery.py#L101"
+    ]
+   },
+   {
+    "also": "benchmarks/v2/sie_comparison.json",
+    "code": "src/regression_replay/investigate/discovery.py#L187",
+    "endpoint": null,
+    "id": "bm25",
+    "included": false,
+    "model": null,
+    "pool": "all 61 candidates",
+    "rank": 21,
+    "raw_score": 25.6141,
+    "recorded": null,
+    "rule": "an unlinked candidate is related only at BM25 rank 3 or better: `elif d.strategy != \"sie\" and c.get(\"bm25_rank\", 99) <= 3 and not rel:`. #3085 is rank 21 of 61, so the without-SIE arm never related or selected it",
+    "score_kind": "BM25 score",
+    "source": "evidence/v2/click-3030/after_merge/investigation.json",
+    "step": "BM25 (the without-SIE arm)"
+   },
+   {
+    "code": "src/regression_replay/investigate/discovery.py#L154",
+    "endpoint": "/v1/encode/Qwen/Qwen3-Embedding-4B",
+    "id": "dense_recall",
+    "included": true,
+    "model": "Qwen/Qwen3-Embedding-4B",
+    "pool": "all 61 candidates",
+    "rank": 3,
+    "raw_score": 0.7074,
+    "recorded": {
+     "credits": 105.0,
+     "input_tokens": 17412,
+     "items": 61,
+     "latency_ms": 4533.6,
+     "ledger_at": "2026-12-05T16:49:02+00:00",
+     "mode": "recorded",
+     "query_call": {
+      "credits": 3.0,
+      "input_tokens": 467,
+      "items": 1,
+      "latency_ms": 1348.6,
+      "ledger_at": "2026-12-05T16:49:01+00:00",
+      "mode": "recorded",
+      "recorded_at": "2026-12-05T16:49:02+00:00",
+      "recording": "evidence/v2/click-3030/sie/ce22e7f4a91d33b84b3606dc.json",
+      "request_id": "01a2471b-ec89-7062-8f20-ad79a1cfc592"
+     },
+     "recorded_at": "2026-12-05T16:49:07+00:00",
+     "recording": "evidence/v2/click-3030/sie/4353bb5fc0d98cfeba61f081.json",
+     "request_id": "01a2471b-f3e6-7cc3-8050-31638b281e61"
+    },
+    "rule": "the dense top 15 join the explicit references and keyword-search hits on the shortlist (`shortlist = set(explicit) | searched`, `top = [cid for cid, _ in sims[:SHORTLIST]]`); 4 were added only by dense recall: #3085, #3084, #3071, #3069",
+    "score_kind": "cosine similarity",
+    "source": "evidence/v2/click-3030/after_merge/investigation.json",
+    "step": "SIE dense recall"
+   },
+   {
+    "code": "src/regression_replay/investigate/discovery.py#L185",
+    "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+    "id": "rerank",
+    "included": true,
+    "model": "Qwen/Qwen3-Reranker-4B",
+    "pool": "18 shortlisted candidates",
+    "rank": 3,
+    "raw_score": 0.995,
+    "raw_score_unrounded": 0.9950269460678101,
+    "recorded": {
+     "credits": 61.0,
+     "input_tokens": 15292,
+     "items": 18,
+     "latency_ms": 1437.9,
+     "ledger_at": "2026-12-05T16:49:07+00:00",
+     "mode": "recorded",
+     "recorded_at": "2026-12-05T16:49:09+00:00",
+     "recording": "evidence/v2/click-3030/sie/3dfd1e620b3c8a9b5a86c65d.json",
+     "request_id": "01a2471c-079e-7b73-a74f-955427ee45e2"
+    },
+    "rule": "an unlinked candidate with a raw rerank score of at least the threshold is related as similar: `if d.strategy == \"sie\" and c.get(\"rerank\") is not None and c[\"rerank\"] >= RERANK_THRESHOLD and not rel:` with `RERANK_THRESHOLD = 0.50`. Recorded relationship: \"semantically similar to the PR (SIE rerank 0.99 >= 0.5)\"",
+    "score_kind": "raw reranker score",
+    "source": "evidence/v2/click-3030/after_merge/investigation.json",
+    "step": "SIE rerank",
+    "threshold": 0.5,
+    "threshold_code": "src/regression_replay/investigate/sie.py#L46"
+   },
+   {
+    "code": "src/regression_replay/investigate/workflow.py#L262",
+    "endpoint": null,
+    "id": "selection",
+    "included": true,
+    "model": null,
+    "pool": "21 related reports",
+    "position_in_selection": 5,
+    "rank": null,
+    "raw_score": null,
+    "recorded": null,
+    "rule": "Alternate between reports opened after the merge (does the fix hold? did it cause new reports?) and the issues the PR links (did it fix them?), so neither group crowds out the other; then fill with the rest. #3085 was opened at 2025-09-24T14:31:35Z, after the merge at 2025-08-24T06:56:13Z",
+    "selected": 9,
+    "source": "evidence/v2/click-3030/after_merge/investigation.json",
+    "step": "Selection for investigation (with SIE)"
+   }
+  ]
+ },
+ "schema": "regression-replay/sie-story/1",
+ "sie_calls": {
+  "credits_note": "credits as SIE reported them in the recorded response",
+  "discovery": [
+   {
+    "call_id": "sie-002",
+    "credits": 3.0,
+    "endpoint": "/v1/encode/Qwen/Qwen3-Embedding-4B",
+    "input_tokens": 467,
+    "items": 1,
+    "latency_ms": 1348.6,
+    "ledger_at": "2026-12-05T16:49:01+00:00",
+    "mode": "recorded",
+    "model": "Qwen/Qwen3-Embedding-4B",
+    "recorded_at": "2026-12-05T16:49:02+00:00",
+    "recording": "evidence/v2/click-3030/sie/ce22e7f4a91d33b84b3606dc.json",
+    "request_id": "01a2471b-ec89-7062-8f20-ad79a1cfc592",
+    "stage": "discovery.recall"
+   },
+   {
+    "call_id": "sie-003",
+    "credits": 105.0,
+    "endpoint": "/v1/encode/Qwen/Qwen3-Embedding-4B",
+    "input_tokens": 17412,
+    "items": 61,
+    "latency_ms": 4533.6,
+    "ledger_at": "2026-12-05T16:49:02+00:00",
+    "mode": "recorded",
+    "model": "Qwen/Qwen3-Embedding-4B",
+    "recorded_at": "2026-12-05T16:49:07+00:00",
+    "recording": "evidence/v2/click-3030/sie/4353bb5fc0d98cfeba61f081.json",
+    "request_id": "01a2471b-f3e6-7cc3-8050-31638b281e61",
+    "stage": "discovery.recall"
+   },
+   {
+    "call_id": "sie-004",
+    "credits": 61.0,
+    "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+    "input_tokens": 15292,
+    "items": 18,
+    "latency_ms": 1437.9,
+    "ledger_at": "2026-12-05T16:49:07+00:00",
+    "mode": "recorded",
+    "model": "Qwen/Qwen3-Reranker-4B",
+    "recorded_at": "2026-12-05T16:49:09+00:00",
+    "recording": "evidence/v2/click-3030/sie/3dfd1e620b3c8a9b5a86c65d.json",
+    "request_id": "01a2471c-079e-7b73-a74f-955427ee45e2",
+    "stage": "discovery.rerank"
+   }
+  ],
+  "mode_note": "mode is as labelled in the investigation's SIE trace: 'recorded' means this run replayed a response saved from a request listed in the spend ledger (ledger_at)"
+ },
+ "tradeoffs": {
+  "click_experiments_planned": {
+   "by_issue_with_sie": 3,
+   "note": "more planned experiments is not more accuracy",
+   "source": "benchmarks/v2/sie_comparison.json",
+   "with_sie": 17,
+   "without_sie": 14
+  },
+  "click_labelled_targets": {
+   "issue_is_labelled_target": false,
+   "selected_with_sie": [
+    3024,
+    3025,
+    3050,
+    3054
+   ],
+   "selected_without_sie": [
+    3024,
+    3025,
+    3050,
+    3054
+   ],
+   "source": "benchmarks/v2/sie_comparison.json",
+   "targets": [
+    3024,
+    3025,
+    3050,
+    3054
+   ]
+  },
+  "click_related": {
+   "bm25_only": [
+    2992
+   ],
+   "shared": 17,
+   "sie_only": [
+    3069,
+    3071,
+    3084,
+    3085
+   ],
+   "source": "benchmarks/v2/sie_comparison.json",
+   "with_sie": 21,
+   "without_sie": 18
+  },
+  "click_selected": {
+   "bm25_only": [
+    2514,
+    2610
+   ],
+   "sie_only": [
+    3084,
+    3085
+   ],
+   "source": "benchmarks/v2/sie_comparison.json",
+   "with_sie": [
+    3054,
+    3024,
+    3050,
+    3025,
+    3085,
+    3028,
+    3084,
+    2012,
+    1992
+   ],
+   "without_sie": [
+    3050,
+    3024,
+    3054,
+    3025,
+    3028,
+    2012,
+    2514,
+    2610,
+    1992
+   ]
+  },
+  "experimental_stages": {
+   "calls_in_recorded_click_run": 33,
+   "default_code": "src/regression_replay/investigate/sie.py#L102",
+   "default_on": false,
+   "estimated_credits_saved": 165.4,
+   "flag": "--sie-experimental",
+   "flag_code": "src/regression_replay/investigate/cli.py#L280",
+   "gate": "experimental = (sie.enabled() or sie.mode == \"plan\") and sie.experimental",
+   "gate_code": "src/regression_replay/investigate/workflow.py#L209",
+   "note": "estimated_credits_saved is an estimate from catalog prices, not an SIE-reported charge",
+   "same_experiments": true,
+   "same_plan_digest": true,
+   "same_selection": true,
+   "source": "benchmarks/v2/results.json"
+  },
+  "humanize_targets": {
+   "also": "evidence/v2/humanize-479/after_merge/investigation.json",
+   "missed_rerank": [
+    {
+     "issue": 534,
+     "raw_score": 0.3161,
+     "rerank_rank": 4,
+     "threshold": 0.5
+    }
+   ],
+   "missed_with_sie": [
+    534
+   ],
+   "selected_with_sie": [
+    524
+   ],
+   "selected_without_sie": [
+    524,
+    534
+   ],
+   "source": "benchmarks/v2/sie_comparison.json",
+   "targets": [
+    524,
+    534
+   ]
+  },
+  "kestra_test_matching": {
+   "bm25_correct": 2,
+   "labelled": 2,
+   "sie_correct": 0,
+   "source": "benchmarks/v2/results.json"
+  },
+  "v1_top1_agreement": {
+   "queries": 5,
+   "same_top1": 5,
+   "source": "benchmarks/results/metrics.json",
+   "strategies": [
+    "sie",
+    "bm25"
+   ]
+  },
+  "without_sie_executed": {
+   "basis": "Derived from offline reruns of the recorded evidence (with SIE: recorded responses replayed; without SIE: BM25). Discovery and planning only: the without-SIE arm was never executed, so no executed outcome is compared, and more planned experiments does not mean more accuracy.",
+   "executed": false,
+   "source": "benchmarks/v2/sie_comparison.json"
+  }
+ }
+}
