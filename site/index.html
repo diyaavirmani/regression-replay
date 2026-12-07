@@ -6,17 +6,20 @@
 <title>Regression Replay · Which issues can you close?</title>
 <meta name="description" content="Recorded Regression Replay runs: replay a bug report before and after a fix, see what changed, and which decisions still need a maintainer.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/replay.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/data.js"></script>
-<script defer src="assets/app.js"></script>
+<link id="viewer-style" rel="stylesheet" href="assets/site.css?v={{BUILD_COMMIT}}">
+<link id="review-style" rel="stylesheet" href="assets/review.css?v={{BUILD_COMMIT}}" media="not all">
+<script defer src="assets/data.js?v={{BUILD_COMMIT}}"></script>
+<script defer src="assets/review.js?v={{BUILD_COMMIT}}"></script>
+<script defer src="assets/app.js?v={{BUILD_COMMIT}}"></script>
 </head>
 <body>
+<div id="detail-view" hidden>
 <a class="skip" href="#main">Skip to content</a>
 <div class="app">
   <div class="main-col">
-    <!-- Single labelled menu (review page 2, step 1): the product name sits beside the logo; no second rail. -->
+    <!-- Technical views keep their navigation and deep links. Overview returns to the review workspace. -->
     <header class="topbar">
       <a class="brand" href="#overview" title="Regression Replay overview">
         <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M21.5 11.2A7.5 7.5 0 1 0 23.4 17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21.9 7.6v4.2h-4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 16.4l2.3 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -40,7 +43,7 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <!-- Overview: one sentence, one start, then the first real decisions (review pages 2, 3 and 4). -->
+      <!-- The detailed case introduction and guided tour remain at #walkthrough. -->
       <section class="page" id="overview" data-page="overview" aria-labelledby="hero-title">
         <div class="intro">
           <p class="status-line"><span class="status-pill">Recorded investigations · read-only</span><span class="status-more">Nothing here runs, and nothing is posted to GitHub.</span></p>
@@ -175,6 +178,21 @@
   </div>
 </div>
 <div class="tip" id="tip" role="tooltip" hidden></div>
+</div>
+<div id="workspace" hidden>
+  <a class="skip" href="#review-main">Skip to main content</a>
+  <header class="mobile">
+    <a href="#overview" class="brand"><img src="assets/replay.svg" alt="">Regression Replay</a>
+    <span class="mobileTag">Recorded</span>
+    <button id="menuBtn" class="iconbtn" aria-label="Open navigation" aria-expanded="false" aria-controls="side"></button>
+  </header>
+  <div id="shade" hidden></div>
+  <aside id="side" aria-label="Sidebar"></aside>
+  <main id="review-main" tabindex="-1"></main>
+  <dialog id="panel" aria-labelledby="panelLabel"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<p id="loading" role="status">Loading recorded reports… <a href="evidence/index.html">Open the evidence files</a></p>
 <noscript>
   <div class="card noscript">This walkthrough needs JavaScript to switch between views. Every recorded report also works
     without it: open the <a href="evidence/index.html">evidence overview</a>.</div>
