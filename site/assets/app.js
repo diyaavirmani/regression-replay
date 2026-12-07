@@ -6,7 +6,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   if (!D) {
-    const p = $("#case-panel");
+    const p = $("#loading");
     if (p) p.textContent = "The recorded data did not load. Open evidence/index.html for the saved reports.";
     return;
   }
@@ -1739,6 +1739,7 @@
     };
     b.addEventListener("click", () => { const next = current() === "dark" ? "light" : "dark"; root.setAttribute("data-theme", next); try { localStorage.setItem("rr-theme", next); } catch { /* ignore */ } label(); });
     label();
+    return { current, toggle: () => b.click() };
   }
   // the single menu collapses behind a Menu button on narrow screens
   function menuToggle() {
@@ -2263,7 +2264,7 @@
   }
 
   // --------------------------------------------------------------------------------------------- page router
-  // One section is shown at a time. Hashes: #overview, #investigations[/case/view], #audit[/case[/filter][/issue]], #how, #results, #run,
+  // One section is shown at a time. Hashes: #walkthrough, #investigations[/case/view], #audit[/case[/filter][/issue]], #how, #results, #run,
   // #all-runs (the run archive inside Investigations), #sie and #safety (sections of How it works), or the id of any element
   // inside a section (that section opens and scrolls to it).
   const PAGES = $$("[data-page]").map((p) => p.id);
@@ -2342,10 +2343,46 @@
     announce(audit.issue && state.view === "decisions" ? `${caseOf(state.case).label}: issue ${audit.issue}` : "");
     return true;
   }
+  // The review workspace owns the landing page. Other hashes retain the full evidence viewer,
+  // including the detailed introduction and guided tour at #walkthrough.
+  const viewer = $("#detail-view");
+  const viewerTitle = document.title;
+  let viewerReady = false;
+  function setupViewer() {
+    if (viewerReady) return;
+    viewerReady = true;
+    setupCases();
+    setupAudit();
+    renderCase();
+    overview();
+    sieSection();
+    resultsSection();
+    safetySection();
+    runSection();
+    runsSection();
+    menuToggle();
+  }
   function route(fromUser) {
-    const h = decodeURIComponent(location.hash.slice(1));
+    let h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch { h = "overview"; }
+    const simple = workspace.matches(h);
+    viewer.hidden = simple;
+    $("#viewer-style").media = simple ? "not all" : "all";
+    $("#review-style").media = simple ? "all" : "not all";
+    if (simple) {
+      if (viewerReady) {
+        unpin(false);
+        hideTip();
+      }
+      currentPage = null;
+      workspace.show(h, fromUser);
+      return;
+    }
+    workspace.hide();
+    document.title = viewerTitle;
+    setupViewer();
     let page = "overview", target = null;
-    if (!h || h === "top" || h === "overview") page = "overview";
+    if (h === "walkthrough") page = "overview";
     else if (h === "investigations" || h.startsWith("investigations/")) page = "investigations";
     else if (h === "audit" || h.startsWith("audit/")) page = "investigations";
     else if (PAGES.includes(h)) page = h;
@@ -2364,7 +2401,7 @@
     }
   }
   window.addEventListener("hashchange", () => route(true));
-  $(".skip").addEventListener("click", (e) => { e.preventDefault(); $("#main").focus(); });
+  $("#detail-view .skip").addEventListener("click", (e) => { e.preventDefault(); $("#main").focus(); });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-walk]");
     if (!b) return;
@@ -2375,16 +2412,7 @@
   });
 
   $$("[data-icon]").forEach((el) => { el.outerHTML = icon(el.dataset.icon); });
-  setupCases();
-  setupAudit();
-  renderCase();
-  overview();
-  sieSection();
-  resultsSection();
-  safetySection();
-  runSection();
-  runsSection();
-  themeToggle();
-  menuToggle();
+  const workspace = window.createReviewWorkspace(D, { esc, safeHref, theme: themeToggle() });
   route(false);
+  $("#loading").hidden = true;
 })();
