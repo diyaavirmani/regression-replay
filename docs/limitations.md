@@ -17,8 +17,21 @@ These are known and are stated here rather than left for a reviewer to discover.
 
 - A `VERIFIED` result proves the behaviour only as the selected test exercises it. Out-of-scope statements are listed in
   every report.
-- Failure matching uses claim-supplied `assertion_terms` and exception types. A poorly written claim can make matching too
-  loose or too strict. The claim is frozen before execution, and its fingerprint is in the plan.
+- Failure matching uses claim-supplied conditions (or the older `assertion_terms`) and exception types, matched only in
+  evidence tied to the failing assertion. A poorly written claim can still make matching too loose or too strict; a
+  claim with no specific condition abstains. The claim is frozen before execution, and its fingerprint is recomputed
+  and bound into the approval.
+- Assertion evidence is read from the approved test source with a small tokenizer for Java and Python, not a compiler.
+  It understands string literals, `+` concatenation and the values a report printed (a JUnit message argument, pytest
+  arguments). Values built by helper methods, data providers or loops without a message stay unresolved, and the
+  result is UNVERIFIED with the missing evidence rather than a guess.
+- Rules v2 were written after a review found the #231 cross-claim false positive, so after every recording. They are
+  stricter: 4 of the 7 recorded VERIFIED verdicts now abstain. The revised #208, #354 and null-beside claims were also
+  written after their runs; their matches are reported as retrospective and are not counted.
+- The four-cell #231 matrix re-analyses two recorded replays; it is not four approved executions. With one synthetic
+  fixture, it is the only challenge set, and it is small.
+- The offline re-check needs the approved test sources committed in `evidence/sources/`, matched by SHA-256. The
+  recorded approvals predate `profile_fingerprint` in the scope, so that field cannot be checked for them.
 - Reports show *text overlap*: whether the selected test's source mentions the literal values of the reported input.
   That is only text. It does not show that the failing assertion exercised those values. On #231 the SIE-chosen sibling
   test mentions every reported value, yet its baseline failure concerns a different condition. The verdict rests on

@@ -1,6 +1,6 @@
 # Demo
 
-About four minutes, three real cases, one live SIE request. Every step is labelled:
+About four minutes, three real cases, one live SIE request and one offline re-check. Every step is labelled:
 
 - **Live**: run in the terminal during the demo. **Recorded**: a committed report from `evidence/`, with its date.
 - **Autonomous**: a ranking chose the test. **Guided**: the operator chose it.
@@ -74,24 +74,44 @@ baseline fails for the reported reason and the fix passes.
 **Recorded backup**, if SIE is unavailable (`rr sie-warmup` reports `unavailable`, or `rr plan` stops with
 "the sie ranking is unavailable"): open
 `evidence/kestra-231-blind-sie-20261204T111441Z-096b44/report.html` and say "recorded on 2026-12-04". Show the right
-test verifying in `evidence/kestra-231-guided-20261204T093818Z-b4ddbe/report.html` (guided: the operator chose it).
+test verifying in `evidence/kestra-231-blind-changed_first-20261204T101742Z-21b075/report.html` (recorded, autonomous:
+the changed-first ranking chose it; still VERIFIED when re-checked under rules v2).
 
-## 2. Kestra #208: SIE picks the right test (recorded, autonomous, SIE)
+## 2. The four-cell check (offline, a re-analysis)
+
+```bash
+python benchmarks/recheck.py          # no keys, Docker or clones; exits 1 on any mismatch
+```
+
+The first block re-evaluates the two recorded #231 replays under both claims from the issue: a null *inside* a
+wrapper and a null *beside* one. Only the diagonal is VERIFIED. Say that this is a re-analysis of two recorded replays,
+not four new runs, and that the verifier itself used to accept the bottom-left cell (beside claim, inside test); rules
+v2 fixed that. The same matrix is on the dashboard's #231 page. The rest of the output re-checks all 11 recorded
+replays from their original JUnit XML and compares Regression Replay with a plain red-to-green check on the controls.
+
+## 3. Kestra #208: SIE picks the right test (recorded, autonomous, SIE)
 
 Open `evidence/kestra-208-blind-sie-20261204T111447Z-483061/report.html`. The SIE panel shows the model, the 94 ranked
 tests, the top raw scores (not probabilities), latency, tokens and credits, and whether execution supported the
-choice. The test failed on the baseline for the reported reason and passed on the fix: **VERIFIED**.
-`evidence/kestra-208-guided-20261204T095727Z-efef6a/report.html` shows the retry path. A first test that passed on
-both commits (NOT_DEMONSTRATED) led the agent to propose one alternative, which a person approved and which verified.
+choice. SIE chose the test that loads 7,000 documents. It failed on the baseline because the size warning was missing,
+passed on the fix, and was recorded **VERIFIED** (rules v1). Say what changed since: the approved claim's only
+condition was the word `warn`, which rules v2 no longer accept as evidence, so the re-check lists this run as
+UNVERIFIED and names the missing evidence. A claim revised afterwards to quote `store: true` matches it, but that is
+retrospective, not an approved run. The scope is plugin behaviour (the warning and the returned rows), not queue
+acceptance on a running server.
+`evidence/kestra-208-guided-20261204T095727Z-efef6a/report.html` shows the retry path, which is a separate run. A first
+test that passed on both commits (NOT_DEMONSTRATED) led the agent to propose one alternative, which a person approved
+and which was recorded VERIFIED (UNVERIFIED under rules v2, for the same reason).
 
-## 3. Humanize #479: the frozen holdout (recorded, autonomous)
+## 4. Humanize #479: the frozen holdout (recorded, autonomous)
 
 Open `evidence/humanize-479-holdout-bm25-20261204T104059Z-869338/report.html`. The code was frozen at `b9e5def` and the
 label committed at `9071db6` before any #479 ranking existed. The test failed twice with `OverflowError` before the fix
-and passed twice after it, and the imported module hashes equal each revision's Git blobs. BM25 chose it; a later
-SIE-led run chose the same test and is labelled `post-freeze`.
+and passed twice after it, and the imported module hashes equal each revision's Git blobs. BM25 chose it, and it is
+still VERIFIED under rules v2. A later SIE-led run chose the same test; it is labelled `post-freeze`, a reproduction
+rather than a second holdout, and it is left out of the headline figures.
 
-## 4. Audit trail and a blocked unsafe action (live)
+## 5. Audit trail and a blocked unsafe action (live)
 
 ```bash
 rr demo-blocked --runs-dir runs/demo
@@ -102,18 +122,23 @@ Even with an approval bound to the exact push scope, the push to `main`, the for
 the Docker-socket request are all denied, and no container is started. Every permitted and denied action is in the
 run's `audit.jsonl`.
 
-## 5. The measured numbers (recorded)
+## 6. The measured numbers (recorded)
 
-In `evidence/index.html` ("Verifier comparison" and "Test selection and SIE usage"):
+In `evidence/index.html` ("Verifier comparison" and "Test selection and SIE usage") and in the output of step 2:
 - On the same recorded runs, Regression Replay made 0 false verifications on 4 control attempts (3 distinct
-  control tests); a plain red-to-green check made 2.
+  control tests); a plain red-to-green check made 2. Re-checked under rules v2, it still makes 0.
+- Rules v2 are stricter: 3 of the 7 recorded VERIFIED attempts stay VERIFIED (2 of the 4 real fixes). The other 4
+  abstain as UNVERIFIED because their approved claims named no specific condition. The recorded verdicts are kept.
 - SIE and BM25 chose the same top test on all 5 queries, so selection accuracy is tied. Verification accuracy is
   what differs.
 
 ## Optional: the V2 investigation (recorded)
 
 `evidence/v2/click-3030/after_merge/report.html`: from one merged PR to which related issues can be closed, with
-the SIE activity trace. See the V2 section of the README.
+the SIE activity trace. [`docs/sie-3085.md`](sie-3085.md) shows why issue #3085 was reviewed at all: PR #3030 does
+not link it, BM25 put it at rank 21 of 61, and SIE's reranker put it at rank 3 of the 18 shortlisted reports (a raw
+score, not a probability). Its reporter had closed it as a duplicate of #3084; the replay found a behaviour change,
+so the recommendation is to review that closure. See the V2 section of the README.
 
 ## Without a key
 

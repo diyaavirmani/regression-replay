@@ -82,12 +82,16 @@ pass afterwards. The full table of all 11 attempts is generated into the README 
   frozen at `b9e5def` and the label committed at `9071db6`. Its later SIE reproduction is counted separately. The V2
   investigation uses #479 as a development case.
 - **Humanize [#354](https://github.com/python-humanize/humanize/pull/354)** was a development case. BM25's treatment
-  of negative numbers changed after an initial ranking mistake.
+  of negative numbers changed after an initial ranking mistake. Recorded VERIFIED; under rules v2 it abstains, because
+  the approved claim's only condition was `fractional`.
 - **Kestra [#208](https://github.com/kestra-io/plugin-mongodb/pull/208)** included a [guided retry](img/report-208.png).
-  An operator picked the 1,100-row test first. It passed on both revisions. The approved alternative verified the
-  fix. In the blind runs all three strategies picked the 7,000-document test first, so it ran once under SIE.
+  An operator picked the 1,100-row test first. It passed on both revisions. The approved alternative was recorded
+  VERIFIED. In the blind runs all three strategies picked the 7,000-document test first, so it ran once under SIE. Both
+  VERIFIED runs abstain under [rules v2](verification.md#rules-v2): the approved claim's only condition was `warn`.
 - **Kestra #231** used assertion terms `$date` and `$numberLong` from the issue. Those terms were added after a
-  control run exposed the ambiguity. The refusal depends on how precisely the claim describes the symptom.
+  control run exposed the ambiguity. The refusal depends on how precisely the claim describes the symptom. A later
+  review found that the claim for the *other* symptom (a null beside a wrapper) was wrongly accepted by the null-inside
+  test; [rules v2](verification.md#rules-v2) fixed it, and `python benchmarks/recheck.py` checks all four pairings.
 - **Scope.** A successful test covers only the input it exercises. Repeated runs can miss intermittent failures. The
   motivating [Kestra #20852](https://github.com/kestra-io/kestra/issues/20852) was not reproduced here. Intermittent
   handling has synthetic test coverage only.
@@ -129,7 +133,7 @@ flowchart LR
 | [#231 · Wrong failure](../evidence/kestra-231-blind-sie-20261204T111441Z-096b44/report.md) | [#208 · Matching failure](../evidence/kestra-208-blind-sie-20261204T111447Z-483061/report.md) |
 | --- | --- |
 | [![The failing assertion checks a different null condition](img/report-231-sie.png)](img/report-231-sie.png) | [![The selected test reproduces the reported JSON size warning](img/report-208-sie.png)](img/report-208-sie.png) |
-| SIE ranked 123 tests. The first choice exercised a neighbouring bug in the same issue. | SIE ranked 94 tests. The first choice used 7,000 documents and verified the missing size warning. |
+| SIE ranked 123 tests. The first choice exercised a neighbouring bug in the same issue. | SIE ranked 94 tests. The first choice used 7,000 documents and was recorded VERIFIED for the missing size warning (UNVERIFIED under rules v2: the approved claim named only `warn`). |
 
 The original test replay engine (V1) ran these Java tests. The issue investigation engine (V2)
 [links the earlier Kestra evidence](img/v2-kestra-231.png) and marks its own unsupported scenarios `NOT_EXECUTED`.

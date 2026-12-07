@@ -64,6 +64,11 @@ description of what each rule says about the same small set of runs, not a measu
 - **SIE usage**: each recorded response is counted once. The details are in
   [SIE integration](sie-integration.md#cost-accounting).
 - **Median execution time**: computed per repository over verified attempts, excluding post-freeze runs.
+- **Re-checked verdicts**: [`benchmarks/recheck.py`](../benchmarks/recheck.py) recomputes every attempt under rules v2
+  against the claim that was approved for it. Recorded verdicts are never overwritten; both are reported side by side,
+  with the same denominators. A match under a claim revised after the run is reported as retrospective and is not
+  counted. The #231 four-cell matrix and the synthetic fixture are challenge cases, reported apart from the
+  benchmark.
 
 `tests/unit/test_benchmark_math.py`, `test_verifier_baseline.py` and `test_readme_numbers.py` check these rules against
 synthetic rows and against the committed evidence.
@@ -83,8 +88,9 @@ These changes were made after seeing case results. All of them happened before t
      the issue.
    - Retry terms come from the claim-specific fields.
 
-   That alternative was never approved or run. The guided VERIFIED run used claim v1, and its baseline message also
-   satisfies v2.
+   That alternative was never approved or run. The guided run was recorded VERIFIED under claim v1, which names no
+   condition, so rules v2 abstain on it (UNVERIFIED). Its evidence matches claim v2, which
+   [`recheck.json`](../benchmarks/results/recheck.json) reports as retrospective and does not count.
 3. **Runner fixes** that do not affect selection or verdicts: lowercase service network names (a crash before any
    container started is preserved in the #208 evidence), ANSI stripping in JUnit messages, and cleaner CLI errors.
 
