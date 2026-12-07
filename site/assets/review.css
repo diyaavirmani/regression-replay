@@ -1883,3 +1883,497 @@ html {
     max-width: 100vw;
   }
 }
+
+/* First screen: the maintainer's question, one primary action and one quiet route. */
+.hero .status,
+.detailStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sub);
+}
+.detailStatus > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.headline .job {
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  margin-top: 8px;
+  max-width: 62ch;
+}
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 16px;
+}
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--sub);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.quiet:hover {
+  color: var(--blue);
+  text-decoration-color: currentColor;
+}
+.focus p code,
+.prose p code,
+.facts code,
+.invocations code {
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+.focus .inline {
+  margin-top: 2px;
+}
+
+/* Test replays: three cards, then one page per replay. */
+.replays {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: var(--gap);
+}
+.replay {
+  display: flex;
+  flex-direction: column;
+}
+.replay .meta {
+  font-size: 0.86rem;
+  color: var(--sub);
+  margin: 0 0 14px;
+}
+.replay > .btn {
+  align-self: flex-start;
+  margin-top: auto;
+  white-space: normal;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.back svg {
+  transform: rotate(180deg);
+}
+.detailStatus {
+  margin: -12px 0 20px;
+}
+.content > .card + .card,
+.content > .card + section,
+.content > section + .card {
+  margin-top: var(--gap);
+}
+.facts {
+  display: grid;
+  grid-template-columns: minmax(96px, max-content) minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 14px 0 18px;
+  font-size: 0.93rem;
+}
+.facts dt {
+  color: var(--sub);
+  font-weight: 600;
+}
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.attempt {
+  border-top: 1px solid var(--line2);
+  padding-top: 18px;
+  margin-top: 18px;
+}
+.attempt h3 {
+  margin: 0;
+}
+.attempt .verdict {
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+pre.msg {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  border-radius: 9px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.84rem;
+}
+.scope {
+  margin-top: 18px;
+}
+.scope h3 {
+  margin-bottom: 6px;
+}
+.scope ul,
+.runlist {
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--sub);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+.scope li + li {
+  margin-top: 6px;
+}
+.prose .small,
+.inner .small {
+  font-size: 0.88rem;
+  color: var(--sub);
+}
+.compare code {
+  display: block;
+  font-size: 0.84rem;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.compare span {
+  font-weight: 650;
+  color: var(--sub);
+}
+.compare small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+.why h2:focus {
+  outline: 0;
+}
+.separate {
+  border-style: dashed;
+  border-width: 1.5px;
+}
+.separate .eyebrow {
+  color: var(--violet);
+}
+.runlist {
+  list-style: none;
+  padding: 0;
+}
+.runlist li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1px solid var(--line2);
+}
+.runlist li span b,
+.runlist li span code,
+.runlist li span small {
+  display: block;
+}
+.runlist li span b {
+  color: var(--ink);
+}
+.runlist code {
+  overflow-wrap: anywhere;
+}
+.runlist small {
+  font-size: 0.84rem;
+}
+
+/* Issue panel: the original check and its control, side by side. */
+.invocations {
+  margin: 14px 0 22px;
+}
+.invocations h3 {
+  margin-bottom: 10px;
+}
+.invGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.inv {
+  padding: 14px 16px;
+  min-width: 0;
+}
+.inv + .inv {
+  border-left: 1px solid var(--line);
+}
+.invLabel {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--blue);
+}
+.inv.control .invLabel {
+  color: var(--amber);
+}
+.inv .cmd {
+  display: block;
+  margin-top: 6px;
+  font-weight: 650;
+}
+.invInput {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--sub);
+}
+.inv dl {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+}
+.inv dt {
+  color: var(--sub);
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+.inv dd {
+  margin: 2px 0 0;
+}
+#tabContent .invSum {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.invocations .note {
+  margin-top: 10px;
+}
+.allVersions table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  table-layout: fixed;
+}
+.allVersions th,
+.allVersions td {
+  text-align: left;
+  vertical-align: top;
+  padding: 7px 6px;
+  border-top: 1px solid var(--line2);
+  overflow-wrap: anywhere;
+}
+.allVersions th {
+  color: var(--sub);
+  font-weight: 650;
+}
+.allVersions th:first-child {
+  width: 30%;
+}
+.whySteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.whySteps li {
+  border-top: 1px solid var(--line2);
+  padding: 12px 0;
+  font-size: 0.9rem;
+}
+.whySteps dl,
+dl.plain {
+  display: grid;
+  grid-template-columns: minmax(90px, max-content) minmax(0, 1fr);
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+}
+.whySteps dt,
+dl.plain dt {
+  color: var(--sub);
+}
+.whySteps dd,
+dl.plain dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.matrixMount:empty {
+  display: block;
+}
+
+/* Recorded verdicts re-decided under the current rules, and the Kestra #231 claim matrix. */
+.recomputed {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--amber-bg);
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.recomputed svg {
+  color: var(--amber);
+  margin-top: 2px;
+}
+.recomputed span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.replay .recomputed {
+  margin-top: 0;
+}
+.runlist .recomputed b {
+  display: inline;
+}
+.runlist .recomputed {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+}
+.matrixMount:not(:empty) {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line2);
+}
+.kindLabel {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 0 6px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--tint);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 0.92rem;
+}
+.kindLabel svg {
+  color: var(--blue);
+  margin-top: 2px;
+}
+.claimSeg {
+  margin: 12px 0 14px;
+}
+.claimSeg button[aria-checked="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #1428531d;
+}
+.claimBox {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.claimBox code {
+  overflow-wrap: anywhere;
+}
+.support {
+  margin: 12px 0;
+  font-weight: 600;
+}
+.prose p.support {
+  color: var(--ink);
+}
+.mGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.mCell {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+.mCell.yes {
+  border-color: var(--mint);
+  box-shadow: inset 4px 0 0 var(--mint);
+}
+.mCell .spread {
+  align-items: flex-start;
+  gap: 8px;
+}
+.mTest {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+.prose .mCell p.rules {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+}
+.prose .mCell p.rules.flipped b:last-child {
+  color: var(--amber);
+}
+.mCell .facts {
+  grid-template-columns: 1fr;
+  gap: 2px;
+  font-size: 0.86rem;
+}
+.mCell .facts dd + dt {
+  margin-top: 8px;
+}
+.prose .mCell p.reason {
+  font-size: 0.86rem;
+  margin: 8px 0 4px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 790px) {
+  .mGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1100px) {
+  .replays {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 570px) {
+  .headline .job {
+    font-size: 1rem;
+  }
+  .heroActions .btn {
+    width: 100%;
+  }
+  .facts {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .facts dd + dt {
+    margin-top: 8px;
+  }
+  .inv {
+    padding: 12px 10px;
+  }
+  .runlist li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .runlist li > .pill {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+@media (max-width: 340px) {
+  .invGrid {
+    grid-template-columns: 1fr;
+  }
+  .inv + .inv {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}

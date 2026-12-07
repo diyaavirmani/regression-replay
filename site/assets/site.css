@@ -39,8 +39,8 @@
   --bad: #d23f3f;  --bad-soft: #fde8e8;  --bad-ink: #b22d2d;
   --info: #2f6bf0; --info-soft: #e8efff; --info-ink: #2152c4;
   --neutral-dot: #8b92a0;
-  --sym-a: #6f63f2; --sym-b: #5b4fe0;
-  --exp-a: #1e9460; --exp-b: #17804f;
+  --sym-a: #6a5ff0; --sym-b: #5b4fe0;
+  --exp-a: #198552; --exp-b: #17804f;
   --oth-bg: #e6eeff; --oth-line: #c4d6fb; --oth-ink: #1f3f9a;
   --hatch: #e1e4ea;
   --code-bg: #0f1115; --code-ink: #e8eaef;
@@ -71,7 +71,7 @@
     --yellow: #4a3f16; --yellow-ink: #fbe7a4; --yellow-soft: #2a2412; --yellow-line: #4d4119;
     --ok: #34b574; --ok-soft: #12291d; --ok-ink: #6fd59f; --warn: #e0a640; --warn-soft: #2c2311; --warn-ink: #f2c46f;
     --bad: #f06a6a; --bad-soft: #301617; --bad-ink: #ff9a9a; --info: #5b8ff5; --info-soft: #172440; --info-ink: #9dbcff; --neutral-dot: #7b8294;
-    --sym-a: #6a5ff0; --sym-b: #5b4fe0; --exp-a: #1b8a55; --exp-b: #17804f; --oth-bg: #1a2747; --oth-line: #2d4682; --oth-ink: #c9d8ff;
+    --sym-a: #6a5ff0; --sym-b: #5b4fe0; --exp-a: #198552; --exp-b: #17804f; --oth-bg: #1a2747; --oth-line: #2d4682; --oth-ink: #c9d8ff;
     --hatch: #252a34; --code-bg: #0a0b0e; --code-ink: #e8eaef; --focus: #7aa5ff;
     --shadow: none;
     --shadow-lg: 0 2px 4px rgba(0, 0, 0, .3), 0 16px 40px -20px rgba(0, 0, 0, .7);
@@ -85,7 +85,7 @@
   --yellow: #4a3f16; --yellow-ink: #fbe7a4; --yellow-soft: #2a2412; --yellow-line: #4d4119;
   --ok: #34b574; --ok-soft: #12291d; --ok-ink: #6fd59f; --warn: #e0a640; --warn-soft: #2c2311; --warn-ink: #f2c46f;
   --bad: #f06a6a; --bad-soft: #301617; --bad-ink: #ff9a9a; --info: #5b8ff5; --info-soft: #172440; --info-ink: #9dbcff; --neutral-dot: #7b8294;
-  --sym-a: #6a5ff0; --sym-b: #5b4fe0; --exp-a: #1b8a55; --exp-b: #17804f; --oth-bg: #1a2747; --oth-line: #2d4682; --oth-ink: #c9d8ff;
+  --sym-a: #6a5ff0; --sym-b: #5b4fe0; --exp-a: #198552; --exp-b: #17804f; --oth-bg: #1a2747; --oth-line: #2d4682; --oth-ink: #c9d8ff;
   --hatch: #252a34; --code-bg: #0a0b0e; --code-ink: #e8eaef; --focus: #7aa5ff;
   --shadow: none;
   --shadow-lg: 0 2px 4px rgba(0, 0, 0, .3), 0 16px 40px -20px rgba(0, 0, 0, .7);
@@ -1154,3 +1154,7 @@ details.why { margin-top: 6px; }
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* a recorded V1 verdict re-decided by the current rules (benchmarks/results/recheck.json) */
+.recomputed { margin: 6px 0; overflow-wrap: anywhere; }
+.recomputed .tag { margin-right: 4px; }

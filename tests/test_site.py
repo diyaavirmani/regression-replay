@@ -181,3 +181,92 @@ def test_evidence_folders_get_listing_pages(site):
     folder = data["v1"]["humanize"]["attempts"][0]["runs"][0]["dir"]
     page = (out / folder / "index.html").read_text()
     assert "Recorded evidence, published as committed." in page and "side.json" in page
+
+
+def _rendered(out: Path) -> dict:
+    """The data the page actually loads: assets/data.js, not the JSON copy."""
+    text = (out / "assets" / "data.js").read_text()
+    return json.loads(text[text.index("{"):text.rindex("}") + 1])
+
+
+def test_rendered_numbers_follow_the_data_files(tmp_path, monkeypatch):
+    """Change loaded results values in memory (no committed file is touched) and the built page data changes with them.
+
+    The control comparison behind the metrics toggle comes from verifier_comparison.json; top-1 agreement from
+    metrics.json."""
+    build = _build_module()
+    metrics_path = ROOT / "benchmarks/results/metrics.json"
+    verifier_path = ROOT / "benchmarks/results/verifier_comparison.json"
+    before_bytes = metrics_path.read_bytes(), verifier_path.read_bytes()
+    plain = tmp_path / "plain"
+    build.build(plain)
+    real_load = build.load
+
+    def modified(path):
+        value = real_load(path)
+        if Path(path) == verifier_path:
+            for unit in ("attempt_level", "distinct_level"):
+                value[unit]["regression_replay"]["false_verifications_on_controls"]["count"] += 40
+        if Path(path) == metrics_path:
+            value["top1_agreement"] = {"modified": "in a test"}
+        return value
+
+    monkeypatch.setattr(build, "load", modified)
+    changed = tmp_path / "changed"
+    build.build(changed)
+    a, b = _rendered(plain), _rendered(changed)
+    for unit in ("attempt_level", "distinct_level"):
+        old = a["results"]["v1"]["verifier"][unit]["regression_replay"]["false_verifications_on_controls"]["count"]
+        new = b["results"]["v1"]["verifier"][unit]["regression_replay"]["false_verifications_on_controls"]["count"]
+        assert new == old + 40, unit
+    assert b["results"]["v1"]["top1_agreement"] == {"modified": "in a test"} != a["results"]["v1"]["top1_agreement"]
+    assert build.check(changed) == []
+    assert (metrics_path.read_bytes(), verifier_path.read_bytes()) == before_bytes
+
+
+def test_focus_report_comes_from_the_recorded_runs(site):
+    """The original check and its control on the first screen are rebuilt from the containers' run.json files."""
+    _, _, data = site
+    focus = data["v2"]["click"]["focus"]
+    assert focus["number"] == 3085
+    assert [i["label"] for i in focus["invocations"]] == ["Original check", "Control"]
+    base = ROOT / "evidence/v2/click-3030/after_merge"
+    runs = [json.loads(p.read_text()) for p in sorted((base / "executions").glob("*/run-*/run.json"))]
+    for inv in focus["invocations"]:
+        for res in inv["results"]:
+            obs = [o for r in runs if r["version"] == res["version"] for o in r["observations"]
+                   if o["experiment_id"] == inv["experiment_id"]]
+            assert res["runs"] == len(obs) > 0, (inv["label"], res["version"])
+            assert res["exit_codes"] == sorted({o.get("exit_code") for o in obs}, key=str)
+    original, control = focus["invocations"]
+    assert original["same_on_every_version"] and not control["same_on_every_version"]
+    assert control["before"]["exit_codes"] == [0] and control["after"]["exit_codes"] == [2]
+
+
+def test_test_replays_come_from_the_recorded_runs(site):
+    """Each test replay shows the recorded verdict, the ranking that chose the test and the run's role."""
+    _, _, data = site
+    items = {x["key"]: x for x in data["replays"]["items"]}
+    assert list(items) == ["kestra-231", "kestra-208", "humanize-479"]
+    for x in items.values():
+        for run in x["runs"]:
+            rep = json.loads((ROOT / "evidence" / run["run_id"] / "report.json").read_text())
+            assert run["verdict"] == rep["final_verdict"], run["run_id"]
+    sie = items["kestra-208"]["runs"][0]["attempts"][-1]
+    plan = json.loads((ROOT / "evidence" / items["kestra-208"]["runs"][0]["run_id"] / "plan.json").read_text())
+    assert sie["selection"]["strategy"] == "sie" and sie["selection"]["candidates"] == plan["candidate_count"]
+    assert sie["rows"] == 7000 and sie["checked"]
+    assert [r["role"] for r in items["kestra-208"]["runs"]] == ["blind", "guided"]
+    assert [r["role"] for r in items["humanize-479"]["runs"]] == ["holdout", "post_freeze"]
+    assert items["humanize-479"]["runs"][0]["attempts"][0]["selection"]["strategy"] == "bm25"
+
+
+def test_optional_inputs_are_left_out_when_not_committed(site):
+    """sie_story.json and recheck.json are shown only when committed; the build passes either way."""
+    build, out, data = site
+    for key, path in (("sie_story", build.SIE_STORY), ("recheck", build.RECHECK)):
+        if not (ROOT / path).exists():
+            assert data[key] is None, key
+        assert (out / path).exists() == (data[key] is not None), key
+        if data[key] is not None:
+            assert data[key]["path"] == path
