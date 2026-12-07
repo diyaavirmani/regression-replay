@@ -16,7 +16,7 @@ Kestra issue [#216](https://github.com/kestra-io/plugin-mongodb/issues/216), fix
 | Null beside `{"$oid": "64b7f0a1c2d3e4f5a6b7c8d9", "x": null}` | **UNVERIFIED** (was VERIFIED before the fix) | **VERIFIED** |
 <!-- recheck-matrix:end -->
 
-This is a re-analysis of two recorded replays, not four new executions. Our own verifier used to get the bottom-left cell wrong. The fix ([rules v2](docs/verification.md#rules-v2)) also made it stricter, so four recorded verdicts whose approved claims named no specific condition are now UNVERIFIED ([Results](#results)). [Inspect the matrix](https://diyaavirmani.github.io/regression-replay/#replays) · [Review issue #3085](https://diyaavirmani.github.io/regression-replay/#audit/click/3085) · re-check every recorded replay yourself, offline, with no keys, Docker or clones:
+This is a re-analysis of two recorded replays, not four new executions. Our own verifier used to get the bottom-left cell wrong. The fix ([rules v2](docs/verification.md#rules-v2)) also made it stricter, so four recorded verdicts whose approved claims named no specific condition are now UNVERIFIED ([Results](#results)). [Inspect the matrix](https://diyaavirmani.github.io/regression-replay/#replays/kestra-231/matrix) · [Review issue #3085](https://diyaavirmani.github.io/regression-replay/#audit/click/3085) · re-check every recorded replay yourself, offline, with no keys, Docker or clones:
 
 ```bash
 pip install -e ".[dev]"
