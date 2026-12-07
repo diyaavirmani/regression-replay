@@ -1,6 +1,7 @@
 """Every number in the README comes from the committed results files."""
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -11,9 +12,15 @@ README = (ROOT / "README.md").read_text()
 RESULTS = ROOT / "benchmarks" / "results"
 
 
+def plain(line: str) -> str:
+    return re.sub(r"<[^>]+>", "", line)
+
+
 def test_organizer_format():
     lines = README.splitlines()
-    assert [line.split(":", 1)[0] for line in lines[:4]] == ["Workflow", "Input", "Action", "Proof"]
+    assert [plain(line).split(":", 1)[0] for line in lines[:4]] == ["Workflow", "Input", "Action", "Proof"]
+    for label, line in zip(["Workflow", "Input", "Action", "Proof"], lines[:4], strict=True):
+        assert line.startswith(f"<strong><ins>{label}</ins></strong>: ")
     assert README.count("Superlinked has permission to republish this project as an example.") == 1
 
 
@@ -32,15 +39,29 @@ def test_results_files_match_exported_evidence():
 
 
 def test_proof_line_matches_metrics():
+    """The proof line holds as recorded and as re-checked under the current rules."""
     m = json.loads((RESULTS / "metrics.json").read_text())
-    proof = README.splitlines()[3]
-    vc = m["verifier_comparison"]["attempt_level"]
-    fixes = len(m["distinct_fixes_verified"])
-    assert fixes == len(m["distinct_fixes_executed"]) and f"verified all {fixes} real fixes tried" in proof
-    assert f"on {m['control_attempts']} control attempts covering {m['distinct_control_tests']} distinct tests" in proof
-    assert f"it gave {m['false_verification_on_controls']['count']} false verifications" in proof
-    assert vc["regression_replay"]["false_verifications_on_controls"]["count"] == m["false_verification_on_controls"]["count"]
-    assert f"a plain red-to-green check gave {vc['red_to_green']['false_verifications_on_controls']['count']}" in proof
+    r = json.loads((RESULTS / "recheck.json").read_text())
+    proof = plain(README.splitlines()[3])
+    ctl = r["controls"]
+    assert ctl["attempt_level"]["of"] == m["control_attempts"] and ctl["distinct_level"]["of"] == m["distinct_control_tests"]
+    assert f"On {m['control_attempts']} control attempts covering {m['distinct_control_tests']} distinct tests" in proof
+    assert ctl["attempt_level"]["regression_replay_recorded"] == ctl["attempt_level"]["regression_replay_recomputed"] == 0
+    assert "Regression Replay gave 0 false verifications" in proof
+    assert f"a plain red-to-green check gave {ctl['attempt_level']['red_to_green']}" in proof
+    assert f"re-checks all {r['counts']['attempts']} recorded replays" in proof
+
+
+def test_recheck_blocks_and_prose_match_the_recheck_artifact():
+    spec_ = importlib.util.spec_from_file_location("recheck_cmd", ROOT / "benchmarks" / "recheck.py")
+    recheck = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(recheck)
+    r = json.loads((RESULTS / "recheck.json").read_text())
+    assert recheck.readme_matrix(r) in README and recheck.readme_results(r) in README
+    fx = r["distinct_fixes"]
+    words = {2: "2", 4: "4"}
+    assert f"{words[len(fx['verified_recomputed'])]} of the {words[fx['of']]} real fixes stay verified" in README
+    assert len(r["changed"]) == 4 and "four recorded verdicts" in README
 
 
 def test_every_exported_verdict_is_recomputed_from_its_side_results():

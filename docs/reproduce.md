@@ -109,6 +109,16 @@ rr demo-blocked --runs-dir runs/demo
 The [recorded demo](../evidence/blocked-push-20261204T104424Z-1e1696/blocked.json) denied all four requests and
 launched zero workers, even with approval for the attempted push. [View the safety report](img/report-blocked.png)
 
+## Re-check every recorded replay offline
+
+```bash
+python benchmarks/recheck.py
+```
+
+No keys, Docker or upstream clones. It verifies every committed XML, test source, claim fingerprint and approval,
+reproduces each recorded verdict, recomputes it under the current rules, prints the Kestra #231 four-cell diagnostic and
+the control comparison, and exits 1 on any mismatch. [What it recomputes](verification.md#re-check-the-recorded-evidence).
+
 ## Recompute the evaluation
 
 To reproduce both search strategies of the issue investigations, keep full clones with tags under `../workspaces/`.

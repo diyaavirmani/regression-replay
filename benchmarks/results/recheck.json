@@ -736,6 +736,10 @@
         }
       ],
       "kind": "retrospective re-analysis of two recorded attempts; not four new executions",
+      "order": [
+        "inside",
+        "beside"
+      ],
       "recordings": {
         "beside": {
           "assertion": {
@@ -879,6 +883,25 @@
       "kind": "synthetic fixture (no real execution)",
       "title": "Synthetic duration parser (unrelated names and inputs, built by benchmarks/challenge/synthetic.py)"
     }
+  },
+  "distinct_fixes": {
+    "cases": [
+      "humanize-354",
+      "humanize-479",
+      "kestra-208",
+      "kestra-231"
+    ],
+    "of": 4,
+    "verified_recomputed": [
+      "humanize-479",
+      "kestra-231"
+    ],
+    "verified_recorded": [
+      "humanize-354",
+      "humanize-479",
+      "kestra-208",
+      "kestra-231"
+    ]
   },
   "rechecked": [
     "each attempt's JUnit XML re-parsed after checking its recorded SHA-256 (saved parsed outcomes are only compared)",

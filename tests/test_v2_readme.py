@@ -24,7 +24,7 @@ def test_section_is_near_the_top_and_names_the_reranker():
 
 
 def test_fixed_content_is_preserved():
-    first = README.splitlines()[:4]
+    first = [re.sub(r"<[^>]+>", "", line) for line in README.splitlines()[:4]]
     assert [line.split(":", 1)[0] for line in first] == ["Workflow", "Input", "Action", "Proof"]
     assert "Superlinked SIE reranker" in first[2] and "0 false verifications" in first[3]
     assert "Released under the [MIT License](LICENSE)." in README
