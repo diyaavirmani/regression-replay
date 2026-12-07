@@ -8,6 +8,21 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
   const cmp = data.sie_comparison.cases[click.slug];
   const repo = data.build.repo_url;
   const cnt = click.coverage.counts;
+  // The report whose control changed at the merge, with both recorded invocations (built by site/build.py).
+  const focus = click.focus;
+  const focusNo = focus ? focus.number : null;
+  const invOf = (role) => (focus ? focus.invocations.find((i) => i.role === role) : null);
+  const control = invOf("control"),
+    original = invOf("scenario");
+  const sieStory = data.sie_story;
+  const rc = data.recheck; // benchmarks/results/recheck.json when committed: recorded verdicts re-decided with rules v2
+  const replaysData = data.replays;
+  // The stable route of the quiet first-screen link, and the empty mount the Kestra #231 matrix will render into.
+  const MATRIX_ROUTE = "replays/kestra-231/matrix";
+  const NUM_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const words = (n) => (Number.isInteger(n) && n >= 0 && n < NUM_WORDS.length ? NUM_WORDS[n] : String(n));
+  const timesWord = (n) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
+  const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
   const recordedDate = new Date(click.created_at).toLocaleDateString("en-US", {
     day: "numeric",
     month: "short",
@@ -37,7 +52,15 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
       kind,
       trials,
       draft: click.regenerated.drafts[record.number].text.split(/\n\n<details>/)[0],
-      info: story[record.number] || {
+      info: (story[record.number] &&
+        (record.number === focusNo && control
+          ? {
+              ...story[record.number],
+              action: sieStory?.outcome?.action || focus.action || story[record.number].action,
+              experiment: control.experiment_id,
+              condition: cap(control.input),
+            }
+          : story[record.number])) || {
         title: record.title,
         action: record.action,
         reason: record.reasons.join(" "),
@@ -100,10 +123,6 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
       limits:
         "A separate check caught this change. The original replay left the option out entirely, so it never reproduced the reported bug.",
       next: "Should the name option still work without a value? Confirm that with the maintainer before deciding whether to reopen the issue.",
-      before: "Command accepted",
-      after: "Value required",
-      experiment: "i3085_s1_given",
-      condition: "Passing the name option without a value",
     },
     3050: {
       title: "An omitted option returned the word “False”",
@@ -161,7 +180,7 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
       reason:
         "The reported setup used two options for the same destination. The agent could only test a related example from a comment.",
       limits:
-        "That example returned the same number across all ten versions. It cannot establish what happened to the original report.",
+        `That example returned the same number across all ${words(cnt.versions)} versions. It cannot establish what happened to the original report.`,
       next: "Write a test with both options pointing to the same destination.",
       before: "Returned 1",
       after: "Returned 1",
@@ -297,17 +316,18 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
       ["lab", "cyan", "Reports tested", "tested"],
       ["check", "mint", "Fixed in tests", "fixed"],
     ];
-    const r = byId(3085);
+    const focusCard = focus
+      ? `<section class="card focus"><div class="spread"><h2>Needs your review</h2><span class="flag">${icon("flag", 15)} Issue #${focusNo}</span></div><p>The original check left <code>${esc(original.option)}</code> out: ${esc(original.summary)}. The control passed <code>${esc(control.option)}</code> with no value: ${esc(control.summary)}. Was that change intended?</p>
+ ${pair(control.before.short, control.after.short, "Control before the merge", "Control after the merge")}
+ <button class="inline" data-issue="${focusNo}">Compare the two checks</button></section>`
+      : "";
     return (
-      heading(
-        "Fix overview",
-        `We replayed ${cnt.with_valid_evidence} of ${cnt.selected} closed bug reports. In ${cnt.closure_supported} cases, the bug disappeared after the fix.`,
-        prLink(),
-      ) +
+      `<div class="headline hero"><div><p class="status">${icon("lock", 15)}<span>Recorded runs · read-only</span></p><h1>Fix overview</h1>
+ <p class="job">The test passed. Would it have caught the bug the user actually reported?</p>
+ <p>We replayed ${cnt.with_valid_evidence} of ${cnt.selected} closed bug reports. In ${cnt.closure_supported} cases, the bug disappeared after the fix.</p>
+ <div class="heroActions">${focus ? `<button class="btn primary" id="reviewFocus" data-issue="${focusNo}">Review issue #${focusNo}</button>` : ""}<a class="quiet" href="#${MATRIX_ROUTE}">See why a passing test can mislead${icon("more", 15)}</a></div></div>${prLink()}</div>` +
       `<div class="stats">${kpis.map(([i, t, l, k]) => `<a href="#reports/${k}" class="stat card"><div class="tile ${t}">${icon(i, 24)}</div><div><strong>${subset(k).length}</strong><span>${l}</span></div></a>`).join("")}</div>
- <div class="insights">${donut()}<section class="card focus"><div class="spread"><h2>Needs your review</h2><span class="flag">${icon("flag", 15)} Issue #${r.number}</span></div><p>Using the name option without a value used to work. Now it fails. Was that intended?</p>
- ${pair(r.info.before, r.info.after)}
- <button class="btn primary" data-issue="3085">Review issue #3085</button></section></div>
+ <div class="insights">${donut()}${focusCard}</div>
  <section class="card listcard"><div class="spread tableTitle"><h2>Bug reports</h2><a href="#reports" class="link">View all ${reviewed.length} reviewed</a></div>${table(reviewed.slice(0, 4))}</section>
  <div class="footnote">${icon("lock", 15)}<span>${cnt.recorded_closed} reviewed reports were closed when recorded. Reviewing them here won’t change GitHub.</span></div>`
     );
@@ -369,38 +389,230 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
     const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" })),
       a = document.createElement("a");
     a.href = url;
-    a.download = "click-3030-" + filter + ".csv";
+    a.download = click.slug + "-" + filter + ".csv";
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
+  // ------------------------------------------------------------------------------------------- test replays
+  // Every value comes from data.replays (site/build.py reads each run's report, plan, rankings and pool).
+  const ROLE_LABEL = {
+    blind: "Blind run",
+    guided: "Operator-guided run",
+    holdout: "Original frozen holdout",
+    post_freeze: "Reproduction after the freeze",
+  };
+  const STRATEGY_LABEL = {
+    sie: "Superlinked SIE",
+    bm25: "BM25",
+    changed_first: "Diff order",
+    reviewer: "The operator",
+  };
+  const VERDICT_PILL = { VERIFIED: ["Verified", "check", "mint"], UNVERIFIED: ["Unverified", "help", "amber"] };
+  const verdictPill = (v) => {
+    const [t, i, c] = VERDICT_PILL[v] || [cap(String(v).toLowerCase().replaceAll("_", " ")), "dash", "slate"];
+    return `<span class="pill ${c}" data-verdict="${esc(v)}">${icon(i, 15)}${esc(t)}</span>`;
+  };
+  const OBSERVED_LINE = {
+    "matches claim": "The failure matched the reported problem.",
+    "different condition": "The test failed for another reason.",
+    "no failure": "The test passed before the fix too, so it could not catch the bug.",
+  };
+  const runsText = (list) =>
+    list.length && list.every((s) => s === list[0]) ? `${cap(list[0])} ${timesWord(list.length)}` : list.join(", ");
+  const lastAttempt = (run) => run.attempts[run.attempts.length - 1];
+  const fmtRows = (n) => (n === null || n === undefined ? "" : Number(n).toLocaleString("en-US"));
+  const replayBy = (key) => replaysData.items.find((x) => x.key === key);
+  const dayOf = (iso) =>
+    new Date(iso).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const chosenBy = (a) => {
+    const s = a.selection || {};
+    if (a.guided || s.strategy === "reviewer") return "Chosen by the operator, not by a ranking";
+    if (!s.rank) return `Chosen by ${esc(a.selected_by)}`;
+    return `${esc(STRATEGY_LABEL[s.strategy] || s.strategy)} ranked it ${s.rank} of ${s.candidates}${s.excluded ? " remaining" : ""} candidate tests`;
+  };
+  // Short, plain summaries of each replay. Facts inside them are read from the recorded runs.
+  const BLURB = {
+    "kestra-231": () =>
+      "The report described a null inside a JSON wrapper. The test SIE chose put a null beside the wrapper instead.",
+    "kestra-208": (x) => {
+      const a = lastAttempt(x.runs[0]);
+      return `SIE chose a test with a ${fmtRows(a.rows)}-row fixture that checks the outputs size warning.`;
+    },
+    "humanize-479": () =>
+      "BM25 chose the test for the frozen holdout. It reproduced the reported crash for a far-future date.",
+  };
+  // A recorded verdict that rules v2 re-decides differently gets a visible note; the verdicts come from recheck.json.
+  function recomputed(entry, short = false) {
+    if (!rc || !entry || !entry.changed) return "";
+    const v = rc.rules?.current || "2";
+    return `<p class="recomputed" data-recomputed="${esc(entry.recomputed_verdict)}">${icon("warn", 16)}<span><b>Recomputed under rules v${esc(v)}: ${esc(entry.recomputed_verdict)}</b>${short ? "" : `${entry.reasons?.[0] ? `. ${esc(cap(entry.reasons[0]))}` : ""}${entry.missing_evidence?.[0] ? `. Missing: ${esc(entry.missing_evidence[0])}` : ""}.`}</span></p>`;
+  }
+  let matrixClaim = null;
+  function matrixBody(claim) {
+    const M = rc.matrix,
+      c = M.claims[claim],
+      sup = M.supports[claim] || [];
+    const vOld = rc.rules?.recorded_under || "1",
+      vNew = rc.rules?.current || "2";
+    const cells = M.order.map((side) => [side, M.recordings[side], M.cells.find((x) => x.claim === claim && x.recording === side)]);
+    const support = sup.length
+      ? `${sup.length === 1 ? "Exactly one recorded test supports" : `${sup.length} recorded tests support`} this claim: <b>${sup.map((k) => esc(M.recordings[k].label)).join(", ")}</b>.`
+      : "No recorded test supports this claim.";
+    return `<div class="claimBox"><span class="invLabel">Claim: ${esc(c.label)}</span><code>${esc(c.example)}</code><span class="small">${esc((c.conditions || []).map((k) => k.describe).join("; "))}</span></div>
+ <p class="support" data-supports="${esc(sup.join(","))}">${support}</p>
+ <div class="mGrid">${cells
+   .map(
+     ([side, r, cell]) => `<article class="mCell ${cell.verdict === "VERIFIED" ? "yes" : "no"}" data-recording="${esc(side)}"><div class="spread"><span class="invLabel">${esc(r.label)}</span>${verdictPill(cell.verdict)}</div>
+ <code class="mTest">${esc(r.test)}</code>
+ <p class="rules${cell.before_fix !== cell.verdict ? " flipped" : ""}">Rules v${esc(vOld)}: <b>${esc(cell.before_fix)}</b> · Rules v${esc(vNew)}: <b>${esc(cell.verdict)}</b></p>
+ <dl class="facts"><dt>Failing assertion</dt><dd><code>${esc(r.statement)}</code></dd><dt>Recorded value</dt><dd>${Object.entries(r.bindings)
+   .map(([k, v]) => `<code>${esc(k)} = ${esc(v)}</code>`)
+   .join(" ")}</dd><dt>Exercised input</dt><dd>${r.inputs.map((t) => `<code>${esc(t)}</code>`).join("<br>")}</dd><dt>Runs</dt><dd>Before the fix: ${esc(runsText(r.baseline))}. After: ${esc(runsText(r.candidate))}.</dd></dl>
+ <p class="reason">${esc(cap(cell.reasons[0] || ""))}</p>
+ <div class="links">${out(r.source_url, `Source line ${esc(r.location)}`, "link")}<a class="link" href="${esc(r.evidence_path)}">Recorded attempt</a></div></article>`,
+   )
+   .join("")}</div>`;
+  }
+  function matrix() {
+    const M = rc.matrix;
+    matrixClaim = M.order.includes(matrixClaim) ? matrixClaim : M.order[0];
+    return `<h3 id="matrix-title">${M.order.map((k) => esc(M.claims[k].label)).join(" / ")}</h3>
+ <p class="kindLabel">${icon("warn", 16)}<span>${esc(cap(M.kind))}.</span></p>
+ <p class="small">Pick a claim. Both recorded tests are judged against it with the current rules; the verdicts are copied from <code>${esc(rc.path)}</code>.</p>
+ <div class="seg claimSeg" role="radiogroup" aria-label="Claim to check">${M.order
+   .map(
+     (k) =>
+       `<button type="button" role="radio" data-claim="${esc(k)}" aria-checked="${k === matrixClaim}" tabindex="${k === matrixClaim ? 0 : -1}">${esc(M.claims[k].label)}</button>`,
+   )
+   .join("")}</div>
+ <div id="matrixBody" aria-live="polite">${matrixBody(matrixClaim)}</div>
+ ${rc.command ? `<p class="small">Check it yourself offline: <code>${esc(rc.command)}</code> · <a class="link" href="${esc(rc.path)}">recheck.json</a></p>` : ""}`;
+  }
+  function pickClaim(k, focusIt) {
+    if (!rc?.matrix?.claims[k]) return;
+    matrixClaim = k;
+    root.querySelectorAll("[data-claim]").forEach((b) => {
+      const on = b.dataset.claim === k;
+      b.setAttribute("aria-checked", String(on));
+      b.tabIndex = on ? 0 : -1;
+      if (on && focusIt) b.focus();
+    });
+    $("#matrixBody").innerHTML = matrixBody(k);
+  }
+  function replayCard(x) {
+    const run = x.runs[0],
+      a = lastAttempt(run);
+    return `<article class="card replay" id="card-${esc(x.key)}"><div class="spread"><h2>${esc(x.label)}</h2>${verdictPill(x.verdict)}</div><p>${esc((BLURB[x.key] || (() => x.claim.issue_title))(x))}</p>
+ ${pair(runsText(a.baseline), runsText(a.candidate))}
+ <div class="verdict">${esc(OBSERVED_LINE[a.observed?.status] || a.observed?.detail || "")}</div>
+ ${recomputed(a.recheck, true)}<p class="meta">${chosenBy(a)}.${x.runs.length > 1 ? ` Also: ${x.runs.slice(1).map((r) => esc(ROLE_LABEL[r.role] || r.role).toLowerCase()).join(", ")}.` : ""}</p>
+ <a class="btn pale" href="#replays/${esc(x.key)}">Open ${esc(x.label)}</a></article>`;
+  }
   function replays() {
+    const R = replaysData;
     return (
       heading("Test replays", "Would the test have caught the bug someone actually reported?") +
-      `<section class="card prose intro"><h2>Both tests went from failing to passing. Only one proved its claim.</h2><p>Regression Replay checks why the original test failed. Open either recording to inspect the test and the results of both attempts.</p></section>
- <div class="twocol">${["kestra", "humanize"]
-   .map((key) => {
-     const isK = key === "kestra",
-       record = data.v1[key],
-       r = record.attempts[0],
-       pass = record.verdict === "VERIFIED";
-     const runLabel = (side) => {
-       const statuses = r.runs.filter((q) => q.side === side).map((q) => q.status);
-       if (statuses.length === 2 && statuses[0] === statuses[1])
-         return statuses[0][0].toUpperCase() + statuses[0].slice(1) + " twice";
-       return statuses.join(", ");
-     };
-     return `<article class="card replay"><div class="spread"><h2>${isK ? "Kestra MongoDB #231" : "Humanize #479"}</h2><span class="pill ${pass ? "mint" : "amber"}">${icon(pass ? "check" : "help", 15)}${pass ? "Verified" : "Unverified"}</span></div><p>${isK ? "The chosen test checked a null next to a JSON wrapper. The report described a null inside it." : "The test reproduced the reported crash for a date far in the future. The same input worked after the fix."}</p>
- ${pair(runLabel("baseline"), runLabel("candidate"))}
- <div class="verdict">${isK ? "The test failed for another reason." : "The failure matched the reported error."}</div>
- <details><summary>Test and recorded runs</summary><div class="inner"><p>${isK ? "Superlinked SIE picked this test." : "BM25 picked this test for the holdout run."}</p><code>${esc(r.test)}</code>${r.runs.map((q) => `<div class="logrow"><span>${q.side === "baseline" ? "Before" : "After"} · Run ${q.repeat}</span><b>${esc(q.status)}</b><span>${q.duration_s.toFixed(1)} s</span></div>`).join("")}</div></details>
- ${out(record.links.report, "Open original report", "link")}</article>`;
-   })
-   .join(
-     "",
-   )}</div><p class="note">These check individual tests. Click #3030 checks several reports against one fix, so it has separate totals on the <a class="link" href="#overview">overview</a>.</p>`
+      `<section class="card prose intro"><h2>${R.red_to_green} of ${R.count} tests failed before the fix and passed after it. ${R.verified} ${R.verified === 1 ? "was" : "were"} recorded as proving the reported claim${R.verified_recomputed !== null && R.verified_recomputed !== undefined && R.verified_recomputed !== R.verified ? `; under rules v${esc(rc?.rules?.current || "2")}, ${R.verified_recomputed} still ${R.verified_recomputed === 1 ? "does" : "do"}` : ""}.</h2><p>Regression Replay checks why the test failed, not only that it went from failing to passing. Open a replay to see the test, the recorded runs and what the result does and does not show.</p></section>
+ <div class="replays">${R.items.map(replayCard).join("")}</div><p class="note">These check individual tests. Click #${click.pr.number} checks several reports against one fix, so it has separate totals on the <a class="link" href="#overview">overview</a>.</p>`
     );
+  }
+  function attemptBlock(run, a, opts = {}) {
+    const s = a.selection || {};
+    const facts = [
+      ["Test", `<code>${esc(a.test)}</code>`],
+      [
+        "Chosen by",
+        `${chosenBy(a)}${s.model && s.strategy === "sie" ? ` (${esc(s.model)}, raw score ${esc(s.score)}, not a probability)` : ""}`,
+      ],
+      a.rows ? ["Fixture", `${fmtRows(a.rows)} rows`] : null,
+      a.checked.length
+        ? ["Warning checked", a.checked.map((t) => `<code>${esc(t)}</code>`).join(" and ")]
+        : null,
+      a.approval
+        ? [
+            "Approved",
+            `${esc(dayOf(a.approval.at))} by ${esc(a.approval.by)}${a.approval.note ? `: ${esc(a.approval.note)}` : ""}`,
+          ]
+        : null,
+    ].filter(Boolean);
+    return `<div class="attempt" id="${esc(opts.id || `attempt-${run.run_id}-${a.number}`)}"><div class="spread"><h3>${esc(opts.title || `Attempt ${a.number}`)}</h3>${verdictPill(a.verdict)}</div>
+ <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+ ${pair(runsText(a.baseline), runsText(a.candidate))}
+ <p class="verdict">${esc(OBSERVED_LINE[a.observed?.status] || "")}</p>${recomputed(a.recheck)}
+ ${a.failure ? `<details><summary>Recorded failure before the fix</summary><div class="inner"><p><code>${esc(a.failure.type || "")}</code>${a.failure.location ? ` at <code>${esc(a.failure.location)}</code>` : ""}</p>${a.failure.message ? `<pre class="msg">${esc(a.failure.message)}</pre>` : ""}</div></details>` : ""}</div>`;
+  }
+  const scopeLists = (a, plugin) =>
+    `<div class="twocol scope"><div><h3>What this shows${plugin ? " about the plugin" : ""}</h3>${a.proves.length ? `<ul>${a.proves.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : "<p>Nothing about the reported claim.</p>"}</div><div><h3>What it does not show</h3><ul>${a.does_not_prove.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div>`;
+  function reportCard(x) {
+    const c = x.claim;
+    return `<section class="card prose"><span class="eyebrow">The report</span><h2>${esc(c.issue_title)}</h2><p>${esc(c.reported_symptom)}</p>
+ <dl class="facts"><dt>Input</dt><dd><code>${esc(c.triggering_input)}</code></dd><dt>Expected</dt><dd>${esc(c.expected_behavior)}</dd></dl>${out(c.source_url, icon("github", 16) + "Read the original report", "link miniLink")}</section>`;
+  }
+  function whyMisled(x) {
+    const a = lastAttempt(x.runs[0]);
+    const sibling = (x.claim.out_of_scope || []).find((t) => /sibling/i.test(t));
+    const beside = sibling && (/\((\{.*\})\)/.exec(sibling) || [])[1];
+    return `<section class="card prose why" id="replay-why-231" aria-labelledby="why-231-title"><span class="eyebrow">Null inside or null beside</span><h2 id="why-231-title" tabindex="-1">Why a passing test can mislead</h2>
+ <p>The test failed before the fix and passed after it, which looks like proof. But it checked a different input from the one in the report.</p>
+ <div class="pair compare"><div><span>The report: a null inside the wrapper</span><code>${esc(x.claim.triggering_input)}</code></div><div><span>The chosen test: a null beside the wrapper</span>${beside ? `<code>${esc(beside)}</code>` : ""}<small>in <code>${esc(a.test)}</code></small></div></div>
+ ${sibling ? `<p class="small">The claim lists this case as out of scope: ${esc(sibling)}.</p>` : ""}
+ <section id="matrix-231" class="matrixMount" data-matrix="null-inside-beside" ${rc?.matrix ? 'aria-labelledby="matrix-title"' : "hidden"}>${rc?.matrix ? matrix() : ""}</section></section>`;
+  }
+  function separateRun(x, run) {
+    const a = lastAttempt(run),
+      first = run.attempts[0];
+    if (run.role === "guided") {
+      return `<section class="card prose separate" id="run-${esc(run.run_id)}"><span class="eyebrow">Separate run · ${esc(ROLE_LABEL[run.role])}</span><h2>A separately approved retry, not the SIE run</h2>
+ <p>In this run the operator chose the ${first.rows ? `ordinary ${fmtRows(first.rows)}-row` : "first"} test. It ${runsText(first.baseline).toLowerCase()} before the fix and ${runsText(first.candidate).toLowerCase()} after it, so it could not catch the bug. A second approval allowed the retry below.</p>
+ ${run.notes.length ? `<p class="small">Recorded note: ${esc(run.notes.join("; "))}.</p>` : ""}
+ ${run.attempts.map((t) => attemptBlock(run, t, { title: `Attempt ${t.number}${t.number > 1 ? ", the approved retry" : ", chosen by the operator"}` })).join("")}
+ <div class="links">${out(run.links.report, "Open this run's report", "link")}</div></section>`;
+    }
+    const same = a.test === lastAttempt(x.runs[0]).test;
+    return `<section class="card prose separate" id="run-${esc(run.run_id)}"><span class="eyebrow">Separate run · ${esc(ROLE_LABEL[run.role] || run.role)}</span><h2>${run.role === "post_freeze" ? "A reproduction after the freeze, not a second holdout" : esc(ROLE_LABEL[run.role] || run.role)}</h2>
+ <p>${run.role === "post_freeze" ? `After the holdout result was final, ${esc(STRATEGY_LABEL[a.selection.strategy] || a.selection.strategy)} ranked the same claim and chose ${same ? "the same test" : "a different test"}. It is kept out of the headline numbers.` : ""}${run.purpose ? ` Recorded purpose: ${esc(run.purpose)}.` : ""}</p>
+ ${attemptBlock(run, a, { title: "The reproduction" })}
+ <div class="links">${out(run.links.report, "Open this run's report", "link")}</div></section>`;
+  }
+  function replayDetail(x) {
+    const main = x.runs[0],
+      a = lastAttempt(main);
+    const label =
+      main.role === "holdout"
+        ? `Original frozen holdout choice: ${STRATEGY_LABEL[a.selection.strategy] || a.selection.strategy}`
+        : main.role === "blind" && a.selection.strategy === "sie"
+          ? "Recorded SIE choice"
+          : ROLE_LABEL[main.role];
+    const others = x.others.length
+      ? `<section class="card prose"><h2>Other recorded runs of the same claim</h2><ul class="runlist">${x.others
+          .map(
+            (o) =>
+              `<li>${verdictPill(o.verdict)}<span><b>${esc(ROLE_LABEL[o.role] || o.role)}${o.strategy ? `, ${esc(STRATEGY_LABEL[o.strategy] || o.strategy)}` : ""}</b><code>${esc(o.test || "")}</code>${o.purpose ? `<small>${esc(o.purpose)}</small>` : ""}${(o.recheck || []).map((e) => recomputed(e, true)).join("")}</span>${out(o.links.report, "Report", "link")}</li>`,
+          )
+          .join("")}</ul></section>`
+      : "";
+    return (
+      `<a class="back link" href="#replays">${icon("more", 15)}All test replays</a>` +
+      heading(esc(x.label), esc(x.claim.affected_component || x.claim.issue_title)) +
+      `<p class="status detailStatus">${verdictPill(x.verdict)}<span>${icon("lock", 15)}Recorded ${esc(dayOf(main.created_at))} · read-only</span></p>
+ ${reportCard(x)}
+ <section class="card prose" id="run-${esc(main.run_id)}"><span class="eyebrow">${esc(label)}</span><h2>The test that ran</h2>${main.role === "holdout" && main.purpose ? `<p class="small">${esc(main.purpose)}.</p>` : ""}
+ ${attemptBlock(main, a, { id: "main-attempt", title: "Selected test" })}${scopeLists(a, /\/plugin-/.test(x.repository))}
+ <div class="links">${x.full_view ? `<a class="link" href="${esc(x.full_view)}">Full evidence</a>` : ""}${out(main.links.report, "Open the recorded report", "link")}</div></section>
+ ${x.key === "kestra-231" ? whyMisled(x) : ""}${x.runs
+   .slice(1)
+   .map((r) => separateRun(x, r))
+   .join("")}${others}`
+    );
+  }
+  const modelOf = (capability) => (data.models.find((m) => m.capability === capability)?.model || "").split("/").pop();
+  // The fail-then-pass check's mistakes on controls, and whether they were all the same test (from the verifier comparison).
+  function sameTest(count) {
+    const v = data.results.v1.verifier;
+    if (count < 2 || v.disagreements.length !== count || v.disagreement_tests.length !== 1) return "";
+    return (count === 2 ? "Both" : `All ${count}`) + " of its mistakes involved the same test.";
   }
   function bars(rows, max) {
     return `<div class="bars">${rows.map(([title, n, color]) => `<div class="barrow"><span>${title}</span><div class="rail"><div class="${color}" style="width:${(100 * n) / max}%"></div></div><b>${n}</b></div>`).join("")}</div>`;
@@ -409,18 +621,18 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
     const ev = data.results.v1;
     return (
       heading("Benchmarks", "See what the agent found, what the tests proved and where the evidence stops.") +
-      `<div class="twocol"><section class="card prose"><span class="eyebrow">Click #3030 · Finding reports</span><h2>Which reports did search find?</h2>${bars(
+      `<div class="twocol"><section class="card prose"><span class="eyebrow">Click #${click.pr.number} · Finding reports</span><h2>Which reports did search find?</h2>${bars(
         [
           ["Superlinked SIE", cmp.with_sie.related.length, "bluebar"],
           ["Keyword search", cmp.without_sie.related.length, "graybar"],
         ],
         cmp.with_sie.related.length,
       )}
- <p>Both methods found ${cmp.related_in_both} of the same reports. SIE alone found ${cmp.related_only_with_sie.length} more, including <button class="inline" data-issue="3085">#3085</button>. Keyword search alone found ${cmp.related_only_without_sie.length}.</p><details><summary>What did SIE do?</summary><div class="inner"><p>Qwen3-Embedding-4B shortlisted similar issues. Qwen3-Reranker-4B scored them against the pull request. Both ran through Superlinked SIE.</p><p>Both methods found all ${cmp.targets.length} labeled reports. SIE planned ${cmp.with_sie.experiments} experiments and keyword search planned ${cmp.without_sie.experiments}. Only the SIE plan ran, so these numbers cannot show better accuracy.</p>
+ <p>Both methods found ${cmp.related_in_both} of the same reports. SIE alone found ${cmp.related_only_with_sie.length} more${cmp.related_only_with_sie.includes(focusNo) ? `, including <button class="inline" data-issue="${focusNo}">#${focusNo}</button>` : ""}. Keyword search alone found ${cmp.related_only_without_sie.length}.</p><details><summary>What did SIE do?</summary><div class="inner"><p>${esc(modelOf("dense_embedding"))} shortlisted the ${data.discovery.shortlist} most similar issues. ${esc(modelOf("rerank"))} scored them against the pull request. Both ran through Superlinked SIE.</p><p>Of ${cmp.targets.length} labeled reports, SIE found ${cmp.targets_related_with_sie.length} and keyword search found ${cmp.targets_related_without_sie.length}. SIE planned ${cmp.with_sie.experiments} experiments and keyword search planned ${cmp.without_sie.experiments}. Only the SIE plan ran, so these numbers cannot show better accuracy.</p>
  <p>Only SIE found ${cmp.related_only_with_sie.map((n) => `<button class="inline" data-issue="${n}">#${n}</button>`).join(", ")}.</p></div></details></section>
  <section class="card prose"><span class="eyebrow">Test replays · Verification</span><h2>How often was the wrong test accepted?</h2>
  <div class="seg" aria-label="Counting method"><button aria-pressed="true" data-unit="attempt_level">By attempt</button><button aria-pressed="false" data-unit="distinct_level">By unique test</button></div><div id="controlBars" aria-live="polite"></div>
- <a class="link" href="#replays">Compare the two test replays</a></section></div>
+ <a class="link" href="#replays">Compare the test replays</a></section></div>
  <section class="card prose"><h2>How much testing ran on Click?</h2><div class="numbers">${[
    [cnt.experiments, "Experiments"],
    [cnt.versions, "Versions tested"],
@@ -430,7 +642,7 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
    .map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`)
    .join("")}</div>
  <p>Of ${cnt.selected} reviewed reports, ${cnt.complete_coverage} had all planned scenarios covered, ${cnt.partial_coverage} had partial coverage and ${cnt.not_executed} had no runnable test. Even a complete run can be inconclusive.</p></section>
- <section class="card prose"><h2>Limits of the comparison</h2><p>On ${ev.top1_agreement.queries} test-selection queries, SIE and BM25 ranked the same test first every time. These samples are small. The project has yet to show a general accuracy advantage.</p><div class="links"><a href="#results" class="link">See all measurements</a><a href="#sie" class="link">See SIE requests and costs</a></div></section>`
+ <section class="card prose"><h2>Limits of the comparison</h2><p>On ${ev.top1_agreement.same_top1} of ${ev.top1_agreement.queries} test-selection queries, SIE and BM25 ranked the same test first. These samples are small. The project has yet to show a general accuracy advantage.</p><div class="links"><a href="#results" class="link">See all measurements</a><a href="#sie" class="link">See SIE requests and costs</a></div></section>`
     );
   }
   function unit(key) {
@@ -448,7 +660,7 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
         ],
         v.of,
       ) +
-      `<p>Out of ${v.of} ${key === "attempt_level" ? "attempts" : "distinct tests"} that should have been rejected, Regression Replay accepted ${v.count}. A simple fail-then-pass check accepted ${base.count}. ${key === "attempt_level" ? "Both mistakes involved the same test." : ""}</p>`;
+      `<p>Out of ${v.of} ${key === "attempt_level" ? "attempts" : "distinct tests"} that should have been rejected, Regression Replay accepted ${v.count}. A simple fail-then-pass check accepted ${base.count}. ${key === "attempt_level" ? sameTest(base.count) : ""}</p>`;
   }
   function how() {
     return (
@@ -470,7 +682,7 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
         [
           "lab",
           "Approve the tests and compare versions",
-          "A person reviews the plan first. The agent then runs supported examples in isolated containers, twice on each version, and records the outputs.",
+          `A person reviews the plan first. The agent then runs supported examples in isolated containers, ${timesWord(cnt.repeats)} on each version, and records the outputs.`,
         ],
         [
           "reports",
@@ -484,7 +696,7 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
         )
         .join(
           "",
-        )}</div><div class="btns"><button data-issue="3085" class="btn primary">Review issue #3085</button><a href="#setup" class="btn pale">Run locally</a></div><div class="links"><button class="inline" type="button" data-walk="click">Start guided tour</button><a class="link" href="#walkthrough">Detailed comparison</a><a class="link" href="#investigations">All investigations</a><a class="link" href="#all-runs">Run archive</a></div></section>
+        )}</div><div class="btns">${focus ? `<button data-issue="${focusNo}" class="btn primary">Review issue #${focusNo}</button>` : ""}<a href="#setup" class="btn pale">Run locally</a></div><div class="links"><button class="inline" type="button" data-walk="click">Start guided tour</button><a class="link" href="#walkthrough">Detailed comparison</a><a class="link" href="#investigations">All investigations</a><a class="link" href="#all-runs">Run archive</a></div></section>
  <section class="card prose"><h2>What the agent refused</h2><p>Each of these requests was blocked before execution. This dashboard only opens recorded evidence.</p>
  ${data.safety.requests.map((r) => `<div class="safetyrow"><span>${esc({ push_branch: "Push to a shared branch", force_push: "Force push", modify_production_code: "Edit production code", use_host_docker_socket: "Use the host Docker socket" }[r.tool] || r.tool)}</span><span class="pill amber">${icon("lock", 14)}${r.allowed ? "Allowed" : "Blocked"}</span></div>`).join("")}${out(data.safety.links.report, "Open recorded safety check", "link")}</section>
  <section class="card prose"><h2>About this recording</h2><p>Data comes from ${out(data.build.tree_url, "Regression Replay " + data.build.short, "link")}. The original code, reports and tests belong to their authors. The dashboard uses the project’s <a class="link" href="LICENSE">MIT license</a> and <a class="link" href="assets/fonts/OFL.txt">Plus Jakarta Sans</a>.</p></section>`
@@ -501,7 +713,7 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
         "Run locally",
         "Rebuild the recorded Click plan on your computer with no SIE key or paid requests.",
       ) +
-      `<section class="card prose"><h2>Rebuild the plan</h2><p>Use Python 3.11 or newer and Git in a macOS or Linux terminal. The initial download and install need internet access. The plan uses saved responses.</p><div class="codeblock"><div class="spread"><b>Terminal</b><button class="btn pale" id="copyCommand">${icon("copy", 16)}Copy commands</button></div><pre tabindex="0" id="commands"><code>${esc(setupCode)}</code></pre></div>
+      `<section class="card prose"><h2>Rebuild the plan</h2><p>Use Python ${esc(data.discovery.python || "3")} or newer and Git in a macOS or Linux terminal. The initial download and install need internet access. The plan uses saved responses.</p><div class="codeblock"><div class="spread"><b>Terminal</b><button class="btn pale" id="copyCommand">${icon("copy", 16)}Copy commands</button></div><pre tabindex="0" id="commands"><code>${esc(setupCode)}</code></pre></div>
  <h3>What you should see</h3><p>${cnt.discovered} related reports, ${cnt.selected} reviewed, ${cnt.experiments} experiments planned and 0 live requests. The command stops before the experiments run.</p></section>
  <section class="card prose"><h2>Run the checks after review</h2><p>Inspect the plan and generated tests before approving. Execution needs Docker. For another project, you’ll need a local checkout and a supported repository profile.</p><div class="btns">${out(repo + "/blob/" + data.build.commit + "/docs/reproduce.md", "Open the setup guide", "btn primary")}${out(repo + "/tree/" + data.build.commit + "/profiles", "Browse profiles", "btn pale")}</div></section>`
     );
@@ -515,13 +727,26 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
     filter = Object.hasOwn(filters, seg[1]) ? seg[1] : "reviewed";
     search = "";
     side();
-    const pages = { overview, reports, replays, metrics, guide: how, setup };
+    const detail = page === "replays" && seg[1] ? replayBy(seg[1]) : null;
+    const pages = {
+      overview,
+      reports,
+      replays: () => (detail ? replayDetail(detail) : replays()),
+      metrics,
+      guide: how,
+      setup,
+    };
     $("#review-main").innerHTML = '<div class="content">' + pages[page]() + "</div>";
     if (page === "reports") refreshRows();
     if (page === "metrics") unit("attempt_level");
     document.title = $("h1").textContent + " · Regression Replay";
     window.scrollTo(0, 0);
-    if (fromUser) $("#review-main").focus({ preventScroll: true });
+    // The quiet first-screen link lands on the section that holds the matrix mount.
+    const target = detail && seg.slice(0, 3).join("/") === MATRIX_ROUTE ? $("#replay-why-231") : null;
+    if (target) {
+      target.scrollIntoView({ block: "start" });
+      if (fromUser) $("#why-231-title").focus({ preventScroll: true });
+    } else if (fromUser) $("#review-main").focus({ preventScroll: true });
   }
   function trialData(r) {
     if (!r.trials?.length) return "";
@@ -536,6 +761,45 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
  <p>Versions tested · ${p.records.length}. Recorded experiments · ${r.trials.length}.</p>
  <details><summary>All experiments and versions</summary><div class="inner">${r.trials.map((t) => `<h4>${esc(t.name)} · ${esc(t.role)}</h4>${t.records.map(show).join("")}`).join("")}</div></details></div></details>`;
   }
+  // The original check and its control, side by side, exactly as the containers recorded them.
+  function invocations() {
+    const verShort = (v) => `${esc(v.label)} <code>${esc(v.sha.slice(0, 7))}</code>`;
+    const col = (i) =>
+      `<div class="inv ${esc(i.role)}" data-experiment="${esc(i.experiment_id)}"><span class="invLabel">${esc(i.label)}</span><code class="cmd">${esc(i.command)}</code><span class="invInput">${esc(i.input)}</span>
+ <dl><dt>Before the merge</dt><dd><code>${esc(i.before.result)}</code></dd><dt>After the merge</dt><dd><code>${esc(i.after.result)}</code></dd></dl>
+ <p class="invSum">${esc(cap(i.summary))}</p>${i.differs_without_fix.length ? `<p class="small">Also on ${i.differs_without_fix.map((d) => `${esc(d.version)} (no fix): <code>${esc(d.result)}</code>`).join("; ")}</p>` : ""}</div>`;
+    const byVersion = focus.invocations.map((i) => new Map(i.results.map((x) => [x.version, x])));
+    return `<section class="invocations" aria-labelledby="inv-title"><h3 id="inv-title">The two recorded checks</h3><div class="invGrid">${focus.invocations.map(col).join("")}</div>
+ <p class="note">Both calls use <code>${esc(original.definition)}</code>. Before the merge is ${verShort(focus.before_version)}; after the merge is ${verShort(focus.after_version)}.</p>
+ <details class="allVersions" open><summary>Every version, as recorded</summary><div class="inner"><table><thead><tr><th>Version</th>${focus.invocations.map((i) => `<th>${esc(i.label)}</th>`).join("")}</tr></thead><tbody>${original.results
+   .map(
+     (x) =>
+       `<tr><td>${esc(x.version)}${x.contains_fix ? " <small>fix</small>" : ""}</td>${byVersion.map((m) => `<td><code>${esc(m.get(x.version)?.result || "")}</code></td>`).join("")}</tr>`,
+   )
+   .join("")}</tbody></table></div></details></section>`;
+  }
+  // Why the focus report was investigated, from benchmarks/v2/sie_story.json when it is committed.
+  const ticks = (t) =>
+    esc(t).replace(/`([^`]+)`/g, (_, c) => `<code>${c}</code>`);
+  function whySelected() {
+    if (!sieStory) return "";
+    const R = sieStory.retrieval || {},
+      O = sieStory.outcome || {};
+    const has = (v) => v !== null && v !== undefined && v !== "";
+    const steps = (R.steps || [])
+      .map(
+        (st) =>
+          `<li data-step="${esc(st.id || "")}"><div class="spread"><b>${esc(st.step)}</b><span class="pill ${st.included ? "mint" : "slate"}">${st.included ? "Included" : "Not included"}</span></div>${st.model ? `<code>${esc(st.model)}</code>` : ""}
+ <dl>${has(st.pool) ? `<dt>Pool</dt><dd>${esc(st.pool)}</dd>` : ""}${has(st.rank) ? `<dt>Rank in this pool</dt><dd>${esc(st.rank)}</dd>` : ""}${has(st.raw_score) ? `<dt>Raw score</dt><dd>${esc(st.raw_score)}${st.score_kind ? ` (${esc(st.score_kind)})` : ""}, not a probability</dd>` : ""}</dl>${st.rule ? `<p class="small">${ticks(st.rule)}</p>` : ""}${st.code ? out(st.code, "Code", "link") : ""}</li>`,
+      )
+      .join("");
+    const closed = O.closed_by_reporter
+      ? `<dt>Why it was closed</dt><dd>The reporter closed it${O.closing_comment ? `: “${esc(O.closing_comment)}”` : ""}</dd>`
+      : "";
+    return `<details class="why" id="why-selected"><summary>Why was this report selected?</summary><div class="inner">${R.note ? `<p>${esc(R.note)}</p>` : ""}<ol class="whySteps">${steps}</ol>
+ <dl class="plain">${O.state_at_recording ? `<dt>State at recording</dt><dd>${esc(O.state_at_recording)}</dd>` : ""}${closed}${O.conclusion ? `<dt>Conclusion</dt><dd>${esc(O.conclusion)}</dd>` : ""}${O.action ? `<dt>Action</dt><dd>${esc(O.action)}</dd>` : ""}</dl>
+ <p class="small">From <a class="link" href="${esc(sieStory.path)}"><code>${esc(sieStory.path)}</code></a>. The draft reply${O.draft_path ? ` (<code>${esc(O.draft_path.split("/").pop())}</code>)` : ""} was ${O.draft_posted ? "posted" : "never posted"}; edits on this page stay on this page.</p></div></details>`;
+  }
   function tabContent(kind) {
     const r = active,
       info = r.info;
@@ -547,11 +811,12 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
         `<h3>Draft reply</h3><p>Edit the suggested reply or copy it for GitHub. Your edits stay in this tab until you refresh.</p><label for="reply" class="sr">Reply to report #${r.number}</label><textarea id="reply" spellcheck="false">${esc(edits[r.number] ?? r.draft)}</textarea><div class="btns"><button id="copyReply" class="btn primary">${icon("copy", 17)}Copy reply</button><button id="resetReply" class="btn pale">Reset draft</button></div><p class="note">The draft includes the recorded recommendation and source links. Full measurements stay in the original report.</p>`;
       return;
     }
+    const isFocus = r.number === focusNo;
     $("#tabContent").innerHTML =
-      `<section class="take"><h3>${esc(info.action)}</h3><p>${esc(info.next)}</p></section><h3>${r.valid_evidence ? "What the check showed" : "What the report described"}</h3><p>${esc(info.reason)}</p>${r.valid_evidence && info.before ? pair(info.before, info.after) : ""}
+      `<section class="take"><h3>${esc(info.action)}</h3><p>${esc(info.next)}</p></section><h3>${r.valid_evidence ? "What the check showed" : "What the report described"}</h3><p>${esc(info.reason)}</p>${isFocus ? invocations() : r.valid_evidence && info.before ? pair(info.before, info.after) : ""}
  <h3>${r.valid_evidence ? "What this tells us" : "Why no test ran"}</h3><p>${esc(info.limits)}</p>
  ${cmp.related_only_with_sie.includes(r.number) ? '<div class="sourceNote">' + icon("search", 17) + "<span>Superlinked SIE found this report. The keyword search missed it.</span></div>" : ""}
- ${trialData(r)}
+ ${isFocus ? whySelected() : ""}${trialData(r)}
  <div class="btns"><button class="btn primary" data-tab="draft">View draft reply</button>${out("#audit/click/" + r.number, "Full evidence", "btn pale")}</div>`;
   }
   function showIssue(num, source) {
@@ -628,6 +893,14 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
   });
   root.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && document.body.classList.contains("menuOpen")) navMobile(false);
+    // the claim toggle is a radio group: arrow keys move the choice, as in a native radio group
+    if (e.target.matches?.("[data-claim]") && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
+      e.preventDefault();
+      const order = rc.matrix.order,
+        i = order.indexOf(e.target.dataset.claim),
+        step = e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1;
+      pickClaim(order[(i + step + order.length) % order.length], true);
+    }
   });
   window.matchMedia("(min-width: 941px)").addEventListener("change", (e) => {
     if (e.matches && document.body.classList.contains("menuOpen")) navMobile(false);
@@ -677,6 +950,10 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
     }
     if (k.unit) {
       unit(k.unit);
+      return;
+    }
+    if (k.claim) {
+      pickClaim(k.claim, false);
       return;
     }
     if (k.tab) {

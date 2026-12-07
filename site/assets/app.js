@@ -1116,10 +1116,13 @@
       ${c.out_of_scope?.length ? `<p class="small"><b>Out of scope for this claim:</b> ${c.out_of_scope.map(esc).join("; ")}</p>` : ""}</div>`;
   }
 
+  // A recorded V1 verdict that the current rules re-decide differently (benchmarks/results/recheck.json, when committed).
+  const recomputedNote = (e) => (e && e.changed ? `<p class="recomputed small" data-recomputed="${esc(e.recomputed_verdict)}">${tag(`Recomputed under rules v${esc(D.recheck?.rules?.current || "2")}: ${e.recomputed_verdict}`, tone(e.recomputed_verdict))}` +
+    ` ${esc(cap(e.reasons?.[0] || ""))}${e.missing_evidence?.[0] ? `. Missing: ${esc(e.missing_evidence[0])}` : ""}.</p>` : "");
   const sideSummary = (att, side) => att.runs.filter((x) => x.side === side).map((x) => x.status).join(", ");
   const relatedCard = (x, note) => `<article class="panel" style="margin:0"><h4 style="margin:0">${tag(x.verdict, tone(x.verdict))} ${esc(x.test || "")}</h4>
     <p class="small">${note ? `<b>${esc(note)}.</b> ` : ""}First test chosen by ${code(x.selected_by || x.mode || "")}${x.selection_reason ? ` (${esc(x.selection_reason)})` : x.mode === "guided" ? " (supplied by the operator)" : ""}.</p>
-    <p class="small muted">Recorded ${when(x.created_at)} · evidence first committed in ${x.evidence_commit ? a(x.evidence_commit.url, code(x.evidence_commit.short)) : NR}${x.purpose ? ` · ${esc(x.purpose)}` : ""}</p>
+    ${(x.recheck || []).map(recomputedNote).join("")}<p class="small muted">Recorded ${when(x.created_at)} · evidence first committed in ${x.evidence_commit ? a(x.evidence_commit.url, code(x.evidence_commit.short)) : NR}${x.purpose ? ` · ${esc(x.purpose)}` : ""}</p>
     <p class="small">${a(x.links.report, "Open the recorded report")} · ${a(x.links.folder, "raw files")}</p></article>`;
 
   // One verdict per V1 case, reason first: the lead sentence comes from the recorded runs, then the exact input and scope.
@@ -1135,7 +1138,7 @@
     // the verdict sentence itself leads the case header; this block holds what it rests on, once
     return `<section class="panel decision" id="verdict" aria-labelledby="verdict-h"><p class="eyebrow-sm">${tag(att.verdict, tone(att.verdict))}<span class="strat">${esc(caseStrategyLabel(c))}</span></p>` +
       `<h3 class="decision-lead" id="verdict-h">What the ${esc(att.verdict.toLowerCase())} verdict rests on</h3>` +
-      `<ul class="decision-why">${att.reasons.map((x) => `<li>${esc(cap(x))}</li>`).join("")}</ul>` +
+      `<ul class="decision-why">${att.reasons.map((x) => `<li>${esc(cap(x))}</li>`).join("")}</ul>` + recomputedNote(att.recheck) +
       `<dl class="kv"><dt>Test</dt><dd>${code(att.test)}<br><span class="small muted">${esc(att.selection_reason || "")}</span></dd>` +
       `<dt>Exact input</dt><dd>${code(r.claim.triggering_input)}</dd>` +
       (att.proves.length ? `<dt>What it proves</dt><dd><ul class="small">${att.proves.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></dd>` : `<dt>What it proves</dt><dd class="small">Nothing about the reported claim.</dd>`) +
@@ -1152,7 +1155,7 @@
       `<h3 class="sec-title">How the green test misled</h3><ol class="run-steps" id="kestra-steps">
         <li><h4>${num(r.pool_size)} candidate tests</h4><p>The agent discovered the tests for the changed code at the fix commit.</p></li>
         <li><h4>SIE ranked them</h4><p>${code(att.sie?.model || "Qwen/Qwen3-Reranker-4B")} put ${code(att.test)} first${top ? ` with a score of ${num(top.score, 4)}` : ""}.</p></li>
-        <li><h4>The identical test ran twice on each commit</h4><p>Before the fix: ${esc(sideSummary(att, "baseline"))}. After the fix: ${esc(sideSummary(att, "candidate"))}.
+        <li><h4>The identical test ran ${esc(times(r.repeats))} on each commit</h4><p>Before the fix: ${esc(sideSummary(att, "baseline"))}. After the fix: ${esc(sideSummary(att, "candidate"))}.
           A plain red-to-green check would call this verified.</p></li>
         <li><h4>The failure was about something else</h4><p>${esc(att.observed?.detail || "")}</p></li></ol>` +
       `<div class="grid2" id="kestra-compare"><div class="panel" style="margin:0"><h4 style="margin-top:0">The claim: a null <em>inside</em> a wrapper</h4>
@@ -1189,7 +1192,7 @@
     const L = r.links;
     return `<div class="grid2"><div>${links([[L.report, "Full replay report", "the saved report"], [L.report_md, "Report as Markdown", "on GitHub"],
       [L.folder, "Run folder", "attempts, JUnit XML, stdout and stderr"], [L.plan, "plan.json", "the approved plan"], [L.claim, "claim.json", "the claim as written from the report"],
-      [L.pool, "pool.json", "every candidate test"], [L.rankings, "rankings.json", "all three rankings with scores"], [L.approvals, "approvals.json", "the approval record"],
+      [L.pool, "pool.json", "every candidate test"], [L.rankings, "rankings.json", `all ${r.rankings.length === 3 ? "three" : r.rankings.length} rankings with scores`], [L.approvals, "approvals.json", "the approval record"],
       [L.audit, "audit.jsonl", "tool decisions"], [L.events, "events.jsonl", "state changes"]])}</div>` +
       (shot ? `<figure>${a(L.report, `<img src="${esc(shot)}" alt="Screenshot of the saved report for ${esc(r.run_id)}" loading="lazy">`, ' class="shot"')}<figcaption>Screenshot of the saved report.</figcaption></figure>` : "") + `</div>` + approvalsBlock(r.approvals);
   }
@@ -1381,7 +1384,7 @@
   // ------------------------------------------------------------------------------------------------- SIE section
   const STAGE_ROLE = {
     rerank: ["discovery.rerank, execution.test_matching (V2); test ranking (V1)", "Ranks related issues against the PR and existing tests against a bug report."],
-    dense_embedding: ["discovery.recall (V2)", "Embeds the PR and every candidate issue; cosine similarity shortlists 15 for the reranker."],
+    dense_embedding: ["discovery.recall (V2)", `Embeds the PR and every candidate issue; cosine similarity shortlists ${D.discovery?.shortlist ?? "a few"} for the reranker.`],
     structured_extraction: ["extraction.fields (V2)", "Suggests trigger, component, symptom, expected result and versions; only text found verbatim in the report is kept."],
     classification: ["classification.stance (V2)", "Classifies maintainer comments; a dispute can only add a clarification question."],
   };
@@ -1703,7 +1706,7 @@
       const verdict = /^[A-Z_]+$/.test(r.verdict) ? tag(r.verdict, tone(r.verdict)) : tag(r.verdict, "neutral");
       return `<tr data-project="${esc(project)}" data-verdict="${esc(vk)}"><td data-label="Run"><div class="run-label"><b>${esc(label)}</b>${verdict}</div>` +
         `<div class="field rid-line"><pre class="rid">${esc(r.run_id)}</pre><button class="mini" type="button" data-copy="${esc(r.run_id)}" aria-label="Copy run ID ${esc(r.run_id)}">${icon("file")}Copy</button></div>` +
-        `${r.purpose ? `<p class="small muted run-purpose">${esc(r.purpose)}</p>` : ""}</td>` +
+        `${r.purpose ? `<p class="small muted run-purpose">${esc(r.purpose)}</p>` : ""}${(r.recheck || []).filter((e) => e.changed).map((e) => recomputedNote(e).replace("<p ", `<p data-attempt="${esc(e.attempt)}" `)).join("")}</td>` +
         `<td data-label="Kind" class="small">${esc(r.kind)}${r.selection ? `<br><span class="muted">${esc(r.selection)}</span>` : ""}</td>` +
         `<td data-label="Recorded" class="small nowrap">${when(r.created_at)}</td>` +
         `<td data-label="Evidence" class="small">${[a(r.report, "Report"), folder ? a(folder, "Logs and raw files") : "", r.evidence_commit ? `first committed in ${a(r.evidence_commit.url, code(r.evidence_commit.short))}` : ""].filter(Boolean).join(" · ")}</td></tr>`;
