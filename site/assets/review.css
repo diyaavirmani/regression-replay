@@ -976,6 +976,11 @@ textarea {
 code {
   overflow-wrap: anywhere;
 }
+/* option names such as --name stay whole inside the review card */
+.focus p > code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
 .codeblock {
   border: 1px solid var(--line);
   border-radius: 11px;

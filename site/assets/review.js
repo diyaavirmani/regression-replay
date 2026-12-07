@@ -410,14 +410,21 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
     reviewer: "The operator",
   };
   const VERDICT_PILL = { VERIFIED: ["Verified", "check", "mint"], UNVERIFIED: ["Unverified", "help", "amber"] };
-  const verdictPill = (v) => {
+  // recorded = true when the current rules re-decide this recorded verdict differently (recheck.json): the pill then
+  // says it is the recorded verdict, so it never reads as the current one.
+  const verdictPill = (v, recorded = false) => {
     const [t, i, c] = VERDICT_PILL[v] || [cap(String(v).toLowerCase().replaceAll("_", " ")), "dash", "slate"];
-    return `<span class="pill ${c}" data-verdict="${esc(v)}">${icon(i, 15)}${esc(t)}</span>`;
+    return `<span class="pill ${c}" data-verdict="${esc(v)}">${icon(i, 15)}${recorded ? "Recorded: " : ""}${esc(t)}</span>`;
   };
   const OBSERVED_LINE = {
     "matches claim": "The failure matched the reported problem.",
     "different condition": "The test failed for another reason.",
     "no failure": "The test passed before the fix too, so it could not catch the bug.",
+  };
+  // The observed line states what the recorded rules concluded; it is labelled as such when the current rules differ.
+  const observedLine = (a) => {
+    const t = OBSERVED_LINE[a.observed?.status] || a.observed?.detail || "";
+    return t && a.recheck?.changed ? `As recorded (rules v${rc?.rules?.recorded_under || "1"}): ${t.charAt(0).toLowerCase()}${t.slice(1)}` : t;
   };
   const runsText = (list) =>
     list.length && list.every((s) => s === list[0]) ? `${cap(list[0])} ${timesWord(list.length)}` : list.join(", ");
@@ -504,9 +511,9 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
   function replayCard(x) {
     const run = x.runs[0],
       a = lastAttempt(run);
-    return `<article class="card replay" id="card-${esc(x.key)}"><div class="spread"><h2>${esc(x.label)}</h2>${verdictPill(x.verdict)}</div><p>${esc((BLURB[x.key] || (() => x.claim.issue_title))(x))}</p>
+    return `<article class="card replay" id="card-${esc(x.key)}"><div class="spread"><h2>${esc(x.label)}</h2>${verdictPill(x.verdict, !!a.recheck?.changed)}</div><p>${esc((BLURB[x.key] || (() => x.claim.issue_title))(x))}</p>
  ${pair(runsText(a.baseline), runsText(a.candidate))}
- <div class="verdict">${esc(OBSERVED_LINE[a.observed?.status] || a.observed?.detail || "")}</div>
+ <div class="verdict">${esc(observedLine(a))}</div>
  ${recomputed(a.recheck, true)}<p class="meta">${chosenBy(a)}.${x.runs.length > 1 ? ` Also: ${x.runs.slice(1).map((r) => esc(ROLE_LABEL[r.role] || r.role).toLowerCase()).join(", ")}.` : ""}</p>
  <a class="btn pale" href="#replays/${esc(x.key)}">Open ${esc(x.label)}</a></article>`;
   }
@@ -537,10 +544,10 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
           ]
         : null,
     ].filter(Boolean);
-    return `<div class="attempt" id="${esc(opts.id || `attempt-${run.run_id}-${a.number}`)}"><div class="spread"><h3>${esc(opts.title || `Attempt ${a.number}`)}</h3>${verdictPill(a.verdict)}</div>
+    return `<div class="attempt" id="${esc(opts.id || `attempt-${run.run_id}-${a.number}`)}"><div class="spread"><h3>${esc(opts.title || `Attempt ${a.number}`)}</h3>${verdictPill(a.verdict, !!a.recheck?.changed)}</div>
  <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
  ${pair(runsText(a.baseline), runsText(a.candidate))}
- <p class="verdict">${esc(OBSERVED_LINE[a.observed?.status] || "")}</p>${recomputed(a.recheck)}
+ <p class="verdict">${esc(observedLine(a))}</p>${recomputed(a.recheck)}
  ${a.failure ? `<details><summary>Recorded failure before the fix</summary><div class="inner"><p><code>${esc(a.failure.type || "")}</code>${a.failure.location ? ` at <code>${esc(a.failure.location)}</code>` : ""}</p>${a.failure.message ? `<pre class="msg">${esc(a.failure.message)}</pre>` : ""}</div></details>` : ""}</div>`;
   }
   const scopeLists = (a, plugin) =>
@@ -589,14 +596,14 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
       ? `<section class="card prose"><h2>Other recorded runs of the same claim</h2><ul class="runlist">${x.others
           .map(
             (o) =>
-              `<li>${verdictPill(o.verdict)}<span><b>${esc(ROLE_LABEL[o.role] || o.role)}${o.strategy ? `, ${esc(STRATEGY_LABEL[o.strategy] || o.strategy)}` : ""}</b><code>${esc(o.test || "")}</code>${o.purpose ? `<small>${esc(o.purpose)}</small>` : ""}${(o.recheck || []).map((e) => recomputed(e, true)).join("")}</span>${out(o.links.report, "Report", "link")}</li>`,
+              `<li>${verdictPill(o.verdict, (o.recheck || []).some((e) => e.changed))}<span><b>${esc(ROLE_LABEL[o.role] || o.role)}${o.strategy ? `, ${esc(STRATEGY_LABEL[o.strategy] || o.strategy)}` : ""}</b><code>${esc(o.test || "")}</code>${o.purpose ? `<small>${esc(o.purpose)}</small>` : ""}${(o.recheck || []).map((e) => recomputed(e, true)).join("")}</span>${out(o.links.report, "Report", "link")}</li>`,
           )
           .join("")}</ul></section>`
       : "";
     return (
       `<a class="back link" href="#replays">${icon("more", 15)}All test replays</a>` +
       heading(esc(x.label), esc(x.claim.affected_component || x.claim.issue_title)) +
-      `<p class="status detailStatus">${verdictPill(x.verdict)}<span>${icon("lock", 15)}Recorded ${esc(dayOf(main.created_at))} · read-only</span></p>
+      `<p class="status detailStatus">${verdictPill(x.verdict, !!lastAttempt(x.runs[0]).recheck?.changed)}<span>${icon("lock", 15)}Recorded ${esc(dayOf(main.created_at))} · read-only</span></p>
  ${reportCard(x)}
  <section class="card prose" id="run-${esc(main.run_id)}"><span class="eyebrow">${esc(label)}</span><h2>The test that ran</h2>${main.role === "holdout" && main.purpose ? `<p class="small">${esc(main.purpose)}.</p>` : ""}
  ${attemptBlock(main, a, { id: "main-attempt", title: "Selected test" })}${scopeLists(a, /\/plugin-/.test(x.repository))}
@@ -796,7 +803,7 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
     const closed = O.closed_by_reporter
       ? `<dt>Why it was closed</dt><dd>The reporter closed it${O.closing_comment ? `: “${esc(O.closing_comment)}”` : ""}</dd>`
       : "";
-    return `<details class="why" id="why-selected"><summary>Why was this report selected?</summary><div class="inner">${R.note ? `<p>${esc(R.note)}</p>` : ""}<ol class="whySteps">${steps}</ol>
+    return `<details class="why" id="why-selected"><summary>Why was this report selected?</summary><div class="inner">${R.note ? `<p>${esc(cap(R.note))}</p>` : ""}<ol class="whySteps">${steps}</ol>
  <dl class="plain">${O.state_at_recording ? `<dt>State at recording</dt><dd>${esc(O.state_at_recording)}</dd>` : ""}${closed}${O.conclusion ? `<dt>Conclusion</dt><dd>${esc(O.conclusion)}</dd>` : ""}${O.action ? `<dt>Action</dt><dd>${esc(O.action)}</dd>` : ""}</dl>
  <p class="small">From <a class="link" href="${esc(sieStory.path)}"><code>${esc(sieStory.path)}</code></a>. The draft reply${O.draft_path ? ` (<code>${esc(O.draft_path.split("/").pop())}</code>)` : ""} was ${O.draft_posted ? "posted" : "never posted"}; edits on this page stay on this page.</p></div></details>`;
   }
