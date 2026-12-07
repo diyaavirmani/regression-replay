@@ -109,6 +109,8 @@ Click #3030:
 did not relate (#3069, #3071, #3084, #3085). The with-SIE arm selected two of them (#3084, #3085) for investigation,
 where the BM25 arm selected #2514 and #2610.
 
+Walkthrough of one of them, #3085, with rules, recorded calls and a fixed-budget comparison: [sie-3085.md](sie-3085.md).
+
 **What did not.**
 
 - Click: both arms selected all four labelled targets, so SIE did not change which targets were investigated.
