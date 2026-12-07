@@ -1,4 +1,7 @@
 # Input claim for python-humanize/humanize PR #354 (development case for the pytest adapter).
+# Claim v2 (2026-12-07): replaces the single generic term "fractional" with the reported input. Written after the
+# recorded run, so results under it are a retrospective re-analysis, not an approved execution.
+# v1 is preserved in examples/cases/history/humanize-354.v1.claim.toml.
 repository = "python-humanize/humanize"
 source_url = "https://github.com/python-humanize/humanize/pull/354"
 issue_title = "fractional() emits degenerate output when the fraction rounds to a whole"
@@ -11,4 +14,8 @@ out_of_scope = ["other inputs than the parameter exercised by the selected test"
 
 [expected_failure]
 observable = "assertion_mismatch"
-assertion_terms = ["fractional"]
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported input 2.9999999, whose fraction rounds to a whole"
+any_of = ["2.9999999"]

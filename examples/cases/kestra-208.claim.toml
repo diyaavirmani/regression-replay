@@ -1,5 +1,8 @@
 # Input claim for the review of kestra-io/plugin-mongodb PR #208 (comment 6521679225).
 # Written from the reviewer's problem statement only; the follow-up list describing the fix is excluded.
+# Claim v2 (2026-12-07): replaces the single generic term "warn" with a specific observable condition quoted from the
+# claim text. Written after the recorded runs, so results under it are a retrospective re-analysis, not an approved
+# execution. v1 is preserved in examples/cases/history/kestra-208.v1.claim.toml.
 repository = "kestra-io/plugin-mongodb"
 source_url = "https://github.com/kestra-io/plugin-mongodb/pull/208#issuecomment-6521679225"
 issue_title = "The outputs size warning under-counts rows with ObjectIds and dates"
@@ -16,4 +19,8 @@ out_of_scope = [
 
 [expected_failure]
 observable = "assertion_mismatch"
-assertion_terms = ["warn"]
+
+[[expected_failure.conditions]]
+kind = "observable"
+describe = "the failing check expects a warning that names the store option"
+any_of = ["store: true"]

@@ -42,7 +42,8 @@ def run(side="baseline", exit_code=1, timed_out=False, started="2026-12-04T10:00
                    exit_code=exit_code, timed_out=timed_out, container_image="img")
 
 
-MISSING = ExpectedFailure(observable="missing_exception")
+# The fixture's assertion message names the wrapper ("$date ==> ..."), the evidence tied to the failing assertion.
+MISSING = ExpectedFailure(observable="missing_exception", assertion_terms=["$date"])
 
 
 def test_gradle_failure_matches_missing_exception(tmp_path):
@@ -145,10 +146,13 @@ def test_assertion_terms_must_concern_the_observable():
     outcome = TestOutcome(classname="t", name="n", status="failed", failure_type="java.lang.AssertionError",
                           failure_message="Expected: a collection with size <7000>", failure_location="T.java:9",
                           failing_line="assertThat(rows, hasSize(7000));")
-    expected = ExpectedFailure(observable="assertion_mismatch", assertion_terms=["warn"])
+    expected = ExpectedFailure(observable="assertion_mismatch", assertion_terms=["store: true"])
     assert match_failure(expected, outcome)[0] is False
-    warned = outcome.model_copy(update={"failing_line": "assertThat(warnings, contains(\"7000 rows\"));"})
+    warned = outcome.model_copy(update={"failing_line": "assertThat(warnings, contains(\"store: true\"));"})
     assert match_failure(expected, warned)[0] is True
+    # a generic word such as "warn" is not enough on its own, even where it appears in the failing line
+    generic = ExpectedFailure(observable="assertion_mismatch", assertion_terms=["warn"])
+    assert match_failure(generic, warned.model_copy(update={"failing_line": "assertThat(warnings, empty());"}))[0] is False
 
 
 def test_terminal_colour_codes_are_removed(tmp_path):
@@ -164,6 +168,6 @@ def test_missing_exception_must_concern_the_reported_input():
                           failure_location="T.java:9", failing_line="var e = assertThrows(")
     expected = ExpectedFailure(observable="missing_exception", assertion_terms=["$date", "$numberLong"])
     ok, reason = match_failure(expected, outcome)
-    assert not ok and "does not concern" in reason
+    assert not ok and "cannot show" in reason  # only the first line was recorded: undetermined, not a match
     reported = outcome.model_copy(update={"failure_message": "$date ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown."})
     assert match_failure(expected, reported)[0] is True

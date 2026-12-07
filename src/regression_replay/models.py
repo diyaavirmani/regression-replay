@@ -3,13 +3,37 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Verdict = Literal["VERIFIED", "NOT_DEMONSTRATED", "STILL_FAILING", "POSSIBLE_REGRESSION", "UNVERIFIED", "BLOCKED"]
 Observable = Literal["missing_exception", "assertion_mismatch", "exception_raised"]
 SCHEMA_VERSION = "1"
+# Observables that any failing assertion of the right kind would show. On their own they cannot tell one reported
+# input from another input in the same test, so a claim that uses them must also name a specific condition.
+GENERIC_OBSERVABLES = frozenset({"missing_exception", "assertion_mismatch"})
+WILDCARD = re.compile(r"\s*(?:\.\.\.|…)\s*")
+
+
+def squash(text: str) -> str:
+    """Whitespace-insensitive form used for every condition comparison."""
+    return re.sub(r"\s+", "", text or "")
+
+
+def fragment_pieces(fragment: str) -> list[str]:
+    """A condition fragment with ``...`` wildcards, split into the literal pieces that must appear in order."""
+    return [squash(p) for p in WILDCARD.split(fragment) if squash(p)]
+
+
+def is_specific(fragment: str) -> bool:
+    """A single plain word (``null``, ``warn``, ``fractional``) is too generic to tell one input from another."""
+    pieces = fragment_pieces(fragment)
+    joined = "".join(pieces)
+    if len(joined) < 3:
+        return False
+    return not (len(pieces) == 1 and re.fullmatch(r"[A-Za-z]+", fragment.strip()))
 
 
 def digest(value) -> str:
@@ -27,6 +51,28 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class Condition(Strict):
+    """One human-reviewable condition the failing assertion itself must show, quoted from the report.
+
+    ``input``       the minimum input that distinguishes this report from related ones, e.g. ``{"$date": null}``.
+    ``observable``  text the failing check must concern, e.g. the warning text ``store: true``.
+    At least one fragment of ``any_of`` must appear in the evidence tied to the failing assertion: its own statement,
+    its message, the parameter values recorded for that invocation, or the inputs it builds. ``...`` is a wildcard.
+    """
+
+    kind: Literal["input", "observable"]
+    describe: str
+    any_of: list[str] = Field(min_length=1)
+
+    @field_validator("any_of")
+    @classmethod
+    def _fragments(cls, values: list[str]) -> list[str]:
+        cleaned = [v.strip() for v in values if v and v.strip()]
+        if not cleaned or any(len(v) > 200 for v in cleaned):
+            raise ValueError("a condition needs one or more short fragments")
+        return cleaned
+
+
 class ExpectedFailure(Strict):
     """The failure the reported bug should cause on the baseline, frozen before any execution.
 
@@ -35,11 +81,15 @@ class ExpectedFailure(Strict):
     ``assertion_mismatch`` the old code returns a wrong observable value; an assertion in the
                            test body fails.
     ``exception_raised``   the old code raises one of ``exception_types`` from production code.
+
+    ``assertion_terms`` is the earlier, flat form of an observable condition (claim files written before
+    ``conditions`` existed). Both are matched only against evidence tied to the failing assertion.
     """
 
     observable: Observable
     exception_types: list[str] = Field(default_factory=list)
     assertion_terms: list[str] = Field(default_factory=list)
+    conditions: list[Condition] = Field(default_factory=list)
 
     @field_validator("exception_types", "assertion_terms")
     @classmethod
@@ -48,6 +98,12 @@ class ExpectedFailure(Strict):
         if any(len(v) > 80 for v in cleaned):
             raise ValueError("terms must be short")
         return cleaned
+
+    def all_conditions(self) -> list[Condition]:
+        """Structured conditions plus the legacy terms, presented the same way to the matcher and to reviewers."""
+        legacy = [Condition(kind="observable", describe="the failing assertion names one of the claimed terms",
+                            any_of=list(self.assertion_terms))] if self.assertion_terms else []
+        return legacy + list(self.conditions)
 
 
 class Claim(Strict):
@@ -66,6 +122,18 @@ class Claim(Strict):
     clarification_required: str | None = None
     out_of_scope: list[str] = Field(default_factory=list)
 
+    @model_validator(mode="after")
+    def _conditions_come_from_the_report(self) -> Claim:
+        """Every condition fragment must be quoted from the report text, so it cannot be copied from a test."""
+        report = squash("\n".join(x for x in (self.issue_title, self.reported_symptom, self.triggering_input or "",
+                                              self.expected_behavior, self.observable_assertion) if x))
+        for cond in self.expected_failure.conditions:
+            for fragment in cond.any_of:
+                missing = [p for p in fragment_pieces(fragment) if p not in report]
+                if missing:
+                    raise ValueError(f"condition fragment {fragment!r} is not quoted from the report text")
+        return self
+
     def query_text(self) -> str:
         """The text sent to rankers. It contains only the public report, never test names or answers."""
         parts = [self.issue_title, self.reported_symptom, self.expected_behavior]
@@ -76,7 +144,12 @@ class Claim(Strict):
         return "\n".join(p.strip() for p in parts if p and p.strip())
 
     def fingerprint(self) -> str:
-        return digest(self.model_dump())
+        """Digest of the claim as approved. A claim without structured conditions hashes exactly as it did before
+        the ``conditions`` field existed, so fingerprints recorded in older plans still compare equal."""
+        data = self.model_dump()
+        if not data["expected_failure"]["conditions"]:
+            del data["expected_failure"]["conditions"]
+        return digest(data)
 
 
 class Candidate(Strict):
@@ -146,6 +219,26 @@ class Ranking(Strict):
         return self.entries[0].candidate_id
 
 
+class AssertionEvidence(Strict):
+    """What the failing assertion itself exercised, read from the approved test source at the failing line.
+
+    ``statement``  the whole statement that failed, not just its first line.
+    ``bindings``   values recorded for that invocation: the assertion's message argument (JUnit ``msg ==> ...``)
+                   or the test function's arguments (pytest prints them first in the report).
+    ``inputs``     the string expressions in the statement, evaluated with those bindings.
+    ``unresolved`` names used in those expressions whose value the report did not record.
+    """
+
+    location: str
+    source_sha256: str
+    statement: str
+    message: str = ""
+    bindings: dict[str, str] = Field(default_factory=dict)
+    parameter: str | None = None
+    inputs: list[str] = Field(default_factory=list)
+    unresolved: list[str] = Field(default_factory=list)
+
+
 class TestOutcome(Strict):
     __test__ = False  # not a pytest test class
 
@@ -159,6 +252,7 @@ class TestOutcome(Strict):
     failing_line: str | None = None
     production_frames: list[str] = Field(default_factory=list)
     trace_excerpt: str | None = None
+    assertion: AssertionEvidence | None = None
 
 
 class SideRun(Strict):

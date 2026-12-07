@@ -30,7 +30,8 @@ from regression_replay.gitrepo import Repo  # noqa: E402
 from regression_replay.models import CandidatePool, Claim, SideRun  # noqa: E402
 from regression_replay.profile import load_profile  # noqa: E402
 from regression_replay.ranking import DEFAULT_MODEL, RankingError, SieClient, rank  # noqa: E402
-from regression_replay.verify import _identity_problems, decide  # noqa: E402
+from regression_replay import rules_v1  # noqa: E402  (the rules every recorded verdict was produced with)
+from regression_replay.verify import _identity_problems  # noqa: E402
 
 RESULTS = ROOT / "benchmarks" / "results"
 STRATEGIES = ("changed_first", "bm25", "sie")
@@ -217,7 +218,10 @@ def evidence_rows(entry: dict) -> list[dict]:
         record = load_json(path)
         att, dec, runs = record["attempt"], record["decision"], record["runs"]
         side_runs = [SideRun.model_validate(r) for r in runs]
-        recomputed = decide(Claim.model_validate(plan["claim"]), side_runs).verdict
+        # These are the historical, as-recorded verdicts. They must be exactly what the rules in force at the time
+        # (frozen in regression_replay/rules_v1.py) give from the stored records. Re-evaluation under the current rules is a
+        # separate artifact (benchmarks/recheck.py -> benchmarks/results/recheck.json) and never overwrites them.
+        recomputed = rules_v1.decide(Claim.model_validate(plan["claim"]), side_runs).verdict
         if recomputed != dec["verdict"]:
             raise ValueError(f"{entry['run_id']} attempt {att['attempt']}: stored {dec['verdict']} but recomputed {recomputed}")
         base = [r for r in runs if r["side"] == "baseline"]

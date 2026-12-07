@@ -68,7 +68,17 @@ class ReplayPlan(Strict):
                 "test_file_sha256": attempt.test_file_sha256,
                 "overlays": sorted((o.path, o.kind, o.applies_to, o.sha256) for o in attempt.overlays),
                 "services": attempt.services, "image": self.image, "limits": self.limits, "repeats": self.repeats,
-                "claim": self.claim_fingerprint, "operations": ["prepare_workspace", "execute_test"]}
+                # recomputed from the claim itself, so an edited claim cannot reuse an approval by keeping the old
+                # stored fingerprint
+                "claim": self.claim.fingerprint(), "operations": ["prepare_workspace", "execute_test"]}
+
+    def claim_problems(self) -> list[str]:
+        """The stored claim fingerprint must equal the fingerprint recomputed from the stored claim."""
+        recomputed = self.claim.fingerprint()
+        if recomputed != self.claim_fingerprint:
+            return [f"the claim changed after planning (stored fingerprint {self.claim_fingerprint[:12]}, "
+                    f"recomputed {recomputed[:12]})"]
+        return []
 
 
 def _java_refs(source: str) -> set[str]:

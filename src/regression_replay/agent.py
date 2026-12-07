@@ -238,7 +238,7 @@ class Agent:
     def execute(self, run: Run) -> str:
         plan = run.plan()
         policy = Policy(run.audit, run.approvals())
-        changes = self.environment_changes(plan)
+        changes = plan.claim_problems() + self.environment_changes(plan)
         if changes:
             reason = "; ".join(changes) + ". Execution uses only the approved environment: plan and approve again."
             run.audit.record("execute_test", "denied", "scope changed", reason,

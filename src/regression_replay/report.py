@@ -14,7 +14,9 @@ from urllib.parse import quote
 
 from .text import md_code, md_text, safe_url
 from .models import Candidate, Claim, SideRun
-from .verify import _identity_problems, decide
+from . import rules_v1
+from .plan import AttemptPlan, ReplayPlan
+from .verify import ApprovedScope, _identity_problems, decide
 
 SYMBOL = {"passed": "✓ PASSED", "failed": "✗ FAILED", "invalid": "! INVALID"}
 VERDICT_TEXT = {
@@ -199,15 +201,24 @@ def summarise(run_dir: Path) -> dict:
     for record in data["attempts"]:
         runs = [SideRun.model_validate(r) for r in record["runs"]]
         claim = Claim.model_validate(plan["claim"])
-        recheck = decide(claim, runs)
         stored = record["decision"]
+        # Re-check the stored verdict with the rules it was recorded under; a record never changes its own verdict.
+        if stored.get("rules", rules_v1.RULES) == rules_v1.RULES:
+            recheck = rules_v1.decide(claim, runs)
+        else:
+            attempt_plan = next((a for a in plan.get("attempts", []) if a["attempt"] == record["attempt"]["attempt"]), None)
+            scope = ApprovedScope.from_plan(ReplayPlan.model_validate(plan), AttemptPlan.model_validate(attempt_plan)) \
+                if attempt_plan else None
+            recheck = decide(claim, runs, scope)
         number = record["attempt"]["attempt"]
         candidate = by_id.get(record["attempt"]["candidate_id"])
         run_rows = [{"side": r.side, "repeat": r.repeat, "status": r.status, "revision": r.revision,
                      "exit_code": r.exit_code, "duration_s": r.duration_s, "test_file_sha256": r.test_file_sha256,
                      "started_at": r.started_at, "problems": r.problems, "failure_match": r.failure_match,
                      "failure_match_reason": r.failure_match_reason, "imported_module": r.imported_module,
-                     "outcome": r.outcomes[0].model_dump() if r.outcomes else None,
+                     # older records have no assertion evidence; leave the key out so their reports stay identical
+                     "outcome": r.outcomes[0].model_dump(exclude={"assertion"} if r.outcomes[0].assertion is None else None)
+                     if r.outcomes else None,
                      "evidence": evidence_links(run_dir, number, r, records), "xml_files": r.xml_files} for r in runs]
         overlap = input_overlap(plan["claim"], candidate)
         observed = observed_failure(run_rows, overlap["present"] + overlap["missing"])

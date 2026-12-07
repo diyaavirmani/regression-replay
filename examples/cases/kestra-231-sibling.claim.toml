@@ -1,4 +1,7 @@
-# Second symptom from the same issue #216, used only for the ranking comparison (same pool, same PR).
+# Second symptom from the same issue #216 (null beside a wrapper), first written for the ranking comparison only.
+# Claim v2 (2026-12-07): adds the structured input condition below, quoted from the report. It was written after both
+# kestra-231 recordings existed, so results under it are a retrospective re-analysis, never an approved execution.
+# v1 (no condition) is preserved in examples/cases/history/kestra-231-sibling.v1.claim.toml.
 repository = "kestra-io/plugin-mongodb"
 source_url = "https://github.com/kestra-io/plugin-mongodb/issues/216"
 issue_title = "Load drops a null next to an $oid wrapper without an error"
@@ -11,3 +14,8 @@ out_of_scope = ["behaviour on a running Kestra server"]
 
 [expected_failure]
 observable = "missing_exception"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "an $oid wrapper with a sibling field whose value is null, inside one object"
+any_of = ["{\"$oid\": ..., \"x\": null}"]

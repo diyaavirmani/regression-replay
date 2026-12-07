@@ -1,0 +1,15 @@
+# Claim v1 for kestra-io/plugin-mongodb issue #216, preserved verbatim from the approved plan of
+# evidence/kestra-231-guided-20261204T093818Z-b4ddbe/plan.json (claim_fingerprint 17c77d6073a8f5cb).
+# Superseded on 2026-12-04 by v2 (assertion_terms), now examples/cases/kestra-231.claim.toml.
+repository = "kestra-io/plugin-mongodb"
+source_url = "https://github.com/kestra-io/plugin-mongodb/issues/216"
+issue_title = "Load stores {\"$date\": null} as a plain object and drops a null next to an $oid wrapper without an error"
+reported_symptom = "Load accepts an Extended JSON wrapper that holds null, such as {\"$date\": null} or {\"$numberLong\": null}, and stores it as a plain object with no error, while other malformed wrappers fail with the record and field."
+triggering_input = "a JSON lines record like {\"_id\": 2, \"value\": {\"$date\": null}}"
+expected_behavior = "Load rejects a wrapper whose value is null, like any other malformed Extended JSON wrapper, and the error names the record number and the field."
+affected_component = "Load, Extended JSON wrapper decoding"
+observable_assertion = "Load rejects a null-valued Extended JSON wrapper with an error that identifies the record and field"
+out_of_scope = ["behaviour on a running Kestra server (only the plugin's Load.source path is exercised)", "the null-sibling case ({\"$oid\": ..., \"x\": null}), which is a separate symptom"]
+
+[expected_failure]
+observable = "missing_exception"

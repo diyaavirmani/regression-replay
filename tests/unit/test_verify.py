@@ -72,4 +72,4 @@ def test_clarification_withholds_a_verdict():
 
 
 def test_decide_takes_no_ranking_or_model_input():
-    assert list(inspect.signature(decide).parameters) == ["claim", "runs"]
+    assert list(inspect.signature(decide).parameters) == ["claim", "runs", "scope"]

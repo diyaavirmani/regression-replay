@@ -24,3 +24,5 @@ jobs:
       - run: ruff check .
       - run: git config --global user.email ci@example.invalid && git config --global user.name ci
       - run: python -m pytest -q
+      # Independent re-check of every recorded replay from committed evidence (no keys, Docker or clones).
+      - run: python benchmarks/recheck.py

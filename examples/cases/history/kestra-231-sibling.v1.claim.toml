@@ -1,0 +1,13 @@
+# Second symptom from the same issue #216, used only for the ranking comparison (same pool, same PR).
+repository = "kestra-io/plugin-mongodb"
+source_url = "https://github.com/kestra-io/plugin-mongodb/issues/216"
+issue_title = "Load drops a null next to an $oid wrapper without an error"
+reported_symptom = "In {\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null} the null sibling x is silently dropped and the ObjectId stored, while the same wrapper with \"x\": 1 fails as expected."
+triggering_input = "a record like {\"_id\": 2, \"o\": {\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}}"
+expected_behavior = "A null sibling next to a wrapper fails like any other sibling, with the record and field."
+affected_component = "Load, Extended JSON wrapper decoding"
+observable_assertion = "Load rejects a wrapper with a null sibling field and names the record and field"
+out_of_scope = ["behaviour on a running Kestra server"]
+
+[expected_failure]
+observable = "missing_exception"

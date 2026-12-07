@@ -1,4 +1,4 @@
-"""Command line interface: ``rr doctor | sie-warmup | prepare | discover | plan | approval | approve | run | report | demo-blocked``."""
+"""Command line interface: ``rr doctor | sie-warmup | prepare | discover | plan | approval | approve | run | report | recheck | demo-blocked``."""
 from __future__ import annotations
 
 import argparse
@@ -334,6 +334,37 @@ def cmd_history(args) -> int:
     return 0
 
 
+def cmd_recheck(args) -> int:
+    """Re-check a recorded attempt offline from its committed evidence (no Docker, keys or clones)."""
+    from .recheck import SourceStore, recheck_attempt
+    run_dir = Path(args.run_dir)
+    claim = load_claim(Path(args.claim)) if args.claim else None
+    attempts = [args.attempt] if args.attempt else sorted(int(p.parent.name.split("-")[1])
+                                                         for p in run_dir.glob("attempt-*/attempt.json"))
+    if not attempts:
+        print(f"no recorded attempt in {run_dir}", file=sys.stderr)
+        return 2
+    store = SourceStore(Path(args.sources))
+    failed = False
+    results = []
+    for number in attempts:
+        r = recheck_attempt(run_dir, number, store, claim=claim, profiles=Path(args.profiles))
+        failed = failed or bool(r.integrity)
+        results.append(r.to_dict())
+        if not args.json:
+            label = "approved claim" if r.approved_claim else "a different claim (re-analysis, not an approved run)"
+            print(f"attempt {number}: recorded {r.recorded_verdict}, recomputed {r.verdict} under {label}")
+            print(f"  from: {', '.join(r.provenance)}; test source {r.source or 'not found'}")
+            for reason in r.decision.reasons:
+                print(f"  - {reason}")
+            for missing in r.decision.missing_evidence:
+                print(f"  missing evidence: {missing}")
+            print(f"  next action: {r.decision.next_action}")
+    if args.json:
+        print(json.dumps(results, indent=2))
+    return 1 if failed else 0
+
+
 def cmd_demo_blocked(args) -> int:
     """Ask the policy for destructive or out-of-scope actions. Each is denied before any worker exists,
     even when an approval bound to that exact scope is present."""
@@ -432,6 +463,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("run")
     p.add_argument("--dest", default="evidence")
     p.set_defaults(func=cmd_export)
+    p = sub.add_parser("recheck", help="V1: re-check a recorded attempt offline from its committed evidence")
+    p.add_argument("run_dir", help="a recorded run folder, e.g. evidence/<run_id>")
+    p.add_argument("--attempt", type=int, help="attempt number (default: every recorded attempt)")
+    p.add_argument("--claim", help="re-analyse the saved observations under another claim file (not an approved run)")
+    p.add_argument("--sources", default="evidence/sources", help="content-addressed test sources (default: %(default)s)")
+    p.add_argument("--profiles", default="profiles", help="repository profiles (default: %(default)s)")
+    p.add_argument("--json", action="store_true", help="print the full result as JSON")
+    p.set_defaults(func=cmd_recheck)
     p = sub.add_parser("demo-blocked", help="ask the policy for destructive actions and record the denials")
     p.add_argument("--runs-dir")
     p.set_defaults(func=cmd_demo_blocked)

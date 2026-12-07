@@ -15,7 +15,7 @@ from .plan import AttemptPlan, ReplayPlan
 from .policy import Policy
 from .profile import Profile
 from .sandbox import Docker, Limits, SandboxError
-from .verify import Decision, decide
+from .verify import ApprovedScope, Decision, decide
 
 
 class ReplayBlocked(RuntimeError):
@@ -168,6 +168,8 @@ def run_side(repo: Repo, profile: Profile, plan: ReplayPlan, attempt: AttemptPla
 
 def run_attempt(repo: Repo, profile: Profile, plan: ReplayPlan, attempt: AttemptPlan, run_dir: Path,
                 docker: Docker, policy: Policy, log=print) -> tuple[list[SideRun], Decision]:
+    if plan.claim_problems():
+        raise ReplayBlocked("; ".join(plan.claim_problems()) + ": plan and approve again")
     scope = plan.scope(attempt)
     for tool in ("prepare_workspace", "execute_test"):
         decision = policy.authorize(tool, scope, {"selector": attempt.selector, "attempt": attempt.attempt})
@@ -190,7 +192,7 @@ def run_attempt(repo: Repo, profile: Profile, plan: ReplayPlan, attempt: Attempt
         # stop repeating early when the first pair is already invalid: more runs cannot rescue it
         if repeat == 1 and any(r.status == "invalid" for r in runs):
             break
-    decision = decide(plan.claim, runs)
+    decision = decide(plan.claim, runs, ApprovedScope.from_plan(plan, attempt))
     policy.audit.record("compare_evidence", "permitted", "not required", "deterministic verdict",
                         result=decision.verdict, artifact=str(attempt_dir.relative_to(run_dir)))
     (attempt_dir / "attempt.json").write_text(json.dumps({"attempt": attempt.model_dump(), "decision": decision.to_dict(),

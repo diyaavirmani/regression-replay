@@ -1,0 +1,904 @@
+{
+  "acceptance": {
+    "recomputed": {
+      "abstentions_on_acceptable_tests": 4,
+      "acceptable_attempts": 7,
+      "control_attempts": 4,
+      "correct_acceptances": 3,
+      "correct_rejections_on_controls": 4,
+      "false_acceptances_on_controls": 0
+    },
+    "recorded": {
+      "abstentions_on_acceptable_tests": 0,
+      "acceptable_attempts": 7,
+      "control_attempts": 4,
+      "correct_acceptances": 7,
+      "correct_rejections_on_controls": 4,
+      "false_acceptances_on_controls": 0
+    }
+  },
+  "attempts": [
+    {
+      "acceptable_test": true,
+      "approved_claim_fingerprint": "17c77d6073a8f5cb0f79f4bc84151d9e67dfa915e1ccb723ce1afa084809b7b8",
+      "attempt": 1,
+      "changed": true,
+      "control": false,
+      "distinct_key": [
+        "kestra-231/null-wrapper",
+        "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+        "bd7150a511f624d2f55f0251ababa6f08307cfde",
+        "d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff",
+        "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+      ],
+      "evidence_path": "evidence/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1",
+      "integrity": [],
+      "missing_evidence": [
+        "a condition quoted from the report that the failing assertion must show, such as the distinguishing input"
+      ],
+      "mode": "guided",
+      "next_action": "write a new claim version with the report's distinguishing input as a condition, have it approved, and re-evaluate the recorded evidence",
+      "provenance": [
+        "original JUnit XML"
+      ],
+      "query_id": "kestra-231/null-wrapper",
+      "reasons": [
+        "baseline failed, but the evidence cannot tie it to the claim: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279); but the claim names no input or observable condition, so this failure cannot be told apart from any other failing assertion of the same kind",
+        "candidate passed",
+        "baseline run 1: stored failure_match=True disagrees with the recomputation (None); the recomputation is used",
+        "baseline run 2: stored failure_match=True disagrees with the recomputation (None); the recomputation is used"
+      ],
+      "recomputed_verdict": "UNVERIFIED",
+      "recorded_reproduced_by_rules_v1": true,
+      "recorded_verdict": "VERIFIED",
+      "red_to_green_verdict": "VERIFIED",
+      "retrospective_under_current_claim": {
+        "claim": "examples/cases/kestra-231.claim.toml",
+        "claim_fingerprint": "b6aac1274938dcd9cd056a861c1d0dae4c701cd642c9d6706f74d602d03b1d5d",
+        "reasons": [
+          "baseline failed for the claimed reason: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279); observable condition '$date' found in 'var e = assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\\\"_id\\\\\": 1, \\\\\"name\\\\\": \\\\\"valid\\\\\"}\", \"{\\\\\"_id\\\\...'",
+          "candidate passed the identical test"
+        ],
+        "verdict": "VERIFIED"
+      },
+      "retry": false,
+      "role": "main",
+      "run_id": "kestra-231-guided-20261204T093818Z-b4ddbe",
+      "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+      "selection": "reviewer (guided)",
+      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+    },
+    {
+      "acceptable_test": false,
+      "approved_claim_fingerprint": "17c77d6073a8f5cb0f79f4bc84151d9e67dfa915e1ccb723ce1afa084809b7b8",
+      "attempt": 1,
+      "changed": false,
+      "control": true,
+      "distinct_key": [
+        "kestra-231/null-wrapper",
+        "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+        "bd7150a511f624d2f55f0251ababa6f08307cfde",
+        "d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff",
+        "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+      ],
+      "evidence_path": "evidence/kestra-231-guided-20261204T093822Z-cba8af/attempt-1",
+      "integrity": [],
+      "missing_evidence": [],
+      "mode": "guided",
+      "next_action": "try one distinct candidate that covers the missing condition",
+      "provenance": [
+        "original JUnit XML"
+      ],
+      "query_id": "kestra-231/null-wrapper",
+      "reasons": [
+        "the test passed on both revisions, so it cannot detect the reported bug"
+      ],
+      "recomputed_verdict": "NOT_DEMONSTRATED",
+      "recorded_reproduced_by_rules_v1": true,
+      "recorded_verdict": "NOT_DEMONSTRATED",
+      "red_to_green_verdict": "NOT_DEMONSTRATED",
+      "retrospective_under_current_claim": {
+        "claim": "examples/cases/kestra-231.claim.toml",
+        "claim_fingerprint": "b6aac1274938dcd9cd056a861c1d0dae4c701cd642c9d6706f74d602d03b1d5d",
+        "reasons": [
+          "the test passed on both revisions, so it cannot detect the reported bug"
+        ],
+        "verdict": "NOT_DEMONSTRATED"
+      },
+      "retry": false,
+      "role": "main",
+      "run_id": "kestra-231-guided-20261204T093822Z-cba8af",
+      "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+      "selection": "reviewer (guided)",
+      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+    },
+    {
+      "acceptable_test": true,
+      "approved_claim_fingerprint": "b6aac1274938dcd9cd056a861c1d0dae4c701cd642c9d6706f74d602d03b1d5d",
+      "attempt": 1,
+      "changed": false,
+      "control": false,
+      "distinct_key": [
+        "kestra-231/null-wrapper",
+        "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+        "bd7150a511f624d2f55f0251ababa6f08307cfde",
+        "d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff",
+        "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+      ],
+      "evidence_path": "evidence/kestra-231-blind-changed_first-20261204T101742Z-21b075/attempt-1",
+      "integrity": [],
+      "missing_evidence": [],
+      "mode": "blind",
+      "next_action": "the fix is demonstrated for this test; review the unproven claims before approving",
+      "provenance": [
+        "original JUnit XML"
+      ],
+      "query_id": "kestra-231/null-wrapper",
+      "reasons": [
+        "baseline failed for the claimed reason: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279); observable condition '$date' found in 'var e = assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\\\"_id\\\\\": 1, \\\\\"name\\\\\": \\\\\"valid\\\\\"}\", \"{\\\\\"_id\\\\...'",
+        "candidate passed the identical test"
+      ],
+      "recomputed_verdict": "VERIFIED",
+      "recorded_reproduced_by_rules_v1": true,
+      "recorded_verdict": "VERIFIED",
+      "red_to_green_verdict": "VERIFIED",
+      "retrospective_under_current_claim": null,
+      "retry": false,
+      "role": "main",
+      "run_id": "kestra-231-blind-changed_first-20261204T101742Z-21b075",
+      "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+      "selection": "changed_first",
+      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+    },
+    {
+      "acceptable_test": false,
+      "approved_claim_fingerprint": "b6aac1274938dcd9cd056a861c1d0dae4c701cd642c9d6706f74d602d03b1d5d",
+      "attempt": 1,
+      "changed": false,
+      "control": true,
+      "distinct_key": [
+        "kestra-231/null-wrapper",
+        "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+        "bd7150a511f624d2f55f0251ababa6f08307cfde",
+        "d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff",
+        "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+      ],
+      "evidence_path": "evidence/kestra-231-blind-bm25-20261204T101745Z-807013/attempt-1",
+      "integrity": [],
+      "missing_evidence": [],
+      "mode": "blind",
+      "next_action": "choose a test whose failing assertion exercises the claimed condition; this test's failure supports a different input or check",
+      "provenance": [
+        "original JUnit XML"
+      ],
+      "query_id": "kestra-231/null-wrapper",
+      "reasons": [
+        "baseline failed, but not for the claimed reason: the failing assertion does not show the claimed observable ($date | $numberLong); it exercised: {\"_id\": 2, \"o\": {\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}}"
+      ],
+      "recomputed_verdict": "UNVERIFIED",
+      "recorded_reproduced_by_rules_v1": true,
+      "recorded_verdict": "UNVERIFIED",
+      "red_to_green_verdict": "VERIFIED",
+      "retrospective_under_current_claim": null,
+      "retry": false,
+      "role": "main",
+      "run_id": "kestra-231-blind-bm25-20261204T101745Z-807013",
+      "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "selection": "bm25",
+      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+    },
+    {
+      "acceptable_test": false,
+      "approved_claim_fingerprint": "e5838d8478622be2d791382ee33d2b0070b22703c55713bc6e6fc103e96f80ea",
+      "attempt": 1,
+      "changed": false,
+      "control": true,
+      "distinct_key": [
+        "kestra-208/json-size",
+        "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+        "c2c38c8bb414950f8fbe66ff9954b65590722147",
+        "69195f1de8f9113a422bb82990900197ae3acf50",
+        "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97"
+      ],
+      "evidence_path": "evidence/kestra-208-guided-20261204T095727Z-efef6a/attempt-1",
+      "integrity": [],
+      "missing_evidence": [],
+      "mode": "guided",
+      "next_action": "try one distinct candidate that covers the missing condition",
+      "provenance": [
+        "original JUnit XML"
+      ],
+      "query_id": "kestra-208/json-size",
+      "reasons": [
+        "the test passed on both revisions, so it cannot detect the reported bug"
+      ],
+      "recomputed_verdict": "NOT_DEMONSTRATED",
+      "recorded_reproduced_by_rules_v1": true,
+      "recorded_verdict": "NOT_DEMONSTRATED",
+      "red_to_green_verdict": "NOT_DEMONSTRATED",
+      "retrospective_under_current_claim": {
+        "claim": "examples/cases/kestra-208.claim.toml",
+        "claim_fingerprint": "d1d4294701ddc45e2d96eaf7cfd004fb98213179707ebf31926a91a821a20635",
+        "reasons": [
+          "the test passed on both revisions, so it cannot detect the reported bug"
+        ],
+        "verdict": "NOT_DEMONSTRATED"
+      },
+      "retry": false,
+      "role": "main",
+      "run_id": "kestra-208-guided-20261204T095727Z-efef6a",
+      "selected_test": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
+      "selection": "reviewer (guided)",
+      "test_source": "evidence/sources/6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97.java"
+    },
+    {
+      "acceptable_test": true,
+      "approved_claim_fingerprint": "e5838d8478622be2d791382ee33d2b0070b22703c55713bc6e6fc103e96f80ea",
+      "attempt": 2,
+      "changed": true,
+      "control": false,
+      "distinct_key": [
+        "kestra-208/json-size",
+        "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+        "c2c38c8bb414950f8fbe66ff9954b65590722147",
+        "69195f1de8f9113a422bb82990900197ae3acf50",
+        "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97"
+      ],
+      "evidence_path": "evidence/kestra-208-guided-20261204T095727Z-efef6a/attempt-2",
+      "integrity": [],
+      "missing_evidence": [
+        "a specific condition quoted from the report, such as the distinguishing input or the exact text the check should produce"
+      ],
+      "mode": "guided",
+      "next_action": "write a new claim version with a specific condition, have it approved, and re-evaluate",
+      "provenance": [
+        "original JUnit XML"
+      ],
+      "query_id": "kestra-208/json-size",
+      "reasons": [
+        "baseline failed, but the evidence cannot tie it to the claim: AssertionError at OutputsSizeWarningTest.java:78; only generic words matched (warn), which many unrelated assertions would also show",
+        "candidate passed",
+        "baseline run 1: stored failure_match=True disagrees with the recomputation (None); the recomputation is used",
+        "baseline run 2: stored failure_match=True disagrees with the recomputation (None); the recomputation is used"
+      ],
+      "recomputed_verdict": "UNVERIFIED",
+      "recorded_reproduced_by_rules_v1": true,
+      "recorded_verdict": "VERIFIED",
+      "red_to_green_verdict": "VERIFIED",
+      "retrospective_under_current_claim": {
+        "claim": "examples/cases/kestra-208.claim.toml",
+        "claim_fingerprint": "d1d4294701ddc45e2d96eaf7cfd004fb98213179707ebf31926a91a821a20635",
+        "reasons": [
+          "baseline failed for the claimed reason: AssertionError at OutputsSizeWarningTest.java:78; observable condition 'store: true' found in 'assertThat(warnings, contains(allOf(containsString(\"7000 rows\"), containsString(\"store: true\"))));'",
+          "candidate passed the identical test"
+        ],
+        "verdict": "VERIFIED"
+      },
+      "retry": true,
+      "role": "main",
+      "run_id": "kestra-208-guided-20261204T095727Z-efef6a",
+      "selected_test": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "selection": "bm25 (retry)",
+      "test_source": "evidence/sources/6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97.java"
+    },
+    {
+      "acceptable_test": true,
+      "approved_claim_fingerprint": "1a8053c8906a76e585d3d50963add1b3640b420717509889a6d41c542c9d63be",
+      "attempt": 1,
+      "changed": true,
+      "control": false,
+      "distinct_key": [
+        "humanize-354/fractional",
+        "tests/test_number.py::test_fractional[2.9999999-3]",
+        "e1a5c7c9efe9f82edc89a2df8c2b599516a87dcb",
+        "08cf2c3026cfd7c553e397e1d91ea069eb2a4978",
+        "c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211"
+      ],
+      "evidence_path": "evidence/humanize-354-20261204T094750Z-4c84ae/attempt-1",
+      "integrity": [],
+      "missing_evidence": [
+        "a specific condition quoted from the report, such as the distinguishing input or the exact text the check should produce"
+      ],
+      "mode": "blind",
+      "next_action": "write a new claim version with a specific condition, have it approved, and re-evaluate",
+      "provenance": [
+        "original JUnit XML"
+      ],
+      "query_id": "humanize-354/fractional",
+      "reasons": [
+        "baseline failed, but the evidence cannot tie it to the claim: AssertionError at test_number.py:198; only generic words matched (fractional), which many unrelated assertions would also show",
+        "candidate passed",
+        "baseline run 1: stored failure_match=True disagrees with the recomputation (None); the recomputation is used",
+        "baseline run 2: stored failure_match=True disagrees with the recomputation (None); the recomputation is used"
+      ],
+      "recomputed_verdict": "UNVERIFIED",
+      "recorded_reproduced_by_rules_v1": true,
+      "recorded_verdict": "VERIFIED",
+      "red_to_green_verdict": "VERIFIED",
+      "retrospective_under_current_claim": {
+        "claim": "examples/cases/humanize-354.claim.toml",
+        "claim_fingerprint": "0cf2b4aecfa921f482ca755144951b2f3aeace01a557f6550a7d2846bff8a7cf",
+        "reasons": [
+          "baseline failed for the claimed reason: AssertionError at test_number.py:198; input condition '2.9999999' found in \"assert humanize.fractional(2.9999999) == '3'\"",
+          "candidate passed the identical test"
+        ],
+        "verdict": "VERIFIED"
+      },
+      "retry": false,
+      "role": "development",
+      "run_id": "humanize-354-20261204T094750Z-4c84ae",
+      "selected_test": "tests/test_number.py::test_fractional[2.9999999-3]",
+      "selection": "bm25",
+      "test_source": "evidence/sources/c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211.py"
+    },
+    {
+      "acceptable_test": true,
+      "approved_claim_fingerprint": "1f06fbaaabdd9d3afd995a4a29f4fdac91e2793f22c68196a8adca97582a5904",
+      "attempt": 1,
+      "changed": false,
+      "control": false,
+      "distinct_key": [
+        "humanize-479/far-future",
+        "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+        "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+        "318888db38ac12e5aaf3144546a11b8ebe60555d",
+        "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+      ],
+      "evidence_path": "evidence/humanize-479-holdout-bm25-20261204T104059Z-869338/attempt-1",
+      "integrity": [],
+      "missing_evidence": [],
+      "mode": "blind",
+      "next_action": "the fix is demonstrated for this test; review the unproven claims before approving",
+      "provenance": [
+        "original JUnit XML"
+      ],
+      "query_id": "humanize-479/far-future",
+      "reasons": [
+        "baseline failed for the claimed reason: OverflowError raised from /tmp/rr-site/humanize/time.py:66 via test_time.py:213",
+        "candidate passed the identical test"
+      ],
+      "recomputed_verdict": "VERIFIED",
+      "recorded_reproduced_by_rules_v1": true,
+      "recorded_verdict": "VERIFIED",
+      "red_to_green_verdict": "VERIFIED",
+      "retrospective_under_current_claim": null,
+      "retry": false,
+      "role": "holdout",
+      "run_id": "humanize-479-holdout-bm25-20261204T104059Z-869338",
+      "selected_test": "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+      "selection": "bm25",
+      "test_source": "evidence/sources/1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b.py"
+    },
+    {
+      "acceptable_test": false,
+      "approved_claim_fingerprint": "b6aac1274938dcd9cd056a861c1d0dae4c701cd642c9d6706f74d602d03b1d5d",
+      "attempt": 1,
+      "changed": false,
+      "control": true,
+      "distinct_key": [
+        "kestra-231/null-wrapper",
+        "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+        "bd7150a511f624d2f55f0251ababa6f08307cfde",
+        "d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff",
+        "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51"
+      ],
+      "evidence_path": "evidence/kestra-231-blind-sie-20261204T111441Z-096b44/attempt-1",
+      "integrity": [],
+      "missing_evidence": [],
+      "mode": "blind",
+      "next_action": "choose a test whose failing assertion exercises the claimed condition; this test's failure supports a different input or check",
+      "provenance": [
+        "original JUnit XML"
+      ],
+      "query_id": "kestra-231/null-wrapper",
+      "reasons": [
+        "baseline failed, but not for the claimed reason: the failing assertion does not show the claimed observable ($date | $numberLong); it exercised: {\"_id\": 2, \"o\": {\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}}"
+      ],
+      "recomputed_verdict": "UNVERIFIED",
+      "recorded_reproduced_by_rules_v1": true,
+      "recorded_verdict": "UNVERIFIED",
+      "red_to_green_verdict": "VERIFIED",
+      "retrospective_under_current_claim": null,
+      "retry": false,
+      "role": "main",
+      "run_id": "kestra-231-blind-sie-20261204T111441Z-096b44",
+      "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "selection": "sie",
+      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+    },
+    {
+      "acceptable_test": true,
+      "approved_claim_fingerprint": "e5838d8478622be2d791382ee33d2b0070b22703c55713bc6e6fc103e96f80ea",
+      "attempt": 1,
+      "changed": true,
+      "control": false,
+      "distinct_key": [
+        "kestra-208/json-size",
+        "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+        "c2c38c8bb414950f8fbe66ff9954b65590722147",
+        "69195f1de8f9113a422bb82990900197ae3acf50",
+        "6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97"
+      ],
+      "evidence_path": "evidence/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1",
+      "integrity": [],
+      "missing_evidence": [
+        "a specific condition quoted from the report, such as the distinguishing input or the exact text the check should produce"
+      ],
+      "mode": "blind",
+      "next_action": "write a new claim version with a specific condition, have it approved, and re-evaluate",
+      "provenance": [
+        "original JUnit XML"
+      ],
+      "query_id": "kestra-208/json-size",
+      "reasons": [
+        "baseline failed, but the evidence cannot tie it to the claim: AssertionError at OutputsSizeWarningTest.java:78; only generic words matched (warn), which many unrelated assertions would also show",
+        "candidate passed",
+        "baseline run 1: stored failure_match=True disagrees with the recomputation (None); the recomputation is used",
+        "baseline run 2: stored failure_match=True disagrees with the recomputation (None); the recomputation is used"
+      ],
+      "recomputed_verdict": "UNVERIFIED",
+      "recorded_reproduced_by_rules_v1": true,
+      "recorded_verdict": "VERIFIED",
+      "red_to_green_verdict": "VERIFIED",
+      "retrospective_under_current_claim": {
+        "claim": "examples/cases/kestra-208.claim.toml",
+        "claim_fingerprint": "d1d4294701ddc45e2d96eaf7cfd004fb98213179707ebf31926a91a821a20635",
+        "reasons": [
+          "baseline failed for the claimed reason: AssertionError at OutputsSizeWarningTest.java:78; observable condition 'store: true' found in 'assertThat(warnings, contains(allOf(containsString(\"7000 rows\"), containsString(\"store: true\"))));'",
+          "candidate passed the identical test"
+        ],
+        "verdict": "VERIFIED"
+      },
+      "retry": false,
+      "role": "main",
+      "run_id": "kestra-208-blind-sie-20261204T111447Z-483061",
+      "selected_test": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "selection": "sie",
+      "test_source": "evidence/sources/6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97.java"
+    },
+    {
+      "acceptable_test": true,
+      "approved_claim_fingerprint": "1f06fbaaabdd9d3afd995a4a29f4fdac91e2793f22c68196a8adca97582a5904",
+      "attempt": 1,
+      "changed": false,
+      "control": false,
+      "distinct_key": [
+        "humanize-479/far-future",
+        "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+        "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+        "318888db38ac12e5aaf3144546a11b8ebe60555d",
+        "1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b"
+      ],
+      "evidence_path": "evidence/humanize-479-postfreeze-sie-20261204T111453Z-2b17f1/attempt-1",
+      "integrity": [],
+      "missing_evidence": [],
+      "mode": "blind",
+      "next_action": "the fix is demonstrated for this test; review the unproven claims before approving",
+      "provenance": [
+        "original JUnit XML"
+      ],
+      "query_id": "humanize-479/far-future",
+      "reasons": [
+        "baseline failed for the claimed reason: OverflowError raised from /tmp/rr-site/humanize/time.py:66 via test_time.py:213",
+        "candidate passed the identical test"
+      ],
+      "recomputed_verdict": "VERIFIED",
+      "recorded_reproduced_by_rules_v1": true,
+      "recorded_verdict": "VERIFIED",
+      "red_to_green_verdict": "VERIFIED",
+      "retrospective_under_current_claim": null,
+      "retry": false,
+      "role": "post-freeze",
+      "run_id": "humanize-479-postfreeze-sie-20261204T111453Z-2b17f1",
+      "selected_test": "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
+      "selection": "sie",
+      "test_source": "evidence/sources/1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b.py"
+    }
+  ],
+  "changed": [
+    {
+      "attempt": 1,
+      "evidence_path": "evidence/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1",
+      "new": "UNVERIFIED",
+      "old": "VERIFIED",
+      "reason": "baseline failed, but the evidence cannot tie it to the claim: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279); but the claim names no input or observable condition, so this failure cannot be told apart from any other failing assertion of the same kind",
+      "run_id": "kestra-231-guided-20261204T093818Z-b4ddbe"
+    },
+    {
+      "attempt": 2,
+      "evidence_path": "evidence/kestra-208-guided-20261204T095727Z-efef6a/attempt-2",
+      "new": "UNVERIFIED",
+      "old": "VERIFIED",
+      "reason": "baseline failed, but the evidence cannot tie it to the claim: AssertionError at OutputsSizeWarningTest.java:78; only generic words matched (warn), which many unrelated assertions would also show",
+      "run_id": "kestra-208-guided-20261204T095727Z-efef6a"
+    },
+    {
+      "attempt": 1,
+      "evidence_path": "evidence/humanize-354-20261204T094750Z-4c84ae/attempt-1",
+      "new": "UNVERIFIED",
+      "old": "VERIFIED",
+      "reason": "baseline failed, but the evidence cannot tie it to the claim: AssertionError at test_number.py:198; only generic words matched (fractional), which many unrelated assertions would also show",
+      "run_id": "humanize-354-20261204T094750Z-4c84ae"
+    },
+    {
+      "attempt": 1,
+      "evidence_path": "evidence/kestra-208-blind-sie-20261204T111447Z-483061/attempt-1",
+      "new": "UNVERIFIED",
+      "old": "VERIFIED",
+      "reason": "baseline failed, but the evidence cannot tie it to the claim: AssertionError at OutputsSizeWarningTest.java:78; only generic words matched (warn), which many unrelated assertions would also show",
+      "run_id": "kestra-208-blind-sie-20261204T111447Z-483061"
+    }
+  ],
+  "controls": {
+    "attempt_level": {
+      "of": 4,
+      "red_to_green": 2,
+      "regression_replay_recomputed": 0,
+      "regression_replay_recorded": 0
+    },
+    "distinct_level": {
+      "of": 3,
+      "red_to_green": 1,
+      "regression_replay_recomputed": 0,
+      "regression_replay_recorded": 0
+    },
+    "note": "false verifications on labelled controls; small sample, descriptive only"
+  },
+  "counts": {
+    "attempts": 11,
+    "recomputed": {
+      "NOT_DEMONSTRATED": 2,
+      "UNVERIFIED": 6,
+      "VERIFIED": 3
+    },
+    "recorded": {
+      "NOT_DEMONSTRATED": 2,
+      "UNVERIFIED": 2,
+      "VERIFIED": 7
+    },
+    "retrospective_under_current_claims": {
+      "attempts": 6,
+      "note": "claims revised after the recordings; not approved executions",
+      "verdicts": {
+        "NOT_DEMONSTRATED": 2,
+        "VERIFIED": 4
+      }
+    }
+  },
+  "diagnostics": {
+    "kestra-231": {
+      "before_fix_source": "reviewer's diagnostic on commit 1352802 (saved parsed outcomes, match flags recomputed per claim); reproduced in tests/unit/test_cross_claim.py before the fix",
+      "cells": [
+        {
+          "approved_claim": false,
+          "before_fix": "VERIFIED",
+          "claim": "inside",
+          "missing_evidence": [],
+          "next_action": "the fix is demonstrated for this test; review the unproven claims before approving",
+          "reasons": [
+            "baseline failed for the claimed reason: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279); observable condition '$date' found in 'var e = assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\\\"_id\\\\\": 1, \\\\\"name\\\\\": \\\\\"valid\\\\\"}\", \"{\\\\\"_id\\\\...'",
+            "candidate passed the identical test"
+          ],
+          "recording": "inside",
+          "required": "VERIFIED",
+          "verdict": "VERIFIED"
+        },
+        {
+          "approved_claim": true,
+          "before_fix": "UNVERIFIED",
+          "claim": "inside",
+          "missing_evidence": [],
+          "next_action": "choose a test whose failing assertion exercises the claimed condition; this test's failure supports a different input or check",
+          "reasons": [
+            "baseline failed, but not for the claimed reason: the failing assertion does not show the claimed observable ($date | $numberLong); it exercised: {\"_id\": 2, \"o\": {\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}}"
+          ],
+          "recording": "beside",
+          "required": "UNVERIFIED",
+          "verdict": "UNVERIFIED"
+        },
+        {
+          "approved_claim": false,
+          "before_fix": "VERIFIED",
+          "claim": "beside",
+          "missing_evidence": [],
+          "next_action": "choose a test whose failing assertion exercises the claimed condition; this test's failure supports a different input or check",
+          "reasons": [
+            "baseline failed, but not for the claimed reason: the failing assertion does not show the claimed input ({\"$oid\": ..., \"x\": null}); it exercised: {\"_id\": 1, \"name\": \"valid\"}; {\"_id\": 2, \"value\": {\"$date\": null}}",
+            "baseline run 1: stored failure_match=True disagrees with the recomputation (False); the recomputation is used",
+            "baseline run 2: stored failure_match=True disagrees with the recomputation (False); the recomputation is used"
+          ],
+          "recording": "inside",
+          "required": "UNVERIFIED",
+          "verdict": "UNVERIFIED"
+        },
+        {
+          "approved_claim": false,
+          "before_fix": "VERIFIED",
+          "claim": "beside",
+          "missing_evidence": [],
+          "next_action": "the fix is demonstrated for this test; review the unproven claims before approving",
+          "reasons": [
+            "baseline failed for the claimed reason: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:294); input condition '{\"$oid\": ..., \"x\": null}' found in '{\"_id\": 2, \"o\": {\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}}'",
+            "candidate passed the identical test",
+            "baseline run 1: stored failure_match=False disagrees with the recomputation (True); the recomputation is used",
+            "baseline run 2: stored failure_match=False disagrees with the recomputation (True); the recomputation is used"
+          ],
+          "recording": "beside",
+          "required": "VERIFIED",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "claims": {
+        "beside": {
+          "conditions": [
+            {
+              "any_of": [
+                "{\"$oid\": ..., \"x\": null}"
+              ],
+              "describe": "an $oid wrapper with a sibling field whose value is null, inside one object",
+              "kind": "input"
+            }
+          ],
+          "example": "{\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}",
+          "fingerprint": "b581350826b72e62ce54e201b0a8295dc5f820f5850654f5a33d597fa33c5dff",
+          "frozen": {
+            "conditions": [],
+            "fingerprint": "c834dd5c1cd8ad4f9217830f5970a7bd44a735b06999d2597e22c20cd6829c22",
+            "observable": "missing_exception",
+            "observable_assertion": "Load rejects a wrapper with a null sibling field and names the record and field"
+          },
+          "frozen_path": "examples/cases/history/kestra-231-sibling.v1.claim.toml",
+          "label": "Null beside",
+          "observable": "missing_exception",
+          "observable_assertion": "Load rejects a wrapper with a null sibling field and names the record and field",
+          "path": "examples/cases/kestra-231-sibling.claim.toml"
+        },
+        "inside": {
+          "conditions": [
+            {
+              "any_of": [
+                "$date",
+                "$numberLong"
+              ],
+              "describe": "the failing assertion names one of the claimed terms",
+              "kind": "observable"
+            }
+          ],
+          "example": "{\"$date\": null}",
+          "fingerprint": "b6aac1274938dcd9cd056a861c1d0dae4c701cd642c9d6706f74d602d03b1d5d",
+          "frozen": {
+            "conditions": [
+              {
+                "any_of": [
+                  "$date",
+                  "$numberLong"
+                ],
+                "describe": "the failing assertion names one of the claimed terms",
+                "kind": "observable"
+              }
+            ],
+            "fingerprint": "b6aac1274938dcd9cd056a861c1d0dae4c701cd642c9d6706f74d602d03b1d5d",
+            "observable": "missing_exception",
+            "observable_assertion": "Load rejects a null-valued Extended JSON wrapper with an error that identifies the record and field"
+          },
+          "frozen_path": "examples/cases/kestra-231.claim.toml",
+          "label": "Null inside",
+          "observable": "missing_exception",
+          "observable_assertion": "Load rejects a null-valued Extended JSON wrapper with an error that identifies the record and field",
+          "path": "examples/cases/kestra-231.claim.toml"
+        }
+      },
+      "frozen_claim_cells": [
+        {
+          "claim": "inside",
+          "missing_evidence": [],
+          "reasons": [
+            "baseline failed for the claimed reason: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279); observable condition '$date' found in 'var e = assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\\\"_id\\\\\": 1, \\\\\"name\\\\\": \\\\\"valid\\\\\"}\", \"{\\\\\"_id\\\\...'",
+            "candidate passed the identical test"
+          ],
+          "recording": "inside",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claim": "inside",
+          "missing_evidence": [],
+          "reasons": [
+            "baseline failed, but not for the claimed reason: the failing assertion does not show the claimed observable ($date | $numberLong); it exercised: {\"_id\": 2, \"o\": {\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}}"
+          ],
+          "recording": "beside",
+          "verdict": "UNVERIFIED"
+        },
+        {
+          "claim": "beside",
+          "missing_evidence": [
+            "a condition quoted from the report that the failing assertion must show, such as the distinguishing input"
+          ],
+          "reasons": [
+            "baseline failed, but the evidence cannot tie it to the claim: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279); but the claim names no input or observable condition, so this failure cannot be told apart from any other failing assertion of the same kind",
+            "candidate passed",
+            "baseline run 1: stored failure_match=True disagrees with the recomputation (None); the recomputation is used",
+            "baseline run 2: stored failure_match=True disagrees with the recomputation (None); the recomputation is used"
+          ],
+          "recording": "inside",
+          "verdict": "UNVERIFIED"
+        },
+        {
+          "claim": "beside",
+          "missing_evidence": [
+            "a condition quoted from the report that the failing assertion must show, such as the distinguishing input"
+          ],
+          "reasons": [
+            "baseline failed, but the evidence cannot tie it to the claim: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:294); but the claim names no input or observable condition, so this failure cannot be told apart from any other failing assertion of the same kind",
+            "candidate passed"
+          ],
+          "recording": "beside",
+          "verdict": "UNVERIFIED"
+        }
+      ],
+      "kind": "retrospective re-analysis of two recorded attempts; not four new executions",
+      "recordings": {
+        "beside": {
+          "assertion": {
+            "bindings": {
+              "sibling": "null"
+            },
+            "inputs": [
+              "{\"_id\": 2, \"o\": {\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}}"
+            ],
+            "location": "LoadExtendedJsonTest.java:294",
+            "message": "null ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.",
+            "parameter": null,
+            "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
+            "statement": "var e = assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\"_id\\\": 2, \\\"o\\\": {\\\"$oid\\\": \\\"64b7f0a1c2d3e4f5a6b7c8d9\\\", \\\"x\\\": \" + sibling + \"}}\"), sibling );",
+            "unresolved": []
+          },
+          "attempt": 1,
+          "evidence_path": "evidence/kestra-231-blind-sie-20261204T111441Z-096b44/attempt-1",
+          "label": "Test that puts a null beside a wrapper",
+          "provenance": [
+            "original JUnit XML"
+          ],
+          "run_id": "kestra-231-blind-sie-20261204T111441Z-096b44",
+          "runs": [
+            {
+              "repeat": 1,
+              "side": "baseline",
+              "status": "failed"
+            },
+            {
+              "repeat": 1,
+              "side": "candidate",
+              "status": "passed"
+            },
+            {
+              "repeat": 2,
+              "side": "baseline",
+              "status": "failed"
+            },
+            {
+              "repeat": 2,
+              "side": "candidate",
+              "status": "passed"
+            }
+          ],
+          "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+          "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+        },
+        "inside": {
+          "assertion": {
+            "bindings": {
+              "wrapper": "$date"
+            },
+            "inputs": [
+              "{\"_id\": 1, \"name\": \"valid\"}",
+              "{\"_id\": 2, \"value\": {\"$date\": null}}"
+            ],
+            "location": "LoadExtendedJsonTest.java:279",
+            "message": "$date ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.",
+            "parameter": null,
+            "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
+            "statement": "var e = assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\"_id\\\": 1, \\\"name\\\": \\\"valid\\\"}\", \"{\\\"_id\\\": 2, \\\"value\\\": {\\\"\" + wrapper + \"\\\": null}}\"), wrapper );",
+            "unresolved": []
+          },
+          "attempt": 1,
+          "evidence_path": "evidence/kestra-231-guided-20261204T093818Z-b4ddbe/attempt-1",
+          "label": "Test that puts a null inside a wrapper",
+          "provenance": [
+            "original JUnit XML"
+          ],
+          "run_id": "kestra-231-guided-20261204T093818Z-b4ddbe",
+          "runs": [
+            {
+              "repeat": 1,
+              "side": "baseline",
+              "status": "failed"
+            },
+            {
+              "repeat": 1,
+              "side": "candidate",
+              "status": "passed"
+            },
+            {
+              "repeat": 2,
+              "side": "baseline",
+              "status": "failed"
+            },
+            {
+              "repeat": 2,
+              "side": "candidate",
+              "status": "passed"
+            }
+          ],
+          "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+          "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+        }
+      },
+      "title": "Kestra MongoDB #216 / PR #231: a null inside a wrapper vs a null beside one"
+    },
+    "synthetic": {
+      "cells": [
+        {
+          "claim": "negative",
+          "reasons": [
+            "baseline failed for the claimed reason: AssertionFailedError: the expected exception was not raised (at DurationParserTest.java:13); input condition 'timeout: -5s' found in 'timeout: -5s'",
+            "candidate passed the identical test"
+          ],
+          "recording": "negative",
+          "required": "VERIFIED",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claim": "negative",
+          "reasons": [
+            "baseline failed, but not for the claimed reason: the failing assertion does not show the claimed input (timeout: -5s); it exercised: timeout: 30"
+          ],
+          "recording": "unitless",
+          "required": "UNVERIFIED",
+          "verdict": "UNVERIFIED"
+        },
+        {
+          "claim": "unitless",
+          "reasons": [
+            "baseline failed, but not for the claimed reason: the failing assertion does not show the claimed input (timeout: 30); it exercised: timeout: -5s"
+          ],
+          "recording": "negative",
+          "required": "UNVERIFIED",
+          "verdict": "UNVERIFIED"
+        },
+        {
+          "claim": "unitless",
+          "reasons": [
+            "baseline failed for the claimed reason: AssertionFailedError: the expected exception was not raised (at DurationParserTest.java:23); input condition 'timeout: 30' found in 'var e = assertThrows(DateTimeException.class, () -> Durations.parse(\"timeout: 30\"));'",
+            "candidate passed the identical test"
+          ],
+          "recording": "unitless",
+          "required": "VERIFIED",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "kind": "synthetic fixture (no real execution)",
+      "title": "Synthetic duration parser (unrelated names and inputs, built by benchmarks/challenge/synthetic.py)"
+    }
+  },
+  "rechecked": [
+    "each attempt's JUnit XML re-parsed after checking its recorded SHA-256 (saved parsed outcomes are only compared)",
+    "the failing statement read from the approved test source, stored by SHA-256 in evidence/sources/",
+    "claim fingerprints recomputed; approved scopes matched to recorded approval digests and to the plan",
+    "recorded verdicts reproduced with the rules they were recorded under (rules v1)",
+    "verdicts recomputed with the current rules (v2) against the approved attempt"
+  ],
+  "rules": {
+    "changes": [
+      "a condition is matched only in evidence tied to the failing assertion: its whole statement, its message, the values recorded for that invocation and the inputs it builds; never elsewhere in the test method or file",
+      "a missing exception or a failed value check with no condition, or with only generic single words such as 'null' or 'warn', is UNVERIFIED with the missing evidence named (v1 accepted an empty condition list)",
+      "claims may state structured input and observable conditions, each fragment quoted from the report",
+      "decide recomputes every match from the parsed evidence; stored failure_match flags are only compared",
+      "runs are checked against the approved attempt: revisions, selector, test file and hash, overlay digest, image and the plan's repeat count; mixed present and missing overlay digests and duplicate or unexpected repeat ids are rejected",
+      "the claim fingerprint is recomputed from the claim and bound into the approval scope"
+    ],
+    "current": "2",
+    "recorded_under": "1"
+  },
+  "schema": "regression-replay/recheck/1",
+  "scope": "test-level replay verdicts (V1). PR-level issue outcomes (V2 investigations) are reported separately in benchmarks/v2/results.json and are not re-decided here."
+}

@@ -1,0 +1,24 @@
+{
+  "_note": "EVALUATION ONLY. Retrospective re-analyses checked by benchmarks/recheck.py. Each pairing re-evaluates the saved observations of a recorded attempt under a claim hypothesis; none is a new execution, and the recorded approval covers only the claim the attempt was planned with. 'required' is the verdict a correct verifier must give when the evidence permits it.",
+  "kestra-231": {
+    "title": "Kestra MongoDB #216 / PR #231: a null inside a wrapper vs a null beside one",
+    "claims": {
+      "inside": {"label": "Null inside", "example": "{\"$date\": null}", "path": "examples/cases/kestra-231.claim.toml",
+                 "frozen_path": "examples/cases/kestra-231.claim.toml"},
+      "beside": {"label": "Null beside", "example": "{\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}",
+                 "path": "examples/cases/kestra-231-sibling.claim.toml",
+                 "frozen_path": "examples/cases/history/kestra-231-sibling.v1.claim.toml"}
+    },
+    "recordings": {
+      "inside": {"label": "Test that puts a null inside a wrapper", "run_id": "kestra-231-guided-20261204T093818Z-b4ddbe", "attempt": 1},
+      "beside": {"label": "Test that puts a null beside a wrapper", "run_id": "kestra-231-blind-sie-20261204T111441Z-096b44", "attempt": 1}
+    },
+    "required": {"inside/inside": "VERIFIED", "inside/beside": "UNVERIFIED", "beside/inside": "UNVERIFIED", "beside/beside": "VERIFIED"},
+    "before_fix": {"inside/inside": "VERIFIED", "inside/beside": "UNVERIFIED", "beside/inside": "VERIFIED", "beside/beside": "VERIFIED"},
+    "before_fix_source": "reviewer's diagnostic on commit 1352802 (saved parsed outcomes, match flags recomputed per claim); reproduced in tests/unit/test_cross_claim.py before the fix"
+  },
+  "synthetic": {
+    "title": "Synthetic duration parser (unrelated names and inputs, built by benchmarks/challenge/synthetic.py)",
+    "required": {"negative/negative": "VERIFIED", "negative/unitless": "UNVERIFIED", "unitless/negative": "UNVERIFIED", "unitless/unitless": "VERIFIED"}
+  }
+}

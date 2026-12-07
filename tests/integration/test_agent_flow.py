@@ -132,3 +132,46 @@ def test_supplied_test_must_exist_in_pool(setup):
     agent, claim, base, head, _ = setup
     run = agent.plan(claim, base, head, strategy="bm25", start_with="pkg.ParserTest.doesNotExist", strategies=("bm25",))
     assert run.state() == "UNVERIFIED"
+
+
+def test_an_edited_claim_cannot_reuse_its_approval(setup):
+    """Changing the approved claim while leaving its stored fingerprint in place blocks execution."""
+    agent, claim, base, head, monkeypatch = setup
+    recorder = Recorder(["VERIFIED"])
+    monkeypatch.setattr(agent_module, "run_attempt", recorder)
+    run = agent.plan(claim, base, head, strategy="bm25", strategies=("changed_first", "bm25"))
+    approve(run)
+    data = json.loads(run.plan_path.read_text())
+    data["claim"]["expected_failure"]["conditions"] = []  # the stored claim_fingerprint is left unchanged
+    run.plan_path.write_text(json.dumps(data))
+    assert agent.execute(run) == "BLOCKED"
+    assert recorder.executed == []
+    assert "claim changed after planning" in run.events()[-1]["detail"]
+
+
+def test_the_live_runner_judges_runs_against_the_approved_attempt(setup, monkeypatch):
+    """run_attempt hands decide the approved scope: a run from another image is rejected even if it 'passed'."""
+    from regression_replay import replay
+    from regression_replay.policy import AuditLog, Policy
+    from tests.conftest import side
+
+    agent, claim, base, head, _ = setup
+    run = agent.plan(claim, base, head, strategy="bm25", strategies=("changed_first", "bm25"))
+    approve(run)
+    plan = run.plan()
+    attempt = plan.attempts[0]
+
+    def fake_side(repo, profile, plan_, attempt_, claim_, side_name, repeat, out, docker, policy, image=None):
+        out.mkdir(parents=True, exist_ok=True)
+        status = "failed" if side_name == "baseline" else "passed"
+        r = side(side_name, status, True, repeat=repeat, revision=plan_.baseline if side_name == "baseline" else plan_.candidate,
+                 selector=attempt_.selector, sha=attempt_.test_file_sha256,
+                 overlay=next((o.sha256 for o in attempt_.overlays if o.kind == "test" and o.path == attempt_.test_file), None),
+                 image=plan_.image if side_name == "baseline" else "some/other-image")
+        return r.model_copy(update={"test_file": attempt_.test_file})
+
+    monkeypatch.setattr(replay, "run_side", fake_side)
+    policy = Policy(AuditLog(run.dir / "audit.jsonl", plan.run_id), run.approvals())
+    _, decision = replay.run_attempt(agent.repo, agent.profile, plan, attempt, run.dir, object(), policy, log=lambda *a: None)
+    assert decision.verdict == "UNVERIFIED"
+    assert any("not the approved image" in r for r in decision.reasons)
