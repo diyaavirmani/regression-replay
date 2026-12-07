@@ -609,7 +609,7 @@
       `<ul class="case-menu" id="case-menu" hidden>${CASES.map((x) => `<li><a href="#investigations/${x.key}/decisions"${x.key === k ? ' aria-current="page"' : ""}>` +
         `<b>${esc(x.label)}</b><span>${esc(x.kind)}${x.strategy ? ` · ${esc(x.strategy)}` : ""}</span></a></li>`).join("")}</ul></div></div>` +
       `<div class="case-head"><div class="case-head-main"><p class="case-kind">${esc(c.kind)}${c.strategy ? ` · <b>${esc(c.strategy)}</b>` : ""}</p>` +
-      `<h2 class="case-title" id="case-title" tabindex="-1">${esc(c.label)} · ${esc(c.title)}</h2>` +
+      `<h1 class="case-title" id="case-title" tabindex="-1">${esc(c.label)} · ${esc(c.title)}</h1>` +
       `<ul class="case-ids">${ids.map((x) => `<li>${x}</li>`).join("")}<li class="honest">Recorded · read-only · nothing is posted to GitHub</li></ul></div>` +
       `<div class="case-actions"><button class="btn primary sm" type="button" id="walk-start">${icon("play")}Play walkthrough</button>` +
       `${a(report, `${icon("file")}Open the full report`, ' class="btn sm"')}</div></div>` +
