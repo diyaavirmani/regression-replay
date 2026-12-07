@@ -258,7 +258,7 @@ def report(data: dict) -> str:
     rank = {key: i for i, key in enumerate(k["order"])}
     for c in sorted(k["cells"], key=lambda x: (rank[x["claim"]], rank[x["recording"]])):
         lines.append(f"{labels[c['claim']]:12} {labels[c['recording']]:16} {c['before_fix']:12} {c['verdict']:12} {c['required']}")
-    lines += ["", f"Synthetic fixture ({data['diagnostics']['synthetic']['kind']}): " +
+    lines += ["", "Synthetic challenge, built offline with unrelated names and inputs (no real execution): " +
               ", ".join(f"{c['claim']}/{c['recording']}={c['verdict']}" for c in data["diagnostics"]["synthetic"]["cells"]), ""]
     ctl = data["controls"]
     for level in ("attempt_level", "distinct_level"):
