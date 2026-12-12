@@ -90,7 +90,7 @@ def test_offline_proof_passes_on_a_crlf_checkout_in_a_path_with_spaces(crlf_clon
     proc = _proof(crlf_clone)
     assert proc.returncode == 0, proc.stdout[-3000:] + proc.stderr[-3000:]
     assert "OK: every check above was recomputed from committed evidence and matches" in proc.stdout
-    assert "MISMATCH" not in proc.stdout
+    assert "MISMATCH" not in proc.stdout + proc.stderr
     assert "Attempts 11:" in proc.stdout
     # regenerating the results changed nothing that is committed
     assert _git("status", "--porcelain", cwd=crlf_clone) == ""
@@ -106,6 +106,6 @@ def test_one_changed_byte_in_a_copied_junit_file_fails_the_proof(crlf_clone, tmp
     target.write_bytes(bytes(data))
     proc = _proof(copy)
     assert proc.returncode != 0, proc.stdout[-3000:]
-    assert "MISMATCH:" in proc.stdout
+    assert "MISMATCH:" in proc.stderr
     assert "humanize-354-20261204T094750Z-4c84ae attempt 1: candidate run 1: junit.xml does not match its recorded " \
-           "SHA-256" in proc.stdout
+           "SHA-256" in proc.stderr

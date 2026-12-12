@@ -89,13 +89,15 @@ jobs:
           $at = [System.Text.Encoding]::ASCII.GetString($bytes).IndexOf("testcase")
           $bytes[$at] = [byte][char]'T'
           [System.IO.File]::WriteAllBytes($xml, $bytes)
+          # the proof is expected to fail here: keep going after its nonzero exit and read stdout and stderr
+          $PSNativeCommandUseErrorActionPreference = $false
           Push-Location $copy
-          $out = python benchmarks/recheck.py
+          $out = (& python benchmarks/recheck.py 2>&1 | Out-String)
           $code = $LASTEXITCODE
           Pop-Location
-          $out | Select-String -SimpleMatch "does not match its recorded SHA-256"
+          $out
           if ($code -eq 0) { "the altered copy passed"; exit 1 }
-          if (-not ($out | Select-String -SimpleMatch "junit.xml does not match its recorded SHA-256")) { exit 1 }
+          if (-not $out.Contains("junit.xml does not match its recorded SHA-256")) { "no SHA-256 mismatch reported"; exit 1 }
           "altered copy rejected with exit code $code"
           exit 0
       - run: |
