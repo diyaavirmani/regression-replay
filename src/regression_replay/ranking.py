@@ -15,13 +15,25 @@ import socket
 import time
 from collections import Counter
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
-from urllib.request import Request, urlopen
+from urllib.parse import quote, urlparse
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .models import Candidate, CandidatePool, RankedEntry, Ranking, digest
 from .text import words
 
 SIE_BASE_URL = "https://api.superlinked.com"
+LOOPBACK = {"127.0.0.1", "localhost", "::1"}
+
+
+class _RefuseRedirect(HTTPRedirectHandler):
+    """urllib follows 301/302/303 and keeps the Authorization header on the new request; a redirect from the SIE
+    endpoint is answered as the error it is, so the key never reaches another address."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise HTTPError(req.full_url, code, f"refused to follow a redirect to {newurl[:200]}", headers, fp)
+
+
+_NO_REDIRECTS = build_opener(_RefuseRedirect)
 DEFAULT_MODEL = "Qwen/Qwen3-Reranker-4B"
 SIE_INSTRUCTION = ("Given a bug report about a code change, judge whether this existing automated test "
                    "exercises the reported behaviour and would fail on the buggy code.")
@@ -142,16 +154,20 @@ class SieClient:
     """
 
     def __init__(self, api_key: str | None = None, base_url: str | None = None, timeout_s: float = SIE_TIMEOUT_S,
-                 opener=urlopen, *, max_wait_s: float = SIE_MAX_WAIT_S, max_rps: float = SIE_MAX_RPS,
+                 opener=None, *, max_wait_s: float = SIE_MAX_WAIT_S, max_rps: float = SIE_MAX_RPS,
                  sleep=time.sleep, clock=time.monotonic, on_state=None):
         self.api_key = api_key if api_key is not None else os.environ.get("SIE_API_KEY")
         self.base_url = (base_url or os.environ.get("SIE_BASE_URL") or SIE_BASE_URL).rstrip("/")
+        endpoint = urlparse(self.base_url)
+        if endpoint.scheme != "https" and not (endpoint.scheme == "http" and endpoint.hostname in LOOPBACK):
+            raise ValueError("the SIE endpoint must use https (plain http is accepted only on this machine's loopback "
+                             "address, for local test servers); the API key is sent with every request")
         if max_rps <= 0:
             raise ValueError("max_rps must be positive")
         self.timeout_s = timeout_s
         self.max_wait_s = max_wait_s
         self.max_rps = max_rps
-        self._open = opener
+        self._open = opener or _NO_REDIRECTS.open
         self._sleep = sleep
         self._clock = clock
         self._on_state = on_state

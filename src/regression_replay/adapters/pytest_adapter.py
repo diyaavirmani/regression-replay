@@ -30,7 +30,7 @@ def limits(profile: Profile, prepare: bool = False) -> Limits:
 
 def _package(profile: Profile) -> str:
     package = profile.adapter.package or ""
-    if not PACKAGE.match(package):
+    if not PACKAGE.fullmatch(package):
         raise ValueError("pytest profiles must name the import package to verify")
     return package
 
@@ -38,7 +38,7 @@ def _package(profile: Profile) -> str:
 def prepare_spec(profile: Profile) -> ContainerSpec:
     """Create the shared tool venv (pytest, plugins, build backend) in the cache volume. Network allowed."""
     reqs = profile.runtime.python_requirements
-    if not reqs or not all(re.match(r"^[A-Za-z0-9_.-]+(\[[\w,]+\])?==[\w.]+$", r) for r in reqs):
+    if not reqs or not all(re.fullmatch(r"[A-Za-z0-9_.-]+(\[[\w,]+\])?==[\w.]+", r) for r in reqs):
         raise ValueError("python_requirements must be exact pins (name==version)")
     script = (f"python -m venv {VENV} && {VENV}/bin/pip install --disable-pip-version-check -q " + " ".join(reqs) +
               f" && {VENV}/bin/pip freeze --all > /cache/freeze.txt && cat /cache/freeze.txt")
@@ -64,7 +64,7 @@ def test_spec(profile: Profile, attempt, network: str, env: dict[str, str]) -> C
 
 def collect_spec(profile: Profile, files: list[str]) -> ContainerSpec:
     for f in files:
-        if not re.match(r"^[\w./-]+\.py$", f) or ".." in f.split("/"):
+        if not re.fullmatch(r"[\w./-]+\.py", f) or ".." in f.split("/"):
             raise ValueError(f"invalid test file {f!r}")
     return ContainerSpec(image=profile.runtime.image, label="collect", network="none",
                          env=dict(profile.runtime.build_env),

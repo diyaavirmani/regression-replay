@@ -93,23 +93,23 @@ class ContainerSpec:
         self.limits.validate()
         if not self.command or not all(isinstance(c, str) and c for c in self.command):
             raise ValueError("command must be a non-empty argument list")
-        if self.network not in ("none",) and not NETWORK_NAME.match(self.network):
+        if self.network not in ("none",) and not NETWORK_NAME.fullmatch(self.network):
             if not (allow_network and self.network == "bridge"):
                 raise ValueError(f"network {self.network!r} is not permitted for this stage")
         for name, value in self.env.items():
-            if not ENV_NAME.match(name):
+            if not ENV_NAME.fullmatch(name):
                 raise ValueError(f"invalid environment variable name {name!r}")
             if SENSITIVE_ENV.search(name):
                 raise ValueError(f"credential-like environment variable {name!r} is never passed to tests")
             if "\n" in value or "\0" in value:
                 raise ValueError("invalid environment value")
         for volume, target in self.volumes.items():
-            if not VOLUME_NAME.match(volume):
+            if not VOLUME_NAME.fullmatch(volume):
                 raise ValueError(f"only Regression Replay named volumes may be attached, not {volume!r}")
-            if not CONTAINER_PATH.match(target) or "docker.sock" in target:
+            if not CONTAINER_PATH.fullmatch(target) or "docker.sock" in target:
                 raise ValueError(f"invalid volume target {target!r}")
         for path in [self.workdir, *self.copy_out]:
-            if not CONTAINER_PATH.match(path) or ".." in path.split("/"):
+            if not CONTAINER_PATH.fullmatch(path) or ".." in path.split("/"):
                 raise ValueError(f"invalid container path {path!r}")
 
 
@@ -177,7 +177,7 @@ class Docker:
         return out.stdout.decode().strip()
 
     def ensure_volume(self, name: str) -> None:
-        if not VOLUME_NAME.match(name):
+        if not VOLUME_NAME.fullmatch(name):
             raise ValueError("invalid volume name")
         if self._run(["volume", "inspect", name], check=False).returncode == 0:
             return
@@ -190,7 +190,7 @@ class Docker:
                    "chown", f"{RUNNER_UID}:{RUNNER_GID}", path], timeout=120)
 
     def create_network(self, name: str) -> None:
-        if not NETWORK_NAME.match(name):
+        if not NETWORK_NAME.fullmatch(name):
             raise ValueError("invalid network name")
         self._run(["network", "create", "--internal", "--label", "regression-replay=run", name])
 
@@ -286,11 +286,11 @@ class Docker:
         a few file-ownership capabilities), no privilege escalation, memory without swap, CPU and PID limits, a
         read-only image file system with a private /tmp, and an optional non-root user. The network is internal, so
         a service can reach the test container and nothing else. Anonymous data volumes are removed with it."""
-        if not re.match(r"^[a-z][a-z0-9-]{0,30}$", alias):
+        if not re.fullmatch(r"[a-z][a-z0-9-]{0,30}", alias):
             raise ValueError("invalid service alias")
-        if not NETWORK_NAME.match(network):
+        if not NETWORK_NAME.fullmatch(network):
             raise ValueError("services only run on an internal Regression Replay network")
-        if user is not None and not SERVICE_USER.match(user):
+        if user is not None and not SERVICE_USER.fullmatch(user):
             raise ValueError(f"invalid service user {user!r}")
         bad = [c for c in cap_add if c not in SERVICE_CAPS]
         if bad:
