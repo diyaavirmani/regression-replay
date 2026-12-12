@@ -1,9 +1,4 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/regression-replay-dark.svg">
-    <img alt="Regression Replay" src="docs/brand/regression-replay-light.svg" width="420">
-  </picture>
-</p>
+<h1 align="center">Regression Replay</h1>
 
 <p align="center">
   <b>The tests passed. Which bugs did the change actually fix?</b><br>

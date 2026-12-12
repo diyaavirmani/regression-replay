@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="assets/replay.svg" type="image/svg+xml">
+<link rel="icon" href="data:,">
 <link rel="preload" href="assets/fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link id="viewer-style" rel="stylesheet" href="assets/site.css?v={{BUILD_COMMIT}}">
 <link id="review-style" rel="stylesheet" href="assets/review.css?v={{BUILD_COMMIT}}" media="not all">
@@ -26,7 +26,6 @@
     <!-- Technical views keep their navigation and deep links. Overview returns to the review workspace. -->
     <header class="topbar">
       <a class="brand" href="#overview" title="Regression Replay overview">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M21.5 11.2A7.5 7.5 0 1 0 23.4 17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M21.9 7.6v4.2h-4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 16.4l2.3 2.3 4-4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="brand-name">Regression Replay</span>
       </a>
       <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="site-menu">
@@ -187,7 +186,7 @@
 <div id="workspace" hidden>
   <a class="skip" href="#review-main">Skip to main content</a>
   <header class="mobile">
-    <a href="#overview" class="brand"><img src="assets/replay.svg" alt="">Regression Replay</a>
+    <a href="#overview" class="brand">Regression Replay</a>
     <span class="mobileTag">Recorded</span>
     <button id="menuBtn" class="iconbtn" aria-label="Open navigation" aria-expanded="false" aria-controls="side"></button>
   </header>

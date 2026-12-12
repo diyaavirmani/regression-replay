@@ -161,7 +161,7 @@ window.createReviewWorkspace = function createReviewWorkspace(data, { esc, safeH
     const nav = ([i, k, t]) =>
       `<a href="#${i}" ${i === page ? 'aria-current="page"' : ""}>${icon(k)}${t}</a>`;
     $("#side").innerHTML =
-      `<div class="sideTop"><a href="#overview" class="brand"><img src="assets/replay.svg" alt="">Regression Replay</a><button class="iconbtn closeNav" aria-label="Close navigation" data-menu-close>${icon("close")}</button></div>
+      `<div class="sideTop"><a href="#overview" class="brand">Regression Replay</a><button class="iconbtn closeNav" aria-label="Close navigation" data-menu-close>${icon("close")}</button></div>
  <nav aria-label="Main navigation"><h2>Workspace</h2>${menu.slice(0, 4).map(nav).join("")}<h2>Resources</h2>${menu.slice(4).map(nav).join("")}${out(repo, icon("github") + "GitHub repo")}</nav>
  <div class="sideBottom"><button class="navTheme" id="theme"></button><div class="snapshot">${icon("clock", 17)}<div><b>Recorded data</b><span>${esc(recordedDate)} · Read only</span></div></div></div>`;
     $("#menuBtn").innerHTML = icon("menu", 23);

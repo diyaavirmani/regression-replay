@@ -35,9 +35,9 @@ REPO_URL = f"https://github.com/{REPO}"
 PUBLISH_DIRS = ["evidence", "docs/img", "benchmarks/results"]
 PUBLISH_FILES = ["benchmarks/v2/results.json", "benchmarks/v2/labels.json", "benchmarks/v2/sie_comparison.json", "benchmarks/labels.json",
                  "benchmarks/runs.json", "LICENSE"]
-SITE_ASSETS = ["index.html", "assets/site.css", "assets/app.js", "assets/favicon.svg",
+SITE_ASSETS = ["index.html", "assets/site.css", "assets/app.js",
                "assets/fonts/PlusJakartaSans-latin.woff2", "assets/fonts/OFL.txt",
-               "assets/review.css", "assets/review.js", "assets/replay.svg", "assets/shared.js", "assets/decision.css"]
+               "assets/review.css", "assets/review.js", "assets/shared.js", "assets/decision.css"]
 # Hidden directories that recorded runs legitimately contain (pytest JUnit output); any other dot-path fails the check.
 ALLOWED_DOT_NAMES = {".rr-out"}
 FORBIDDEN_PARTS = {"private", "runs", ".git", ".github", ".venv", "node_modules", "__pycache__", ".pytest_cache"}
@@ -1486,7 +1486,6 @@ def write_listings(out: Path, commit: str | None) -> int:
         page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 f'<meta name="viewport" content="width=device-width,initial-scale=1">'
                 f'<meta http-equiv="Content-Security-Policy" content="{LISTING_CSP}">'
-                f'<link rel="icon" href="{up}assets/replay.svg" type="image/svg+xml">'
                 f'<title>{html.escape(relpath)} · Regression Replay evidence</title><style>{LISTING_CSS}</style></head>'
                 f'<body><main><p class="crumbs">{" / ".join(crumbs)}</p><h1><code>{html.escape(relpath)}/</code></h1>'
                 f'<p class="note">Recorded evidence, published as committed. '

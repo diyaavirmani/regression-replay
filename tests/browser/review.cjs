@@ -57,6 +57,8 @@ async function test(browser, data, width, scheme) {
     await fit();
   };
   await go("", "#workspace .stats");
+  check(await page.locator(".brand img, .brand svg").count(), 0, "project links are text only");
+  check(await workspace.locator(".brand:visible").innerText(), "Regression Replay", "project name in navigation");
   check(await page.locator("main:visible").count(), 1, "only one visible main landmark");
   const tiles = main.locator(".stat strong");
   check(

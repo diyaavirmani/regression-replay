@@ -25,7 +25,7 @@ def test_section_is_near_the_top_and_names_the_reranker():
 
 def test_fixed_content_is_preserved():
     intro = README.split("## Use case", 1)[0]
-    assert 'alt="Regression Replay"' in intro
+    assert re.match(r"<h1\b[^>]*>Regression Replay</h1>", intro)
     assert "Regression Replay is an AI agent" in intro and "maintainers" in intro
     assert "Superlinked" in intro and "Superlinked SIE reranker" in README
     assert "0 false verifications" in README.split("## Results", 1)[1]

@@ -136,8 +136,7 @@ button, select, input { font: inherit; color: inherit; }
   background: color-mix(in srgb, var(--page) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.0625rem; letter-spacing: -.01em; white-space: nowrap; flex: none; }
-.brand svg { width: 28px; height: 28px; color: var(--accent); flex: none; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.0625rem; letter-spacing: -.01em; white-space: nowrap; flex: none; }
 .menu { flex: 1 1 auto; min-width: 0; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
 .menu li { margin: 0; }
