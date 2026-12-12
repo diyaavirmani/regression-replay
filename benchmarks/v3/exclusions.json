@@ -1,0 +1,5407 @@
+{
+ "schema": "regression-replay/v3-exclusions",
+ "written": "2026-12-12",
+ "pool": "the lead-fetched snapshot pool private/proof-1212/eval/github/<repo>/ (_index.json commits and fetched items)",
+ "_note": "Every item and commit in the pool, with its outcome. screening: thread = report and all comments read; report = title and the opening of the report read; title = title (and the index's file list) only. A reason of 'eligible on a first read; not selected' means the item was not judged ineligible; it was simply not needed. Development cases (Click, Humanize, Kestra) are not in the pool.",
+ "counts": {
+  "items": 233,
+  "items_selected": 29,
+  "items_excluded": 204,
+  "commits": 202,
+  "commits_selected": 29,
+  "screening": {
+   "thread": 48,
+   "report": 71,
+   "title": 114
+  }
+ },
+ "items": [
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 332,
+   "kind": "issue",
+   "state": "closed",
+   "title": "get_real_name can't get name of column where dbname is included.",
+   "via": "commit f66d12c24541",
+   "snapshot": "sqlparse/332.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "same-class only: the fix's test uses 'db.schema.tbl.col' and 'x.y.z AS w', not the report's 'db1.table1.a1' query; dropped to keep the same_class share small",
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 845,
+   "kind": "issue",
+   "state": "closed",
+   "title": "parse/split methods break BEGIN...END blocks containing FOR/IF/WHILE or inline CASE outside CREATE PROCEDURE",
+   "via": "commit 8f978caa7cc7",
+   "snapshot": "sqlparse/845.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "maintainer-written report of a splitter refactor in the BEGIN...END family already covered by sqlparse-826 and sqlparse-812",
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 827,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Fix DoS protection to raise SQLParseError instead of silently returning None",
+   "via": "commit da67ac16b8fa",
+   "snapshot": "sqlparse/827.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "maintainer-written report about DoS-protection behaviour (raise instead of returning None), not a user-observed defect",
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 826,
+   "kind": "issue",
+   "state": "closed",
+   "title": "[BUG] - `sqlparse.split()` fails to split statements in v0.5.4 (regression from v0.5.3)",
+   "via": "commit 5ca50a2ee9b3",
+   "snapshot": "sqlparse/826.json",
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-826"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 809,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Split should ignore semicolons which are inside BEGIN ... END statements",
+   "via": "commit 1a3bfbd50b82",
+   "snapshot": "sqlparse/809.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "a request to change split() for BEGIN...END blocks; its fix is the change that caused sqlparse-826; kept out as the same family",
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 810,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "[fix] issue809 and update unit tests",
+   "via": "commit 1a3bfbd50b82",
+   "snapshot": "sqlparse/810.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for #809 (excluded above)",
+   "screening": "title"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 812,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Split not working with IF keywords inside BEGIN...END block",
+   "via": "commit e92a032c81d5",
+   "snapshot": "sqlparse/812.json",
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-812"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 537,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Add config files for pre/post Github hooks?",
+   "via": "commit 31903e09db51",
+   "snapshot": "sqlparse/537.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 532,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Weird parsing for `NULLS LAST`",
+   "via": "commit b126ba5b2004",
+   "snapshot": "sqlparse/532.json",
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-532"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 782,
+   "kind": "issue",
+   "state": "closed",
+   "title": "format does not produce same output for queries involving CTE which only differ by extra spaces",
+   "via": "commit 0c4902f3f7aa",
+   "snapshot": "sqlparse/782.json",
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-782"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 784,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Single statement gets split into two (multiple case...when expressions in trigger body)",
+   "via": "commit 791e25de46f4",
+   "snapshot": "sqlparse/784.json",
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-784"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 783,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Condensed CASE WHEN formatting",
+   "via": "commit bf74d8bc2c57",
+   "snapshot": "sqlparse/783.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 772,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Stipping inline comments breaks the SQL.",
+   "via": "commit 8b0342730b2e",
+   "snapshot": "sqlparse/772.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because sqlparse already supplied 7 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 701,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Incorrect parsing of expressions in SELECT when \"<Window Function> OVER ( ... )\" is present",
+   "via": "commit 617b8f6cd3c5",
+   "snapshot": "sqlparse/701.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because sqlparse already supplied 7 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 740,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Keyword `PRIMARY KEY` is not parsed correctly",
+   "via": "commit 46971e5a804b",
+   "snapshot": "sqlparse/740.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix's test checks a sub-input and a different observable (token grouping) from the report; close to sqlparse-532",
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 682,
+   "kind": "issue",
+   "state": "closed",
+   "title": "recognize `->` as a single operator.",
+   "via": "commit 6b05583f1192",
+   "snapshot": "sqlparse/682.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 762,
+   "kind": "issue",
+   "state": "closed",
+   "title": "UNKNOWN type in an INSERT",
+   "via": "commit 7334ac99152d",
+   "snapshot": "sqlparse/762.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the expected behaviour is vague (the report shows get_type() UNKNOWN; the fix changes GO splitting)",
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 745,
+   "kind": "issue",
+   "state": "closed",
+   "title": "The group_order() function fails to identify an ordered identifier in the context when nested ",
+   "via": "commit 39b5a02551de",
+   "snapshot": "sqlparse/745.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because sqlparse already supplied 7 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 742,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Split trailing semicolon",
+   "via": "commit 115e208bd340",
+   "snapshot": "sqlparse/742.json",
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-742"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 672,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Error when copying a statement",
+   "via": "commit fac38cd03bea",
+   "snapshot": "sqlparse/672.json",
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-672"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 694,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Formatting example in the Docs does not work",
+   "via": "commit e92419458018",
+   "snapshot": "sqlparse/694.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "a documentation example; the fix is a revert and the observable (keyword case) differs from the changed tokenisation; close to sqlparse-532",
+   "screening": "thread"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 641,
+   "kind": "issue",
+   "state": "closed",
+   "title": "sqlformat --reindent not Unicode ready",
+   "via": "commit b72a8ff42f53",
+   "snapshot": "sqlparse/641.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the report runs the sqlformat command-line tool on a file; no Python call to quote as a typed input",
+   "screening": "report"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "number": 399,
+   "kind": "issue",
+   "state": "closed",
+   "title": "problem with renaming as \"e1\" or \"e2\" in from-clause",
+   "via": "commit e66046785b81",
+   "snapshot": "sqlparse/399.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the reported trigger ('e1', 'e2' aliases) is too short to match as a condition",
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1730,
+   "kind": "pull_request",
+   "state": "open",
+   "title": "perf: streamline HTML serializer and cache inline pattern metadata per run",
+   "via": "commit 182bde1217bd",
+   "snapshot": "markdown/1730.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "open pull request (not merged at snapshot time); performance",
+   "screening": "title"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1618,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix excessive backtracking when matching inline code blocks",
+   "via": "commit 11a4dd559513",
+   "snapshot": "markdown/1618.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for #1617 (excluded below)",
+   "screening": "title"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1617,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Backtick code-span ReDoS",
+   "via": "PR #1618 body",
+   "snapshot": "markdown/1617.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "ReDoS report: performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619)",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1664,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix quadratic time for unclosed brackets in link text",
+   "via": "commit 2eb1b9c45276",
+   "snapshot": "markdown/1664.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests; performance",
+   "screening": "title"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1713,
+   "kind": "issue",
+   "state": "closed",
+   "title": "fenced_code + attr_list: boolean options like linenums crash with \"cannot serialize\" when codehilite is not enabled",
+   "via": "commit 6c359afebaba",
+   "snapshot": "markdown/1713.json",
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1713"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1681,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Footnotes: indented nested footnote definition is silently dropped and produces a dead #fn: anchor",
+   "via": "commit b818f419a14b",
+   "snapshot": "markdown/1681.json",
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1681"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 798,
+   "kind": "issue",
+   "state": "open",
+   "title": "Parsing [[[[[[… takes quadratic time",
+   "via": "commit 6eb4e3eaa86a",
+   "snapshot": "markdown/798.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "open issue; performance",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1725,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Parsed tree and source lines stay in memory after convert()",
+   "via": "commit df8b658c5fef",
+   "snapshot": "markdown/1725.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "memory retention after convert(); the observable is object reachability, and the fix addresses part of the report",
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1706,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix toc crash on a heading with a valueless id attribute",
+   "via": "commit 2c96e36ba475",
+   "snapshot": "markdown/1706.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #1705 and #1712; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1705,
+   "kind": "issue",
+   "state": "closed",
+   "title": "toc + attr_list: bare {id} attribute crashes toc with TypeError (unescape(None))",
+   "via": "PR #1706 body",
+   "snapshot": "markdown/1705.json",
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1705"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1712,
+   "kind": "issue",
+   "state": "closed",
+   "title": "toc + attr_list: valueless {: data-toc-label } crashes with TypeError (regression in 3.11.3)",
+   "via": "commit 2c96e36ba475",
+   "snapshot": "markdown/1712.json",
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1712"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1700,
+   "kind": "issue",
+   "state": "closed",
+   "title": "def_list extension: uncaught RecursionError (DoS) on flat term/definition pairs",
+   "via": "commit 26e43de464fb",
+   "snapshot": "markdown/1700.json",
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1700"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1690,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Strong with underscores not rendered when content has a word-initial underscore (regression in 3.11.1)",
+   "via": "commit a198bb39b2cf",
+   "snapshot": "markdown/1690.json",
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1690-attrlist"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1244,
+   "kind": "issue",
+   "state": "closed",
+   "title": "autolink for non-HTTP URIs, and other non-tag content, produces invalid XML",
+   "via": "commit 527b81ee8add",
+   "snapshot": "markdown/1244.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1501,
+   "kind": "issue",
+   "state": "closed",
+   "title": "attr_list: add option to preserve attributes without value as-is",
+   "via": "commit b97b56cb3d65",
+   "snapshot": "markdown/1501.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1545,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Markdown ReDoS bugs 3.8.2",
+   "via": "commit 0f0a8604181d",
+   "snapshot": "markdown/1545.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "ReDoS report: performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619)",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1668,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Unmatched backtick runs swallow text in 3.11 (inline code)",
+   "via": "commit 59f6dbc53bf4",
+   "snapshot": "markdown/1668.json",
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1668"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1643,
+   "kind": "issue",
+   "state": "closed",
+   "title": "HTML comment inside inline raw HTML creates malformed output",
+   "via": "commit 0bf535bc406c",
+   "snapshot": "markdown/1643.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled; part of the reproduction lives in an external repository",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1651,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Text after an unclosed end tag such as `</dev/null` is dropped on Python 3.13.6+",
+   "via": "commit 7c265bc79d89",
+   "snapshot": "markdown/1651.json",
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1651"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1647,
+   "kind": "issue",
+   "state": "closed",
+   "title": "3.11 doesn't accept tag properties containing html strings anymore",
+   "via": "commit 7a29324e0372",
+   "snapshot": "markdown/1647.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1246,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Extension md_in_html does not recognize tags with hyphens",
+   "via": "commit c74b8d84aee3",
+   "snapshot": "markdown/1246.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1621,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix quadratic rendering time for many inline links",
+   "via": "commit 152a16fb1a92",
+   "snapshot": "markdown/1621.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #1619; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1619,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Super-linear (quadratic) rendering on many inline links: '[link](x)' * N",
+   "via": "PR #1621 body",
+   "snapshot": "markdown/1619.json",
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1619"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1604,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Incorrect parsing of Setext-style headings",
+   "via": "commit ddead47873e7",
+   "snapshot": "markdown/1604.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "same-class only: the fix's tests use other '=-=-' variants than the report's text; dropped",
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1590,
+   "kind": "issue",
+   "state": "closed",
+   "title": "MSO conditional comments truncate table content in 3.10.1",
+   "via": "commit c4386475a6b6",
+   "snapshot": "markdown/1590.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1586,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Markdown.markdown stuck in infinite loop  <!-- leading to memory leaks",
+   "via": "commit f9253495f5d9",
+   "snapshot": "markdown/1586.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the reported failure is a hang or unbounded memory use; the baseline run would end at the time limit, not at a failing assertion, so it cannot give a verdict the criteria can score",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 495,
+   "kind": "issue",
+   "state": "open",
+   "title": "Reference links don't work if the link label contains backticks",
+   "via": "commit 07dfa4eb43f7",
+   "snapshot": "markdown/495.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "open issue; the referencing commit does not close it",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1578,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Infinite loop when inline code contains two or more ```</```",
+   "via": "commit fb6b27a6ff90",
+   "snapshot": "markdown/1578.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the reported failure is a hang or unbounded memory use; the baseline run would end at the time limit, not at a failing assertion, so it cannot give a verdict the criteria can score",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1571,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Placeholder in HTML markup",
+   "via": "commit 2b49115b1002",
+   "snapshot": "markdown/1571.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1561,
+   "kind": "issue",
+   "state": "open",
+   "title": "Nested block footnotes rendered in wrong order",
+   "via": "commit a5ee2b4aad05",
+   "snapshot": "markdown/1561.json",
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1561"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1554,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Malformed HTML comment closer `-- >` causes Markdown parser to hang / OOM",
+   "via": "commit 5354daf61814",
+   "snapshot": "markdown/1554.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the reported failure is a hang or unbounded memory use; the baseline run would end at the time limit, not at a failing assertion, so it cannot give a verdict the criteria can score",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1367,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Footnotes numbering",
+   "via": "commit 07bf2076623b",
+   "snapshot": "markdown/1367.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "requested the footnote ordering change that markdown-1561 reverts; same family, kept out",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1534,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Security: CVE-2025-69534 – Remote DoS via malformed <![ sequence in Python-Markdown 3.8",
+   "via": "commit 820721485c92",
+   "snapshot": "markdown/1534.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1528,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Incorrect HTML output for code span containing `</>`",
+   "via": "commit 64a3c0fbc003",
+   "snapshot": "markdown/1528.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1526,
+   "kind": "issue",
+   "state": "closed",
+   "title": "3.8 - Layout issues",
+   "via": "commit f2b9fd10f1fc",
+   "snapshot": "markdown/1526.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the reporter is unsure whether the layout change is a defect or their own markup",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1514,
+   "kind": "issue",
+   "state": "closed",
+   "title": "smarty: double sets of quotes not working at end",
+   "via": "commit 7aae61bea185",
+   "snapshot": "markdown/1514.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1512,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Abbreviation extension should not inject markup in mathjax contexts",
+   "via": "commit 0ad5b0abf956",
+   "snapshot": "markdown/1512.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1503,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Adjust `md_in_html` \"markdown\" blocks to process content consistently",
+   "via": "commit f2ae4e4a453b",
+   "snapshot": "markdown/1503.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "one pull request fixing three reports (#1502, #1075, #1074); claims would share one candidate",
+   "screening": "title"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1502,
+   "kind": "issue",
+   "state": "closed",
+   "title": "md_in_html can process content out of order if block HTML is nested under it",
+   "via": "PR #1503 body",
+   "snapshot": "markdown/1502.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "fixed together by pull request #1503 with two other reports; kept out so cases stay independent",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1075,
+   "kind": "issue",
+   "state": "closed",
+   "title": "<input> is not escaped inside inline code inside <div>",
+   "via": "PR #1503 body",
+   "snapshot": "markdown/1075.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "fixed together by pull request #1503 with two other reports; kept out so cases stay independent",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1074,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Nested one-liners broken with md_in_html",
+   "via": "PR #1503 body",
+   "snapshot": "markdown/1074.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "fixed together by pull request #1503 with two other reports; kept out so cases stay independent",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1493,
+   "kind": "issue",
+   "state": "closed",
+   "title": "toc: Unusual characters in heading ids not well supported",
+   "via": "commit 7aace29bd33b",
+   "snapshot": "markdown/1493.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1460,
+   "kind": "issue",
+   "state": "closed",
+   "title": "`abbr` extension breaks title attribute added using `attr_list`",
+   "via": "commit ec8c305fb14e",
+   "snapshot": "markdown/1460.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1444,
+   "kind": "issue",
+   "state": "closed",
+   "title": "\"Unterminated character set\" exception when using extra extension",
+   "via": "commit 9edba85fc14f",
+   "snapshot": "markdown/1444.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix is spread over two commits; no single fix commit",
+   "screening": "thread"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 660,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Footnote ref number in TOC",
+   "via": "commit e4ab4a610edc",
+   "snapshot": "markdown/660.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1438,
+   "kind": "issue",
+   "state": "closed",
+   "title": "The title from `toc_tokens` ignores the `smarty` extension",
+   "via": "commit 421f1e88ff46",
+   "snapshot": "markdown/1438.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1433,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Strange and inconsistent parsing of lists with headers and multiple lines",
+   "via": "commit c334a3e47e65",
+   "snapshot": "markdown/1433.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1425,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Python Markdown turns `</#rrggbb>` into HTML comment, even while in inline code",
+   "via": "commit e466f381d096",
+   "snapshot": "markdown/1425.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "a usage question ('Is there a way to prevent this?') rather than a defect statement",
+   "screening": "report"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "number": 1329,
+   "kind": "issue",
+   "state": "closed",
+   "title": "admonition extension returns **invalid** html code without blank line.",
+   "via": "commit 5a2fee340845",
+   "snapshot": "markdown/1329.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because markdown already supplied 10 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 730,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Escape parser element names in generated railroad diagram HTML",
+   "via": "commit 2b41a32f2e9a",
+   "snapshot": "pyparsing/730.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 682,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Keep a single optional repetition as Opt",
+   "via": "commit 850e787a59e6",
+   "snapshot": "pyparsing/682.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #674; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 674,
+   "kind": "issue",
+   "state": "closed",
+   "title": "3.3.3 vs 3.3.2 examples/ diff: expr[0, 1](\"name\") now returns a list (stackish.py crashes; from #652, also on master) and infix_notation nests tokens differently (oc.py, lox_parser.py, mongodb_query_expression.py)",
+   "via": "PR #682 body",
+   "snapshot": "pyparsing/674.json",
+   "outcome": "selected",
+   "case_ids": [
+    "pyparsing-674-optional",
+    "pyparsing-674-infix"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 696,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix QuotedString octal, hex, and \\u escape translation",
+   "via": "commit cd15b715182d",
+   "snapshot": "pyparsing/696.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #679; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 679,
+   "kind": "issue",
+   "state": "closed",
+   "title": "QuotedString: octal, \\x and \\u escape translation broken by f-string braces in unquote_scan_re",
+   "via": "PR #696 body",
+   "snapshot": "pyparsing/679.json",
+   "outcome": "selected",
+   "case_ids": [
+    "pyparsing-679"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 710,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Handle single-use iterables in make_compressed_re",
+   "via": "commit d979037e1851",
+   "snapshot": "pyparsing/710.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 715,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Honor bounded repetition limits in Each",
+   "via": "commit 733170c74c2a",
+   "snapshot": "pyparsing/715.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 725,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix exponential backtracking in quoted_string and QuotedString regexes",
+   "via": "commit 1e7d5bc43b74",
+   "snapshot": "pyparsing/725.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 401,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Inconsistent ParseResults from parse actions that return other types",
+   "via": "commit 65d503517d14",
+   "snapshot": "pyparsing/401.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "a design or usage question rather than a defect with a stated expected outcome",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 653,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix match_previous_expr to match nested and repeated expressions (issue #560)",
+   "via": "commit efd56db4e59f",
+   "snapshot": "pyparsing/653.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for #560 (excluded below)",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 560,
+   "kind": "issue",
+   "state": "closed",
+   "title": "match_previous_expr does not handle nested expressions",
+   "via": "PR #653 body",
+   "snapshot": "pyparsing/560.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "same component as pyparsing-633 (match_previous_expr); kept out to avoid near-duplicate cases",
+   "screening": "thread"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 332,
+   "kind": "issue",
+   "state": "closed",
+   "title": "`expr[..., upper_bound]` syntax can raise Recursion error if upper_bound is too large",
+   "via": "commit 51560caba558",
+   "snapshot": "pyparsing/332.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix for this report is the change that caused pyparsing-674; kept out as the same family",
+   "screening": "thread"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 652,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix RecursionError for bounded repetition with large upper bound (issue #332)",
+   "via": "commit 51560caba558",
+   "snapshot": "pyparsing/652.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for #332 (excluded below)",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 635,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix as_dict() returning [] instead of {} for empty Dict results",
+   "via": "commit a6ae98ba59b9",
+   "snapshot": "pyparsing/635.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #632; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 632,
+   "kind": "issue",
+   "state": "open",
+   "title": "Possible inconsistency of as_dict() return when content is empty",
+   "via": "PR #635 body",
+   "snapshot": "pyparsing/632.json",
+   "outcome": "selected",
+   "case_ids": [
+    "pyparsing-632"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 642,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix: ParseResults __add__ and __radd__ arithmetic contract violations",
+   "via": "commit b0e277721f36",
+   "snapshot": "pyparsing/642.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 492,
+   "kind": "issue",
+   "state": "closed",
+   "title": "`QuotedString`, `multiline=True` and a newline in the quote sequence",
+   "via": "commit 59b167db1ba3",
+   "snapshot": "pyparsing/492.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 496,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Misleading debug text when encountering `\\r`",
+   "via": "commit a5e080704e9f",
+   "snapshot": "pyparsing/496.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "cosmetic debug-output text; the observable is terminal output, not a return value",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 638,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix Located capturing leading whitespace in its location (#621)",
+   "via": "commit 21bd661008ad",
+   "snapshot": "pyparsing/638.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for #621 (excluded below)",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 621,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Some matches include erroneous leading whitespace",
+   "via": "PR #638 body",
+   "snapshot": "pyparsing/621.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 633,
+   "kind": "issue",
+   "state": "open",
+   "title": "Unexpected Behavior of Recursive `leave_whitespace` with `match_previous_expr`",
+   "via": "commit d0673488e389",
+   "snapshot": "pyparsing/633.json",
+   "outcome": "selected",
+   "case_ids": [
+    "pyparsing-633"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 618,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Parsing error for Words with `setResultsName` (regression in 3.2.4)",
+   "via": "commit f5bdb2deff92",
+   "snapshot": "pyparsing/618.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 612,
+   "kind": "issue",
+   "state": "closed",
+   "title": "ParseElement.copy() result refers to previous instance",
+   "via": "commit 6afe750327d2",
+   "snapshot": "pyparsing/612.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 600,
+   "kind": "issue",
+   "state": "closed",
+   "title": "3.2.2 breaks our CI",
+   "via": "commit 4dace945ce8c",
+   "snapshot": "pyparsing/600.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "no reproduction ('I currently don't have an MRE')",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 592,
+   "kind": "issue",
+   "state": "closed",
+   "title": "ParseException of MatchFirst with shared \"prefix\"-element mentions only partial expected element",
+   "via": "commit 8de05337485a",
+   "snapshot": "pyparsing/592.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 573,
+   "kind": "issue",
+   "state": "closed",
+   "title": "`IndexError`s are handled differently than other exceptions",
+   "via": "commit 0fcc013745a4",
+   "snapshot": "pyparsing/573.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "a design or usage question rather than a defect with a stated expected outcome",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 548,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Since 3.1.2, the pre-PEP-8 compat wrapper passes on wrong args",
+   "via": "commit f39d8b395ae5",
+   "snapshot": "pyparsing/548.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the report is a downstream application traceback; no minimal pyparsing call",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 538,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Accept floating-point NaN and Inf as fnumber",
+   "via": "commit 640d75bfd958",
+   "snapshot": "pyparsing/538.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 539,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Example request: email parsing",
+   "via": "commit 3bb783d52125",
+   "snapshot": "pyparsing/539.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "an example request; no behaviour to demonstrate",
+   "screening": "thread"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 500,
+   "kind": "issue",
+   "state": "closed",
+   "title": "SkipTo removes ignored expression since v3.1.0",
+   "via": "commit 54b39a52dce9",
+   "snapshot": "pyparsing/500.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 502,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Word min argument regression in Pyparsing 3.1.0",
+   "via": "commit 1936b36823ae",
+   "snapshot": "pyparsing/502.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "same-class only: the fix's test uses Word('a') where the report uses Word('abc'); dropped",
+   "screening": "thread"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 493,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Limit error message overriding",
+   "via": "commit 173bc165780c",
+   "snapshot": "pyparsing/493.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 488,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Unused code in QuotedString",
+   "via": "commit 247d33239906",
+   "snapshot": "pyparsing/488.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "code cleanup (unused code); no behaviour change",
+   "screening": "thread"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 482,
+   "kind": "issue",
+   "state": "closed",
+   "title": "NotAny(FollowedBy()) failing",
+   "via": "commit f6ba79d74aae",
+   "snapshot": "pyparsing/482.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "a design or usage question rather than a defect with a stated expected outcome",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 474,
+   "kind": "issue",
+   "state": "closed",
+   "title": "QuotedString unquote_results doesn't understand escaped whitespace",
+   "via": "commit d46eb9e936d7",
+   "snapshot": "pyparsing/474.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 470,
+   "kind": "issue",
+   "state": "closed",
+   "title": "\"\" as add_parse_action's result removes result name from ParseResults",
+   "via": "commit 24b0b29ea9e6",
+   "snapshot": "pyparsing/470.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 475,
+   "kind": "issue",
+   "state": "closed",
+   "title": "SkipTo Erroneously Steps Into Grammar's ignoreExpr",
+   "via": "commit 9d789cbc7331",
+   "snapshot": "pyparsing/475.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 455,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Tests failing in lucene_grammar.py example",
+   "via": "commit 2e98055c8dab",
+   "snapshot": "pyparsing/455.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "about an example script's own self-tests, not the library",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 463,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Unexpected behaviour of `ParseResults.copy()` with nested ParseResults",
+   "via": "commit 28e4abe1c394",
+   "snapshot": "pyparsing/463.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 459,
+   "kind": "issue",
+   "state": "closed",
+   "title": "ZeroOrMore can only handle one URL",
+   "via": "commit a29ec51c1eed",
+   "snapshot": "pyparsing/459.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 444,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Semantics of `validate()` is unclear",
+   "via": "commit b3df5294d6f5",
+   "snapshot": "pyparsing/444.json",
+   "outcome": "selected",
+   "case_ids": [
+    "pyparsing-444"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 399,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Recursively enable debug",
+   "via": "commit ff2b4c876b2a",
+   "snapshot": "pyparsing/399.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 408,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Opt and delimited_list causing parse actions not to be called",
+   "via": "commit b5cf93e096bb",
+   "snapshot": "pyparsing/408.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "eligible on a first read; not selected because pyparsing already supplied 6 of the 30 cases; not labelled",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 425,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Return NotImplemented for unsupported operations",
+   "via": "commit 05b3aad6bccd",
+   "snapshot": "pyparsing/425.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for #424 (excluded above)",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 424,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Operators should return `NotImplemented` rather than raise `TypeError`",
+   "via": "PR #425 body",
+   "snapshot": "pyparsing/424.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 413,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Use Literal.__new__ to select optimized subclasses",
+   "via": "commit af4ba2cc45af",
+   "snapshot": "pyparsing/413.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests; refactor",
+   "screening": "title"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 411,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Trim documentation for pre-PEP8 aliases",
+   "via": "commit 24f3904616c8",
+   "snapshot": "pyparsing/411.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "report"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 409,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Word with max= parses incorrectly",
+   "via": "commit 7ec34f497ebc",
+   "snapshot": "pyparsing/409.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "same-class only: the fix's test uses Word('AB', pp.nums, ...) where the report uses Word('AB', 'C', max=2); dropped",
+   "screening": "thread"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "number": 402,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix type annotations of Forward dunder-methods",
+   "via": "commit 9e161031bbde",
+   "snapshot": "pyparsing/402.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 3102,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Support Python 3.11-3.15",
+   "via": "commit 88efe3ea5e4e",
+   "snapshot": "marshmallow/3102.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 3004,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Raise ValidationError (not ValueError) for NaN in TimeDelta",
+   "via": "commit 7dff08fcb7fb",
+   "snapshot": "marshmallow/3004.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 3016,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix URL validator rejecting a fragment after an empty path",
+   "via": "commit 902f99c4151d",
+   "snapshot": "marshmallow/3016.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2799,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Add pre/post_load parameters to Field",
+   "via": "commit 256f0aabbc18",
+   "snapshot": "marshmallow/2799.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2937,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix validate.Email to accept IDNs",
+   "via": "commit f07eadc87dfa",
+   "snapshot": "marshmallow/2937.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for #2936 (excluded below)",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2936,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Update Email validator to support IDNs",
+   "via": "PR #2937 body",
+   "snapshot": "marshmallow/2936.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2928,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Add support for IDNs to validate.URL",
+   "via": "commit c1e727e16bed",
+   "snapshot": "marshmallow/2928.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2907,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix Field.error_messages type to allow dict and list values",
+   "via": "commit 3bc191ab3c8c",
+   "snapshot": "marshmallow/2907.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #1636; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 1636,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Field.error_messages should allow dict and list values",
+   "via": "PR #2907 body",
+   "snapshot": "marshmallow/1636.json",
+   "outcome": "selected",
+   "case_ids": [
+    "marshmallow-1636"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2904,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Reject booleans in from_timestamp_ms, consistent with from_timestamp",
+   "via": "commit 72ac4a04208f",
+   "snapshot": "marshmallow/2904.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2902,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix Enum field by-name lookup to only return actual members",
+   "via": "commit 024b5d09e9f0",
+   "snapshot": "marshmallow/2902.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2903,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix nested partial to use attr_name instead of data_key for prefix",
+   "via": "commit 252090c7c707",
+   "snapshot": "marshmallow/2903.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2909,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix OneOf.options() emitting phantom entries when labels outnumber choices",
+   "via": "commit 65374df0c31c",
+   "snapshot": "marshmallow/2909.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #2869; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2869,
+   "kind": "issue",
+   "state": "closed",
+   "title": "`OneOf.options()` emits extra pairs when labels outnumber choices",
+   "via": "PR #2909 body",
+   "snapshot": "marshmallow/2869.json",
+   "outcome": "selected",
+   "case_ids": [
+    "marshmallow-2869"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2901,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix Constant field with required=True raising ValueError",
+   "via": "commit 070dde08bad4",
+   "snapshot": "marshmallow/2901.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #2900; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2900,
+   "kind": "issue",
+   "state": "closed",
+   "title": "`fields.Constant` with `required=True` flag raised `load_default` warning",
+   "via": "PR #2901 body",
+   "snapshot": "marshmallow/2900.json",
+   "outcome": "selected",
+   "case_ids": [
+    "marshmallow-2900"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2894,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix Constant field rejecting None values during load",
+   "via": "commit 070dde08bad4",
+   "snapshot": "marshmallow/2894.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #2868; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2868,
+   "kind": "issue",
+   "state": "closed",
+   "title": "`fields.Constant` rejects `None` constant values during load",
+   "via": "PR #2894 body",
+   "snapshot": "marshmallow/2868.json",
+   "outcome": "selected",
+   "case_ids": [
+    "marshmallow-2868"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2925,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Make Number and Mapping abstract base classes",
+   "via": "commit fea542856796",
+   "snapshot": "marshmallow/2925.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests; refactor",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2854,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "feat: improve consistency of many arg with nested schema",
+   "via": "commit 2bf3ae6ac656",
+   "snapshot": "marshmallow/2854.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2861,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "(fix) missing constant with len validation",
+   "via": "commit 2b84b56e9a80",
+   "snapshot": "marshmallow/2861.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2864,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Test against Python 3.14",
+   "via": "commit fc8726244820",
+   "snapshot": "marshmallow/2864.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2840,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Update pre-commit deps",
+   "via": "commit 0c1dd99d9f97",
+   "snapshot": "marshmallow/2840.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2828,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "[pre-commit.ci] pre-commit autoupdate",
+   "via": "PR #2840 body",
+   "snapshot": "marshmallow/2828.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 1965,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "@validates accepts multiple field names",
+   "via": "commit 2fc8207da9cf",
+   "snapshot": "marshmallow/1965.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2806,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix types for class Meta options",
+   "via": "commit c83679506045",
+   "snapshot": "marshmallow/2806.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2795,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "load accepts Sequence rather than Iterable (rejects generators)",
+   "via": "commit 9cddff67b733",
+   "snapshot": "marshmallow/2795.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "intentional behaviour change for marshmallow 4; pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2800,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix: add `file` handling to URL fields",
+   "via": "commit 76bc28ae74e7",
+   "snapshot": "marshmallow/2800.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for #2249 (excluded below)",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2249,
+   "kind": "issue",
+   "state": "closed",
+   "title": "`fields.Url` does not accept `file` URLs without host",
+   "via": "PR #2800 body",
+   "snapshot": "marshmallow/2249.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "same-class only: the fix's parametrized test list does not contain the reported URL; dropped",
+   "screening": "thread"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2797,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Handle case with multiple post_load methods where one appends to data",
+   "via": "commit 94234acd1a98",
+   "snapshot": "marshmallow/2797.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2792,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix handling data_key in ValidationErrors raised in schema validators",
+   "via": "commit 9f751e1cef94",
+   "snapshot": "marshmallow/2792.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2788,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Enable all ruff rules except those explicitly ignored",
+   "via": "commit 2ec6555854db",
+   "snapshot": "marshmallow/2788.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2785,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Follow pep8 for TypeVar naming; fix typing for Context.get",
+   "via": "commit 01fab376b36b",
+   "snapshot": "marshmallow/2785.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2771,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Validate unknown with type checking rather than at runtime",
+   "via": "commit 50b2849ccaf6",
+   "snapshot": "marshmallow/2771.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "intentional behaviour change for marshmallow 4; pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2772,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Check for fields declared as instances at class declaration rather than at instantiation",
+   "via": "commit de5e842aeaf7",
+   "snapshot": "marshmallow/2772.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "intentional behaviour change for marshmallow 4; pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 1632,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Pass unknown parameter to pre_load, post_load, and validates_schema methods",
+   "via": "commit 356e21b9ee5a",
+   "snapshot": "marshmallow/1632.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2762,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Warn when using ordered class Meta option",
+   "via": "commit 4113c8ac3f52",
+   "snapshot": "marshmallow/2762.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2746,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Minor documentation improvements",
+   "via": "commit 83c409d5658e",
+   "snapshot": "marshmallow/2746.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2735,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix typing for class_registry.get_class",
+   "via": "commit 0902941044a9",
+   "snapshot": "marshmallow/2735.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2732,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Deprecation warnings for marshmallow 4 changes",
+   "via": "commit 8ca596d91194",
+   "snapshot": "marshmallow/2732.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2730,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Allow fields to accept their internal value types",
+   "via": "commit b047565aec9a",
+   "snapshot": "marshmallow/2730.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 1415,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Feature request: Validate should accept deserialized values as valid for all fields",
+   "via": "PR #2730 body",
+   "snapshot": "marshmallow/1415.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2731,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Deprecate context",
+   "via": "commit 71ab95a9c33e",
+   "snapshot": "marshmallow/2731.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2725,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Make Field a generic type; refactor inheritance hierarchies",
+   "via": "commit 68c68e3a5625",
+   "snapshot": "marshmallow/2725.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2722,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Remove FieldABC and the base module",
+   "via": "commit 3273a5beb9db",
+   "snapshot": "marshmallow/2722.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2718,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Replace type comments with inline typing",
+   "via": "commit f4ca03fd8f05",
+   "snapshot": "marshmallow/2718.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2719,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Remove deprecated version attributes",
+   "via": "commit 78c24cff7240",
+   "snapshot": "marshmallow/2719.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2715,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Rename pass_many to pass_collection",
+   "via": "commit cf9c3a86f07d",
+   "snapshot": "marshmallow/2715.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 1369,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Rename pass_many to pass_collection",
+   "via": "PR #2715 body",
+   "snapshot": "marshmallow/1369.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2708,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Don't check for False from validators",
+   "via": "commit 1fb712c7db13",
+   "snapshot": "marshmallow/2708.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 1775,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Don't check for False return values from validators",
+   "via": "PR #2708 body",
+   "snapshot": "marshmallow/1775.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2704,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Remove ordered class Meta option",
+   "via": "commit 4d3810ce903e",
+   "snapshot": "marshmallow/2704.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2146,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Remove `ordered` option",
+   "via": "PR #2704 body",
+   "snapshot": "marshmallow/2146.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2705,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Remove implicit field creation",
+   "via": "commit 747c198bc133",
+   "snapshot": "marshmallow/2705.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 1356,
+   "kind": "issue",
+   "state": "closed",
+   "title": "RFC: Remove implicit field creation",
+   "via": "PR #2705 body",
+   "snapshot": "marshmallow/1356.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2703,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Remove remaining deprecated API",
+   "via": "commit b393c1fba7bf",
+   "snapshot": "marshmallow/2703.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "number": 2701,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Remove passing metadata as kwargs",
+   "via": "commit 20d19a79e76e",
+   "snapshot": "marshmallow/2701.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "API removal, rename or deprecation (marshmallow 4 cleanup); not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1611,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "feat: add support for tvOS, watchOS and visionOS.",
+   "via": "commit 08c75d0881f9",
+   "snapshot": "packaging/1611.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1610,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix: recognize iPadOS in platform_tags()",
+   "via": "commit 17517100c95a",
+   "snapshot": "packaging/1610.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1403,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix(markers): reject backslashes in marker values",
+   "via": "commit 1eb66ee0a525",
+   "snapshot": "packaging/1403.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #1399; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1399,
+   "kind": "issue",
+   "state": "closed",
+   "title": "`Value.serialize()` does not escape backslashes, so `str(Marker(x))` can re-parse to a marker that evaluates differently",
+   "via": "PR #1403 body",
+   "snapshot": "packaging/1399.json",
+   "outcome": "selected",
+   "case_ids": [
+    "packaging-1399"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1568,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(ranges): use binary search for version filtering and membership checks",
+   "via": "commit efc0071b27d2",
+   "snapshot": "packaging/1568.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1564,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(ranges): store the plain flag on VersionRange",
+   "via": "commit a6308d48ab46",
+   "snapshot": "packaging/1564.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1563,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(ranges): reuse the least version above a boundary",
+   "via": "commit b8ecefd3f425",
+   "snapshot": "packaging/1563.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1558,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(ranges): fast path empty range checks by using version cached keys when available",
+   "via": "commit 1ea6d93143ce",
+   "snapshot": "packaging/1558.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1555,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix: free-threaded wheel tags when a generic ABI comes first",
+   "via": "commit cf2cdf099375",
+   "snapshot": "packaging/1555.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1554,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix: defer formatting parse exception messages",
+   "via": "commit f91ea7931fa5",
+   "snapshot": "packaging/1554.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1550,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "tests: check 26.2 and 26.3 pickles, including pylock and direct_url",
+   "via": "commit 2a23b52ea95a",
+   "snapshot": "packaging/1550.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "test-suite change only",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1548,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix: load 26.3 pickles of pylock and direct_url dataclasses",
+   "via": "commit 2a23b52ea95a",
+   "snapshot": "packaging/1548.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1547,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "feat: expose syntax error details on InvalidRequirement and InvalidMarker",
+   "via": "commit 0efe21aa398d",
+   "snapshot": "packaging/1547.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1504,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Support copying and pickling VersionRange objects",
+   "via": "commit 46167dcdb1c8",
+   "snapshot": "packaging/1504.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #1503; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1503,
+   "kind": "issue",
+   "state": "closed",
+   "title": "VersionRange cannot be copied or pickled",
+   "via": "PR #1504 body",
+   "snapshot": "packaging/1503.json",
+   "outcome": "selected",
+   "case_ids": [
+    "packaging-1503"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1545,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(parser): skip repeated requirement whitespace checks",
+   "via": "commit 72f951fde68c",
+   "snapshot": "packaging/1545.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1539,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "refactor(specifiers): cache the spec Version without a key",
+   "via": "commit 1a62128470d7",
+   "snapshot": "packaging/1539.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1536,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(specifiers): compare keys directly in the contains fast path",
+   "via": "commit 154b7c8759cf",
+   "snapshot": "packaging/1536.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1531,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix(requirements): parse === followed by a spaced specifier",
+   "via": "commit 5a7d3386d277",
+   "snapshot": "packaging/1531.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for #1500 (excluded below)",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1500,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Requirement() rejects valid PEP 508 strings when a === specifier is followed by another specifier containing a space",
+   "via": "PR #1531 body",
+   "snapshot": "packaging/1500.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "same-class only: the fix's test uses ===0 where the report uses ===arbitrarystring; dropped",
+   "screening": "thread"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1450,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix(markers): raise InvalidMarker for deeply nested markers",
+   "via": "commit 4d7875f85e64",
+   "snapshot": "packaging/1450.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "the fix pull request of selected report #1449; used only to identify the fix commit, never as claim text",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1449,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Deeply nested markers raise `RecursionError` instead of `InvalidMarker` / `InvalidRequirement`",
+   "via": "PR #1450 body",
+   "snapshot": "packaging/1449.json",
+   "outcome": "selected",
+   "case_ids": [
+    "packaging-1449"
+   ],
+   "reason": null,
+   "screening": "thread"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1527,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(licenses): validate expressions without compiling Python",
+   "via": "commit a48d678b3cf6",
+   "snapshot": "packaging/1527.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1519,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix(dependency-groups): report self-inclusion for unnormalized include spellings",
+   "via": "commit 8efde605cc26",
+   "snapshot": "packaging/1519.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1525,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(parser): skip repeated marker whitespace checks",
+   "via": "commit 8e21512a575f",
+   "snapshot": "packaging/1525.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1523,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(version): replace _TrimmedRelease with Version._trim_release",
+   "via": "commit 268e4549b500",
+   "snapshot": "packaging/1523.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1522,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix(pylock): Don't accept different major prereleases",
+   "via": "commit 71de7cb379c8",
+   "snapshot": "packaging/1522.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1495,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(requirements): reuse validated specifier tokens",
+   "via": "commit b32ed54d81d3",
+   "snapshot": "packaging/1495.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1494,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(parser): parse ordinary marker items in one match",
+   "via": "commit 20d631af92bc",
+   "snapshot": "packaging/1494.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1516,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Fix duplicated words in comments and docstrings",
+   "via": "commit d53a4f888667",
+   "snapshot": "packaging/1516.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate (wording / refactor)",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1514,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "test: skip GC freezing for property tests",
+   "via": "commit ba8c80de88a2",
+   "snapshot": "packaging/1514.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "test-suite change only",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1438,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "feat: allow set of extras",
+   "via": "commit 7d0611d420c8",
+   "snapshot": "packaging/1438.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1312,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Clarify set-valued marker handling for extras and selected-extra evaluation",
+   "via": "PR #1438 body",
+   "snapshot": "packaging/1312.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "contested design request for set-valued extras (feature)",
+   "screening": "report"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1395,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "Add candidate-extra evaluation to Marker.evaluate",
+   "via": "PR #1438 body",
+   "snapshot": "packaging/1395.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "contested design request for set-valued extras (feature)",
+   "screening": "report"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1510,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix(markers): keep chained & and | markers flat",
+   "via": "commit 491af5d517cd",
+   "snapshot": "packaging/1510.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1462,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix: Requirement pickle handle inner prereleases",
+   "via": "commit a03bde12d560",
+   "snapshot": "packaging/1462.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1511,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix(ranges): preserve overlapping literal pre-release opt-in",
+   "via": "commit cd91074b0500",
+   "snapshot": "packaging/1511.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1481,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix(licenses): Reject non-ASCII LicenseRefs before normalization",
+   "via": "commit 8c37b0476f94",
+   "snapshot": "packaging/1481.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1485,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix(specifiers): parse plain strings in the SpecifierSet iterable form",
+   "via": "commit 9afc18799640",
+   "snapshot": "packaging/1485.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1454,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix: inherited metadata class field validation and serialization",
+   "via": "commit b1c439b0f1fb",
+   "snapshot": "packaging/1454.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1469,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "feat(markers): add prepared environment APIs and use them in Pylock.select()",
+   "via": "commit 984e43836246",
+   "snapshot": "packaging/1469.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for a feature request (excluded above)",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1468,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Feature request: Create prepared environments and allow markers to evaluate them",
+   "via": "PR #1469 body",
+   "snapshot": "packaging/1468.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1492,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix(dependency-groups): collect include errors from malformed groups",
+   "via": "commit 31b2d0131910",
+   "snapshot": "packaging/1492.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1507,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "fix(markers): reject strings for extras and dependency_groups",
+   "via": "commit bddb69038b25",
+   "snapshot": "packaging/1507.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1506,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(ranges): skip unused version formatting when filtering",
+   "via": "commit 80fe325abd60",
+   "snapshot": "packaging/1506.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1439,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "refactor(dependency-groups): validate includes before resolving",
+   "via": "commit 2d57ce2b15a8",
+   "snapshot": "packaging/1439.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "typing, lint, documentation or CI change; no run-time behaviour to demonstrate (wording / refactor)",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1475,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "feat(ranges): add VersionRange.from_bounds",
+   "via": "commit 14323fc12e3a",
+   "snapshot": "packaging/1475.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for a feature request (excluded above)",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1474,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Feature request: Add explicit bounds construction method for VersionRange",
+   "via": "PR #1475 body",
+   "snapshot": "packaging/1474.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1477,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "feat(ranges): add VersionRange.snap_bounds",
+   "via": "commit eb7b2cbb5c65",
+   "snapshot": "packaging/1477.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for a feature request (excluded above)",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1476,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Feature request: Method to snap VersionRange endpoints onto known versions",
+   "via": "PR #1477 body",
+   "snapshot": "packaging/1476.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1473,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "feat(ranges): add VersionRange.relation and RangeRelation",
+   "via": "commit 78d8673da4d2",
+   "snapshot": "packaging/1473.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "pull request for a feature request (excluded above)",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1472,
+   "kind": "issue",
+   "state": "closed",
+   "title": "Feature request: Method and Enum for returning subset and disjointness answers in one call",
+   "via": "PR #1473 body",
+   "snapshot": "packaging/1472.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "feature or behaviour-change request, not a defect report",
+   "screening": "report"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1471,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(ranges): stop disjointness queries at the first overlap",
+   "via": "commit b635dc5e60d6",
+   "snapshot": "packaging/1471.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1372,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(specifiers): cache a Specifier's canonical form",
+   "via": "commit f124fb7f2a18",
+   "snapshot": "packaging/1372.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  },
+  {
+   "repository": "pypa/packaging",
+   "number": 1460,
+   "kind": "pull_request",
+   "state": "closed",
+   "title": "perf(ranges): subtract version intervals directly",
+   "via": "commit 1a62a26afe0f",
+   "snapshot": "packaging/1460.json",
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "performance change; the observable is time or work done, which a single pass/fail test does not show (v3 keeps one timing control, markdown-1619); pull request with no separate public report in the pool; v3 claims are written only from a report, and a PR description is written by the person who wrote the fix and its tests",
+   "screening": "title"
+  }
+ ],
+ "commits": [
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "f66d12c245412f28c58f045b646eb53c0e691b8b",
+   "subject": "Fix get_real_name for names with more than two dotted parts (#332)",
+   "refs": [
+    "332"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "8f978caa7cc777d845d358bfc82ea30110395d32",
+   "subject": "Refactor statement splitter to a simplified stack-based architecture (fixes #845)",
+   "refs": [
+    "845"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "da67ac16b8fa2c5041458bee728c8a914bed2d37",
+   "subject": "Enhance DoS protection by raising SQLParseError for exceeded grouping limits (fixes #827).",
+   "refs": [
+    "827"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+   "subject": "Fix splitting of BEGIN TRANSACTION statements (fixes #826).",
+   "refs": [
+    "826"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-826"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "1a3bfbd50b82c05d9adcc51bacba059671dc1bc7",
+   "subject": "Fix handling of semicolons inside BEGIN...END blocks (fixes #809).",
+   "refs": [
+    "809",
+    "810"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "e92a032c81d51a6645b4f8c32470481894818ba0",
+   "subject": "Fix handling of IF EXISTS statements in BEGIN...END blocks (fixes #812).",
+   "refs": [
+    "812"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-812"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "31903e09db518ee3969110073427196ef9cd46c3",
+   "subject": "Add pre-commit hook support (fixes #537)",
+   "refs": [
+    "537"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "b126ba5b2004474e9ad899456c077f976b761319",
+   "subject": "Fix tokenization of order keywords (fixes #532).",
+   "refs": [
+    "532"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-532"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+   "subject": "Descend into subgroups when removing whitespace (fixes #782).",
+   "refs": [
+    "782"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-782"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "791e25de46f443597d99314cfd1a68217bcaf970",
+   "subject": "Fix error when splitting statements that contain multiple CASE clauses within a BEGIN block (fixes #784).",
+   "refs": [
+    "784"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-784"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "bf74d8bc2c572b978997f7785747ad262025566c",
+   "subject": "Add compact option to force a more compact formatting (fixes #783).",
+   "refs": [
+    "783"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "8b0342730b2e53dcc7887e5b4563d479444ec0ba",
+   "subject": "Fix grouping of comments (fixes #772).",
+   "refs": [
+    "772"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "617b8f6cd3c55bacf2c80130901508518753f7e1",
+   "subject": "Add OVER clause, and group it into Function (fixes #701)",
+   "refs": [
+    "701"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "46971e5a804b29e7dbd437155a8ceffab8ef1cd5",
+   "subject": "Fix parsing of PRIMARY KEY (fixes #740).",
+   "refs": [
+    "740"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "6b05583f119224a43f8047159120edd0228ebd76",
+   "subject": "Add support for some of the JSON operators (fixes #682).",
+   "refs": [
+    "682"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "7334ac99152d02bb09ab0abe79377174c2867f7c",
+   "subject": "Improve splitting of Transact SQL when using GO keyword (fixes #762).",
+   "refs": [
+    "762"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "39b5a02551de051b1e888135fe71759d5b49a134",
+   "subject": "Ensure nested ordered identifiers are grouped (fixes #745)",
+   "refs": [
+    "745"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "115e208bd340f175b23964524670418fe6f72c31",
+   "subject": "Add option to remove trailing semicolon when splitting (fixes #742).",
+   "refs": [
+    "742"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-742"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "fac38cd03bea712e096222f16199a7482a4837da",
+   "subject": "Ignore attributes starting with dunder in _TokenType (fixes #672).",
+   "refs": [
+    "672"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "sqlparse-672"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "e9241945801808d1db7f76bdccbbe9a200042c37",
+   "subject": "Revert \"add regex pattern to identify IN as a Compasion token\"",
+   "refs": [
+    "694"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "b72a8ff42f53cba0517b1dd9e8af051b4a060ecf",
+   "subject": "Allow any unicode character as identifier name (fixes #641).",
+   "refs": [
+    "641"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "andialbrecht/sqlparse",
+   "commit": "e66046785b816e5c2d22f101f36faefd19c4a771",
+   "subject": "Fix parsing of scientific numbers (fixes #399).",
+   "refs": [
+    "399"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "182bde1217bd7d7b092489b9eb8f97e8dd0be18a",
+   "subject": "Fix quadratic time for many headings or meta-data lines",
+   "refs": [
+    "1730"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "11a4dd55951362e6a359827805853e6920fc0b80",
+   "subject": "Fix code spans after unmatched backticks and avoid rescanning",
+   "refs": [
+    "1618"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "2eb1b9c45276cbc46d4d688c04a59bd796efbf1e",
+   "subject": "Fix quadratic rendering time for text with many links",
+   "refs": [
+    "1664"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc",
+   "subject": "Fix boolean fenced code attributes without codehilite",
+   "refs": [
+    "1713"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1713"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "b818f419a14b871efc93f18249790456375646c6",
+   "subject": "Do not recognize footnote definitions within a footnote",
+   "refs": [
+    "1681"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1681"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "6eb4e3eaa86ae29196e034425c449b2f89cf90d6",
+   "subject": "Fix quadratic time for unclosed brackets in link text",
+   "refs": [
+    "798"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "df8b658c5fef18241bb443888e0af3ecdb8cec8f",
+   "subject": "Release parsed tree and source lines after convert()",
+   "refs": [
+    "1725"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "2c96e36ba4750cf18583d62e2fcecff49e077419",
+   "subject": "Fix toc crash on a heading with a valueless data-toc-label",
+   "refs": [
+    "1706",
+    "1712"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1712"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+   "subject": "Fix toc crash on a heading with a valueless id attribute",
+   "refs": [
+    "1705"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1705"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "26e43de464fb2d682df917d4fcaf4d376f767564",
+   "subject": "Stop definition list nesting short of the recursion limit",
+   "refs": [
+    "1700"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1700"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+   "subject": "Apply the CommonMark rule of 3 which we missed.",
+   "refs": [
+    "1690"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1690-attrlist"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "527b81ee8add2782e97db5c27e35ba46c1779b71",
+   "subject": "Recognize additional URL schemes in automatic links",
+   "refs": [
+    "1244"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "b97b56cb3d65b46eb976ef69c8718fc8de431b69",
+   "subject": "attr_list: preserve valueless attributes as provided",
+   "refs": [
+    "1501"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "0f0a8604181d982e5e60bfdd6ab39d74ebe51432",
+   "subject": "Fix quadratic-time backtracking in hash header regex",
+   "refs": [
+    "1545"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "59f6dbc53bf4688c66ca832abb66c6a424f0626f",
+   "subject": "Fix uneven backtick handling",
+   "refs": [
+    "1668"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1668"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "0bf535bc406c95dad66050f07c8402af03fe07d5",
+   "subject": "Keep a comment inside raw inline HTML in the same paragraph",
+   "refs": [
+    "1643"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+   "subject": "Ensure that unterminated HTML tags do not cause text to be dropped",
+   "refs": [
+    "1651"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1651"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+   "subject": "Fix inline HTML case",
+   "refs": [
+    "1647"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "5d1363ce4b86ea91c204b6215bb038df40e7119d",
+   "subject": "Fix quadratic-time backtracking when a reference link has no URL",
+   "refs": [
+    "798"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "c74b8d84aee380847dd28d16f6b827d027623908",
+   "subject": "Honor block-level tags registered after md_in_html loads.",
+   "refs": [
+    "1246"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "152a16fb1a926eabbfc5ab1af83f2b6cf9979314",
+   "subject": "Fix quadratic rendering time for many inline links (#1621)",
+   "refs": [
+    "1621",
+    "1619"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1619"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "ddead47873e7918829e1d8b0eaee6ab725793cc9",
+   "subject": "Prevent mixed =/- chars in Setext-style headings",
+   "refs": [
+    "1604"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "c4386475a6b6daea43b7d7717add4271adc9a3c1",
+   "subject": "Fix regression of special comments",
+   "refs": [
+    "1590"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "f9253495f5d9919f2fdd5e147832b5fc21330f65",
+   "subject": "More HTML fixes",
+   "refs": [
+    "1586"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "07dfa4eb43f7a2ab3181b4f842a960a03a6c1221",
+   "subject": "Allow reference links with backticks",
+   "refs": [
+    "495"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "fb6b27a6ff90980b5bcb0cd51528a7c9dc3a93ca",
+   "subject": "Fix infinite loop when text contains multiple unclosed comments",
+   "refs": [
+    "1578"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "2b49115b1002142afbd84b3002f13c0e98a0f487",
+   "subject": "Ensure nested elements inside inline comments are properly unescaped.",
+   "refs": [
+    "1571"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+   "subject": "Revert the default behavior of `USE_DEFINITION_ORDER`",
+   "refs": [
+    "1561"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "markdown-1561"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "5354daf618149f92580a1407c036115753c5df73",
+   "subject": "Fix an HTML comment parsing case that can cause an infinite loop",
+   "refs": [
+    "1554"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "07bf2076623be5de9952e1f35bfb8c218b699300",
+   "subject": "Order footnotes by reference",
+   "refs": [
+    "1367"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "820721485c928c6f97f3d74f37afb6d2450aef9e",
+   "subject": "Ensure incomplete markup declaration in raw HTML doesn't crash parser.",
+   "refs": [
+    "1534"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "64a3c0fbc00327fbfee1fd6b44da0e5453287fe4",
+   "subject": "Fix HTML handling of `</>`",
+   "refs": [
+    "1528"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "f2b9fd10f1fc7b0683f226e6a82da8e8375bccf5",
+   "subject": "Ensure `md_in_html` does not drop content",
+   "refs": [
+    "1526"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "7aae61bea185a4a5c0c48be2619ccc1d294aa381",
+   "subject": "Add special case for closing nested quotes",
+   "refs": [
+    "1514"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "0ad5b0abf9560255cf9d24234f7de64c0411ab98",
+   "subject": "Abbr should respect AtomicStrings",
+   "refs": [
+    "1512"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "f2ae4e4a453ba621a141ace7f1603c3a057fade2",
+   "subject": "Adjust `md_in_html` \"markdown\" blocks to process content consistently (#1503)",
+   "refs": [
+    "1503",
+    "1502",
+    "1075",
+    "1074"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "7aace29bd33bc1734082b677c6f06aac0dcc6ac2",
+   "subject": "Backslash Unescape IDs set via `attr_list` on `toc`",
+   "refs": [
+    "1493"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "ec8c305fb14eb081bb874c917d8b91d3c5122334",
+   "subject": "Refactor `abbr` Extension",
+   "refs": [
+    "1460"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "9edba85fc14f034b7109534220702bf60178ff15",
+   "subject": "Refactor abbr escaping",
+   "refs": [
+    "1444"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "e4ab4a610edc6332ce81a53aa4ae6f97516ce461",
+   "subject": "Refactor TOC sanitation",
+   "refs": [
+    "660"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "a18765c25cccab23f400edeac94d20f4be00492b",
+   "subject": "Explicitly omit carot and backslash from abbr",
+   "refs": [
+    "1444"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "421f1e88ff4661b4433b97ec57b040a2a74e5aed",
+   "subject": "Give smarty tree processor higher priority than toc",
+   "refs": [
+    "1438"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "c334a3e47e6565469344154f966cf0eb9aca0de3",
+   "subject": "Ensure lines after heading in loose list are properly detabbed",
+   "refs": [
+    "1433"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "e466f381d09692f484f8ff022273e2ac8cea0b16",
+   "subject": "Fix handling of bogus comments.",
+   "refs": [
+    "1425"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "Python-Markdown/markdown",
+   "commit": "5a2fee340845ee5a70f6570c35b53fd4a37ade1c",
+   "subject": "Fix admonition corner case with indented code blocks",
+   "refs": [
+    "1329"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "2b41a32f2e9a3ee322d44d65b415547a2e64b569",
+   "subject": "Escape parser element names in generated railroad diagram HTML (#730)",
+   "refs": [
+    "730"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "850e787a59e6fe6b23ce541e5e163fbff674f64f",
+   "subject": "Keep a single optional repetition as Opt (#682)",
+   "refs": [
+    "682"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "pyparsing-674-optional",
+    "pyparsing-674-infix"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "cd15b715182d2f8eb31ea1d511c3f755209ef35f",
+   "subject": "Fix QuotedString octal, hex, and \\\\u escape translation (#696)",
+   "refs": [
+    "696",
+    "679"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "pyparsing-679"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "d979037e1851d3535884989f00dd45f9ad6f28fd",
+   "subject": "Handle single-use iterables in make_compressed_re (#710)",
+   "refs": [
+    "710"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "733170c74c2ac83932b2fcbca53ac0620f94eebe",
+   "subject": "Honor bounded repetition limits in Each (#715)",
+   "refs": [
+    "715"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "1e7d5bc43b740f56040ed564fac0a7ff56e8858a",
+   "subject": "Fix exponential backtracking in quoted string regexes (#725)",
+   "refs": [
+    "725"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "65d503517d146f83ce3f2ef804ee9448e6a16957",
+   "subject": "When a parse action returns a non-ParseResults, non-list value (e.g. a tuple, set, or defaultdict), the named result was being set to only the first element (tokens[0]) instead of the full return value. This happened because the value was passed directly to ParseResults(), which indexes into it with 'toklist[0]' for the named result.",
+   "refs": [
+    "401"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "efd56db4e59f36b1673ce0eb0823e3afaa9d1201",
+   "subject": "Fix match_previous_expr to match nested and repeated expressions (#653)",
+   "refs": [
+    "653",
+    "560"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "51560caba558d87349f4f497b82acef1de9ec8f8",
+   "subject": "Fix RecursionError for bounded repetition with large upper bound (issue #332) (#652)",
+   "refs": [
+    "332",
+    "652"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "a6ae98ba59b993d0b6d0475e7cb3b0a33c853f22",
+   "subject": "Fix Dict returning an empty nested ParseResults.as_dict() as [] instead of {}; remove vestigial ParseResults._modal attribute; fix incidental bug when Dict tries to create a dict with a ParseResults value for a key (not hashable); incorporated partial solution submitted in PR #635",
+   "refs": [
+    "635"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "pyparsing-632"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "b0e277721f36ccc701ac0e4d3693f0ec00baf4c1",
+   "subject": "Guard ParseResults.__iadd__ against non-ParseResults operands",
+   "refs": [
+    "642"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "59b167db1ba364422e1505e8e112f8447764cd22",
+   "subject": "Preserve whitespace in QuotedString multi-char delimiters (fixes #492)",
+   "refs": [
+    "492"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "a5e080704e9f266f960a71aaaffc3b00d2e72d20",
+   "subject": "Escape control characters in set_debug() debug output",
+   "refs": [
+    "496"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "21bd661008ad2e9bc3c803071488ae413b2f054a",
+   "subject": "Pare back comments on the Located whitespace fix",
+   "refs": [
+    "638"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "0a2d906a3e6b9a30b6a0701588caec3937ff271f",
+   "subject": "Fix Located capturing leading whitespace in its location (#621)",
+   "refs": [
+    "621"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "d0673488e389b36989f495d5006b78f0b9ff9527",
+   "subject": "fix issue #633",
+   "refs": [
+    "633"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "pyparsing-633"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "f5bdb2deff92859e068937f2ae502136b38ad16f",
+   "subject": "Issue #618 - fix reference to re_match attribute in copy of Word object to first check with hasattr",
+   "refs": [
+    "618"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "6afe750327d24424eb04ff2aec18fa29f94d5b22",
+   "subject": "Issue #612 also applied to Regex when as_match or as_group_list were set to True.",
+   "refs": [
+    "612"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "5554fbfed81ccd8919075f23bc82ea8485014d6d",
+   "subject": "Fixed bug when copying a Word expr, that the reported exception message still used the original expression's name, not one set on the copy. Fixes #612.",
+   "refs": [
+    "612"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "4dace945ce8cd7211c5d935b6d7be21c86cad8da",
+   "subject": "Fixed bug in nested_expr introduced in 3.2.2, fixes #600",
+   "refs": [
+    "600"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "8de05337485a2d7adf430fb78c0adcc6b306eeca",
+   "subject": "Fix exception messages for MatchFirst and Or expressions - fixes Issue #592",
+   "refs": [
+    "592"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "0fcc013745a427756b7c021758048a5c96ab6dc2",
+   "subject": "Handle IndexErrors raised in a parse action so they do not get masked by pyparsing exception handlers (Issue #573)",
+   "refs": [
+    "573"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "f39d8b395ae56ee519e88382b23275fa72b14ae4",
+   "subject": "Fix replaced_by_pep8 calls when wrapping staticmethods (Issue #548)",
+   "refs": [
+    "548"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "640d75bfd958550e9ee2bf4b7637411e68babe58",
+   "subject": "Accept floating-point NaN and Inf literals (#538)",
+   "refs": [
+    "538"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "3bb783d5212536445a4b444143aed1f69f13ff41",
+   "subject": "Add email_parser.py to examples directory, addresses #539",
+   "refs": [
+    "539"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "54b39a52dce9a0e438b11c76bc6e1dddaf490333",
+   "subject": "Fix regression in SkipTo when ignoring an ignoreExpr, and failed to also ignore the ignorables of the target expr (Issue #500)",
+   "refs": [
+    "500"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "1936b36823ae162698dff5184061d71e5d0bd39b",
+   "subject": "Handle case where Word(min > 1) (fixes #502)",
+   "refs": [
+    "502"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "173bc165780cc455ba2f4818c94f0b58cb8b6e5e",
+   "subject": "Merge pull request #493",
+   "refs": [
+    "493"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "247d332399066fbc0f7034481676b51bc3e31e9d",
+   "subject": "General code cleanup in QuotedString: use \"|\".join to build inner_pattern instead of string addition with sep character; PEP8 var names;  (inspired by Issue #488)",
+   "refs": [
+    "488"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "f6ba79d74aaeba046a83146732ee0f49c098c1de",
+   "subject": "Fixed bug in NotAny where expr parse action was not being run - see Issue #482",
+   "refs": [
+    "482"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "d46eb9e936d753d2836428e64cf1bb4d1f2b92f3",
+   "subject": "Fix #474 - redo QuotedString '\\' escape handling as a state machine so that all transforms are done left to right",
+   "refs": [
+    "474"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "24b0b29ea9e6335a465711d3d6e157effeaf583e",
+   "subject": "Fix #470 - Removed \"\" from the list of values that ParseResults will not save with a results name",
+   "refs": [
+    "470"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "9d789cbc7331509862060c8b06ebca9fe9d827b2",
+   "subject": "Fix #475 - SkipTo used incorrect storage of ignore expressions, would match the target expression if present within an ignorable",
+   "refs": [
+    "475"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "2e98055c8dab3e00fd20f39cd815b7e2773886e7",
+   "subject": "Update lucene_grammar.py example, fix * and ? wildcards, and corrected some tests. Addresses #455",
+   "refs": [
+    "455"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "28e4abe1c394e52c39b0dd00537e8312eb2cd9ae",
+   "subject": "Add ParseResults.deepcopy() - fixes #463",
+   "refs": [
+    "463"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "a29ec51c1eed55c90db61afcb937ab8beaf6f60c",
+   "subject": "Remove ^ and $ tags from pp.common.url regex - fixes #459",
+   "refs": [
+    "459"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "b3df5294d6f51748868aa8b517add2dd3a5a3313",
+   "subject": "Deprecate ParserElement.validate() (Issue #444)",
+   "refs": [
+    "444"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "pyparsing-444"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "ff2b4c876b2a3032b17ed2c43221c231e3b5e2bb",
+   "subject": "Add recurse option to set_debug(), fixes #399",
+   "refs": [
+    "399"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "b5cf93e096bb36bd9227a9fe3bede0a076123b9d",
+   "subject": "Fix delimited_list bug (Issue #408)",
+   "refs": [
+    "408"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "84261e37994b15c141ef58324c4d807dd70e8d71",
+   "subject": "Fix bug in delimited_list (premature streamline), issue #408",
+   "refs": [
+    "408"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "05b3aad6bccdb4d82147077c1b530b09455d8ab8",
+   "subject": "Add return of NotImplemented to other binary operators (similar to PR #425), and add unit tests",
+   "refs": [
+    "425"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "af4ba2cc45afe2fb89ea1ad81317ad8da5c6b89f",
+   "subject": "Use Literal.__new__ to select optimized subclasses (#413)",
+   "refs": [
+    "413"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "24f3904616c8aad14750383632e3bfc8234edac5",
+   "subject": "Fix up docstrings for deprecated functions (doc as deprecated, instead of duplicating actual function doc) - issue #411",
+   "refs": [
+    "411"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "7ec34f497ebc9cbfd51ffeb5cce569133eb7c3c1",
+   "subject": "Fix Word(max=2) (issue #409); create re for Word(exact=n) exprs; validate that min <= max if both given",
+   "refs": [
+    "409"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pyparsing/pyparsing",
+   "commit": "9e161031bbde781f8dae2387946bf55724095cfe",
+   "subject": "Fix type annotations of Forward dunder-methods (#402)",
+   "refs": [
+    "402"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "88efe3ea5e4ebdac59ea7500892e671f454b5a88",
+   "subject": "Support Python 3.11-3.15 (#3102)",
+   "refs": [
+    "3102"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "7dff08fcb7fb40d2772728bb8d8a76b5beff3200",
+   "subject": "Raise ValidationError (not ValueError) for NaN in TimeDelta (#3004)",
+   "refs": [
+    "3004"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "902f99c4151d1f0c4c3b8e8dfbafc7b6a76aeaa6",
+   "subject": "Fix URL validator rejecting a fragment after an empty path (#3016)",
+   "refs": [
+    "3016"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "256f0aabbc18232219e33854999372cfe1643f52",
+   "subject": "Add pre/post_load parameters to Field (#2799)",
+   "refs": [
+    "2799"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "f07eadc87dfac25ed505d5cd9d186920f2682733",
+   "subject": "Fix validate.Email to accept IDNs (#2937)",
+   "refs": [
+    "2937"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "c1e727e16bed9851c6e77dde0119ee2d4f1ba08d",
+   "subject": "Add support for IDNs to validate.URL (#2928)",
+   "refs": [
+    "2928"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "3bc191ab3c8cac8356839bcde0918cb6aed4d3a1",
+   "subject": "Fix Field.error_messages type to allow dict and list values (#2907)",
+   "refs": [
+    "2907",
+    "1636"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "marshmallow-1636"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "72ac4a04208ff24df0a9694d9b03b78b1c5a2e6a",
+   "subject": "Reject booleans in from_timestamp_ms, consistent with from_timestamp (#2904)",
+   "refs": [
+    "2904"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "024b5d09e9f026f0f96d220e243be69346687ce0",
+   "subject": "Fix Enum field by-name lookup to only return actual members (#2902)",
+   "refs": [
+    "2902"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "252090c7c707166cf4fcfcdc73eb4376b7bbc4b7",
+   "subject": "Fix nested partial to use attr_name instead of data_key for prefix (#2903)",
+   "refs": [
+    "2903"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "65374df0c31cdc45acc4435741779298201306a2",
+   "subject": "Fix OneOf.options() emitting phantom entries when labels outnumber choices (#2909)",
+   "refs": [
+    "2909"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "marshmallow-2869"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "070dde08bad456e743a0d2e1842c142a799a9568",
+   "subject": "Fix Constant field with required=True raising ValueError (#2901)",
+   "refs": [
+    "2901",
+    "2894",
+    "2900"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "marshmallow-2900"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "fea5428567960f15be0c9a3a4b99c0d9bb63848c",
+   "subject": "Make Number and Mapping abstract base classes (#2925)",
+   "refs": [
+    "2925"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "19ca8dce2d5bde94509a4a89e495f35c695442d5",
+   "subject": "Fix Constant field rejecting None values during load (#2894)",
+   "refs": [
+    "2894"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "marshmallow-2868"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "2bf3ae6ac656c977ec10808b5eb0e7480ced0311",
+   "subject": "feat: improve consistency of many arg with nested schema (#2854)",
+   "refs": [
+    "2854"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "2b84b56e9a80d07b65d74811673e8e5cf46cd0f1",
+   "subject": "(fix) missing constant with len validation (#2861)",
+   "refs": [
+    "2861"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "fc8726244820b9f08fb7d02e007ed8d378a46c7b",
+   "subject": "Test against Python 3.14 (#2864)",
+   "refs": [
+    "2864"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "0c1dd99d9f97957f6ed665331c7c755ac80ded59",
+   "subject": "Update pre-commit deps (#2840)",
+   "refs": [
+    "2840"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "2fc8207da9cf0cf1d9b9b4ab76d4d0478b588325",
+   "subject": "@validates accepts multiple field names (#1965)",
+   "refs": [
+    "1965"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "c83679506045fe7aea4fb7270235f20a2f8641b2",
+   "subject": "Fix types for class Meta options (#2806)",
+   "refs": [
+    "2806"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "9cddff67b733987fedc0ae37c1a4ed2eb61e89cb",
+   "subject": "load accepts Sequence rather than Iterable (rejects generators) (#2795)",
+   "refs": [
+    "2795"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "76bc28ae74e723760d54f097290ba85e717d5fe4",
+   "subject": "fix: add `file` handling to URL fields (#2800)",
+   "refs": [
+    "2800",
+    "2249"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "94234acd1a98e5fd8b21ba3e8f78ac87a4996949",
+   "subject": "Handle post_load methods that append to data (#2797)",
+   "refs": [
+    "2797"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "9f751e1cef943e2ca1a77f93d3483b4a171d4303",
+   "subject": "Fix handling data_key in ValidationErrors raised in schema validators (#2792)",
+   "refs": [
+    "2792"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "2ec6555854db299109fddfdaa2736edba7fa9c4f",
+   "subject": "Enable all ruff rules except those explicitly ignored (#2788)",
+   "refs": [
+    "2788"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "01fab376b36b094484752f9825c2fffc2ba9252c",
+   "subject": "Follow pep8 for TypeVar naming; fix typing for Context.get (#2785)",
+   "refs": [
+    "2785"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "50b2849ccaf6659fcfc362111102d2b62d0165f1",
+   "subject": "Validate unknown with type checking rather than at runtime (#2771)",
+   "refs": [
+    "2771"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "de5e842aeaf7eacfa42e9231f8b18e0792851c45",
+   "subject": "Check for fields declared as instances at class declaration rather than at instantiation (#2772)",
+   "refs": [
+    "2772"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "356e21b9ee5a9f8a0a739b96a1bc58fc073e53ab",
+   "subject": "Pass unknown parameter to pre_load, post_load, and validates_schema methods (#1632)",
+   "refs": [
+    "1632"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "4113c8ac3f5234130776c21c33207f1de9b09c05",
+   "subject": "Warn when using ordered class Meta option (#2762)",
+   "refs": [
+    "2762"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "83c409d5658e69f3cb7b032c703ef9dbd51b32fa",
+   "subject": "Minor documentation improvements (#2746)",
+   "refs": [
+    "2746"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "0902941044a9810e2187141ab9174c270c2c7378",
+   "subject": "Fix typing for class_registry.get_class (#2735)",
+   "refs": [
+    "2735"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "8ca596d91194a6c2d0d992a7b66490a0e909d719",
+   "subject": "Deprecation warnings for marshmallow 4 changes (#2732)",
+   "refs": [
+    "2732"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "b047565aec9a76a877197f0edd2c62cc5ec9b236",
+   "subject": "Allow fields to accept their internal value types (#2730)",
+   "refs": [
+    "2730"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "71ab95a9c33ecac7f86cb9bdc9351461cbf95f6a",
+   "subject": "Deprecate context (#2731)",
+   "refs": [
+    "2731"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "68c68e3a562591a5b705907d948faac843e216c7",
+   "subject": "Make Field a generic type; refactor inheritance hierarchies (#2725)",
+   "refs": [
+    "2725"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "3273a5beb9db746217390589d72e92230255fede",
+   "subject": "Remove FieldABC and the base module (#2722)",
+   "refs": [
+    "2722"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "f4ca03fd8f05bb825f95a8af1a6ef5066bf2f875",
+   "subject": "Replace type comments with inline typing (#2718)",
+   "refs": [
+    "2718"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "78c24cff7240afb624e20578d435433af672fc10",
+   "subject": "Remove deprecated version attributes (#2719)",
+   "refs": [
+    "2719"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "cf9c3a86f07de69d921214fab3dc4e29bff459e8",
+   "subject": "Rename pass_many to pass_collection (#2715)",
+   "refs": [
+    "2715"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "1fb712c7db13de690b05eafb375c006de1fefd1e",
+   "subject": "Don't check for False from validators (#2708)",
+   "refs": [
+    "2708"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "4d3810ce903e54655316fb5ea74c525205fa32fe",
+   "subject": "Remove ordered class Meta option (#2704)",
+   "refs": [
+    "2704"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "747c198bc13317e45dae00f160122b79858b3811",
+   "subject": "Remove implicit field creation (#2705)",
+   "refs": [
+    "2705"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "b393c1fba7bfc0220637399bd3452d179e808cbd",
+   "subject": "Remove remaining deprecated API (#2703)",
+   "refs": [
+    "2703"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "marshmallow-code/marshmallow",
+   "commit": "20d19a79e76e1a6d34d50ecffa99b39b297d2cea",
+   "subject": "Remove passing metadata as kwargs (#2701)",
+   "refs": [
+    "2701"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "08c75d0881f9190add04c162b930c27b0fd759a3",
+   "subject": "feat: add support for tvOS, watchOS and visionOS. (#1611)",
+   "refs": [
+    "1611"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "17517100c95af0ffb8ad304c1cca77258c35c29b",
+   "subject": "fix: recognize iPadOS in platform_tags() (#1610)",
+   "refs": [
+    "1610"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+   "subject": "Reject backslashes in marker values (#1403)",
+   "refs": [
+    "1403"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "packaging-1399"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "efc0071b27d206d1b41f5a490ddaa60ea1c4001f",
+   "subject": "perf(ranges): use binary search for version filtering and membership checks (#1568)",
+   "refs": [
+    "1568"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "a6308d48ab469499d9cb617501876132255dc7be",
+   "subject": "perf(ranges): store the plain flag on VersionRange (#1564)",
+   "refs": [
+    "1564"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "b8ecefd3f425c09d0e843b9263314a5d51a3e276",
+   "subject": "perf(ranges): reuse the least version above a boundary (#1563)",
+   "refs": [
+    "1563"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "1ea6d93143ce6c89509ecac967d2ca249bba2db9",
+   "subject": "perf(ranges): fast path empty range checks by using version cached keys when available (#1558)",
+   "refs": [
+    "1558"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "cf2cdf099375f7e208168cd2d8880699aeef0583",
+   "subject": "fix: free-threaded wheel tags when a generic ABI comes first (#1555)",
+   "refs": [
+    "1555"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+   "subject": "fix: defer formatting parse exception messages (#1554)",
+   "refs": [
+    "1554"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "2a23b52ea95a064fb0183523d542486dfc2f86a7",
+   "subject": "test: check 26.2 and 26.3 pickles, including pylock and direct_url (#1550)",
+   "refs": [
+    "1550",
+    "1548"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "f1c57155f97329b1723b3c088dd664f9294f3d25",
+   "subject": "fix: load 26.3 pickles of pylock and direct_url dataclasses (#1548)",
+   "refs": [
+    "1548"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "0efe21aa398df645c259ee31e54a8a4400b1fc6b",
+   "subject": "feat: expose syntax error details on InvalidRequirement and InvalidMarker (#1547)",
+   "refs": [
+    "1547"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+   "subject": "Support copying and pickling VersionRange objects (#1504)",
+   "refs": [
+    "1504"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "packaging-1503"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "72f951fde68ca849f2ad5f2db819ba26fae7d76d",
+   "subject": "perf(parser): skip repeated requirement whitespace checks (#1545)",
+   "refs": [
+    "1545"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "1a62128470d7489b8ad7c643d3a3e6ba02f90711",
+   "subject": "refactor(specifiers): cache the spec Version without a key (#1539)",
+   "refs": [
+    "1539"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "154b7c8759cf9e601a43a5fbea09406fae4a19e0",
+   "subject": "perf(specifiers): compare keys directly in the contains fast path (#1536)",
+   "refs": [
+    "1536"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "5a7d3386d2777180a381eb947f21293124ce8df5",
+   "subject": "fix(requirements): parse === followed by a spaced specifier (#1531)",
+   "refs": [
+    "1531",
+    "1500"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+   "subject": "fix(markers): raise InvalidMarker for deeply nested markers (#1450)",
+   "refs": [
+    "1450",
+    "1449"
+   ],
+   "outcome": "selected",
+   "case_ids": [
+    "packaging-1449"
+   ],
+   "reason": null
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "a48d678b3cf6a8bb26abc1a0d91830a25257f420",
+   "subject": "perf(licenses): validate expressions without compiling Python (#1527)",
+   "refs": [
+    "1527"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "8efde605cc2666f4ab75e028b578b395ba288401",
+   "subject": "fix(dependency-groups): report self-inclusion for unnormalized spellings (#1519)",
+   "refs": [
+    "1519"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "8e21512a575ff7cab33e15f77d5f67f278271f07",
+   "subject": "perf(parser): skip repeated marker whitespace checks (#1525)",
+   "refs": [
+    "1525"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "268e4549b500117d8af5d0a11c1b9a2e8a0d06bb",
+   "subject": "perf(version): replace _TrimmedRelease with Version._trim_release (#1523)",
+   "refs": [
+    "1523"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "71de7cb379c8b08efb46f099a3b0447ef914a348",
+   "subject": "fix(pylock): Don't accept different major prereleases (#1522)",
+   "refs": [
+    "1522"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "b32ed54d81d3986dc440d855d382e01d95309603",
+   "subject": "perf(requirements): reuse validated specifier tokens (#1495)",
+   "refs": [
+    "1495"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "20d631af92bc027d4727b893f9e32d1c0fda0a6c",
+   "subject": "perf(parser): parse ordinary marker items in one match (#1494)",
+   "refs": [
+    "1494"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "d53a4f888667b6301b3ceb083f25dfd3a330f5cb",
+   "subject": "docs: fix duplicated words in comments and docstrings (#1516)",
+   "refs": [
+    "1516"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "ba8c80de88a2b961e9a54fc0e87d884cdb74726c",
+   "subject": "test: skip GC freezing for property tests (#1514)",
+   "refs": [
+    "1514"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "7d0611d420c80d4da99eb5c254e7c4acdbabbe30",
+   "subject": "feat: allow set of extras (#1438)",
+   "refs": [
+    "1438"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "491af5d517cdf6d72c2cf754f6eafd247ab8f559",
+   "subject": "fix(markers): keep chained & and | markers flat (#1510)",
+   "refs": [
+    "1510"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "a03bde12d560b16b175c336c373040347773ce03",
+   "subject": "fix: Requirement pickle handle inner prereleases (#1462)",
+   "refs": [
+    "1462"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "cd91074b050056e2013c08611370abb4138165e7",
+   "subject": "fix(ranges): preserve overlapping literal pre-release opt-in (#1511)",
+   "refs": [
+    "1511"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "8c37b0476f9406aa4578b853bbbcf7af1967d703",
+   "subject": "fix(licenses): Reject non-ASCII LicenseRefs before normalization (#1481)",
+   "refs": [
+    "1481"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "9afc187996400b417b7109b1b3452d7fdcfe7696",
+   "subject": "fix(specifiers): parse plain strings in the SpecifierSet iterable form (#1485)",
+   "refs": [
+    "1485"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "b1c439b0f1fb1a8c541a5f0770946983c5d38b8c",
+   "subject": "fix: inherited metadata class field validation and serialization (#1454)",
+   "refs": [
+    "1454"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "984e438362464a05da2a4fa31f0497ad7654c4db",
+   "subject": "feat(markers): add prepared environment APIs and use them in Pylock.select() (#1469)",
+   "refs": [
+    "1469"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "31b2d0131910196c9ef494a6ce2d0b12354efad6",
+   "subject": "fix(dependency-groups): collect includes from malformed groups (#1492)",
+   "refs": [
+    "1492"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "bddb69038b25b974bdf27d06d500dc05b1f8f97e",
+   "subject": "fix(markers): reject strings for extras and dependency_groups (#1507)",
+   "refs": [
+    "1507"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "80fe325abd60f27b7879efe7caef115ca65a76d7",
+   "subject": "perf(ranges): skip unused version formatting when filtering (#1506)",
+   "refs": [
+    "1506"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "2d57ce2b15a85be2c2b07ad5831ed4921429edcb",
+   "subject": "refactor(dependency-groups): validate includes before resolving (#1439)",
+   "refs": [
+    "1439"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "14323fc12e3aef787413bf4e37eb3a4c6e8345df",
+   "subject": "feat(ranges): add VersionRange.from_bounds (#1475)",
+   "refs": [
+    "1475"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "eb7b2cbb5c65ef537e60bb512af610100d59f263",
+   "subject": "feat(ranges): add VersionRange.snap_bounds (#1477)",
+   "refs": [
+    "1477"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "78d8673da4d275bb7aee0126a5edc3cf90976af1",
+   "subject": "feat(ranges): answer containment and disjointness together (#1473)",
+   "refs": [
+    "1473"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "b635dc5e60d6fb8020416c6bab9421964bfa342a",
+   "subject": "perf(ranges): stop disjointness queries at the first overlap (#1471)",
+   "refs": [
+    "1471"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "f124fb7f2a18e41a5593f4c5c47d63db6f49f0d1",
+   "subject": "perf(specifiers): cache a Specifier's canonical form (#1372)",
+   "refs": [
+    "1372"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  },
+  {
+   "repository": "pypa/packaging",
+   "commit": "1a62a26afe0f4881593e31bed4f7753bd1c8fe27",
+   "subject": "perf(ranges): subtract version intervals directly (#1460)",
+   "refs": [
+    "1460"
+   ],
+   "outcome": "excluded",
+   "case_ids": [],
+   "reason": "excluded through its referenced item(s); see items"
+  }
+ ]
+}
