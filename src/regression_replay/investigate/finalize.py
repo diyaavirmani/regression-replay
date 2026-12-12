@@ -131,7 +131,7 @@ def _main(recs: list[dict], issue) -> dict | None:
 def decide(record: dict, outcomes: list[ScenarioOutcome], backport: list[BackportFinding], contrasts: list[Contrast],
            plan: dict | None, runs: list[dict], ledger: dict, synthetic: dict | None = None, link=None,
            retrieved: dict | None = None) -> dict:
-    """The one decision path, shared by finalize, the report and benchmarks/v2/regenerate.py: evidence ledger ->
+    """The one decision path, shared by finalize, the report and the regeneration script: evidence ledger ->
     recommendations -> decision record -> coverage and drafts. ``runs`` are the recorded run dicts and ``ledger`` is
     ``decision.ledger`` over them; ``outcomes`` are the scenario outcomes computed from the ledger's accepted runs
     (or, when regenerating, the recorded ones). Nothing is written here."""
