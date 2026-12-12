@@ -34,8 +34,8 @@ see `counts` in [`benchmarks/results/recheck.json`](benchmarks/results/recheck.j
   scope digest; copied, retimed, stale or malformed runs leave their slot missing (`6d257d6`, `acca8c0`, `c92ac8f`).
 - Dashboard: a story-first landing page and a read-only console with one page per sidebar item (Overview, Decisions,
   Replays, Evaluation, SIE). Every figure and quote comes from the build data and is checked by
-  `tests/browser/landing.cjs` and `tests/browser/console.cjs`; the earlier workspace is no longer linked
-  (`66b7388`, `57e6346`, `8af83f2`, `f507d3a`).
+  `tests/browser/landing.cjs` and `tests/browser/console.cjs`. The earlier workspace and its viewer are removed;
+  their old links open the console (`66b7388`, `57e6346`, `8af83f2`, `f507d3a`).
 - Approvals bound to the exact run, test identity, bytes and image, with networked preparation gated (`a3bcef3`);
   dynamic pytest collection only after an approved preview (`17ca2a6`).
 - `rr profile init` and `rr profile check`, and profile readiness in `rr doctor` (`9067129`, `c0e6a96`).

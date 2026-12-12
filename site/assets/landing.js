@@ -743,7 +743,6 @@ window.RRLanding = (() => {
       const target = h && h !== "story" && h !== "story-top" ? root.querySelector("#" + CSS.escape(h)) : null;
       const behavior = still() || !fromUser ? "auto" : "smooth";
       if (target) {
-        RR.flushCss?.();
         target.scrollIntoView({ behavior, block: "start" });
         if (fromUser && h === "story-main") target.focus({ preventScroll: true });
       } else if (fromUser) window.scrollTo({ top: 0, behavior });

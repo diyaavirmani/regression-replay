@@ -12,6 +12,10 @@
   --l-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --l-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+html { background: var(--l-bg); }
+body { margin: 0; background: var(--l-bg); color: var(--l-ink); font-family: var(--l-sans); }
+.loading { margin: 0; padding: 24px; color: var(--l-sub); font: 15px/1.5 var(--l-sans); }
+.loading a { color: var(--l-cyan); }
 body.on-landing { margin: 0; background: var(--l-bg); color: var(--l-ink); }
 body.on-landing #loading { display: none; }
 #landing[hidden] { display: none; }

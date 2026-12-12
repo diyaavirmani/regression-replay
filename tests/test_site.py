@@ -63,18 +63,19 @@ def test_only_committed_files_are_published(site):
 
 def test_pages_use_relative_links_only(site):
     _, out, _ = site
-    for name in ("index.html", "assets/app.js", "assets/site.css"):
+    for name in ("index.html", "assets/app.js", "assets/landing.js", "assets/landing.css", "assets/console.js",
+                 "assets/console.css"):
         text = (out / name).read_text(encoding="utf-8")
         assert 'href="/' not in text and "src=\"/" not in text and "url(/" not in text, name
 
 
 def test_recorded_runs_are_labelled_as_recordings(site):
     _, out, _ = site
-    page = (out / "index.html").read_text(encoding="utf-8")
-    assert "Interactive walkthrough of recorded runs" in page
-    assert "The fix merged. Which issues can you close?" in page
-    assert "Recorded, not live." in page
-    assert "Playback of a recorded run" in (out / "assets/app.js").read_text(encoding="utf-8")
+    assert "Loading recorded reports" in (out / "index.html").read_text(encoding="utf-8")
+    landing = (out / "assets/landing.js").read_text(encoding="utf-8")
+    assert "Recorded, not staged." in landing and "Replay of a recorded run" in landing
+    console = (out / "assets/console.js").read_text(encoding="utf-8")
+    assert "Recorded runs, read-only. Nothing here runs or posts anything." in console
 
 
 def test_models_and_defaults_match_the_code(site):
@@ -398,7 +399,7 @@ def test_pages_carry_a_content_security_policy(site):
     assert "object-src 'none'" in policy and "base-uri 'none'" in policy
     assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", index), "inline script"
     assert " style=" not in index
-    for name in ("app.js", "review.js", "shared.js"):
+    for name in ("app.js", "shared.js", "landing.js", "console.js"):
         js = (ROOT / "site" / "assets" / name).read_text(encoding="utf-8")
         assert 'style="' not in js, name
     folder = data["v1"]["humanize"]["attempts"][0]["runs"][0]["dir"]
@@ -417,23 +418,14 @@ def test_data_json_is_compact_and_equals_the_page_data(site):
     assert _rendered(out) == data
 
 
-def test_workspace_has_no_hand_written_case_text():
-    """The workspace derives every case sentence from the data; no hand-written story or repeat wording remains."""
-    review = (ROOT / "site" / "assets" / "review.js").read_text(encoding="utf-8")
-    assert "timesWord(cnt.repeats)" not in review
-    assert not re.search(r"\bconst story\s*=", review)
-
-
-def test_screenshot_sizes_match_the_images():
-    """Lazy screenshots reserve their space with the image's own size, so nothing below them moves when they load."""
-    import struct
-    app = (ROOT / "site" / "assets" / "app.js").read_text(encoding="utf-8")
-    sizes = re.findall(r'src="(docs/img/[^"$]+\.png)" width="(\d+)" height="(\d+)"', app)
-    sizes += re.findall(r'"(docs/img/[^"]+\.png)": \[(\d+), (\d+)\]', app)
-    assert sizes
-    for path, w, h in sizes:
-        head = (ROOT / path).read_bytes()[:24]
-        assert struct.unpack(">II", head[16:24]) == (int(w), int(h)), path
+def test_retired_workspace_is_not_published(site):
+    """The landing page and the console replace the earlier workspace; none of its files or markup ship."""
+    _, out, _ = site
+    for name in ("review.js", "review.css", "site.css", "decision.css", "fonts/PlusJakartaSans-latin.woff2"):
+        assert not (out / "assets" / name).exists(), name
+    page = (out / "index.html").read_text(encoding="utf-8")
+    assert 'id="workspace"' not in page and 'id="detail-view"' not in page
+    assert 'id="landing"' in page and 'id="console-view"' in page
 
 
 def test_shared_links_reject_script_urls():
@@ -441,10 +433,9 @@ def test_shared_links_reject_script_urls():
     shared = (ROOT / "site" / "assets" / "shared.js").read_text(encoding="utf-8")
     assert "const safeHref" in shared and "esc(safeHref(href))" in shared
     assert '!/^[a-z][a-z0-9+.-]*:/i.test(h)' in shared and 'return "#";' in shared
-    app = (ROOT / "site" / "assets" / "app.js").read_text(encoding="utf-8")
-    review = (ROOT / "site" / "assets" / "review.js").read_text(encoding="utf-8")
-    assert "const safeHref = RR.safeHref;" in app and "createReviewWorkspace(D, { esc, safeHref" in app
-    assert "{ esc, safeHref, theme }" in review and "esc(safeHref(url))" in review
+    for name in ("landing.js", "console.js"):
+        page = (ROOT / "site" / "assets" / name).read_text(encoding="utf-8")
+        assert "const href = (u) => esc(RR.safeHref(u));" in page, name
 
 
 def test_readme_recheck_table_agrees_with_the_measurements(site):

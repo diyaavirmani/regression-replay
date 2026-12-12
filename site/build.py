@@ -35,9 +35,7 @@ REPO_URL = f"https://github.com/{REPO}"
 PUBLISH_DIRS = ["evidence", "docs/img", "benchmarks/results"]
 PUBLISH_FILES = ["benchmarks/v2/results.json", "benchmarks/v2/labels.json", "benchmarks/v2/sie_comparison.json", "benchmarks/labels.json",
                  "benchmarks/runs.json", "LICENSE"]
-SITE_ASSETS = ["index.html", "assets/site.css", "assets/app.js",
-               "assets/fonts/PlusJakartaSans-latin.woff2", "assets/fonts/OFL.txt",
-               "assets/review.css", "assets/review.js", "assets/shared.js", "assets/decision.css",
+SITE_ASSETS = ["index.html", "assets/app.js", "assets/shared.js",
                "assets/landing.css", "assets/landing.js", "assets/console.css", "assets/console.js",
                "assets/fonts/InstrumentSans-latin.woff2", "assets/fonts/InstrumentSans-OFL.txt",
                "assets/fonts/JetBrainsMono-latin.woff2", "assets/fonts/JetBrainsMono-OFL.txt"]
@@ -1863,8 +1861,7 @@ def check(out: Path) -> list[str]:
             problems.append(f"data points at a missing file: {p}")
         elif target.is_dir() and not (target / "index.html").exists():
             problems.append(f"data points at a folder without an index page: {p}")
-    for asset in ("assets/app.js", "assets/site.css", "assets/review.js", "assets/review.css", "assets/shared.js",
-                  "assets/decision.css", "assets/landing.css", "assets/landing.js", "assets/console.css",
+    for asset in ("assets/app.js", "assets/shared.js", "assets/landing.css", "assets/landing.js", "assets/console.css",
                   "assets/console.js", "index.html"):
         text = (root / asset).read_text(encoding="utf-8")
         for m in re.finditer(r"""(?:url\(|fetch\(|src=|href=)\s*["']?(/[^/"'][^"')]*)""", text):

@@ -24,7 +24,7 @@ const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k
       await page.locator("#console-view .cgrid").waitFor({ state: "visible" });
       const shown = await page.evaluate(() => ({
         console: !document.getElementById("console-view").hidden, landing: !document.getElementById("landing").hidden,
-        workspace: !document.getElementById("workspace").hidden, viewer: !document.getElementById("detail-view").hidden,
+        workspace: !!document.getElementById("workspace"), viewer: !!document.getElementById("detail-view"),
       }));
       check(shown.console && !shown.landing && !shown.workspace && !shown.viewer, `${w} ${hash} opens the console only`);
     }

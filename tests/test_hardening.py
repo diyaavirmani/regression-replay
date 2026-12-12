@@ -475,14 +475,9 @@ def test_site_build_refuses_to_delete_anything_but_a_site(tmp_path):
     assert build.replaceable(tmp_path / "new") is None
 
 
-def test_dashboard_denominators_use_the_executed_count():
-    app = (ROOT / "site" / "assets" / "app.js").read_text(encoding="utf-8")
-    assert "distinct_fixes_verified.length)} of ${esc(R.v1.distinct_fixes_verified.length" not in app
-    assert "distinct_fixes_executed" in app
-
-
 def test_dashboard_links_reject_script_urls():
-    app = (ROOT / "site" / "assets" / "app.js").read_text(encoding="utf-8")
-    assert "const safeHref" in app and "esc(safeHref(href))" in app
-    index = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
-    assert 'id="case-panel" class="card case-card" role="tabpanel" tabindex="-1" aria-live' not in index
+    shared = (ROOT / "site" / "assets" / "shared.js").read_text(encoding="utf-8")
+    assert "const safeHref" in shared and 'return "#";' in shared
+    for name in ("landing.js", "console.js"):
+        page = (ROOT / "site" / "assets" / name).read_text(encoding="utf-8")
+        assert "const href = (u) => esc(RR.safeHref(u));" in page, name

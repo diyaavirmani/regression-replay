@@ -32,7 +32,7 @@ const fmt = (v, d) => (d ? Number(v).toFixed(d) : Number(v).toLocaleString("en-U
     await page.goto(base, { waitUntil: "load" });
     await page.locator("#landing h1").waitFor({ state: "visible" });
     const shown = await page.evaluate(() => ({ landing: !document.getElementById("landing").hidden,
-      workspace: !document.getElementById("workspace").hidden, viewer: !document.getElementById("detail-view").hidden,
+      workspace: !!document.getElementById("workspace"), viewer: !!document.getElementById("detail-view"),
       h1: document.querySelectorAll("#landing h1").length, mains: [...document.querySelectorAll("main")].filter((m) => m.offsetParent !== null).length }));
     check(shown.landing && !shown.workspace && !shown.viewer, `${label} the bare URL shows the landing only`);
     check(shown.h1 === 1 && shown.mains === 1, `${label} one h1 and one visible main`);
