@@ -3,6 +3,7 @@
 The [README quick start](../README.md#quick-start) opens the saved reports and rebuilds the Click plan offline. This
 page has the longer walkthroughs: running the experiments with Docker, using live Superlinked SIE, replaying one
 existing test, and recomputing the evaluation. Run every command from the repository root in a macOS or Linux shell.
+On Windows, start with [Windows (PowerShell)](#windows-powershell).
 
 ## Rebuild the Click plan
 
@@ -38,11 +39,24 @@ plan.
 
 ```bash
 P=profiles/pallets-click/profile.toml
-rr doctor
+rr doctor --profile "$P" --repo ../workspaces/click
 rr prepare --repo ../workspaces/click --profile "$P" --revision 00fadb8904387158ce6e9aa1573be770446895c1
 rr investigation-approve runs/click-3030 --by "Your Name" --channel terminal
 rr investigation-run runs/click-3030 --repo ../workspaces/click --profile "$P"
 ```
+
+`rr doctor --profile` checks what this profile needs here: the Docker daemon, the pinned image and its platform, the
+prepared dependency cache and its pins, the clone's history and free disk space. It leads with the first problem and
+its remedy, and it runs no repository code. `rr prepare` prints a preview (image, network, command, cache volume,
+limits and a scope digest) and runs nothing until you type `approve`, or pass
+`--confirm <first 12+ characters of the digest> --by "Your Name"`. If preparation fails, it prints the first
+actionable error with a remedy and the path of the full log.
+
+- Behind a proxy that intercepts TLS, pass that network's CA bundle: `rr prepare ... --ca-bundle corp-ca.pem`. pip
+  and Python trust it; certificate verification stays on, and the bundle's SHA-256 is part of the approval.
+- Without network access, prepare a pytest profile from local wheels: `rr prepare ... --wheels ./wheels`. The
+  container has no network, pip installs only those wheels (`--no-index`, binary only), and each wheel's SHA-256 is
+  listed in the preview and bound to the approval.
 
 Open `runs/click-3030/report.html` to inspect your results.
 
@@ -90,6 +104,12 @@ rr plan --repo ../workspaces/humanize --profile "$P" \
   --baseline "$BASE" --candidate "$FIX" --strategy bm25
 ```
 
+`tests/test_time.py` is parametrized, so its test IDs come from `pytest --collect-only`, which imports the
+repository's test modules. `rr plan` does not do that on its own: it prints the files it withheld, a preview of the
+network-less collection container and a scope digest, and the plan has no candidate yet. After reviewing the preview,
+run the same `rr plan` command again with `--allow-collection <first 12+ characters of that digest> --by "Your Name"`.
+The approval is recorded in the run's audit log.
+
 Review the test, diff and limits. Use the run directory printed by `rr plan` in place of `runs/RUN_ID`.
 
 ```bash
@@ -134,6 +154,47 @@ The scripts read local clones, snapshots and saved outcomes. They recompute disc
 rerunning the containers, and they send no SIE request. The test replay figures are recomputed with
 `python benchmarks/evaluate.py metrics` and `python benchmarks/evaluate.py verifiers`; see
 [evaluation.md](evaluation.md#reproducing) for every subcommand.
+
+## Windows (PowerShell)
+
+The offline proof and the test suite run on Windows; CI checks both on `windows-latest`, with the default checkout
+and with `core.autocrlf=true`, from a folder whose path contains a space. The Docker stages (`rr prepare`, `rr run`,
+`rr investigation-run`) are tested on macOS and Linux only.
+
+```powershell
+git clone https://github.com/diyaavirmani/regression-replay.git C:\src\regression-replay
+cd C:\src\regression-replay
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+python benchmarks\recheck.py
+python -m pytest -q
+```
+
+`recheck.py` should end with `Attempts 11:` and exit 0. Nothing needs `PYTHONUTF8`: every file is read and written
+as UTF-8 explicitly.
+
+- **Line endings.** `.gitattributes` tells Git never to convert `evidence/` or `benchmarks/results/`, whatever
+  `core.autocrlf` says, because the proof compares those files byte for byte with their recorded SHA-256 digests.
+- **Long paths.** The deepest recorded file is 184 characters below the repository root, and Windows limits a path to
+  260 characters unless long paths are enabled. Keep the clone's full path under 70 characters (as above), or enable
+  long paths in Windows and run `git config --global core.longpaths true` before cloning.
+
+### Repair a copy whose line endings were converted
+
+A copy cloned before `.gitattributes` existed, or one rewritten by an editor or a sync tool, can carry CRLF line
+endings. `recheck.py` then prints `MISMATCH: ... does not match its recorded SHA-256` and exits 1. Git does not
+rewrite those files on its own because it treats them as unchanged, so remove and restore them. This touches only
+the recorded evidence and results, never your own files:
+
+```powershell
+git pull
+Remove-Item -Recurse -Force evidence, benchmarks\results
+git checkout -- evidence benchmarks/results
+python benchmarks\recheck.py
+```
+
+A fresh clone into a short path works as well.
 
 ## Run the tests
 
