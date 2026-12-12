@@ -177,7 +177,7 @@ button, select, input { font: inherit; color: inherit; }
 :root[data-theme="dark"] .av { filter: saturate(.9) brightness(.92); }
 
 /* -------------------------------------------------------------------------------------------- pages & cards */
-main, #main:focus, #main:focus-visible { outline: none; }
+main:focus:not(:focus-visible), #main:focus:not(:focus-visible) { outline: none; }
 .page, .page-part { display: grid; gap: var(--s3); padding-top: var(--s3); animation: rise .2s ease both; min-width: 0; }
 @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
 .page-head { display: grid; gap: var(--s1); }
@@ -517,7 +517,8 @@ button.linkish:focus-visible { outline: 2.5px solid var(--accent); outline-offse
 .case-tab .s { font-size: .86rem; color: var(--ink-2); line-height: 1.4; }
 .case-tab .tag { margin-top: 6px; justify-self: start; }
 .case-card { padding: 24px; scroll-margin-top: var(--tour-offset, 96px); }
-.case-card:focus { outline: none; }
+.case-card:focus:not(:focus-visible) { outline: none; }
+.case-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .case-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .88rem; color: var(--ink-2); min-width: 0; flex: 1 1 auto; }
 .case-switch { flex: none; }
@@ -579,7 +580,8 @@ details > summary { cursor: pointer; }
 .view-tab[aria-current="page"] { background: var(--primary); color: var(--primary-ink); }
 .view-select { display: none; align-items: center; gap: 10px; margin: 16px 0 14px; font-size: .9rem; color: var(--ink-2); font-weight: 600; }
 .view-select select { flex: 1; min-width: 0; height: 42px; }
-.view-panel { outline: none; min-width: 0; }
+.view-panel { min-width: 0; }
+.view-panel:focus:not(:focus-visible) { outline: none; }
 .view-panel > :first-child { margin-top: 0; }
 .sec-title { font-size: 1.1rem; font-weight: 600; margin: 26px 0 10px; }
 
@@ -804,6 +806,7 @@ a.fi-chip:hover { background: var(--panel); color: var(--ink); }
   background: var(--soft); border: 1px solid var(--line); min-width: 0; flex: 0 1 260px; }
 .search .ic { width: 16px; height: 16px; color: var(--ink-2); }
 .search input { border: 0; background: transparent; outline: none; min-width: 0; width: 100%; font-size: .88rem; }
+.search:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
 .search:focus-within { outline: 2.5px solid var(--accent); outline-offset: 2px; }
 /* tables without a horizontal scroller, so the header row can stay frozen under the site header while the page scrolls */
 .table-wrap { margin: 10px 0; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); min-width: 0; }
@@ -838,7 +841,7 @@ a.fi-chip:hover { background: var(--panel); color: var(--ink); }
   border: 1px solid var(--line); font-size: .75rem; font-weight: 600; color: var(--ink-2); flex: none; }
 
 .audit-detail { margin-top: 18px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: var(--shadow); overflow-wrap: anywhere; }
-.audit-detail:focus { outline: none; }
+.audit-detail:focus:not(:focus-visible) { outline: none; }
 .detail-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
 .detail-title { min-width: 0; }
 .state-line { margin: 6px 0 0; font-size: .9rem; color: var(--ink-2); }
@@ -1158,3 +1161,21 @@ details.why { margin-top: 6px; }
 /* a recorded V1 verdict re-decided by the current rules (benchmarks/results/recheck.json) */
 .recomputed { margin: 6px 0; overflow-wrap: anywhere; }
 .recomputed .tag { margin-right: 4px; }
+
+/* the decision record in the evidence viewer (badges and briefs are styled by decision.css) */
+.dec-head { display: grid; gap: 10px; margin: 12px 0 16px; }
+.gen-brief { margin: 18px 0; }
+.gen-brief > h4 { margin: 0; }
+.filter-groups { display: grid; gap: 8px; min-width: 0; }
+.filter-groups { display: grid; gap: 6px; min-width: 0; flex: 1 1 100%; }
+.filter-groups .filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.filter-groups .chip { white-space: normal; text-align: left; max-width: 100%; line-height: 1.3; padding-block: 4px; }
+.filter-label { font-size: var(--fs-caption); font-weight: 650; color: var(--ink-2); min-width: 72px; }
+.measurements { padding: 24px; scroll-margin-top: var(--tour-offset, 96px); }
+.measurements .card-title:focus:not(:focus-visible) { outline: none; }
+.measurements .trade { margin: 6px 0 12px; padding-left: 20px; }
+.walk-src { white-space: nowrap; }
+.walk-src a { white-space: normal; overflow-wrap: anywhere; }
+.walk-src:empty { display: none; }
+#audit-decision .dtiles { margin-top: 8px; }
+@media (max-width: 600px) { .measurements { padding: 16px; } }

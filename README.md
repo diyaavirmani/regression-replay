@@ -38,7 +38,7 @@ You get the evidence and an editable reply for each reviewed report. You decide 
 |---|---|
 | **Demo video** | Video link pending |
 | **Deployed dashboard** | [Open Regression Replay](https://diyaavirmani.github.io/regression-replay/) |
-| Dashboard pages | [Overview](https://diyaavirmani.github.io/regression-replay/#overview), [Bug reports](https://diyaavirmani.github.io/regression-replay/#reports), [Test replays](https://diyaavirmani.github.io/regression-replay/#replays), [Benchmarks](https://diyaavirmani.github.io/regression-replay/#metrics), [How it works](https://diyaavirmani.github.io/regression-replay/#guide), [Run locally](https://diyaavirmani.github.io/regression-replay/#setup) |
+| Dashboard pages | [Overview](https://diyaavirmani.github.io/regression-replay/#overview), [Bug reports](https://diyaavirmani.github.io/regression-replay/#reports), [Test replays](https://diyaavirmani.github.io/regression-replay/#replays), [Benchmarks](https://diyaavirmani.github.io/regression-replay/#metrics), [All measurements](https://diyaavirmani.github.io/regression-replay/#measurements), [How it works](https://diyaavirmani.github.io/regression-replay/#guide), [Run locally](https://diyaavirmani.github.io/regression-replay/#setup) |
 | Dashboard screenshots | [Fix overview](#closure-audit-click-3030), [Issue review and draft reply](#issue-review-and-draft-reply), [Test replays](#test-replays) |
 | Closure audit | [Click #3030](https://diyaavirmani.github.io/regression-replay/#audit/click), [Review #3085](https://diyaavirmani.github.io/regression-replay/#audit/click/3085) |
 | Full investigations | [Click](https://diyaavirmani.github.io/regression-replay/#investigations/click), [Kestra](https://diyaavirmani.github.io/regression-replay/#investigations/kestra), [Humanize](https://diyaavirmani.github.io/regression-replay/#investigations/humanize) |
@@ -303,6 +303,15 @@ python -m pip install -e ".[dev]"
 python -m pytest -q
 ruff check .
 python site/build.py --out _site --check
+```
+
+The browser checks are separate (CI has no browser). They read every expected figure from the built
+`assets/data.json`. `PW_CHANNEL=chrome` uses an installed Chrome instead of Playwright's bundled browser. `SHOTS=<dir>` saves screenshots.
+
+```bash
+python site/build.py --out /tmp/rr-site
+python -m http.server 8765 --bind 127.0.0.1 --directory /tmp/rr-site &
+for t in decision review dashboard case evidence shell; do PLAYWRIGHT=playwright node tests/browser/$t.cjs http://127.0.0.1:8765/; done
 ```
 
 ## Upstream projects

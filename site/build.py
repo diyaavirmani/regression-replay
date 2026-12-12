@@ -15,6 +15,8 @@ Every figure the site shows comes from ``assets/data.js``, which this script der
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import html
 import json
 import re
@@ -35,7 +37,7 @@ PUBLISH_FILES = ["benchmarks/v2/results.json", "benchmarks/v2/labels.json", "ben
                  "benchmarks/runs.json", "LICENSE"]
 SITE_ASSETS = ["index.html", "assets/site.css", "assets/app.js", "assets/favicon.svg",
                "assets/fonts/PlusJakartaSans-latin.woff2", "assets/fonts/OFL.txt",
-               "assets/review.css", "assets/review.js", "assets/replay.svg"]
+               "assets/review.css", "assets/review.js", "assets/replay.svg", "assets/shared.js", "assets/decision.css"]
 # Hidden directories that recorded runs legitimately contain (pytest JUnit output); any other dot-path fails the check.
 ALLOWED_DOT_NAMES = {".rr-out"}
 FORBIDDEN_PARTS = {"private", "runs", ".git", ".github", ".venv", "node_modules", "__pycache__", ".pytest_cache"}
@@ -478,7 +480,7 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
     perspectives = sorted(p.name for p in case.iterdir() if (p / "report.html").exists())
     coverage, regenerated, decision = v2_coverage(d, base, inv, out, plan)
     runs = [(rel(p.parent) + "/", load(p)) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
-    return {
+    result = {
         "key": key, "slug": slug, "perspective": perspective, "created_at": inv.get("created_at"),
         "repository": inv["repository"], "repository_url": plan.get("repository_url"),
         "pr": {k: pr.get(k) for k in ("number", "title", "author", "created_at", "merged_at", "merge_sha", "base_sha")}
@@ -510,6 +512,139 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
             "github_snapshots": f"evidence/v2/{slug}/github/", "sie_recordings": f"evidence/v2/{slug}/sie/"}.items()
             if v.startswith("https:") or (ROOT / v.rstrip("/")).exists()},
     }
+    result["briefs"] = issue_briefs(case, result)
+    return result
+
+
+# --------------------------------------------------------------------------- generated, evidence-backed case briefs
+# The tone of each decision status (rr.decision/1). The dashboard colours a status only through this table.
+STATUS_TONE = {"verified_resolution": "ok", "resolved_before_pr": "ok",
+               "partial_execution": "warn", "needs_clarification": "warn", "insufficient_information": "warn",
+               "partial_resolution": "bad", "mixed_evidence": "bad", "intermittent": "bad", "still_reproducible": "bad",
+               "control_not_preserved": "bad",
+               "not_executed": "muted", "insufficient_evidence": "muted", "not_executable": "muted",
+               "not_reproduced": "info"}
+if set(STATUS_TONE) != set(DECISION.STATUS):
+    raise SystemExit(f"STATUS_TONE does not cover the decision statuses: {sorted(set(DECISION.STATUS) ^ set(STATUS_TONE))}")
+TRANSCRIPT = re.compile(r"^\$ (.+)$", re.M)
+DUPLICATE = re.compile(r"\bduplicate of #(\d+)", re.I)
+
+
+def snapshot_index(case: Path) -> dict[str, tuple[str, object]]:
+    """The saved read-only GitHub responses of one investigation, by request URL."""
+    out = {}
+    for p in sorted((case / "github").glob("*.json")):
+        s = load(p)
+        if isinstance(s, dict) and s.get("url"):
+            out[s["url"]] = (rel(p), s.get("data"))
+    return out
+
+
+def _input_text(e: dict | None) -> str:
+    """How an experiment invoked the code, in words, from its typed parameters."""
+    if not e:
+        return "no experiment"
+    p = e.get("params") or {}
+    if e.get("template") == "click_option":
+        decls = p.get("decls") or []
+        opt = next((d.split("/")[0] for d in decls if str(d).startswith("--")), decls[0] if decls else "the option")
+        argv = p.get("argv") or []
+        if not argv:
+            return f"leaving `{opt}` out"
+        if argv == [opt]:
+            return f"passing `{opt}` with no value" if (p.get("kwargs") or {}).get("is_flag") is False else f"passing `{opt}`"
+        return f"running with `{' '.join(argv)}`"
+    if e.get("template") == "python_call":
+        def lit(a):
+            if isinstance(a, dict) and len(a) == 1:
+                (k, v), = a.items()
+                return f"{k}('{v}')" if k == "float" else f"{k}({v!r})"
+            return repr(a)
+        args = [lit(a) for a in p.get("args") or []] + [f"{k}={lit(v)}" for k, v in (p.get("kwargs") or {}).items()]
+        return f"calling `{p.get('module')}.{p.get('function')}({', '.join(args)})`"
+    return f"the `{e.get('template')}` template"
+
+
+def _origin(sc: dict, issue_url: str, comments: list, comments_src: str | None) -> dict:
+    """Where a scenario's configuration came from: the report body, a comment, or a file a comment links to. Read
+    from the configuration fact's source URL and the saved comments, never from the scenario's origin flag alone."""
+    cfg = next(iter(sc.get("configuration") or []), {})
+    src = cfg.get("source_url") or (sc.get("sources") or [issue_url])[0]
+    if src == issue_url or not src:
+        return {"kind": "report", "label": "the report body", "url": issue_url, "quote": cfg.get("quote")}
+    for cm in comments:
+        if src in (cm.get("body") or "") or str(cm.get("html_url")) == src:
+            who, when_ = (cm.get("user") or {}).get("login"), str(cm.get("created_at") or "")[:10]
+            if str(cm.get("html_url")) == src:
+                return {"kind": "comment", "label": f"a comment by {who} on {when_}", "url": src, "quote": cfg.get("quote"),
+                        "via": comments_src}
+            path = re.sub(r"^https://github\.com/[^/]+/[^/]+/blob/[0-9a-f]+/", "", src)
+            return {"kind": "linked_file", "label": f"`{path}`, linked from a comment by {who} on {when_}",
+                    "url": src, "via_url": cm.get("html_url"), "via": comments_src, "quote": cfg.get("quote")}
+    return {"kind": "linked_file", "label": "a linked file", "url": src, "quote": cfg.get("quote")}
+
+
+def issue_briefs(case: Path, c: dict) -> dict:
+    """The parts of each issue's generated description that the rest of the site data does not already hold: where
+    each scenario's input came from (report body, comment, or a file a comment links to, read from the saved
+    comments), the report's own command lines, how each check invoked the code, the duplicate chain and which
+    versions the report names. The page joins these with the decision record and the recorded outcomes; nothing is
+    written by hand, and what is missing is shown as missing."""
+    snaps = snapshot_index(case)
+    api = "https://api.github.com/repos/" + c["repository"]
+    exps = {e["id"]: e for e in c["experiments"]}
+    outs = {o["experiment_id"]: o for o in c["outcomes"]}
+    selected = {i["number"] for i in c["decision"]["issues"]}
+    briefs = {}
+    for d in c["decision"]["issues"]:
+        n = d["number"]
+        body_src, body = snaps.get(f"{api}/issues/{n}", (None, None))
+        com_src, comments = snaps.get(f"{api}/issues/{n}/comments?page=1&per_page=100", (None, []))
+        comments = comments if isinstance(comments, list) else []
+        sources: dict[tuple, dict] = {}
+        named: list[str] = []
+        for sid in dict.fromkeys(s["scenario_id"] for s in d["scenarios"]):
+            sc = c["scenarios"].get(sid)
+            if not sc:
+                continue
+            org = _origin(sc, d["url"], comments, com_src)
+            key = (org["kind"], org["label"], org["url"])
+            sources.setdefault(key, {k: org.get(k) for k in ("kind", "label", "url", "via_url")} | {"scenarios": []})
+            sources[key]["scenarios"].append(sid)
+            named += [str(f["value"]) for f in sc.get("reported_versions") or [] if str(f["value"]) not in named]
+        checks = []
+        for s in d["scenarios"]:
+            e = exps.get(s.get("experiment_id") or "")
+            if e:
+                checks.append({"experiment_id": e["id"], "role": s["role"], "input": _input_text(e), "state": s["state"],
+                               "changed_by_pr": bool((outs.get(e["id"]) or {}).get("changed_by_pr"))})
+        text = (body or {}).get("body") if isinstance(body, dict) else None
+        dup = None
+        for cm in comments:
+            m = DUPLICATE.search(cm.get("body") or "")
+            if m:
+                target = int(m.group(1))
+                t_src, t_body = snaps.get(f"{api}/issues/{target}", (None, None))
+                t_body = t_body if isinstance(t_body, dict) else {}
+                dup = {"of": target, "by": (cm.get("user") or {}).get("login"), "at": cm.get("created_at"),
+                       "comment": clip((cm.get("body") or "").strip(), 200), "source": com_src, "selected": target in selected,
+                       "target": {"state": t_body.get("state"), "closed_at": t_body.get("closed_at"),
+                                  "title": t_body.get("title"), "source": t_src}}
+                break
+        ran = [ch for ch in checks if (outs.get(ch["experiment_id"]) or {}).get("versions")]
+        prim = next((ch for ch in ran if ch["role"] == "scenario"), None)
+        ctl = next((ch for ch in ran if ch["role"] == "control" and ch["changed_by_pr"]), None) or \
+            next((ch for ch in ran if ch["role"] == "control"), None)
+        briefs[str(n)] = {
+            "number": n, "sources": list(sources.values()), "named_versions": named,
+            "transcripts": list(dict.fromkeys(TRANSCRIPT.findall(text or "")))[:6], "report_source": body_src,
+            "checks": checks, "duplicate": dup,
+            "timeline": {"primary": prim and prim["experiment_id"], "control": ctl and ctl["experiment_id"]} if ran else None,
+        }
+    # the other side of each duplicate chain: which selected reports were closed as a duplicate of this one
+    for b in briefs.values():
+        b["duplicates"] = [x["number"] for x in briefs.values() if (x["duplicate"] or {}).get("of") == b["number"]]
+    return briefs
 
 
 def observed_text(o: dict) -> str:
@@ -709,9 +844,12 @@ def recheck(tracked: set[str] | None, commit: str | None) -> dict | None:
         raise SystemExit(f"{RECHECK}: expected schema {RECHECK_SCHEMA!r}, found {r.get('schema')!r}")
     attempts = []
     for a in r.get("attempts") or []:
-        retro = a.get("retrospective_under_current_claim")
+        retro, v3 = a.get("retrospective_under_current_claim"), a.get("v3")
         attempts.append({k: a.get(k) for k in RECHECK_ATTEMPT_FIELDS}
-                        | {"retrospective": {"claim": retro.get("claim"), "verdict": retro.get("verdict")} if retro else None})
+                        | {"retrospective": {"claim": retro.get("claim"), "verdict": retro.get("verdict")} if retro else None,
+                           "red_to_green_verdict": a.get("red_to_green_verdict"), "query_id": a.get("query_id"),
+                           "v3": {"verdict": v3.get("verdict"), "reason": (v3.get("reasons") or [None])[0],
+                                  "missing": (v3.get("missing_evidence") or [None])[0]} if v3 else None})
     matrix = None
     diag = (r.get("diagnostics") or {}).get("kestra-231")
     if diag:
@@ -735,15 +873,162 @@ def recheck(tracked: set[str] | None, commit: str | None) -> dict | None:
                                         "missing_evidence", "next_action", "approved_claim")} for c in diag["cells"]]
         supports = {side: [c["recording"] for c in cells if c["claim"] == side and c["verdict"] == "VERIFIED"]
                     for side in claims}
+        latest = {(c["claim"], c["recording"]): c["verdict"] for c in diag.get("cells_v3") or []}
+        for c in cells:
+            c["verdict_latest"] = latest.get((c["claim"], c["recording"]))
         matrix = {"title": diag.get("title"), "kind": diag["kind"], "before_fix_source": diag.get("before_fix_source"),
                   "order": [k for k in diag.get("order") or sorted(claims) if k in claims],
                   "claims": claims, "recordings": recordings, "cells": cells, "supports": supports}
+    syn = (r.get("diagnostics") or {}).get("synthetic")
+    synthetic = {"title": syn.get("title"), "kind": syn.get("kind"),
+                 "cells": [{k: c.get(k) for k in ("claim", "recording", "verdict", "required")} for c in syn.get("cells") or []]} \
+        if syn else None
     script = "benchmarks/recheck.py"
-    return {"schema": r["schema"], "path": RECHECK, "command": f"python {script}" if (ROOT / script).exists() else None,
+    return {"schema": r["schema"], "path": RECHECK, "synthetic": synthetic, "command": f"python {script}" if (ROOT / script).exists() else None,
             "scope": r.get("scope"), "rules": r.get("rules"), "rechecked": r.get("rechecked") or [],
             "counts": r.get("counts"), "controls": r.get("controls"), "acceptance": r.get("acceptance"),
             "distinct_fixes": r.get("distinct_fixes"),
             "changed": sum(1 for a in attempts if a["changed"]), "attempts": attempts, "matrix": matrix}
+
+
+# ------------------------------------------------------------------------------------- one versioned metrics source
+MEASUREMENTS_SCHEMA = "regression-replay/measurements/1"
+# What each provenance label on a measurement means. A measurement carries every label that applies, never a stronger one.
+MEASUREMENT_BASIS = {
+    "approved": "judged against the claim a person approved before the containers ran",
+    "retrospective": "judged afterwards against a claim written after the recording; shown, never counted as a result",
+    "simulated": "a synthetic fixture or a counterfactual copy; nothing real was executed",
+    "recorded": "the containers ran once, on the recorded date; this site replays the saved evidence",
+    "newly_executed": "executed again for this measurement after the original recording",
+    "offline": "recomputed from saved files with no network, Docker or SIE call",
+    "live": "measured with live requests at recording time",
+    "planned_only": "planned but never executed; no outcome is compared",
+}
+
+
+def _of(count: int, total: int) -> dict:
+    return {"count": count, "of": total}
+
+
+def measurements(metrics: dict, verifier: dict, rc: dict | None, v2: dict, v2res: dict, ledger_requests: int) -> dict:
+    """Every figure the site, the README tables and the demo quote, with its rule version and provenance, from the
+    committed results files only. The archived V1 figures (metrics.json, rules v1) must equal the recorded column of
+    recheck.json, or the build stops: one number never has two sources."""
+    att = verifier["attempt_level"]
+    dist = verifier["distinct_level"]
+    rows = []
+    v1_src = ["benchmarks/results/metrics.json", "benchmarks/results/verifier_comparison.json"]
+    archived = {"verified": _of(metrics["verified_executions"]["all"], att["attempts"]),
+                "distinct_fixes": _of(len(metrics["distinct_fixes_verified"]), len(metrics["distinct_fixes_executed"])),
+                "false_on_control_attempts": dict(att["regression_replay"]["false_verifications_on_controls"]),
+                "false_on_distinct_controls": dict(dist["regression_replay"]["false_verifications_on_controls"]),
+                "acceptable_verified": dict(att["regression_replay"]["verified_on_acceptable_tests"])}
+    if rc:
+        counts = rc["counts"]
+        rec = counts.get("recorded") or {}
+        if (rec.get("VERIFIED"), counts.get("attempts")) != (archived["verified"]["count"], archived["verified"]["of"]):
+            raise SystemExit("benchmarks/results/recheck.json and metrics.json disagree on the recorded V1 verdicts; "
+                             "rerun python benchmarks/evaluate.py and python benchmarks/recheck.py")
+    rows.append({"id": "v1-recorded", "family": "test_verification", "rules": "1", "label": "As recorded (rules v1)",
+                 "basis": ["approved", "recorded"], "counted": True, "sources": v1_src,
+                 "values": archived | {"verdicts": (rc or {}).get("counts", {}).get("recorded"),
+                                       "abstentions_on_acceptable": _of(0, archived["acceptable_verified"]["of"])},
+                 "note": (f"the archived measurement: {archived['verified']['of']} attempts on "
+                          f"{archived['distinct_fixes']['of']} real fixes and {archived['false_on_control_attempts']['of']} "
+                          f"control attempts on {archived['false_on_distinct_controls']['of']} control tests")})
+    rows.append({"id": "red-to-green", "family": "test_verification", "rules": None, "label": "Plain red-to-green check",
+                 "basis": ["recorded", "offline"], "counted": True, "sources": ["benchmarks/results/verifier_comparison.json"],
+                 "values": {"verified": _of(att["red_to_green"]["verified"], att["attempts"]),
+                            "false_on_control_attempts": dict(att["red_to_green"]["false_verifications_on_controls"]),
+                            "false_on_distinct_controls": dict(dist["red_to_green"]["false_verifications_on_controls"]),
+                            "acceptable_verified": dict(att["red_to_green"]["verified_on_acceptable_tests"])},
+                 "note": "the same recorded runs judged only by fail-before, pass-after"})
+    if rc:
+        attempts = rc["attempts"]
+        cases = (rc.get("distinct_fixes") or {}).get("cases") or []
+        ctrl = [a for a in attempts if a.get("control")]
+        good = [a for a in attempts if not a.get("control")]
+        ctl_tests = {a.get("selected_test") for a in ctrl}
+
+        def column(verdict_of, counts_key, label, rules_v, rid, note):
+            ver = {a["run_id"] + "/" + str(a["attempt"]): verdict_of(a) for a in attempts}
+            ok = [a for a in good if verdict_of(a) == "VERIFIED"]
+            false = [a for a in ctrl if verdict_of(a) == "VERIFIED"]
+            tally = counts.get(counts_key) or {}
+            if sum(1 for v in ver.values() if v == "VERIFIED") != tally.get("VERIFIED", 0):
+                raise SystemExit(f"{RECHECK}: counts.{counts_key} disagrees with its attempts")
+            rows.append({"id": rid, "family": "test_verification", "rules": rules_v, "label": label,
+                         "basis": ["approved", "recorded", "offline"], "counted": True, "sources": [RECHECK],
+                         "values": {"verified": _of(tally.get("VERIFIED", 0), counts["attempts"]), "verdicts": tally,
+                                    "distinct_fixes": _of(len({a["query_id"].split("/")[0] for a in ok}), len(cases)),
+                                    "false_on_control_attempts": _of(len(false), len(ctrl)),
+                                    "false_on_distinct_controls": _of(len({a["selected_test"] for a in false}), len(ctl_tests)),
+                                    "acceptable_verified": _of(len(ok), len(good)),
+                                    "abstentions_on_acceptable": _of(len(good) - len(ok), len(good))},
+                         "note": note})
+
+        rules = rc.get("rules") or {}
+        column(lambda a: a.get("recomputed_verdict"), "recomputed", f"Re-checked (rules v{rules.get('current', '2')})",
+               rules.get("current", "2"), "v2-recheck",
+               "the recorded evidence re-decided offline under the approved claims; stricter, so it abstains more")
+        if counts.get("recomputed_v3"):
+            column(lambda a: (a.get("v3") or {}).get("verdict"), "recomputed_v3",
+                   f"Re-checked (rules v{rules.get('latest', '3')}, typed proof chain)", rules.get("latest", "3"),
+                   "v3-recheck", "a positive verdict needs a typed proof chain at one invocation; legacy claims abstain")
+        retro = counts.get("retrospective_under_current_claims")
+        if retro:
+            rows.append({"id": "retrospective", "family": "test_verification", "rules": rules.get("current", "2"),
+                         "label": "Under claims revised after the recordings", "basis": ["retrospective", "recorded", "offline"],
+                         "counted": False, "sources": [RECHECK],
+                         "values": {"verdicts": retro.get("verdicts"), "attempts": retro.get("attempts")},
+                         "note": retro.get("note")})
+    rows.extend(_v2_measurements(v2, v2res, ledger_requests))
+    if rc and rc.get("synthetic"):
+        s = rc["synthetic"]
+        rows.append({"id": "synthetic", "family": "test_verification", "rules": None, "label": s["title"],
+                     "basis": ["simulated", "offline"], "counted": False, "sources": [RECHECK],
+                     "values": {"cells": len(s["cells"]), "verified": sum(1 for c in s["cells"] if c["verdict"] == "VERIFIED"),
+                                "as_required": sum(1 for c in s["cells"] if c["verdict"] == c.get("required"))},
+                     "note": s["kind"]})
+    return {"schema": MEASUREMENTS_SCHEMA, "basis": MEASUREMENT_BASIS, "rows": rows,
+            "scope": (rc or {}).get("scope")}
+
+
+def _v2_measurements(v2: dict, v2res: dict, ledger_requests: int) -> list[dict]:
+    """Issue-level figures: the regenerated decision record of each executed investigation, the with/without-SIE
+    planning comparison and the live SIE requests."""
+    rows = []
+    for key, c in v2.items():
+        dec = c["decision"]
+        k, ex = dec["counts"], dec.get("execution") or {}
+        rows.append({"id": f"decision-{key}", "family": "issue_investigation", "rules": None,
+                     "label": f"{REPO_NAMES.get(c['repository'], c['repository'])} #{c['pr']['number']} decision record",
+                     "case": key,
+                     "basis": (["approved", "recorded", "offline"] if ex.get("accepted_runs") else ["planned_only", "offline"]),
+                     "counted": True, "sources": [dec["path"]],
+                     "values": {"selected": k["selected"], "closure_supported": k["closure_supported"],
+                                "closure_withheld": k["closure_withheld"], "review_required": k["review_required"],
+                                "container_runs": _of(ex.get("accepted_runs", 0), ex.get("planned_runs", 0)),
+                                "observations": _of(ex.get("settled_observations", 0), ex.get("planned_observations", 0)),
+                                "experiments": c["counts"]["experiments"], "scope_status": dec["scope_status"]},
+                     "note": "regenerated offline from the recorded runs with the current decision rules"})
+    for slug, row in v2res["cases"].items():
+        w, wo = row["with_sie/after_merge"], row["without_sie/after_merge"]
+        rows.append({"id": f"sie-arms-{slug}", "family": "issue_investigation", "rules": None,
+                     "label": f"{slug}: with and without SIE (discovery and planning)", "case": slug,
+                     "basis": ["recorded", "offline", "planned_only"], "counted": False, "sources": ["benchmarks/v2/results.json"],
+                     "values": {"related_with_sie": w["discovery"]["related"], "related_without_sie": wo["discovery"]["related"],
+                                "targets": w["discovery"]["targets"],
+                                "targets_with_sie": w["discovery"]["targets_in_investigated"],
+                                "targets_without_sie": wo["discovery"]["targets_in_investigated"],
+                                "experiments_with_sie": w["experiments"], "experiments_without_sie": wo["experiments"]},
+                     "note": "both arms replay saved snapshots; the without-SIE plan was never executed"})
+    spend = v2res.get("sie_spend") or {}
+    rows.append({"id": "sie-live", "family": "issue_investigation", "rules": None, "label": "Live SIE requests (V2 ledger)",
+                 "basis": ["live"], "counted": False, "sources": ["evidence/v2/sie-budget.ledger.jsonl", "benchmarks/v2/results.json"],
+                 "values": {"requests": ledger_requests, "spend": spend},
+                 "note": "the site and the offline commands send none"})
+    return rows
 
 
 def v2_coverage(d: Path, base: str, inv: dict, out: dict, plan: dict) -> tuple[dict, dict, dict]:
@@ -784,7 +1069,7 @@ def v2_coverage(d: Path, base: str, inv: dict, out: dict, plan: dict) -> tuple[d
                    "decision": base + "regenerated/decision.json", "label": stored.get("label")}
     decision = {k: dec.get(k) for k in ("schema", "label", "scope_status", "incomplete_issues", "approval", "plan", "checks",
                                         "checks_skipped", "execution", "consistency", "counts", "note")} | {
-        "path": base + "regenerated/decision.json", "status_labels": dict(DECISION.STATUS),
+        "path": base + "regenerated/decision.json", "status_labels": dict(DECISION.STATUS), "tones": STATUS_TONE,
         "issues": [{k: i[k] for k in DECISION_FIELDS} | {"evidence": {k: i["evidence"][k] for k in EVIDENCE_FIELDS}}
                    for i in dec["issues"]]}
     return coverage, regenerated, decision
@@ -987,6 +1272,7 @@ def build_data(info: dict, tracked: set[str] | None = None) -> dict:
         "sie_story": sie_story(tracked, info["commit"], v2["click"].get("focus")),
         "recheck": rc,
         "discovery": discovery_settings(),
+        "measurements": measurements(metrics, verifier, rc, v2, v2res, len(ledger)),
     }
     data = attach_recheck(data, rc)
     return data
@@ -994,7 +1280,11 @@ def build_data(info: dict, tracked: set[str] | None = None) -> dict:
 
 def attach_recheck(data: dict, rc: dict | None) -> dict:
     """Put each recorded V1 attempt's recomputed verdict next to the recorded one wherever the site shows it."""
-    by = {(a["run_id"], a["attempt"]): a for a in (rc or {}).get("attempts", [])}
+    # a slim copy where the site shows it; the full entry stays in data.recheck.attempts and in recheck.json
+    slim = ("run_id", "attempt", "recorded_verdict", "recomputed_verdict", "changed")
+    by = {(a["run_id"], a["attempt"]): {k: a[k] for k in slim} | {
+        "reasons": (a.get("reasons") or [])[:1], "missing_evidence": (a.get("missing_evidence") or [])[:1],
+        "v3": {"verdict": a["v3"]["verdict"]} if a.get("v3") else None} for a in (rc or {}).get("attempts", [])}
     pick = (lambda rid, n: by.get((rid, n))) if rc else (lambda rid, n: None)
     for r in data["v1"].values():
         for a in r["attempts"]:
@@ -1109,6 +1399,11 @@ LISTING_CSS = (":root{--bg:#f7f7f4;--panel:#fff;--ink:#1d2125;--muted:#5d6670;--
                ".note{color:var(--muted);font-size:.9rem}a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}")
 
 
+# The folder pages carry their own policy: no script at all, and only their one inline stylesheet, pinned by hash.
+LISTING_CSP = ("default-src 'none'; style-src 'sha256-" + base64.b64encode(hashlib.sha256(LISTING_CSS.encode()).digest()).decode()
+               + "'; img-src 'self'; base-uri 'none'; form-action 'none'")
+
+
 def write_listings(out: Path, commit: str | None) -> int:
     """GitHub Pages has no directory listings, so every evidence folder without an index page gets one."""
     count = 0
@@ -1131,6 +1426,8 @@ def write_listings(out: Path, commit: str | None) -> int:
                         f'<code>{html.escape(name)}</code></a></td><td class="n">{size}</td></tr>')
         page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+                f'<meta http-equiv="Content-Security-Policy" content="{LISTING_CSP}">'
+                f'<link rel="icon" href="{up}assets/replay.svg" type="image/svg+xml">'
                 f'<title>{html.escape(relpath)} · Regression Replay evidence</title><style>{LISTING_CSS}</style></head>'
                 f'<body><main><p class="crumbs">{" / ".join(crumbs)}</p><h1><code>{html.escape(relpath)}/</code></h1>'
                 f'<p class="note">Recorded evidence, published as committed. '
@@ -1180,7 +1477,8 @@ def build(out: Path) -> dict:
             shutil.copy2(ROOT / generated, out / generated)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=False)
     (out / "assets/data.js").write_text("window.RR_DATA = " + payload.replace("</", "<\\/") + ";\n", encoding="utf-8", newline="\n")
-    (out / "assets/data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    # The JSON copy is for people and tools inspecting the figures (the page loads data.js); compact, same content.
+    (out / "assets/data.json").write_text(payload + "\n", encoding="utf-8", newline="\n")
     page = (out / "index.html").read_text(encoding="utf-8")
     page = page.replace("{{BUILD_COMMIT}}", info["short"] or "unknown").replace(
         "{{BUILD_TREE_URL}}", info["tree_url"])
@@ -1251,7 +1549,8 @@ def check(out: Path) -> list[str]:
             problems.append(f"data points at a missing file: {p}")
         elif target.is_dir() and not (target / "index.html").exists():
             problems.append(f"data points at a folder without an index page: {p}")
-    for asset in ("assets/app.js", "assets/site.css", "assets/review.js", "assets/review.css", "index.html"):
+    for asset in ("assets/app.js", "assets/site.css", "assets/review.js", "assets/review.css", "assets/shared.js",
+                  "assets/decision.css", "index.html"):
         text = (root / asset).read_text(encoding="utf-8")
         for m in re.finditer(r"""(?:url\(|fetch\(|src=|href=)\s*["']?(/[^/"'][^"')]*)""", text):
             problems.append(f"root-relative reference in {asset}: {m.group(1)}")
