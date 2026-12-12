@@ -45,32 +45,85 @@ def cmd_doctor(args) -> int:
     return 0 if ok else 1
 
 
+def _confirm(digest_value: str, confirm: str | None, what: str) -> tuple[bool, str]:
+    """A person approves an exact preview: interactively by typing 'approve', or with --confirm and the first 12+
+    characters of the digest shown. --confirm only proves that whoever ran the command saw the digest; it cannot
+    establish who that was, which is why the approver's name and channel are recorded with every approval."""
+    if confirm:
+        if len(confirm) < 12 or not digest_value.startswith(confirm):
+            return False, "the confirmation does not match the scope digest shown above"
+        return True, "--confirm"
+    if sys.stdin.isatty():
+        typed = input(f"\nType 'approve' to {what}: ").strip()
+        return (typed == "approve"), ("interactive" if typed == "approve" else "the operator declined")
+    return False, "non-interactive approval needs --confirm <first 12+ characters of the scope digest>"
+
+
 def cmd_prepare(args) -> int:
-    """Fill the profile's dependency cache from one revision (the only networked stage)."""
+    """Fill the profile's dependency cache from one revision. This is the only stage with network access, and it runs
+    the repository's own build (Gradle) or installs pinned tools (pytest), so it needs an approval of the exact
+    preview, recorded in its own audit log, before any container starts."""
     from .adapters import gradle, pytest_adapter
+    from .agent import new_run_id
     from .gitrepo import Repo
+    from .models import digest
     from .sandbox import Docker
     profile = load_profile(Path(args.profile))
     repo = Repo(Path(args.repo))
     revision = repo.resolve(args.revision)
     adapter = gradle if profile.adapter.kind == "gradle-junit5" else pytest_adapter
+    spec = adapter.prepare_spec(profile)
+    helpers = {target: digest(Path(source).read_bytes()) for target, source in adapter.prepare_files().items()}
+    scope = {"operation": "prepare_dependencies", "repository": profile.repository.name, "revision": revision,
+             "profile_fingerprint": profile.fingerprint(), "image": spec.image, "network": spec.network,
+             "command": list(spec.command), "volumes": dict(spec.volumes), "helper_files": helpers,
+             "limits": {"cpus": spec.limits.cpus, "memory_mb": spec.limits.memory_mb, "pids": spec.limits.pids,
+                        "timeout_s": spec.limits.timeout_s}}
+    sd = scope_digest(scope)
+    run = Run(_runs_dir(args.runs_dir) / new_run_id("prepare"))
+    print("Dependency preparation (networked; runs the repository's own build or pinned installs)")
+    print(f"Repository     {profile.repository.name} at {revision}")
+    print(f"Image          {spec.image}")
+    print(f"Network        {spec.network} (outbound access; the only stage that has it)")
+    print(f"Command        {' '.join(spec.command)[:400]}")
+    print(f"Cache volume   {', '.join(f'{k} -> {v}' for k, v in spec.volumes.items())} (written by this stage)")
+    for target, sha in helpers.items():
+        print(f"Helper file    {target}  sha256 {sha[:16]}")
+    print(f"Limits         {spec.limits.cpus} CPUs, {spec.limits.memory_mb} MB, {spec.limits.timeout_s} s")
+    print(f"Scope digest   {sd}")
+    approval = Approval(scope_digest=sd, plan_run_id=run.run_id, approved_by=args.by or "", approved_at=now(),
+                        channel=args.channel)
+    ok, how = _confirm(sd, args.confirm, "run exactly this networked preparation")
+    if ok and not args.by:
+        ok, how = False, "an approval needs --by <name>"
+    policy = Policy(run.audit, [approval] if ok else [])
+    if ok:
+        run.audit.record("request_approval", "permitted", "approved", f"approved by {args.by} via {args.channel} "
+                         f"({how})", inputs={"scope_digest": sd})
+    decision = policy.authorize("prepare_dependencies", scope, {"scope_digest": sd, "revision": revision})
+    if not decision.allowed:
+        print(f"\nNot approved ({how}). Nothing was run. Audit log: {run.audit.path}")
+        print("Approve with: rr prepare ... --confirm <first 12+ characters of the scope digest> --by \"<your name>\"")
+        return 2
     docker = Docker()
     docker.ensure_volume(profile.runtime.cache_volume)
     docker.chown_volume(profile.runtime.cache_volume, profile.runtime.image)
-    spec = adapter.prepare_spec(profile)
     work = Path(tempfile.mkdtemp(prefix="rr-prepare-"))
     snapshot = work / "work"
     repo.export(revision, snapshot)
     for target, source in adapter.prepare_files().items():
         (snapshot / target).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, snapshot / target)
-    out = Path(args.out or (work / "out"))
+    out = Path(args.out or (run.dir / "out"))
     try:
+        policy.launched()
         result = docker.run(spec, snapshot, out, allow_network=True)
     finally:
-        shutil.rmtree(snapshot, ignore_errors=True)
+        shutil.rmtree(work, ignore_errors=True)
+    run.audit.record("prepare_dependencies", "permitted", "approved", "networked preparation finished",
+                     result=f"exit {result.exit_code}", artifact=str(out))
     print(json.dumps({"revision": revision, "exit_code": result.exit_code, "duration_s": result.duration_s,
-                      "logs": str(out)}, indent=2))
+                      "logs": str(out), "audit": str(run.audit.path)}, indent=2))
     return 0 if result.exit_code == 0 else 1
 
 
@@ -426,6 +479,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--profile", required=True)
     p.add_argument("--revision", required=True)
     p.add_argument("--out")
+    p.add_argument("--runs-dir", help="where the preparation's audit log is written (default: runs/ or RR_RUNS_DIR)")
+    p.add_argument("--confirm", help="scope digest prefix shown in the preview (non-interactive approval)")
+    p.add_argument("--by", help="who approves the networked preparation")
+    p.add_argument("--channel", default="cli", help="how the approval was given")
     p.set_defaults(func=cmd_prepare)
     p = sub.add_parser("discover", help="V1: list the candidate tests for a fix (read-only)")
     common(p)

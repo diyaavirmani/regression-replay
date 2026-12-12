@@ -9,7 +9,7 @@ import tarfile
 from dataclasses import dataclass
 from pathlib import Path
 
-SHA = re.compile(r"^[0-9a-f]{40}$")
+SHA = re.compile(r"[0-9a-f]{40}")
 
 
 class GitError(RuntimeError):
@@ -21,6 +21,9 @@ class Repo:
     path: Path
 
     def _git(self, *args: str, binary: bool = False) -> str | bytes:
+        # A hostile clone's own config could name external diff drivers or textconv filters; never run them.
+        if args and args[0] in ("diff", "show", "log"):
+            args = (args[0], "--no-ext-diff", "--no-textconv", *args[1:])
         proc = subprocess.run(["git", "-C", str(self.path), *args], capture_output=True)
         if proc.returncode != 0:
             raise GitError(f"git {args[0]} failed: {proc.stderr.decode(errors='replace').strip()[:300]}")
@@ -28,7 +31,7 @@ class Repo:
 
     def resolve(self, revision: str) -> str:
         """Resolve to a full commit SHA; moving names (branches, HEAD) are refused."""
-        if not SHA.match(revision):
+        if not SHA.fullmatch(revision):
             raise GitError(f"{revision[:60]!r} is not a full 40-character commit SHA; "
                            "short SHAs, branches and tags can move, so they are refused")
         kind = self._git("cat-file", "-t", revision).strip()
@@ -39,6 +42,13 @@ class Repo:
     def show(self, revision: str, path: str) -> str | None:
         try:
             return self._git("show", f"{revision}:{path}")
+        except GitError:
+            return None
+
+    def show_bytes(self, revision: str, path: str) -> bytes | None:
+        """The file exactly as committed (no newline or encoding conversion), for hashing."""
+        try:
+            return self._git("show", f"{revision}:{path}", binary=True)
         except GitError:
             return None
 

@@ -58,10 +58,19 @@ class ReplayPlan(Strict):
     max_attempts: int = 2
     permitted_operations: list[str] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)
+    # 1: plans recorded before 2026-12-12 (their approvals were computed over the original scope and must still
+    # verify). 2: also binds the run, the candidate and the JUnit class and name the evidence check will look for.
+    scope_version: int = 1
 
     def scope(self, attempt: AttemptPlan) -> dict:
         """What an approval covers. Any change here needs a new approval. ``profile_fingerprint`` binds the whole
         reviewed environment (image, dependency pins, build settings, limits, services and their users, overlays)."""
+        if self.scope_version >= 2:
+            return {**self._scope_v1(attempt), "scope_version": self.scope_version, "plan_run_id": self.run_id,
+                    "candidate_id": attempt.candidate_id, "classname": attempt.classname, "name": attempt.name}
+        return self._scope_v1(attempt)
+
+    def _scope_v1(self, attempt: AttemptPlan) -> dict:
         return {"repository": self.repository, "baseline": self.baseline, "candidate": self.candidate,
                 "profile_fingerprint": self.profile_fingerprint,
                 "selector": attempt.selector, "test_file": attempt.test_file,
@@ -135,7 +144,7 @@ def services_for(profile: Profile, overlays: list[Overlay]) -> list[str]:
 def attempt_plan(repo: Repo, profile: Profile, pool: CandidatePool, candidate: Candidate, attempt: int,
                  selected_by: str, reason: str, guided: bool = False) -> AttemptPlan:
     overlays = build_overlays(repo, profile, pool, candidate)
-    source = repo.show(pool.candidate, candidate.path) or ""
+    source = repo.show_bytes(pool.candidate, candidate.path) or b""
     return AttemptPlan(attempt=attempt, candidate_id=candidate.id, selector=candidate.selector,
                        classname=candidate.container if candidate.framework == "junit5" else candidate.container,
                        name=candidate.name if candidate.parameter is None else f"{candidate.name}[{candidate.parameter}]",

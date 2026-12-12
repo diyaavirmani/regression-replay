@@ -66,10 +66,9 @@ def test_an_approval_written_for_another_run_does_not_authorize_this_one(tmp_pat
 def test_new_plans_bind_the_selected_junit_class_and_name():
     plan = ReplayPlan.model_validate_json((RECORDED / "plan.json").read_text(encoding="utf-8"))
     attempt = plan.attempts[0]
-    # recorded plans keep the scope they were approved with, so their approvals still verify
+    # recorded plans keep exactly the scope the 8873a48 code computed for them, so recheck is unaffected
     assert plan.scope_version == 1
-    recorded = json.loads((RECORDED / "approvals.json").read_text(encoding="utf-8"))
-    assert scope_digest(plan.scope(attempt)) in {a["scope_digest"] for a in recorded}
+    assert scope_digest(plan.scope(attempt)) == "3d3774564f5b8fc8d67c131ac4520633115c22f041fddf6b8977662965220ef0"
     current = plan.model_copy(update={"scope_version": 2})
     base = scope_digest(current.scope(attempt))
     assert base != scope_digest(plan.scope(attempt))

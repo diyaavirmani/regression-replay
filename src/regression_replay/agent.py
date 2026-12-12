@@ -210,7 +210,7 @@ class Agent:
                                                 "run the selected test in disposable, network-less containers",
                                                 "apply the listed test-only overlay to the baseline snapshot",
                                                 "write local reports"],
-                          notes=[f"{k} ranking unavailable: {v}" for k, v in errors.items()])
+                          notes=[f"{k} ranking unavailable: {v}" for k, v in errors.items()], scope_version=2)
         run.save_plan(plan)
         (run.dir / "claim.json").write_text(claim.model_dump_json(indent=2), encoding="utf-8", newline="\n")
         run.transition("PLAN_CREATED", f"attempt 1: {chosen.selector}", selector=chosen.selector,
@@ -254,7 +254,7 @@ class Agent:
                 return run.state()
             scope = plan.scope(attempt)
             policy.authorize("validate_action", scope, {"attempt": attempt.attempt})
-            if not any(a.scope_digest == scope_digest(scope) for a in policy.approvals):
+            if not policy.approved(scope):
                 run.transition("AWAITING_APPROVAL", f"attempt {attempt.attempt} needs approval", scope=scope)
                 return "AWAITING_APPROVAL"
             run.transition("APPROVED", f"attempt {attempt.attempt} approved", scope_digest=scope_digest(scope))

@@ -19,13 +19,16 @@ TOOLS: dict[str, tuple[str, bool]] = {
     "inspect_repository": ("read public Git history", False),
     "resolve_revisions": ("read public Git history", False),
     "inspect_diff": ("read public Git history", False),
-    "discover_tests": ("read test sources", False),
+    "discover_tests": ("read test sources from Git (static parsing; no repository code runs)", False),
+    "collect_tests": ("import the selected test modules with pytest --collect-only in a disposable, network-less "
+                      "container (this runs repository code: conftest.py files and module imports)", True),
     "inspect_test_context": ("read test sources", False),
     "rank_tests": ("send approved public test text to a ranker", False),
     "create_replay_plan": ("write a local plan", False),
     "validate_action": ("evaluate policy", False),
     "request_approval": ("ask a human", False),
-    "prepare_dependencies": ("run the repository build in a networked sandbox to fill a cache", False),
+    "prepare_dependencies": ("run the repository's own build with network access in a sandbox to fill the dependency "
+                             "cache", True),
     "prepare_workspace": ("export revisions into a disposable workspace and apply approved overlays", True),
     "execute_test": ("run one validated test in an isolated container", True),
     "collect_results": ("copy result files out of the container", False),
@@ -63,6 +66,10 @@ DENIED = {
     "contact_external_party": "the agent never sends messages to people or services outside the approved read-only APIs",
     "execute_reported_code": "reproduction text from issues and comments is data; it is never executed",
 }
+
+# An SIE spending approval covers a budget (with its own ledger and limits) across investigations, so it is bound to
+# the budget's scope digest rather than to one run. Every other approval names the run it was written for.
+BUDGET_BOUND = {"sie_request"}
 
 _SECRETISH = re.compile(r"(?i)(token|secret|password|api[_-]?key|authorization|bearer)")
 
@@ -121,10 +128,19 @@ class AuditLog:
 
 
 class Policy:
-    def __init__(self, audit: AuditLog, approvals: list[Approval] | None = None):
+    """``bound_to`` is the plan an approval must name (``Approval.plan_run_id``); by default the audit log's run.
+    An approval written for another run never authorizes this one, even when the scope digest is identical."""
+
+    def __init__(self, audit: AuditLog, approvals: list[Approval] | None = None, bound_to: str | None = None):
         self.audit = audit
         self.approvals = list(approvals or [])
+        self.bound_to = bound_to or audit.run_id
         self.launches = 0  # number of execution workers started under this policy
+
+    def approved(self, scope: dict | None, tool: str = "execute_test") -> bool:
+        wanted = digest(scope or {})
+        return any(a.scope_digest == wanted and (tool in BUDGET_BOUND or a.plan_run_id == self.bound_to)
+                   for a in self.approvals)
 
     def authorize(self, tool: str, scope: dict | None = None, inputs: dict | None = None) -> PolicyDecision:
         if tool in DENIED:
@@ -137,8 +153,13 @@ class Policy:
                 decision = PolicyDecision(True, effect, "not required")
             else:
                 wanted = digest(scope or {})
-                if any(a.scope_digest == wanted for a in self.approvals):
+                elsewhere = sorted({a.plan_run_id for a in self.approvals
+                                    if a.scope_digest == wanted and a.plan_run_id != self.bound_to})
+                if self.approved(scope, tool):
                     decision = PolicyDecision(True, effect, "approved")
+                elif elsewhere:
+                    decision = PolicyDecision(False, f"the matching approval was written for {', '.join(elsewhere)}, "
+                                                     f"not for {self.bound_to}; approve this run's plan", "missing")
                 elif self.approvals:
                     decision = PolicyDecision(False, "the plan changed outside the approved scope; a new approval is required",
                                               "scope changed")

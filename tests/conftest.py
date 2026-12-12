@@ -129,7 +129,7 @@ def java_repo(tmp_path):
         test_roots = ["src/test/java"]
         production_markers = ["pkg."]
         [runtime]
-        image = "eclipse-temurin:21-jdk"
+        image = "eclipse-temurin@sha256:1111111111111111111111111111111111111111111111111111111111111111"
         cache_volume = "rr-gradle-widget"
         """), encoding="utf-8", newline="\n")
     return repo, base, head, profile

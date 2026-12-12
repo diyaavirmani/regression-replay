@@ -55,7 +55,8 @@ def materialise(repo: Repo, profile: Profile, plan: ReplayPlan, attempt: Attempt
         raise ReplayBlocked(str(exc)) from None
     if not test_file.is_file():
         raise ReplayBlocked(f"{attempt.test_file} does not exist on {side} even after the approved overlays")
-    return digest(test_file.read_text(encoding="utf-8"))
+    # bytes, exactly as the plan hashed Git's blob: text reads would translate CRLF and never match
+    return digest(test_file.read_bytes())
 
 
 def _start_services(docker: Docker, profile: Profile, attempt: AttemptPlan, tag: str) -> tuple[str, list[str], dict]:
@@ -133,7 +134,9 @@ def run_side(repo: Repo, profile: Profile, plan: ReplayPlan, attempt: AttemptPla
                   artifacts=str(out))
     problems = []
     if test_hash != attempt.test_file_sha256:
-        problems.append("test source hash does not match the approved plan")
+        shutil.rmtree(workdir, ignore_errors=True)
+        raise ReplayBlocked(f"the {side} test source {attempt.test_file} (sha256 {test_hash[:12]}) does not match the "
+                            f"approved plan ({attempt.test_file_sha256[:12]}); nothing was started")
     tag = f"{plan.run_id[-6:].lower()}-a{attempt.attempt}-{side[0]}{repeat}-{uuid.uuid4().hex[:4]}"
     network, services, env = "none", [], {}
     try:

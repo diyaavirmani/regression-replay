@@ -104,7 +104,7 @@ def test_v1_profile_change_after_approval_blocks_execution(planned):
     agent, run, profile, monkeypatch = planned
     recorder = Recorder(["VERIFIED"])
     monkeypatch.setattr(agent_module, "run_attempt", recorder)
-    profile.write_text(profile.read_text(encoding="utf-8").replace('image = "eclipse-temurin:21-jdk"', 'image = "evil:latest"'), encoding="utf-8", newline="\n")
+    profile.write_text(profile.read_text(encoding="utf-8").replace('image = "eclipse-temurin@sha256:' + "1" * 64 + '"', 'image = "evil@sha256:' + "e" * 64 + '"'), encoding="utf-8", newline="\n")
     swapped = Agent(agent.repo.path, profile, agent.runs_dir, docker=object(), log=lambda *a: None)
     assert swapped.execute(run) == "BLOCKED"
     assert recorder.executed == []
