@@ -18,6 +18,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -55,15 +56,21 @@ def _proof(clone: Path) -> subprocess.CompletedProcess:
 
 
 @pytest.fixture(scope="module")
-def crlf_clone(tmp_path_factory) -> Path:
+def crlf_clone():
+    """A short base directory: the longest archived evidence path is 184 characters, and Windows refuses paths over
+    260 unless long paths are enabled, so a clone under pytest's deep temporary tree would lose files there.
+    The README's Windows quick start says the same (clone to a short path, or enable core.longpaths)."""
     head = _git("rev-parse", "HEAD").strip()
-    clone = tmp_path_factory.mktemp("checkout") / "a path with spaces" / "regression replay"
-    clone.parent.mkdir(parents=True)
-    # autocrlf is set before any file is materialised, as on a fresh Windows clone
-    subprocess.run([GIT, "clone", "--quiet", "--no-checkout", "-c", "core.autocrlf=true", str(ROOT), str(clone)],
-                   check=True, capture_output=True)
-    _git("checkout", "--quiet", "--detach", head, cwd=clone)
-    return clone
+    base = Path(tempfile.mkdtemp(prefix="rr proof "))
+    clone = base / "rr copy"
+    try:
+        # autocrlf is set before any file is materialised, as on a fresh Windows clone
+        subprocess.run([GIT, "clone", "--quiet", "--no-checkout", "-c", "core.autocrlf=true", str(ROOT), str(clone)],
+                       check=True, capture_output=True)
+        _git("checkout", "--quiet", "--detach", head, cwd=clone)
+        yield clone
+    finally:
+        shutil.rmtree(base, ignore_errors=True)
 
 
 def test_recorded_evidence_is_never_converted_by_git():
@@ -96,8 +103,8 @@ def test_offline_proof_passes_on_a_crlf_checkout_in_a_path_with_spaces(crlf_clon
     assert _git("status", "--porcelain", cwd=crlf_clone) == ""
 
 
-def test_one_changed_byte_in_a_copied_junit_file_fails_the_proof(crlf_clone, tmp_path):
-    copy = tmp_path / "negative control" / "regression replay"
+def test_one_changed_byte_in_a_copied_junit_file_fails_the_proof(crlf_clone):
+    copy = crlf_clone.parent / "negative copy"
     shutil.copytree(crlf_clone, copy, ignore=shutil.ignore_patterns(".git"))
     target = copy / SAMPLE
     data = bytearray(target.read_bytes())

@@ -92,7 +92,7 @@ def sie_stop_message(sie, store: Path | None, budget: str | None = None,
     if stop.status == "missing_recording":
         stages = list(dict.fromkeys(c.stage for c in sie.calls if c.status == "missing_recording"))
         example, found = _example_recordings(published)
-        listed = ["                     (published recordings: " + ", ".join(str(p) for p in found) + ")"] \
+        listed = ["                     (published recordings: " + ", ".join(p.as_posix() for p in found) + ")"] \
             if len(found) > 1 else []
         return "\n".join([
             f"Stopped: SIE stage {stop.stage} has no recorded response for this exact request (--sie {sie.mode}).",

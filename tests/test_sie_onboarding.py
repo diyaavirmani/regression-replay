@@ -87,7 +87,7 @@ def test_stop_message_counts_recordings_in_a_store_for_another_run(tmp_path):
     msg = v2cli.sie_stop_message(_missing_recording_service(store), store, published=tmp_path / "no-published")
     assert f"Store searched: {store} (1 recording, none for this exact request)" in msg
     placeholder = tmp_path / "no-published" / "<case>"
-    assert f"--sie-store {placeholder / 'sie'} --snapshots {placeholder / 'github'} --offline" in msg
+    assert f"--sie-store {(placeholder / 'sie').as_posix()} --snapshots {(placeholder / 'github').as_posix()} --offline" in msg
     assert "published recordings:" not in msg
 
 
