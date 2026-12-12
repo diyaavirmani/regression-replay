@@ -184,9 +184,9 @@ class _Any:
 
 def parse_json_pattern(text: str) -> Any:
     """JSON where ``...`` stands for exactly one value of any type (``{"$oid": ..., "x": null}``)."""
-    marker = "\"\u0000any\u0000\""
+    marker = '"\\u0000any\\u0000"'  # JSON escapes: raw control characters are not valid inside a JSON string
     try:
-        data = json.loads(re.sub(r"(?<=[:\[,\s])\.\.\.(?=\s*[,}\]])", marker, text))
+        data = json.loads(re.sub(r"(?<=[:\[,\s])\.\.\.(?=\s*[,}\]])", lambda _: marker, text))
     except json.JSONDecodeError as exc:
         raise Unresolved(f"not JSON: {exc.msg}") from None
 

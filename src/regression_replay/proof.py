@@ -65,6 +65,8 @@ class Result:
         if self.kind == "completed":
             shown = "; ".join(_fact_text(f) for f in self.facts if f.kind != "returned")
             return "returned" + (f" ({shown})" if shown else " (value not recorded)")
+        if self.kind == "missing":
+            return f"completed without raising {self.exception} (the expected-exception check saw none)"
         return "nothing observed"
 
 

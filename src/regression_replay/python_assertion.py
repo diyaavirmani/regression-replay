@@ -335,7 +335,8 @@ class PythonTest:
                                      raises=raised, text=_segment(self.source, stmt)))
             return
         if isinstance(stmt, (ast.If, ast.For, ast.While, ast.Try, ast.With, ast.AsyncWith, ast.AsyncFor)):
-            label = f"a {type(stmt).__name__.lower().replace('async', '')} block at line {stmt.lineno}"
+            kind = type(stmt).__name__.lower().replace("async", "")
+            label = f"{'an' if kind[0] in 'aeiou' else 'a'} {kind} block at line {stmt.lineno}"
             for child in ast.iter_child_nodes(stmt):
                 if isinstance(child, ast.stmt):
                     self._collect(child, env, top=False, stop=stop, container=label)
