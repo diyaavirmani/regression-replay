@@ -168,7 +168,7 @@ def save(dest: Path, fx: FixtureRepo, plan: ReplayPlan, attempt: AttemptPlan, ru
     (run_dir / "approvals.json").write_bytes(json.dumps([{"scope_digest": scope_digest(scope), "plan_run_id": plan.run_id,
                                                           "approved_by": APPROVER, "approved_at": _now(),
                                                           "channel": "test-harness"}]).encode("utf-8"))
-    (run_dir / "events.jsonl").write_bytes((json.dumps({"state": "AWAITING_APPROVAL", "scope": scope}) + "\n").encode("utf-8"))
+    (run_dir / "events.jsonl").write_bytes((json.dumps({"timestamp": _now(), "state": "AWAITING_APPROVAL", "scope": scope}) + "\n").encode("utf-8"))
     for (side, repeat), xml in xmls.items():
         target = run_dir / "attempt-1" / f"{side}-{repeat}" / "junit.xml"
         target.parent.mkdir(parents=True, exist_ok=True)

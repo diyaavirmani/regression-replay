@@ -319,3 +319,25 @@ def test_a_parametrized_multiline_check_with_a_local_and_a_fixture_verifies(tmp_
     fx, _, live, offline = scenario(tmp_path, MINT_BASE, MINT_FRESH, source, "test_leaves[mint]", mint_claim())
     assert live.verdict == offline.verdict == "VERIFIED", live.reasons
     assert "local variable name" in live.proof[0]["reason"]
+
+
+# ------------------------------------------------------------------------------------------ the saved report
+def test_the_report_rechecks_a_v3_record_only_with_the_kept_source_and_shows_its_proof_chain(tmp_path):
+    import shutil
+
+    from regression_replay import report
+
+    source = source_of('def test_mint_exact():\n    assert drink("mint tea") == "fresh"\n')
+    claim = mint_claim()
+    fx = pyrepo.build(tmp_path, MINT_BASE, MINT_FRESH, source)
+    runs, xmls = pyrepo.replay(fx, tmp_path, claim, "test_mint_exact", 2)
+    plan, attempt = pyrepo.plan_for(fx, claim, "test_mint_exact", run_id="fixture-report", repeats=2)
+    live = decide(claim, runs, ApprovedScope.from_plan(plan, attempt, test_source=fx.test_source))
+    run_dir, sources = pyrepo.save(tmp_path / "saved", fx, plan, attempt, runs, xmls, live.to_dict())
+    assert live.verdict == "VERIFIED"
+    assert not report.summarise(run_dir)["attempts"][0]["consistent"]  # no kept source: v3 cannot re-decide it
+    shutil.copytree(sources, run_dir / "sources")  # what the runner now keeps next to each run
+    s = report.summarise(run_dir)
+    assert s["attempts"][0]["consistent"] and s["final_verdict"] == "VERIFIED"
+    md, html = report.render_markdown(s), report.render_html(s)
+    assert "**Proof chain (rules 3)**" in md and "- input: established." in md and "Proof chain (rules 3)</h3>" in html
