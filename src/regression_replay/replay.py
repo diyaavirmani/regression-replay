@@ -195,10 +195,11 @@ def run_attempt(repo: Repo, profile: Profile, plan: ReplayPlan, attempt: Attempt
         # stop repeating early when the first pair is already invalid: more runs cannot rescue it
         if repeat == 1 and any(r.status == "invalid" for r in runs):
             break
-    source = repo.show(plan.candidate, attempt.test_file)
-    if source is not None:  # rules v3 read the approved test; keep it content-addressed so reports can re-decide
+    raw = repo.show_bytes(plan.candidate, attempt.test_file)
+    if raw is not None:  # rules v3 read the approved test; keep the blob as committed so reports can re-decide
         (run_dir / "sources").mkdir(parents=True, exist_ok=True)
-        (run_dir / "sources" / f"{digest(source)}{Path(attempt.test_file).suffix}").write_bytes(source.encode("utf-8"))
+        (run_dir / "sources" / f"{digest(raw)}{Path(attempt.test_file).suffix}").write_bytes(raw)
+    source = raw.decode("utf-8", errors="replace") if raw is not None else None  # used only if it hashes to the plan
     decision = decide(plan.claim, runs, ApprovedScope.from_plan(plan, attempt, test_source=source))
     policy.audit.record("compare_evidence", "permitted", "not required", "deterministic verdict",
                         result=decision.verdict, artifact=str(attempt_dir.relative_to(run_dir)))
