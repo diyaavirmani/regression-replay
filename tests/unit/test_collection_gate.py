@@ -144,3 +144,21 @@ def test_rr_discover_previews_collection_and_runs_it_only_with_the_digest(monkey
               for line in f.read_text(encoding="utf-8").splitlines()]
     assert any(e["tool"] == "collect_tests" and e["decision"] == "permitted" for e in audits)
     assert any(e["tool"] == "collect_tests" and e["decision"] == "denied" for e in audits)
+
+
+def test_rr_plan_says_which_files_were_withheld_and_how_to_approve_them(tmp_path, monkeypatch, capsys):
+    """A plan that ends with no candidate because collection was withheld must say so on the terminal, not only in
+    events.jsonl: otherwise the operator sees a bare UNVERIFIED with no reason and no next step."""
+    from regression_replay.agent import Run
+    run = Run(tmp_path / "run")
+    note = ("dynamic collection not approved: 1 file(s) need pytest --collect-only (tests/test_time.py). Preview: ...; "
+            "scope digest " + "a" * 64 + ". Approve with --allow-collection " + "a" * 12 + " --by <name>")
+    run.transition("TESTS_DISCOVERED", "0 candidate tests", candidate_count=0, notes=["changed test files: 1", note])
+    run.transition("UNVERIFIED", "no candidate test exists for the changed code")
+    monkeypatch.setattr(cli, "_agent", lambda args: SimpleNamespace(plan=lambda *a, **k: run))
+    claim = ROOT / "examples" / "cases" / "humanize-479.claim.toml"
+    assert cli.main(["plan", "--repo", str(tmp_path), "--profile", "unused", "--claim", str(claim),
+                     "--baseline", "a", "--candidate", "b"]) == 0
+    out = capsys.readouterr().out
+    assert "dynamic collection not approved" in out and "--allow-collection" in out
+    assert "no candidate test exists for the changed code" in out
