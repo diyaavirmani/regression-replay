@@ -8,9 +8,9 @@
   },
   "budget": 8,
   "budget_sources": {
-   "15": "dense recall shortlist size SHORTLIST (src/regression_replay/investigate/discovery.py#L30)",
-   "3": "BM25 fallback relates the top 3 (src/regression_replay/investigate/discovery.py#L187)",
-   "8": "--max-issues default and the V2 evaluation's max_issues (src/regression_replay/investigate/cli.py#L274, benchmarks/v2/evaluate.py#L47)"
+   "15": "dense recall shortlist size SHORTLIST (src/regression_replay/investigate/discovery.py#L38)",
+   "3": "BM25 fallback relates the top 3 (src/regression_replay/investigate/discovery.py#L219)",
+   "8": "--max-issues default and the V2 evaluation's max_issues (src/regression_replay/investigate/cli.py#L302, benchmarks/v2/evaluate.py#L47)"
   },
   "budgets": [
    3,
@@ -1416,7 +1416,7 @@
  "repository": "pallets/click",
  "retrieval": {
   "explicit_links": {
-   "code": "src/regression_replay/investigate/discovery.py#L184",
+   "code": "src/regression_replay/investigate/discovery.py#L216",
    "note": "every explicitly referenced issue is related in both arms, whatever its score",
    "rule": "rel = list(pr.explicit.get(n, []))"
   },
@@ -1442,13 +1442,13 @@
     "source": "evidence/v2/click-3030/after_merge/investigation.json",
     "step": "Candidate pool (GitHub, read-only snapshot)",
     "window_code": [
-     "src/regression_replay/investigate/discovery.py#L100",
-     "src/regression_replay/investigate/discovery.py#L101"
+     "src/regression_replay/investigate/discovery.py#L120",
+     "src/regression_replay/investigate/discovery.py#L121"
     ]
    },
    {
     "also": "benchmarks/v2/sie_comparison.json",
-    "code": "src/regression_replay/investigate/discovery.py#L187",
+    "code": "src/regression_replay/investigate/discovery.py#L219",
     "endpoint": null,
     "id": "bm25",
     "included": false,
@@ -1457,13 +1457,13 @@
     "rank": 21,
     "raw_score": 25.6141,
     "recorded": null,
-    "rule": "an unlinked candidate is related only at BM25 rank 3 or better: `elif d.strategy != \"sie\" and c.get(\"bm25_rank\", 99) <= 3 and not rel:`. #3085 is rank 21 of 61, so the without-SIE arm never related or selected it",
+    "rule": "an unlinked candidate is related only at BM25 rank 3 or better: `elif d.strategy != \"sie\" and c.get(\"bm25_rank\", 99) <= 3 and c.get(\"bm25\", 0) > 0 and not rel:`. #3085 is rank 21 of 61, so the without-SIE arm never related or selected it",
     "score_kind": "BM25 score",
     "source": "evidence/v2/click-3030/after_merge/investigation.json",
     "step": "BM25 (the without-SIE arm)"
    },
    {
-    "code": "src/regression_replay/investigate/discovery.py#L154",
+    "code": "src/regression_replay/investigate/discovery.py#L177",
     "endpoint": "/v1/encode/Qwen/Qwen3-Embedding-4B",
     "id": "dense_recall",
     "included": true,
@@ -1499,7 +1499,7 @@
     "step": "SIE dense recall"
    },
    {
-    "code": "src/regression_replay/investigate/discovery.py#L185",
+    "code": "src/regression_replay/investigate/discovery.py#L217",
     "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
     "id": "rerank",
     "included": true,
@@ -1676,11 +1676,11 @@
   },
   "experimental_stages": {
    "calls_in_recorded_click_run": 33,
-   "default_code": "src/regression_replay/investigate/sie.py#L102",
+   "default_code": "src/regression_replay/investigate/sie.py#L103",
    "default_on": false,
    "estimated_credits_saved": 165.4,
    "flag": "--sie-experimental",
-   "flag_code": "src/regression_replay/investigate/cli.py#L280",
+   "flag_code": "src/regression_replay/investigate/cli.py#L308",
    "gate": "experimental = (sie.enabled() or sie.mode == \"plan\") and sie.experimental",
    "gate_code": "src/regression_replay/investigate/workflow.py#L243",
    "note": "estimated_credits_saved is an estimate from catalog prices, not an SIE-reported charge",

@@ -121,7 +121,8 @@ def read_rules(inp: Inputs) -> dict:
     r["explicit"] = rule(inp, DISCOVERY, r"^\s+rel = list\(pr\.explicit\.get\(n, \[\]\)\)$")
     r["with_sie"] = rule(inp, DISCOVERY, r'^\s+if d\.strategy == "sie" and c\.get\("rerank"\) is not None and '
                                          r'c\["rerank"\] >= RERANK_THRESHOLD and not rel:$')
-    ref, m = inp.line(DISCOVERY, r'^\s+elif d\.strategy != "sie" and c\.get\("bm25_rank", 99\) <= (\d+) and not rel:$')
+    ref, m = inp.line(DISCOVERY, r'^\s+elif d\.strategy != "sie" and c\.get\("bm25_rank", 99\) <= (\d+) and '
+                                 r'c\.get\("bm25", 0\) > 0 and not rel:$')
     r["without_sie"] = {"value": int(m.group(1)), "code": ref, "line": m.string.strip()}
     ref, m = inp.line(SIE, r"^RERANK_THRESHOLD = (\d+\.\d+)\b")
     r["threshold"] = {"value": float(m.group(1)), "code": ref, "line": m.string.split("#")[0].strip()}

@@ -1,0 +1,1256 @@
+{
+ "schema": "rr.retrieval-ablation/1",
+ "note": "development data only; local arms computed, SIE arms read from recordings made for exactly the same request; nothing unmeasured is filled in. Raw scores are not probabilities.",
+ "fusion_rule": "reciprocal rank fusion: sum of 1/(60 + rank) over the arms that rank a candidate; lexical arm ranks only positive BM25 scores; ties: more arms, then best single rank, then id",
+ "lexical_model": "bm25(k1=1.5,b=0.75)+identifiers",
+ "v1": {
+  "queries": [
+   {
+    "query_id": "kestra-231/null-wrapper",
+    "role": "main",
+    "query_digest": "cd775b1bc22469cb",
+    "pool": {
+     "size": 123,
+     "fingerprint": "6e3a99b64adbf55b"
+    },
+    "accepted": [
+     "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull"
+    ],
+    "arms": {
+     "changed_first": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "local computation"
+     },
+     "bm25": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": false,
+      "label_rank": 2,
+      "ranked": 123,
+      "source": "local computation",
+      "top1_score": 48.33690716
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": false,
+      "label_rank": 2,
+      "ranked": 122,
+      "source": "local computation"
+     },
+     "dense": {
+      "status": "not measured",
+      "top1": null,
+      "top1_hit": null,
+      "label_rank": null,
+      "why": "no recorded embeddings for this pool and query",
+      "pending": {
+       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+       "requests": 2,
+       "input_chars": 54811,
+       "estimated_credits": 82.2
+      }
+     },
+     "rerank": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": false,
+      "label_rank": 3,
+      "ranked": 123,
+      "source": "evidence/kestra-231-blind-sie-20261204T111441Z-096b44/rankings.json",
+      "top1_score": 0.99636829,
+      "full_scores": true
+     },
+     "hybrid": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": false,
+      "label_rank": 2,
+      "ranked": 123,
+      "source": "local fusion of bm25_ids and evidence/kestra-231-blind-sie-20261204T111441Z-096b44/rankings.json",
+      "model": "rrf(k=60; bm25(k1=1.5,b=0.75)+identifiers; Qwen/Qwen3-Reranker-4B)"
+     }
+    }
+   },
+   {
+    "query_id": "kestra-231/null-sibling",
+    "role": "main",
+    "query_digest": "2830b1beb87abf74",
+    "pool": {
+     "size": 123,
+     "fingerprint": "6e3a99b64adbf55b"
+    },
+    "accepted": [
+     "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper"
+    ],
+    "arms": {
+     "changed_first": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+      "top1_hit": false,
+      "label_rank": 2,
+      "ranked": 123,
+      "source": "local computation"
+     },
+     "bm25": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "local computation",
+      "top1_score": 61.6919914
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "local computation"
+     },
+     "dense": {
+      "status": "not measured",
+      "top1": null,
+      "top1_hit": null,
+      "label_rank": null,
+      "why": "no recorded embeddings for this pool and query",
+      "pending": {
+       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+       "requests": 1,
+       "input_chars": 451,
+       "estimated_credits": 0.7
+      }
+     },
+     "rerank": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "benchmarks/results/ranking.json (top 1 and label rank only; the full scores were not kept)",
+      "full_scores": false
+     },
+     "hybrid": {
+      "status": "not measured",
+      "top1": null,
+      "top1_hit": null,
+      "label_rank": null,
+      "why": "the hybrid needs every reranker score; only the top 1 and the label rank of this query's SIE ranking were kept",
+      "pending": {
+       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+       "requests": 1,
+       "input_chars": 54682,
+       "estimated_credits": 116.8
+      }
+     }
+    }
+   },
+   {
+    "query_id": "kestra-208/json-size",
+    "role": "main",
+    "query_digest": "ac68ea49d62bb173",
+    "pool": {
+     "size": 94,
+     "fingerprint": "be4fbdcbcfb19948"
+    },
+    "accepted": [
+     "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB"
+    ],
+    "arms": {
+     "changed_first": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "local computation"
+     },
+     "bm25": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "local computation",
+      "top1_score": 45.84393002
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "local computation"
+     },
+     "dense": {
+      "status": "not measured",
+      "top1": null,
+      "top1_hit": null,
+      "label_rank": null,
+      "why": "no recorded embeddings for this pool and query",
+      "pending": {
+       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+       "requests": 2,
+       "input_chars": 43002,
+       "estimated_credits": 64.5
+      }
+     },
+     "rerank": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "evidence/kestra-208-blind-sie-20261204T111447Z-483061/rankings.json",
+      "top1_score": 0.99992263,
+      "full_scores": true
+     },
+     "hybrid": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "local fusion of bm25_ids and evidence/kestra-208-blind-sie-20261204T111447Z-483061/rankings.json",
+      "model": "rrf(k=60; bm25(k1=1.5,b=0.75)+identifiers; Qwen/Qwen3-Reranker-4B)"
+     }
+    }
+   },
+   {
+    "query_id": "humanize-354/fractional",
+    "role": "development",
+    "query_digest": "1ec0aa84102a9e2d",
+    "pool": {
+     "size": 82,
+     "fingerprint": "afbf27948c135f8b"
+    },
+    "accepted": [
+     "tests/test_number.py::test_fractional[2.9999999-3]"
+    ],
+    "arms": {
+     "changed_first": {
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[0-0]",
+      "top1_hit": false,
+      "label_rank": 3,
+      "ranked": 82,
+      "source": "local computation"
+     },
+     "bm25": {
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[2.9999999-3]",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 82,
+      "source": "local computation",
+      "top1_score": 15.15906783
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[2.9999999-3]",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 82,
+      "source": "local computation"
+     },
+     "dense": {
+      "status": "not measured",
+      "top1": null,
+      "top1_hit": null,
+      "label_rank": null,
+      "why": "no recorded embeddings for this pool and query",
+      "pending": {
+       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+       "requests": 2,
+       "input_chars": 25141,
+       "estimated_credits": 37.7
+      }
+     },
+     "rerank": {
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[2.9999999-3]",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 82,
+      "source": "benchmarks/results/ranking.json (top 1 and label rank only; the full scores were not kept)",
+      "full_scores": false
+     },
+     "hybrid": {
+      "status": "not measured",
+      "top1": null,
+      "top1_hit": null,
+      "label_rank": null,
+      "why": "the hybrid needs every reranker score; only the top 1 and the label rank of this query's SIE ranking were kept",
+      "pending": {
+       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+       "requests": 1,
+       "input_chars": 25141,
+       "estimated_credits": 58.5
+      }
+     }
+    }
+   }
+  ],
+  "excluded": [
+   {
+    "query_id": "humanize-479/far-future",
+    "role": "holdout",
+    "why": "holdout (spent): not development data"
+   }
+  ],
+  "arms": {
+   "changed_first": {
+    "status": "measured",
+    "queries_measured": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 2,
+     "denominator": 4
+    },
+    "label_in_top3": {
+     "numerator": 4,
+     "denominator": 4
+    }
+   },
+   "bm25": {
+    "status": "measured",
+    "queries_measured": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 3,
+     "denominator": 4
+    },
+    "label_in_top3": {
+     "numerator": 4,
+     "denominator": 4
+    }
+   },
+   "bm25_ids": {
+    "status": "measured",
+    "queries_measured": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 3,
+     "denominator": 4
+    },
+    "label_in_top3": {
+     "numerator": 4,
+     "denominator": 4
+    }
+   },
+   "dense": {
+    "status": "not measured",
+    "queries_measured": {
+     "numerator": 0,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 0,
+     "denominator": 0
+    },
+    "label_in_top3": {
+     "numerator": 0,
+     "denominator": 0
+    },
+    "pending": {
+     "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+     "requests": 7,
+     "input_chars": 123405,
+     "estimated_credits": 185.1,
+     "queries": [
+      "kestra-231/null-wrapper",
+      "kestra-231/null-sibling",
+      "kestra-208/json-size",
+      "humanize-354/fractional"
+     ],
+     "note": "one Qwen3-Embedding-4B encode request per query and one per pool; a pool's request is counted once, with the first query that uses it"
+    }
+   },
+   "rerank": {
+    "status": "measured",
+    "queries_measured": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 3,
+     "denominator": 4
+    },
+    "label_in_top3": {
+     "numerator": 4,
+     "denominator": 4
+    }
+   },
+   "hybrid": {
+    "status": "partly measured",
+    "queries_measured": {
+     "numerator": 2,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 1,
+     "denominator": 2
+    },
+    "label_in_top3": {
+     "numerator": 2,
+     "denominator": 2
+    },
+    "pending": {
+     "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+     "requests": 2,
+     "input_chars": 79823,
+     "estimated_credits": 175.3,
+     "queries": [
+      "kestra-231/null-sibling",
+      "humanize-354/fractional"
+     ]
+    }
+   }
+  }
+ },
+ "v2": {
+  "cases": {
+   "click-3030": {
+    "pr": "https://github.com/pallets/click/pull/3030",
+    "candidates": 61,
+    "targets": [
+     3024,
+     3025,
+     3050,
+     3054
+    ],
+    "unlinked_targets": [
+     3025
+    ],
+    "dense_shortlist": 18,
+    "hybrid_shortlist": 20,
+    "shortlist_only_dense": [
+     3071
+    ],
+    "shortlist_only_hybrid": [
+     3000,
+     3045,
+     3065
+    ],
+    "arms": {
+     "bm25": {
+      "status": "measured",
+      "source": "local computation (matches the recorded ranks)",
+      "ranked": 61,
+      "target_ranks": {
+       "3024": 51,
+       "3025": 52,
+       "3050": 13,
+       "3054": 14
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      }
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "source": "local computation",
+      "ranked": 60,
+      "target_ranks": {
+       "3024": 42,
+       "3025": 55,
+       "3050": 18,
+       "3054": 19
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      }
+     },
+     "dense": {
+      "status": "measured",
+      "source": "recording:ce22e7f4a91d33b84b3606dc.json + recording:4353bb5fc0d98cfeba61f081.json",
+      "ranked": 61,
+      "target_ranks": {
+       "3024": 38,
+       "3025": 40,
+       "3050": 9,
+       "3054": 5
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      }
+     },
+     "dense_rerank": {
+      "status": "measured",
+      "source": "recording:3dfd1e620b3c8a9b5a86c65d.json",
+      "ranked": 18,
+      "target_ranks": {
+       "3024": 14,
+       "3025": null,
+       "3050": 10,
+       "3054": 7
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 3,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 0,
+       "denominator": 1
+      }
+     },
+     "hybrid": {
+      "status": "measured",
+      "source": "local fusion of bm25_ids and the recorded dense ranking",
+      "ranked": 61,
+      "target_ranks": {
+       "3024": 44,
+       "3025": 49,
+       "3050": 11,
+       "3054": 6
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      }
+     },
+     "hybrid_rerank": {
+      "status": "not measured",
+      "source": "no recording for this request",
+      "pending": {
+       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+       "requests": 1,
+       "input_items": 20,
+       "input_chars": 26112,
+       "estimated_credits": 63.24,
+       "model": "Qwen/Qwen3-Reranker-4B",
+       "request_digest": "d7a2e30031d8ecfac763b19a",
+       "product_command": "rr investigate https://github.com/pallets/click/pull/3030 --repo ../workspaces/<click clone> --out <new dir> --snapshots evidence/v2/click-3030/github --offline --retrieval hybrid --sie live --sie-budget <approved budget.json>"
+      }
+     }
+    }
+   },
+   "humanize-479": {
+    "pr": "https://github.com/python-humanize/humanize/pull/479",
+    "candidates": 23,
+    "targets": [
+     524,
+     534
+    ],
+    "unlinked_targets": [
+     524,
+     534
+    ],
+    "dense_shortlist": 15,
+    "hybrid_shortlist": 15,
+    "shortlist_only_dense": [
+     400
+    ],
+    "shortlist_only_hybrid": [
+     512
+    ],
+    "arms": {
+     "bm25": {
+      "status": "measured",
+      "source": "local computation (matches the recorded ranks)",
+      "ranked": 23,
+      "target_ranks": {
+       "524": 1,
+       "534": 3
+      },
+      "hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      }
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "source": "local computation",
+      "ranked": 18,
+      "target_ranks": {
+       "524": 1,
+       "534": 4
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      }
+     },
+     "dense": {
+      "status": "measured",
+      "source": "recording:06b7dcae3915b5960a0d552a.json + recording:3eb78b2442a9827dd3370854.json",
+      "ranked": 23,
+      "target_ranks": {
+       "524": 1,
+       "534": 3
+      },
+      "hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      }
+     },
+     "dense_rerank": {
+      "status": "measured",
+      "source": "recording:68256e80ebba030bf1d61f79.json",
+      "ranked": 15,
+      "target_ranks": {
+       "524": 1,
+       "534": 4
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 1,
+       "denominator": 2
+      }
+     },
+     "hybrid": {
+      "status": "measured",
+      "source": "local fusion of bm25_ids and the recorded dense ranking",
+      "ranked": 23,
+      "target_ranks": {
+       "524": 1,
+       "534": 3
+      },
+      "hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      }
+     },
+     "hybrid_rerank": {
+      "status": "not measured",
+      "source": "no recording for this request",
+      "pending": {
+       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+       "requests": 1,
+       "input_items": 15,
+       "input_chars": 16344,
+       "estimated_credits": 21.501,
+       "model": "Qwen/Qwen3-Reranker-4B",
+       "request_digest": "45fc508712f7f4421f7aca3e",
+       "product_command": "rr investigate https://github.com/python-humanize/humanize/pull/479 --repo ../workspaces/<humanize clone> --out <new dir> --snapshots evidence/v2/humanize-479/github --offline --retrieval hybrid --sie live --sie-budget <approved budget.json>"
+      }
+     }
+    }
+   },
+   "kestra-231": {
+    "pr": "https://github.com/kestra-io/plugin-mongodb/pull/231",
+    "candidates": 43,
+    "targets": [
+     216
+    ],
+    "unlinked_targets": [],
+    "dense_shortlist": 15,
+    "hybrid_shortlist": 15,
+    "shortlist_only_dense": [
+     160
+    ],
+    "shortlist_only_hybrid": [
+     207
+    ],
+    "arms": {
+     "bm25": {
+      "status": "measured",
+      "source": "local computation (matches the recorded ranks)",
+      "ranked": 43,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      }
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "source": "local computation",
+      "ranked": 43,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      }
+     },
+     "dense": {
+      "status": "measured",
+      "source": "recording:8ddb664ab5fbfd2f096df9a5.json + recording:392eb2d3c7feb9ca17a5fb01.json",
+      "ranked": 43,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      }
+     },
+     "dense_rerank": {
+      "status": "measured",
+      "source": "recording:708cba579237a0f4457dbac3.json",
+      "ranked": 15,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 0,
+       "denominator": 0
+      }
+     },
+     "hybrid": {
+      "status": "measured",
+      "source": "local fusion of bm25_ids and the recorded dense ranking",
+      "ranked": 43,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      }
+     },
+     "hybrid_rerank": {
+      "status": "not measured",
+      "source": "no recording for this request",
+      "pending": {
+       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+       "requests": 1,
+       "input_items": 15,
+       "input_chars": 24973,
+       "estimated_credits": 52.411,
+       "model": "Qwen/Qwen3-Reranker-4B",
+       "request_digest": "273143e74aeb05e497710e85",
+       "product_command": "rr investigate https://github.com/kestra-io/plugin-mongodb/pull/231 --repo ../workspaces/<plugin-mongodb clone> --out <new dir> --snapshots evidence/v2/kestra-231/github --offline --retrieval hybrid --sie live --sie-budget <approved budget.json>"
+      }
+     }
+    }
+   }
+  },
+  "arms": {
+   "bm25": {
+    "status": "measured",
+    "cases_measured": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_8": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_15": {
+     "numerator": 5,
+     "denominator": 7
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 2,
+     "denominator": 3
+    }
+   },
+   "bm25_ids": {
+    "status": "measured",
+    "cases_measured": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 2,
+     "denominator": 7
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 1,
+     "denominator": 3
+    },
+    "hits_at_8": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_15": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 2,
+     "denominator": 3
+    }
+   },
+   "dense": {
+    "status": "measured",
+    "cases_measured": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_8": {
+     "numerator": 4,
+     "denominator": 7
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_15": {
+     "numerator": 5,
+     "denominator": 7
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 2,
+     "denominator": 3
+    }
+   },
+   "dense_rerank": {
+    "status": "measured",
+    "cases_measured": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 2,
+     "denominator": 7
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 1,
+     "denominator": 3
+    },
+    "hits_at_8": {
+     "numerator": 4,
+     "denominator": 7
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_15": {
+     "numerator": 6,
+     "denominator": 7
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 2,
+     "denominator": 3
+    }
+   },
+   "hybrid": {
+    "status": "measured",
+    "cases_measured": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_8": {
+     "numerator": 4,
+     "denominator": 7
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_15": {
+     "numerator": 5,
+     "denominator": 7
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 2,
+     "denominator": 3
+    }
+   },
+   "hybrid_rerank": {
+    "status": "not measured",
+    "cases_measured": {
+     "numerator": 0,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 0,
+     "denominator": 0
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 0,
+     "denominator": 0
+    },
+    "hits_at_8": {
+     "numerator": 0,
+     "denominator": 0
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 0,
+     "denominator": 0
+    },
+    "hits_at_15": {
+     "numerator": 0,
+     "denominator": 0
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 0,
+     "denominator": 0
+    },
+    "pending": {
+     "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
+     "requests": 3,
+     "input_chars": 67429,
+     "estimated_credits": 137.2,
+     "cases": [
+      "click-3030",
+      "humanize-479",
+      "kestra-231"
+     ]
+    }
+   }
+  },
+  "recordings": [
+   "06b7dcae3915b5960a0d552a.json",
+   "392eb2d3c7feb9ca17a5fb01.json",
+   "3dfd1e620b3c8a9b5a86c65d.json",
+   "3eb78b2442a9827dd3370854.json",
+   "4353bb5fc0d98cfeba61f081.json",
+   "68256e80ebba030bf1d61f79.json",
+   "708cba579237a0f4457dbac3.json",
+   "8ddb664ab5fbfd2f096df9a5.json",
+   "ce22e7f4a91d33b84b3606dc.json"
+  ]
+ },
+ "sie_requests_sent": 0
+}

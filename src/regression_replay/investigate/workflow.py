@@ -152,7 +152,7 @@ def _sie_fields(sie: SieService, issue_docs: dict[int, list], scenarios: list[Sc
 def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "after_merge", cutoff: str | None = None,
                 release_tags: list[str] = (), max_issues: int = 6, max_related: int = 30, sie: SieService | None = None,
                 offline: bool = False, snapshots: Path | None = None, profile=None, repeats: int = 2, max_repeats: int = 2,
-                time_budget_s: int = 900, v1_runs: list[Path] = (), log=print) -> dict:
+                time_budget_s: int = 900, v1_runs: list[Path] = (), log=print, retrieval: str = "dense") -> dict:
     owner, name, number = parse_pr_url(pr_url)
     leftovers = [n for n in RESULT_FILES if (out / n).exists()]
     if leftovers:
@@ -176,7 +176,7 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
     pr = ingest_pr(gh, owner, name, number, cutoff if perspective == "at_merge" else None, retrieved)
     log(f"PR #{number}: {pr.title} (merged {pr.merged_at}); {len(pr.explicit)} explicit references")
     d = disc.gather(gh, pr, cutoff if perspective == "at_merge" else None, 45, 30, retrieved)
-    disc.rank(d, pr, sie)
+    disc.rank(d, pr, sie, retrieval=retrieval)
     disc.relate(d, pr, max_related)
     log(f"discovery: {len(d.candidates)} candidates, {len(d.related)} related ({d.strategy})")
     repo = Repo(repo_path)
@@ -274,7 +274,7 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
                "files": [f["filename"] for f in pr.files], "symbols": pr.symbols, "explicit": pr.explicit},
         "discovery": {"strategy": d.strategy, "queries": d.queries, "candidates": d.candidates,
                       "excluded_after_cutoff": d.excluded_after_cutoff, "skipped_pull_requests": d.skipped_pull_requests,
-                      "notes": d.notes},
+                      "notes": d.notes, **({"retrieval": retrieval} if retrieval != "dense" else {})},
         "related": [r.model_dump() for r in related], "selected": selected,
         "scenarios": [s.model_dump() for s in sel_scen + pr_scen],
         "other_scenarios": [s.model_dump() for s in scenarios if s not in sel_scen],

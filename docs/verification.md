@@ -118,6 +118,16 @@ must match the approved attempt. Repeats of one side must agree on status and on
 | invalid, inconsistent or non-identical evidence | | UNVERIFIED |
 | policy refused before launch | | BLOCKED |
 
+## After a verdict that names a missing condition
+
+`rr next-attempt RUN` can propose one more attempt when the last one was `NOT_DEMONSTRATED`, or `UNVERIFIED` because
+the baseline failed for another condition (the failing assertion did not show the claimed fragments). It ranks the
+untried tests for the claim plus what was missing, proposes the highest-ranked one that covers it, and stops instead on
+`VERIFIED`, on `STILL_FAILING` or `POSSIBLE_REGRESSION`, on invalid or timed-out runs, on a ranking failure, or when a
+limit on attempts, credits or time is reached ([sie-reranker.md](sie-reranker.md#when-the-first-test-is-the-wrong-one-bounded-recovery)).
+The new attempt has a new scope digest and needs a new approval, and its verdict comes from this table like any other:
+the ranking, SIE or BM25, never decides a verdict.
+
 ## What a VERIFIED result proves
 
 It proves that the claimed behaviour, *as exercised by the selected test*, was broken at the baseline and works at the

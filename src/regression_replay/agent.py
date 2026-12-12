@@ -3,7 +3,12 @@
 The orchestrator decides which permitted tool to call next from what it has observed.
 Rankers choose *which* existing test to try; only the deterministic verifier decides the
 verdict. After a pass/pass attempt the agent may try exactly one distinct alternative,
-chosen by reranking with the condition the first test did not cover.
+chosen by reranking with the condition the first test did not cover. Further, bounded recovery
+steps (``rr next-attempt``) are in recovery.py.
+
+Planning ranks with the local strategies and the chosen one. A local primary strategy (``bm25``,
+``changed_first``) makes no SIE request, even when SIE_API_KEY is set; ``compare=True`` adds the
+remote rankings as a labelled comparison that never chooses the test.
 """
 from __future__ import annotations
 
@@ -21,16 +26,15 @@ from .models import CandidatePool, Claim, Ranking
 from .plan import AttemptPlan, ReplayPlan, attempt_plan
 from .policy import Approval, AuditLog, Policy, scope_digest
 from .profile import Profile, load_profile
-from .ranking import DEFAULT_MODEL, RankingError, SieClient, rank
+from .ranking import DEFAULT_MODEL, LOCAL_STRATEGIES, STRATEGIES, RankingError, SieClient, rank
+from .recovery import missing_condition
 from .replay import ReplayBlocked, run_attempt
 from .sandbox import Docker
-from .text import words
 
 STATES = ["RECEIVED", "REPOSITORY_RESOLVED", "CLAIM_EXTRACTED", "TESTS_DISCOVERED", "CANDIDATES_RANKED",
           "PLAN_CREATED", "AWAITING_APPROVAL", "APPROVED", "BASELINE_RUNNING", "CANDIDATE_RUNNING",
           "EVIDENCE_COLLECTED", "VERIFYING", "ALTERNATIVE_REQUIRED", "VERIFIED", "NOT_DEMONSTRATED",
           "STILL_FAILING", "POSSIBLE_REGRESSION", "UNVERIFIED", "BLOCKED"]
-STRATEGIES = ("changed_first", "bm25", "sie")
 
 
 def now() -> str:
@@ -122,27 +126,6 @@ def collection_gate(run: Run, allow: str | None, approved_by: str | None, log=pr
     return gate
 
 
-def missing_condition(claim: Claim, tried_text: str, pool: CandidatePool, limit: int = 8) -> list[str]:
-    """Claim terms the failed candidate does not mention, most specific first (rare in the pool).
-
-    Terms come from the claim's own symptom, input, expected behaviour and observable, not from the
-    issue title, which may summarise several symptoms at once.
-    """
-    tried = set(words(tried_text))
-    pool_docs = [set(words(c.rank_text())) for c in pool.candidates]
-    terms, seen = [], set()
-    specific = "\n".join(x for x in [claim.reported_symptom, claim.triggering_input or "", claim.expected_behavior,
-                                     claim.observable_assertion] if x)
-    for term in words(specific):
-        if term in tried or term in seen or len(term) < 3 and not term.isdigit():
-            continue
-        seen.add(term)
-        df = sum(term in doc for doc in pool_docs)
-        terms.append((df if df else len(pool_docs) + 1, term))
-    terms.sort(key=lambda x: x[0])
-    return [t for _, t in terms[:limit]]
-
-
 class Agent:
     def __init__(self, repo_path: Path, profile_path: Path, runs_dir: Path, *, docker: Docker | None = None,
                  sie_client: SieClient | None = None, model: str = DEFAULT_MODEL, log=print):
@@ -150,16 +133,34 @@ class Agent:
         self.profile = load_profile(profile_path)
         self.runs_dir = runs_dir
         self.docker = docker
-        self.sie = sie_client or SieClient()
+        self._sie = sie_client  # built only when a remote strategy needs it
         self.model = model
         self.log = log
 
+    @property
+    def sie(self) -> SieClient:
+        if self._sie is None:
+            self._sie = SieClient()
+        return self._sie
+
+    @sie.setter
+    def sie(self, client: SieClient) -> None:
+        self._sie = client
+
+    @staticmethod
+    def strategies_for(strategy: str, compare: bool = False) -> tuple[str, ...]:
+        """The local strategies (free, no request leaves the machine) plus the primary one; with ``compare``, every
+        strategy. A local primary therefore makes zero SIE requests unless a comparison was asked for."""
+        wanted = set(LOCAL_STRATEGIES) | {strategy} | (set(STRATEGIES) if compare else set())
+        return tuple(s for s in STRATEGIES if s in wanted)
+
     # ---------------------------------------------------------------- planning
     def plan(self, claim: Claim, baseline: str, candidate: str, *, strategy: str = "sie",
-             start_with: str | None = None, case: str = "run", strategies: tuple[str, ...] = STRATEGIES,
-             allow_collection: str | None = None, approved_by: str | None = None) -> Run:
+             start_with: str | None = None, case: str = "run", strategies: tuple[str, ...] | None = None,
+             compare: bool = False, allow_collection: str | None = None, approved_by: str | None = None) -> Run:
         if strategy not in STRATEGIES:
             raise ValueError(f"unknown strategy {strategy}")
+        strategies = strategies if strategies is not None else self.strategies_for(strategy, compare)
         run = Run(self.runs_dir / new_run_id(case))
         policy = Policy(run.audit)
         run.transition("RECEIVED", "report, profile and revisions received", claim=claim.source_url)
@@ -194,8 +195,10 @@ class Agent:
         errors = {}
         for name in strategies:
             policy.authorize("rank_tests", inputs={"strategy": name, "candidates": len(pool.candidates)})
+            made = next((r for r in rankings if r.strategy == "sie"), None)
             try:
-                rankings.append(rank(name, query, pool, self.sie, self.model))
+                rankings.append(rank(name, query, pool, None if name in LOCAL_STRATEGIES else self.sie, self.model,
+                                     sie_ranking=made))
             except RankingError as exc:
                 errors[name] = str(exc)
                 run.audit.record("rank_tests", "permitted", "not required", f"{name} ranking failed", result=str(exc))
@@ -213,7 +216,9 @@ class Agent:
             reason, selected_by, guided = "supplied by the reviewer", "reviewer", True
         else:
             if primary is None:
-                run.transition("UNVERIFIED", f"the {strategy} ranking is unavailable: {errors.get(strategy)}")
+                hint = ("; nothing was switched to another ranking. For a local ranking that needs no credentials and "
+                        "sends nothing, rerun with --strategy bm25" if strategy not in LOCAL_STRATEGIES else "")
+                run.transition("UNVERIFIED", f"the {strategy} ranking is unavailable: {errors.get(strategy)}{hint}")
                 return run
             chosen = by_id[primary.top()]
             reason = f"rank 1 of {primary.candidate_count} by {primary.strategy} ({primary.model})"
@@ -230,7 +235,7 @@ class Agent:
                                                 "run the selected test in disposable, network-less containers",
                                                 "apply the listed test-only overlay to the baseline snapshot",
                                                 "write local reports"],
-                          notes=[f"{k} ranking unavailable: {v}" for k, v in errors.items()], scope_version=2)
+                          notes=self._ranking_notes(strategy, rankings, errors), scope_version=2)
         run.save_plan(plan)
         (run.dir / "claim.json").write_text(claim.model_dump_json(indent=2), encoding="utf-8", newline="\n")
         run.transition("PLAN_CREATED", f"attempt 1: {chosen.selector}", selector=chosen.selector,
@@ -239,6 +244,20 @@ class Agent:
         run.transition("AWAITING_APPROVAL", "human approval required for the overlay and execution scope",
                        scope=plan.scope(first))
         return run
+
+    @staticmethod
+    def _ranking_notes(primary: str, rankings: list[Ranking], errors: dict[str, str]) -> list[str]:
+        """Failures of the primary ranking are plain notes; remote rankings other than the primary are labelled as a
+        comparison that did not choose the test, whether they succeeded or not."""
+        notes = []
+        for r in rankings:
+            if r.strategy != primary and r.strategy not in LOCAL_STRATEGIES:
+                notes.append(f"comparison only: {r.strategy} ({r.model}) ranked {r.candidate_count} tests; it did not "
+                             "choose the test")
+        for name, why in errors.items():
+            prefix = "" if name == primary or name in LOCAL_STRATEGIES else "comparison only: "
+            notes.append(f"{prefix}{name} ranking unavailable: {why}")
+        return notes
 
     # ---------------------------------------------------------------- execution
     def environment_changes(self, plan: ReplayPlan) -> list[str]:
@@ -323,7 +342,8 @@ class Agent:
             ", ".join(missing)
         policy.authorize("select_alternative", inputs={"excluded": sorted(tried), "missing": missing})
         strategy = plan.primary_strategy
-        ranking = rank(strategy, query, pool, self.sie, self.model, exclude=tried)  # RankingError: caller decides
+        client = None if strategy in LOCAL_STRATEGIES else self.sie
+        ranking = rank(strategy, query, pool, client, self.model, exclude=tried)  # RankingError: caller decides
         plan.rankings.append(ranking)
         (run.dir / "rankings.json").write_text(json.dumps([r.model_dump() for r in plan.rankings], indent=2), encoding="utf-8", newline="\n")
         chosen = by_id[ranking.top()]

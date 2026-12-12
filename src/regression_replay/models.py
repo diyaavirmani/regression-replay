@@ -331,7 +331,7 @@ class RankedEntry(Strict):
 
 
 class Ranking(Strict):
-    strategy: Literal["changed_first", "bm25", "sie"]
+    strategy: Literal["changed_first", "bm25", "sie", "hybrid"]
     model: str
     query_fingerprint: str
     pool_fingerprint: str
