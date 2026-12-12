@@ -1,0 +1,48 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "3f0d8c6bf35c6280db307557512534153f18f48f64408dae346875e1d05e5ce1",
+    "pool_fingerprint": "1854e46dea682a23a937ab9e428bb8ca7747d80de47453dce32f31c31cac6f4b",
+    "candidate_count": 2,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_bigger_end",
+        "score": 2.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_smaller_end",
+        "score": 1.0,
+        "rank": 1
+      }
+    ],
+    "latency_ms": 0.122,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "3f0d8c6bf35c6280db307557512534153f18f48f64408dae346875e1d05e5ce1",
+    "pool_fingerprint": "1854e46dea682a23a937ab9e428bb8ca7747d80de47453dce32f31c31cac6f4b",
+    "candidate_count": 2,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_bigger_end",
+        "score": 0.44278092,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_smaller_end",
+        "score": 0.44278092,
+        "rank": 1
+      }
+    ],
+    "latency_ms": 1.44,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

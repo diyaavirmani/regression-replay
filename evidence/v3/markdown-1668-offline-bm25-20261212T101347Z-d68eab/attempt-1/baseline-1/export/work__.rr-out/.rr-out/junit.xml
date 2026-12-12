@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.225" timestamp="2026-12-12T12:12:49.170032+00:00" hostname="fda7f8613b1a"><testcase classname="tests.test_syntax.inline.test_code.TestCode" name="test_bigger_end" time="0.008"><failure message="AssertionError: '&lt;p&gt;a &lt;code&gt;&lt;/code&gt; c&lt;/p&gt;' != '&lt;p&gt;a ``` b ````` c&lt;/p&gt;'&#10;- &lt;p&gt;a &lt;code&gt;&lt;/code&gt; c&lt;/p&gt;&#10;+ &lt;p&gt;a ``` b ````` c&lt;/p&gt;">self = &lt;tests.test_syntax.inline.test_code.TestCode testMethod=test_bigger_end&gt;
+
+    def test_bigger_end(self):
+    
+        # https://github.com/Python-Markdown/markdown/issues/1668
+&gt;       self.assertMarkdownRenders(
+            'a ``` b ````` c',
+            '&lt;p&gt;a ``` b ````` c&lt;/p&gt;'
+        )
+
+tests/test_syntax/inline/test_code.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:77: in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+E   AssertionError: '&lt;p&gt;a &lt;code&gt;&lt;/code&gt; c&lt;/p&gt;' != '&lt;p&gt;a ``` b ````` c&lt;/p&gt;'
+E   - &lt;p&gt;a &lt;code&gt;&lt;/code&gt; c&lt;/p&gt;
+E   + &lt;p&gt;a ``` b ````` c&lt;/p&gt;</failure></testcase></testsuite></testsuites>

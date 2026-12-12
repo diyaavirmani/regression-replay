@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.188" timestamp="2026-12-12T12:15:37.059139+00:00" hostname="0ea2be40fb37"><testcase classname="tests.test_issue_633" name="test_issue_633_recursive_whitespace_bug" time="0.003"><failure message="AssertionError: assert not [(ParseResults(['1', ':', '2'], {}), 0, 3)]&#10; +  where [(ParseResults(['1', ':', '2'], {}), 0, 3)] = list(&lt;generator object ParserElement.scan_string at 0x7f180d65c770&gt;)&#10; +    where &lt;generator object ParserElement.scan_string at 0x7f180d65c770&gt; = scan_string('1:2')&#10; +      where scan_string = {(0-9) ':' (prev) (0-9)}.scan_string">def test_issue_633_recursive_whitespace_bug():
+        first = pp.Char(pp.nums)
+        second = pp.match_previous_expr(first)
+        expr = first + ":" + second
+        expr.leave_whitespace(recursive=True)
+        assert list(expr.scan_string("1:1"))
+&gt;       assert not list(expr.scan_string("1:2"))
+E       AssertionError: assert not [(ParseResults(['1', ':', '2'], {}), 0, 3)]
+E        +  where [(ParseResults(['1', ':', '2'], {}), 0, 3)] = list(&lt;generator object ParserElement.scan_string at 0x7f180d65c770&gt;)
+E        +    where &lt;generator object ParserElement.scan_string at 0x7f180d65c770&gt; = scan_string('1:2')
+E        +      where scan_string = {(0-9) ':' (prev) (0-9)}.scan_string
+
+tests/test_issue_633.py:9: AssertionError</failure></testcase></testsuite></testsuites>

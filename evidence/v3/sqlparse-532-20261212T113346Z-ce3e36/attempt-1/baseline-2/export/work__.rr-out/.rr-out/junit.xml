@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.249" timestamp="2026-12-12T12:11:36.632078+00:00" hostname="c3d8fbcae584"><testcase classname="tests.test_tokenize" name="test_parse_order[ASC NULLS FIRST]" time="0.010"><failure message="AssertionError: assert 3 == 1&#10; +  where 3 = len([&lt;Order 'ASC' at 0x7F1D0ED52380&gt;, &lt;Whitespace ' ' at 0x7F1D0EC9B0A0&gt;, &lt;Keyword 'NULLS ...' at 0x7F1D0EC9AFE0&gt;])&#10; +    where [&lt;Order 'ASC' at 0x7F1D0ED52380&gt;, &lt;Whitespace ' ' at 0x7F1D0EC9B0A0&gt;, &lt;Keyword 'NULLS ...' at 0x7F1D0EC9AFE0&gt;] = &lt;Statement 'ASC NU...' at 0x7F1D0EAB00D0&gt;.tokens">s = 'ASC NULLS FIRST'
+
+    @pytest.mark.parametrize('s', [
+        'ASC', 'DESC',
+        'NULLS FIRST', 'NULLS LAST',
+        'ASC NULLS FIRST', 'ASC NULLS LAST',
+        'DESC NULLS FIRST', 'DESC NULLS LAST',
+    ])
+    def test_parse_order(s):  # issue487
+        p = sqlparse.parse(s)[0]
+&gt;       assert len(p.tokens) == 1
+E       AssertionError: assert 3 == 1
+E        +  where 3 = len([&lt;Order 'ASC' at 0x7F1D0ED52380&gt;, &lt;Whitespace ' ' at 0x7F1D0EC9B0A0&gt;, &lt;Keyword 'NULLS ...' at 0x7F1D0EC9AFE0&gt;])
+E        +    where [&lt;Order 'ASC' at 0x7F1D0ED52380&gt;, &lt;Whitespace ' ' at 0x7F1D0EC9B0A0&gt;, &lt;Keyword 'NULLS ...' at 0x7F1D0EC9AFE0&gt;] = &lt;Statement 'ASC NU...' at 0x7F1D0EAB00D0&gt;.tokens
+
+tests/test_tokenize.py:180: AssertionError</failure></testcase></testsuite></testsuites>

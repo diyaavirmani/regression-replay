@@ -1,0 +1,41 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "source_url": "https://github.com/andialbrecht/sqlparse/issues/532#issuecomment-2183010744",
+  "issue_title": "Weird parsing for `NULLS LAST`",
+  "reported_symptom": "Related to this issue, formatting indentation is also broken:\nORDER BY [name] ASC NULLS LAST,\n                    [number] DESC NULLS FIRST",
+  "triggering_input": "query = \"SELECT *, NULL as null_col FROM mytable ORDER BY [name] ASC NULLS LAST, [number] DESC NULLS FIRST\"\nprint(sqlparse.format(query, reindent=True))",
+  "expected_behavior": "Expected output:\nORDER BY [name] ASC NULLS LAST,\n         [number] DESC NULLS FIRST",
+  "affected_component": "sqlparse.format with reindent=True (ORDER BY ... NULLS LAST/FIRST)",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported query formatted with reindent=True",
+        "any_of": [
+          "sqlparse.format(query, reindent=True)"
+        ]
+      },
+      {
+        "kind": "observable",
+        "describe": "the reported mis-indented second ORDER BY item",
+        "any_of": [
+          "[number] DESC NULLS FIRST"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "sqlparse.format(query, reindent=True) aligns '[number] DESC NULLS FIRST' under '[name]' after ORDER BY",
+  "uncertainty": [
+    "The claim comes from a commenter on the issue (2024-06-21), not from the original reporter, who was unsure what the right parse is.",
+    "The commenter thanked the maintainer for 'implementing the fix', so the reindent output may be fixed at the candidate even if no test shows it."
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "the token grouping printed in the original report",
+    "formatting options other than reindent=True"
+  ],
+  "proof": null
+}

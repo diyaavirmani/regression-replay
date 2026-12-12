@@ -1,0 +1,164 @@
+{
+  "schema_version": "1",
+  "run_id": "sqlparse-782-20261212T113414Z-75dad0",
+  "created_at": "2026-12-12T11:34:22.889+00:00",
+  "repository": "andialbrecht/sqlparse",
+  "repository_url": "https://github.com/andialbrecht/sqlparse",
+  "baseline": "a8de06e16d3b3bbf7fdb2f176e1e5153ca3f98a0",
+  "candidate": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+  "claim": {
+    "repository": "andialbrecht/sqlparse",
+    "source_url": "https://github.com/andialbrecht/sqlparse/issues/782",
+    "issue_title": "format does not produce same output for queries involving CTE which only differ by extra spaces",
+    "reported_symptom": "`format` with `strip_whitespace=True` generates different output depending on whether a space is present before the CTE statement closing paranthesis.\n'with cte as (select * from t1 where col1 = col2 ) select * from cte'",
+    "triggering_input": "sqlparse.format(\"with cte as ( select * from t1 where col1 = col2 ) select * from cte\", strip_whitespace=True)",
+    "expected_behavior": "Expected to get the same output for both the cases. Ideally, the output of query 2 with no space.\n'with cte as (select * from t1 where col1 = col2) select * from cte'",
+    "affected_component": "sqlparse.format with strip_whitespace=True (whitespace before a closing parenthesis)",
+    "expected_failure": {
+      "observable": "assertion_mismatch",
+      "exception_types": [],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported CTE query with a space before the closing parenthesis",
+          "any_of": [
+            "with cte as ( select * from t1 where col1 = col2 ) select * from cte"
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "sqlparse.format of the reported CTE query with strip_whitespace=True returns the text without the space before ')'",
+    "uncertainty": [
+      "The report says the same happens with reindent=True; that variant is out of scope."
+    ],
+    "clarification_required": null,
+    "out_of_scope": [
+      "reindent=True",
+      "other queries with a space before a closing parenthesis"
+    ],
+    "proof": {
+      "input": {
+        "callable": "format",
+        "arguments": [
+          {
+            "position": 0,
+            "keyword": null,
+            "value": "\"with cte as ( select * from t1 where col1 = col2 ) select * from cte\"",
+            "match": "equals"
+          },
+          {
+            "position": null,
+            "keyword": "strip_whitespace",
+            "value": "True",
+            "match": "equals"
+          }
+        ],
+        "exact": true,
+        "quote": "sqlparse.format(\"with cte as ( select * from t1 where col1 = col2 ) select * from cte\", strip_whitespace=True)",
+        "language": "python"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "'with cte as (select * from t1 where col1 = col2) select * from cte'",
+        "type": null,
+        "scope": "call"
+      },
+      "symptom": {
+        "kind": "equals",
+        "value": "'with cte as (select * from t1 where col1 = col2 ) select * from cte'",
+        "type": null,
+        "scope": "call"
+      }
+    }
+  },
+  "claim_fingerprint": "a7e01ffd61577e8879357307870de0849ac2fc2c393bff44cd7d667fd0607e70",
+  "profile_fingerprint": "1cd46a639148d7d817a0b34fda209ae5ce0bad2ca06cfa5229dfb14219f299c4",
+  "pool_fingerprint": "fc7e84823f7309aabe94998ae8245a552b5482b7d0691d445563cde0e7c92906",
+  "candidate_count": 1,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "7db7c346aa8fd44080e744c9f7a2d3dec72406e99603cec3baabe60eaa40ab86",
+      "pool_fingerprint": "fc7e84823f7309aabe94998ae8245a552b5482b7d0691d445563cde0e7c92906",
+      "candidate_count": 1,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+          "score": 1.0,
+          "rank": 0
+        }
+      ],
+      "latency_ms": 0.166,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "7db7c346aa8fd44080e744c9f7a2d3dec72406e99603cec3baabe60eaa40ab86",
+      "pool_fingerprint": "fc7e84823f7309aabe94998ae8245a552b5482b7d0691d445563cde0e7c92906",
+      "candidate_count": 1,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+          "score": 0.98633853,
+          "rank": 0
+        }
+      ],
+      "latency_ms": 2.063,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+      "selector": "tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+      "classname": "tests.test_format",
+      "name": "test_strip_ws_removes_trailing_ws_in_groups",
+      "test_file": "tests/test_format.py",
+      "test_file_sha256": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+      "overlays": [
+        {
+          "path": "tests/test_format.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_format.py\n+++ overlay/tests/test_format.py\n@@ -101,5 +101,5 @@\n         res = sqlparse.format(sql, strip_comments=True)\n         assert res == 'select *\\n\\nfrom foo'\n-        \n+\n     def test_strip_comments_preserves_whitespace(self):\n         sql = 'SELECT 1/*bar*/ AS foo'  # see issue772\n@@ -735,6 +735,6 @@\n     expected = \"select foo->'bar',\\n       foo->'bar';\"\n     assert formatted == expected\n-    \n-    \n+\n+\n @pytest.mark.parametrize('sql, expected_normal, expected_compact', [\n     ('case when foo then 1 else bar end',\n@@ -746,2 +746,9 @@\n     assert formatted_normal == expected_normal\n     assert formatted_compact == expected_compact\n+\n+\n+def test_strip_ws_removes_trailing_ws_in_groups():  # issue782\n+    formatted = sqlparse.format('( where foo = bar  ) from',\n+                                strip_whitespace=True)\n+    expected = '(where foo = bar) from'\n+    assert formatted == expected\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 1 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 300,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

@@ -1,0 +1,30 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "baseline": "a8de06e16d3b3bbf7fdb2f176e1e5153ca3f98a0",
+  "candidate": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+      "selector": "tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_strip_ws_removes_trailing_ws_in_groups",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assert formatted == expected"
+      ],
+      "context": "",
+      "symbols": [],
+      "source_sha256": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: others",
+    "changed test files: 1",
+    "collected 64 node IDs from 1 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+  ]
+}

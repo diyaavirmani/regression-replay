@@ -1,0 +1,173 @@
+{
+  "schema_version": "1",
+  "run_id": "packaging-1449-20261212T113836Z-b53c23",
+  "created_at": "2026-12-12T11:39:11.589+00:00",
+  "repository": "pypa/packaging",
+  "repository_url": "https://github.com/pypa/packaging",
+  "baseline": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+  "candidate": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+  "claim": {
+    "repository": "pypa/packaging",
+    "source_url": "https://github.com/pypa/packaging/issues/1449",
+    "issue_title": "Deeply nested markers raise `RecursionError` instead of `InvalidMarker` / `InvalidRequirement`",
+    "reported_symptom": "A marker with roughly 500 levels of nested parentheses makes `Marker()` and `Requirement()` raise a raw `RecursionError` instead of `InvalidMarker` / `InvalidRequirement`.",
+    "triggering_input": "nested = \"(\" * 500 + 'python_version > \"3\"' + \")\" * 500\nMarker(nested)                  # RecursionError: maximum recursion depth exceeded\nRequirement(\"foo; \" + nested)   # RecursionError: maximum recursion depth exceeded",
+    "expected_behavior": "Expected: `InvalidMarker` / `InvalidRequirement`, which in turn surface as `InvalidMetadata` from `Metadata.from_email()`.",
+    "affected_component": "packaging._parser marker parsing (_parse_marker / _parse_marker_atom) via Marker and Requirement",
+    "expected_failure": {
+      "observable": "exception_raised",
+      "exception_types": [
+        "RecursionError"
+      ],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported 500 levels of parentheses",
+          "any_of": [
+            "\"(\" * 500"
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "Marker and Requirement given the reported 500-level nested marker raise InvalidMarker / InvalidRequirement, not RecursionError",
+    "uncertainty": [
+      "The report gives the first failing depth as 496 with the default recursion limit."
+    ],
+    "clarification_required": null,
+    "out_of_scope": [
+      "Metadata.from_email and resolve_dependency_groups",
+      "depths below 496"
+    ],
+    "proof": null
+  },
+  "claim_fingerprint": "ef3454b7b108e7f10124ad58f3dee00c4f732a99908383840d572395e0682add",
+  "profile_fingerprint": "49b4d77df4a88549a2a147353b5fdf2b1f6c216114e790179ab0e789bf15180e",
+  "pool_fingerprint": "67295d70420c869905dc5079f5a000576cfac648aea88ae05a8208eba54aafe8",
+  "candidate_count": 5,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "b52e07471d89bc7b1b59630f83dc55c11e67c7e92b1a0fbc43ede1e6026bf155",
+      "pool_fingerprint": "67295d70420c869905dc5079f5a000576cfac648aea88ae05a8208eba54aafe8",
+      "candidate_count": 5,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+          "score": 5.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+          "score": 4.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+          "score": 3.0,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+          "score": 2.0,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+          "score": 1.0,
+          "rank": 4
+        }
+      ],
+      "latency_ms": 0.26,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "b52e07471d89bc7b1b59630f83dc55c11e67c7e92b1a0fbc43ede1e6026bf155",
+      "pool_fingerprint": "67295d70420c869905dc5079f5a000576cfac648aea88ae05a8208eba54aafe8",
+      "candidate_count": 5,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+          "score": 7.74205033,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+          "score": 5.11573004,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+          "score": 3.67010843,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+          "score": 3.59360455,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+          "score": 0.45767864,
+          "rank": 4
+        }
+      ],
+      "latency_ms": 2.577,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+      "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+      "classname": "tests.test_requirements.TestRequirementParsing",
+      "name": "test_error_when_marker_too_deeply_nested",
+      "test_file": "tests/test_requirements.py",
+      "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+      "overlays": [
+        {
+          "path": "tests/test_requirements.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_requirements.py\n+++ overlay/tests/test_requirements.py\n@@ -311,4 +311,10 @@\n             Requirement(f\"name @ https://example.com/name.whl{line_break}evil==1\")\n \n+    def test_error_when_marker_too_deeply_nested(self) -> None:\n+        # Deep nesting must be reported as InvalidRequirement, not RecursionError.\n+        marker = \"(\" * 10_000 + 'python_version >= \"3\"' + \")\" * 10_000\n+        with pytest.raises(InvalidRequirement, match=\"nested more than\"):\n+            Requirement(f\"name; {marker}\")\n+\n     @pytest.mark.parametrize(\"whitespace\", [\" \", \"\\t\", \" \\t\"])\n     def test_trailing_horizontal_whitespace(self, whitespace: str) -> None:\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 5 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 600,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

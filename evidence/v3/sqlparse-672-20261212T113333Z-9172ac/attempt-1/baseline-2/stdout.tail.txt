@@ -1,0 +1,60 @@
+    append(deepcopy(a, memo))
+           ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/copy.py:162: in deepcopy
+    y = _reconstruct(x, memo, *rv)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/copy.py:259: in _reconstruct
+    state = deepcopy(state, memo)
+            ^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/copy.py:136: in deepcopy
+    y = copier(x, memo)
+        ^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/copy.py:201: in _deepcopy_tuple
+    y = [deepcopy(a, memo) for a in x]
+         ^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/copy.py:136: in deepcopy
+    y = copier(x, memo)
+        ^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/copy.py:221: in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+                             ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+x = Token.Keyword.DML
+memo = {140116401549200: <[AttributeError("'Statement' object has no attribute 'tokens'") raised in repr()] Statement object ...48: <[AttributeError("'Token' object has no attribute 'ttype'") raised in repr()] Token object at 0x7f6f644913c0>, ...}
+_nil = []
+
+    def deepcopy(x, memo=None, _nil=[]):
+        """Deep copy operation on arbitrary Python objects.
+    
+        See the module's __doc__ string for more info.
+        """
+    
+        if memo is None:
+            memo = {}
+    
+        d = id(x)
+        y = memo.get(d, _nil)
+        if y is not _nil:
+            return y
+    
+        cls = type(x)
+    
+        copier = _deepcopy_dispatch.get(cls)
+        if copier is not None:
+            y = copier(x, memo)
+        else:
+            if issubclass(cls, type):
+                y = _deepcopy_atomic(x, memo)
+            else:
+                copier = getattr(x, "__deepcopy__", None)
+                if copier is not None:
+>                   y = copier(memo)
+                        ^^^^^^^^^^^^
+E                   TypeError: '_TokenType' object is not callable
+
+/usr/local/lib/python3.12/copy.py:143: TypeError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_regressions.py::test_copy_issue672 - TypeError: '_TokenType...
+============================== 1 failed in 0.42s ===============================

@@ -1,0 +1,33 @@
+{
+  "repository": "marshmallow-code/marshmallow",
+  "source_url": "https://github.com/marshmallow-code/marshmallow/issues/2868",
+  "issue_title": "`fields.Constant` rejects `None` constant values during load",
+  "reported_symptom": "When that constant is `None`, loading any payload that contains null triggers `ValidationError: Field may not be null`.\nmarshmallow.exceptions.ValidationError: {'sentinel': ['Field may not be null.']}",
+  "triggering_input": "sentinel = fields.Constant(None)\nschema.load({\"sentinel\": None})",
+  "expected_behavior": "# Should always load/dump None, independent of input",
+  "affected_component": "marshmallow.fields.Constant (allow_none initialisation)",
+  "expected_failure": {
+    "observable": "exception_raised",
+    "exception_types": [
+      "ValidationError"
+    ],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported Constant(None) field",
+        "any_of": [
+          "fields.Constant(None)"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "loading {field: None} into a schema whose field is fields.Constant(None) returns None for that field instead of raising ValidationError",
+  "uncertainty": [],
+  "clarification_required": null,
+  "out_of_scope": [
+    "dumping",
+    "constants other than None"
+  ],
+  "proof": null
+}

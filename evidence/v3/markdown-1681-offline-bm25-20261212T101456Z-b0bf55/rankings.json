@@ -1,0 +1,58 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "911846cc4462916aea7c38cdce4bc2d20acdf667de3dfe5a5282d1d205bacd0d",
+    "pool_fingerprint": "4dc1cbcfa587d42f060d14c426da7c42a4f0ae86be57eca6011b6f97825c0dab",
+    "candidate_count": 3,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/blocks/test_reference_links.py::TestReferenceLinks::test_reference_link_with_caret_id",
+        "score": 3.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition",
+        "score": 2.0,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_referenced_indented_footnote_definition_within_footnote_definition",
+        "score": 1.0,
+        "rank": 2
+      }
+    ],
+    "latency_ms": 0.547,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "911846cc4462916aea7c38cdce4bc2d20acdf667de3dfe5a5282d1d205bacd0d",
+    "pool_fingerprint": "4dc1cbcfa587d42f060d14c426da7c42a4f0ae86be57eca6011b6f97825c0dab",
+    "candidate_count": 3,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition",
+        "score": 4.193409,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_referenced_indented_footnote_definition_within_footnote_definition",
+        "score": 4.10895236,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/blocks/test_reference_links.py::TestReferenceLinks::test_reference_link_with_caret_id",
+        "score": 1.43411066,
+        "rank": 2
+      }
+    ],
+    "latency_ms": 2.686,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

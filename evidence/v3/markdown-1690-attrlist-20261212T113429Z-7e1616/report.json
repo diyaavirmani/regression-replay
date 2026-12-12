@@ -1,0 +1,1236 @@
+{
+  "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+  "state": "AWAITING_APPROVAL",
+  "final_verdict": "NOT_DEMONSTRATED",
+  "headline": "The test passes on both revisions, so it cannot show that the fix changed anything.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+    "created_at": "2026-12-12T11:34:43.269+00:00",
+    "repository": "Python-Markdown/markdown",
+    "repository_url": "https://github.com/Python-Markdown/markdown",
+    "baseline": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+    "candidate": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+    "claim": {
+      "repository": "Python-Markdown/markdown",
+      "source_url": "https://github.com/Python-Markdown/markdown/issues/1690",
+      "issue_title": "Strong with underscores not rendered when content has a word-initial underscore (regression in 3.11.1)",
+      "reported_symptom": "A common way to hit this is a link with `{target=\"_blank\"}` inside strong text, because emphasis is processed while the attribute list is still plain text.\n<p>__<a href=\"u\" target=\"_blank\">A</a>__: x</p>",
+      "triggering_input": "print(markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']))",
+      "expected_behavior": "I expected the output from 3.11.0 and earlier: the outer `__` pair renders as `<strong>`, and the unmatched `_` stays as literal text.\n<p><strong><a href=\"u\" target=\"_blank\">A</a></strong>: x</p>",
+      "affected_component": "markdown emphasis (strong with underscores) together with the attr_list extension",
+      "expected_failure": {
+        "observable": "assertion_mismatch",
+        "exception_types": [],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported strong link with an attribute list, rendered with attr_list",
+            "any_of": [
+              "'__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']"
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']) renders the link inside <strong> with target=\"_blank\"",
+      "uncertainty": [
+        "After the 3.11.3 release the reporter wrote that this input still fails on 3.11.3; a maintainer replied that two lines of the fix were missing and a later commit fixes it."
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "the same input without attr_list",
+        "`__foo _bar__` and the other inputs without an attribute list"
+      ],
+      "proof": {
+        "input": {
+          "callable": "markdown",
+          "arguments": [
+            {
+              "position": 0,
+              "keyword": null,
+              "value": "'__[A](u){target=\"_blank\"}__: x'",
+              "match": "equals"
+            },
+            {
+              "position": null,
+              "keyword": "extensions",
+              "value": "['attr_list']",
+              "match": "equals"
+            }
+          ],
+          "exact": true,
+          "quote": "markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list'])",
+          "language": "python"
+        },
+        "expected": {
+          "kind": "equals",
+          "value": "'<p><strong><a href=\"u\" target=\"_blank\">A</a></strong>: x</p>'",
+          "type": null,
+          "scope": "call"
+        },
+        "symptom": {
+          "kind": "equals",
+          "value": "'<p>__<a href=\"u\" target=\"_blank\">A</a>__: x</p>'",
+          "type": null,
+          "scope": "call"
+        }
+      }
+    },
+    "claim_fingerprint": "9557f1d874775a537d32fa0b273b454ec459a59c2290a8ae6d6e93e0203ad384",
+    "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+    "pool_fingerprint": "bb498df7745f3ac5d6c0de4698be2119ac7725b81479c33e38f39f8251eded38",
+    "candidate_count": 2,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "9a8dfbfc2c026c0320e00fb64746aab34f62be327456409aed1d306d8f27e74c",
+        "pool_fingerprint": "bb498df7745f3ac5d6c0de4698be2119ac7725b81479c33e38f39f8251eded38",
+        "candidate_count": 2,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+            "score": 2.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+            "score": 1.0,
+            "rank": 1
+          }
+        ],
+        "latency_ms": 0.274,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "9a8dfbfc2c026c0320e00fb64746aab34f62be327456409aed1d306d8f27e74c",
+        "pool_fingerprint": "bb498df7745f3ac5d6c0de4698be2119ac7725b81479c33e38f39f8251eded38",
+        "candidate_count": 2,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+            "score": 0.88568822,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+            "score": 0.25833027,
+            "rank": 1
+          }
+        ],
+        "latency_ms": 2.055,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "60370b2011d2a79a5b370c632b40904471c27b09acecb8d879617a3af48b1a23",
+        "pool_fingerprint": "bb498df7745f3ac5d6c0de4698be2119ac7725b81479c33e38f39f8251eded38",
+        "candidate_count": 1,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+            "score": 0.98633853,
+            "rank": 0
+          }
+        ],
+        "latency_ms": 0.954,
+        "usage": {},
+        "request_id": null,
+        "excluded": [
+          "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark"
+        ]
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+        "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+        "name": "test_commonmark",
+        "test_file": "tests/test_syntax/inline/test_emphasis.py",
+        "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+        "overlays": [
+          {
+            "path": "tests/test_syntax/inline/test_emphasis.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_syntax/inline/test_emphasis.py\n+++ overlay/tests/test_syntax/inline/test_emphasis.py\n@@ -388,9 +388,9 @@\n                 <p><em><strong>a</strong>b</em>cd<strong>e<em>f</em></strong></p>\n                 <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em></p>\n-                <p><em><strong>a</strong>b</em>cd<em>e<strong>f<em>g</em>h</strong></em></p>\n+                <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em>h***</p>\n                 <p><strong><em>a</em></strong>bc<strong>d<em>e</em></strong></p>\n                 <p><em>a<strong>b</strong>c<strong>d</strong>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong>*e<strong>f</strong></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em>*</p>\n                 <p>_<em>a <em>b c</em></em></p>\n                 <p>_a __b __c __d __e _<em>f</em></p>\n@@ -832,4 +832,84 @@\n         )\n \n+        def test_ambiguous_closer_skips_rejected_opener(self):\n+            \"\"\"Test that an ambiguous closer can skip an opener rejected by the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\"__: x',\n+                '<p><strong>a \"_b\"</strong>: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_skips_rejected_opener_asterisk(self):\n+            \"\"\"Test the rule of 3 with asterisks.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '**a \"*b\"**: x',\n+                '<p><strong>a \"*b\"</strong>: x</p>'\n+            )\n+\n+        def test_attribute_list_like_content(self):\n+            \"\"\"Test the rule of 3 with a link followed by attribute list like content.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__[A](u){target=\"_blank\"}__: x',\n+                '<p><strong><a href=\"u\">A</a>{target=\"_blank\"}</strong>: x</p>'\n+            )\n+\n+        def test_rejected_opener_is_original_run_length(self):\n+            \"\"\"Test that the original length of a partially consumed run is used for the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a_ __\"_: x',\n+                '<p>_<em>a</em> __\"_: x</p>'\n+            )\n+\n+        def test_unambiguous_closer_unaffected(self):\n+            \"\"\"Test that an unambiguous closer is not subject to the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\" c__ x',\n+                '<p>_<em>a \"<em>b\" c</em></em> x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context(self):\n+            \"\"\"Test that the unused part of a closing run is classified by what preceded the run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a__\"__\"_: x',\n+                '<p><em>a</em>_\"__\"_: x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context_three(self):\n+            \"\"\"Test the unused part of a longer closing run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a___\"_\"__: x',\n+                '<p><em>a</em>__\"_\"__: x</p>'\n+            )\n+\n+        def test_placeholder_treated_as_punctuation(self):\n+            \"\"\"Test that a placeholder from a different delimiter is still treated as punctuation.\"\"\"\n+\n+            self.check_markdown(\n+                '*test*_\"test\"_',\n+                '<p><em>test</em><em>\"test\"</em></p>'\n+            )\n+\n+        def test_ambiguous_closer_pairs_with_partially_consumed_opener(self):\n+            \"\"\"Test that the rule of 3 uses the original run length of a partially consumed opener.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*_**: x',\n+                '<p><em><em>a</em>_</em>*: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_rejected_by_original_run_length(self):\n+            \"\"\"Test that the rule of 3 still rejects a pairing based on the original run lengths.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*b**: x',\n+                '<p>*<em>a<em>b</em></em>: x</p>'\n+            )\n+\n \n class TestProcessorRemoval(TestCase):\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 2 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      {
+        "attempt": 2,
+        "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+        "classname": "tests.test_syntax.inline.test_emphasis.TestEmphasis",
+        "name": "test_advanced_nesting",
+        "test_file": "tests/test_syntax/inline/test_emphasis.py",
+        "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+        "overlays": [
+          {
+            "path": "tests/test_syntax/inline/test_emphasis.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_syntax/inline/test_emphasis.py\n+++ overlay/tests/test_syntax/inline/test_emphasis.py\n@@ -388,9 +388,9 @@\n                 <p><em><strong>a</strong>b</em>cd<strong>e<em>f</em></strong></p>\n                 <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em></p>\n-                <p><em><strong>a</strong>b</em>cd<em>e<strong>f<em>g</em>h</strong></em></p>\n+                <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em>h***</p>\n                 <p><strong><em>a</em></strong>bc<strong>d<em>e</em></strong></p>\n                 <p><em>a<strong>b</strong>c<strong>d</strong>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong>*e<strong>f</strong></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em>*</p>\n                 <p>_<em>a <em>b c</em></em></p>\n                 <p>_a __b __c __d __e _<em>f</em></p>\n@@ -832,4 +832,84 @@\n         )\n \n+        def test_ambiguous_closer_skips_rejected_opener(self):\n+            \"\"\"Test that an ambiguous closer can skip an opener rejected by the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\"__: x',\n+                '<p><strong>a \"_b\"</strong>: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_skips_rejected_opener_asterisk(self):\n+            \"\"\"Test the rule of 3 with asterisks.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '**a \"*b\"**: x',\n+                '<p><strong>a \"*b\"</strong>: x</p>'\n+            )\n+\n+        def test_attribute_list_like_content(self):\n+            \"\"\"Test the rule of 3 with a link followed by attribute list like content.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__[A](u){target=\"_blank\"}__: x',\n+                '<p><strong><a href=\"u\">A</a>{target=\"_blank\"}</strong>: x</p>'\n+            )\n+\n+        def test_rejected_opener_is_original_run_length(self):\n+            \"\"\"Test that the original length of a partially consumed run is used for the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a_ __\"_: x',\n+                '<p>_<em>a</em> __\"_: x</p>'\n+            )\n+\n+        def test_unambiguous_closer_unaffected(self):\n+            \"\"\"Test that an unambiguous closer is not subject to the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\" c__ x',\n+                '<p>_<em>a \"<em>b\" c</em></em> x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context(self):\n+            \"\"\"Test that the unused part of a closing run is classified by what preceded the run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a__\"__\"_: x',\n+                '<p><em>a</em>_\"__\"_: x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context_three(self):\n+            \"\"\"Test the unused part of a longer closing run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a___\"_\"__: x',\n+                '<p><em>a</em>__\"_\"__: x</p>'\n+            )\n+\n+        def test_placeholder_treated_as_punctuation(self):\n+            \"\"\"Test that a placeholder from a different delimiter is still treated as punctuation.\"\"\"\n+\n+            self.check_markdown(\n+                '*test*_\"test\"_',\n+                '<p><em>test</em><em>\"test\"</em></p>'\n+            )\n+\n+        def test_ambiguous_closer_pairs_with_partially_consumed_opener(self):\n+            \"\"\"Test that the rule of 3 uses the original run length of a partially consumed opener.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*_**: x',\n+                '<p><em><em>a</em>_</em>*: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_rejected_by_original_run_length(self):\n+            \"\"\"Test that the rule of 3 still rejects a pairing based on the original run lengths.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*b**: x',\n+                '<p>*<em>a<em>b</em></em>: x</p>'\n+            )\n+\n \n class TestProcessorRemoval(TestCase):\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25 (retry)",
+        "selection_reason": "rank 1 of 1 remaining by bm25 (bm25(k1=1.5,b=0.75)) after the first test passed on both revisions; missing condition: way, hit, link, target, blank, inside, strong, text",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 300,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+        "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+        "name": "test_commonmark",
+        "test_file": "tests/test_syntax/inline/test_emphasis.py",
+        "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+        "overlays": [
+          {
+            "path": "tests/test_syntax/inline/test_emphasis.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_syntax/inline/test_emphasis.py\n+++ overlay/tests/test_syntax/inline/test_emphasis.py\n@@ -388,9 +388,9 @@\n                 <p><em><strong>a</strong>b</em>cd<strong>e<em>f</em></strong></p>\n                 <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em></p>\n-                <p><em><strong>a</strong>b</em>cd<em>e<strong>f<em>g</em>h</strong></em></p>\n+                <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em>h***</p>\n                 <p><strong><em>a</em></strong>bc<strong>d<em>e</em></strong></p>\n                 <p><em>a<strong>b</strong>c<strong>d</strong>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong>*e<strong>f</strong></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em>*</p>\n                 <p>_<em>a <em>b c</em></em></p>\n                 <p>_a __b __c __d __e _<em>f</em></p>\n@@ -832,4 +832,84 @@\n         )\n \n+        def test_ambiguous_closer_skips_rejected_opener(self):\n+            \"\"\"Test that an ambiguous closer can skip an opener rejected by the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\"__: x',\n+                '<p><strong>a \"_b\"</strong>: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_skips_rejected_opener_asterisk(self):\n+            \"\"\"Test the rule of 3 with asterisks.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '**a \"*b\"**: x',\n+                '<p><strong>a \"*b\"</strong>: x</p>'\n+            )\n+\n+        def test_attribute_list_like_content(self):\n+            \"\"\"Test the rule of 3 with a link followed by attribute list like content.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__[A](u){target=\"_blank\"}__: x',\n+                '<p><strong><a href=\"u\">A</a>{target=\"_blank\"}</strong>: x</p>'\n+            )\n+\n+        def test_rejected_opener_is_original_run_length(self):\n+            \"\"\"Test that the original length of a partially consumed run is used for the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a_ __\"_: x',\n+                '<p>_<em>a</em> __\"_: x</p>'\n+            )\n+\n+        def test_unambiguous_closer_unaffected(self):\n+            \"\"\"Test that an unambiguous closer is not subject to the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\" c__ x',\n+                '<p>_<em>a \"<em>b\" c</em></em> x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context(self):\n+            \"\"\"Test that the unused part of a closing run is classified by what preceded the run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a__\"__\"_: x',\n+                '<p><em>a</em>_\"__\"_: x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context_three(self):\n+            \"\"\"Test the unused part of a longer closing run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a___\"_\"__: x',\n+                '<p><em>a</em>__\"_\"__: x</p>'\n+            )\n+\n+        def test_placeholder_treated_as_punctuation(self):\n+            \"\"\"Test that a placeholder from a different delimiter is still treated as punctuation.\"\"\"\n+\n+            self.check_markdown(\n+                '*test*_\"test\"_',\n+                '<p><em>test</em><em>\"test\"</em></p>'\n+            )\n+\n+        def test_ambiguous_closer_pairs_with_partially_consumed_opener(self):\n+            \"\"\"Test that the rule of 3 uses the original run length of a partially consumed opener.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*_**: x',\n+                '<p><em><em>a</em>_</em>*: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_rejected_by_original_run_length(self):\n+            \"\"\"Test that the rule of 3 still rejects a pairing based on the original run lengths.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*b**: x',\n+                '<p>*<em>a<em>b</em></em>: x</p>'\n+            )\n+\n \n class TestProcessorRemoval(TestCase):\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 2 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "NOT_DEMONSTRATED",
+        "reasons": [
+          "the test passed on both revisions, so it cannot detect the reported bug"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']) renders the link inside <strong> with target=\"_blank\"",
+          "the same input without attr_list",
+          "`__foo _bar__` and the other inputs without an attribute list"
+        ],
+        "next_action": "try one distinct candidate that covers the missing condition",
+        "missing_evidence": [],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "9557f1d874775a537d32fa0b273b454ec459a59c2290a8ae6d6e93e0203ad384"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "none",
+        "present": [],
+        "missing": [
+          "__[A](u){target=\"_blank\"}__: x",
+          "attr_list"
+        ],
+        "detail": "the selected test's source mentions none of the reported input values (__[A](u){target=\"_blank\"}__: x, attr_list); a result would concern a related input, not the reported one"
+      },
+      "observed": {
+        "status": "no failure",
+        "detail": "the test passed on the baseline, so there is no failure to compare with the claim"
+      },
+      "headline": "The test passes on both revisions, so it cannot show that the fix changed anything.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+          "exit_code": 0,
+          "duration_s": 8.178,
+          "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+          "started_at": "2026-12-12T12:13:37.926+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "355eb487499a8d6466c27877443758aa3ffaa1abee0e47a5c342674eab05af75",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "0522d16c4ddadc75e077e788912872ae8da45f6aa87169ed7b5f2a9a82e79ab8",
+              "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+              "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "61a1d4e5b825530a3532f78e7eaebb7c82d2a785edd1abb66c286de1f5cba1c9",
+              "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+              "extensions/toc.py": "180266be023aa581d3e9a44033e2696507903f0a51159da4e9d86eed79fbb93c",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "9c1d03053d6ec1c2ab0f6950e137538e2e5d8fe7b2aadd5e8d381bb51c49848e",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+            "name": "test_commonmark",
+            "status": "passed",
+            "duration_s": 0.067,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "36654c5a25bee34aa533e93b21760d115e36d67ca84bcf02b8cb7443124d621a"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+          "exit_code": 0,
+          "duration_s": 7.602,
+          "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+          "started_at": "2026-12-12T12:13:48.898+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "355eb487499a8d6466c27877443758aa3ffaa1abee0e47a5c342674eab05af75",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "0522d16c4ddadc75e077e788912872ae8da45f6aa87169ed7b5f2a9a82e79ab8",
+              "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+              "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "61a1d4e5b825530a3532f78e7eaebb7c82d2a785edd1abb66c286de1f5cba1c9",
+              "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+              "extensions/toc.py": "180266be023aa581d3e9a44033e2696507903f0a51159da4e9d86eed79fbb93c",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "35f1c45afbc3e901a470728b1e713d3aba39bfe9af2ec150bd7b51f38541b228",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+            "name": "test_commonmark",
+            "status": "passed",
+            "duration_s": 0.044,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "29fd17c51a50b23324a82d9e11a1e5c7e39d2c5f0846e5cfacc0b359d33a4913"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+          "exit_code": 0,
+          "duration_s": 8.517,
+          "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+          "started_at": "2026-12-12T12:13:58.939+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "355eb487499a8d6466c27877443758aa3ffaa1abee0e47a5c342674eab05af75",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "0522d16c4ddadc75e077e788912872ae8da45f6aa87169ed7b5f2a9a82e79ab8",
+              "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+              "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "61a1d4e5b825530a3532f78e7eaebb7c82d2a785edd1abb66c286de1f5cba1c9",
+              "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+              "extensions/toc.py": "180266be023aa581d3e9a44033e2696507903f0a51159da4e9d86eed79fbb93c",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "9c1d03053d6ec1c2ab0f6950e137538e2e5d8fe7b2aadd5e8d381bb51c49848e",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+            "name": "test_commonmark",
+            "status": "passed",
+            "duration_s": 0.063,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "8cb72636bc8218fc46d64078b3dd4586b8278dd3a8c80e659593333a57b84ee4"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+          "exit_code": 0,
+          "duration_s": 8.163,
+          "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+          "started_at": "2026-12-12T12:14:10.494+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "355eb487499a8d6466c27877443758aa3ffaa1abee0e47a5c342674eab05af75",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "0522d16c4ddadc75e077e788912872ae8da45f6aa87169ed7b5f2a9a82e79ab8",
+              "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+              "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "61a1d4e5b825530a3532f78e7eaebb7c82d2a785edd1abb66c286de1f5cba1c9",
+              "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+              "extensions/toc.py": "180266be023aa581d3e9a44033e2696507903f0a51159da4e9d86eed79fbb93c",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "35f1c45afbc3e901a470728b1e713d3aba39bfe9af2ec150bd7b51f38541b228",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+            "name": "test_commonmark",
+            "status": "passed",
+            "duration_s": 0.059,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "56707ea9bdd8580df78e4ec963b529a4c487e844443220ece5689de43b298c6f"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "517c4713afdcb3bb34b007e48862d49646a1133de685f9cc54ab1783e4735a36",
+      "plan_run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T11:34:34.544+00:00",
+      "channel": "cli --allow-collection",
+      "note": ""
+    },
+    {
+      "scope_digest": "f2f813aa744a0d0ed8adfb567e14750ceb42968bd17067bd55718bec8e36a132",
+      "plan_run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:13:35.238+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/Python-Markdown/markdown/issues/1690",
+      "detail": "report, profile and revisions received",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T11:34:29.188+00:00"
+    },
+    {
+      "baseline": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+      "baseline_commit": {
+        "author": "naaz234",
+        "date": "2026-10-29T19:52:19+05:30",
+        "sha": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+        "subject": "Fix quadratic-time parsing of consecutive reference definitions"
+      },
+      "candidate": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+      "candidate_commit": {
+        "author": "facelessuser",
+        "date": "2026-11-05T10:51:53-07:00",
+        "sha": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+        "subject": "Apply the CommonMark rule of 3 which we missed."
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T11:34:29.464+00:00"
+    },
+    {
+      "claim_fingerprint": "9557f1d874775a537d32fa0b273b454ec459a59c2290a8ae6d6e93e0203ad384",
+      "detail": "structured claim frozen before execution",
+      "observable": "assertion_mismatch",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T11:34:29.465+00:00"
+    },
+    {
+      "candidate_count": 2,
+      "detail": "2 candidate tests",
+      "notes": [
+        "changed production symbols: inlinepatterns, rule_of_3, get_match",
+        "changed test files: 1",
+        "collected 35 node IDs from 1 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+      ],
+      "pool_fingerprint": "bb498df7745f3ac5d6c0de4698be2119ac7725b81479c33e38f39f8251eded38",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T11:34:43.007+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "9a8dfbfc2c026c0320e00fb64746aab34f62be327456409aed1d306d8f27e74c",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+          "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting"
+        ],
+        "changed_first": [
+          "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+          "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark"
+        ]
+      },
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T11:34:43.013+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+      "overlays": [
+        "tests/test_syntax/inline/test_emphasis.py"
+      ],
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "selected_by": "bm25",
+      "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T11:34:43.271+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "scope": {
+        "baseline": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+        "candidate": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+        "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+        "claim": "9557f1d874775a537d32fa0b273b454ec459a59c2290a8ae6d6e93e0203ad384",
+        "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "test_commonmark",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_syntax/inline/test_emphasis.py",
+            "test",
+            "baseline",
+            "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804"
+          ]
+        ],
+        "plan_run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+        "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+        "repeats": 2,
+        "repository": "Python-Markdown/markdown",
+        "scope_version": 2,
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+        "services": [],
+        "test_file": "tests/test_syntax/inline/test_emphasis.py",
+        "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T11:34:43.271+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "scope_digest": "f2f813aa744a0d0ed8adfb567e14750ceb42968bd17067bd55718bec8e36a132",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:13:35.840+00:00"
+    },
+    {
+      "detail": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:13:35.841+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:14:19.302+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 43.5,
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:passed",
+        "candidate:passed",
+        "baseline:passed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:14:19.303+00:00"
+    },
+    {
+      "detail": "NOT_DEMONSTRATED",
+      "reasons": [
+        "the test passed on both revisions, so it cannot detect the reported bug"
+      ],
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:14:19.303+00:00"
+    },
+    {
+      "detail": "the test passed on both revisions; choosing one distinct alternative",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "state": "ALTERNATIVE_REQUIRED",
+      "timestamp": "2026-12-12T12:14:19.303+00:00"
+    },
+    {
+      "detail": "attempt 2: tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+      "reason": "rank 1 of 1 remaining by bm25 (bm25(k1=1.5,b=0.75)) after the first test passed on both revisions; missing condition: way, hit, link, target, blank, inside, strong, text",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "selected_by": "bm25 (retry)",
+      "selector": "tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T12:14:19.694+00:00"
+    },
+    {
+      "detail": "attempt 2 needs approval",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "scope": {
+        "baseline": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+        "candidate": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+        "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+        "claim": "9557f1d874775a537d32fa0b273b454ec459a59c2290a8ae6d6e93e0203ad384",
+        "classname": "tests.test_syntax.inline.test_emphasis.TestEmphasis",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "test_advanced_nesting",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_syntax/inline/test_emphasis.py",
+            "test",
+            "baseline",
+            "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804"
+          ]
+        ],
+        "plan_run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+        "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+        "repeats": 2,
+        "repository": "Python-Markdown/markdown",
+        "scope_version": 2,
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+        "services": [],
+        "test_file": "tests/test_syntax/inline/test_emphasis.py",
+        "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T12:14:19.697+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "Python-Markdown/markdown"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:29.188+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+        "candidate": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:29.189+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+        "candidate": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:29.465+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:29.465+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "517c4713afdcb3bb34b007e48862d49646a1133de685f9cc54ab1783e4735a36"
+      },
+      "reason": "collection approved by diyaavirmani via --allow-collection",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:34.545+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "517c4713afdcb3bb34b007e48862d49646a1133de685f9cc54ab1783e4735a36"
+      },
+      "reason": "import the selected test modules with pytest --collect-only in a disposable, network-less container (this runs repository code: conftest.py files and module imports)",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:34.546+00:00",
+      "tool": "collect_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 2,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:43.008+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 2,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:43.009+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 2,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:43.012+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:43.012+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:43.013+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T11:34:43.271+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "f2f813aa744a0d0ed8adfb567e14750ceb42968bd17067bd55718bec8e36a132"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T12:13:35.240+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T12:13:35.839+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T12:13:35.842+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T12:13:35.842+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+        "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804"
+      },
+      "reason": "baseline repeat 1",
+      "result": "passed",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T12:13:46.676+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+        "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T12:13:57.026+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+        "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804"
+      },
+      "reason": "baseline repeat 2",
+      "result": "passed",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T12:14:08.078+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+        "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+        "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T12:14:19.239+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "NOT_DEMONSTRATED",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T12:14:19.301+00:00",
+      "tool": "compare_evidence"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "excluded": [
+          "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark"
+        ],
+        "missing": [
+          "way",
+          "hit",
+          "link",
+          "target",
+          "blank",
+          "inside",
+          "strong",
+          "text"
+        ]
+      },
+      "reason": "choose one distinct candidate",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T12:14:19.306+00:00",
+      "tool": "select_alternative"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 2
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+      "timestamp": "2026-12-12T12:14:19.697+00:00",
+      "tool": "validate_action"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 2,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 0.274,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+          "score": 2.0,
+          "change": "modified"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+          "score": 1.0,
+          "change": "modified"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 2.055,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+          "score": 0.88568822,
+          "change": "modified"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+          "score": 0.25833027,
+          "change": "modified"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 0.954,
+      "excluded": [
+        "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark"
+      ],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+          "score": 0.98633853,
+          "change": "modified"
+        }
+      ]
+    }
+  ]
+}

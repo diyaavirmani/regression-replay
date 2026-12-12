@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_tokenize.py F                                                 [100%]
+
+=================================== FAILURES ===================================
+______________________ test_parse_order[ASC NULLS FIRST] _______________________
+
+s = 'ASC NULLS FIRST'
+
+    @pytest.mark.parametrize('s', [
+        'ASC', 'DESC',
+        'NULLS FIRST', 'NULLS LAST',
+        'ASC NULLS FIRST', 'ASC NULLS LAST',
+        'DESC NULLS FIRST', 'DESC NULLS LAST',
+    ])
+    def test_parse_order(s):  # issue487
+        p = sqlparse.parse(s)[0]
+>       assert len(p.tokens) == 1
+E       AssertionError: assert 3 == 1
+E        +  where 3 = len([<Order 'ASC' at 0x7F2EAFD92380>, <Whitespace ' ' at 0x7F2EAFD530A0>, <Keyword 'NULLS ...' at 0x7F2EAFD52FE0>])
+E        +    where [<Order 'ASC' at 0x7F2EAFD92380>, <Whitespace ' ' at 0x7F2EAFD530A0>, <Keyword 'NULLS ...' at 0x7F2EAFD52FE0>] = <Statement 'ASC NU...' at 0x7F2EAFADC0D0>.tokens
+
+tests/test_tokenize.py:180: AssertionError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST] - AssertionE...
+============================== 1 failed in 0.21s ===============================

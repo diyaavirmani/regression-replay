@@ -1,0 +1,131 @@
+{
+  "schema_version": "1",
+  "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+  "created_at": "2026-12-12T10:16:05.328+00:00",
+  "repository": "Python-Markdown/markdown",
+  "repository_url": "https://github.com/Python-Markdown/markdown",
+  "baseline": "5354daf618149f92580a1407c036115753c5df73",
+  "candidate": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+  "claim": {
+    "repository": "Python-Markdown/markdown",
+    "source_url": "https://github.com/Python-Markdown/markdown/issues/1561",
+    "issue_title": "Nested block footnotes rendered in wrong order",
+    "reported_symptom": "Footnote anchors and footnotes themselves are rendered out of order when, in the source and in addition to other document-level footnotes, one ore more footnotes are being referenced from within a nested block, such as a list element or a quote block.\n1. should be the second one, but mkdocs renders it in fourth place.[^2]",
+    "triggering_input": "The following footnote anchor is the first one.[^1]\n1. should be the second one, but mkdocs renders it in fourth place.[^2]\nThe following footnote anchor is the third one, but will be rendered in second place. [^3]\n> Now in a quote block, possibly reproducible in any other nested block. Fourth yet shown as fifth footnote anchor.[^4]\nLast, fifth footnote anchor.[^5]",
+    "expected_behavior": "If Python Markdown is downgraded to version 3.8.2, footnotes will be rendered correctly.",
+    "affected_component": "markdown.extensions.footnotes (footnote numbering order with USE_DEFINITION_ORDER)",
+    "expected_failure": {
+      "observable": "assertion_mismatch",
+      "exception_types": [],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported footnote referenced from inside a list item",
+          "any_of": [
+            "1. should be the second one, but mkdocs renders it in fourth place.[^2]"
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "footnotes referenced from a list item and a block quote in the reported text are numbered in the order of their references, as in 3.8.2",
+    "uncertainty": [
+      "The issue is still open: a maintainer reverted the default and wrote 'the new behavior is still not working consistently as reported here.'"
+    ],
+    "clarification_required": null,
+    "out_of_scope": [
+      "USE_DEFINITION_ORDER set explicitly to False",
+      "rendering through mkdocs"
+    ],
+    "proof": null
+  },
+  "claim_fingerprint": "c5d04db8217bb320b5ac742b4e15da02209bb05179e993733b34995b9bf15b25",
+  "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+  "pool_fingerprint": "8f826f960dfd504b1e909944cfce1bb44af92513d586aae676b7fcc451697f72",
+  "candidate_count": 1,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "9a5d389896826f04a9fe9ed087957dfaf32d7c70aec43c32f26858d9ced557ae",
+      "pool_fingerprint": "8f826f960dfd504b1e909944cfce1bb44af92513d586aae676b7fcc451697f72",
+      "candidate_count": 1,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+          "score": 1.0,
+          "rank": 0
+        }
+      ],
+      "latency_ms": 0.143,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "9a5d389896826f04a9fe9ed087957dfaf32d7c70aec43c32f26858d9ced557ae",
+      "pool_fingerprint": "8f826f960dfd504b1e909944cfce1bb44af92513d586aae676b7fcc451697f72",
+      "candidate_count": 1,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+          "score": 1.63268916,
+          "rank": 0
+        }
+      ],
+      "latency_ms": 1.658,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+      "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+      "classname": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+      "name": "test_footnote_order_by_doc_order",
+      "test_file": "tests/test_syntax/extensions/test_footnotes.py",
+      "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+      "overlays": [
+        {
+          "path": "tests/test_syntax/extensions/test_footnotes.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_syntax/extensions/test_footnotes.py\n+++ overlay/tests/test_syntax/extensions/test_footnotes.py\n@@ -338,6 +338,6 @@\n         )\n \n-    def test_footnote_order(self):\n-        \"\"\"Test that footnotes occur in order of reference appearance.\"\"\"\n+    def test_footnote_order_by_doc_order(self):\n+        \"\"\"Test that footnotes occur in order of reference appearance when so configured.\"\"\"\n \n         self.assertMarkdownRenders(\n@@ -365,5 +365,6 @@\n             '</li>\\n'\n             '</ol>\\n'\n-            '</div>'\n+            '</div>',\n+            extension_configs={'footnotes': {'USE_DEFINITION_ORDER': False}}\n         )\n \n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 1 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 300,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

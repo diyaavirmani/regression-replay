@@ -1,0 +1,58 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "ca00df78614feb7dfbfcb33bb16be984d4eac3bdc46d9c958f7336b43e548ae6",
+    "pool_fingerprint": "ac6705b6f8fd76c460c4e9fcee5c1aaaf1fabd0097a6132a0d46ab84401d4fc8",
+    "candidate_count": 3,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_nesting_stops_short_of_the_recursion_limit",
+        "score": 3.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_deeply_nested_definitions_do_not_raise",
+        "score": 2.0,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_shallow_definition_nesting_still_nests",
+        "score": 1.0,
+        "rank": 2
+      }
+    ],
+    "latency_ms": 0.158,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "ca00df78614feb7dfbfcb33bb16be984d4eac3bdc46d9c958f7336b43e548ae6",
+    "pool_fingerprint": "ac6705b6f8fd76c460c4e9fcee5c1aaaf1fabd0097a6132a0d46ab84401d4fc8",
+    "candidate_count": 3,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_nesting_stops_short_of_the_recursion_limit",
+        "score": 5.19972369,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_shallow_definition_nesting_still_nests",
+        "score": 2.28871696,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_deeply_nested_definitions_do_not_raise",
+        "score": 2.1510396,
+        "rank": 2
+      }
+    ],
+    "latency_ms": 1.635,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

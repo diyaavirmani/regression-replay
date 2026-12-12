@@ -1,0 +1,66 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "source_url": "https://github.com/Python-Markdown/markdown/issues/1712",
+  "issue_title": "toc + attr_list: valueless {: data-toc-label } crashes with TypeError (regression in 3.11.3)",
+  "reported_symptom": "A heading with a bare `data-toc-label` attribute crashes the toc extension:\nTypeError: expected string or bytes-like object, got 'NoneType'",
+  "triggering_input": "markdown.markdown(\"# Hello {: data-toc-label }\", extensions=[\"toc\", \"attr_list\"])",
+  "expected_behavior": "This works in 3.11.2 (it renders `<h1 id=\"hello\">Hello</h1>`) and crashes in 3.11.3 and on current master.\nI'd expect a valueless `data-toc-label` to be treated like a missing one: the heading text is used as the label and the attribute is removed, the same as #1705 did for a valueless `id`.",
+  "affected_component": "markdown.extensions.toc (TocTreeprocessor.run, data-toc-label) with attr_list",
+  "expected_failure": {
+    "observable": "exception_raised",
+    "exception_types": [
+      "TypeError"
+    ],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported heading with a bare data-toc-label",
+        "any_of": [
+          "# Hello {: data-toc-label }"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "markdown.markdown(\"# Hello {: data-toc-label }\", extensions=[\"toc\", \"attr_list\"]) returns <h1 id=\"hello\">Hello</h1>",
+  "uncertainty": [],
+  "clarification_required": null,
+  "out_of_scope": [
+    "a valueless id attribute (#1705)",
+    "an explicit empty data-toc-label=\"\""
+  ],
+  "proof": {
+    "input": {
+      "callable": "markdown",
+      "arguments": [
+        {
+          "position": 0,
+          "keyword": null,
+          "value": "\"# Hello {: data-toc-label }\"",
+          "match": "equals"
+        },
+        {
+          "position": null,
+          "keyword": "extensions",
+          "value": "[\"toc\", \"attr_list\"]",
+          "match": "equals"
+        }
+      ],
+      "exact": true,
+      "quote": "markdown.markdown(\"# Hello {: data-toc-label }\", extensions=[\"toc\", \"attr_list\"])",
+      "language": "python"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "'<h1 id=\"hello\">Hello</h1>'",
+      "type": null,
+      "scope": "call"
+    },
+    "symptom": {
+      "kind": "raises",
+      "value": null,
+      "type": "TypeError",
+      "scope": "call"
+    }
+  }
+}

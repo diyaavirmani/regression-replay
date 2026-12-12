@@ -1,0 +1,341 @@
+{
+  "attempt": {
+    "attempt": 1,
+    "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+    "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+    "classname": "tests.test_split",
+    "name": "test_split_begin_transaction_formatted",
+    "test_file": "tests/test_split.py",
+    "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+    "overlays": [
+      {
+        "path": "tests/test_split.py",
+        "kind": "test",
+        "applies_to": "baseline",
+        "sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+        "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+        "diff": "--- baseline/tests/test_split.py\n+++ overlay/tests/test_split.py\n@@ -255,2 +255,32 @@\n     assert len(stmts) == 1\n     assert 'CREATE OR REPLACE PROCEDURE' in stmts[0]\n+\n+\n+def test_split_begin_transaction():  # issue826\n+    # BEGIN TRANSACTION should not be treated as a block start\n+    sql = \"\"\"BEGIN TRANSACTION;\n+DELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\n+INSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\n+END TRANSACTION;\"\"\"\n+    stmts = sqlparse.split(sql)\n+    assert len(stmts) == 4\n+    assert stmts[0] == 'BEGIN TRANSACTION;'\n+    assert stmts[1].startswith('DELETE')\n+    assert stmts[2].startswith('INSERT')\n+    assert stmts[3] == 'END TRANSACTION;'\n+\n+\n+def test_split_begin_transaction_formatted():  # issue826\n+    # Test with formatted SQL (newlines between BEGIN and TRANSACTION)\n+    sql = \"\"\"BEGIN\n+TRANSACTION;\n+DELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\n+INSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\n+END\n+TRANSACTION;\"\"\"\n+    stmts = sqlparse.split(sql)\n+    assert len(stmts) == 4\n+    assert stmts[0] == 'BEGIN\\nTRANSACTION;'\n+    assert stmts[1].startswith('DELETE')\n+    assert stmts[2].startswith('INSERT')\n+    assert stmts[3] == 'END\\nTRANSACTION;'\n"
+      }
+    ],
+    "services": [],
+    "selected_by": "bm25",
+    "selection_reason": "rank 1 of 2 by bm25 (bm25(k1=1.5,b=0.75))",
+    "guided": false
+  },
+  "decision": {
+    "verdict": "UNVERIFIED",
+    "reasons": [
+      "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+    ],
+    "proves": [],
+    "does_not_prove": [
+      "sqlparse.split on the reported BEGIN TRANSACTION ... END TRANSACTION; text returns 4 statements",
+      "other BEGIN ... END block forms (procedures, triggers), which are separate reports"
+    ],
+    "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+    "missing_evidence": [
+      "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report",
+      "the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+    ],
+    "rules": "3",
+    "proof": [],
+    "versions": {
+      "workflow": "1",
+      "rules": "3",
+      "evidence_schema": "1",
+      "claim_fingerprint": "fea85b9daadebf1de695efaa14dfb4bb90654c96b2b75e7ae83339251a998a70"
+    }
+  },
+  "runs": [
+    {
+      "side": "baseline",
+      "repeat": 1,
+      "revision": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+      "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+      "test_file": "tests/test_split.py",
+      "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+      "overlay_digest": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+      "started_at": "2026-12-12T12:10:45.926+00:00",
+      "finished_at": "2026-12-12T12:10:52.276+00:00",
+      "duration_s": 6.35,
+      "exit_code": 1,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "ae3ff67a3b382482c31d214be934db4266962e3aad0701cfd50cb4ae29e464e4"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_split",
+          "name": "test_split_begin_transaction_formatted",
+          "status": "failed",
+          "duration_s": 0.014,
+          "failure_type": "AssertionError",
+          "failure_message": "assert 1 == 4\n +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])",
+          "failure_location": "test_split.py:282",
+          "failing_line": "assert len(stmts) == 4",
+          "production_frames": [],
+          "trace_excerpt": "def test_split_begin_transaction_formatted():  # issue826\n        # Test with formatted SQL (newlines between BEGIN and TRANSACTION)\n        sql = \"\"\"BEGIN\n    TRANSACTION;\n    DELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\n    INSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\n    END\n    TRANSACTION;\"\"\"\n        stmts = sqlparse.split(sql)\n>       assert len(stmts) == 4\nE       assert 1 == 4\nE        +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])\n\ntests/test_split.py:282: AssertionError",
+          "assertion": {
+            "location": "test_split.py:282",
+            "source_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+            "statement": "assert len(stmts) == 4",
+            "message": "assert 1 == 4\n +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])",
+            "bindings": {},
+            "parameter": null,
+            "inputs": [],
+            "unresolved": []
+          }
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "c5641a96b5ce46cbc9f445a6b6ee53527c76827d705bf04a9ee491a92f913c4c",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "2ccfc0ca6cf3540b4b11e4c2691fa78f8fbcb93672c5a37bcf5832d4aaa574d7",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "a80d0c95a4d2377ac36b76944ec5be1b9c976d9b7ac67099944b0a4c630ef949",
+          "engine/grouping.py": "9c17390b878f9134c041ddb1951443b84d040ef51a6da1f4705ae27559d2d931",
+          "engine/statement_splitter.py": "b0552f228d4b1c7ed31acdd1e7bc38dbe266401bf594c4cf262b39a073b7c36c",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+          "filters/aligned_indent.py": "d47b131d7ecdb45a6a9e8c69c4cbca7403c9343daa6e5fb800e173964e2b0b75",
+          "filters/others.py": "dcbadf30eaf9ce2ac5eaaa29d8ae06fc003349ddf771e6c1aa1f5a3f080810af",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "a29a0d98a098e0c95e286f479c261507ca394ed6f20e09e8cf7ee9c0a3c202a5",
+          "filters/right_margin.py": "361a6455f80f7ddf53eb623ff4ce27b0663faed1660278799913256a4a342a80",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+          "keywords.py": "8d237ff61ae8e0a7f649e6651e3483dc36d43d744bd1026fb37a2a778131b77f",
+          "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+          "sql.py": "4d3d63e161308e998eee1922ad197212dd0a6e5011249aa7b38d6e51dd6bc3c9",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+        }
+      },
+      "problems": [],
+      "status": "failed",
+      "failure_match": false,
+      "failure_match_reason": "the failing assertion does not show the claimed input (BEGIN TRANSACTION; | END TRANSACTION;); it exercised: assert len(stmts) == 4",
+      "artifacts": "./attempt-1/baseline-1",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 1,
+      "revision": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+      "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+      "test_file": "tests/test_split.py",
+      "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+      "overlay_digest": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+      "started_at": "2026-12-12T12:10:53.882+00:00",
+      "finished_at": "2026-12-12T12:11:00.047+00:00",
+      "duration_s": 6.164,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "69c19e0befb4ec3192472c5e478a9792163a9cbe5cf9d8695d99739b64a03449"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_split",
+          "name": "test_split_begin_transaction_formatted",
+          "status": "passed",
+          "duration_s": 0.014,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "c5641a96b5ce46cbc9f445a6b6ee53527c76827d705bf04a9ee491a92f913c4c",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "2ccfc0ca6cf3540b4b11e4c2691fa78f8fbcb93672c5a37bcf5832d4aaa574d7",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "a80d0c95a4d2377ac36b76944ec5be1b9c976d9b7ac67099944b0a4c630ef949",
+          "engine/grouping.py": "9c17390b878f9134c041ddb1951443b84d040ef51a6da1f4705ae27559d2d931",
+          "engine/statement_splitter.py": "09c4abb74cdcac0815a4b86f77ff61020729ade6c3e69fe32d090edbe2abefd0",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+          "filters/aligned_indent.py": "d47b131d7ecdb45a6a9e8c69c4cbca7403c9343daa6e5fb800e173964e2b0b75",
+          "filters/others.py": "dcbadf30eaf9ce2ac5eaaa29d8ae06fc003349ddf771e6c1aa1f5a3f080810af",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "a29a0d98a098e0c95e286f479c261507ca394ed6f20e09e8cf7ee9c0a3c202a5",
+          "filters/right_margin.py": "361a6455f80f7ddf53eb623ff4ce27b0663faed1660278799913256a4a342a80",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+          "keywords.py": "8d237ff61ae8e0a7f649e6651e3483dc36d43d744bd1026fb37a2a778131b77f",
+          "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+          "sql.py": "4d3d63e161308e998eee1922ad197212dd0a6e5011249aa7b38d6e51dd6bc3c9",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-1",
+      "observations": []
+    },
+    {
+      "side": "baseline",
+      "repeat": 2,
+      "revision": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+      "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+      "test_file": "tests/test_split.py",
+      "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+      "overlay_digest": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+      "started_at": "2026-12-12T12:11:01.698+00:00",
+      "finished_at": "2026-12-12T12:11:08.144+00:00",
+      "duration_s": 6.445,
+      "exit_code": 1,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "54d023083df6e76ed15d25a2c398c10e243b8cd11f60732c20f0549c8b7a36c4"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_split",
+          "name": "test_split_begin_transaction_formatted",
+          "status": "failed",
+          "duration_s": 0.015,
+          "failure_type": "AssertionError",
+          "failure_message": "assert 1 == 4\n +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])",
+          "failure_location": "test_split.py:282",
+          "failing_line": "assert len(stmts) == 4",
+          "production_frames": [],
+          "trace_excerpt": "def test_split_begin_transaction_formatted():  # issue826\n        # Test with formatted SQL (newlines between BEGIN and TRANSACTION)\n        sql = \"\"\"BEGIN\n    TRANSACTION;\n    DELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\n    INSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\n    END\n    TRANSACTION;\"\"\"\n        stmts = sqlparse.split(sql)\n>       assert len(stmts) == 4\nE       assert 1 == 4\nE        +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])\n\ntests/test_split.py:282: AssertionError",
+          "assertion": {
+            "location": "test_split.py:282",
+            "source_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+            "statement": "assert len(stmts) == 4",
+            "message": "assert 1 == 4\n +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])",
+            "bindings": {},
+            "parameter": null,
+            "inputs": [],
+            "unresolved": []
+          }
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "c5641a96b5ce46cbc9f445a6b6ee53527c76827d705bf04a9ee491a92f913c4c",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "2ccfc0ca6cf3540b4b11e4c2691fa78f8fbcb93672c5a37bcf5832d4aaa574d7",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "a80d0c95a4d2377ac36b76944ec5be1b9c976d9b7ac67099944b0a4c630ef949",
+          "engine/grouping.py": "9c17390b878f9134c041ddb1951443b84d040ef51a6da1f4705ae27559d2d931",
+          "engine/statement_splitter.py": "b0552f228d4b1c7ed31acdd1e7bc38dbe266401bf594c4cf262b39a073b7c36c",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+          "filters/aligned_indent.py": "d47b131d7ecdb45a6a9e8c69c4cbca7403c9343daa6e5fb800e173964e2b0b75",
+          "filters/others.py": "dcbadf30eaf9ce2ac5eaaa29d8ae06fc003349ddf771e6c1aa1f5a3f080810af",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "a29a0d98a098e0c95e286f479c261507ca394ed6f20e09e8cf7ee9c0a3c202a5",
+          "filters/right_margin.py": "361a6455f80f7ddf53eb623ff4ce27b0663faed1660278799913256a4a342a80",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+          "keywords.py": "8d237ff61ae8e0a7f649e6651e3483dc36d43d744bd1026fb37a2a778131b77f",
+          "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+          "sql.py": "4d3d63e161308e998eee1922ad197212dd0a6e5011249aa7b38d6e51dd6bc3c9",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+        }
+      },
+      "problems": [],
+      "status": "failed",
+      "failure_match": false,
+      "failure_match_reason": "the failing assertion does not show the claimed input (BEGIN TRANSACTION; | END TRANSACTION;); it exercised: assert len(stmts) == 4",
+      "artifacts": "./attempt-1/baseline-2",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 2,
+      "revision": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+      "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+      "test_file": "tests/test_split.py",
+      "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+      "overlay_digest": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+      "started_at": "2026-12-12T12:11:09.789+00:00",
+      "finished_at": "2026-12-12T12:11:15.276+00:00",
+      "duration_s": 5.486,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "3161bcd2bd253e979ceb32d25d87cb1bbefb99e3dd0610d776c57471f4efc208"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_split",
+          "name": "test_split_begin_transaction_formatted",
+          "status": "passed",
+          "duration_s": 0.014,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "c5641a96b5ce46cbc9f445a6b6ee53527c76827d705bf04a9ee491a92f913c4c",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "2ccfc0ca6cf3540b4b11e4c2691fa78f8fbcb93672c5a37bcf5832d4aaa574d7",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "a80d0c95a4d2377ac36b76944ec5be1b9c976d9b7ac67099944b0a4c630ef949",
+          "engine/grouping.py": "9c17390b878f9134c041ddb1951443b84d040ef51a6da1f4705ae27559d2d931",
+          "engine/statement_splitter.py": "09c4abb74cdcac0815a4b86f77ff61020729ade6c3e69fe32d090edbe2abefd0",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+          "filters/aligned_indent.py": "d47b131d7ecdb45a6a9e8c69c4cbca7403c9343daa6e5fb800e173964e2b0b75",
+          "filters/others.py": "dcbadf30eaf9ce2ac5eaaa29d8ae06fc003349ddf771e6c1aa1f5a3f080810af",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "a29a0d98a098e0c95e286f479c261507ca394ed6f20e09e8cf7ee9c0a3c202a5",
+          "filters/right_margin.py": "361a6455f80f7ddf53eb623ff4ce27b0663faed1660278799913256a4a342a80",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+          "keywords.py": "8d237ff61ae8e0a7f649e6651e3483dc36d43d744bd1026fb37a2a778131b77f",
+          "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+          "sql.py": "4d3d63e161308e998eee1922ad197212dd0a6e5011249aa7b38d6e51dd6bc3c9",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-2",
+      "observations": []
+    }
+  ]
+}

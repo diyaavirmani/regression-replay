@@ -7,7 +7,9 @@ Its SHA-256 is in `benchmarks/v3/manifest.sha256`, and the commit that adds it s
 
 Phase 1, this freeze, covers the cases, the labels, the offline measurement and the scorer. Anything that runs
 repository code needs approvals first: pytest collection, dependency preparation, test execution and SIE ranking.
-None of those has been done. Every number they would produce is reported as **not measured** until the runs exist.
+Phase 2 ran on 2026-12-12 after the freeze, with the user's approvals for collection, preparation and one attempt per
+case. SIE ranking was not approved for v3 and is **not measured**. The results are in
+[Executed results](#executed-results-2026-12-12); the protocol below is unchanged.
 
 ## Files
 
@@ -157,9 +159,62 @@ strict false verifications, and its valid positives accepted are no more than 2 
 | Item | Status at the freeze |
 | --- | --- |
 | Offline retrieval (changed_first, bm25), collection not approved | measured after the freeze. The results go in a separate results file and commit. |
-| Retrieval with collection, SIE retrieval | not measured: needs collection approvals and an SIE budget |
-| All verdict metrics, the red-to-green baseline, time, credits | not measured: needs `rr prepare` and run approvals |
+| Retrieval with collection | measured on 2026-12-12 for the 15 cases that needed it (collection approved per case) |
+| SIE retrieval | not measured: no SIE budget was approved for v3 (estimate 32 requests, about 2,907 credits) |
+| All verdict metrics, the red-to-green baseline, time | measured on 2026-12-12: attempt 1 on 29 cases, see below |
+| Recovery (a second attempt) | not measured: second attempts were proposed for 5 cases and not approved |
 | Human baseline, native baseline | not measured: protocol below, no sessions run |
+
+## Executed results (2026-12-12)
+
+The user approved `rr prepare` for the five profiles, pytest collection for the 15 cases whose plan withheld test
+files, and attempt 1 for every planned case. 29 of the 30 cases were executed: two baseline and two candidate
+container runs each, 116 side runs, 0 execution errors. markdown-1619 has no plan, because no candidate test was
+found, so nothing ran for it. Each executed run is exported under `evidence/v3/<run id>` and listed in
+`benchmarks/evidence.sha256`. The registry is `benchmarks/v3/results/executed-2026-12-12.registry.json` and the
+scores are `benchmarks/v3/results/executed-2026-12-12.scores.json`, both produced by the frozen scorer. No SIE call
+was made: every report records that the key was not set.
+
+| Metric (executed-bm25, all 30 cases) | rr, rules v3 | plain red-to-green, same attempts |
+| --- | --- | --- |
+| Recall@1 / @3 / @5 (positives) | 12/17, 14/17, 15/17 | same ranking |
+| Strict false verifications (controls) | **0/12** | 8/12 |
+| Valid positives accepted | **0/17** | 15/17 |
+| Correct final verdict, strict | 14/29 (0.48) | 19/29 (0.66) |
+| Correct abstention on controls | 12/12 | not applicable |
+| Unnecessary experiments | 13/29 attempts | same attempts |
+| Wall time per executed case | 63.7 s (approval waits excluded) | same runs |
+
+The low-uncertainty subset (17 cases) gives the same picture: rr 0/7 false verifications and 0/10 positives accepted;
+plain red-to-green 4/7 and 9/10.
+
+**Thresholds.** 0 strict false verifications: met. Valid positives accepted ≥ 0.50: **not met** (0.00). Correct
+final verdict ≥ 0.70: **not met** (0.48). rr is **not** credited with an improvement over plain red-to-green: it has
+8 fewer strict false verifications, but its valid positives accepted are 15 cases lower, and the rule allows at most 2.
+
+**Why rr accepted no positive.** Rules v3 abstain unless the claim carries typed proof conditions that tie the
+failure to the reported input and outcome. 19 of the 29 executed claims have none, so every one of those ended
+UNVERIFIED whatever the tests did. Three markdown positives (markdown-1668, -1705, -1712) ended UNVERIFIED because
+the failing statement does not call `markdown` itself, and the same-class control sqlparse-782 because the failing
+statement passed another input. Six cases ended NOT_DEMONSTRATED because the chosen test passed on both revisions. In short, rules v3 are safe on these controls and
+too strict for claims written without typed proofs. Adding proof conditions to the v3 claims now would be tuning
+after the freeze, so it is left for a new manifest version, and these numbers stand as measured.
+
+**Second attempts.** For five cases (sqlparse-742, markdown-1690-attrlist, marshmallow-2868, marshmallow-2900,
+marshmallow-1636) the first test passed on both sides and rr proposed a second attempt. Those attempts were not
+approved, so recovery is not measured.
+
+**Second reader of the labels.** A second automated reader (an agent, not a person) relabelled all 30 cases blind
+on 2026-12-12. It agreed on kind for 30/30 (kappa 1.00), on control type for 10/10 and on the exact acceptable test
+for 15/17 (the two differences are sqlparse-826 and packaging-1503; any overlap 17/17). It agreed with the strict
+verdict sets for 20/30 and with the uncertainty level for 19/30. No claim names a test. It flagged claims that hint at the fix:
+pyparsing-674-optional's `expected_behavior` quotes the fix's code (verbatim from the report, which the claim rules
+allow), pyparsing-679 describes how the test is written, and the `uncertainty` text of pyparsing-632 and
+sqlparse-532 reflects knowledge of the fix. Retrieval reads the title, symptom, expected behaviour, triggering input
+and affected component, not `uncertainty` or `out_of_scope`, so the last two cannot steer the ranking; the first two
+can. Several claims also restate the maintainer's outcome from the thread. It found no case wrongly labelled as
+unseen. It also flagged two literal distractor IDs that probably do not match collected node IDs
+(marshmallow-1636 `[message0]`, packaging-1399 backslashes). The labels were not changed: they are frozen.
 
 ## Human baseline timing protocol
 

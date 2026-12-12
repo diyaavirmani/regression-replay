@@ -1,0 +1,1206 @@
+{
+  "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+  "state": "UNVERIFIED",
+  "final_verdict": "UNVERIFIED",
+  "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+    "created_at": "2026-12-12T10:14:38.302+00:00",
+    "repository": "Python-Markdown/markdown",
+    "repository_url": "https://github.com/Python-Markdown/markdown",
+    "baseline": "b818f419a14b871efc93f18249790456375646c6",
+    "candidate": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc",
+    "claim": {
+      "repository": "Python-Markdown/markdown",
+      "source_url": "https://github.com/Python-Markdown/markdown/issues/1713",
+      "issue_title": "fenced_code + attr_list: boolean options like linenums crash with \"cannot serialize\" when codehilite is not enabled",
+      "reported_symptom": "With `fenced_code` and `attr_list` enabled but `codehilite` not enabled, any of the boolean options on a fenced block crashes:\n| `linenums=true` | `cannot serialize True (type bool)` |",
+      "triggering_input": "markdown.markdown(src, extensions=[\"fenced_code\", \"attr_list\"])\n| `linenums=true` | `cannot serialize True (type bool)` |",
+      "expected_behavior": "but it probably shouldn't raise.\n- `value == True` => `key=\"key\"`",
+      "affected_component": "markdown.extensions.fenced_code (attributes written without codehilite)",
+      "expected_failure": {
+        "observable": "exception_raised",
+        "exception_types": [
+          "TypeError"
+        ],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported boolean option written as linenums=true",
+            "any_of": [
+              "linenums=true"
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "a fenced block with {.lang linenums=true}, rendered with fenced_code and attr_list but not codehilite, does not raise TypeError",
+      "uncertainty": [
+        "The report's first example is a bare `linenums`; this claim is the `linenums=true` row of its table.",
+        "The reporter did not say which output is right; a maintainer comment says True should be written as key=\"key\"."
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "bare linenums, guess_lang and noclasses",
+        "output with codehilite enabled"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "50d2b54911241cc048cefa0127cf5f4b52e06d87a3f51d35ee40524772ea298c",
+    "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+    "pool_fingerprint": "e4687c8e54049c73819204c3a99485d4dd48e09140fe885f79b49543650d5f08",
+    "candidate_count": 11,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "d97f578e069aa1ba5f8329b71fa0622bd0d5c125c0274add6a8c0b9540208eaa",
+        "pool_fingerprint": "e4687c8e54049c73819204c3a99485d4dd48e09140fe885f79b49543650d5f08",
+        "candidate_count": 11,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsWithoutCodehilite",
+            "score": 11.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+            "score": 10.0,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsHtmlOutput",
+            "score": 9.0,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrWithoutCodehilite",
+            "score": 8.0,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAndStringAttrsMixed",
+            "score": 7.0,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsXhtmlOutput",
+            "score": 6.0,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrHtmlOutput",
+            "score": 5.0,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrHtmlOutput",
+            "score": 4.0,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAndStringAttrsMixedHtmlOutput",
+            "score": 3.0,
+            "rank": 8
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedLanguageAltPrefix",
+            "score": 2.0,
+            "rank": 9
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedLanguageNoPrefix",
+            "score": 1.0,
+            "rank": 10
+          }
+        ],
+        "latency_ms": 0.264,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "d97f578e069aa1ba5f8329b71fa0622bd0d5c125c0274add6a8c0b9540208eaa",
+        "pool_fingerprint": "e4687c8e54049c73819204c3a99485d4dd48e09140fe885f79b49543650d5f08",
+        "candidate_count": 11,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+            "score": 5.70364801,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrWithoutCodehilite",
+            "score": 5.14824117,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsWithoutCodehilite",
+            "score": 4.41427748,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrHtmlOutput",
+            "score": 2.23630901,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrHtmlOutput",
+            "score": 1.60750756,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAndStringAttrsMixed",
+            "score": 0.87354387,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsHtmlOutput",
+            "score": 0.87354387,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsXhtmlOutput",
+            "score": 0.87354387,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAndStringAttrsMixedHtmlOutput",
+            "score": 0.8396435,
+            "rank": 8
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedLanguageAltPrefix",
+            "score": 0.19796103,
+            "rank": 9
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedLanguageNoPrefix",
+            "score": 0.19796103,
+            "rank": 10
+          }
+        ],
+        "latency_ms": 2.699,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "classname": "tests.test_syntax.extensions.test_fenced_code.TestFencedCode",
+        "name": "testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "test_file": "tests/test_syntax/extensions/test_fenced_code.py",
+        "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+        "overlays": [
+          {
+            "path": "tests/test_syntax/extensions/test_fenced_code.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_syntax/extensions/test_fenced_code.py\n+++ overlay/tests/test_syntax/extensions/test_fenced_code.py\n@@ -454,4 +454,131 @@\n             ),\n             extensions=['fenced_code', 'attr_list']\n+        )\n+\n+    def testFencedCodeBooleanAttrsWithoutCodehilite(self):\n+        # Boolean options are serialized like `attr_list` attributes when `codehilite` is not enabled (#1713).\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                ```{.py linenums=true}\n+                # Some python code\n+                ```\n+                '''\n+            ),\n+            self.dedent(\n+                '''\n+                <pre><code class=\"language-py\" linenums=\"linenums\"># Some python code\n+                </code></pre>\n+                '''\n+            ),\n+            extensions=['fenced_code', 'attr_list']\n+        )\n+\n+    def testFencedCodeFalseBooleanAttrWithoutCodehilite(self):\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                ```{.py linenums=false}\n+                # Some python code\n+                ```\n+                '''\n+            ),\n+            self.dedent(\n+                '''\n+                <pre><code class=\"language-py\"># Some python code\n+                </code></pre>\n+                '''\n+            ),\n+            extensions=['fenced_code', 'attr_list']\n+        )\n+\n+    def testFencedCodeBooleanAttrsHtmlOutput(self):\n+        # Only `linenums` is parsed as a boolean; other values stay strings.\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                ```{.py hidden=true linenums=true}\n+                # Some python code\n+                ```\n+                '''\n+            ),\n+            self.dedent(\n+                '''\n+                <pre><code class=\"language-py\" hidden=\"true\" linenums=\"linenums\"># Some python code\n+                </code></pre>\n+                '''\n+            ),\n+            extensions=['fenced_code', 'attr_list'],\n+            output_format='html'\n+        )\n+\n+    def testFencedCodeValuelessAttrWithoutCodehilite(self):\n+        # A valueless attribute is written with its name as the value, like `attr_list` does.\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                ```{.py data-foo}\n+                # Some python code\n+                ```\n+                '''\n+            ),\n+            self.dedent(\n+                '''\n+                <pre><code class=\"language-py\" data-foo=\"data-foo\"># Some python code\n+                </code></pre>\n+                '''\n+            ),\n+            extensions=['fenced_code', 'attr_list']\n+        )\n+\n+    def testFencedCodeBooleanAndStringAttrsMixed(self):\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                ```{.py linenums=true title=\"a & b\" guess_lang=false}\n+                # Some python code\n+                ```\n+                '''\n+            ),\n+            self.dedent(\n+                '''\n+                <pre><code class=\"language-py\" linenums=\"linenums\" title=\"a &amp; b\"># Some python code\n+                </code></pre>\n+                '''\n+            ),\n+            extensions=['fenced_code', 'attr_list']\n+        )\n+\n+    def testFencedCodeBooleanAttrsXhtmlOutput(self):\n+        # Explicit `xhtml` output: the same as the default.\n+        self.assertMarkdownRenders(\n+            '```{.py hidden=true linenums=true}\\n# Some python code\\n```',\n+            '<pre><code class=\"language-py\" hidden=\"true\" linenums=\"linenums\"># Some python code\\n</code></pre>',\n+            extensions=['fenced_code', 'attr_list'],\n+            output_format='xhtml'\n+        )\n+\n+    def testFencedCodeFalseBooleanAttrHtmlOutput(self):\n+        self.assertMarkdownRenders(\n+            '```{.py linenums=false}\\n# Some python code\\n```',\n+            '<pre><code class=\"language-py\"># Some python code\\n</code></pre>',\n+            extensions=['fenced_code', 'attr_list'],\n+            output_format='html'\n+        )\n+\n+    def testFencedCodeValuelessAttrHtmlOutput(self):\n+        self.assertMarkdownRenders(\n+            '```{.py data-foo}\\n# Some python code\\n```',\n+            '<pre><code class=\"language-py\" data-foo=\"data-foo\"># Some python code\\n</code></pre>',\n+            extensions=['fenced_code', 'attr_list'],\n+            output_format='html'\n+        )\n+\n+    def testFencedCodeBooleanAndStringAttrsMixedHtmlOutput(self):\n+        self.assertMarkdownRenders(\n+            '```{.py linenums=true title=\"a & b\" guess_lang=false}\\n# Some python code\\n```',\n+            '<pre><code class=\"language-py\" linenums=\"linenums\" title=\"a &amp; b\"># Some python code\\n</code></pre>',\n+            extensions=['fenced_code', 'attr_list'],\n+            output_format='html'\n         )\n \n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 11 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 300,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "classname": "tests.test_syntax.extensions.test_fenced_code.TestFencedCode",
+        "name": "testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "test_file": "tests/test_syntax/extensions/test_fenced_code.py",
+        "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+        "overlays": [
+          {
+            "path": "tests/test_syntax/extensions/test_fenced_code.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_syntax/extensions/test_fenced_code.py\n+++ overlay/tests/test_syntax/extensions/test_fenced_code.py\n@@ -454,4 +454,131 @@\n             ),\n             extensions=['fenced_code', 'attr_list']\n+        )\n+\n+    def testFencedCodeBooleanAttrsWithoutCodehilite(self):\n+        # Boolean options are serialized like `attr_list` attributes when `codehilite` is not enabled (#1713).\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                ```{.py linenums=true}\n+                # Some python code\n+                ```\n+                '''\n+            ),\n+            self.dedent(\n+                '''\n+                <pre><code class=\"language-py\" linenums=\"linenums\"># Some python code\n+                </code></pre>\n+                '''\n+            ),\n+            extensions=['fenced_code', 'attr_list']\n+        )\n+\n+    def testFencedCodeFalseBooleanAttrWithoutCodehilite(self):\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                ```{.py linenums=false}\n+                # Some python code\n+                ```\n+                '''\n+            ),\n+            self.dedent(\n+                '''\n+                <pre><code class=\"language-py\"># Some python code\n+                </code></pre>\n+                '''\n+            ),\n+            extensions=['fenced_code', 'attr_list']\n+        )\n+\n+    def testFencedCodeBooleanAttrsHtmlOutput(self):\n+        # Only `linenums` is parsed as a boolean; other values stay strings.\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                ```{.py hidden=true linenums=true}\n+                # Some python code\n+                ```\n+                '''\n+            ),\n+            self.dedent(\n+                '''\n+                <pre><code class=\"language-py\" hidden=\"true\" linenums=\"linenums\"># Some python code\n+                </code></pre>\n+                '''\n+            ),\n+            extensions=['fenced_code', 'attr_list'],\n+            output_format='html'\n+        )\n+\n+    def testFencedCodeValuelessAttrWithoutCodehilite(self):\n+        # A valueless attribute is written with its name as the value, like `attr_list` does.\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                ```{.py data-foo}\n+                # Some python code\n+                ```\n+                '''\n+            ),\n+            self.dedent(\n+                '''\n+                <pre><code class=\"language-py\" data-foo=\"data-foo\"># Some python code\n+                </code></pre>\n+                '''\n+            ),\n+            extensions=['fenced_code', 'attr_list']\n+        )\n+\n+    def testFencedCodeBooleanAndStringAttrsMixed(self):\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                ```{.py linenums=true title=\"a & b\" guess_lang=false}\n+                # Some python code\n+                ```\n+                '''\n+            ),\n+            self.dedent(\n+                '''\n+                <pre><code class=\"language-py\" linenums=\"linenums\" title=\"a &amp; b\"># Some python code\n+                </code></pre>\n+                '''\n+            ),\n+            extensions=['fenced_code', 'attr_list']\n+        )\n+\n+    def testFencedCodeBooleanAttrsXhtmlOutput(self):\n+        # Explicit `xhtml` output: the same as the default.\n+        self.assertMarkdownRenders(\n+            '```{.py hidden=true linenums=true}\\n# Some python code\\n```',\n+            '<pre><code class=\"language-py\" hidden=\"true\" linenums=\"linenums\"># Some python code\\n</code></pre>',\n+            extensions=['fenced_code', 'attr_list'],\n+            output_format='xhtml'\n+        )\n+\n+    def testFencedCodeFalseBooleanAttrHtmlOutput(self):\n+        self.assertMarkdownRenders(\n+            '```{.py linenums=false}\\n# Some python code\\n```',\n+            '<pre><code class=\"language-py\"># Some python code\\n</code></pre>',\n+            extensions=['fenced_code', 'attr_list'],\n+            output_format='html'\n+        )\n+\n+    def testFencedCodeValuelessAttrHtmlOutput(self):\n+        self.assertMarkdownRenders(\n+            '```{.py data-foo}\\n# Some python code\\n```',\n+            '<pre><code class=\"language-py\" data-foo=\"data-foo\"># Some python code\\n</code></pre>',\n+            extensions=['fenced_code', 'attr_list'],\n+            output_format='html'\n+        )\n+\n+    def testFencedCodeBooleanAndStringAttrsMixedHtmlOutput(self):\n+        self.assertMarkdownRenders(\n+            '```{.py linenums=true title=\"a & b\" guess_lang=false}\\n# Some python code\\n```',\n+            '<pre><code class=\"language-py\" linenums=\"linenums\" title=\"a &amp; b\"># Some python code\\n</code></pre>',\n+            extensions=['fenced_code', 'attr_list'],\n+            output_format='html'\n         )\n \n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 11 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "UNVERIFIED",
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "a fenced block with {.lang linenums=true}, rendered with fenced_code and attr_list but not codehilite, does not raise TypeError",
+          "bare linenums, guess_lang and noclasses",
+          "output with codehilite enabled"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+        ],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "50d2b54911241cc048cefa0127cf5f4b52e06d87a3f51d35ee40524772ea298c"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "none",
+        "present": [],
+        "missing": [
+          "fenced_code",
+          "attr_list"
+        ],
+        "detail": "the selected test's source mentions none of the reported input values (fenced_code, attr_list); a result would concern a related input, not the reported one"
+      },
+      "observed": {
+        "status": "different condition",
+        "detail": "every baseline run failed at test_fenced_code.py:478, but the failing assertion does not show the claimed input (linenums=true); it exercised: ```{.py linenums=false} # Some python code ```; <pre><code class=\"language-py\"># Some python code </code></pre>; the failing assertion and its message mention none of the reported input values"
+      },
+      "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "failed",
+          "revision": "b818f419a14b871efc93f18249790456375646c6",
+          "exit_code": 1,
+          "duration_s": 8.913,
+          "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+          "started_at": "2026-12-12T12:13:22.522+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "the failing assertion does not show the claimed input (linenums=true); it exercised: ```{.py linenums=false} # Some python code ```; <pre><code class=\"language-py\"># Some python code </code></pre>",
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "7903e1056f76b6f8ed6f25e5731b9d99bfd6f50c0db78acded423aace87604b0",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "fd83297f3585459007a1fbdaa9919ba3f1b9b3b3ab030b150a421aed8b582546",
+              "core.py": "1b256fbab6cea2aa7f13dad2c0d55707dafc6aac7440f18c17b33ac14b7fadb8",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "04639f2907e148ef3ea6ff988f2d5623a622d05b0272b908c5c375ed95819149",
+              "extensions/admonition.py": "5455426915e2ece7cea2bae330902eb7ff48015d60466eb7496ad531e2d88c87",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "e792c5c74f1dfa700d59bbee731ceb1f15620e5f64211930739f131b2a63ad8d",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "4e5a5bba750eb7c6401c0410c156d331e7669008e9f27eb2b3d1840bdfa9cf18",
+              "extensions/footnotes.py": "85da0b597807b565c3e09c019391f45c1ec6861e2dcf7186fbffd8b309791d5e",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "cd7810f183a4384739f681dcfdd036f6974265fb5898a985025946d7ea025ce0",
+              "extensions/toc.py": "c7eca7748d92e2aff0fefa8a9a1e559c8d1ed60c55acf910ee515abac5235519",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "dc82a643997508f0dc7ea2c43144894b04a2d3fcf04cbd3cfae8135878370798",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "54058f87a1b8c6fc85079b1bd81ea8f2ad02a178a53a10d3ac6e45e533327475",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_fenced_code.TestFencedCode",
+            "name": "testFencedCodeFalseBooleanAttrWithoutCodehilite",
+            "status": "failed",
+            "duration_s": 0.024,
+            "failure_type": "TypeError",
+            "failure_message": "TypeError: cannot serialize False (type bool)",
+            "failure_location": "test_fenced_code.py:478",
+            "failing_line": "self.assertMarkdownRenders(",
+            "production_frames": [
+              "markdown/serializers.py:126",
+              "markdown/test_tools.py:76",
+              "markdown/core.py:373",
+              "markdown/extensions/fenced_code.py:162",
+              "markdown/extensions/fenced_code.py:163",
+              "markdown/serializers.py:137",
+              "markdown/serializers.py:81"
+            ],
+            "trace_excerpt": "text = False\n\n    def _escape_attrib_html(text: str) -> str:\n        # escape attribute value\n        try:\n>           if \"&\" in text:\n               ^^^^^^^^^^^\nE           TypeError: argument of type 'bool' is not iterable\n\nmarkdown/serializers.py:126: TypeError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <tests.test_syntax.extensions.test_fenced_code.TestFencedCode testMethod=testFencedCodeFalseBooleanAttrWithoutCodehilite>\n\n    def testFencedCodeFalseBooleanAttrWithoutCodehilite(self):\n>       self.assertMarkdownRenders(\n            self.dedent(\n                '''\n                ```{.py linenums=false}\n                # Some python code\n                ```\n                '''\n            ),\n            self.dedent(\n                '''\n                <pre><code class=\"language-py\"># Some python code\n                </code></pre>\n                '''\n            ),\n            extensions=['fenced_code', 'attr_list']\n        )\n\ntests/test_syntax/extensions/test_fenced_code.py:478: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nmarkdown/test_tools.py:76: in assertMarkdownRenders\n    output = md.convert(source)\n             ^^^^^^^^^^^^^^^^^^\nmarkdown/core.py:373: in convert\n    self.lines = prep.run(self.lines)\n                 ^^^^^^^^^^^^^^^^^^^^\nmarkdown/extensions/fenced_code.py:162: in run\n    kv_pairs = ''.join(\nmarkdown/extensions/fenced_code.py:163: in <genexpr>\n    f' {sanitize_name(k)}=\"{_escape_attrib_html(v)}\"'\n                            ^^^^^^^^^^^^^^^^^^^^^^\nmarkdown/serializers.py:137: in _escape_attrib_html\n    _raise_serialization_error(text)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ntext = False\n\n    def _raise_serialization_error(text: str) -> NoReturn:  # pragma: no cover\n>       raise TypeError(\n            \"cannot serialize {!r} (type {})\".format(text, type(text).__name__)\n            )\nE       TypeError: cannot serialize False (type bool)\n\nmarkdown/serializers.py:81: TypeError",
+            "assertion": {
+              "location": "test_fenced_code.py:478",
+              "source_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+              "statement": "self.assertMarkdownRenders( self.dedent( ''' ```{.py linenums=false} # Some python code ``` ''' ), self.dedent( ''' <pre><code class=\"language-py\"># Some python code </code></pre> ''' ), extensions=['fenced_code', 'attr_list'] )",
+              "message": "cannot serialize False (type bool)",
+              "bindings": {
+                "text": "False"
+              },
+              "parameter": null,
+              "inputs": [
+                " ```{.py linenums=false} # Some python code ``` ",
+                " <pre><code class=\"language-py\"># Some python code </code></pre> ",
+                "fenced_code",
+                "attr_list"
+              ],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "0a706b274359507bacf96969a8c41eab3353532c76888ac66255b5953ded6522"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc",
+          "exit_code": 0,
+          "duration_s": 8.532,
+          "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+          "started_at": "2026-12-12T12:13:33.877+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "7903e1056f76b6f8ed6f25e5731b9d99bfd6f50c0db78acded423aace87604b0",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "fd83297f3585459007a1fbdaa9919ba3f1b9b3b3ab030b150a421aed8b582546",
+              "core.py": "1b256fbab6cea2aa7f13dad2c0d55707dafc6aac7440f18c17b33ac14b7fadb8",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "04639f2907e148ef3ea6ff988f2d5623a622d05b0272b908c5c375ed95819149",
+              "extensions/admonition.py": "5455426915e2ece7cea2bae330902eb7ff48015d60466eb7496ad531e2d88c87",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "e792c5c74f1dfa700d59bbee731ceb1f15620e5f64211930739f131b2a63ad8d",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "b4ab478d17c934ffcb2ebfd5d164dd6d81bbebdded3461594a41d153cc94556f",
+              "extensions/footnotes.py": "85da0b597807b565c3e09c019391f45c1ec6861e2dcf7186fbffd8b309791d5e",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "cd7810f183a4384739f681dcfdd036f6974265fb5898a985025946d7ea025ce0",
+              "extensions/toc.py": "c7eca7748d92e2aff0fefa8a9a1e559c8d1ed60c55acf910ee515abac5235519",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "dc82a643997508f0dc7ea2c43144894b04a2d3fcf04cbd3cfae8135878370798",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "54058f87a1b8c6fc85079b1bd81ea8f2ad02a178a53a10d3ac6e45e533327475",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_fenced_code.TestFencedCode",
+            "name": "testFencedCodeFalseBooleanAttrWithoutCodehilite",
+            "status": "passed",
+            "duration_s": 0.029,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "dfabb114d8d1bac1eeb8cae661a87c69f993659bbc7d71066d0f802a8f3e3033"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "failed",
+          "revision": "b818f419a14b871efc93f18249790456375646c6",
+          "exit_code": 1,
+          "duration_s": 8.635,
+          "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+          "started_at": "2026-12-12T12:13:44.703+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "the failing assertion does not show the claimed input (linenums=true); it exercised: ```{.py linenums=false} # Some python code ```; <pre><code class=\"language-py\"># Some python code </code></pre>",
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "7903e1056f76b6f8ed6f25e5731b9d99bfd6f50c0db78acded423aace87604b0",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "fd83297f3585459007a1fbdaa9919ba3f1b9b3b3ab030b150a421aed8b582546",
+              "core.py": "1b256fbab6cea2aa7f13dad2c0d55707dafc6aac7440f18c17b33ac14b7fadb8",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "04639f2907e148ef3ea6ff988f2d5623a622d05b0272b908c5c375ed95819149",
+              "extensions/admonition.py": "5455426915e2ece7cea2bae330902eb7ff48015d60466eb7496ad531e2d88c87",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "e792c5c74f1dfa700d59bbee731ceb1f15620e5f64211930739f131b2a63ad8d",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "4e5a5bba750eb7c6401c0410c156d331e7669008e9f27eb2b3d1840bdfa9cf18",
+              "extensions/footnotes.py": "85da0b597807b565c3e09c019391f45c1ec6861e2dcf7186fbffd8b309791d5e",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "cd7810f183a4384739f681dcfdd036f6974265fb5898a985025946d7ea025ce0",
+              "extensions/toc.py": "c7eca7748d92e2aff0fefa8a9a1e559c8d1ed60c55acf910ee515abac5235519",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "dc82a643997508f0dc7ea2c43144894b04a2d3fcf04cbd3cfae8135878370798",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "54058f87a1b8c6fc85079b1bd81ea8f2ad02a178a53a10d3ac6e45e533327475",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_fenced_code.TestFencedCode",
+            "name": "testFencedCodeFalseBooleanAttrWithoutCodehilite",
+            "status": "failed",
+            "duration_s": 0.027,
+            "failure_type": "TypeError",
+            "failure_message": "TypeError: cannot serialize False (type bool)",
+            "failure_location": "test_fenced_code.py:478",
+            "failing_line": "self.assertMarkdownRenders(",
+            "production_frames": [
+              "markdown/serializers.py:126",
+              "markdown/test_tools.py:76",
+              "markdown/core.py:373",
+              "markdown/extensions/fenced_code.py:162",
+              "markdown/extensions/fenced_code.py:163",
+              "markdown/serializers.py:137",
+              "markdown/serializers.py:81"
+            ],
+            "trace_excerpt": "text = False\n\n    def _escape_attrib_html(text: str) -> str:\n        # escape attribute value\n        try:\n>           if \"&\" in text:\n               ^^^^^^^^^^^\nE           TypeError: argument of type 'bool' is not iterable\n\nmarkdown/serializers.py:126: TypeError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <tests.test_syntax.extensions.test_fenced_code.TestFencedCode testMethod=testFencedCodeFalseBooleanAttrWithoutCodehilite>\n\n    def testFencedCodeFalseBooleanAttrWithoutCodehilite(self):\n>       self.assertMarkdownRenders(\n            self.dedent(\n                '''\n                ```{.py linenums=false}\n                # Some python code\n                ```\n                '''\n            ),\n            self.dedent(\n                '''\n                <pre><code class=\"language-py\"># Some python code\n                </code></pre>\n                '''\n            ),\n            extensions=['fenced_code', 'attr_list']\n        )\n\ntests/test_syntax/extensions/test_fenced_code.py:478: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nmarkdown/test_tools.py:76: in assertMarkdownRenders\n    output = md.convert(source)\n             ^^^^^^^^^^^^^^^^^^\nmarkdown/core.py:373: in convert\n    self.lines = prep.run(self.lines)\n                 ^^^^^^^^^^^^^^^^^^^^\nmarkdown/extensions/fenced_code.py:162: in run\n    kv_pairs = ''.join(\nmarkdown/extensions/fenced_code.py:163: in <genexpr>\n    f' {sanitize_name(k)}=\"{_escape_attrib_html(v)}\"'\n                            ^^^^^^^^^^^^^^^^^^^^^^\nmarkdown/serializers.py:137: in _escape_attrib_html\n    _raise_serialization_error(text)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ntext = False\n\n    def _raise_serialization_error(text: str) -> NoReturn:  # pragma: no cover\n>       raise TypeError(\n            \"cannot serialize {!r} (type {})\".format(text, type(text).__name__)\n            )\nE       TypeError: cannot serialize False (type bool)\n\nmarkdown/serializers.py:81: TypeError",
+            "assertion": {
+              "location": "test_fenced_code.py:478",
+              "source_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+              "statement": "self.assertMarkdownRenders( self.dedent( ''' ```{.py linenums=false} # Some python code ``` ''' ), self.dedent( ''' <pre><code class=\"language-py\"># Some python code </code></pre> ''' ), extensions=['fenced_code', 'attr_list'] )",
+              "message": "cannot serialize False (type bool)",
+              "bindings": {
+                "text": "False"
+              },
+              "parameter": null,
+              "inputs": [
+                " ```{.py linenums=false} # Some python code ``` ",
+                " <pre><code class=\"language-py\"># Some python code </code></pre> ",
+                "fenced_code",
+                "attr_list"
+              ],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "9644c105a6d5e880dd7109eb229f324e513515d5d1419006825f8aaa52bd45b4"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc",
+          "exit_code": 0,
+          "duration_s": 8.903,
+          "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+          "started_at": "2026-12-12T12:13:55.503+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "7903e1056f76b6f8ed6f25e5731b9d99bfd6f50c0db78acded423aace87604b0",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "fd83297f3585459007a1fbdaa9919ba3f1b9b3b3ab030b150a421aed8b582546",
+              "core.py": "1b256fbab6cea2aa7f13dad2c0d55707dafc6aac7440f18c17b33ac14b7fadb8",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "04639f2907e148ef3ea6ff988f2d5623a622d05b0272b908c5c375ed95819149",
+              "extensions/admonition.py": "5455426915e2ece7cea2bae330902eb7ff48015d60466eb7496ad531e2d88c87",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "e792c5c74f1dfa700d59bbee731ceb1f15620e5f64211930739f131b2a63ad8d",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "b4ab478d17c934ffcb2ebfd5d164dd6d81bbebdded3461594a41d153cc94556f",
+              "extensions/footnotes.py": "85da0b597807b565c3e09c019391f45c1ec6861e2dcf7186fbffd8b309791d5e",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "cd7810f183a4384739f681dcfdd036f6974265fb5898a985025946d7ea025ce0",
+              "extensions/toc.py": "c7eca7748d92e2aff0fefa8a9a1e559c8d1ed60c55acf910ee515abac5235519",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "dc82a643997508f0dc7ea2c43144894b04a2d3fcf04cbd3cfae8135878370798",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "54058f87a1b8c6fc85079b1bd81ea8f2ad02a178a53a10d3ac6e45e533327475",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_fenced_code.TestFencedCode",
+            "name": "testFencedCodeFalseBooleanAttrWithoutCodehilite",
+            "status": "passed",
+            "duration_s": 0.03,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "57b2a0acf977eb2328121e581c4921d64c3e2a5adc299877756197cd713535ec"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "8dd408cd4c00e9fa02ffe2b08041bcd166c316955757cc3e3525acb771a522ac",
+      "plan_run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:13:19.906+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/Python-Markdown/markdown/issues/1713",
+      "detail": "report, profile and revisions received",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T10:14:30.235+00:00"
+    },
+    {
+      "baseline": "b818f419a14b871efc93f18249790456375646c6",
+      "baseline_commit": {
+        "author": "tony1233200",
+        "date": "2026-11-26T22:48:45Z",
+        "sha": "b818f419a14b871efc93f18249790456375646c6",
+        "subject": "Do not recognize footnote definitions within a footnote"
+      },
+      "candidate": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc",
+      "candidate_commit": {
+        "author": "ARAYN7011",
+        "date": "2026-11-28T03:00:09+05:30",
+        "sha": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc",
+        "subject": "Fix boolean fenced code attributes without codehilite"
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T10:14:30.570+00:00"
+    },
+    {
+      "claim_fingerprint": "50d2b54911241cc048cefa0127cf5f4b52e06d87a3f51d35ee40524772ea298c",
+      "detail": "structured claim frozen before execution",
+      "observable": "exception_raised",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T10:14:30.570+00:00"
+    },
+    {
+      "candidate_count": 11,
+      "detail": "11 candidate tests",
+      "notes": [
+        "changed production symbols: fenced_code, handle_attrs",
+        "changed test files: 1",
+        "static node IDs for 1 file(s): read from source; no repository code ran"
+      ],
+      "pool_fingerprint": "e4687c8e54049c73819204c3a99485d4dd48e09140fe885f79b49543650d5f08",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T10:14:37.998+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "d97f578e069aa1ba5f8329b71fa0622bd0d5c125c0274add6a8c0b9540208eaa",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+          "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrWithoutCodehilite",
+          "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsWithoutCodehilite",
+          "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrHtmlOutput",
+          "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrHtmlOutput"
+        ],
+        "changed_first": [
+          "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsWithoutCodehilite",
+          "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+          "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsHtmlOutput",
+          "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrWithoutCodehilite",
+          "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAndStringAttrsMixed"
+        ]
+      },
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T10:14:38.004+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+      "overlays": [
+        "tests/test_syntax/extensions/test_fenced_code.py"
+      ],
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "selected_by": "bm25",
+      "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T10:14:38.305+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "scope": {
+        "baseline": "b818f419a14b871efc93f18249790456375646c6",
+        "candidate": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc",
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "claim": "50d2b54911241cc048cefa0127cf5f4b52e06d87a3f51d35ee40524772ea298c",
+        "classname": "tests.test_syntax.extensions.test_fenced_code.TestFencedCode",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_syntax/extensions/test_fenced_code.py",
+            "test",
+            "baseline",
+            "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49"
+          ]
+        ],
+        "plan_run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+        "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+        "repeats": 2,
+        "repository": "Python-Markdown/markdown",
+        "scope_version": 2,
+        "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "services": [],
+        "test_file": "tests/test_syntax/extensions/test_fenced_code.py",
+        "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T10:14:38.306+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "scope_digest": "8dd408cd4c00e9fa02ffe2b08041bcd166c316955757cc3e3525acb771a522ac",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:13:20.540+00:00"
+    },
+    {
+      "detail": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:13:20.541+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:14:05.085+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 44.5,
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:failed",
+        "candidate:passed",
+        "baseline:failed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:14:05.086+00:00"
+    },
+    {
+      "detail": "UNVERIFIED",
+      "reasons": [
+        "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+      ],
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:14:05.086+00:00"
+    },
+    {
+      "detail": "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:14:05.086+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "Python-Markdown/markdown"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T10:14:30.235+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "b818f419a14b871efc93f18249790456375646c6",
+        "candidate": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T10:14:30.235+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "b818f419a14b871efc93f18249790456375646c6",
+        "candidate": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T10:14:30.571+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T10:14:30.571+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 11,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T10:14:37.999+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 11,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T10:14:37.999+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 11,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T10:14:38.002+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T10:14:38.003+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T10:14:38.004+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T10:14:38.305+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "8dd408cd4c00e9fa02ffe2b08041bcd166c316955757cc3e3525acb771a522ac"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T12:13:19.908+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T12:13:20.540+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T12:13:20.542+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T12:13:20.542+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "b818f419a14b871efc93f18249790456375646c6",
+        "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49"
+      },
+      "reason": "baseline repeat 1",
+      "result": "failed",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T12:13:31.994+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc",
+        "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T12:13:42.953+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "b818f419a14b871efc93f18249790456375646c6",
+        "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49"
+      },
+      "reason": "baseline repeat 2",
+      "result": "failed",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T12:13:53.925+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc",
+        "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T12:14:05.010+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "UNVERIFIED",
+      "run_id": "markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+      "timestamp": "2026-12-12T12:14:05.083+00:00",
+      "tool": "compare_evidence"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 11,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 0.264,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsWithoutCodehilite",
+          "score": 11.0,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+          "score": 10.0,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsHtmlOutput",
+          "score": 9.0,
+          "change": "added"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrWithoutCodehilite",
+          "score": 8.0,
+          "change": "added"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAndStringAttrsMixed",
+          "score": 7.0,
+          "change": "added"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 2.699,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+          "score": 5.70364801,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrWithoutCodehilite",
+          "score": 5.14824117,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsWithoutCodehilite",
+          "score": 4.41427748,
+          "change": "added"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrHtmlOutput",
+          "score": 2.23630901,
+          "change": "added"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrHtmlOutput",
+          "score": 1.60750756,
+          "change": "added"
+        }
+      ]
+    }
+  ]
+}

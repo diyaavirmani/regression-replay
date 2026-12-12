@@ -1,0 +1,1032 @@
+{
+  "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+  "state": "UNVERIFIED",
+  "final_verdict": "UNVERIFIED",
+  "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+    "created_at": "2026-12-12T11:02:28.327+00:00",
+    "repository": "pyparsing/pyparsing",
+    "repository_url": "https://github.com/pyparsing/pyparsing",
+    "baseline": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+    "candidate": "b3df5294d6f51748868aa8b517add2dd3a5a3313",
+    "claim": {
+      "repository": "pyparsing/pyparsing",
+      "source_url": "https://github.com/pyparsing/pyparsing/issues/444",
+      "issue_title": "Semantics of `validate()` is unclear",
+      "reported_symptom": "I tried with a very simple grammar (taken from https://github.com/pyparsing/pyparsing/blob/master/examples/simpleArith.py) and the `validate()` method fails:\npyparsing.exceptions.RecursiveGrammarException: RecursiveGrammarException:",
+      "triggering_input": "expr = infixNotation(\nexpr.validate()",
+      "expected_behavior": "Not stated in the report: the reporter asks whether a grammar that does not validate is acceptable; read as a claim, expr.validate() on the reported infixNotation grammar completes without RecursiveGrammarException.",
+      "affected_component": "pyparsing ParserElement.validate on an infixNotation grammar",
+      "expected_failure": {
+        "observable": "exception_raised",
+        "exception_types": [
+          "RecursiveGrammarException"
+        ],
+        "assertion_terms": [],
+        "conditions": []
+      },
+      "observable_assertion": "expr.validate() on the reported simpleArith-style infixNotation grammar does not raise RecursiveGrammarException",
+      "uncertainty": [
+        "The report is a question. The maintainer answered that validate() is outdated and can give false positives, and planned to deprecate it."
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "left-recursive grammars, which validate() is meant to reject"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "b957d03ff88c9bba4092f23867b59a29b50cd5fadc14f148bec4a491b6facb7d",
+    "profile_fingerprint": "575578d8cf17bfd0fe1b3783d60c21e8a52b85f5fa19b09b37027636addb081b",
+    "pool_fingerprint": "69de7f59ddf1166bda6bc8b5d8c043409f713cff30e51fdbe676890ffc077d52",
+    "candidate_count": 6,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "118dc0a50ab7095425b5f71a337cac18e18a9fe3d2cc2beb04f8dd53efca27f2",
+        "pool_fingerprint": "69de7f59ddf1166bda6bc8b5d8c043409f713cff30e51fdbe676890ffc077d52",
+        "candidate_count": 6,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 6.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 5.0,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 4.0,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 3.0,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 2.0,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 1.0,
+            "rank": 5
+          }
+        ],
+        "latency_ms": 0.215,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "118dc0a50ab7095425b5f71a337cac18e18a9fe3d2cc2beb04f8dd53efca27f2",
+        "pool_fingerprint": "69de7f59ddf1166bda6bc8b5d8c043409f713cff30e51fdbe676890ffc077d52",
+        "candidate_count": 6,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 1.65964353,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 0.10775779,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 0.10649088,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 0.10649088,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 0.10525341,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "score": 0.1028628,
+            "rank": 5
+          }
+        ],
+        "latency_ms": 1.883,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "classname": "tests.test_unit.Test02_WithoutPackrat",
+        "name": "testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "test_file": "tests/test_unit.py",
+        "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+        "overlays": [
+          {
+            "path": "tests/test_unit.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_unit.py\n+++ overlay/tests/test_unit.py\n@@ -9112,5 +9112,6 @@\n             try:\n                 grmr.streamline()\n-                grmr.validate()\n+                with self.assertWarns(DeprecationWarning, msg=\"failed to warn validate() is deprecated\"):\n+                    grmr.validate()\n                 self.assertTrue(isValid, \"validate() accepted invalid grammar \" + gnam)\n             except pp.RecursiveGrammarException as rge:\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 6 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 600,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "classname": "tests.test_unit.Test02_WithoutPackrat",
+        "name": "testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "test_file": "tests/test_unit.py",
+        "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+        "overlays": [
+          {
+            "path": "tests/test_unit.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_unit.py\n+++ overlay/tests/test_unit.py\n@@ -9112,5 +9112,6 @@\n             try:\n                 grmr.streamline()\n-                grmr.validate()\n+                with self.assertWarns(DeprecationWarning, msg=\"failed to warn validate() is deprecated\"):\n+                    grmr.validate()\n                 self.assertTrue(isValid, \"validate() accepted invalid grammar \" + gnam)\n             except pp.RecursiveGrammarException as rge:\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 6 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "UNVERIFIED",
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "expr.validate() on the reported simpleArith-style infixNotation grammar does not raise RecursiveGrammarException",
+          "left-recursive grammars, which validate() is meant to reject"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+        ],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "b957d03ff88c9bba4092f23867b59a29b50cd5fadc14f148bec4a491b6facb7d"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "not assessed",
+        "present": [],
+        "missing": [],
+        "detail": "the claim names no literal input values to compare"
+      },
+      "observed": {
+        "status": "different condition",
+        "detail": "every baseline run failed at test_unit.py:9126, but expected ['RecursiveGrammarException'], observed AssertionError"
+      },
+      "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "failed",
+          "revision": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+          "exit_code": 1,
+          "duration_s": 8.657,
+          "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+          "started_at": "2026-12-12T12:15:43.787+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "expected ['RecursiveGrammarException'], observed AssertionError",
+          "imported_module": {
+            "file": "/tmp/rr-site/pyparsing/__init__.py",
+            "files": {
+              "__init__.py": "a02c44f118eec517d506b591767e146e061b4ce527dd9b3e5302d3aaf1430a79",
+              "actions.py": "d39b9a20f3b39c93d0ed5811766182986e2c0e750fb7082fe6a39822a6cbd946",
+              "common.py": "62e342aaeb72e61fe4534be15da4919a7951ec932516c3ce1cfdd1b8f743bd7c",
+              "core.py": "530c54ae2e6a502122ebbb11ae08134ccbc42401116117e3686ac94c31b87b77",
+              "diagram/__init__.py": "c76c794580202170f3f0a33d6069dfe976b05777c0233678823104e2103f16af",
+              "exceptions.py": "624c78e483571ff8a1752f0873861495f23b2c1bf67f5b7aaf4dbebf91b78bc9",
+              "helpers.py": "375890ce1f94ee2c2911e61be498d0465a75fc183cc26b7bde7ad29ffdfeb5fb",
+              "results.py": "6c020232909327d13250164dc02e4f44e58bef59083b5963f2c04d901a96032c",
+              "testing.py": "7899dc834a7cdf39b51533ef33d6ae353ea86af22f5da89b9911437f5aa6c246",
+              "unicode.py": "c142bc031861331e4778bb05161d2034a053e36bfb510c33ed0302f50cfa42a8",
+              "util.py": "0f957bc7b125a09bca6757fd2a687307c2bbfb09dbb2c896d237a705949b641d"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_unit.Test02_WithoutPackrat",
+            "name": "testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "status": "failed",
+            "duration_s": 0.008,
+            "failure_type": "AssertionError",
+            "failure_message": "AssertionError: DeprecationWarning not triggered : failed to warn validate() is deprecated",
+            "failure_location": "test_unit.py:9126",
+            "failing_line": "testValidation(fwd, \"fwd\", isValid=True)",
+            "production_frames": [],
+            "trace_excerpt": "self = <tests.test_unit.Test02_WithoutPackrat testMethod=testValidateCorrectlyDetectsInvalidLeftRecursion>\n\n    def testValidateCorrectlyDetectsInvalidLeftRecursion(self):\n        # test validate\n        print(\"verify behavior of validate()\")\n        if IRON_PYTHON_ENV:\n            print(\"disable this test under IronPython\")\n            return\n    \n        def testValidation(grmr, gnam, isValid):\n            try:\n                grmr.streamline()\n                with self.assertWarns(DeprecationWarning, msg=\"failed to warn validate() is deprecated\"):\n                    grmr.validate()\n                self.assertTrue(isValid, \"validate() accepted invalid grammar \" + gnam)\n            except pp.RecursiveGrammarException as rge:\n                print(grmr)\n                print(rge)\n                self.assertFalse(isValid, \"validate() rejected valid grammar \" + gnam)\n    \n        fwd = pp.Forward()\n        g1 = pp.OneOrMore((pp.Literal(\"A\") + \"B\" + \"C\") | fwd)\n        g2 = (\"C\" + g1)[...]\n        fwd <<= pp.Group(g2)\n>       testValidation(fwd, \"fwd\", isValid=True)\n\ntests/test_unit.py:9126: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_unit.py:9114: in testValidation\n    with self.assertWarns(DeprecationWarning, msg=\"failed to warn validate() is deprecated\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/contextlib.py:144: in __exit__\n    next(self.gen)\ntests/test_unit.py:115: in assertWarns\n    with super().assertWarns(expected_warning_type, msg=msg) as ar:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: DeprecationWarning not triggered : failed to warn validate() is deprecated",
+            "assertion": {
+              "location": "test_unit.py:9126",
+              "source_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+              "statement": "testValidation(fwd, \"fwd\", isValid=True)",
+              "message": "DeprecationWarning not triggered : failed to warn validate() is deprecated",
+              "bindings": {
+                "self": "<tests.test_unit.Test02_WithoutPackrat testMethod=testValidateCorrectlyDetectsInvalidLeftRecursion>"
+              },
+              "parameter": null,
+              "inputs": [
+                "fwd"
+              ],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "25c20aa65ec89d76cd3fd082fa1f03bb73b4270af06915be6476f682b72300d0"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "b3df5294d6f51748868aa8b517add2dd3a5a3313",
+          "exit_code": 0,
+          "duration_s": 7.423,
+          "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+          "started_at": "2026-12-12T12:15:54.036+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/pyparsing/__init__.py",
+            "files": {
+              "__init__.py": "a02c44f118eec517d506b591767e146e061b4ce527dd9b3e5302d3aaf1430a79",
+              "actions.py": "d39b9a20f3b39c93d0ed5811766182986e2c0e750fb7082fe6a39822a6cbd946",
+              "common.py": "62e342aaeb72e61fe4534be15da4919a7951ec932516c3ce1cfdd1b8f743bd7c",
+              "core.py": "5f3d10930cec907ab0f443644618f1e413f99ef140732a49074040f82756334e",
+              "diagram/__init__.py": "c76c794580202170f3f0a33d6069dfe976b05777c0233678823104e2103f16af",
+              "exceptions.py": "624c78e483571ff8a1752f0873861495f23b2c1bf67f5b7aaf4dbebf91b78bc9",
+              "helpers.py": "375890ce1f94ee2c2911e61be498d0465a75fc183cc26b7bde7ad29ffdfeb5fb",
+              "results.py": "6c020232909327d13250164dc02e4f44e58bef59083b5963f2c04d901a96032c",
+              "testing.py": "7899dc834a7cdf39b51533ef33d6ae353ea86af22f5da89b9911437f5aa6c246",
+              "unicode.py": "c142bc031861331e4778bb05161d2034a053e36bfb510c33ed0302f50cfa42a8",
+              "util.py": "0f957bc7b125a09bca6757fd2a687307c2bbfb09dbb2c896d237a705949b641d"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_unit.Test02_WithoutPackrat",
+            "name": "testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "status": "passed",
+            "duration_s": 0.006,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "61bacf52ec922501dc8c5889b942c6baf3f02c9c534e3ab6ed2830f0bc993cc9"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "failed",
+          "revision": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+          "exit_code": 1,
+          "duration_s": 7.889,
+          "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+          "started_at": "2026-12-12T12:16:03.260+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "expected ['RecursiveGrammarException'], observed AssertionError",
+          "imported_module": {
+            "file": "/tmp/rr-site/pyparsing/__init__.py",
+            "files": {
+              "__init__.py": "a02c44f118eec517d506b591767e146e061b4ce527dd9b3e5302d3aaf1430a79",
+              "actions.py": "d39b9a20f3b39c93d0ed5811766182986e2c0e750fb7082fe6a39822a6cbd946",
+              "common.py": "62e342aaeb72e61fe4534be15da4919a7951ec932516c3ce1cfdd1b8f743bd7c",
+              "core.py": "530c54ae2e6a502122ebbb11ae08134ccbc42401116117e3686ac94c31b87b77",
+              "diagram/__init__.py": "c76c794580202170f3f0a33d6069dfe976b05777c0233678823104e2103f16af",
+              "exceptions.py": "624c78e483571ff8a1752f0873861495f23b2c1bf67f5b7aaf4dbebf91b78bc9",
+              "helpers.py": "375890ce1f94ee2c2911e61be498d0465a75fc183cc26b7bde7ad29ffdfeb5fb",
+              "results.py": "6c020232909327d13250164dc02e4f44e58bef59083b5963f2c04d901a96032c",
+              "testing.py": "7899dc834a7cdf39b51533ef33d6ae353ea86af22f5da89b9911437f5aa6c246",
+              "unicode.py": "c142bc031861331e4778bb05161d2034a053e36bfb510c33ed0302f50cfa42a8",
+              "util.py": "0f957bc7b125a09bca6757fd2a687307c2bbfb09dbb2c896d237a705949b641d"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_unit.Test02_WithoutPackrat",
+            "name": "testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "status": "failed",
+            "duration_s": 0.009,
+            "failure_type": "AssertionError",
+            "failure_message": "AssertionError: DeprecationWarning not triggered : failed to warn validate() is deprecated",
+            "failure_location": "test_unit.py:9126",
+            "failing_line": "testValidation(fwd, \"fwd\", isValid=True)",
+            "production_frames": [],
+            "trace_excerpt": "self = <tests.test_unit.Test02_WithoutPackrat testMethod=testValidateCorrectlyDetectsInvalidLeftRecursion>\n\n    def testValidateCorrectlyDetectsInvalidLeftRecursion(self):\n        # test validate\n        print(\"verify behavior of validate()\")\n        if IRON_PYTHON_ENV:\n            print(\"disable this test under IronPython\")\n            return\n    \n        def testValidation(grmr, gnam, isValid):\n            try:\n                grmr.streamline()\n                with self.assertWarns(DeprecationWarning, msg=\"failed to warn validate() is deprecated\"):\n                    grmr.validate()\n                self.assertTrue(isValid, \"validate() accepted invalid grammar \" + gnam)\n            except pp.RecursiveGrammarException as rge:\n                print(grmr)\n                print(rge)\n                self.assertFalse(isValid, \"validate() rejected valid grammar \" + gnam)\n    \n        fwd = pp.Forward()\n        g1 = pp.OneOrMore((pp.Literal(\"A\") + \"B\" + \"C\") | fwd)\n        g2 = (\"C\" + g1)[...]\n        fwd <<= pp.Group(g2)\n>       testValidation(fwd, \"fwd\", isValid=True)\n\ntests/test_unit.py:9126: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_unit.py:9114: in testValidation\n    with self.assertWarns(DeprecationWarning, msg=\"failed to warn validate() is deprecated\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/contextlib.py:144: in __exit__\n    next(self.gen)\ntests/test_unit.py:115: in assertWarns\n    with super().assertWarns(expected_warning_type, msg=msg) as ar:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: DeprecationWarning not triggered : failed to warn validate() is deprecated",
+            "assertion": {
+              "location": "test_unit.py:9126",
+              "source_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+              "statement": "testValidation(fwd, \"fwd\", isValid=True)",
+              "message": "DeprecationWarning not triggered : failed to warn validate() is deprecated",
+              "bindings": {
+                "self": "<tests.test_unit.Test02_WithoutPackrat testMethod=testValidateCorrectlyDetectsInvalidLeftRecursion>"
+              },
+              "parameter": null,
+              "inputs": [
+                "fwd"
+              ],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "12a5d46e8c2b27160b2de4906e83580944c98fa88a807552cba508bc4a666dce"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "b3df5294d6f51748868aa8b517add2dd3a5a3313",
+          "exit_code": 0,
+          "duration_s": 7.205,
+          "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+          "started_at": "2026-12-12T12:16:12.750+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/pyparsing/__init__.py",
+            "files": {
+              "__init__.py": "a02c44f118eec517d506b591767e146e061b4ce527dd9b3e5302d3aaf1430a79",
+              "actions.py": "d39b9a20f3b39c93d0ed5811766182986e2c0e750fb7082fe6a39822a6cbd946",
+              "common.py": "62e342aaeb72e61fe4534be15da4919a7951ec932516c3ce1cfdd1b8f743bd7c",
+              "core.py": "5f3d10930cec907ab0f443644618f1e413f99ef140732a49074040f82756334e",
+              "diagram/__init__.py": "c76c794580202170f3f0a33d6069dfe976b05777c0233678823104e2103f16af",
+              "exceptions.py": "624c78e483571ff8a1752f0873861495f23b2c1bf67f5b7aaf4dbebf91b78bc9",
+              "helpers.py": "375890ce1f94ee2c2911e61be498d0465a75fc183cc26b7bde7ad29ffdfeb5fb",
+              "results.py": "6c020232909327d13250164dc02e4f44e58bef59083b5963f2c04d901a96032c",
+              "testing.py": "7899dc834a7cdf39b51533ef33d6ae353ea86af22f5da89b9911437f5aa6c246",
+              "unicode.py": "c142bc031861331e4778bb05161d2034a053e36bfb510c33ed0302f50cfa42a8",
+              "util.py": "0f957bc7b125a09bca6757fd2a687307c2bbfb09dbb2c896d237a705949b641d"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_unit.Test02_WithoutPackrat",
+            "name": "testValidateCorrectlyDetectsInvalidLeftRecursion",
+            "status": "passed",
+            "duration_s": 0.007,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "d6f334c63a3f005a9dfdc0f4e1e8f38caf6a2990ee377f89e3d9610dfb17f8b9"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "687bbd54b282274c73cf214a6763059e8bb60e5d5f62cebb8d28bdcc3293889f",
+      "plan_run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:15:41.886+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/pyparsing/pyparsing/issues/444",
+      "detail": "report, profile and revisions received",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T11:01:56.328+00:00"
+    },
+    {
+      "baseline": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+      "baseline_commit": {
+        "author": "ptmcg",
+        "date": "2022-11-06T17:31:29-06:00",
+        "sha": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+        "subject": "Update proposed release timings for 3.1.0 and 4.0"
+      },
+      "candidate": "b3df5294d6f51748868aa8b517add2dd3a5a3313",
+      "candidate_commit": {
+        "author": "ptmcg",
+        "date": "2022-11-06T17:52:04-06:00",
+        "sha": "b3df5294d6f51748868aa8b517add2dd3a5a3313",
+        "subject": "Deprecate ParserElement.validate() (Issue #444)"
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T11:01:56.592+00:00"
+    },
+    {
+      "claim_fingerprint": "b957d03ff88c9bba4092f23867b59a29b50cd5fadc14f148bec4a491b6facb7d",
+      "detail": "structured claim frozen before execution",
+      "observable": "exception_raised",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T11:01:56.593+00:00"
+    },
+    {
+      "candidate_count": 6,
+      "detail": "6 candidate tests",
+      "notes": [
+        "changed production symbols: core",
+        "changed test files: 1",
+        "static node IDs for 1 file(s): read from source; no repository code ran"
+      ],
+      "pool_fingerprint": "69de7f59ddf1166bda6bc8b5d8c043409f713cff30e51fdbe676890ffc077d52",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T11:02:27.849+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "118dc0a50ab7095425b5f71a337cac18e18a9fe3d2cc2beb04f8dd53efca27f2",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "pytest:tests/test_unit.py::Test04_WithPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testValidateCorrectlyDetectsInvalidLeftRecursion"
+        ],
+        "changed_first": [
+          "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "pytest:tests/test_unit.py::Test04_WithPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testValidateCorrectlyDetectsInvalidLeftRecursion"
+        ]
+      },
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T11:02:27.853+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+      "overlays": [
+        "tests/test_unit.py"
+      ],
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "selected_by": "bm25",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T11:02:28.328+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "scope": {
+        "baseline": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+        "candidate": "b3df5294d6f51748868aa8b517add2dd3a5a3313",
+        "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "claim": "b957d03ff88c9bba4092f23867b59a29b50cd5fadc14f148bec4a491b6facb7d",
+        "classname": "tests.test_unit.Test02_WithoutPackrat",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 600
+        },
+        "name": "testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_unit.py",
+            "test",
+            "baseline",
+            "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef"
+          ]
+        ],
+        "plan_run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+        "profile_fingerprint": "575578d8cf17bfd0fe1b3783d60c21e8a52b85f5fa19b09b37027636addb081b",
+        "repeats": 2,
+        "repository": "pyparsing/pyparsing",
+        "scope_version": 2,
+        "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "services": [],
+        "test_file": "tests/test_unit.py",
+        "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T11:02:28.329+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "scope_digest": "687bbd54b282274c73cf214a6763059e8bb60e5d5f62cebb8d28bdcc3293889f",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:15:42.624+00:00"
+    },
+    {
+      "detail": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:15:42.625+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:16:20.601+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 38.0,
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:failed",
+        "candidate:passed",
+        "baseline:failed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:16:20.601+00:00"
+    },
+    {
+      "detail": "UNVERIFIED",
+      "reasons": [
+        "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+      ],
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:16:20.602+00:00"
+    },
+    {
+      "detail": "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:16:20.602+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "pyparsing/pyparsing"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T11:01:56.328+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+        "candidate": "b3df5294d6f51748868aa8b517add2dd3a5a3313"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T11:01:56.329+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+        "candidate": "b3df5294d6f51748868aa8b517add2dd3a5a3313"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T11:01:56.593+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T11:01:56.593+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 6,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T11:02:27.849+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 6,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T11:02:27.850+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 6,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T11:02:27.852+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T11:02:27.852+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T11:02:27.853+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T11:02:28.329+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "687bbd54b282274c73cf214a6763059e8bb60e5d5f62cebb8d28bdcc3293889f"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T12:15:41.887+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T12:15:42.623+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T12:15:42.625+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T12:15:42.626+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+        "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef"
+      },
+      "reason": "baseline repeat 1",
+      "result": "failed",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T12:15:52.933+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "b3df5294d6f51748868aa8b517add2dd3a5a3313",
+        "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T12:16:01.947+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+        "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef"
+      },
+      "reason": "baseline repeat 2",
+      "result": "failed",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T12:16:11.651+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "b3df5294d6f51748868aa8b517add2dd3a5a3313",
+        "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T12:16:20.524+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "UNVERIFIED",
+      "run_id": "pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+      "timestamp": "2026-12-12T12:16:20.600+00:00",
+      "tool": "compare_evidence"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 6,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 0.215,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "score": 6.0,
+          "change": "modified"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "score": 5.0,
+          "change": "modified"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "score": 4.0,
+          "change": "modified"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "score": 3.0,
+          "change": "modified"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "score": 2.0,
+          "change": "modified"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 1.883,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "score": 1.65964353,
+          "change": "modified"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "score": 0.10775779,
+          "change": "modified"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "score": 0.10649088,
+          "change": "modified"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "score": 0.10649088,
+          "change": "modified"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testValidateCorrectlyDetectsInvalidLeftRecursion",
+          "score": 0.10525341,
+          "change": "modified"
+        }
+      ]
+    }
+  ]
+}

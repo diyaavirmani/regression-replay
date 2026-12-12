@@ -1,0 +1,311 @@
+{
+  "attempt": {
+    "attempt": 1,
+    "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+    "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+    "classname": "tests.test_grouping",
+    "name": "test_comparison_with_strings[NOT LIKE]",
+    "test_file": "tests/test_grouping.py",
+    "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782",
+    "overlays": [],
+    "services": [],
+    "selected_by": "bm25",
+    "selection_reason": "rank 1 of 113 by bm25 (bm25(k1=1.5,b=0.75))",
+    "guided": false
+  },
+  "decision": {
+    "verdict": "NOT_DEMONSTRATED",
+    "reasons": [
+      "the test passed on both revisions, so it cannot detect the reported bug"
+    ],
+    "proves": [],
+    "does_not_prove": [
+      "sqlparse.split(raw), called with no options, returns statements without the trailing semicolon",
+      "an opt-in option that strips semicolons (the report's alternative)"
+    ],
+    "next_action": "try one distinct candidate that covers the missing condition",
+    "missing_evidence": [],
+    "rules": "3",
+    "proof": [],
+    "versions": {
+      "workflow": "1",
+      "rules": "3",
+      "evidence_schema": "1",
+      "claim_fingerprint": "5523141884616d55e506650b7aea13e5b1a2128db64e88c539ea4e6517205988"
+    }
+  },
+  "runs": [
+    {
+      "side": "baseline",
+      "repeat": 1,
+      "revision": "6eca7aeb407235d7053508a49e2262a395d56b67",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+      "test_file": "tests/test_grouping.py",
+      "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782",
+      "overlay_digest": null,
+      "started_at": "2026-12-12T12:11:18.144+00:00",
+      "finished_at": "2026-12-12T12:11:24.046+00:00",
+      "duration_s": 5.902,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "3b16c7c4f3fc2a77eea472e9f5acd5e83df5b1f3cfb3d44ea889564a54c7fecc"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_grouping",
+          "name": "test_comparison_with_strings[NOT LIKE]",
+          "status": "passed",
+          "duration_s": 0.015,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "3835288a70c3348e48d6e0fef21572beaa2fc6f600c77311b889db04ae8c0a04",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "70877dbe7cf42a9b618379637675f621debebf3d33a4a1e8315fc5a84604b185",
+          "engine/grouping.py": "8a447508b75422d9943ffb965f4ebec9237ee755da091c5f3f4ea7a9cdfa23db",
+          "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "3dc4bb0a494dfaaa667d8848778a064f251bedabb5034683fb6d513ff6ec7d06",
+          "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+          "filters/others.py": "c39316fc8107cb4ed387236b38177a4208cceee65cf25b3e68667dd21a4f2e65",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+          "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+          "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+          "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+          "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/baseline-1",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 1,
+      "revision": "115e208bd340f175b23964524670418fe6f72c31",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+      "test_file": "tests/test_grouping.py",
+      "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782",
+      "overlay_digest": null,
+      "started_at": "2026-12-12T12:11:25.569+00:00",
+      "finished_at": "2026-12-12T12:11:31.780+00:00",
+      "duration_s": 6.211,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "df27a5f0e9379947dd24b058059fa4743d3ee7ccbcf1ec5eccd898a7de54b17a"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_grouping",
+          "name": "test_comparison_with_strings[NOT LIKE]",
+          "status": "passed",
+          "duration_s": 0.033,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "9a95d8e515593e7fd194d922a03af735d9dfc8a7688a6138e1e93a19dde9378e",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+          "engine/grouping.py": "8a447508b75422d9943ffb965f4ebec9237ee755da091c5f3f4ea7a9cdfa23db",
+          "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+          "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+          "filters/others.py": "3ff7865433c8eecc79ebd8397db5258a31cabf552e5aa730d0228e91cb0b5f94",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+          "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+          "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+          "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+          "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-1",
+      "observations": []
+    },
+    {
+      "side": "baseline",
+      "repeat": 2,
+      "revision": "6eca7aeb407235d7053508a49e2262a395d56b67",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+      "test_file": "tests/test_grouping.py",
+      "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782",
+      "overlay_digest": null,
+      "started_at": "2026-12-12T12:11:33.086+00:00",
+      "finished_at": "2026-12-12T12:11:39.498+00:00",
+      "duration_s": 6.412,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "1f7a8925e47a338e76523e852ab13b7f331df1aef3deee8ed7bfe2479d27e4ac"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_grouping",
+          "name": "test_comparison_with_strings[NOT LIKE]",
+          "status": "passed",
+          "duration_s": 0.013,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "3835288a70c3348e48d6e0fef21572beaa2fc6f600c77311b889db04ae8c0a04",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "70877dbe7cf42a9b618379637675f621debebf3d33a4a1e8315fc5a84604b185",
+          "engine/grouping.py": "8a447508b75422d9943ffb965f4ebec9237ee755da091c5f3f4ea7a9cdfa23db",
+          "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "3dc4bb0a494dfaaa667d8848778a064f251bedabb5034683fb6d513ff6ec7d06",
+          "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+          "filters/others.py": "c39316fc8107cb4ed387236b38177a4208cceee65cf25b3e68667dd21a4f2e65",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+          "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+          "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+          "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+          "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/baseline-2",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 2,
+      "revision": "115e208bd340f175b23964524670418fe6f72c31",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+      "test_file": "tests/test_grouping.py",
+      "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782",
+      "overlay_digest": null,
+      "started_at": "2026-12-12T12:11:40.886+00:00",
+      "finished_at": "2026-12-12T12:11:46.899+00:00",
+      "duration_s": 6.014,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "b36cdf9e81cc94dc99c0217577ec215ed1e85df784a2141f2eef518c1d1c3a34"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_grouping",
+          "name": "test_comparison_with_strings[NOT LIKE]",
+          "status": "passed",
+          "duration_s": 0.009,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "9a95d8e515593e7fd194d922a03af735d9dfc8a7688a6138e1e93a19dde9378e",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+          "engine/grouping.py": "8a447508b75422d9943ffb965f4ebec9237ee755da091c5f3f4ea7a9cdfa23db",
+          "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+          "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+          "filters/others.py": "3ff7865433c8eecc79ebd8397db5258a31cabf552e5aa730d0228e91cb0b5f94",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+          "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+          "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+          "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+          "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-2",
+      "observations": []
+    }
+  ]
+}

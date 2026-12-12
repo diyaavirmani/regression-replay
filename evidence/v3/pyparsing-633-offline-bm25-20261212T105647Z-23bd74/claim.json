@@ -1,0 +1,32 @@
+{
+  "repository": "pyparsing/pyparsing",
+  "source_url": "https://github.com/pyparsing/pyparsing/issues/633",
+  "issue_title": "Unexpected Behavior of Recursive `leave_whitespace` with `match_previous_expr`",
+  "reported_symptom": "However, when `leave_whitespace(recursive=True)` is used, the matcher incorrectly matches both `1:1` AND `1:2`, which deviates from the expected result.",
+  "triggering_input": "first = pp.Char(pp.nums)\nsecond = pp.match_previous_expr(first)\nmatch_expr = first + \":\" + second\nmatch_expr.leave_whitespace(recursive)\ntests = [\"1:1\", \"1:2\", \"1:a\"]",
+  "expected_behavior": "As I understand from the documentation, the matcher `match_expr = first + \":\" + second` should only match `1:1`, and not `1:2` or `1:a`.",
+  "affected_component": "pyparsing.match_previous_expr with ParserElement.leave_whitespace(recursive=True)",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported second input, which must not match",
+        "any_of": [
+          "\"1:2\""
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "after leave_whitespace(recursive=True), scan_string(\"1:2\") finds no match",
+  "uncertainty": [
+    "The issue was still open in the snapshot although a maintainer wrote 'Fix will be in the next release.'"
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "leave_whitespace without recursion, which the report says already works"
+  ],
+  "proof": null
+}

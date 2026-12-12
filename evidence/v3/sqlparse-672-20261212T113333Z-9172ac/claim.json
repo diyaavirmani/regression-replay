@@ -1,0 +1,35 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "source_url": "https://github.com/andialbrecht/sqlparse/issues/672",
+  "issue_title": "Error when copying a statement",
+  "reported_symptom": "The following minimal code yields an error.\nTypeError: '_TokenType' object is not callable",
+  "triggering_input": "query = 'SELECT * FROM adults WHERE age < 20'\nparsed = sqlparse.parse(query)[0]\ncopied_parsed = copy.deepcopy(parsed)",
+  "expected_behavior": "Not stated in the report: copy.deepcopy(parsed) completes and returns a copy of the parsed statement instead of raising TypeError.",
+  "affected_component": "copy.deepcopy of a parsed sqlparse statement (sqlparse.sql / sqlparse.tokens)",
+  "expected_failure": {
+    "observable": "exception_raised",
+    "exception_types": [
+      "TypeError"
+    ],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported query that is parsed and then deep-copied",
+        "any_of": [
+          "SELECT * FROM adults WHERE age < 20"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "copy.deepcopy of the statement parsed from 'SELECT * FROM adults WHERE age < 20' does not raise TypeError",
+  "uncertainty": [
+    "The report gives no expected output, only the error.",
+    "The TypeError is raised by the standard library's copy module calling an attribute of a token type; whether a sqlparse frame is on the stack at the raise is not known from the report."
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "copy.copy, pickling and other statements than the reported query"
+  ],
+  "proof": null
+}

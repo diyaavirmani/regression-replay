@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_split.py F                                                    [100%]
+
+=================================== FAILURES ===================================
+____________________ test_split_begin_transaction_formatted ____________________
+
+    def test_split_begin_transaction_formatted():  # issue826
+        # Test with formatted SQL (newlines between BEGIN and TRANSACTION)
+        sql = """BEGIN
+    TRANSACTION;
+    DELETE FROM "schema"."table_a" USING "table_a_temp" WHERE "schema"."table_a"."id" = "table_a_temp"."id";
+    INSERT INTO "schema"."table_a" SELECT * FROM "table_a_temp";
+    END
+    TRANSACTION;"""
+        stmts = sqlparse.split(sql)
+>       assert len(stmts) == 4
+E       assert 1 == 4
+E        +  where 1 = len(['BEGIN\nTRANSACTION;\nDELETE FROM "schema"."table_a" USING "table_a_temp" WHERE "schema"."table_a"."id" = "table_a_temp"."id";\nINSERT INTO "schema"."table_a" SELECT * FROM "table_a_temp";\nEND\nTRANSACTION;'])
+
+tests/test_split.py:282: AssertionError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_split.py::test_split_begin_transaction_formatted - assert 1...
+============================== 1 failed in 0.28s ===============================

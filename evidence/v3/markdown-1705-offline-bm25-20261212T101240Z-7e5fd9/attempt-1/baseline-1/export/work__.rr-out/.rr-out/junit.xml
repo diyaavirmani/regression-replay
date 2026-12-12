@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.354" timestamp="2026-12-12T12:11:58.081617+00:00" hostname="c0dce51dd759"><testcase classname="tests.test_syntax.extensions.test_toc.TestTOCWithAttrList" name="testBareIdAttribute" time="0.016"><failure message="TypeError: expected string or bytes-like object, got 'NoneType'">self = &lt;tests.test_syntax.extensions.test_toc.TestTOCWithAttrList testMethod=testBareIdAttribute&gt;
+
+    def testBareIdAttribute(self):
+        # The `attr_list` extension writes bare attributes with a value of
+        # None. A valueless `id` is no id at all, so `toc` generates a slug
+        # for it like for any other id-less heading instead of raising a
+        # `TypeError`.
+&gt;       self.assertMarkdownRenders(
+            '#d {id}',
+            '&lt;h1 id="d"&gt;d&lt;/h1&gt;'
+        )
+
+tests/test_syntax/extensions/test_toc.py:1593: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:76: in assertMarkdownRenders
+    output = md.convert(source)
+             ^^^^^^^^^^^^^^^^^^
+markdown/core.py:374: in convert
+    newRoot = treeprocessor.run(root)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+markdown/extensions/toc.py:417: in run
+    'id': unescape(el.attrib["id"]),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+markdown/extensions/toc.py:124: in unescape
+    return c.unescape(text)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;markdown.treeprocessors.UnescapeTreeprocessor object at 0x7f3ecd91fc50&gt;
+text = None
+
+    def unescape(self, text: str) -&gt; str:
+&gt;       return self.RE.sub(self._unescape, text)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: expected string or bytes-like object, got 'NoneType'
+
+markdown/treeprocessors.py:470: TypeError</failure></testcase></testsuite></testsuites>

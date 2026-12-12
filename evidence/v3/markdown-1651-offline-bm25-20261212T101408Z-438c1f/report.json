@@ -1,0 +1,1074 @@
+{
+  "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+  "state": "UNVERIFIED",
+  "final_verdict": "UNVERIFIED",
+  "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+    "created_at": "2026-12-12T10:14:15.047+00:00",
+    "repository": "Python-Markdown/markdown",
+    "repository_url": "https://github.com/Python-Markdown/markdown",
+    "baseline": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+    "candidate": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+    "claim": {
+      "repository": "Python-Markdown/markdown",
+      "source_url": "https://github.com/Python-Markdown/markdown/issues/1651",
+      "issue_title": "Text after an unclosed end tag such as `</dev/null` is dropped on Python 3.13.6+",
+      "reported_symptom": "On recent Python releases, a `</` followed by a letter with no closing `>` drops the rest of the document from the output.\n<p>Run `cmd 2</p>",
+      "triggering_input": "markdown.markdown(\"Run `cmd 2</dev/null` here.\\n\\nThis paragraph disappears.\")",
+      "expected_behavior": "Python 3.13.5 and earlier:\n<p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n<p>This paragraph disappears.</p>",
+      "affected_component": "markdown raw HTML handling (markdown.htmlparser) of an unterminated end tag",
+      "expected_failure": {
+        "observable": "assertion_mismatch",
+        "exception_types": [],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported code span holding an unterminated end tag",
+            "any_of": [
+              "Run `cmd 2</dev/null` here."
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "the reported text renders the code span and keeps the following paragraph",
+      "uncertainty": [
+        "The report says the trigger is the Python version: text is lost on Python 3.12.14 and 3.13.6+, kept on 3.13.5 and earlier. The pinned image runs CPython 3.12.15."
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "other unterminated tags than the reported `</dev/null` inside a code span"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "4235b5565222da769b95dae7fd15b50cd6cd8a33076f44593f3d22f0c9667f6e",
+    "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+    "pool_fingerprint": "05c009fd930af8b7f0e17f8c94d528544115eba838c86b91f1537a7c889e464d",
+    "candidate_count": 3,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "307011c5bdd03ee88496508190df45dc3815cdd693a1847339ee5c5e5904953c",
+        "pool_fingerprint": "05c009fd930af8b7f0e17f8c94d528544115eba838c86b91f1537a7c889e464d",
+        "candidate_count": 3,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+            "score": 3.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+            "score": 2.0,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+            "score": 1.0,
+            "rank": 2
+          }
+        ],
+        "latency_ms": 0.157,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "307011c5bdd03ee88496508190df45dc3815cdd693a1847339ee5c5e5904953c",
+        "pool_fingerprint": "05c009fd930af8b7f0e17f8c94d528544115eba838c86b91f1537a7c889e464d",
+        "candidate_count": 3,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+            "score": 2.2043329,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+            "score": 0.88592297,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+            "score": 0.19075913,
+            "rank": 2
+          }
+        ],
+        "latency_ms": 1.608,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "classname": "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks",
+        "name": "test_unterminated_endtag_in_code_span",
+        "test_file": "tests/test_syntax/blocks/test_html_blocks.py",
+        "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+        "overlays": [
+          {
+            "path": "tests/test_syntax/blocks/test_html_blocks.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_syntax/blocks/test_html_blocks.py\n+++ overlay/tests/test_syntax/blocks/test_html_blocks.py\n@@ -1788,2 +1788,59 @@\n             )\n         )\n+\n+    def test_unterminated_endtag_in_code_span(self):\n+        \"\"\"Ensure an unterminated end tag does not swallow the remaining content.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            'Run `cmd 2</dev/null` here.\\n\\nThis paragraph should not disappear.',\n+            self.dedent(\n+                '''\n+                <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n+                <p>This paragraph should not disappear.</p>\n+                '''\n+            )\n+        )\n+\n+    def test_additional_tail_cases(self):\n+        \"\"\"Ensure various tail cases survive.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                \"\"\"\n+                `</dev` z > q\n+\n+                `</ab c` z\n+\n+                `</dev/` > q\n+\n+                `</dev/null` z > q\n+\n+                `</ab c>` z\n+                \"\"\"\n+            ),\n+            self.dedent(\n+                \"\"\"\n+                <p><code>&lt;/dev</code> z &gt; q</p>\n+                <p><code>&lt;/ab c</code> z</p>\n+                <p><code>&lt;/dev/</code> &gt; q</p>\n+                <p><code>&lt;/dev/null</code> z &gt; q</p>\n+                <p><code>&lt;/ab c&gt;</code> z</p>\n+                \"\"\"\n+            )\n+        )\n+\n+    def test_unterminated_endtag(self):\n+        \"\"\"Ensure an unterminated end tag is treated as text.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            'foo </bar\\n\\nbaz',\n+            self.dedent(\n+                '''\n+                <p>foo &lt;/bar</p>\n+                <p>baz</p>\n+                '''\n+            )\n+        )\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 3 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 300,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "classname": "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks",
+        "name": "test_unterminated_endtag_in_code_span",
+        "test_file": "tests/test_syntax/blocks/test_html_blocks.py",
+        "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+        "overlays": [
+          {
+            "path": "tests/test_syntax/blocks/test_html_blocks.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_syntax/blocks/test_html_blocks.py\n+++ overlay/tests/test_syntax/blocks/test_html_blocks.py\n@@ -1788,2 +1788,59 @@\n             )\n         )\n+\n+    def test_unterminated_endtag_in_code_span(self):\n+        \"\"\"Ensure an unterminated end tag does not swallow the remaining content.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            'Run `cmd 2</dev/null` here.\\n\\nThis paragraph should not disappear.',\n+            self.dedent(\n+                '''\n+                <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n+                <p>This paragraph should not disappear.</p>\n+                '''\n+            )\n+        )\n+\n+    def test_additional_tail_cases(self):\n+        \"\"\"Ensure various tail cases survive.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                \"\"\"\n+                `</dev` z > q\n+\n+                `</ab c` z\n+\n+                `</dev/` > q\n+\n+                `</dev/null` z > q\n+\n+                `</ab c>` z\n+                \"\"\"\n+            ),\n+            self.dedent(\n+                \"\"\"\n+                <p><code>&lt;/dev</code> z &gt; q</p>\n+                <p><code>&lt;/ab c</code> z</p>\n+                <p><code>&lt;/dev/</code> &gt; q</p>\n+                <p><code>&lt;/dev/null</code> z &gt; q</p>\n+                <p><code>&lt;/ab c&gt;</code> z</p>\n+                \"\"\"\n+            )\n+        )\n+\n+    def test_unterminated_endtag(self):\n+        \"\"\"Ensure an unterminated end tag is treated as text.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            'foo </bar\\n\\nbaz',\n+            self.dedent(\n+                '''\n+                <p>foo &lt;/bar</p>\n+                <p>baz</p>\n+                '''\n+            )\n+        )\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 3 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "UNVERIFIED",
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "the reported text renders the code span and keeps the following paragraph",
+          "other unterminated tags than the reported `</dev/null` inside a code span"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "missing_evidence": [
+          "the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "4235b5565222da769b95dae7fd15b50cd6cd8a33076f44593f3d22f0c9667f6e"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "not assessed",
+        "present": [],
+        "missing": [],
+        "detail": "the claim names no literal input values to compare"
+      },
+      "observed": {
+        "status": "matches claim",
+        "detail": "every baseline run failed at test_html_blocks.py:1795 for the claimed reason: AssertionError at test_html_blocks.py:1795; input condition 'Run `cmd 2</dev/null` here.' found in '<tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks testMethod=test_unterminated_endtag_in_code_span>.assertMar...'"
+      },
+      "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "failed",
+          "revision": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+          "exit_code": 1,
+          "duration_s": 8.982,
+          "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+          "started_at": "2026-12-12T12:12:41.737+00:00",
+          "problems": [],
+          "failure_match": true,
+          "failure_match_reason": "AssertionError at test_html_blocks.py:1795; input condition 'Run `cmd 2</dev/null` here.' found in '<tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks testMethod=test_unterminated_endtag_in_code_span>.assertMar...'",
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "6c38daf480a0662abf53d5cd9c4e6aa1f578980e88dce58d6496d70955d828ea",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "52deb65b5246c8b31827f044e19a8735ce49ddd61f25d021321baab26dba59ec",
+              "core.py": "58799503dc189e0bb2b278aa4d0bb425bf95354b5092db90f6c3473932c077ae",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "318eea207915b1d9116626a3bebda7f7fb937f09649e66876bfc2a1c6165a55b",
+              "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+              "extensions/attr_list.py": "7cb2c62e54607b7aaed78a754d15f83355ff30f454105a5616fba57cf9c7fd4c",
+              "extensions/codehilite.py": "830d448df5c2d324eb5c36601161a44e4aed8cc06d0c65a62c73e3dd72f3c400",
+              "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "fe3cc05d34c26176240b2b7b3bb39e6b179d3aeb65f9b2ea6515951aeb10e8af",
+              "extensions/footnotes.py": "10c22cd29b8ee6577cac82fab17e593339562c1c4cf35f45670fd46dc5058706",
+              "extensions/legacy_attrs.py": "8d8cc8110cc8941bdcfd2e3867057056900f09c76132826e0465c717672bc85a",
+              "extensions/legacy_em.py": "f78d619b95c1fbe09e90ae1e6d7a67d597dcef998ed56ff932b6b0e32244b659",
+              "extensions/md_in_html.py": "4bfbc9042818518f86c4f41f52a203cdfef53d5d26ffc6549a99e314243975d0",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+              "extensions/toc.py": "22a57aa226abbfe51c58d857f444c0caa9adcd705f400363afdec0ccbe2ecdc7",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "2df8da5592cb09f853cd186f3acb31a35b6a9b31f780316d8ec3d1f4106a2280",
+              "inlinepatterns.py": "290fd9aa2b798ab0e79f81357828f2d71ad9bb464050639666a83d79eedae363",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "27a0e17a09e094e57b11c777158b312b81962fe2d9c9fe1a88cd42b9281a7a84",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "ae9bf68127228c898d9b0822f4e462eb47d19583afd0e949073252ac854df051",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks",
+            "name": "test_unterminated_endtag_in_code_span",
+            "status": "failed",
+            "duration_s": 0.012,
+            "failure_type": "AssertionError",
+            "failure_message": "AssertionError: '<p>Run `cmd 2</p>' != '<p>Run <code>cmd 2&lt;/dev/null</code> here.</p>[41 chars]</p>'\n- <p>Run `cmd 2</p>\n+ <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n+ <p>This paragraph should not disappear.</p>",
+            "failure_location": "test_html_blocks.py:1795",
+            "failing_line": "self.assertMarkdownRenders(",
+            "production_frames": [
+              "markdown/test_tools.py:77"
+            ],
+            "trace_excerpt": "self = <tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks testMethod=test_unterminated_endtag_in_code_span>\n\n    def test_unterminated_endtag_in_code_span(self):\n        \"\"\"Ensure an unterminated end tag does not swallow the remaining content.\"\"\"\n    \n        # https://github.com/Python-Markdown/markdown/issues/1651\n>       self.assertMarkdownRenders(\n            'Run `cmd 2</dev/null` here.\\n\\nThis paragraph should not disappear.',\n            self.dedent(\n                '''\n                <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n                <p>This paragraph should not disappear.</p>\n                '''\n            )\n        )\n\ntests/test_syntax/blocks/test_html_blocks.py:1795: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nmarkdown/test_tools.py:77: in assertMarkdownRenders\n    self.assertMultiLineEqual(output, expected)\nE   AssertionError: '<p>Run `cmd 2</p>' != '<p>Run <code>cmd 2&lt;/dev/null</code> here.</p>[41 chars]</p>'\nE   - <p>Run `cmd 2</p>\nE   + <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\nE   + <p>This paragraph should not disappear.</p>",
+            "assertion": {
+              "location": "test_html_blocks.py:1795",
+              "source_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+              "statement": "self.assertMarkdownRenders( 'Run `cmd 2</dev/null` here.\\n\\nThis paragraph should not disappear.', self.dedent( ''' <p>Run <code>cmd 2&lt;/dev/null</code> here.</p> <p>This paragraph should not disappear.</p> ''' ) )",
+              "message": "'<p>Run `cmd 2</p>' != '<p>Run <code>cmd 2&lt;/dev/null</code> here.</p>[41 chars]</p>'\n- <p>Run `cmd 2</p>\n+ <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n+ <p>This paragraph should not disappear.</p>",
+              "bindings": {
+                "self": "<tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks testMethod=test_unterminated_endtag_in_code_span>"
+              },
+              "parameter": null,
+              "inputs": [
+                "Run `cmd 2</dev/null` here.\n\nThis paragraph should not disappear.",
+                " <p>Run <code>cmd 2&lt;/dev/null</code> here.</p> <p>This paragraph should not disappear.</p> "
+              ],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "2bf50899cefaceffe8c29d1f641cc9843e049d79821dd0250d955522db56c8d9"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+          "exit_code": 0,
+          "duration_s": 14.507,
+          "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+          "started_at": "2026-12-12T12:12:55.924+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "6c38daf480a0662abf53d5cd9c4e6aa1f578980e88dce58d6496d70955d828ea",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "52deb65b5246c8b31827f044e19a8735ce49ddd61f25d021321baab26dba59ec",
+              "core.py": "58799503dc189e0bb2b278aa4d0bb425bf95354b5092db90f6c3473932c077ae",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "318eea207915b1d9116626a3bebda7f7fb937f09649e66876bfc2a1c6165a55b",
+              "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+              "extensions/attr_list.py": "7cb2c62e54607b7aaed78a754d15f83355ff30f454105a5616fba57cf9c7fd4c",
+              "extensions/codehilite.py": "830d448df5c2d324eb5c36601161a44e4aed8cc06d0c65a62c73e3dd72f3c400",
+              "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "fe3cc05d34c26176240b2b7b3bb39e6b179d3aeb65f9b2ea6515951aeb10e8af",
+              "extensions/footnotes.py": "10c22cd29b8ee6577cac82fab17e593339562c1c4cf35f45670fd46dc5058706",
+              "extensions/legacy_attrs.py": "8d8cc8110cc8941bdcfd2e3867057056900f09c76132826e0465c717672bc85a",
+              "extensions/legacy_em.py": "f78d619b95c1fbe09e90ae1e6d7a67d597dcef998ed56ff932b6b0e32244b659",
+              "extensions/md_in_html.py": "4bfbc9042818518f86c4f41f52a203cdfef53d5d26ffc6549a99e314243975d0",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+              "extensions/toc.py": "22a57aa226abbfe51c58d857f444c0caa9adcd705f400363afdec0ccbe2ecdc7",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "42301852ffb45940b33b96040274082ec9d3899aba006c27a59f575e3c42580a",
+              "inlinepatterns.py": "290fd9aa2b798ab0e79f81357828f2d71ad9bb464050639666a83d79eedae363",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "27a0e17a09e094e57b11c777158b312b81962fe2d9c9fe1a88cd42b9281a7a84",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "ae9bf68127228c898d9b0822f4e462eb47d19583afd0e949073252ac854df051",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks",
+            "name": "test_unterminated_endtag_in_code_span",
+            "status": "passed",
+            "duration_s": 0.01,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "9fd262db1f9bfecfc6f84e79800659f4f7eda206f3a425fd23787f00ce39d4ae"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "failed",
+          "revision": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+          "exit_code": 1,
+          "duration_s": 8.623,
+          "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+          "started_at": "2026-12-12T12:13:13.459+00:00",
+          "problems": [],
+          "failure_match": true,
+          "failure_match_reason": "AssertionError at test_html_blocks.py:1795; input condition 'Run `cmd 2</dev/null` here.' found in '<tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks testMethod=test_unterminated_endtag_in_code_span>.assertMar...'",
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "6c38daf480a0662abf53d5cd9c4e6aa1f578980e88dce58d6496d70955d828ea",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "52deb65b5246c8b31827f044e19a8735ce49ddd61f25d021321baab26dba59ec",
+              "core.py": "58799503dc189e0bb2b278aa4d0bb425bf95354b5092db90f6c3473932c077ae",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "318eea207915b1d9116626a3bebda7f7fb937f09649e66876bfc2a1c6165a55b",
+              "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+              "extensions/attr_list.py": "7cb2c62e54607b7aaed78a754d15f83355ff30f454105a5616fba57cf9c7fd4c",
+              "extensions/codehilite.py": "830d448df5c2d324eb5c36601161a44e4aed8cc06d0c65a62c73e3dd72f3c400",
+              "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "fe3cc05d34c26176240b2b7b3bb39e6b179d3aeb65f9b2ea6515951aeb10e8af",
+              "extensions/footnotes.py": "10c22cd29b8ee6577cac82fab17e593339562c1c4cf35f45670fd46dc5058706",
+              "extensions/legacy_attrs.py": "8d8cc8110cc8941bdcfd2e3867057056900f09c76132826e0465c717672bc85a",
+              "extensions/legacy_em.py": "f78d619b95c1fbe09e90ae1e6d7a67d597dcef998ed56ff932b6b0e32244b659",
+              "extensions/md_in_html.py": "4bfbc9042818518f86c4f41f52a203cdfef53d5d26ffc6549a99e314243975d0",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+              "extensions/toc.py": "22a57aa226abbfe51c58d857f444c0caa9adcd705f400363afdec0ccbe2ecdc7",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "2df8da5592cb09f853cd186f3acb31a35b6a9b31f780316d8ec3d1f4106a2280",
+              "inlinepatterns.py": "290fd9aa2b798ab0e79f81357828f2d71ad9bb464050639666a83d79eedae363",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "27a0e17a09e094e57b11c777158b312b81962fe2d9c9fe1a88cd42b9281a7a84",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "ae9bf68127228c898d9b0822f4e462eb47d19583afd0e949073252ac854df051",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks",
+            "name": "test_unterminated_endtag_in_code_span",
+            "status": "failed",
+            "duration_s": 0.014,
+            "failure_type": "AssertionError",
+            "failure_message": "AssertionError: '<p>Run `cmd 2</p>' != '<p>Run <code>cmd 2&lt;/dev/null</code> here.</p>[41 chars]</p>'\n- <p>Run `cmd 2</p>\n+ <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n+ <p>This paragraph should not disappear.</p>",
+            "failure_location": "test_html_blocks.py:1795",
+            "failing_line": "self.assertMarkdownRenders(",
+            "production_frames": [
+              "markdown/test_tools.py:77"
+            ],
+            "trace_excerpt": "self = <tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks testMethod=test_unterminated_endtag_in_code_span>\n\n    def test_unterminated_endtag_in_code_span(self):\n        \"\"\"Ensure an unterminated end tag does not swallow the remaining content.\"\"\"\n    \n        # https://github.com/Python-Markdown/markdown/issues/1651\n>       self.assertMarkdownRenders(\n            'Run `cmd 2</dev/null` here.\\n\\nThis paragraph should not disappear.',\n            self.dedent(\n                '''\n                <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n                <p>This paragraph should not disappear.</p>\n                '''\n            )\n        )\n\ntests/test_syntax/blocks/test_html_blocks.py:1795: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nmarkdown/test_tools.py:77: in assertMarkdownRenders\n    self.assertMultiLineEqual(output, expected)\nE   AssertionError: '<p>Run `cmd 2</p>' != '<p>Run <code>cmd 2&lt;/dev/null</code> here.</p>[41 chars]</p>'\nE   - <p>Run `cmd 2</p>\nE   + <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\nE   + <p>This paragraph should not disappear.</p>",
+            "assertion": {
+              "location": "test_html_blocks.py:1795",
+              "source_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+              "statement": "self.assertMarkdownRenders( 'Run `cmd 2</dev/null` here.\\n\\nThis paragraph should not disappear.', self.dedent( ''' <p>Run <code>cmd 2&lt;/dev/null</code> here.</p> <p>This paragraph should not disappear.</p> ''' ) )",
+              "message": "'<p>Run `cmd 2</p>' != '<p>Run <code>cmd 2&lt;/dev/null</code> here.</p>[41 chars]</p>'\n- <p>Run `cmd 2</p>\n+ <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n+ <p>This paragraph should not disappear.</p>",
+              "bindings": {
+                "self": "<tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks testMethod=test_unterminated_endtag_in_code_span>"
+              },
+              "parameter": null,
+              "inputs": [
+                "Run `cmd 2</dev/null` here.\n\nThis paragraph should not disappear.",
+                " <p>Run <code>cmd 2&lt;/dev/null</code> here.</p> <p>This paragraph should not disappear.</p> "
+              ],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "3b205519a7139e2151022570b4500e846c89d68feebb88879ffc641f880f1c32"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+          "exit_code": 0,
+          "duration_s": 8.107,
+          "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+          "started_at": "2026-12-12T12:13:25.030+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "6c38daf480a0662abf53d5cd9c4e6aa1f578980e88dce58d6496d70955d828ea",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "52deb65b5246c8b31827f044e19a8735ce49ddd61f25d021321baab26dba59ec",
+              "core.py": "58799503dc189e0bb2b278aa4d0bb425bf95354b5092db90f6c3473932c077ae",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "318eea207915b1d9116626a3bebda7f7fb937f09649e66876bfc2a1c6165a55b",
+              "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+              "extensions/attr_list.py": "7cb2c62e54607b7aaed78a754d15f83355ff30f454105a5616fba57cf9c7fd4c",
+              "extensions/codehilite.py": "830d448df5c2d324eb5c36601161a44e4aed8cc06d0c65a62c73e3dd72f3c400",
+              "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "fe3cc05d34c26176240b2b7b3bb39e6b179d3aeb65f9b2ea6515951aeb10e8af",
+              "extensions/footnotes.py": "10c22cd29b8ee6577cac82fab17e593339562c1c4cf35f45670fd46dc5058706",
+              "extensions/legacy_attrs.py": "8d8cc8110cc8941bdcfd2e3867057056900f09c76132826e0465c717672bc85a",
+              "extensions/legacy_em.py": "f78d619b95c1fbe09e90ae1e6d7a67d597dcef998ed56ff932b6b0e32244b659",
+              "extensions/md_in_html.py": "4bfbc9042818518f86c4f41f52a203cdfef53d5d26ffc6549a99e314243975d0",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+              "extensions/toc.py": "22a57aa226abbfe51c58d857f444c0caa9adcd705f400363afdec0ccbe2ecdc7",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "42301852ffb45940b33b96040274082ec9d3899aba006c27a59f575e3c42580a",
+              "inlinepatterns.py": "290fd9aa2b798ab0e79f81357828f2d71ad9bb464050639666a83d79eedae363",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "27a0e17a09e094e57b11c777158b312b81962fe2d9c9fe1a88cd42b9281a7a84",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "ae9bf68127228c898d9b0822f4e462eb47d19583afd0e949073252ac854df051",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks",
+            "name": "test_unterminated_endtag_in_code_span",
+            "status": "passed",
+            "duration_s": 0.01,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "c02b20736b9460f030f8c3dfcc2dea15a2e56d3fdd6c818552d06cf14ea7d9f0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "9a8a2d1b40245c5153efe674ea4aa3440a15438c387c7eb1fc63c33db4b0a337",
+      "plan_run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:12:39.277+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/Python-Markdown/markdown/issues/1651",
+      "detail": "report, profile and revisions received",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T10:14:08.897+00:00"
+    },
+    {
+      "baseline": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+      "baseline_commit": {
+        "author": "Isaac Muse",
+        "date": "2026-10-03T14:52:56-06:00",
+        "sha": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+        "subject": "Fix inline HTML case"
+      },
+      "candidate": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+      "candidate_commit": {
+        "author": "facelessuser",
+        "date": "2026-10-05T08:17:17-06:00",
+        "sha": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+        "subject": "Ensure that unterminated HTML tags do not cause text to be dropped"
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T10:14:09.196+00:00"
+    },
+    {
+      "claim_fingerprint": "4235b5565222da769b95dae7fd15b50cd6cd8a33076f44593f3d22f0c9667f6e",
+      "detail": "structured claim frozen before execution",
+      "observable": "assertion_mismatch",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T10:14:09.197+00:00"
+    },
+    {
+      "candidate_count": 3,
+      "detail": "3 candidate tests",
+      "notes": [
+        "changed production symbols: htmlparser",
+        "changed test files: 1",
+        "static node IDs for 1 file(s): read from source; no repository code ran"
+      ],
+      "pool_fingerprint": "05c009fd930af8b7f0e17f8c94d528544115eba838c86b91f1537a7c889e464d",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T10:14:14.755+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "307011c5bdd03ee88496508190df45dc3815cdd693a1847339ee5c5e5904953c",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+          "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+          "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases"
+        ],
+        "changed_first": [
+          "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+          "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+          "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag"
+        ]
+      },
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T10:14:14.759+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+      "overlays": [
+        "tests/test_syntax/blocks/test_html_blocks.py"
+      ],
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "selected_by": "bm25",
+      "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T10:14:15.049+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "scope": {
+        "baseline": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+        "candidate": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+        "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "claim": "4235b5565222da769b95dae7fd15b50cd6cd8a33076f44593f3d22f0c9667f6e",
+        "classname": "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "test_unterminated_endtag_in_code_span",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_syntax/blocks/test_html_blocks.py",
+            "test",
+            "baseline",
+            "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82"
+          ]
+        ],
+        "plan_run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+        "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+        "repeats": 2,
+        "repository": "Python-Markdown/markdown",
+        "scope_version": 2,
+        "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "services": [],
+        "test_file": "tests/test_syntax/blocks/test_html_blocks.py",
+        "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T10:14:15.050+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "scope_digest": "9a8a2d1b40245c5153efe674ea4aa3440a15438c387c7eb1fc63c33db4b0a337",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:12:39.821+00:00"
+    },
+    {
+      "detail": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:12:39.822+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:13:33.906+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 54.1,
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:failed",
+        "candidate:passed",
+        "baseline:failed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:13:33.907+00:00"
+    },
+    {
+      "detail": "UNVERIFIED",
+      "reasons": [
+        "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+      ],
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:13:33.907+00:00"
+    },
+    {
+      "detail": "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:13:33.908+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "Python-Markdown/markdown"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T10:14:08.897+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+        "candidate": "7c265bc79d8946ac42bb61a39f9052c8e261340f"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T10:14:08.898+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+        "candidate": "7c265bc79d8946ac42bb61a39f9052c8e261340f"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T10:14:09.197+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T10:14:09.198+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 3,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T10:14:14.755+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 3,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T10:14:14.756+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 3,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T10:14:14.758+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T10:14:14.758+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T10:14:14.759+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T10:14:15.049+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "9a8a2d1b40245c5153efe674ea4aa3440a15438c387c7eb1fc63c33db4b0a337"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T12:12:39.278+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T12:12:39.820+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T12:12:39.822+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T12:12:39.823+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+        "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82"
+      },
+      "reason": "baseline repeat 1",
+      "result": "failed",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T12:12:51.516+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+        "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T12:13:11.000+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+        "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82"
+      },
+      "reason": "baseline repeat 2",
+      "result": "failed",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T12:13:22.720+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+        "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T12:13:33.836+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "UNVERIFIED",
+      "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+      "timestamp": "2026-12-12T12:13:33.904+00:00",
+      "tool": "compare_evidence"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 3,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 0.157,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+          "score": 3.0,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+          "score": 2.0,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+          "score": 1.0,
+          "change": "added"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 1.608,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+          "score": 2.2043329,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+          "score": 0.88592297,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+          "score": 0.19075913,
+          "change": "added"
+        }
+      ]
+    }
+  ]
+}

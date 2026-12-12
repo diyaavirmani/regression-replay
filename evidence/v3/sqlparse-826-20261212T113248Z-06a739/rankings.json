@@ -1,0 +1,48 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "b944bd8333d8c790d02d1a3ca11d0e218f2981ab7a2c517024f29b56ee57cfdb",
+    "pool_fingerprint": "bb2391133711ea6a4f02a9ae4377639cf06de1626534521fc4a1a2358fe0ebd6",
+    "candidate_count": 2,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction",
+        "score": 2.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+        "score": 1.0,
+        "rank": 1
+      }
+    ],
+    "latency_ms": 0.153,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "b944bd8333d8c790d02d1a3ca11d0e218f2981ab7a2c517024f29b56ee57cfdb",
+    "pool_fingerprint": "bb2391133711ea6a4f02a9ae4377639cf06de1626534521fc4a1a2358fe0ebd6",
+    "candidate_count": 2,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+        "score": 2.99784716,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction",
+        "score": 2.05113444,
+        "rank": 1
+      }
+    ],
+    "latency_ms": 2.977,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

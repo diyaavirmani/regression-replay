@@ -1,0 +1,1131 @@
+{
+  "run_id": "packaging-1449-20261212T113836Z-b53c23",
+  "state": "UNVERIFIED",
+  "final_verdict": "UNVERIFIED",
+  "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "packaging-1449-20261212T113836Z-b53c23",
+    "created_at": "2026-12-12T11:39:11.589+00:00",
+    "repository": "pypa/packaging",
+    "repository_url": "https://github.com/pypa/packaging",
+    "baseline": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+    "candidate": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+    "claim": {
+      "repository": "pypa/packaging",
+      "source_url": "https://github.com/pypa/packaging/issues/1449",
+      "issue_title": "Deeply nested markers raise `RecursionError` instead of `InvalidMarker` / `InvalidRequirement`",
+      "reported_symptom": "A marker with roughly 500 levels of nested parentheses makes `Marker()` and `Requirement()` raise a raw `RecursionError` instead of `InvalidMarker` / `InvalidRequirement`.",
+      "triggering_input": "nested = \"(\" * 500 + 'python_version > \"3\"' + \")\" * 500\nMarker(nested)                  # RecursionError: maximum recursion depth exceeded\nRequirement(\"foo; \" + nested)   # RecursionError: maximum recursion depth exceeded",
+      "expected_behavior": "Expected: `InvalidMarker` / `InvalidRequirement`, which in turn surface as `InvalidMetadata` from `Metadata.from_email()`.",
+      "affected_component": "packaging._parser marker parsing (_parse_marker / _parse_marker_atom) via Marker and Requirement",
+      "expected_failure": {
+        "observable": "exception_raised",
+        "exception_types": [
+          "RecursionError"
+        ],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported 500 levels of parentheses",
+            "any_of": [
+              "\"(\" * 500"
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "Marker and Requirement given the reported 500-level nested marker raise InvalidMarker / InvalidRequirement, not RecursionError",
+      "uncertainty": [
+        "The report gives the first failing depth as 496 with the default recursion limit."
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "Metadata.from_email and resolve_dependency_groups",
+        "depths below 496"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "ef3454b7b108e7f10124ad58f3dee00c4f732a99908383840d572395e0682add",
+    "profile_fingerprint": "49b4d77df4a88549a2a147353b5fdf2b1f6c216114e790179ab0e789bf15180e",
+    "pool_fingerprint": "67295d70420c869905dc5079f5a000576cfac648aea88ae05a8208eba54aafe8",
+    "candidate_count": 5,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "b52e07471d89bc7b1b59630f83dc55c11e67c7e92b1a0fbc43ede1e6026bf155",
+        "pool_fingerprint": "67295d70420c869905dc5079f5a000576cfac648aea88ae05a8208eba54aafe8",
+        "candidate_count": 5,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+            "score": 5.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+            "score": 4.0,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+            "score": 3.0,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+            "score": 2.0,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+            "score": 1.0,
+            "rank": 4
+          }
+        ],
+        "latency_ms": 0.26,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "b52e07471d89bc7b1b59630f83dc55c11e67c7e92b1a0fbc43ede1e6026bf155",
+        "pool_fingerprint": "67295d70420c869905dc5079f5a000576cfac648aea88ae05a8208eba54aafe8",
+        "candidate_count": 5,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+            "score": 7.74205033,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+            "score": 5.11573004,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+            "score": 3.67010843,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+            "score": 3.59360455,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+            "score": 0.45767864,
+            "rank": 4
+          }
+        ],
+        "latency_ms": 2.577,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "classname": "tests.test_requirements.TestRequirementParsing",
+        "name": "test_error_when_marker_too_deeply_nested",
+        "test_file": "tests/test_requirements.py",
+        "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+        "overlays": [
+          {
+            "path": "tests/test_requirements.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_requirements.py\n+++ overlay/tests/test_requirements.py\n@@ -311,4 +311,10 @@\n             Requirement(f\"name @ https://example.com/name.whl{line_break}evil==1\")\n \n+    def test_error_when_marker_too_deeply_nested(self) -> None:\n+        # Deep nesting must be reported as InvalidRequirement, not RecursionError.\n+        marker = \"(\" * 10_000 + 'python_version >= \"3\"' + \")\" * 10_000\n+        with pytest.raises(InvalidRequirement, match=\"nested more than\"):\n+            Requirement(f\"name; {marker}\")\n+\n     @pytest.mark.parametrize(\"whitespace\", [\" \", \"\\t\", \" \\t\"])\n     def test_trailing_horizontal_whitespace(self, whitespace: str) -> None:\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 5 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 600,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "classname": "tests.test_requirements.TestRequirementParsing",
+        "name": "test_error_when_marker_too_deeply_nested",
+        "test_file": "tests/test_requirements.py",
+        "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+        "overlays": [
+          {
+            "path": "tests/test_requirements.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_requirements.py\n+++ overlay/tests/test_requirements.py\n@@ -311,4 +311,10 @@\n             Requirement(f\"name @ https://example.com/name.whl{line_break}evil==1\")\n \n+    def test_error_when_marker_too_deeply_nested(self) -> None:\n+        # Deep nesting must be reported as InvalidRequirement, not RecursionError.\n+        marker = \"(\" * 10_000 + 'python_version >= \"3\"' + \")\" * 10_000\n+        with pytest.raises(InvalidRequirement, match=\"nested more than\"):\n+            Requirement(f\"name; {marker}\")\n+\n     @pytest.mark.parametrize(\"whitespace\", [\" \", \"\\t\", \" \\t\"])\n     def test_trailing_horizontal_whitespace(self, whitespace: str) -> None:\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 5 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "UNVERIFIED",
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "Marker and Requirement given the reported 500-level nested marker raise InvalidMarker / InvalidRequirement, not RecursionError",
+          "Metadata.from_email and resolve_dependency_groups",
+          "depths below 496"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+        ],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "ef3454b7b108e7f10124ad58f3dee00c4f732a99908383840d572395e0682add"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "some",
+        "present": [
+          ")"
+        ],
+        "missing": [
+          "(",
+          "python_version > \"3\"",
+          "foo; ",
+          "500"
+        ],
+        "detail": "the selected test's source mentions ) but not (, python_version > \"3\", foo; , 500"
+      },
+      "observed": {
+        "status": "different condition",
+        "detail": "every baseline run failed at test_requirements.py:317, but the failing assertion does not show the claimed input (\"(\" * 500); it exercised: Requirement(f\"name; {marker}\"); the failing assertion and its message mention )"
+      },
+      "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "failed",
+          "revision": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+          "exit_code": 1,
+          "duration_s": 6.349,
+          "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+          "started_at": "2026-12-12T12:17:15.867+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "the failing assertion does not show the claimed input (\"(\" * 500); it exercised: Requirement(f\"name; {marker}\")",
+          "imported_module": {
+            "file": "/tmp/rr-site/packaging/__init__.py",
+            "files": {
+              "__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+              "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+              "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+              "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+              "_parser.py": "e941c5404e40567be568c86741732d76ba24e1fd0fa0472c92c4368df3334920",
+              "_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+              "_structures.py": "eb48d16c5efca7ccf930a9cd77a700a6b80e69d0891d5d03966526441a8565cb",
+              "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+              "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+              "direct_url.py": "157ef6c93b2b7a5d7d7407727b254b2e6c3ae6dd0a0005982034117a6503c664",
+              "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+              "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+              "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+              "markers.py": "90f555c6cac159265ada11560175799a4b829ff0aae5d4e2576086332a69c7d7",
+              "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+              "pylock.py": "f191adeb910c3cddd5a00eb03334d36e571f236d53a9eef227b508320f29314c",
+              "ranges.py": "708c33d49120bb4166b76f8055b928fb4cb09654c944c4e2551bcd91bc573543",
+              "requirements.py": "b1746da2ded0b813f36003af597e64a687444a3e1e9f8cae37b71e0aacb36cea",
+              "specifiers.py": "e323a72de85ea60a6bbfccd11c89e6a07653b598fee9f38c25d51419c1e7f36c",
+              "tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+              "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+              "version.py": "13465c192ac22fcffb43a68c36f4499df09e35a0c4a9edcea38398ba1a3e9812"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_requirements.TestRequirementParsing",
+            "name": "test_error_when_marker_too_deeply_nested",
+            "status": "failed",
+            "duration_s": 0.006,
+            "failure_type": "RecursionError",
+            "failure_message": "RecursionError: maximum recursion depth exceeded",
+            "failure_location": "test_requirements.py:317",
+            "failing_line": "Requirement(f\"name; {marker}\")",
+            "production_frames": [
+              "/tmp/rr-site/packaging/requirements.py:115",
+              "/tmp/rr-site/packaging/_parser.py:113",
+              "/tmp/rr-site/packaging/_parser.py:131",
+              "/tmp/rr-site/packaging/_parser.py:177",
+              "/tmp/rr-site/packaging/_parser.py:205",
+              "/tmp/rr-site/packaging/_parser.py:373",
+              "/tmp/rr-site/packaging/_parser.py:396",
+              "/tmp/rr-site/packaging/_parser.py:373"
+            ],
+            "trace_excerpt": "self = <tests.test_requirements.TestRequirementParsing object at 0x7f6200d1d550>\n\n    def test_error_when_marker_too_deeply_nested(self) -> None:\n        # Deep nesting must be reported as InvalidRequirement, not RecursionError.\n        marker = \"(\" * 10_000 + 'python_version >= \"3\"' + \")\" * 10_000\n        with pytest.raises(InvalidRequirement, match=\"nested more than\"):\n>           Requirement(f\"name; {marker}\")\n\nmarker     = '(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((...))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))'\nself       = <tests.test_requirements.TestRequirementParsing object at 0x7f6200d1d550>\n\ntests/test_requirements.py:317: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/tmp/rr-site/packaging/requirements.py:115: in __init__\n    parsed = _parse_requirement(requirement_string)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        requirement_string = 'name; (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((...))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))'\n        self       = <[AttributeError(\"'Requirement' object has no attribute 'name'\") raised in repr()] Requirement object at 0x7f6201cf6ca0>\n/tmp/rr-site/packaging/_parser.py:113: in parse_requirement\n    return _parse_requirement(Tokenizer(source, rules=DEFAULT_RULES))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        source     = 'name; (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((...))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))'\n/tmp/rr-site/packaging/_parser.py:131: in _parse_requirement\n    url, specifier, marker = _parse_requirement_details(tokenizer)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        extras     = []\n        name       = 'name'\n        name_token = Token(name='IDENTIFIER', text='name', position=0)\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f62020eb800>\n/tmp/rr-site/packaging/_parser.py:177: in _parse_requirement_details\n    marker = _parse_requirement_marker(\n        marker     = None\n        specifier  = ''\n        specifier_start = 4\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f62020eb800>\n        url        = ''\n/tmp/rr-site/packaging/_parser.py:205: in _parse_requirement_marker\n    marker = _parse_marker(tokenizer)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n        expected   = 'semicolon (after name with no version specifier)'\n        span_start = 4\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f62020eb800>\n/tmp/rr-site/packaging/_parser.py:373: in _parse_marker\n    expression: MarkerList = [_parse_marker_atom(tokenizer)]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f62020eb800>\n/tmp/rr-site/packaging/_parser.py:396: in _parse_marker_atom\n    marker: MarkerAtom = _parse_marker(tokenizer)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f62020eb800>\n/tmp/rr-site/packaging/_parser.py:373: in _parse_marker\n    expression: MarkerList = [_parse_marker_atom(tokenizer)]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   RecursionError: maximum recursion depth exceeded\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f62020eb800>\n!!! Recursion detected (same locals & position)",
+            "assertion": {
+              "location": "test_requirements.py:317",
+              "source_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+              "statement": "Requirement(f\"name; {marker}\")",
+              "message": "maximum recursion depth exceeded",
+              "bindings": {
+                "self": "<tests.test_requirements.TestRequirementParsing object at 0x7f6200d1d550>"
+              },
+              "parameter": null,
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "9f13484597e06f4ad3671e286a8d03fed29fdb4d92e5a3c2b658919696deaab8"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+          "exit_code": 0,
+          "duration_s": 6.121,
+          "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+          "started_at": "2026-12-12T12:17:24.670+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/packaging/__init__.py",
+            "files": {
+              "__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+              "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+              "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+              "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+              "_parser.py": "597b6f28c1093e321656fd0aa9f05ca664200d944fbe5c24c0fdef77db1d3d5f",
+              "_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+              "_structures.py": "eb48d16c5efca7ccf930a9cd77a700a6b80e69d0891d5d03966526441a8565cb",
+              "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+              "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+              "direct_url.py": "157ef6c93b2b7a5d7d7407727b254b2e6c3ae6dd0a0005982034117a6503c664",
+              "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+              "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+              "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+              "markers.py": "90f555c6cac159265ada11560175799a4b829ff0aae5d4e2576086332a69c7d7",
+              "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+              "pylock.py": "f191adeb910c3cddd5a00eb03334d36e571f236d53a9eef227b508320f29314c",
+              "ranges.py": "708c33d49120bb4166b76f8055b928fb4cb09654c944c4e2551bcd91bc573543",
+              "requirements.py": "b1746da2ded0b813f36003af597e64a687444a3e1e9f8cae37b71e0aacb36cea",
+              "specifiers.py": "e323a72de85ea60a6bbfccd11c89e6a07653b598fee9f38c25d51419c1e7f36c",
+              "tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+              "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+              "version.py": "13465c192ac22fcffb43a68c36f4499df09e35a0c4a9edcea38398ba1a3e9812"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_requirements.TestRequirementParsing",
+            "name": "test_error_when_marker_too_deeply_nested",
+            "status": "passed",
+            "duration_s": 0.003,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "e60469eda854d0968a2ac6b251823a2030cc653d5b285a4551534828d26a1772"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "failed",
+          "revision": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+          "exit_code": 1,
+          "duration_s": 5.841,
+          "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+          "started_at": "2026-12-12T12:17:33.241+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "the failing assertion does not show the claimed input (\"(\" * 500); it exercised: Requirement(f\"name; {marker}\")",
+          "imported_module": {
+            "file": "/tmp/rr-site/packaging/__init__.py",
+            "files": {
+              "__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+              "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+              "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+              "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+              "_parser.py": "e941c5404e40567be568c86741732d76ba24e1fd0fa0472c92c4368df3334920",
+              "_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+              "_structures.py": "eb48d16c5efca7ccf930a9cd77a700a6b80e69d0891d5d03966526441a8565cb",
+              "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+              "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+              "direct_url.py": "157ef6c93b2b7a5d7d7407727b254b2e6c3ae6dd0a0005982034117a6503c664",
+              "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+              "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+              "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+              "markers.py": "90f555c6cac159265ada11560175799a4b829ff0aae5d4e2576086332a69c7d7",
+              "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+              "pylock.py": "f191adeb910c3cddd5a00eb03334d36e571f236d53a9eef227b508320f29314c",
+              "ranges.py": "708c33d49120bb4166b76f8055b928fb4cb09654c944c4e2551bcd91bc573543",
+              "requirements.py": "b1746da2ded0b813f36003af597e64a687444a3e1e9f8cae37b71e0aacb36cea",
+              "specifiers.py": "e323a72de85ea60a6bbfccd11c89e6a07653b598fee9f38c25d51419c1e7f36c",
+              "tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+              "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+              "version.py": "13465c192ac22fcffb43a68c36f4499df09e35a0c4a9edcea38398ba1a3e9812"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_requirements.TestRequirementParsing",
+            "name": "test_error_when_marker_too_deeply_nested",
+            "status": "failed",
+            "duration_s": 0.006,
+            "failure_type": "RecursionError",
+            "failure_message": "RecursionError: maximum recursion depth exceeded",
+            "failure_location": "test_requirements.py:317",
+            "failing_line": "Requirement(f\"name; {marker}\")",
+            "production_frames": [
+              "/tmp/rr-site/packaging/requirements.py:115",
+              "/tmp/rr-site/packaging/_parser.py:113",
+              "/tmp/rr-site/packaging/_parser.py:131",
+              "/tmp/rr-site/packaging/_parser.py:177",
+              "/tmp/rr-site/packaging/_parser.py:205",
+              "/tmp/rr-site/packaging/_parser.py:373",
+              "/tmp/rr-site/packaging/_parser.py:396",
+              "/tmp/rr-site/packaging/_parser.py:373"
+            ],
+            "trace_excerpt": "self = <tests.test_requirements.TestRequirementParsing object at 0x7f03ee2cd1f0>\n\n    def test_error_when_marker_too_deeply_nested(self) -> None:\n        # Deep nesting must be reported as InvalidRequirement, not RecursionError.\n        marker = \"(\" * 10_000 + 'python_version >= \"3\"' + \")\" * 10_000\n        with pytest.raises(InvalidRequirement, match=\"nested more than\"):\n>           Requirement(f\"name; {marker}\")\n\nmarker     = '(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((...))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))'\nself       = <tests.test_requirements.TestRequirementParsing object at 0x7f03ee2cd1f0>\n\ntests/test_requirements.py:317: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/tmp/rr-site/packaging/requirements.py:115: in __init__\n    parsed = _parse_requirement(requirement_string)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        requirement_string = 'name; (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((...))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))'\n        self       = <[AttributeError(\"'Requirement' object has no attribute 'name'\") raised in repr()] Requirement object at 0x7f03ef28aca0>\n/tmp/rr-site/packaging/_parser.py:113: in parse_requirement\n    return _parse_requirement(Tokenizer(source, rules=DEFAULT_RULES))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        source     = 'name; (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((...))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))'\n/tmp/rr-site/packaging/_parser.py:131: in _parse_requirement\n    url, specifier, marker = _parse_requirement_details(tokenizer)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        extras     = []\n        name       = 'name'\n        name_token = Token(name='IDENTIFIER', text='name', position=0)\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>\n/tmp/rr-site/packaging/_parser.py:177: in _parse_requirement_details\n    marker = _parse_requirement_marker(\n        marker     = None\n        specifier  = ''\n        specifier_start = 4\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>\n        url        = ''\n/tmp/rr-site/packaging/_parser.py:205: in _parse_requirement_marker\n    marker = _parse_marker(tokenizer)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n        expected   = 'semicolon (after name with no version specifier)'\n        span_start = 4\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>\n/tmp/rr-site/packaging/_parser.py:373: in _parse_marker\n    expression: MarkerList = [_parse_marker_atom(tokenizer)]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>\n/tmp/rr-site/packaging/_parser.py:396: in _parse_marker_atom\n    marker: MarkerAtom = _parse_marker(tokenizer)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>\n/tmp/rr-site/packaging/_parser.py:373: in _parse_marker\n    expression: MarkerList = [_parse_marker_atom(tokenizer)]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   RecursionError: maximum recursion depth exceeded\n        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>\n!!! Recursion detected (same locals & position)",
+            "assertion": {
+              "location": "test_requirements.py:317",
+              "source_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+              "statement": "Requirement(f\"name; {marker}\")",
+              "message": "maximum recursion depth exceeded",
+              "bindings": {
+                "self": "<tests.test_requirements.TestRequirementParsing object at 0x7f03ee2cd1f0>"
+              },
+              "parameter": null,
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "5e89100ca3af83bb627f6acdedd30cff28af42b6581352657a906398b26500d1"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+          "exit_code": 0,
+          "duration_s": 5.297,
+          "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9",
+          "started_at": "2026-12-12T12:17:41.358+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/packaging/__init__.py",
+            "files": {
+              "__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+              "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+              "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+              "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+              "_parser.py": "597b6f28c1093e321656fd0aa9f05ca664200d944fbe5c24c0fdef77db1d3d5f",
+              "_ranges.py": "ccead4a604a138da86e2bbbcf1e35709b6c081a23b86a05914def6b8721b54b4",
+              "_structures.py": "eb48d16c5efca7ccf930a9cd77a700a6b80e69d0891d5d03966526441a8565cb",
+              "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+              "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+              "direct_url.py": "157ef6c93b2b7a5d7d7407727b254b2e6c3ae6dd0a0005982034117a6503c664",
+              "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+              "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+              "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+              "markers.py": "90f555c6cac159265ada11560175799a4b829ff0aae5d4e2576086332a69c7d7",
+              "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+              "pylock.py": "f191adeb910c3cddd5a00eb03334d36e571f236d53a9eef227b508320f29314c",
+              "ranges.py": "708c33d49120bb4166b76f8055b928fb4cb09654c944c4e2551bcd91bc573543",
+              "requirements.py": "b1746da2ded0b813f36003af597e64a687444a3e1e9f8cae37b71e0aacb36cea",
+              "specifiers.py": "e323a72de85ea60a6bbfccd11c89e6a07653b598fee9f38c25d51419c1e7f36c",
+              "tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+              "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+              "version.py": "13465c192ac22fcffb43a68c36f4499df09e35a0c4a9edcea38398ba1a3e9812"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_requirements.TestRequirementParsing",
+            "name": "test_error_when_marker_too_deeply_nested",
+            "status": "passed",
+            "duration_s": 0.003,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "eaae699a846975c45b32e763a4780562ede1ea00ada339418e4ff5d571f08b4e"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "6c48a0401eca2d48528daa3d9f3d55346be632e8cd7596cced3fbbd7134a7495",
+      "plan_run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T11:39:01.731+00:00",
+      "channel": "cli --allow-collection",
+      "note": ""
+    },
+    {
+      "scope_digest": "59829fd0d4d70f336b9e9bb63a9eeaec2c8f0c1ce46109f109747abc605c4ae9",
+      "plan_run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:17:14.244+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/pypa/packaging/issues/1449",
+      "detail": "report, profile and revisions received",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T11:38:36.531+00:00"
+    },
+    {
+      "baseline": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+      "baseline_commit": {
+        "author": "Henry Schreiner",
+        "date": "2026-11-13T15:26:56-05:00",
+        "sha": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+        "subject": "ci(perf): comment on PRs with significant benchmark changes (#1528)"
+      },
+      "candidate": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+      "candidate_commit": {
+        "author": "Kevin Turcios",
+        "date": "2026-11-13T12:42:14-08:00",
+        "sha": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+        "subject": "fix(markers): raise InvalidMarker for deeply nested markers (#1450)"
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T11:38:36.796+00:00"
+    },
+    {
+      "claim_fingerprint": "ef3454b7b108e7f10124ad58f3dee00c4f732a99908383840d572395e0682add",
+      "detail": "structured claim frozen before execution",
+      "observable": "exception_raised",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T11:38:36.797+00:00"
+    },
+    {
+      "candidate_count": 5,
+      "detail": "5 candidate tests",
+      "notes": [
+        "changed production symbols: parse_marker",
+        "changed test files: 2",
+        "collected 7911 node IDs from 2 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+      ],
+      "pool_fingerprint": "67295d70420c869905dc5079f5a000576cfac648aea88ae05a8208eba54aafe8",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T11:39:11.307+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "b52e07471d89bc7b1b59630f83dc55c11e67c7e92b1a0fbc43ede1e6026bf155",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+          "pytest:tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+          "pytest:tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit"
+        ],
+        "changed_first": [
+          "pytest:tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+          "pytest:tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+          "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested"
+        ]
+      },
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T11:39:11.313+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+      "overlays": [
+        "tests/test_requirements.py"
+      ],
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "selected_by": "bm25",
+      "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T11:39:11.592+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "scope": {
+        "baseline": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+        "candidate": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+        "candidate_id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "claim": "ef3454b7b108e7f10124ad58f3dee00c4f732a99908383840d572395e0682add",
+        "classname": "tests.test_requirements.TestRequirementParsing",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 600
+        },
+        "name": "test_error_when_marker_too_deeply_nested",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_requirements.py",
+            "test",
+            "baseline",
+            "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9"
+          ]
+        ],
+        "plan_run_id": "packaging-1449-20261212T113836Z-b53c23",
+        "profile_fingerprint": "49b4d77df4a88549a2a147353b5fdf2b1f6c216114e790179ab0e789bf15180e",
+        "repeats": 2,
+        "repository": "pypa/packaging",
+        "scope_version": 2,
+        "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "services": [],
+        "test_file": "tests/test_requirements.py",
+        "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T11:39:11.593+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "scope_digest": "59829fd0d4d70f336b9e9bb63a9eeaec2c8f0c1ce46109f109747abc605c4ae9",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:17:14.814+00:00"
+    },
+    {
+      "detail": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:17:14.815+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:17:48.071+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 33.3,
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:failed",
+        "candidate:passed",
+        "baseline:failed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:17:48.071+00:00"
+    },
+    {
+      "detail": "UNVERIFIED",
+      "reasons": [
+        "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+      ],
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:17:48.071+00:00"
+    },
+    {
+      "detail": "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:17:48.072+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "pypa/packaging"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:38:36.532+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+        "candidate": "4d7875f85e64aa9d56fe69af5eb017e796659fd1"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:38:36.532+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+        "candidate": "4d7875f85e64aa9d56fe69af5eb017e796659fd1"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:38:36.797+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:38:36.798+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "6c48a0401eca2d48528daa3d9f3d55346be632e8cd7596cced3fbbd7134a7495"
+      },
+      "reason": "collection approved by diyaavirmani via --allow-collection",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:39:01.733+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "6c48a0401eca2d48528daa3d9f3d55346be632e8cd7596cced3fbbd7134a7495"
+      },
+      "reason": "import the selected test modules with pytest --collect-only in a disposable, network-less container (this runs repository code: conftest.py files and module imports)",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:39:01.734+00:00",
+      "tool": "collect_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 5,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:39:11.308+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 5,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:39:11.309+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 5,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:39:11.311+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:39:11.312+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:39:11.313+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T11:39:11.592+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "59829fd0d4d70f336b9e9bb63a9eeaec2c8f0c1ce46109f109747abc605c4ae9"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T12:17:14.247+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T12:17:14.813+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T12:17:14.815+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T12:17:14.815+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+        "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9"
+      },
+      "reason": "baseline repeat 1",
+      "result": "failed",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T12:17:23.765+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+        "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T12:17:32.325+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+        "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9"
+      },
+      "reason": "baseline repeat 2",
+      "result": "failed",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T12:17:40.495+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+        "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "test_file_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T12:17:48.020+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "UNVERIFIED",
+      "run_id": "packaging-1449-20261212T113836Z-b53c23",
+      "timestamp": "2026-12-12T12:17:48.070+00:00",
+      "tool": "compare_evidence"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 5,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 0.26,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+          "score": 5.0,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+          "score": 4.0,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+          "score": 3.0,
+          "change": "added"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+          "score": 2.0,
+          "change": "added"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+          "score": 1.0,
+          "change": "added"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 2.577,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+          "score": 7.74205033,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+          "score": 5.11573004,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+          "score": 3.67010843,
+          "change": "added"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+          "score": 3.59360455,
+          "change": "added"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+          "score": 0.45767864,
+          "change": "added"
+        }
+      ]
+    }
+  ]
+}

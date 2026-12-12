@@ -1,0 +1,30 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "source_url": "https://github.com/andialbrecht/sqlparse/issues/812",
+  "issue_title": "Split not working with IF keywords inside BEGIN...END block",
+  "reported_symptom": "sqlparse.split behaves incorrectly when IF keyword is present inside a BEGIN...END block\nBut is resulting as a single statement",
+  "triggering_input": "CREATE TASK t1 AS\nBEGIN\n    CREATE OR REPLACE TABLE temp1;\n    DROP TABLE IF EXISTS temp1;\nEND;\nEXECUTE TASK t1;",
+  "expected_behavior": "should result as two statements: `CREATE TASK...END;` and `EXECUTE TASK t1;`",
+  "affected_component": "sqlparse.split (statement splitting inside BEGIN...END)",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported IF EXISTS statement inside the BEGIN...END block",
+        "any_of": [
+          "DROP TABLE IF EXISTS temp1;"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "sqlparse.split on the reported CREATE TASK ... END; EXECUTE TASK t1; text returns two statements",
+  "uncertainty": [],
+  "clarification_required": null,
+  "out_of_scope": [
+    "IF used as control flow inside BEGIN...END"
+  ],
+  "proof": null
+}

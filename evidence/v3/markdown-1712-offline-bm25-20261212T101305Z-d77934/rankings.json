@@ -1,0 +1,58 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "7780c5af341cb42b4ba675cc8d022cd08f69cccce356bc4e551ae4ef65007be8",
+    "pool_fingerprint": "43fbebe3751b8068284a11d06ad0f8269f6922fba75844609d804b1caa7009e4",
+    "candidate_count": 3,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttribute",
+        "score": 3.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttributeWithTOCMarker",
+        "score": 2.0,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+        "score": 1.0,
+        "rank": 2
+      }
+    ],
+    "latency_ms": 0.507,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "7780c5af341cb42b4ba675cc8d022cd08f69cccce356bc4e551ae4ef65007be8",
+    "pool_fingerprint": "43fbebe3751b8068284a11d06ad0f8269f6922fba75844609d804b1caa7009e4",
+    "candidate_count": 3,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttribute",
+        "score": 3.96830636,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttributeWithTOCMarker",
+        "score": 3.80335302,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+        "score": 0.41215105,
+        "rank": 2
+      }
+    ],
+    "latency_ms": 2.688,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

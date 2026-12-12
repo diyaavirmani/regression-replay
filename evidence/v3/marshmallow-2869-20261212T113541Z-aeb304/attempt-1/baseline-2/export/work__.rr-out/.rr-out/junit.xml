@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.540" timestamp="2026-12-12T12:16:47.547405+00:00" hostname="fcea53339d21"><testcase classname="tests.test_validate" name="test_oneof_options" time="0.002"><failure message="AssertionError: assert [('1', 'one')...('', 'three')] == [('1', 'one'), ('2', 'two')]&#10;  &#10;  Left contains one more item: ('', 'three')&#10;  Use -v to get more diff">def test_oneof_options():
+        oneof = validate.OneOf([1, 2, 3], ["one", "two", "three"])
+        expected = [("1", "one"), ("2", "two"), ("3", "three")]
+        assert list(oneof.options()) == expected
+    
+        oneof = validate.OneOf([1, 2, 3], ["one", "two"])
+        expected = [("1", "one"), ("2", "two"), ("3", "")]
+        assert list(oneof.options()) == expected
+    
+        oneof = validate.OneOf([1, 2], ["one", "two", "three"])
+        expected = [("1", "one"), ("2", "two")]
+&gt;       assert list(oneof.options()) == expected
+E       AssertionError: assert [('1', 'one')...('', 'three')] == [('1', 'one'), ('2', 'two')]
+E         
+E         Left contains one more item: ('', 'three')
+E         Use -v to get more diff
+
+tests/test_validate.py:730: AssertionError</failure></testcase></testsuite></testsuites>

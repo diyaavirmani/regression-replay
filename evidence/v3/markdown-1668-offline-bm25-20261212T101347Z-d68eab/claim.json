@@ -1,0 +1,57 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "source_url": "https://github.com/Python-Markdown/markdown/issues/1668",
+  "issue_title": "Unmatched backtick runs swallow text in 3.11 (inline code)",
+  "reported_symptom": "causes the text that follows it to be dropped. In 3.10.3 the backticks are\nActual output (3.11, 3.11.1, 3.11.2 and current master `b41e0aa`):\n<p>a <code></code> c</p>",
+  "triggering_input": "To reproduce, run `markdown.markdown(\"a ``` b ````` c\")` with no extensions.",
+  "expected_behavior": "Expected output (3.10.3):\n<p>a ``` b ````` c</p>",
+  "affected_component": "markdown inline code spans (backtick handling in markdown.inlinepatterns)",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported unmatched backtick runs",
+        "any_of": [
+          "a ``` b ````` c"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "markdown.markdown(\"a ``` b ````` c\") returns <p>a ``` b ````` c</p>",
+  "uncertainty": [],
+  "clarification_required": null,
+  "out_of_scope": [
+    "the report's two other inputs (`a`` b and ```abc`````)"
+  ],
+  "proof": {
+    "input": {
+      "callable": "markdown",
+      "arguments": [
+        {
+          "position": 0,
+          "keyword": null,
+          "value": "\"a ``` b ````` c\"",
+          "match": "equals"
+        }
+      ],
+      "exact": true,
+      "quote": "markdown.markdown(\"a ``` b ````` c\")",
+      "language": "python"
+    },
+    "expected": {
+      "kind": "equals",
+      "value": "'<p>a ``` b ````` c</p>'",
+      "type": null,
+      "scope": "call"
+    },
+    "symptom": {
+      "kind": "equals",
+      "value": "'<p>a <code></code> c</p>'",
+      "type": null,
+      "scope": "call"
+    }
+  }
+}

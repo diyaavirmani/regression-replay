@@ -1,0 +1,157 @@
+{
+  "schema_version": "1",
+  "run_id": "markdown-1681-offline-bm25-20261212T101456Z-b0bf55",
+  "created_at": "2026-12-12T10:15:05.551+00:00",
+  "repository": "Python-Markdown/markdown",
+  "repository_url": "https://github.com/Python-Markdown/markdown",
+  "baseline": "27c014198021f71442301319981a3ed366ae2ad1",
+  "candidate": "b818f419a14b871efc93f18249790456375646c6",
+  "claim": {
+    "repository": "Python-Markdown/markdown",
+    "source_url": "https://github.com/Python-Markdown/markdown/issues/1681",
+    "issue_title": "Footnotes: indented nested footnote definition is silently dropped and produces a dead #fn: anchor",
+    "reported_symptom": "An indented (i.e. within the multi-line content of another footnote) footnote definition is silently dropped from the output.\nthe `[^2]: Second` line disappears completely — neither footnote content nor a `fn:2` anchor is emitted:",
+    "triggering_input": "Main[^1].\n[^1]: First\n    [^2]: Second\nprint(markdown.markdown(text, extensions=['footnotes']))",
+    "expected_behavior": "`[^2]` should render as its own footnote item (`<li id=\"fn:2\">`).",
+    "affected_component": "markdown.extensions.footnotes (FootnoteBlockProcessor)",
+    "expected_failure": {
+      "observable": "assertion_mismatch",
+      "exception_types": [],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported indented definition inside footnote 1",
+          "any_of": [
+            "[^2]: Second"
+          ]
+        },
+        {
+          "kind": "observable",
+          "describe": "the footnote item the reporter expects",
+          "any_of": [
+            "<li id=\"fn:2\">"
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "the reported text renders [^2] as its own footnote item <li id=\"fn:2\">",
+    "uncertainty": [
+      "A maintainer replied that PHP Markdown Extra does not recognise footnote definitions inside a footnote: 'if we have a bug of any kind, it is that we recognize that as a footnote definition at all.'"
+    ],
+    "clarification_required": null,
+    "out_of_scope": [
+      "the referenced variant ([^1]: First [^2])"
+    ],
+    "proof": null
+  },
+  "claim_fingerprint": "c21297a37f79d3813f798b58d87c2c866f95d19faf600e65bc23fc2af11e9ffb",
+  "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+  "pool_fingerprint": "4dc1cbcfa587d42f060d14c426da7c42a4f0ae86be57eca6011b6f97825c0dab",
+  "candidate_count": 3,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "911846cc4462916aea7c38cdce4bc2d20acdf667de3dfe5a5282d1d205bacd0d",
+      "pool_fingerprint": "4dc1cbcfa587d42f060d14c426da7c42a4f0ae86be57eca6011b6f97825c0dab",
+      "candidate_count": 3,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/blocks/test_reference_links.py::TestReferenceLinks::test_reference_link_with_caret_id",
+          "score": 3.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition",
+          "score": 2.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_referenced_indented_footnote_definition_within_footnote_definition",
+          "score": 1.0,
+          "rank": 2
+        }
+      ],
+      "latency_ms": 0.547,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "911846cc4462916aea7c38cdce4bc2d20acdf667de3dfe5a5282d1d205bacd0d",
+      "pool_fingerprint": "4dc1cbcfa587d42f060d14c426da7c42a4f0ae86be57eca6011b6f97825c0dab",
+      "candidate_count": 3,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition",
+          "score": 4.193409,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_referenced_indented_footnote_definition_within_footnote_definition",
+          "score": 4.10895236,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/blocks/test_reference_links.py::TestReferenceLinks::test_reference_link_with_caret_id",
+          "score": 1.43411066,
+          "rank": 2
+        }
+      ],
+      "latency_ms": 2.686,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition",
+      "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition",
+      "classname": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+      "name": "test_indented_footnote_definition_within_footnote_definition",
+      "test_file": "tests/test_syntax/extensions/test_footnotes.py",
+      "test_file_sha256": "f77f0057bae09d3f8953b6368edcfc0523bdbe430bb325ca11da190f6c7e77f5",
+      "overlays": [
+        {
+          "path": "tests/test_syntax/extensions/test_footnotes.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "f77f0057bae09d3f8953b6368edcfc0523bdbe430bb325ca11da190f6c7e77f5",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_syntax/extensions/test_footnotes.py\n+++ overlay/tests/test_syntax/extensions/test_footnotes.py\n@@ -632,4 +632,65 @@\n         )\n \n+    def test_indented_footnote_definition_within_footnote_definition(self):\n+        \"\"\"Test an indented footnote definition within a footnote definition.\n+\n+        Footnote definitions are not recognized within a footnote definition\n+        (matching PHP Markdown Extra): the nested definition remains as text\n+        in the parent footnote rather than being dropped or extracted.\n+        \"\"\"\n+\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                \"\"\"\n+                Main[^1].\n+\n+                [^1]: First\n+\n+                    [^2]: Second\n+                \"\"\"\n+            ),\n+            '<p>Main<sup id=\"fnref:1\"><a class=\"footnote-ref\" href=\"#fn:1\">1</a></sup>.</p>\\n'\n+            '<div class=\"footnote\">\\n'\n+            '<hr />\\n'\n+            '<ol>\\n'\n+            '<li id=\"fn:1\">\\n'\n+            '<p>First</p>\\n'\n+            '<p>[^2]: Second&#160;<a class=\"footnote-backref\" href=\"#fnref:1\" '\n+            'title=\"Jump back to footnote 1 in the text\">&#8617;</a></p>\\n'\n+            '</li>\\n'\n+            '</ol>\\n'\n+            '</div>'\n+        )\n+\n+    def test_referenced_indented_footnote_definition_within_footnote_definition(self):\n+        \"\"\"Test a reference to an indented definition nested in a footnote.\n+\n+        As the nested definition is not recognized, the reference is not\n+        resolved either and remains as text; no dead `#fn:2` anchor is made.\n+        \"\"\"\n+\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                \"\"\"\n+                Main[^1].\n+\n+                [^1]: First [^2]\n+\n+                    [^2]: Second\n+                \"\"\"\n+            ),\n+            '<p>Main<sup id=\"fnref:1\"><a class=\"footnote-ref\" href=\"#fn:1\">1</a></sup>.</p>\\n'\n+            '<div class=\"footnote\">\\n'\n+            '<hr />\\n'\n+            '<ol>\\n'\n+            '<li id=\"fn:1\">\\n'\n+            '<p>First [^2]</p>\\n'\n+            '<p>[^2]: Second&#160;<a class=\"footnote-backref\" href=\"#fnref:1\" '\n+            'title=\"Jump back to footnote 1 in the text\">&#8617;</a></p>\\n'\n+            '</li>\\n'\n+            '</ol>\\n'\n+            '</div>'\n+        )\n+\n     def test_footnote_reference_within_blockquote(self):\n         \"\"\"Test footnote reference within a blockquote.\"\"\"\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 3 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 300,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

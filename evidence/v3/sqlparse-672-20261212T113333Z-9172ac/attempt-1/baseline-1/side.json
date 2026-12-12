@@ -1,0 +1,77 @@
+{
+  "side": "baseline",
+  "repeat": 1,
+  "revision": "8ce446ed3f945f697a166551447f203510f25f2d",
+  "selector": "tests/test_regressions.py::test_copy_issue672",
+  "test_file": "tests/test_regressions.py",
+  "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+  "overlay_digest": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+  "started_at": "2026-12-12T12:11:17.763+00:00",
+  "finished_at": "2026-12-12T12:11:23.564+00:00",
+  "duration_s": 5.8,
+  "exit_code": 1,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "23ffc0327897451bac0ecc1993a73768653dcd18ed7d856899f4758ee1f7b285"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_regressions",
+      "name": "test_copy_issue672",
+      "status": "failed",
+      "duration_s": 0.01,
+      "failure_type": "TypeError",
+      "failure_message": "TypeError: '_TokenType' object is not callable",
+      "failure_location": "test_regressions.py:445",
+      "failing_line": "copied = copy.deepcopy(p)",
+      "production_frames": [],
+      "trace_excerpt": "def test_copy_issue672():\n        p = sqlparse.parse('select * from foo')[0]\n>       copied = copy.deepcopy(p)\n                 ^^^^^^^^^^^^^^^^\n\ntests/test_regressions.py:445: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/copy.py:162: in deepcopy\n    y = _reconstruct(x, memo, *rv)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:259: in _reconstruct\n    state = deepcopy(state, memo)\n            ^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:201: in _deepcopy_tuple\n    y = [deepcopy(a, memo) for a in x]\n         ^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:221: in _deepcopy_dict\n    y[deepcopy(key, memo)] = deepcopy(value, memo)\n                             ^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:196: in _deepcopy_list\n    append(deepcopy(a, memo))\n           ^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:162: in deepcopy\n    y = _reconstruct(x, memo, *rv)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:259: in _reconstruct\n    state = deepcopy(state, memo)\n            ^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:201: in _deepcopy_tuple\n    y = [deepcopy(a, memo) for a in x]\n         ^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:221: in _deepcopy_dict\n    y[deepcopy(key, memo)] = deepcopy(value, memo)\n                             ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nx = Token.Keyword.DML\nmemo = {139718268563344: <[AttributeError(\"'Statement' object has no attribute 'tokens'\") raised in repr()] Statement object ...20: <[AttributeError(\"'Token' object has no attribute 'ttype'\") raised in repr()] Token object at 0x7f12b1c693c0>, ...}\n_nil = []\n\n    def deepcopy(x, memo=None, _nil=[]):\n        \"\"\"Deep copy operation on arbitrary Python objects.\n    \n        See the module's __doc__ string for more info.\n        \"\"\"\n    \n        if memo is None:\n            memo = {}\n    \n        d = id(x)\n        y = memo.get(d, _nil)\n        if y is not _nil:\n            return y\n    \n        cls = type(x)\n    \n        copier = _deepcopy_dispatch.get(cls)\n        if copier is not None:\n            y = copier(x, memo)\n        else:\n            if issubclass(cls, type):\n                y = _deepcopy_atomic(x, memo)\n            else:\n                copier = getattr(x, \"__deepcopy__\", None)\n                if copier is not None:\n>                   y = copier(memo)\n                        ^^^^^^^^^^^^\nE                   TypeError: '_TokenType' object is not callable\n\n/usr/local/lib/python3.12/copy.py:143: TypeError",
+      "assertion": {
+        "location": "test_regressions.py:445",
+        "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+        "statement": "copied = copy.deepcopy(p)",
+        "message": "'_TokenType' object is not callable",
+        "bindings": {},
+        "parameter": null,
+        "inputs": [],
+        "unresolved": []
+      }
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/sqlparse/__init__.py",
+    "files": {
+      "__init__.py": "3835288a70c3348e48d6e0fef21572beaa2fc6f600c77311b889db04ae8c0a04",
+      "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+      "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+      "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+      "engine/filter_stack.py": "70877dbe7cf42a9b618379637675f621debebf3d33a4a1e8315fc5a84604b185",
+      "engine/grouping.py": "dc50b0362c74968164d8d6171d43363eeaabfb46840cb2eab95e53c9d825860d",
+      "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+      "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+      "filters/__init__.py": "3dc4bb0a494dfaaa667d8848778a064f251bedabb5034683fb6d513ff6ec7d06",
+      "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+      "filters/others.py": "368f1185d513f2d77a234afdbb133a1ae23f6a50ec13d16115fb5c669abce7a7",
+      "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+      "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+      "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+      "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+      "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+      "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+      "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+      "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+      "tokens.py": "34c51d061dd73ca93e0feb989ffb6a2aa76c0ffb975595b39281c8cb4bc41290",
+      "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+    }
+  },
+  "problems": [],
+  "status": "failed",
+  "failure_match": false,
+  "failure_match_reason": "TypeError was not raised from production code",
+  "artifacts": "./attempt-1/baseline-1",
+  "observations": []
+}

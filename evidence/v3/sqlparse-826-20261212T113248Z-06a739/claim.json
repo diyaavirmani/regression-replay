@@ -1,0 +1,33 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "source_url": "https://github.com/andialbrecht/sqlparse/issues/826",
+  "issue_title": "[BUG] - `sqlparse.split()` fails to split statements in v0.5.4 (regression from v0.5.3)",
+  "reported_symptom": "In v0.5.4, `sqlparse.split()` fails to split the statements properly, returning the entire block as a single statement or splitting incorrectly.\nThe issue occurs **specifically when SQL is wrapped with `BEGIN TRANSACTION` and `END TRANSACTION`**.",
+  "triggering_input": "sql = \"\"\"BEGIN TRANSACTION;\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\nEND TRANSACTION;\"\"\"\nformatted = sqlparse.format(sql, strip_comments=True, reindent_aligned=True)\nstatements = sqlparse.split(formatted)",
+  "expected_behavior": "the function should split them into individual executable statements.\nExpected: 4 (BEGIN, DELETE, INSERT, END)",
+  "affected_component": "sqlparse.split (statement splitting of BEGIN TRANSACTION ... END TRANSACTION)",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported transaction block, opened by BEGIN TRANSACTION;",
+        "any_of": [
+          "BEGIN TRANSACTION;",
+          "END TRANSACTION;"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "sqlparse.split on the reported BEGIN TRANSACTION ... END TRANSACTION; text returns 4 statements",
+  "uncertainty": [
+    "The report splits the output of sqlparse.format(...); its key finding names BEGIN/END TRANSACTION as the trigger, independent of formatting."
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "other BEGIN ... END block forms (procedures, triggers), which are separate reports"
+  ],
+  "proof": null
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "307011c5bdd03ee88496508190df45dc3815cdd693a1847339ee5c5e5904953c",
+    "pool_fingerprint": "05c009fd930af8b7f0e17f8c94d528544115eba838c86b91f1537a7c889e464d",
+    "candidate_count": 3,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "score": 3.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+        "score": 2.0,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+        "score": 1.0,
+        "rank": 2
+      }
+    ],
+    "latency_ms": 0.157,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "307011c5bdd03ee88496508190df45dc3815cdd693a1847339ee5c5e5904953c",
+    "pool_fingerprint": "05c009fd930af8b7f0e17f8c94d528544115eba838c86b91f1537a7c889e464d",
+    "candidate_count": 3,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+        "score": 2.2043329,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+        "score": 0.88592297,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+        "score": 0.19075913,
+        "rank": 2
+      }
+    ],
+    "latency_ms": 1.608,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

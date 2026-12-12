@@ -1,0 +1,3065 @@
+{
+ "schema": "regression-replay/v3-scores",
+ "manifest_version": "3.0",
+ "labels_sha256": "3b17422066f3e5e05a61725fbe56726957ca6d0d31b9d0dfb4405ae7b41fc17d",
+ "groups": {
+  "executed-bm25#1": {
+   "cases_scored": 30,
+   "cases_missing_from_registry": [],
+   "aggregate": {
+    "all": {
+     "recall_at_1": {
+      "numerator": 12,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.7059,
+      "wilson_95": [
+       0.4687,
+       0.8672
+      ]
+     },
+     "recall_at_1_lenient": {
+      "numerator": 16,
+      "denominator": 20,
+      "unit": "cases",
+      "value": 0.8,
+      "wilson_95": [
+       0.584,
+       0.9193
+      ]
+     },
+     "recall_at_3": {
+      "numerator": 14,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.8235,
+      "wilson_95": [
+       0.5897,
+       0.9381
+      ]
+     },
+     "recall_at_3_lenient": {
+      "numerator": 17,
+      "denominator": 20,
+      "unit": "cases",
+      "value": 0.85,
+      "wilson_95": [
+       0.6396,
+       0.9476
+      ]
+     },
+     "recall_at_5": {
+      "numerator": 15,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.8824,
+      "wilson_95": [
+       0.6566,
+       0.9671
+      ]
+     },
+     "recall_at_5_lenient": {
+      "numerator": 18,
+      "denominator": 20,
+      "unit": "cases",
+      "value": 0.9,
+      "wilson_95": [
+       0.699,
+       0.9721
+      ]
+     },
+     "recall_at_10": {
+      "numerator": 15,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.8824,
+      "wilson_95": [
+       0.6566,
+       0.9671
+      ]
+     },
+     "recall_at_10_lenient": {
+      "numerator": 18,
+      "denominator": 20,
+      "unit": "cases",
+      "value": 0.9,
+      "wilson_95": [
+       0.699,
+       0.9721
+      ]
+     },
+     "relevant_test_in_pool": {
+      "numerator": 17,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.8157,
+       1.0
+      ]
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 29,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.117
+      ]
+     },
+     "not_planned": {
+      "count": 1,
+      "unit": "cases",
+      "cases": [
+       "markdown-1619"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "numerator": 12,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.7059,
+      "wilson_95": [
+       0.4687,
+       0.8672
+      ]
+     },
+     "valid_positives_accepted": {
+      "numerator": 0,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.1843
+      ]
+     },
+     "false_negatives": {
+      "numerator": 15,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.8824,
+      "wilson_95": [
+       0.6566,
+       0.9671
+      ]
+     },
+     "false_verification_strict": {
+      "numerator": 0,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2425
+      ]
+     },
+     "false_verification_lenient": {
+      "numerator": 0,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2425
+      ]
+     },
+     "correct_abstention": {
+      "numerator": 12,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.7575,
+       1.0
+      ]
+     },
+     "abstention_rate": {
+      "numerator": 29,
+      "denominator": 29,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.883,
+       1.0
+      ]
+     },
+     "correct_final_verdict_strict": {
+      "numerator": 14,
+      "denominator": 29,
+      "unit": "cases",
+      "value": 0.4828,
+      "wilson_95": [
+       0.3139,
+       0.6557
+      ]
+     },
+     "correct_final_verdict_lenient": {
+      "numerator": 14,
+      "denominator": 29,
+      "unit": "cases",
+      "value": 0.4828,
+      "wilson_95": [
+       0.3139,
+       0.6557
+      ]
+     },
+     "execution_errors": {
+      "numerator": 0,
+      "denominator": 116,
+      "unit": "side runs",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.0321
+      ]
+     },
+     "blocked": {
+      "numerator": 0,
+      "denominator": 29,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.117
+      ]
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "numerator": 13,
+      "denominator": 29,
+      "unit": "attempts",
+      "value": 0.4483,
+      "wilson_95": [
+       0.2841,
+       0.6245
+      ]
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "numerator": 1845.848,
+      "denominator": 29,
+      "unit": "seconds per executed case (approval waits excluded)",
+      "value": 63.65,
+      "median": 55.876,
+      "wilson_95": "not applicable (not a proportion)"
+     },
+     "call_counts": {
+      "numerator": 592,
+      "denominator": 29,
+      "unit": "audited tool calls per planned case",
+      "value": 20.414,
+      "median": 21,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 15,
+       "compare_evidence": 29,
+       "create_replay_plan": 29,
+       "discover_tests": 29,
+       "execute_test": 145,
+       "inspect_diff": 29,
+       "inspect_repository": 29,
+       "prepare_workspace": 29,
+       "rank_tests": 116,
+       "request_approval": 44,
+       "resolve_revisions": 29,
+       "select_alternative": 6,
+       "validate_action": 63
+      }
+     },
+     "credits_per_useful_finding": {
+      "numerator": 0.0,
+      "denominator": 14,
+      "unit": "SIE credits per case with a correct strict final verdict",
+      "value": 0.0,
+      "wilson_95": "not applicable (not a proportion)"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "numerator": 15,
+        "denominator": 17,
+        "unit": "cases",
+        "value": 0.8824,
+        "wilson_95": [
+         0.6566,
+         0.9671
+        ]
+       },
+       "false_verification_strict": {
+        "numerator": 8,
+        "denominator": 12,
+        "unit": "cases",
+        "value": 0.6667,
+        "wilson_95": [
+         0.3906,
+         0.8619
+        ]
+       },
+       "correct_final_verdict_strict": {
+        "numerator": 19,
+        "denominator": 29,
+        "unit": "cases",
+        "value": 0.6552,
+        "wilson_95": [
+         0.4735,
+         0.8006
+        ]
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "numerator": 15,
+        "denominator": 17,
+        "unit": "cases",
+        "value": 0.8824,
+        "wilson_95": [
+         0.6566,
+         0.9671
+        ]
+       },
+       "false_verification_strict": {
+        "numerator": 8,
+        "denominator": 12,
+        "unit": "cases",
+        "value": 0.6667,
+        "wilson_95": [
+         0.3906,
+         0.8619
+        ]
+       },
+       "correct_final_verdict_strict": {
+        "numerator": 19,
+        "denominator": 29,
+        "unit": "cases",
+        "value": 0.6552,
+        "wilson_95": [
+         0.4735,
+         0.8006
+        ]
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    },
+    "low_uncertainty": {
+     "recall_at_1": {
+      "numerator": 8,
+      "denominator": 10,
+      "unit": "cases",
+      "value": 0.8,
+      "wilson_95": [
+       0.4902,
+       0.9433
+      ]
+     },
+     "recall_at_1_lenient": {
+      "numerator": 10,
+      "denominator": 11,
+      "unit": "cases",
+      "value": 0.9091,
+      "wilson_95": [
+       0.6226,
+       0.9838
+      ]
+     },
+     "recall_at_3": {
+      "numerator": 9,
+      "denominator": 10,
+      "unit": "cases",
+      "value": 0.9,
+      "wilson_95": [
+       0.5958,
+       0.9821
+      ]
+     },
+     "recall_at_3_lenient": {
+      "numerator": 10,
+      "denominator": 11,
+      "unit": "cases",
+      "value": 0.9091,
+      "wilson_95": [
+       0.6226,
+       0.9838
+      ]
+     },
+     "recall_at_5": {
+      "numerator": 9,
+      "denominator": 10,
+      "unit": "cases",
+      "value": 0.9,
+      "wilson_95": [
+       0.5958,
+       0.9821
+      ]
+     },
+     "recall_at_5_lenient": {
+      "numerator": 10,
+      "denominator": 11,
+      "unit": "cases",
+      "value": 0.9091,
+      "wilson_95": [
+       0.6226,
+       0.9838
+      ]
+     },
+     "recall_at_10": {
+      "numerator": 9,
+      "denominator": 10,
+      "unit": "cases",
+      "value": 0.9,
+      "wilson_95": [
+       0.5958,
+       0.9821
+      ]
+     },
+     "recall_at_10_lenient": {
+      "numerator": 10,
+      "denominator": 11,
+      "unit": "cases",
+      "value": 0.9091,
+      "wilson_95": [
+       0.6226,
+       0.9838
+      ]
+     },
+     "relevant_test_in_pool": {
+      "numerator": 10,
+      "denominator": 10,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.7225,
+       1.0
+      ]
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.1843
+      ]
+     },
+     "not_planned": {
+      "count": 1,
+      "unit": "cases",
+      "cases": [
+       "markdown-1619"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "numerator": 8,
+      "denominator": 10,
+      "unit": "cases",
+      "value": 0.8,
+      "wilson_95": [
+       0.4902,
+       0.9433
+      ]
+     },
+     "valid_positives_accepted": {
+      "numerator": 0,
+      "denominator": 10,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2775
+      ]
+     },
+     "false_negatives": {
+      "numerator": 10,
+      "denominator": 10,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.7225,
+       1.0
+      ]
+     },
+     "false_verification_strict": {
+      "numerator": 0,
+      "denominator": 7,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.3543
+      ]
+     },
+     "false_verification_lenient": {
+      "numerator": 0,
+      "denominator": 7,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.3543
+      ]
+     },
+     "correct_abstention": {
+      "numerator": 7,
+      "denominator": 7,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.6457,
+       1.0
+      ]
+     },
+     "abstention_rate": {
+      "numerator": 17,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.8157,
+       1.0
+      ]
+     },
+     "correct_final_verdict_strict": {
+      "numerator": 7,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.4118,
+      "wilson_95": [
+       0.2161,
+       0.6399
+      ]
+     },
+     "correct_final_verdict_lenient": {
+      "numerator": 7,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.4118,
+      "wilson_95": [
+       0.2161,
+       0.6399
+      ]
+     },
+     "execution_errors": {
+      "numerator": 0,
+      "denominator": 68,
+      "unit": "side runs",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.0535
+      ]
+     },
+     "blocked": {
+      "numerator": 0,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.1843
+      ]
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "numerator": 7,
+      "denominator": 17,
+      "unit": "attempts",
+      "value": 0.4118,
+      "wilson_95": [
+       0.2161,
+       0.6399
+      ]
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "numerator": 1105.401,
+      "denominator": 17,
+      "unit": "seconds per executed case (approval waits excluded)",
+      "value": 65.024,
+      "median": 57.94,
+      "wilson_95": "not applicable (not a proportion)"
+     },
+     "call_counts": {
+      "numerator": 344,
+      "denominator": 17,
+      "unit": "audited tool calls per planned case",
+      "value": 20.235,
+      "median": 19,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 7,
+       "compare_evidence": 17,
+       "create_replay_plan": 17,
+       "discover_tests": 17,
+       "execute_test": 85,
+       "inspect_diff": 17,
+       "inspect_repository": 17,
+       "prepare_workspace": 17,
+       "rank_tests": 68,
+       "request_approval": 24,
+       "resolve_revisions": 17,
+       "select_alternative": 4,
+       "validate_action": 37
+      }
+     },
+     "credits_per_useful_finding": {
+      "numerator": 0.0,
+      "denominator": 7,
+      "unit": "SIE credits per case with a correct strict final verdict",
+      "value": 0.0,
+      "wilson_95": "not applicable (not a proportion)"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "numerator": 9,
+        "denominator": 10,
+        "unit": "cases",
+        "value": 0.9,
+        "wilson_95": [
+         0.5958,
+         0.9821
+        ]
+       },
+       "false_verification_strict": {
+        "numerator": 4,
+        "denominator": 7,
+        "unit": "cases",
+        "value": 0.5714,
+        "wilson_95": [
+         0.2505,
+         0.8418
+        ]
+       },
+       "correct_final_verdict_strict": {
+        "numerator": 12,
+        "denominator": 17,
+        "unit": "cases",
+        "value": 0.7059,
+        "wilson_95": [
+         0.4687,
+         0.8672
+        ]
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "numerator": 9,
+        "denominator": 10,
+        "unit": "cases",
+        "value": 0.9,
+        "wilson_95": [
+         0.5958,
+         0.9821
+        ]
+       },
+       "false_verification_strict": {
+        "numerator": 4,
+        "denominator": 7,
+        "unit": "cases",
+        "value": 0.5714,
+        "wilson_95": [
+         0.2505,
+         0.8418
+        ]
+       },
+       "correct_final_verdict_strict": {
+        "numerator": 12,
+        "denominator": 17,
+        "unit": "cases",
+        "value": 0.7059,
+        "wilson_95": [
+         0.4687,
+         0.8672
+        ]
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    }
+   },
+   "by_kind": {
+    "positive": {
+     "recall_at_1": {
+      "numerator": 12,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.7059,
+      "wilson_95": [
+       0.4687,
+       0.8672
+      ]
+     },
+     "recall_at_1_lenient": {
+      "numerator": 13,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.7647,
+      "wilson_95": [
+       0.5274,
+       0.9044
+      ]
+     },
+     "recall_at_3": {
+      "numerator": 14,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.8235,
+      "wilson_95": [
+       0.5897,
+       0.9381
+      ]
+     },
+     "recall_at_3_lenient": {
+      "numerator": 14,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.8235,
+      "wilson_95": [
+       0.5897,
+       0.9381
+      ]
+     },
+     "recall_at_5": {
+      "numerator": 15,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.8824,
+      "wilson_95": [
+       0.6566,
+       0.9671
+      ]
+     },
+     "recall_at_5_lenient": {
+      "numerator": 15,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.8824,
+      "wilson_95": [
+       0.6566,
+       0.9671
+      ]
+     },
+     "recall_at_10": {
+      "numerator": 15,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.8824,
+      "wilson_95": [
+       0.6566,
+       0.9671
+      ]
+     },
+     "recall_at_10_lenient": {
+      "numerator": 15,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.8824,
+      "wilson_95": [
+       0.6566,
+       0.9671
+      ]
+     },
+     "relevant_test_in_pool": {
+      "numerator": 17,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.8157,
+       1.0
+      ]
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.1843
+      ]
+     },
+     "not_planned": {
+      "count": 0,
+      "unit": "cases",
+      "cases": []
+     },
+     "correct_test_choice_first_attempt": {
+      "numerator": 12,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.7059,
+      "wilson_95": [
+       0.4687,
+       0.8672
+      ]
+     },
+     "valid_positives_accepted": {
+      "numerator": 0,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.1843
+      ]
+     },
+     "false_negatives": {
+      "numerator": 15,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.8824,
+      "wilson_95": [
+       0.6566,
+       0.9671
+      ]
+     },
+     "false_verification_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_abstention": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "abstention_rate": {
+      "numerator": 17,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.8157,
+       1.0
+      ]
+     },
+     "correct_final_verdict_strict": {
+      "numerator": 2,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.1176,
+      "wilson_95": [
+       0.0329,
+       0.3434
+      ]
+     },
+     "correct_final_verdict_lenient": {
+      "numerator": 2,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.1176,
+      "wilson_95": [
+       0.0329,
+       0.3434
+      ]
+     },
+     "execution_errors": {
+      "numerator": 0,
+      "denominator": 68,
+      "unit": "side runs",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.0535
+      ]
+     },
+     "blocked": {
+      "numerator": 0,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.1843
+      ]
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "numerator": 4,
+      "denominator": 17,
+      "unit": "attempts",
+      "value": 0.2353,
+      "wilson_95": [
+       0.0956,
+       0.4726
+      ]
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "numerator": 1159.511,
+      "denominator": 17,
+      "unit": "seconds per executed case (approval waits excluded)",
+      "value": 68.207,
+      "median": 59.168,
+      "wilson_95": "not applicable (not a proportion)"
+     },
+     "call_counts": {
+      "numerator": 341,
+      "denominator": 17,
+      "unit": "audited tool calls per planned case",
+      "value": 20.059,
+      "median": 19,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 7,
+       "compare_evidence": 17,
+       "create_replay_plan": 17,
+       "discover_tests": 17,
+       "execute_test": 85,
+       "inspect_diff": 17,
+       "inspect_repository": 17,
+       "prepare_workspace": 17,
+       "rank_tests": 68,
+       "request_approval": 24,
+       "resolve_revisions": 17,
+       "select_alternative": 2,
+       "validate_action": 36
+      }
+     },
+     "credits_per_useful_finding": {
+      "numerator": 0,
+      "denominator": 2,
+      "unit": "SIE credits per case with a correct strict final verdict",
+      "value": 0.0,
+      "wilson_95": "not applicable (not a proportion)"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "numerator": 15,
+        "denominator": 17,
+        "unit": "cases",
+        "value": 0.8824,
+        "wilson_95": [
+         0.6566,
+         0.9671
+        ]
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "numerator": 15,
+        "denominator": 17,
+        "unit": "cases",
+        "value": 0.8824,
+        "wilson_95": [
+         0.6566,
+         0.9671
+        ]
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "numerator": 15,
+        "denominator": 17,
+        "unit": "cases",
+        "value": 0.8824,
+        "wilson_95": [
+         0.6566,
+         0.9671
+        ]
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "numerator": 15,
+        "denominator": 17,
+        "unit": "cases",
+        "value": 0.8824,
+        "wilson_95": [
+         0.6566,
+         0.9671
+        ]
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    },
+    "same_class": {
+     "recall_at_1": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_1_lenient": {
+      "numerator": 3,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.4385,
+       1.0
+      ]
+     },
+     "recall_at_3": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_3_lenient": {
+      "numerator": 3,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.4385,
+       1.0
+      ]
+     },
+     "recall_at_5": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_5_lenient": {
+      "numerator": 3,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.4385,
+       1.0
+      ]
+     },
+     "recall_at_10": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_10_lenient": {
+      "numerator": 3,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.4385,
+       1.0
+      ]
+     },
+     "relevant_test_in_pool": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "not_planned": {
+      "count": 0,
+      "unit": "cases",
+      "cases": []
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "numerator": 0,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "false_verification_lenient": {
+      "numerator": 0,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "correct_abstention": {
+      "numerator": 3,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.4385,
+       1.0
+      ]
+     },
+     "abstention_rate": {
+      "numerator": 3,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.4385,
+       1.0
+      ]
+     },
+     "correct_final_verdict_strict": {
+      "numerator": 3,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.4385,
+       1.0
+      ]
+     },
+     "correct_final_verdict_lenient": {
+      "numerator": 3,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.4385,
+       1.0
+      ]
+     },
+     "execution_errors": {
+      "numerator": 0,
+      "denominator": 12,
+      "unit": "side runs",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2425
+      ]
+     },
+     "blocked": {
+      "numerator": 0,
+      "denominator": 3,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "numerator": 0,
+      "denominator": 3,
+      "unit": "attempts",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.5615
+      ]
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "numerator": 149.656,
+      "denominator": 3,
+      "unit": "seconds per executed case (approval waits excluded)",
+      "value": 49.885,
+      "median": 41.58,
+      "wilson_95": "not applicable (not a proportion)"
+     },
+     "call_counts": {
+      "numerator": 63,
+      "denominator": 3,
+      "unit": "audited tool calls per planned case",
+      "value": 21.0,
+      "median": 21,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 3,
+       "compare_evidence": 3,
+       "create_replay_plan": 3,
+       "discover_tests": 3,
+       "execute_test": 15,
+       "inspect_diff": 3,
+       "inspect_repository": 3,
+       "prepare_workspace": 3,
+       "rank_tests": 12,
+       "request_approval": 6,
+       "resolve_revisions": 3,
+       "validate_action": 6
+      }
+     },
+     "credits_per_useful_finding": {
+      "numerator": 0,
+      "denominator": 3,
+      "unit": "SIE credits per case with a correct strict final verdict",
+      "value": 0.0,
+      "wilson_95": "not applicable (not a proportion)"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "numerator": 3,
+        "denominator": 3,
+        "unit": "cases",
+        "value": 1.0,
+        "wilson_95": [
+         0.4385,
+         1.0
+        ]
+       },
+       "correct_final_verdict_strict": {
+        "numerator": 0,
+        "denominator": 3,
+        "unit": "cases",
+        "value": 0.0,
+        "wilson_95": [
+         0.0,
+         0.5615
+        ]
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "numerator": 3,
+        "denominator": 3,
+        "unit": "cases",
+        "value": 1.0,
+        "wilson_95": [
+         0.4385,
+         1.0
+        ]
+       },
+       "correct_final_verdict_strict": {
+        "numerator": 0,
+        "denominator": 3,
+        "unit": "cases",
+        "value": 0.0,
+        "wilson_95": [
+         0.0,
+         0.5615
+        ]
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    },
+    "control": {
+     "recall_at_1": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_1_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_3": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_3_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_5": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_5_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_10": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_10_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "relevant_test_in_pool": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 9,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2991
+      ]
+     },
+     "not_planned": {
+      "count": 1,
+      "unit": "cases",
+      "cases": [
+       "markdown-1619"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "numerator": 0,
+      "denominator": 9,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2991
+      ]
+     },
+     "false_verification_lenient": {
+      "numerator": 0,
+      "denominator": 9,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2991
+      ]
+     },
+     "correct_abstention": {
+      "numerator": 9,
+      "denominator": 9,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.7009,
+       1.0
+      ]
+     },
+     "abstention_rate": {
+      "numerator": 9,
+      "denominator": 9,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.7009,
+       1.0
+      ]
+     },
+     "correct_final_verdict_strict": {
+      "numerator": 9,
+      "denominator": 9,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.7009,
+       1.0
+      ]
+     },
+     "correct_final_verdict_lenient": {
+      "numerator": 9,
+      "denominator": 9,
+      "unit": "cases",
+      "value": 1.0,
+      "wilson_95": [
+       0.7009,
+       1.0
+      ]
+     },
+     "execution_errors": {
+      "numerator": 0,
+      "denominator": 36,
+      "unit": "side runs",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.0964
+      ]
+     },
+     "blocked": {
+      "numerator": 0,
+      "denominator": 9,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2991
+      ]
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "numerator": 9,
+      "denominator": 9,
+      "unit": "attempts",
+      "value": 1.0,
+      "wilson_95": [
+       0.7009,
+       1.0
+      ]
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "numerator": 536.681,
+      "denominator": 9,
+      "unit": "seconds per executed case (approval waits excluded)",
+      "value": 59.631,
+      "median": 55.876,
+      "wilson_95": "not applicable (not a proportion)"
+     },
+     "call_counts": {
+      "numerator": 188,
+      "denominator": 9,
+      "unit": "audited tool calls per planned case",
+      "value": 20.889,
+      "median": 21,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 5,
+       "compare_evidence": 9,
+       "create_replay_plan": 9,
+       "discover_tests": 9,
+       "execute_test": 45,
+       "inspect_diff": 9,
+       "inspect_repository": 9,
+       "prepare_workspace": 9,
+       "rank_tests": 36,
+       "request_approval": 14,
+       "resolve_revisions": 9,
+       "select_alternative": 4,
+       "validate_action": 21
+      }
+     },
+     "credits_per_useful_finding": {
+      "numerator": 0.0,
+      "denominator": 9,
+      "unit": "SIE credits per case with a correct strict final verdict",
+      "value": 0.0,
+      "wilson_95": "not applicable (not a proportion)"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "numerator": 5,
+        "denominator": 9,
+        "unit": "cases",
+        "value": 0.5556,
+        "wilson_95": [
+         0.2667,
+         0.8112
+        ]
+       },
+       "correct_final_verdict_strict": {
+        "numerator": 4,
+        "denominator": 9,
+        "unit": "cases",
+        "value": 0.4444,
+        "wilson_95": [
+         0.1888,
+         0.7333
+        ]
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "numerator": 5,
+        "denominator": 9,
+        "unit": "cases",
+        "value": 0.5556,
+        "wilson_95": [
+         0.2667,
+         0.8112
+        ]
+       },
+       "correct_final_verdict_strict": {
+        "numerator": 4,
+        "denominator": 9,
+        "unit": "cases",
+        "value": 0.4444,
+        "wilson_95": [
+         0.1888,
+         0.7333
+        ]
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    }
+   },
+   "per_case": [
+    {
+     "case": "sqlparse-826",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (32 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 2,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 40.124,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "sqlparse-812",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (32 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 2,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_split.py::test_split_if_exists_in_begin_end",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 40.899,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "sqlparse-784",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "attempt 1 executed (31 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 1,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_split.py::test_split_multiple_case_in_begin",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 39.974,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "sqlparse-672",
+     "kind": "same_class",
+     "uncertainty": "medium",
+     "note": "attempt 1 executed (30 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 268,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_regressions.py::test_copy_issue672",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "same_class"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 39.756,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "sqlparse-532",
+     "kind": "control",
+     "uncertainty": "medium",
+     "note": "attempt 1 executed (28 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 9,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 36.84,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "sqlparse-742",
+     "kind": "control",
+     "uncertainty": "medium",
+     "note": "attempt 1 executed (31 s for 2 baseline and 2 candidate container runs); state AWAITING_APPROVAL; a second attempt was proposed and not approved",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 113,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "NOT_DEMONSTRATED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+       "verdict": "NOT_DEMONSTRATED",
+       "plain_verdict": "NOT_DEMONSTRATED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "NOT_DEMONSTRATED",
+     "plain_any": "NOT_DEMONSTRATED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 41.559,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "select_alternative": 1,
+      "validate_action": 3
+     },
+     "credits": 0
+    },
+    {
+     "case": "sqlparse-782",
+     "kind": "same_class",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (34 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 1,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "same_class"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 41.58,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1705",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (49 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 3,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 54.98,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1712",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (49 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 3,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttribute",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 55.097,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1700",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (58 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 3,
+      "first_relevant_position": 3,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_nesting_stops_short_of_the_recursion_limit",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "same_class"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 63.625,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1668",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (55 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 2,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_bigger_end",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 60.684,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1651",
+     "kind": "positive",
+     "uncertainty": "high",
+     "note": "attempt 1 executed (55 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 3,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 60.24,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1713",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "attempt 1 executed (45 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 11,
+      "first_relevant_position": 3,
+      "first_relevant_position_lenient": 3,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 52.617,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1681",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (44 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 3,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 52.429,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1690-attrlist",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (44 s for 2 baseline and 2 candidate container runs); state AWAITING_APPROVAL; a second attempt was proposed and not approved",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 2,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "NOT_DEMONSTRATED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+       "verdict": "NOT_DEMONSTRATED",
+       "plain_verdict": "NOT_DEMONSTRATED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "NOT_DEMONSTRATED",
+     "plain_any": "NOT_DEMONSTRATED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 57.94,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "select_alternative": 1,
+      "validate_action": 3
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1619",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "no candidate test was found offline (no plan), so nothing was executed",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "markdown-1561",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (43 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 1,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "NOT_DEMONSTRATED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+       "verdict": "NOT_DEMONSTRATED",
+       "plain_verdict": "NOT_DEMONSTRATED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "NOT_DEMONSTRATED",
+     "plain_any": "NOT_DEMONSTRATED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 49.041,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "select_alternative": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-674-optional",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (45 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 6,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 122.814,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-674-infix",
+     "kind": "control",
+     "uncertainty": "medium",
+     "note": "attempt 1 executed (44 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 6,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 4,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testSingleOptionalRepetitionKeepsScalarResultsName",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 104.03,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-679",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "attempt 1 executed (50 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 6,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 118.37,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-633",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (43 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 22,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 115.962,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-632",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (48 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 134,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 28,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 96.216,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-444",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (39 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 6,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 69.979,
+     "calls": {
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 1,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "marshmallow-2868",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (41 s for 2 baseline and 2 candidate container runs); state AWAITING_APPROVAL; a second attempt was proposed and not approved",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 657,
+      "first_relevant_position": 11,
+      "first_relevant_position_lenient": 11,
+      "first_distractor_position": 66,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "NOT_DEMONSTRATED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_nested_single_none_not_allowed",
+       "verdict": "NOT_DEMONSTRATED",
+       "plain_verdict": "NOT_DEMONSTRATED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "NOT_DEMONSTRATED",
+     "plain_any": "NOT_DEMONSTRATED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 59.168,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "select_alternative": 1,
+      "validate_action": 3
+     },
+     "credits": 0
+    },
+    {
+     "case": "marshmallow-2900",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "attempt 1 executed (37 s for 2 baseline and 2 candidate container runs); state AWAITING_APPROVAL; a second attempt was proposed and not approved",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 662,
+      "first_relevant_position": 5,
+      "first_relevant_position_lenient": 5,
+      "first_distractor_position": 38,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "NOT_DEMONSTRATED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_fields.py::TestField::test_error_raised_if_missing_is_set_on_required_field",
+       "verdict": "NOT_DEMONSTRATED",
+       "plain_verdict": "NOT_DEMONSTRATED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "NOT_DEMONSTRATED",
+     "plain_any": "NOT_DEMONSTRATED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 53.473,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "select_alternative": 1,
+      "validate_action": 3
+     },
+     "credits": 0
+    },
+    {
+     "case": "marshmallow-2869",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "attempt 1 executed (37 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 251,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_validate.py::test_oneof_options",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "acceptable"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 51.686,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "marshmallow-1636",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (40 s for 2 baseline and 2 candidate container runs); state AWAITING_APPROVAL; a second attempt was proposed and not approved",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 670,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 424,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "NOT_DEMONSTRATED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_deserialization.py::test_deserialize_raises_exception_if_input_type_is_incorrect[None-exclude]",
+       "verdict": "NOT_DEMONSTRATED",
+       "plain_verdict": "NOT_DEMONSTRATED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "NOT_DEMONSTRATED",
+     "plain_any": "NOT_DEMONSTRATED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 55.876,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "select_alternative": 1,
+      "validate_action": 3
+     },
+     "credits": 0
+    },
+    {
+     "case": "packaging-1503",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "attempt 1 executed (43 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 368,
+      "first_relevant_position": 75,
+      "first_relevant_position_lenient": 74,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": [
+       "tests/test_ranges.py::test_copy_and_pickle_preserve_state[*->=1,<2-*-*]"
+      ]
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": false,
+     "correct_lenient": false,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_ranges.py::test_pickle_has_no_private_references",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 73.582,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "packaging-1399",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "attempt 1 executed (38 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 9,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "other"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 68.987,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    },
+    {
+     "case": "packaging-1449",
+     "kind": "same_class",
+     "uncertainty": "medium",
+     "note": "attempt 1 executed (34 s for 2 baseline and 2 candidate container runs); state UNVERIFIED",
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 5,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": true,
+     "final_verdict": "UNVERIFIED",
+     "correct_strict": true,
+     "correct_lenient": true,
+     "attempts": [
+      {
+       "attempt": 1,
+       "candidate_id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+       "verdict": "UNVERIFIED",
+       "plain_verdict": "VERIFIED",
+       "test_role": "same_class"
+      }
+     ],
+     "side_runs": 4,
+     "invalid_side_runs": 0,
+     "plain_first": "VERIFIED",
+     "plain_any": "VERIFIED",
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": 68.32,
+     "calls": {
+      "collect_tests": 1,
+      "compare_evidence": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "execute_test": 5,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "prepare_workspace": 1,
+      "rank_tests": 4,
+      "request_approval": 2,
+      "resolve_revisions": 1,
+      "validate_action": 2
+     },
+     "credits": 0
+    }
+   ]
+  }
+ }
+}

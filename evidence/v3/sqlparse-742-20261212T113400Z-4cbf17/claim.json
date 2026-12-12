@@ -1,0 +1,32 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "source_url": "https://github.com/andialbrecht/sqlparse/issues/742",
+  "issue_title": "Split trailing semicolon",
+  "reported_symptom": "sqlparse leaves the semi-colon after splitting. This means that the strings in result list of `sqlparse.raw(raw)` are not valid SQL for all execution engines.",
+  "triggering_input": "`sqlparse.split(raw)`",
+  "expected_behavior": "Semicolon at the end of statements should be omitted by default (it seems like a safe choice).",
+  "affected_component": "sqlparse.split default output (trailing semicolons)",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "sqlparse.split called on raw SQL with no options",
+        "any_of": [
+          "sqlparse.split(raw)"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "sqlparse.split(raw), called with no options, returns statements without the trailing semicolon",
+  "uncertainty": [
+    "The report also offers an alternative: 'Alternatively it could be done with a configuration option.' This claim is the default-behaviour request only."
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "an opt-in option that strips semicolons (the report's alternative)"
+  ],
+  "proof": null
+}

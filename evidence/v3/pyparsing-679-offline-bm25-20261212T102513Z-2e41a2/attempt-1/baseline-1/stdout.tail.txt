@@ -1,0 +1,60 @@
+E   'u0041'
+E   
+E   - ['A']
+E   + ['u0041'] : failed to translate raw numeric escape '"\\u0041"'
+_____ Test04_WithPackrat.testQuotedStringRawNumericEscapes (src='"\\043"') _____
+
+self = <tests.test_unit.Test04_WithPackrat testMethod=testQuotedStringRawNumericEscapes>
+
+    def testQuotedStringRawNumericEscapes(self):
+        # Issue #679 - escape-sequence translation must see the raw
+        # source text (the previous test expands the escapes in Python
+        # before pyparsing does). The unquote regex is built from an
+        # rf-string, so quantifiers must be written as {{n}}.
+        quoted = pp.QuotedString('"', esc_char="\\")
+        cases = [
+            (r'"\101"', "A"),
+            (r'"\x41"', "A"),
+            (r'"\u0041"', "A"),
+            (r'"\043"', "#"),
+            (r'"\0"', "\0"),
+        ]
+        for src, expected in cases:
+            with self.subTest(src=src):
+>               self.assertParseAndCheckList(
+                    quoted,
+                    src,
+                    [expected],
+                    f"failed to translate raw numeric escape {src!r}",
+                )
+
+tests/test_unit.py:6646: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pyparsing/testing.py:174: in assertParseAndCheckList
+    self.assertParseResultsEquals(result, expected_list=expected_list, msg=msg)
+pyparsing/testing.py:158: in assertParseResultsEquals
+    self.assertEqual(expected_list, result.as_list(), msg=msg)
+E   AssertionError: Lists differ: ['#'] != ['\x0043']
+E   
+E   First differing element 0:
+E   '#'
+E   '\x0043'
+E   
+E   - ['#']
+E   + ['\x0043'] : failed to translate raw numeric escape '"\\043"'
+==================================== PASSES ====================================
+_____________ Test04_WithPackrat.testQuotedStringRawNumericEscapes _____________
+----------------------------- Captured stdout call -----------------------------
+['101']
+u['x41']
+u['u0041']
+u['\x0043']
+u['\x00']
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes
+SUBFAILED(src='"\\101"') tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes
+SUBFAILED(src='"\\x41"') tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes
+SUBFAILED(src='"\\u0041"') tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes
+SUBFAILED(src='"\\043"') tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes
+========================= 4 failed, 1 passed in 2.45s ==========================

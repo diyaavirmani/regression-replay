@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.997" timestamp="2026-12-12T12:16:09.900941+00:00" hostname="85a29da0fc79"><testcase classname="tests.test_unit.Test02_WithoutPackrat" name="testValidateCorrectlyDetectsInvalidLeftRecursion" time="0.009"><failure message="AssertionError: DeprecationWarning not triggered : failed to warn validate() is deprecated">self = &lt;tests.test_unit.Test02_WithoutPackrat testMethod=testValidateCorrectlyDetectsInvalidLeftRecursion&gt;
+
+    def testValidateCorrectlyDetectsInvalidLeftRecursion(self):
+        # test validate
+        print("verify behavior of validate()")
+        if IRON_PYTHON_ENV:
+            print("disable this test under IronPython")
+            return
+    
+        def testValidation(grmr, gnam, isValid):
+            try:
+                grmr.streamline()
+                with self.assertWarns(DeprecationWarning, msg="failed to warn validate() is deprecated"):
+                    grmr.validate()
+                self.assertTrue(isValid, "validate() accepted invalid grammar " + gnam)
+            except pp.RecursiveGrammarException as rge:
+                print(grmr)
+                print(rge)
+                self.assertFalse(isValid, "validate() rejected valid grammar " + gnam)
+    
+        fwd = pp.Forward()
+        g1 = pp.OneOrMore((pp.Literal("A") + "B" + "C") | fwd)
+        g2 = ("C" + g1)[...]
+        fwd &lt;&lt;= pp.Group(g2)
+&gt;       testValidation(fwd, "fwd", isValid=True)
+
+tests/test_unit.py:9126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unit.py:9114: in testValidation
+    with self.assertWarns(DeprecationWarning, msg="failed to warn validate() is deprecated"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+tests/test_unit.py:115: in assertWarns
+    with super().assertWarns(expected_warning_type, msg=msg) as ar:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: DeprecationWarning not triggered : failed to warn validate() is deprecated</failure></testcase></testsuite></testsuites>

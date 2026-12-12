@@ -1,0 +1,44 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "baseline": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+  "candidate": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+      "selector": "tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+      "framework": "pytest",
+      "path": "tests/test_syntax/inline/test_emphasis.py",
+      "container": "tests.test_syntax.inline.test_emphasis.TestEmphasis",
+      "name": "test_advanced_nesting",
+      "parameter": null,
+      "change": "modified",
+      "exists_in_baseline": true,
+      "diff_order": 0,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804"
+    },
+    {
+      "id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+      "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+      "framework": "pytest",
+      "path": "tests/test_syntax/inline/test_emphasis.py",
+      "container": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+      "name": "test_commonmark",
+      "parameter": null,
+      "change": "modified",
+      "exists_in_baseline": true,
+      "diff_order": 1,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: inlinepatterns, rule_of_3, get_match",
+    "changed test files: 1",
+    "collected 35 node IDs from 1 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+  ]
+}

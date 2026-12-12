@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.312" timestamp="2026-12-12T12:11:52.899704+00:00" hostname="0ce69b67f5e9"><testcase classname="tests.test_format" name="test_strip_ws_removes_trailing_ws_in_groups" time="0.011"><failure message="AssertionError: assert '(where foo = bar ) from' == '(where foo = bar) from'&#10;  &#10;  - (where foo = bar) from&#10;  + (where foo = bar ) from&#10;  ?                 +">def test_strip_ws_removes_trailing_ws_in_groups():  # issue782
+        formatted = sqlparse.format('( where foo = bar  ) from',
+                                    strip_whitespace=True)
+        expected = '(where foo = bar) from'
+&gt;       assert formatted == expected
+E       AssertionError: assert '(where foo = bar ) from' == '(where foo = bar) from'
+E         
+E         - (where foo = bar) from
+E         + (where foo = bar ) from
+E         ?                 +
+
+tests/test_format.py:754: AssertionError</failure></testcase></testsuite></testsuites>

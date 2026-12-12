@@ -1,0 +1,33 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "source_url": "https://github.com/Python-Markdown/markdown/issues/1561",
+  "issue_title": "Nested block footnotes rendered in wrong order",
+  "reported_symptom": "Footnote anchors and footnotes themselves are rendered out of order when, in the source and in addition to other document-level footnotes, one ore more footnotes are being referenced from within a nested block, such as a list element or a quote block.\n1. should be the second one, but mkdocs renders it in fourth place.[^2]",
+  "triggering_input": "The following footnote anchor is the first one.[^1]\n1. should be the second one, but mkdocs renders it in fourth place.[^2]\nThe following footnote anchor is the third one, but will be rendered in second place. [^3]\n> Now in a quote block, possibly reproducible in any other nested block. Fourth yet shown as fifth footnote anchor.[^4]\nLast, fifth footnote anchor.[^5]",
+  "expected_behavior": "If Python Markdown is downgraded to version 3.8.2, footnotes will be rendered correctly.",
+  "affected_component": "markdown.extensions.footnotes (footnote numbering order with USE_DEFINITION_ORDER)",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported footnote referenced from inside a list item",
+        "any_of": [
+          "1. should be the second one, but mkdocs renders it in fourth place.[^2]"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "footnotes referenced from a list item and a block quote in the reported text are numbered in the order of their references, as in 3.8.2",
+  "uncertainty": [
+    "The issue is still open: a maintainer reverted the default and wrote 'the new behavior is still not working consistently as reported here.'"
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "USE_DEFINITION_ORDER set explicitly to False",
+    "rendering through mkdocs"
+  ],
+  "proof": null
+}

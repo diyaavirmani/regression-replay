@@ -1,0 +1,31 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "source_url": "https://github.com/andialbrecht/sqlparse/issues/784",
+  "issue_title": "Single statement gets split into two (multiple case...when expressions in trigger body)",
+  "reported_symptom": "Single statement gets split into multiple statements, thus breaking a script runner I have built.\nThere are 2 statements",
+  "triggering_input": "CREATE TRIGGER mytrig\nAFTER UPDATE OF vvv ON mytable\nBEGIN\n    UPDATE aa\n        SET mycola = (CASE WHEN (A=1) THEN 2 END);\n    UPDATE bb\n        SET mycolb = (CASE WHEN (B=1) THEN 5 END);\nEND;\nparsed = sqlparse.parse(sql_text)",
+  "expected_behavior": "Printed len is `1`",
+  "affected_component": "sqlparse statement splitting (sqlparse.parse / sqlparse.split) of a trigger body with CASE expressions",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported trigger body with two CASE ... END expressions",
+        "any_of": [
+          "SET mycola = (CASE WHEN (A=1) THEN 2 END);",
+          "SET mycolb = (CASE WHEN (B=1) THEN 5 END);"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "the reported CREATE TRIGGER ... END; text is one statement, not two",
+  "uncertainty": [],
+  "clarification_required": null,
+  "out_of_scope": [
+    "the token structure printed by the report (pprint of tokens)"
+  ],
+  "proof": null
+}

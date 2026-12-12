@@ -1,0 +1,3730 @@
+{
+  "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+  "state": "UNVERIFIED",
+  "final_verdict": "UNVERIFIED",
+  "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+    "created_at": "2026-12-12T11:33:43.452+00:00",
+    "repository": "andialbrecht/sqlparse",
+    "repository_url": "https://github.com/andialbrecht/sqlparse",
+    "baseline": "8ce446ed3f945f697a166551447f203510f25f2d",
+    "candidate": "fac38cd03bea712e096222f16199a7482a4837da",
+    "claim": {
+      "repository": "andialbrecht/sqlparse",
+      "source_url": "https://github.com/andialbrecht/sqlparse/issues/672",
+      "issue_title": "Error when copying a statement",
+      "reported_symptom": "The following minimal code yields an error.\nTypeError: '_TokenType' object is not callable",
+      "triggering_input": "query = 'SELECT * FROM adults WHERE age < 20'\nparsed = sqlparse.parse(query)[0]\ncopied_parsed = copy.deepcopy(parsed)",
+      "expected_behavior": "Not stated in the report: copy.deepcopy(parsed) completes and returns a copy of the parsed statement instead of raising TypeError.",
+      "affected_component": "copy.deepcopy of a parsed sqlparse statement (sqlparse.sql / sqlparse.tokens)",
+      "expected_failure": {
+        "observable": "exception_raised",
+        "exception_types": [
+          "TypeError"
+        ],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported query that is parsed and then deep-copied",
+            "any_of": [
+              "SELECT * FROM adults WHERE age < 20"
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "copy.deepcopy of the statement parsed from 'SELECT * FROM adults WHERE age < 20' does not raise TypeError",
+      "uncertainty": [
+        "The report gives no expected output, only the error.",
+        "The TypeError is raised by the standard library's copy module calling an attribute of a token type; whether a sqlparse frame is on the stack at the raise is not known from the report."
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "copy.copy, pickling and other statements than the reported query"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "185ce77cd4cf6da0606533be2cc50c0203c15889feee4446d415edf5add14cfa",
+    "profile_fingerprint": "1cd46a639148d7d817a0b34fda209ae5ce0bad2ca06cfa5229dfb14219f299c4",
+    "pool_fingerprint": "aec5cc9431f228247af7daed5d55d65c3e615517d21ae7b0731d8a3e2c1cd502",
+    "candidate_count": 268,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "2829a1ef1ba49d2cf1951a7907a112a8597b4331f9edc13e072147ab3c002621",
+        "pool_fingerprint": "aec5cc9431f228247af7daed5d55d65c3e615517d21ae7b0731d8a3e2c1cd502",
+        "candidate_count": 268,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_copy_issue672",
+            "score": 268.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_aliased_column_without_as",
+            "score": 267.0,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_aliased_function_without_as",
+            "score": 266.0,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_aliased_literal_without_as",
+            "score": 265.0,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_begin",
+            "score": 264.0,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_compare_expr[select a from b where c < current_timestamp - interval '1 day'-Token-TypedLiteral]",
+            "score": 263.0,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_compare_expr[select a from b where c < d + e-Identifier-Identifier]",
+            "score": 262.0,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_compare_expr[select a from b where c < d + interval '1 day'-Identifier-TypedLiteral]",
+            "score": 261.0,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_compare_expr[select a from b where c < d + interval '6' month-Identifier-TypedLiteral]",
+            "score": 260.0,
+            "rank": 8
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_floats",
+            "score": 259.0,
+            "rank": 9
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_functions",
+            "score": 258.0,
+            "rank": 10
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_keywords",
+            "score": 257.0,
+            "rank": 11
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_parenthesis",
+            "score": 256.0,
+            "rank": 12
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!=]",
+            "score": 255.0,
+            "rank": 13
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!~~]",
+            "score": 254.0,
+            "rank": 14
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<=]",
+            "score": 253.0,
+            "rank": 15
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<]",
+            "score": 252.0,
+            "rank": 16
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[=]",
+            "score": 251.0,
+            "rank": 17
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>=]",
+            "score": 250.0,
+            "rank": 18
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>]",
+            "score": 249.0,
+            "rank": 19
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[ILIKE]",
+            "score": 248.0,
+            "rank": 20
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[LIKE]",
+            "score": 247.0,
+            "rank": 21
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT ILIKE]",
+            "score": 246.0,
+            "rank": 22
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+            "score": 245.0,
+            "rank": 23
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~]",
+            "score": 244.0,
+            "rank": 24
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~~]",
+            "score": 243.0,
+            "rank": 25
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_typed_literal",
+            "score": 242.0,
+            "rank": 26
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_forloops[FOREACH]",
+            "score": 241.0,
+            "rank": 27
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_forloops[FOR]",
+            "score": 240.0,
+            "rank": 28
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[foo, bar]",
+            "score": 239.0,
+            "rank": 29
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a) as x, b as y]",
+            "score": 238.0,
+            "rank": 30
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a), sum(b)]",
+            "score": 237.0,
+            "rank": 31
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a)/count(b) as x, y]",
+            "score": 236.0,
+            "rank": 32
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a)::integer as x, y]",
+            "score": 235.0,
+            "rank": 33
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a)::integer, b]",
+            "score": 234.0,
+            "rank": 34
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a)::integer/count(b) as x, y]",
+            "score": 233.0,
+            "rank": 35
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias",
+            "score": 232.0,
+            "rank": 36
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_case",
+            "score": 231.0,
+            "rank": 37
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_ctas",
+            "score": 230.0,
+            "rank": 38
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_returns_none[foo.bar]",
+            "score": 229.0,
+            "rank": 39
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_returns_none[x / y]",
+            "score": 228.0,
+            "rank": 40
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_returns_none[x > y]",
+            "score": 227.0,
+            "rank": 41
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_returns_none[x, y]",
+            "score": 226.0,
+            "rank": 42
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_as_cte",
+            "score": 225.0,
+            "rank": 43
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_assignment[foo := 1;]",
+            "score": 224.0,
+            "rank": 44
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_assignment[foo := 1]",
+            "score": 223.0,
+            "rank": 45
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_comments",
+            "score": 222.0,
+            "rank": 46
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_comparison_exclude",
+            "score": 221.0,
+            "rank": 47
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_create_table",
+            "score": 220.0,
+            "rank": 48
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_function",
+            "score": 219.0,
+            "rank": 49
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_function_not_in",
+            "score": 218.0,
+            "rank": 50
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifer_as[foo as (select *)]",
+            "score": 217.0,
+            "rank": 51
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifer_as[foo as(select *)]",
+            "score": 216.0,
+            "rank": 52
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_as_invalid",
+            "score": 215.0,
+            "rank": 53
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_function",
+            "score": 214.0,
+            "rank": 54
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_invalid",
+            "score": 213.0,
+            "rank": 55
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list",
+            "score": 212.0,
+            "rank": 56
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list_case",
+            "score": 211.0,
+            "rank": 57
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list_other",
+            "score": 210.0,
+            "rank": 58
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list_subquery",
+            "score": 209.0,
+            "rank": 59
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list_with_inline_comments",
+            "score": 208.0,
+            "rank": 60
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list_with_order",
+            "score": 207.0,
+            "rank": 61
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_name_wildcard",
+            "score": 206.0,
+            "rank": 62
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_wildcard",
+            "score": 205.0,
+            "rank": 63
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifiers",
+            "score": 204.0,
+            "rank": 64
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_idlist_function",
+            "score": 203.0,
+            "rank": 65
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_operation[foo + 100]",
+            "score": 202.0,
+            "rank": 66
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_operation[foo*100]",
+            "score": 201.0,
+            "rank": 67
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_operation[foo+100]",
+            "score": 200.0,
+            "rank": 68
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_parenthesis",
+            "score": 199.0,
+            "rank": 69
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_subquery_no_parens",
+            "score": 198.0,
+            "rank": 70
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_typecast[select (current_database())::information_schema.sql_identifier-information_schema.sql_identifier]",
+            "score": 197.0,
+            "rank": 71
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_typecast[select foo::integer from bar-integer]",
+            "score": 196.0,
+            "rank": 72
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_varchar",
+            "score": 195.0,
+            "rank": 73
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_where",
+            "score": 194.0,
+            "rank": 74
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_where_union[select 1 where 1 = 2 union all select 2]",
+            "score": 193.0,
+            "rank": 75
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_where_union[select 1 where 1 = 2 union select 2]",
+            "score": 192.0,
+            "rank": 76
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_identifier_consumes_ordering",
+            "score": 191.0,
+            "rank": 77
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_identifier_with_op_trailing_ws",
+            "score": 190.0,
+            "rank": 78
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_identifier_with_operators",
+            "score": 189.0,
+            "rank": 79
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_identifier_with_string_literals",
+            "score": 188.0,
+            "rank": 80
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_into_kw_ends_where_clause",
+            "score": 187.0,
+            "rank": 81
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_keyword_followed_by_parenthesis",
+            "score": 186.0,
+            "rank": 82
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_like_and_ilike_comparison",
+            "score": 185.0,
+            "rank": 83
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_nested_begin",
+            "score": 184.0,
+            "rank": 84
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_nested_for",
+            "score": 183.0,
+            "rank": 85
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_qualified_function",
+            "score": 182.0,
+            "rank": 86
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_returning_kw_ends_where_clause",
+            "score": 181.0,
+            "rank": 87
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[1 as f]",
+            "score": 180.0,
+            "rank": 88
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[1/2 as f]",
+            "score": 179.0,
+            "rank": 89
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[1/2 f]",
+            "score": 178.0,
+            "rank": 90
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[1<2 as f]",
+            "score": 177.0,
+            "rank": 91
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[1<2 f]",
+            "score": 176.0,
+            "rank": 92
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[foo as f]",
+            "score": 175.0,
+            "rank": 93
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[foo f]",
+            "score": 174.0,
+            "rank": 94
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[-.1]",
+            "score": 173.0,
+            "rank": 95
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[-1.0]",
+            "score": 172.0,
+            "rank": 96
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[-1.]",
+            "score": 171.0,
+            "rank": 97
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[.1]",
+            "score": 170.0,
+            "rank": 98
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[1.0]",
+            "score": 169.0,
+            "rank": 99
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[1.]",
+            "score": 168.0,
+            "rank": 100
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_2d_array_index",
+            "score": 167.0,
+            "rank": 101
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_aliased_array_index",
+            "score": 166.0,
+            "rank": 102
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_array_index_function_result",
+            "score": 165.0,
+            "rank": 103
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_array_literal",
+            "score": 164.0,
+            "rank": 104
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_configurable_keywords",
+            "score": 163.0,
+            "rank": 105
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_configurable_regex",
+            "score": 162.0,
+            "rank": 106
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_dbldollar_as_literal[$$foo$$-True]",
+            "score": 161.0,
+            "rank": 107
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_dbldollar_as_literal[$A$ foo $B$-False]",
+            "score": 160.0,
+            "rank": 108
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_dbldollar_as_literal[$_$ foo $token$bar$token$ baz$_$-True]",
+            "score": 159.0,
+            "rank": 109
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_dbldollar_as_literal[$_$foo$_$-True]",
+            "score": 158.0,
+            "rank": 110
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_dbldollar_as_literal[$token$ foo $token$-True]",
+            "score": 157.0,
+            "rank": 111
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_double_precision_is_builtin",
+            "score": 156.0,
+            "rank": 112
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_double_quotes_are_identifiers",
+            "score": 155.0,
+            "rank": 113
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_from_subquery",
+            "score": 154.0,
+            "rank": 114
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_get_real_name",
+            "score": 153.0,
+            "rank": 115
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_get_token_at_offset",
+            "score": 152.0,
+            "rank": 116
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_names_and_special_names[##foo]",
+            "score": 151.0,
+            "rank": 117
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_names_and_special_names[#foo]",
+            "score": 150.0,
+            "rank": 118
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_names_and_special_names[@foo]",
+            "score": 149.0,
+            "rank": 119
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_names_and_special_names[foo]",
+            "score": 148.0,
+            "rank": 120
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parenthesis",
+            "score": 147.0,
+            "rank": 121
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_access_symbol",
+            "score": 146.0,
+            "rank": 122
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_child_of",
+            "score": 145.0,
+            "rank": 123
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_div_operator",
+            "score": 144.0,
+            "rank": 124
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_float[.51]",
+            "score": 143.0,
+            "rank": 125
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_float[.5]",
+            "score": 142.0,
+            "rank": 126
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_float[1.5]",
+            "score": 141.0,
+            "rank": 127
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_float[12.5]",
+            "score": 140.0,
+            "rank": 128
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_function_param_single_literal",
+            "score": 139.0,
+            "rank": 129
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_function_parameter",
+            "score": 138.0,
+            "rank": 130
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_has_ancestor",
+            "score": 137.0,
+            "rank": 131
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_keyword_like_identifier",
+            "score": 136.0,
+            "rank": 132
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_modulo_not_placeholder",
+            "score": 135.0,
+            "rank": 133
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_nested_function",
+            "score": 134.0,
+            "rank": 134
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = $a-$a]",
+            "score": 133.0,
+            "rank": 135
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = %s-%s]",
+            "score": 132.0,
+            "rank": 136
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = :1-:1]",
+            "score": 131.0,
+            "rank": 137
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = :name-:name]",
+            "score": 130.0,
+            "rank": 138
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = ?-?]",
+            "score": 129.0,
+            "rank": 139
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_square_brackets_notation_isnt_too_greedy",
+            "score": 128.0,
+            "rank": 140
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_square_brackets_notation_isnt_too_greedy2",
+            "score": 127.0,
+            "rank": 141
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_within",
+            "score": 126.0,
+            "rank": 142
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_placeholder[%(foo)s]",
+            "score": 125.0,
+            "rank": 143
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_placeholder[%s]",
+            "score": 124.0,
+            "rank": 144
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_placeholder[:1]",
+            "score": 123.0,
+            "rank": 145
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_placeholder[:foo]",
+            "score": 122.0,
+            "rank": 146
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_placeholder[?]",
+            "score": 121.0,
+            "rank": 147
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_quoted_identifier",
+            "score": 120.0,
+            "rank": 148
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_schema_qualified_array_index",
+            "score": 119.0,
+            "rank": 149
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_scientific_numbers[1.988e33-expected1]",
+            "score": 118.0,
+            "rank": 150
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_scientific_numbers[1e-12-expected2]",
+            "score": 117.0,
+            "rank": 151
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_scientific_numbers[6.67428E-8-expected0]",
+            "score": 116.0,
+            "rank": 152
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_scientific_numbers[e1-None]",
+            "score": 115.0,
+            "rank": 153
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_simple_1d_array_index",
+            "score": 114.0,
+            "rank": 154
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_single_line_comments[select 1 # foo]",
+            "score": 113.0,
+            "rank": 155
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_single_line_comments[select 1 -- foo]",
+            "score": 112.0,
+            "rank": 156
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_single_quotes_are_strings",
+            "score": 111.0,
+            "rank": 157
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_single_quotes_with_linebreaks",
+            "score": 110.0,
+            "rank": 158
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_sqlite_identifiers",
+            "score": 109.0,
+            "rank": 159
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_stmt_tokens_parents",
+            "score": 108.0,
+            "rank": 160
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_valid_identifier_names[1_data]",
+            "score": 107.0,
+            "rank": 161
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_valid_identifier_names[\\u696d\\u8005\\u540d\\u7a31]",
+            "score": 106.0,
+            "rank": 162
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_valid_identifier_names[_foo]",
+            "score": 105.0,
+            "rank": 163
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_valid_identifier_names[foo]",
+            "score": 104.0,
+            "rank": 164
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_wildcard_multiplication",
+            "score": 103.0,
+            "rank": 165
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_dont_alias_keywords",
+            "score": 102.0,
+            "rank": 166
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue26[-- hello]",
+            "score": 101.0,
+            "rank": 167
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue26[--\\n]",
+            "score": 100.0,
+            "rank": 168
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue26[--]",
+            "score": 99.0,
+            "rank": 169
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue26[--hello\\n]",
+            "score": 98.0,
+            "rank": 170
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue26[--hello]",
+            "score": 97.0,
+            "rank": 171
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue322_concurrently_is_keyword",
+            "score": 96.0,
+            "rank": 172
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue39",
+            "score": 95.0,
+            "rank": 173
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue40",
+            "score": 94.0,
+            "rank": 174
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue489_tzcasts",
+            "score": 93.0,
+            "rank": 175
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select \"x\".\"y\"::text as \"z\" from foo]",
+            "score": 92.0,
+            "rank": 176
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select \"x\".\"y\"::text as z from foo]",
+            "score": 91.0,
+            "rank": 177
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select \"x\".y::text as \"z\" from foo]",
+            "score": 90.0,
+            "rank": 178
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select \"x\".y::text as z from foo]",
+            "score": 89.0,
+            "rank": 179
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select x.\"y\"::text as \"z\" from foo]",
+            "score": 88.0,
+            "rank": 180
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select x.\"y\"::text as z from foo]",
+            "score": 87.0,
+            "rank": 181
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select x.y::text as \"z\" from foo]",
+            "score": 86.0,
+            "rank": 182
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select x.y::text as z from foo]",
+            "score": 85.0,
+            "rank": 183
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select \"x\".\"y\"::text as \"z\" from foo]",
+            "score": 84.0,
+            "rank": 184
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select \"x\".\"y\"::text as z from foo]",
+            "score": 83.0,
+            "rank": 185
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select \"x\".y::text as \"z\" from foo]",
+            "score": 82.0,
+            "rank": 186
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select \"x\".y::text as z from foo]",
+            "score": 81.0,
+            "rank": 187
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select x.\"y\"::text as \"z\" from foo]",
+            "score": 80.0,
+            "rank": 188
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select x.\"y\"::text as z from foo]",
+            "score": 79.0,
+            "rank": 189
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select x.y::text as \"z\" from foo]",
+            "score": 78.0,
+            "rank": 190
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select x.y::text as z from foo]",
+            "score": 77.0,
+            "rank": 191
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select \"x\".\"y\"::text as \"z\" from foo]",
+            "score": 76.0,
+            "rank": 192
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select \"x\".\"y\"::text as z from foo]",
+            "score": 75.0,
+            "rank": 193
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select \"x\".y::text as \"z\" from foo]",
+            "score": 74.0,
+            "rank": 194
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select \"x\".y::text as z from foo]",
+            "score": 73.0,
+            "rank": 195
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select x.\"y\"::text as \"z\" from foo]",
+            "score": 72.0,
+            "rank": 196
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select x.\"y\"::text as z from foo]",
+            "score": 71.0,
+            "rank": 197
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select x.y::text as \"z\" from foo]",
+            "score": 70.0,
+            "rank": 198
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select x.y::text as z from foo]",
+            "score": 69.0,
+            "rank": 199
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select \"x\".\"y\"::text as \"z\" from foo]",
+            "score": 68.0,
+            "rank": 200
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select \"x\".\"y\"::text as z from foo]",
+            "score": 67.0,
+            "rank": 201
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select \"x\".y::text as \"z\" from foo]",
+            "score": 66.0,
+            "rank": 202
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select \"x\".y::text as z from foo]",
+            "score": 65.0,
+            "rank": 203
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select x.\"y\"::text as \"z\" from foo]",
+            "score": 64.0,
+            "rank": 204
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select x.\"y\"::text as z from foo]",
+            "score": 63.0,
+            "rank": 205
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select x.y::text as \"z\" from foo]",
+            "score": 62.0,
+            "rank": 206
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select x.y::text as z from foo]",
+            "score": 61.0,
+            "rank": 207
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select \"x\".\"y\"::text as \"z\" from foo]",
+            "score": 60.0,
+            "rank": 208
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select \"x\".\"y\"::text as z from foo]",
+            "score": 59.0,
+            "rank": 209
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select \"x\".y::text as \"z\" from foo]",
+            "score": 58.0,
+            "rank": 210
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select \"x\".y::text as z from foo]",
+            "score": 57.0,
+            "rank": 211
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select x.\"y\"::text as \"z\" from foo]",
+            "score": 56.0,
+            "rank": 212
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select x.\"y\"::text as z from foo]",
+            "score": 55.0,
+            "rank": 213
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select x.y::text as \"z\" from foo]",
+            "score": 54.0,
+            "rank": 214
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select x.y::text as z from foo]",
+            "score": 53.0,
+            "rank": 215
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue9",
+            "score": 52.0,
+            "rank": 216
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_encoding_parsestream",
+            "score": 51.0,
+            "rank": 217
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_cli_commands",
+            "score": 50.0,
+            "rank": 218
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[ILIKE]",
+            "score": 49.0,
+            "rank": 219
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[LIKE]",
+            "score": 48.0,
+            "rank": 220
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[NOT    ILIKE]",
+            "score": 47.0,
+            "rank": 221
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[NOT   LIKE]",
+            "score": 46.0,
+            "rank": 222
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[NOT ILIKE]",
+            "score": 45.0,
+            "rank": 223
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[NOT LIKE]",
+            "score": 44.0,
+            "rank": 224
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_near_like_and_ilike_parsed_appropriately[LIKEaaa]",
+            "score": 43.0,
+            "rank": 225
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_near_like_and_ilike_parsed_appropriately[NOTILIKE]",
+            "score": 42.0,
+            "rank": 226
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_near_like_and_ilike_parsed_appropriately[NOTLIKE]",
+            "score": 41.0,
+            "rank": 227
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_near_like_and_ilike_parsed_appropriately[aaILIKEbb]",
+            "score": 40.0,
+            "rank": 228
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_near_like_and_ilike_parsed_appropriately[bILIKE]",
+            "score": 39.0,
+            "rank": 229
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END   IF]",
+            "score": 38.0,
+            "rank": 230
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END   LOOP]",
+            "score": 37.0,
+            "rank": 231
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END IF]",
+            "score": 36.0,
+            "rank": 232
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END LOOP]",
+            "score": 35.0,
+            "rank": 233
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END\\t\\nIF]",
+            "score": 34.0,
+            "rank": 234
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END\\t\\nLOOP]",
+            "score": 33.0,
+            "rank": 235
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_group_by",
+            "score": 32.0,
+            "rank": 236
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_identifiers[FOO]",
+            "score": 31.0,
+            "rank": 237
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_identifiers[Foo]",
+            "score": 30.0,
+            "rank": 238
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_identifiers[foo]",
+            "score": 29.0,
+            "rank": 239
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_identifiers[v$name]",
+            "score": 28.0,
+            "rank": 240
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[CROSS JOIN]",
+            "score": 27.0,
+            "rank": 241
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[FULL OUTER JOIN]",
+            "score": 26.0,
+            "rank": 242
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[INNER JOIN]",
+            "score": 25.0,
+            "rank": 243
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[JOIN]",
+            "score": 24.0,
+            "rank": 244
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT INNER JOIN]",
+            "score": 23.0,
+            "rank": 245
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT JOIN]",
+            "score": 22.0,
+            "rank": 246
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT OUTER JOIN]",
+            "score": 21.0,
+            "rank": 247
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[NATURAL JOIN]",
+            "score": 20.0,
+            "rank": 248
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[STRAIGHT JOIN]",
+            "score": 19.0,
+            "rank": 249
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_nulls[NULLS FIRST]",
+            "score": 18.0,
+            "rank": 250
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_nulls[NULLS LAST]",
+            "score": 17.0,
+            "rank": 251
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order_by",
+            "score": 16.0,
+            "rank": 252
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_tzcast[AT TIME ZONE 'UTC']",
+            "score": 15.0,
+            "rank": 253
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_union",
+            "score": 14.0,
+            "rank": 254
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_window_as",
+            "score": 13.0,
+            "rank": 255
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_single_quotes",
+            "score": 12.0,
+            "rank": 256
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_stream_error",
+            "score": 11.0,
+            "rank": 257
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_stream_simple",
+            "score": 10.0,
+            "rank": 258
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_backticks",
+            "score": 9.0,
+            "rank": 259
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_inline_keywords",
+            "score": 8.0,
+            "rank": 260
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_linebreaks[foo\\nbar\\n]",
+            "score": 7.0,
+            "rank": 261
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_linebreaks[foo\\r\\nbar\\n]",
+            "score": 6.0,
+            "rank": 262
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_linebreaks[foo\\r\\nbar\\r\\n]",
+            "score": 5.0,
+            "rank": 263
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_linebreaks[foo\\rbar\\r]",
+            "score": 4.0,
+            "rank": 264
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_negative_numbers",
+            "score": 3.0,
+            "rank": 265
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_simple",
+            "score": 2.0,
+            "rank": 266
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenlist_repr",
+            "score": 1.0,
+            "rank": 267
+          }
+        ],
+        "latency_ms": 5.151,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "2829a1ef1ba49d2cf1951a7907a112a8597b4331f9edc13e072147ab3c002621",
+        "pool_fingerprint": "aec5cc9431f228247af7daed5d55d65c3e615517d21ae7b0731d8a3e2c1cd502",
+        "candidate_count": 268,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_copy_issue672",
+            "score": 15.55341962,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_compare_expr[select a from b where c < current_timestamp - interval '1 day'-Token-TypedLiteral]",
+            "score": 14.04299971,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_configurable_keywords",
+            "score": 12.12575739,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = $a-$a]",
+            "score": 11.42380283,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = %s-%s]",
+            "score": 11.42380283,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = ?-?]",
+            "score": 11.42380283,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_compare_expr[select a from b where c < d + e-Identifier-Identifier]",
+            "score": 11.23849527,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = :1-:1]",
+            "score": 10.93603438,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = :name-:name]",
+            "score": 10.93603438,
+            "rank": 8
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_modulo_not_placeholder",
+            "score": 10.75127693,
+            "rank": 9
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_compare_expr[select a from b where c < d + interval '1 day'-Identifier-TypedLiteral]",
+            "score": 10.70226052,
+            "rank": 10
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_compare_expr[select a from b where c < d + interval '6' month-Identifier-TypedLiteral]",
+            "score": 10.70226052,
+            "rank": 11
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_stream_error",
+            "score": 10.08859681,
+            "rank": 12
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_like_and_ilike_comparison",
+            "score": 9.30467734,
+            "rank": 13
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_configurable_regex",
+            "score": 9.11216414,
+            "rank": 14
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_nested_function",
+            "score": 8.73089058,
+            "rank": 15
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[NOT    ILIKE]",
+            "score": 8.27269649,
+            "rank": 16
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[NOT   LIKE]",
+            "score": 8.27269649,
+            "rank": 17
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[NOT ILIKE]",
+            "score": 8.27269649,
+            "rank": 18
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[NOT LIKE]",
+            "score": 8.27269649,
+            "rank": 19
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_where_union[select 1 where 1 = 2 union select 2]",
+            "score": 7.89267295,
+            "rank": 20
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_where_union[select 1 where 1 = 2 union all select 2]",
+            "score": 7.79750501,
+            "rank": 21
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifiers",
+            "score": 7.62429621,
+            "rank": 22
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_dbldollar_as_literal[$token$ foo $token$-True]",
+            "score": 7.6186908,
+            "rank": 23
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifer_as[foo as (select *)]",
+            "score": 7.55001354,
+            "rank": 24
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifer_as[foo as(select *)]",
+            "score": 7.55001354,
+            "rank": 25
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_dbldollar_as_literal[$_$ foo $token$bar$token$ baz$_$-True]",
+            "score": 7.39107603,
+            "rank": 26
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_get_token_at_offset",
+            "score": 7.18410556,
+            "rank": 27
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_simple",
+            "score": 6.6912794,
+            "rank": 28
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_returns_none[x / y]",
+            "score": 6.54418793,
+            "rank": 29
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_returns_none[x > y]",
+            "score": 6.54418793,
+            "rank": 30
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_returns_none[x, y]",
+            "score": 6.54418793,
+            "rank": 31
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_identifiers[FOO]",
+            "score": 6.38096701,
+            "rank": 32
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_identifiers[Foo]",
+            "score": 6.38096701,
+            "rank": 33
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_identifiers[foo]",
+            "score": 6.38096701,
+            "rank": 34
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_identifiers[v$name]",
+            "score": 6.38096701,
+            "rank": 35
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_returns_none[foo.bar]",
+            "score": 6.20995104,
+            "rank": 36
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue9",
+            "score": 6.14108655,
+            "rank": 37
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_where",
+            "score": 5.92070399,
+            "rank": 38
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT ILIKE]",
+            "score": 5.84291895,
+            "rank": 39
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+            "score": 5.84291895,
+            "rank": 40
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_child_of",
+            "score": 5.78203118,
+            "rank": 41
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_function_not_in",
+            "score": 5.62782118,
+            "rank": 42
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_float[.5]",
+            "score": 5.53882289,
+            "rank": 43
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_float[1.5]",
+            "score": 5.53882289,
+            "rank": 44
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_float[12.5]",
+            "score": 5.53882289,
+            "rank": 45
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_into_kw_ends_where_clause",
+            "score": 5.40031446,
+            "rank": 46
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_float[.51]",
+            "score": 5.36857607,
+            "rank": 47
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_returning_kw_ends_where_clause",
+            "score": 5.28391404,
+            "rank": 48
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_double_precision_is_builtin",
+            "score": 5.08113721,
+            "rank": 49
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_stmt_tokens_parents",
+            "score": 4.87256604,
+            "rank": 50
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_dbldollar_as_literal[$$foo$$-True]",
+            "score": 4.81097804,
+            "rank": 51
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_dbldollar_as_literal[$A$ foo $B$-False]",
+            "score": 4.81097804,
+            "rank": 52
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_dbldollar_as_literal[$_$foo$_$-True]",
+            "score": 4.81097804,
+            "rank": 53
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_parenthesis",
+            "score": 4.76720686,
+            "rank": 54
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_comparison_exclude",
+            "score": 4.46608154,
+            "rank": 55
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_assignment[foo := 1;]",
+            "score": 3.97712915,
+            "rank": 56
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_assignment[foo := 1]",
+            "score": 3.97712915,
+            "rank": 57
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_near_like_and_ilike_parsed_appropriately[NOTILIKE]",
+            "score": 3.9405394,
+            "rank": 58
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_near_like_and_ilike_parsed_appropriately[NOTLIKE]",
+            "score": 3.9405394,
+            "rank": 59
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_near_like_and_ilike_parsed_appropriately[bILIKE]",
+            "score": 3.9405394,
+            "rank": 60
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_near_like_and_ilike_parsed_appropriately[LIKEaaa]",
+            "score": 3.83479377,
+            "rank": 61
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_near_like_and_ilike_parsed_appropriately[aaILIKEbb]",
+            "score": 3.7346977,
+            "rank": 62
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_single_line_comments[select 1 # foo]",
+            "score": 3.49693626,
+            "rank": 63
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_single_line_comments[select 1 -- foo]",
+            "score": 3.49693626,
+            "rank": 64
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list_subquery",
+            "score": 3.45524668,
+            "rank": 65
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[ILIKE]",
+            "score": 3.43165252,
+            "rank": 66
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_like_and_ilike_parsed_as_comparisons[LIKE]",
+            "score": 3.43165252,
+            "rank": 67
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[1 as f]",
+            "score": 3.41784042,
+            "rank": 68
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[foo as f]",
+            "score": 3.41784042,
+            "rank": 69
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[foo f]",
+            "score": 3.41784042,
+            "rank": 70
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_typecast[select (current_database())::information_schema.sql_identifier-information_schema.sql_identifier]",
+            "score": 3.41103389,
+            "rank": 71
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_comments",
+            "score": 3.37456545,
+            "rank": 72
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a) as x, b as y]",
+            "score": 3.28938819,
+            "rank": 73
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[1/2 as f]",
+            "score": 3.28938819,
+            "rank": 74
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[1/2 f]",
+            "score": 3.28938819,
+            "rank": 75
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[1<2 as f]",
+            "score": 3.28938819,
+            "rank": 76
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_simple_identifiers[1<2 f]",
+            "score": 3.28938819,
+            "rank": 77
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a)::integer as x, y]",
+            "score": 3.20898738,
+            "rank": 78
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a)::integer, b]",
+            "score": 3.20898738,
+            "rank": 79
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_function_parameter",
+            "score": 3.18794566,
+            "rank": 80
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[foo, bar]",
+            "score": 3.17024339,
+            "rank": 81
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a), sum(b)]",
+            "score": 3.17024339,
+            "rank": 82
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a)/count(b) as x, y]",
+            "score": 3.17024339,
+            "rank": 83
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_keyword_like_identifier",
+            "score": 3.12710524,
+            "rank": 84
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_typecast[select foo::integer from bar-integer]",
+            "score": 3.10110629,
+            "rank": 85
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_group_identifier_list[sum(a)::integer/count(b) as x, y]",
+            "score": 3.02419379,
+            "rank": 86
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select \"x\".\"y\"::text as \"z\" from foo]",
+            "score": 2.98277732,
+            "rank": 87
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select \"x\".\"y\"::text as z from foo]",
+            "score": 2.98277732,
+            "rank": 88
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select \"x\".y::text as \"z\" from foo]",
+            "score": 2.98277732,
+            "rank": 89
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select \"x\".y::text as z from foo]",
+            "score": 2.98277732,
+            "rank": 90
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select x.\"y\"::text as \"z\" from foo]",
+            "score": 2.98277732,
+            "rank": 91
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select x.\"y\"::text as z from foo]",
+            "score": 2.98277732,
+            "rank": 92
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select x.y::text as \"z\" from foo]",
+            "score": 2.98277732,
+            "rank": 93
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_alias-z-select x.y::text as z from foo]",
+            "score": 2.98277732,
+            "rank": 94
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select \"x\".\"y\"::text as \"z\" from foo]",
+            "score": 2.98277732,
+            "rank": 95
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select \"x\".\"y\"::text as z from foo]",
+            "score": 2.98277732,
+            "rank": 96
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select \"x\".y::text as \"z\" from foo]",
+            "score": 2.98277732,
+            "rank": 97
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select \"x\".y::text as z from foo]",
+            "score": 2.98277732,
+            "rank": 98
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select x.\"y\"::text as \"z\" from foo]",
+            "score": 2.98277732,
+            "rank": 99
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select x.\"y\"::text as z from foo]",
+            "score": 2.98277732,
+            "rank": 100
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select x.y::text as \"z\" from foo]",
+            "score": 2.98277732,
+            "rank": 101
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_name-z-select x.y::text as z from foo]",
+            "score": 2.98277732,
+            "rank": 102
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_square_brackets_notation_isnt_too_greedy",
+            "score": 2.96794858,
+            "rank": 103
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_square_brackets_notation_isnt_too_greedy2",
+            "score": 2.95904604,
+            "rank": 104
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select \"x\".\"y\"::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 105
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select \"x\".\"y\"::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 106
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select \"x\".y::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 107
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select \"x\".y::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 108
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select x.\"y\"::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 109
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select x.\"y\"::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 110
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select x.y::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 111
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_parent_name-x-select x.y::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 112
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select \"x\".\"y\"::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 113
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select \"x\".\"y\"::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 114
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select \"x\".y::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 115
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select \"x\".y::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 116
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select x.\"y\"::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 117
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select x.\"y\"::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 118
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select x.y::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 119
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_real_name-y-select x.y::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 120
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select \"x\".\"y\"::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 121
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select \"x\".\"y\"::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 122
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select \"x\".y::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 123
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select \"x\".y::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 124
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select x.\"y\"::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 125
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select x.\"y\"::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 126
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select x.y::text as \"z\" from foo]",
+            "score": 2.91904624,
+            "rank": 127
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue78[get_typecast-text-select x.y::text as z from foo]",
+            "score": 2.91904624,
+            "rank": 128
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_within",
+            "score": 2.75315051,
+            "rank": 129
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue40",
+            "score": 2.74177494,
+            "rank": 130
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_div_operator",
+            "score": 2.66588418,
+            "rank": 131
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_double_quotes_are_identifiers",
+            "score": 2.49779522,
+            "rank": 132
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_function_param_single_literal",
+            "score": 2.42447797,
+            "rank": 133
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_access_symbol",
+            "score": 2.36337646,
+            "rank": 134
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_valid_identifier_names[_foo]",
+            "score": 2.35888273,
+            "rank": 135
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_valid_identifier_names[foo]",
+            "score": 2.35888273,
+            "rank": 136
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_group_by",
+            "score": 2.30134151,
+            "rank": 137
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order_by",
+            "score": 2.30134151,
+            "rank": 138
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_union",
+            "score": 2.30134151,
+            "rank": 139
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_window_as",
+            "score": 2.30134151,
+            "rank": 140
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_valid_identifier_names[1_data]",
+            "score": 2.28288012,
+            "rank": 141
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_names_and_special_names[##foo]",
+            "score": 2.1960134,
+            "rank": 142
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_names_and_special_names[#foo]",
+            "score": 2.1960134,
+            "rank": 143
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_names_and_special_names[@foo]",
+            "score": 2.1960134,
+            "rank": 144
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_names_and_special_names[foo]",
+            "score": 2.1960134,
+            "rank": 145
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_valid_identifier_names[\\u696d\\u8005\\u540d\\u7a31]",
+            "score": 2.18897674,
+            "rank": 146
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_sqlite_identifiers",
+            "score": 2.16581691,
+            "rank": 147
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END   IF]",
+            "score": 2.12168994,
+            "rank": 148
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END IF]",
+            "score": 2.12168994,
+            "rank": 149
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END\\t\\nIF]",
+            "score": 2.12168994,
+            "rank": 150
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[JOIN]",
+            "score": 2.10124023,
+            "rank": 151
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END   LOOP]",
+            "score": 2.06153116,
+            "rank": 152
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END LOOP]",
+            "score": 2.06153116,
+            "rank": 153
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_endifloop[END\\t\\nLOOP]",
+            "score": 2.06153116,
+            "rank": 154
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_nulls[NULLS FIRST]",
+            "score": 2.06153116,
+            "rank": 155
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_nulls[NULLS LAST]",
+            "score": 2.06153116,
+            "rank": 156
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[CROSS JOIN]",
+            "score": 2.04224829,
+            "rank": 157
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[INNER JOIN]",
+            "score": 2.04224829,
+            "rank": 158
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT JOIN]",
+            "score": 2.04224829,
+            "rank": 159
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[NATURAL JOIN]",
+            "score": 2.04224829,
+            "rank": 160
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[STRAIGHT JOIN]",
+            "score": 2.04224829,
+            "rank": 161
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[FULL OUTER JOIN]",
+            "score": 1.98655489,
+            "rank": 162
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT INNER JOIN]",
+            "score": 1.98655489,
+            "rank": 163
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT OUTER JOIN]",
+            "score": 1.98655489,
+            "rank": 164
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_tzcast[AT TIME ZONE 'UTC']",
+            "score": 1.96867483,
+            "rank": 165
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_function",
+            "score": 1.95940142,
+            "rank": 166
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_aliased_array_index",
+            "score": 1.92111622,
+            "rank": 167
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_schema_qualified_array_index",
+            "score": 1.87420405,
+            "rank": 168
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_from_subquery",
+            "score": 1.87254629,
+            "rank": 169
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_quoted_identifier",
+            "score": 1.86077143,
+            "rank": 170
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parse_has_ancestor",
+            "score": 1.84676649,
+            "rank": 171
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_simple_1d_array_index",
+            "score": 1.8406837,
+            "rank": 172
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_2d_array_index",
+            "score": 1.82823829,
+            "rank": 173
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_single_quotes_are_strings",
+            "score": 1.8175769,
+            "rank": 174
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_single_quotes_with_linebreaks",
+            "score": 1.8175769,
+            "rank": 175
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_scientific_numbers[6.67428E-8-expected0]",
+            "score": 1.78716152,
+            "rank": 176
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_get_real_name",
+            "score": 1.7727861,
+            "rank": 177
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_placeholder[%s]",
+            "score": 1.76829582,
+            "rank": 178
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_placeholder[?]",
+            "score": 1.76829582,
+            "rank": 179
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_wildcard",
+            "score": 1.76811189,
+            "rank": 180
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list_with_inline_comments",
+            "score": 1.72728342,
+            "rank": 181
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_array_index_function_result",
+            "score": 1.69918908,
+            "rank": 182
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_placeholder[%(foo)s]",
+            "score": 1.69918908,
+            "rank": 183
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_placeholder[:1]",
+            "score": 1.69918908,
+            "rank": 184
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_placeholder[:foo]",
+            "score": 1.69918908,
+            "rank": 185
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_function",
+            "score": 1.62017809,
+            "rank": 186
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_scientific_numbers[e1-None]",
+            "score": 1.59528054,
+            "rank": 187
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list",
+            "score": 1.54134414,
+            "rank": 188
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list_with_order",
+            "score": 1.53854815,
+            "rank": 189
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_identifier_with_operators",
+            "score": 1.51535133,
+            "rank": 190
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list_case",
+            "score": 1.51478416,
+            "rank": 191
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_scientific_numbers[1.988e33-expected1]",
+            "score": 1.48621853,
+            "rank": 192
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_scientific_numbers[1e-12-expected2]",
+            "score": 1.48621853,
+            "rank": 193
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_invalid",
+            "score": 1.35500102,
+            "rank": 194
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_floats",
+            "score": 1.35333686,
+            "rank": 195
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_keywords",
+            "score": 1.3139659,
+            "rank": 196
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_array_literal",
+            "score": 1.30477531,
+            "rank": 197
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_parenthesis",
+            "score": 1.29526528,
+            "rank": 198
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_functions",
+            "score": 1.29511819,
+            "rank": 199
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!=]",
+            "score": 1.27140539,
+            "rank": 200
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!~~]",
+            "score": 1.27140539,
+            "rank": 201
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<=]",
+            "score": 1.27140539,
+            "rank": 202
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<]",
+            "score": 1.27140539,
+            "rank": 203
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[=]",
+            "score": 1.27140539,
+            "rank": 204
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>=]",
+            "score": 1.27140539,
+            "rank": 205
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>]",
+            "score": 1.27140539,
+            "rank": 206
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~]",
+            "score": 1.27140539,
+            "rank": 207
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~~]",
+            "score": 1.27140539,
+            "rank": 208
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_begin",
+            "score": 1.25866706,
+            "rank": 209
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[ILIKE]",
+            "score": 1.24065204,
+            "rank": 210
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[LIKE]",
+            "score": 1.24065204,
+            "rank": 211
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_idlist_function",
+            "score": 1.23975012,
+            "rank": 212
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_as_invalid",
+            "score": 1.23154424,
+            "rank": 213
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_identifier_with_string_literals",
+            "score": 1.19068235,
+            "rank": 214
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_forloops[FOR]",
+            "score": 1.1748205,
+            "rank": 215
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_wildcard_multiplication",
+            "score": 1.17461494,
+            "rank": 216
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_subquery_no_parens",
+            "score": 1.15937649,
+            "rank": 217
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_nested_for",
+            "score": 1.15144654,
+            "rank": 218
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_forloops[FOREACH]",
+            "score": 1.12967759,
+            "rank": 219
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_nested_begin",
+            "score": 1.12030429,
+            "rank": 220
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_ctas",
+            "score": 1.11619434,
+            "rank": 221
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_operation[foo + 100]",
+            "score": 1.11410712,
+            "rank": 222
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_operation[foo*100]",
+            "score": 1.11410712,
+            "rank": 223
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_operation[foo+100]",
+            "score": 1.11410712,
+            "rank": 224
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_identifier_with_op_trailing_ws",
+            "score": 1.08869874,
+            "rank": 225
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_identifier_consumes_ordering",
+            "score": 1.07792337,
+            "rank": 226
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_parenthesis",
+            "score": 1.03048274,
+            "rank": 227
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue322_concurrently_is_keyword",
+            "score": 0.91106067,
+            "rank": 228
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue39",
+            "score": 0.89238413,
+            "rank": 229
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_inline_keywords",
+            "score": 0.84388813,
+            "rank": 230
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_typed_literal",
+            "score": 0.75521256,
+            "rank": 231
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_encoding_parsestream",
+            "score": 0.73265008,
+            "rank": 232
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_varchar",
+            "score": 0.72971385,
+            "rank": 233
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_list_other",
+            "score": 0.630284,
+            "rank": 234
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_aliased_column_without_as",
+            "score": 0.61376798,
+            "rank": 235
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_single_quotes",
+            "score": 0.56582638,
+            "rank": 236
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenlist_repr",
+            "score": 0.56582638,
+            "rank": 237
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_cli_commands",
+            "score": 0.551121,
+            "rank": 238
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_backticks",
+            "score": 0.551121,
+            "rank": 239
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_aliased_literal_without_as",
+            "score": 0.53993231,
+            "rank": 240
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias_case",
+            "score": 0.5289072,
+            "rank": 241
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_as_cte",
+            "score": 0.51142618,
+            "rank": 242
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue26[--\\n]",
+            "score": 0.5084217,
+            "rank": 243
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue26[--]",
+            "score": 0.5084217,
+            "rank": 244
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_keyword_followed_by_parenthesis",
+            "score": 0.50273642,
+            "rank": 245
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_dont_alias_keywords",
+            "score": 0.50273642,
+            "rank": 246
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_negative_numbers",
+            "score": 0.49642937,
+            "rank": 247
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue26[-- hello]",
+            "score": 0.48946994,
+            "rank": 248
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue26[--hello\\n]",
+            "score": 0.48946994,
+            "rank": 249
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue26[--hello]",
+            "score": 0.48946994,
+            "rank": 250
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_stream_simple",
+            "score": 0.01075703,
+            "rank": 251
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_alias",
+            "score": 0.01043538,
+            "rank": 252
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue489_tzcasts",
+            "score": 0.00991998,
+            "rank": 253
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_linebreaks[foo\\nbar\\n]",
+            "score": 0.00850725,
+            "rank": 254
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_linebreaks[foo\\r\\nbar\\n]",
+            "score": 0.00850725,
+            "rank": 255
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_linebreaks[foo\\r\\nbar\\r\\n]",
+            "score": 0.00850725,
+            "rank": 256
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_tokenize_linebreaks[foo\\rbar\\r]",
+            "score": 0.00850725,
+            "rank": 257
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[-.1]",
+            "score": 0.00843182,
+            "rank": 258
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[-1.0]",
+            "score": 0.00843182,
+            "rank": 259
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[-1.]",
+            "score": 0.00843182,
+            "rank": 260
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[.1]",
+            "score": 0.00843182,
+            "rank": 261
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[1.0]",
+            "score": 0.00843182,
+            "rank": 262
+          },
+          {
+            "candidate_id": "pytest:tests/test_keywords.py::TestSQLREGEX::test_float_numbers[1.]",
+            "score": 0.00843182,
+            "rank": 263
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_create_table",
+            "score": 0.00691416,
+            "rank": 264
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_grouping_identifier_name_wildcard",
+            "score": 0.00662512,
+            "rank": 265
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_qualified_function",
+            "score": 0.00581485,
+            "rank": 266
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_aliased_function_without_as",
+            "score": 0.00518117,
+            "rank": 267
+          }
+        ],
+        "latency_ms": 46.156,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_regressions.py::test_copy_issue672",
+        "selector": "tests/test_regressions.py::test_copy_issue672",
+        "classname": "tests.test_regressions",
+        "name": "test_copy_issue672",
+        "test_file": "tests/test_regressions.py",
+        "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+        "overlays": [
+          {
+            "path": "tests/test_regressions.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_regressions.py\n+++ overlay/tests/test_regressions.py\n@@ -1,2 +1,4 @@\n+import copy\n+\n import pytest\n \n@@ -437,2 +439,8 @@\n         SELECT * FROM baz;\"\"\")\n     assert p.get_type() == \"SELECT\"\n+\n+\n+def test_copy_issue672():\n+    p = sqlparse.parse('select * from foo')[0]\n+    copied = copy.deepcopy(p)\n+    assert str(p) == str(copied)\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 268 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 300,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_regressions.py::test_copy_issue672",
+        "selector": "tests/test_regressions.py::test_copy_issue672",
+        "classname": "tests.test_regressions",
+        "name": "test_copy_issue672",
+        "test_file": "tests/test_regressions.py",
+        "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+        "overlays": [
+          {
+            "path": "tests/test_regressions.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_regressions.py\n+++ overlay/tests/test_regressions.py\n@@ -1,2 +1,4 @@\n+import copy\n+\n import pytest\n \n@@ -437,2 +439,8 @@\n         SELECT * FROM baz;\"\"\")\n     assert p.get_type() == \"SELECT\"\n+\n+\n+def test_copy_issue672():\n+    p = sqlparse.parse('select * from foo')[0]\n+    copied = copy.deepcopy(p)\n+    assert str(p) == str(copied)\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 268 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "UNVERIFIED",
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "copy.deepcopy of the statement parsed from 'SELECT * FROM adults WHERE age < 20' does not raise TypeError",
+          "copy.copy, pickling and other statements than the reported query"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+        ],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "185ce77cd4cf6da0606533be2cc50c0203c15889feee4446d415edf5add14cfa"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "none",
+        "present": [],
+        "missing": [
+          "SELECT * FROM adults WHERE age < 20"
+        ],
+        "detail": "the selected test's source mentions none of the reported input values (SELECT * FROM adults WHERE age < 20); a result would concern a related input, not the reported one"
+      },
+      "observed": {
+        "status": "different condition",
+        "detail": "every baseline run failed at test_regressions.py:445, but TypeError was not raised from production code; the failing assertion and its message mention none of the reported input values"
+      },
+      "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "failed",
+          "revision": "8ce446ed3f945f697a166551447f203510f25f2d",
+          "exit_code": 1,
+          "duration_s": 5.8,
+          "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+          "started_at": "2026-12-12T12:11:17.763+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "TypeError was not raised from production code",
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "3835288a70c3348e48d6e0fef21572beaa2fc6f600c77311b889db04ae8c0a04",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "70877dbe7cf42a9b618379637675f621debebf3d33a4a1e8315fc5a84604b185",
+              "engine/grouping.py": "dc50b0362c74968164d8d6171d43363eeaabfb46840cb2eab95e53c9d825860d",
+              "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "3dc4bb0a494dfaaa667d8848778a064f251bedabb5034683fb6d513ff6ec7d06",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "368f1185d513f2d77a234afdbb133a1ae23f6a50ec13d16115fb5c669abce7a7",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+              "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+              "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+              "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+              "tokens.py": "34c51d061dd73ca93e0feb989ffb6a2aa76c0ffb975595b39281c8cb4bc41290",
+              "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_regressions",
+            "name": "test_copy_issue672",
+            "status": "failed",
+            "duration_s": 0.01,
+            "failure_type": "TypeError",
+            "failure_message": "TypeError: '_TokenType' object is not callable",
+            "failure_location": "test_regressions.py:445",
+            "failing_line": "copied = copy.deepcopy(p)",
+            "production_frames": [],
+            "trace_excerpt": "def test_copy_issue672():\n        p = sqlparse.parse('select * from foo')[0]\n>       copied = copy.deepcopy(p)\n                 ^^^^^^^^^^^^^^^^\n\ntests/test_regressions.py:445: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/copy.py:162: in deepcopy\n    y = _reconstruct(x, memo, *rv)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:259: in _reconstruct\n    state = deepcopy(state, memo)\n            ^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:201: in _deepcopy_tuple\n    y = [deepcopy(a, memo) for a in x]\n         ^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:221: in _deepcopy_dict\n    y[deepcopy(key, memo)] = deepcopy(value, memo)\n                             ^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:196: in _deepcopy_list\n    append(deepcopy(a, memo))\n           ^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:162: in deepcopy\n    y = _reconstruct(x, memo, *rv)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:259: in _reconstruct\n    state = deepcopy(state, memo)\n            ^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:201: in _deepcopy_tuple\n    y = [deepcopy(a, memo) for a in x]\n         ^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:221: in _deepcopy_dict\n    y[deepcopy(key, memo)] = deepcopy(value, memo)\n                             ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nx = Token.Keyword.DML\nmemo = {139718268563344: <[AttributeError(\"'Statement' object has no attribute 'tokens'\") raised in repr()] Statement object ...20: <[AttributeError(\"'Token' object has no attribute 'ttype'\") raised in repr()] Token object at 0x7f12b1c693c0>, ...}\n_nil = []\n\n    def deepcopy(x, memo=None, _nil=[]):\n        \"\"\"Deep copy operation on arbitrary Python objects.\n    \n        See the module's __doc__ string for more info.\n        \"\"\"\n    \n        if memo is None:\n            memo = {}\n    \n        d = id(x)\n        y = memo.get(d, _nil)\n        if y is not _nil:\n            return y\n    \n        cls = type(x)\n    \n        copier = _deepcopy_dispatch.get(cls)\n        if copier is not None:\n            y = copier(x, memo)\n        else:\n            if issubclass(cls, type):\n                y = _deepcopy_atomic(x, memo)\n            else:\n                copier = getattr(x, \"__deepcopy__\", None)\n                if copier is not None:\n>                   y = copier(memo)\n                        ^^^^^^^^^^^^\nE                   TypeError: '_TokenType' object is not callable\n\n/usr/local/lib/python3.12/copy.py:143: TypeError",
+            "assertion": {
+              "location": "test_regressions.py:445",
+              "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+              "statement": "copied = copy.deepcopy(p)",
+              "message": "'_TokenType' object is not callable",
+              "bindings": {},
+              "parameter": null,
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "23ffc0327897451bac0ecc1993a73768653dcd18ed7d856899f4758ee1f7b285"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "fac38cd03bea712e096222f16199a7482a4837da",
+          "exit_code": 0,
+          "duration_s": 5.788,
+          "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+          "started_at": "2026-12-12T12:11:25.112+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "3835288a70c3348e48d6e0fef21572beaa2fc6f600c77311b889db04ae8c0a04",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "70877dbe7cf42a9b618379637675f621debebf3d33a4a1e8315fc5a84604b185",
+              "engine/grouping.py": "dc50b0362c74968164d8d6171d43363eeaabfb46840cb2eab95e53c9d825860d",
+              "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "3dc4bb0a494dfaaa667d8848778a064f251bedabb5034683fb6d513ff6ec7d06",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "368f1185d513f2d77a234afdbb133a1ae23f6a50ec13d16115fb5c669abce7a7",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+              "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+              "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+              "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_regressions",
+            "name": "test_copy_issue672",
+            "status": "passed",
+            "duration_s": 0.013,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "257d017757e62f06129c6d56391aaedcd70f57c701a651ac1ac0dc0e7849c47c"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "failed",
+          "revision": "8ce446ed3f945f697a166551447f203510f25f2d",
+          "exit_code": 1,
+          "duration_s": 6.27,
+          "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+          "started_at": "2026-12-12T12:11:32.319+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "TypeError was not raised from production code",
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "3835288a70c3348e48d6e0fef21572beaa2fc6f600c77311b889db04ae8c0a04",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "70877dbe7cf42a9b618379637675f621debebf3d33a4a1e8315fc5a84604b185",
+              "engine/grouping.py": "dc50b0362c74968164d8d6171d43363eeaabfb46840cb2eab95e53c9d825860d",
+              "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "3dc4bb0a494dfaaa667d8848778a064f251bedabb5034683fb6d513ff6ec7d06",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "368f1185d513f2d77a234afdbb133a1ae23f6a50ec13d16115fb5c669abce7a7",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+              "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+              "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+              "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+              "tokens.py": "34c51d061dd73ca93e0feb989ffb6a2aa76c0ffb975595b39281c8cb4bc41290",
+              "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_regressions",
+            "name": "test_copy_issue672",
+            "status": "failed",
+            "duration_s": 0.016,
+            "failure_type": "TypeError",
+            "failure_message": "TypeError: '_TokenType' object is not callable",
+            "failure_location": "test_regressions.py:445",
+            "failing_line": "copied = copy.deepcopy(p)",
+            "production_frames": [],
+            "trace_excerpt": "def test_copy_issue672():\n        p = sqlparse.parse('select * from foo')[0]\n>       copied = copy.deepcopy(p)\n                 ^^^^^^^^^^^^^^^^\n\ntests/test_regressions.py:445: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n/usr/local/lib/python3.12/copy.py:162: in deepcopy\n    y = _reconstruct(x, memo, *rv)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:259: in _reconstruct\n    state = deepcopy(state, memo)\n            ^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:201: in _deepcopy_tuple\n    y = [deepcopy(a, memo) for a in x]\n         ^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:221: in _deepcopy_dict\n    y[deepcopy(key, memo)] = deepcopy(value, memo)\n                             ^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:196: in _deepcopy_list\n    append(deepcopy(a, memo))\n           ^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:162: in deepcopy\n    y = _reconstruct(x, memo, *rv)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:259: in _reconstruct\n    state = deepcopy(state, memo)\n            ^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:201: in _deepcopy_tuple\n    y = [deepcopy(a, memo) for a in x]\n         ^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:136: in deepcopy\n    y = copier(x, memo)\n        ^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/copy.py:221: in _deepcopy_dict\n    y[deepcopy(key, memo)] = deepcopy(value, memo)\n                             ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nx = Token.Keyword.DML\nmemo = {140116401549200: <[AttributeError(\"'Statement' object has no attribute 'tokens'\") raised in repr()] Statement object ...48: <[AttributeError(\"'Token' object has no attribute 'ttype'\") raised in repr()] Token object at 0x7f6f644913c0>, ...}\n_nil = []\n\n    def deepcopy(x, memo=None, _nil=[]):\n        \"\"\"Deep copy operation on arbitrary Python objects.\n    \n        See the module's __doc__ string for more info.\n        \"\"\"\n    \n        if memo is None:\n            memo = {}\n    \n        d = id(x)\n        y = memo.get(d, _nil)\n        if y is not _nil:\n            return y\n    \n        cls = type(x)\n    \n        copier = _deepcopy_dispatch.get(cls)\n        if copier is not None:\n            y = copier(x, memo)\n        else:\n            if issubclass(cls, type):\n                y = _deepcopy_atomic(x, memo)\n            else:\n                copier = getattr(x, \"__deepcopy__\", None)\n                if copier is not None:\n>                   y = copier(memo)\n                        ^^^^^^^^^^^^\nE                   TypeError: '_TokenType' object is not callable\n\n/usr/local/lib/python3.12/copy.py:143: TypeError",
+            "assertion": {
+              "location": "test_regressions.py:445",
+              "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+              "statement": "copied = copy.deepcopy(p)",
+              "message": "'_TokenType' object is not callable",
+              "bindings": {},
+              "parameter": null,
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "1fa9b3512de842415d20a5be422c5c21d48b3203053a90624febc8785f026a50"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "fac38cd03bea712e096222f16199a7482a4837da",
+          "exit_code": 0,
+          "duration_s": 6.0,
+          "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8",
+          "started_at": "2026-12-12T12:11:39.920+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "3835288a70c3348e48d6e0fef21572beaa2fc6f600c77311b889db04ae8c0a04",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "70877dbe7cf42a9b618379637675f621debebf3d33a4a1e8315fc5a84604b185",
+              "engine/grouping.py": "dc50b0362c74968164d8d6171d43363eeaabfb46840cb2eab95e53c9d825860d",
+              "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "3dc4bb0a494dfaaa667d8848778a064f251bedabb5034683fb6d513ff6ec7d06",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "368f1185d513f2d77a234afdbb133a1ae23f6a50ec13d16115fb5c669abce7a7",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+              "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+              "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+              "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_regressions",
+            "name": "test_copy_issue672",
+            "status": "passed",
+            "duration_s": 0.016,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "45edcdad79d8492a4cbc5882f7963bad7e491b685980493e87070621e0eef5d6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "178a72844103cab9ff1d3d762f7a44ade91becb325106077bf0faa757ce97442",
+      "plan_run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T11:33:35.939+00:00",
+      "channel": "cli --allow-collection",
+      "note": ""
+    },
+    {
+      "scope_digest": "68212eab4ede27201b97b6423802f4db8012efc365a917c7ad69b63eb47a5b11",
+      "plan_run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:11:16.489+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/andialbrecht/sqlparse/issues/672",
+      "detail": "report, profile and revisions received",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T11:33:33.142+00:00"
+    },
+    {
+      "baseline": "8ce446ed3f945f697a166551447f203510f25f2d",
+      "baseline_commit": {
+        "author": "Andi Albrecht",
+        "date": "2023-09-19T06:52:23+02:00",
+        "sha": "8ce446ed3f945f697a166551447f203510f25f2d",
+        "subject": "Update changelog and authors."
+      },
+      "candidate": "fac38cd03bea712e096222f16199a7482a4837da",
+      "candidate_commit": {
+        "author": "Andi Albrecht",
+        "date": "2023-09-19T21:41:57+02:00",
+        "sha": "fac38cd03bea712e096222f16199a7482a4837da",
+        "subject": "Ignore attributes starting with dunder in _TokenType (fixes #672)."
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T11:33:33.423+00:00"
+    },
+    {
+      "claim_fingerprint": "185ce77cd4cf6da0606533be2cc50c0203c15889feee4446d415edf5add14cfa",
+      "detail": "structured claim frozen before execution",
+      "observable": "exception_raised",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T11:33:33.424+00:00"
+    },
+    {
+      "candidate_count": 268,
+      "detail": "268 candidate tests",
+      "notes": [
+        "changed production symbols: tokens",
+        "changed test files: 1",
+        "collected 350 node IDs from 6 file(s) with pytest --collect-only in a network-less sandbox (approved)",
+        "tests/test_regressions.py::test_issue78: 40 collected cases for 5 parameters; parameter mapping withheld"
+      ],
+      "pool_fingerprint": "aec5cc9431f228247af7daed5d55d65c3e615517d21ae7b0731d8a3e2c1cd502",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T11:33:43.153+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "2829a1ef1ba49d2cf1951a7907a112a8597b4331f9edc13e072147ab3c002621",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_regressions.py::test_copy_issue672",
+          "pytest:tests/test_grouping.py::test_compare_expr[select a from b where c < current_timestamp - interval '1 day'-Token-TypedLiteral]",
+          "pytest:tests/test_parse.py::test_configurable_keywords",
+          "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = $a-$a]",
+          "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = %s-%s]"
+        ],
+        "changed_first": [
+          "pytest:tests/test_regressions.py::test_copy_issue672",
+          "pytest:tests/test_grouping.py::test_aliased_column_without_as",
+          "pytest:tests/test_grouping.py::test_aliased_function_without_as",
+          "pytest:tests/test_grouping.py::test_aliased_literal_without_as",
+          "pytest:tests/test_grouping.py::test_begin"
+        ]
+      },
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T11:33:43.213+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_regressions.py::test_copy_issue672",
+      "overlays": [
+        "tests/test_regressions.py"
+      ],
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "selected_by": "bm25",
+      "selector": "tests/test_regressions.py::test_copy_issue672",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T11:33:43.459+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "scope": {
+        "baseline": "8ce446ed3f945f697a166551447f203510f25f2d",
+        "candidate": "fac38cd03bea712e096222f16199a7482a4837da",
+        "candidate_id": "pytest:tests/test_regressions.py::test_copy_issue672",
+        "claim": "185ce77cd4cf6da0606533be2cc50c0203c15889feee4446d415edf5add14cfa",
+        "classname": "tests.test_regressions",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "test_copy_issue672",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_regressions.py",
+            "test",
+            "baseline",
+            "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+          ]
+        ],
+        "plan_run_id": "sqlparse-672-20261212T113333Z-9172ac",
+        "profile_fingerprint": "1cd46a639148d7d817a0b34fda209ae5ce0bad2ca06cfa5229dfb14219f299c4",
+        "repeats": 2,
+        "repository": "andialbrecht/sqlparse",
+        "scope_version": 2,
+        "selector": "tests/test_regressions.py::test_copy_issue672",
+        "services": [],
+        "test_file": "tests/test_regressions.py",
+        "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T11:33:43.460+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "scope_digest": "68212eab4ede27201b97b6423802f4db8012efc365a917c7ad69b63eb47a5b11",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:11:16.949+00:00"
+    },
+    {
+      "detail": "tests/test_regressions.py::test_copy_issue672",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:11:16.950+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:11:46.386+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 29.4,
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:failed",
+        "candidate:passed",
+        "baseline:failed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:11:46.387+00:00"
+    },
+    {
+      "detail": "UNVERIFIED",
+      "reasons": [
+        "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+      ],
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:11:46.387+00:00"
+    },
+    {
+      "detail": "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:11:46.387+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "andialbrecht/sqlparse"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:33.143+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "8ce446ed3f945f697a166551447f203510f25f2d",
+        "candidate": "fac38cd03bea712e096222f16199a7482a4837da"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:33.143+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "8ce446ed3f945f697a166551447f203510f25f2d",
+        "candidate": "fac38cd03bea712e096222f16199a7482a4837da"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:33.424+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:33.425+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "178a72844103cab9ff1d3d762f7a44ade91becb325106077bf0faa757ce97442"
+      },
+      "reason": "collection approved by diyaavirmani via --allow-collection",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:35.939+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "178a72844103cab9ff1d3d762f7a44ade91becb325106077bf0faa757ce97442"
+      },
+      "reason": "import the selected test modules with pytest --collect-only in a disposable, network-less container (this runs repository code: conftest.py files and module imports)",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:35.940+00:00",
+      "tool": "collect_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 268,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:43.154+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 268,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:43.159+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 268,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:43.206+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:43.208+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_regressions.py::test_copy_issue672"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:43.214+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T11:33:43.459+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "68212eab4ede27201b97b6423802f4db8012efc365a917c7ad69b63eb47a5b11"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T12:11:16.491+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T12:11:16.948+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_regressions.py::test_copy_issue672"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T12:11:16.950+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_regressions.py::test_copy_issue672"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T12:11:16.950+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "8ce446ed3f945f697a166551447f203510f25f2d",
+        "selector": "tests/test_regressions.py::test_copy_issue672",
+        "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+      },
+      "reason": "baseline repeat 1",
+      "result": "failed",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T12:11:24.036+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "fac38cd03bea712e096222f16199a7482a4837da",
+        "selector": "tests/test_regressions.py::test_copy_issue672",
+        "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T12:11:31.429+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "8ce446ed3f945f697a166551447f203510f25f2d",
+        "selector": "tests/test_regressions.py::test_copy_issue672",
+        "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+      },
+      "reason": "baseline repeat 2",
+      "result": "failed",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T12:11:39.082+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "fac38cd03bea712e096222f16199a7482a4837da",
+        "selector": "tests/test_regressions.py::test_copy_issue672",
+        "test_file_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T12:11:46.333+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "UNVERIFIED",
+      "run_id": "sqlparse-672-20261212T113333Z-9172ac",
+      "timestamp": "2026-12-12T12:11:46.384+00:00",
+      "tool": "compare_evidence"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 268,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 5.151,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_regressions.py::test_copy_issue672",
+          "score": 268.0,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_grouping.py::test_aliased_column_without_as",
+          "score": 267.0,
+          "change": "unchanged"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_grouping.py::test_aliased_function_without_as",
+          "score": 266.0,
+          "change": "unchanged"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_grouping.py::test_aliased_literal_without_as",
+          "score": 265.0,
+          "change": "unchanged"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_grouping.py::test_begin",
+          "score": 264.0,
+          "change": "unchanged"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 46.156,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_regressions.py::test_copy_issue672",
+          "score": 15.55341962,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_grouping.py::test_compare_expr[select a from b where c < current_timestamp - interval '1 day'-Token-TypedLiteral]",
+          "score": 14.04299971,
+          "change": "unchanged"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_parse.py::test_configurable_keywords",
+          "score": 12.12575739,
+          "change": "unchanged"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = $a-$a]",
+          "score": 11.42380283,
+          "change": "unchanged"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_parse.py::test_parse_placeholder[select * from foo where user = %s-%s]",
+          "score": 11.42380283,
+          "change": "unchanged"
+        }
+      ]
+    }
+  ]
+}

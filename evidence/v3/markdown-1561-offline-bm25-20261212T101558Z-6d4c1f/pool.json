@@ -1,0 +1,28 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "baseline": "5354daf618149f92580a1407c036115753c5df73",
+  "candidate": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+      "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_footnotes.py",
+      "container": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+      "name": "test_footnote_order_by_doc_order",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: footnotes",
+    "changed test files: 1",
+    "static node IDs for 1 file(s): read from source; no repository code ran"
+  ]
+}

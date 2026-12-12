@@ -1,0 +1,333 @@
+{
+  "attempt": {
+    "attempt": 1,
+    "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+    "selector": "tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+    "classname": "tests.test_unit.Test04_WithPackrat",
+    "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+    "test_file": "tests/test_unit.py",
+    "test_file_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+    "overlays": [
+      {
+        "path": "tests/test_unit.py",
+        "kind": "test",
+        "applies_to": "baseline",
+        "sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+        "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+        "diff": "--- baseline/tests/test_unit.py\n+++ overlay/tests/test_unit.py\n@@ -3091,4 +3091,16 @@\n             )\n \n+            # check all internal attributes\n+            for attr in pp.ParseResults.__slots__:\n+                # can't pickle/unpickle parent reference\n+                if attr == \"_parent\":\n+                    continue\n+                self.assertEqual(\n+                    getattr(result, attr),\n+                    getattr(newresult, attr),\n+                    f\"Mismatch in ParseResults.{attr}\"\n+                )\n+\n+\n     def testParseResultsPickle2(self):\n         import pickle\n@@ -9500,4 +9512,18 @@\n         else:\n             self.fail(\"failed to raise exception when matching empty string\")\n+\n+    def testEmptyDictReturnsDictWhenCallingAsDict(self):\n+        parser1 = pp.Dict(pp.ZeroOrMore(pp.Group(pp.Word(pp.alphas) + pp.Word(pp.alphas))))\n+        parser2 = parser1.copy()('fubar')\n+\n+        p1_result = parser1.parse_string('foo bar').as_dict()  # {'foo': 'bar'}  \u2713\n+        p2_result = parser2.parse_string('foo bar').as_dict()  # {'fubar': {'foo': 'bar'}}  \u2713\n+        self.assertEqual({\"foo\": \"bar\"}, p1_result)\n+        self.assertEqual({\"fubar\": {\"foo\": \"bar\"}}, p2_result)\n+\n+        p1_result = parser1.parse_string('').as_dict()  # {}  \u2713\n+        p2_result = parser2.parse_string('').as_dict()  # {'fubar': []}  \u2717  should be {'fubar': {}}\n+        self.assertEqual({}, p1_result)\n+        self.assertEqual({\"fubar\": {}}, p2_result)\n \n     def testExplainException(self):\n"
+      }
+    ],
+    "services": [],
+    "selected_by": "bm25",
+    "selection_reason": "rank 1 of 134 by bm25 (bm25(k1=1.5,b=0.75))",
+    "guided": false
+  },
+  "decision": {
+    "verdict": "UNVERIFIED",
+    "reasons": [
+      "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+    ],
+    "proves": [],
+    "does_not_prove": [
+      "parser2.parse_string('').as_dict() returns {'fubar': {}} (an empty dict under the name), not {'fubar': []}",
+      "the non-empty input 'foo bar', which the report says is fine"
+    ],
+    "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+    "missing_evidence": [
+      "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report",
+      "the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+    ],
+    "rules": "3",
+    "proof": [],
+    "versions": {
+      "workflow": "1",
+      "rules": "3",
+      "evidence_schema": "1",
+      "claim_fingerprint": "6aa7bc878e6f53ea5b29fa68edbcb4c5bd03d611ff65ade450f3b44b8202b521"
+    }
+  },
+  "runs": [
+    {
+      "side": "baseline",
+      "repeat": 1,
+      "revision": "6f2fbcbd359fcf0e66038fa7f57470a30d597c59",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "test_file": "tests/test_unit.py",
+      "test_file_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+      "overlay_digest": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+      "started_at": "2026-12-12T12:15:09.310+00:00",
+      "finished_at": "2026-12-12T12:15:18.602+00:00",
+      "duration_s": 9.291,
+      "exit_code": 1,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "fd41dd6960307e367e22210fb763f9aaff215d835b1aaf4669479091800e8cc6"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_unit.Test04_WithPackrat",
+          "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+          "status": "failed",
+          "duration_s": 0.005,
+          "failure_type": "AssertionError",
+          "failure_message": "AssertionError: {'fubar': {}} != {'fubar': []}\n- {'fubar': {}}\n?           ^ -\n\n+ {'fubar': []}\n?           ^^",
+          "failure_location": "test_unit.py:9527",
+          "failing_line": "self.assertEqual({\"fubar\": {}}, p2_result)",
+          "production_frames": [],
+          "trace_excerpt": "self = <tests.test_unit.Test04_WithPackrat testMethod=testEmptyDictReturnsDictWhenCallingAsDict>\n\n    def testEmptyDictReturnsDictWhenCallingAsDict(self):\n        parser1 = pp.Dict(pp.ZeroOrMore(pp.Group(pp.Word(pp.alphas) + pp.Word(pp.alphas))))\n        parser2 = parser1.copy()('fubar')\n    \n        p1_result = parser1.parse_string('foo bar').as_dict()  # {'foo': 'bar'}  \u2713\n        p2_result = parser2.parse_string('foo bar').as_dict()  # {'fubar': {'foo': 'bar'}}  \u2713\n        self.assertEqual({\"foo\": \"bar\"}, p1_result)\n        self.assertEqual({\"fubar\": {\"foo\": \"bar\"}}, p2_result)\n    \n        p1_result = parser1.parse_string('').as_dict()  # {}  \u2713\n        p2_result = parser2.parse_string('').as_dict()  # {'fubar': []}  \u2717  should be {'fubar': {}}\n        self.assertEqual({}, p1_result)\n>       self.assertEqual({\"fubar\": {}}, p2_result)\nE       AssertionError: {'fubar': {}} != {'fubar': []}\nE       - {'fubar': {}}\nE       ?           ^ -\nE       \nE       + {'fubar': []}\nE       ?           ^^\n\ntests/test_unit.py:9527: AssertionError",
+          "assertion": {
+            "location": "test_unit.py:9527",
+            "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+            "statement": "self.assertEqual({\"fubar\": {}}, p2_result)",
+            "message": "{'fubar': {}} != {'fubar': []}\n- {'fubar': {}}\n?           ^ -\n\n+ {'fubar': []}\n?           ^^",
+            "bindings": {
+              "self": "<tests.test_unit.Test04_WithPackrat testMethod=testEmptyDictReturnsDictWhenCallingAsDict>"
+            },
+            "parameter": null,
+            "inputs": [
+              "fubar"
+            ],
+            "unresolved": []
+          }
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/pyparsing/__init__.py",
+        "files": {
+          "__init__.py": "0f5be9298f08b92d2581bc8e60db4aef22bf746361183a283b1e1cc2ac856c81",
+          "actions.py": "a435badd59168794ea47a00a38cc830a86c8d0917e42e05ce39008fa82240fcc",
+          "ai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ai/show_best_practices/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ai/show_best_practices/__main__.py": "c465da0aa0534d66716dd2cdcf91bdcba70c2b53e99bb6dc8156200f501c2a61",
+          "common.py": "7f7a309b3af69ff96763e87da9433d2a98874efb863997765db535d7fdfd3062",
+          "core.py": "f380737d812c67c67964b05d43b2212dd9d07434470686eded136fe3f377666b",
+          "diagram/__init__.py": "340b69d195a8937ec92754d5444bd9683e02ab3bc84094541ce0051e5fdaba80",
+          "exceptions.py": "66df7ebeb038b9357c2752252550b48254206a4c1104e61c0ec3774dfc2a41ea",
+          "helpers.py": "09a6d245f9ed1938a7877a5e71a64c71c093eda94d27c6abeff02e87be8d7150",
+          "results.py": "f078fedb2b6ebc74a00ef1ea6f83fa7db79b7475c1aed02f9a8e00054480ed41",
+          "testing.py": "91cabab0b3f2036de1af00f3074345e57eb5286cf42110e39e139b0badbf98e9",
+          "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tools/cvt_pyparsing_pep8_names.py": "1fc0281dd62ceeb53c6b4451178ce3bab8c6ff167ca4e2d5061022d3e16054e6",
+          "unicode.py": "8e6b33a519dfca10905a5d9187ff78753fe5c5033a7782a249ff62bd8f5bfe6e",
+          "util.py": "54b22b72a221e70ea7f7eb760b3c11008b3f8f4750eff0166e7d9e688c851f15",
+          "warnings.py": "c1058d33b29a975d0e4011c7706f5281dc1a05e15b51eddf0c41777dc1c11c21"
+        }
+      },
+      "problems": [],
+      "status": "failed",
+      "failure_match": false,
+      "failure_match_reason": "the failing assertion does not show the claimed input (parser2.parse_string('').as_dict()); it exercised: fubar",
+      "artifacts": "./attempt-1/baseline-1",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 1,
+      "revision": "a6ae98ba59b993d0b6d0475e7cb3b0a33c853f22",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "test_file": "tests/test_unit.py",
+      "test_file_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+      "overlay_digest": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+      "started_at": "2026-12-12T12:15:20.899+00:00",
+      "finished_at": "2026-12-12T12:15:29.501+00:00",
+      "duration_s": 8.602,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "4238a0f3e7f18535fd7be76e34c5d540536ff3f68e1a35c65ccd8a02ec58a9b2"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_unit.Test04_WithPackrat",
+          "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+          "status": "passed",
+          "duration_s": 0.004,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/pyparsing/__init__.py",
+        "files": {
+          "__init__.py": "086acaa95ab38a005f991166741bf8674d708eadbf439cb961a4037e3c500b2b",
+          "actions.py": "a435badd59168794ea47a00a38cc830a86c8d0917e42e05ce39008fa82240fcc",
+          "ai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ai/show_best_practices/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ai/show_best_practices/__main__.py": "c465da0aa0534d66716dd2cdcf91bdcba70c2b53e99bb6dc8156200f501c2a61",
+          "common.py": "7f7a309b3af69ff96763e87da9433d2a98874efb863997765db535d7fdfd3062",
+          "core.py": "228b9cb803cb35f9d3931968545ed083837c3b9980f08a22e6055142b6bcf606",
+          "diagram/__init__.py": "340b69d195a8937ec92754d5444bd9683e02ab3bc84094541ce0051e5fdaba80",
+          "exceptions.py": "66df7ebeb038b9357c2752252550b48254206a4c1104e61c0ec3774dfc2a41ea",
+          "helpers.py": "09a6d245f9ed1938a7877a5e71a64c71c093eda94d27c6abeff02e87be8d7150",
+          "results.py": "2f6a1f2663d484a9ad6dad526962e22ef190367f4054f289c337d871eb6d10ec",
+          "testing.py": "91cabab0b3f2036de1af00f3074345e57eb5286cf42110e39e139b0badbf98e9",
+          "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tools/cvt_pyparsing_pep8_names.py": "1fc0281dd62ceeb53c6b4451178ce3bab8c6ff167ca4e2d5061022d3e16054e6",
+          "unicode.py": "8e6b33a519dfca10905a5d9187ff78753fe5c5033a7782a249ff62bd8f5bfe6e",
+          "util.py": "54b22b72a221e70ea7f7eb760b3c11008b3f8f4750eff0166e7d9e688c851f15",
+          "warnings.py": "c1058d33b29a975d0e4011c7706f5281dc1a05e15b51eddf0c41777dc1c11c21"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-1",
+      "observations": []
+    },
+    {
+      "side": "baseline",
+      "repeat": 2,
+      "revision": "6f2fbcbd359fcf0e66038fa7f57470a30d597c59",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "test_file": "tests/test_unit.py",
+      "test_file_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+      "overlay_digest": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+      "started_at": "2026-12-12T12:15:32.158+00:00",
+      "finished_at": "2026-12-12T12:15:42.019+00:00",
+      "duration_s": 9.861,
+      "exit_code": 1,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "3dafb94561b90813a14f25159fc8c1fd5fa2624062f1c03eba3e664e58debd12"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_unit.Test04_WithPackrat",
+          "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+          "status": "failed",
+          "duration_s": 0.003,
+          "failure_type": "AssertionError",
+          "failure_message": "AssertionError: {'fubar': {}} != {'fubar': []}\n- {'fubar': {}}\n?           ^ -\n\n+ {'fubar': []}\n?           ^^",
+          "failure_location": "test_unit.py:9527",
+          "failing_line": "self.assertEqual({\"fubar\": {}}, p2_result)",
+          "production_frames": [],
+          "trace_excerpt": "self = <tests.test_unit.Test04_WithPackrat testMethod=testEmptyDictReturnsDictWhenCallingAsDict>\n\n    def testEmptyDictReturnsDictWhenCallingAsDict(self):\n        parser1 = pp.Dict(pp.ZeroOrMore(pp.Group(pp.Word(pp.alphas) + pp.Word(pp.alphas))))\n        parser2 = parser1.copy()('fubar')\n    \n        p1_result = parser1.parse_string('foo bar').as_dict()  # {'foo': 'bar'}  \u2713\n        p2_result = parser2.parse_string('foo bar').as_dict()  # {'fubar': {'foo': 'bar'}}  \u2713\n        self.assertEqual({\"foo\": \"bar\"}, p1_result)\n        self.assertEqual({\"fubar\": {\"foo\": \"bar\"}}, p2_result)\n    \n        p1_result = parser1.parse_string('').as_dict()  # {}  \u2713\n        p2_result = parser2.parse_string('').as_dict()  # {'fubar': []}  \u2717  should be {'fubar': {}}\n        self.assertEqual({}, p1_result)\n>       self.assertEqual({\"fubar\": {}}, p2_result)\nE       AssertionError: {'fubar': {}} != {'fubar': []}\nE       - {'fubar': {}}\nE       ?           ^ -\nE       \nE       + {'fubar': []}\nE       ?           ^^\n\ntests/test_unit.py:9527: AssertionError",
+          "assertion": {
+            "location": "test_unit.py:9527",
+            "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+            "statement": "self.assertEqual({\"fubar\": {}}, p2_result)",
+            "message": "{'fubar': {}} != {'fubar': []}\n- {'fubar': {}}\n?           ^ -\n\n+ {'fubar': []}\n?           ^^",
+            "bindings": {
+              "self": "<tests.test_unit.Test04_WithPackrat testMethod=testEmptyDictReturnsDictWhenCallingAsDict>"
+            },
+            "parameter": null,
+            "inputs": [
+              "fubar"
+            ],
+            "unresolved": []
+          }
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/pyparsing/__init__.py",
+        "files": {
+          "__init__.py": "0f5be9298f08b92d2581bc8e60db4aef22bf746361183a283b1e1cc2ac856c81",
+          "actions.py": "a435badd59168794ea47a00a38cc830a86c8d0917e42e05ce39008fa82240fcc",
+          "ai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ai/show_best_practices/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ai/show_best_practices/__main__.py": "c465da0aa0534d66716dd2cdcf91bdcba70c2b53e99bb6dc8156200f501c2a61",
+          "common.py": "7f7a309b3af69ff96763e87da9433d2a98874efb863997765db535d7fdfd3062",
+          "core.py": "f380737d812c67c67964b05d43b2212dd9d07434470686eded136fe3f377666b",
+          "diagram/__init__.py": "340b69d195a8937ec92754d5444bd9683e02ab3bc84094541ce0051e5fdaba80",
+          "exceptions.py": "66df7ebeb038b9357c2752252550b48254206a4c1104e61c0ec3774dfc2a41ea",
+          "helpers.py": "09a6d245f9ed1938a7877a5e71a64c71c093eda94d27c6abeff02e87be8d7150",
+          "results.py": "f078fedb2b6ebc74a00ef1ea6f83fa7db79b7475c1aed02f9a8e00054480ed41",
+          "testing.py": "91cabab0b3f2036de1af00f3074345e57eb5286cf42110e39e139b0badbf98e9",
+          "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tools/cvt_pyparsing_pep8_names.py": "1fc0281dd62ceeb53c6b4451178ce3bab8c6ff167ca4e2d5061022d3e16054e6",
+          "unicode.py": "8e6b33a519dfca10905a5d9187ff78753fe5c5033a7782a249ff62bd8f5bfe6e",
+          "util.py": "54b22b72a221e70ea7f7eb760b3c11008b3f8f4750eff0166e7d9e688c851f15",
+          "warnings.py": "c1058d33b29a975d0e4011c7706f5281dc1a05e15b51eddf0c41777dc1c11c21"
+        }
+      },
+      "problems": [],
+      "status": "failed",
+      "failure_match": false,
+      "failure_match_reason": "the failing assertion does not show the claimed input (parser2.parse_string('').as_dict()); it exercised: fubar",
+      "artifacts": "./attempt-1/baseline-2",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 2,
+      "revision": "a6ae98ba59b993d0b6d0475e7cb3b0a33c853f22",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "test_file": "tests/test_unit.py",
+      "test_file_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+      "overlay_digest": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+      "started_at": "2026-12-12T12:15:44.526+00:00",
+      "finished_at": "2026-12-12T12:15:53.355+00:00",
+      "duration_s": 8.829,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "8eda4926d563760882c352d9f493b24de58d1fa777eadc0fe423173b67fda9f0"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_unit.Test04_WithPackrat",
+          "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+          "status": "passed",
+          "duration_s": 0.003,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/pyparsing/__init__.py",
+        "files": {
+          "__init__.py": "086acaa95ab38a005f991166741bf8674d708eadbf439cb961a4037e3c500b2b",
+          "actions.py": "a435badd59168794ea47a00a38cc830a86c8d0917e42e05ce39008fa82240fcc",
+          "ai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ai/show_best_practices/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "ai/show_best_practices/__main__.py": "c465da0aa0534d66716dd2cdcf91bdcba70c2b53e99bb6dc8156200f501c2a61",
+          "common.py": "7f7a309b3af69ff96763e87da9433d2a98874efb863997765db535d7fdfd3062",
+          "core.py": "228b9cb803cb35f9d3931968545ed083837c3b9980f08a22e6055142b6bcf606",
+          "diagram/__init__.py": "340b69d195a8937ec92754d5444bd9683e02ab3bc84094541ce0051e5fdaba80",
+          "exceptions.py": "66df7ebeb038b9357c2752252550b48254206a4c1104e61c0ec3774dfc2a41ea",
+          "helpers.py": "09a6d245f9ed1938a7877a5e71a64c71c093eda94d27c6abeff02e87be8d7150",
+          "results.py": "2f6a1f2663d484a9ad6dad526962e22ef190367f4054f289c337d871eb6d10ec",
+          "testing.py": "91cabab0b3f2036de1af00f3074345e57eb5286cf42110e39e139b0badbf98e9",
+          "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tools/cvt_pyparsing_pep8_names.py": "1fc0281dd62ceeb53c6b4451178ce3bab8c6ff167ca4e2d5061022d3e16054e6",
+          "unicode.py": "8e6b33a519dfca10905a5d9187ff78753fe5c5033a7782a249ff62bd8f5bfe6e",
+          "util.py": "54b22b72a221e70ea7f7eb760b3c11008b3f8f4750eff0166e7d9e688c851f15",
+          "warnings.py": "c1058d33b29a975d0e4011c7706f5281dc1a05e15b51eddf0c41777dc1c11c21"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-2",
+      "observations": []
+    }
+  ]
+}

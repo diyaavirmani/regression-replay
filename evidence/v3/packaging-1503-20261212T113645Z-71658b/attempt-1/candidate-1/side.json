@@ -1,0 +1,69 @@
+{
+  "side": "candidate",
+  "repeat": 1,
+  "revision": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+  "selector": "tests/test_ranges.py::test_pickle_has_no_private_references",
+  "test_file": "tests/test_ranges.py",
+  "test_file_sha256": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+  "overlay_digest": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+  "started_at": "2026-12-12T12:16:45.708+00:00",
+  "finished_at": "2026-12-12T12:16:53.056+00:00",
+  "duration_s": 7.347,
+  "exit_code": 0,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "8bf73771901bc342192f169929bb7db160c3009173e39220e1af147fe9c5a582"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_ranges",
+      "name": "test_pickle_has_no_private_references",
+      "status": "passed",
+      "duration_s": 0.001,
+      "failure_type": null,
+      "failure_message": null,
+      "failure_location": null,
+      "failing_line": null,
+      "production_frames": [],
+      "trace_excerpt": null,
+      "assertion": null
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/packaging/__init__.py",
+    "files": {
+      "__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+      "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+      "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+      "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+      "_parser.py": "8f86bec4c6d5926f6f073387fab3f17b0786428f129eac2b1d12f92646a06e5b",
+      "_ranges.py": "1e6d00bce31505552a855ae70e16a8a4ccc820e867aa80b0a19fe0c79c2dd42f",
+      "_structures.py": "eb48d16c5efca7ccf930a9cd77a700a6b80e69d0891d5d03966526441a8565cb",
+      "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+      "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+      "direct_url.py": "157ef6c93b2b7a5d7d7407727b254b2e6c3ae6dd0a0005982034117a6503c664",
+      "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+      "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+      "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+      "markers.py": "90f555c6cac159265ada11560175799a4b829ff0aae5d4e2576086332a69c7d7",
+      "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+      "pylock.py": "f191adeb910c3cddd5a00eb03334d36e571f236d53a9eef227b508320f29314c",
+      "ranges.py": "ae1901a81803e66071aac64b76e907f7ca947b200562bdd69b98d3fc0fb4250c",
+      "requirements.py": "b1746da2ded0b813f36003af597e64a687444a3e1e9f8cae37b71e0aacb36cea",
+      "specifiers.py": "759230370282f3fcb33587f085e50bd06c84fe5c09dfd79e944d64f13f2e3457",
+      "tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+      "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+      "version.py": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+    }
+  },
+  "problems": [],
+  "status": "passed",
+  "failure_match": null,
+  "failure_match_reason": null,
+  "artifacts": "./attempt-1/candidate-1",
+  "observations": []
+}

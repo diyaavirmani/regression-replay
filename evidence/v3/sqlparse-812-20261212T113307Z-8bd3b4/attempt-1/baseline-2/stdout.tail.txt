@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_split.py F                                                    [100%]
+
+=================================== FAILURES ===================================
+______________________ test_split_if_exists_in_begin_end _______________________
+
+    def test_split_if_exists_in_begin_end():  # issue812
+        # IF EXISTS should not be confused with control flow IF
+        sql = """CREATE TASK t1 AS
+    BEGIN
+        CREATE OR REPLACE TABLE temp1;
+        DROP TABLE IF EXISTS temp1;
+    END;
+    EXECUTE TASK t1;"""
+        stmts = sqlparse.split(sql)
+>       assert len(stmts) == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = len(['CREATE TASK t1 AS\nBEGIN\n    CREATE OR REPLACE TABLE temp1;\n    DROP TABLE IF EXISTS temp1;\nEND;\nEXECUTE TASK t1;'])
+
+tests/test_split.py:222: AssertionError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_split.py::test_split_if_exists_in_begin_end - AssertionErro...
+============================== 1 failed in 0.27s ===============================

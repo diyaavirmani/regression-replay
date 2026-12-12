@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.225" timestamp="2026-12-12T12:10:51.731190+00:00" hostname="1a3d336e6409"><testcase classname="tests.test_split" name="test_split_multiple_case_in_begin" time="0.002"><failure message="FileNotFoundError: [Errno 2] No such file or directory: '/work/tests/files/multiple_case_in_begin.sql'">load_file = &lt;function load_file.&lt;locals&gt;.make_load_file at 0x7fdfd08572e0&gt;
+
+    def test_split_multiple_case_in_begin(load_file):  # issue784
+&gt;       stmts = sqlparse.split(load_file('multiple_case_in_begin.sql'))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_split.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+filename = 'multiple_case_in_begin.sql', encoding = 'utf-8'
+
+    def make_load_file(filename, encoding='utf-8'):
+        # https://stackoverflow.com/questions/18011902/py-test-pass-a-parameter-to-a-fixture-function
+        # Alternate solution is to use parametrization `indirect=True`
+        # https://stackoverflow.com/questions/18011902/py-test-pass-a-parameter-to-a-fixture-function/33879151#33879151
+        # Syntax is noisy and requires specific variable names
+        # And seems to be limited to only 1 argument.
+&gt;       with open(filepath(filename), encoding=encoding) as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/tests/files/multiple_case_in_begin.sql'
+
+tests/conftest.py:36: FileNotFoundError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,60 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "baseline": "86d1e46b40673a85b68b75bb88a96d553647d07c",
+  "candidate": "26e43de464fb2d682df917d4fcaf4d376f767564",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_nesting_stops_short_of_the_recursion_limit",
+      "selector": "tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_nesting_stops_short_of_the_recursion_limit",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_def_list.py",
+      "container": "tests.test_syntax.extensions.test_def_list.TestDefListNestingLimit",
+      "name": "test_nesting_stops_short_of_the_recursion_limit",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "0597d448563bf225f05343f4022051b79fc12320ba8d0d3f1553a1a720c0a621"
+    },
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_deeply_nested_definitions_do_not_raise",
+      "selector": "tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_deeply_nested_definitions_do_not_raise",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_def_list.py",
+      "container": "tests.test_syntax.extensions.test_def_list.TestDefListNestingLimit",
+      "name": "test_deeply_nested_definitions_do_not_raise",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "0597d448563bf225f05343f4022051b79fc12320ba8d0d3f1553a1a720c0a621"
+    },
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_shallow_definition_nesting_still_nests",
+      "selector": "tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_shallow_definition_nesting_still_nests",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_def_list.py",
+      "container": "tests.test_syntax.extensions.test_def_list.TestDefListNestingLimit",
+      "name": "test_shallow_definition_nesting_still_nests",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 2,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "0597d448563bf225f05343f4022051b79fc12320ba8d0d3f1553a1a720c0a621"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: def_list",
+    "changed test files: 1",
+    "static node IDs for 1 file(s): read from source; no repository code ran"
+  ]
+}

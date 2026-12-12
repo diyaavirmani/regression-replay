@@ -1,0 +1,3803 @@
+{
+  "schema_version": "1",
+  "run_id": "packaging-1503-20261212T113645Z-71658b",
+  "created_at": "2026-12-12T11:37:16.894+00:00",
+  "repository": "pypa/packaging",
+  "repository_url": "https://github.com/pypa/packaging",
+  "baseline": "ecf963ad0dccf246d1e774c7ede599241e9205b0",
+  "candidate": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+  "claim": {
+    "repository": "pypa/packaging",
+    "source_url": "https://github.com/pypa/packaging/issues/1503",
+    "issue_title": "VersionRange cannot be copied or pickled",
+    "reported_symptom": "`VersionRange` cannot currently be copied or pickled.\nTypeError: cannot create 'VersionRange' instances directly; use SpecifierSet.to_range(), VersionRange.full(), VersionRange.empty(), VersionRange.singleton(), or VersionRange.from_bounds() instead",
+    "triggering_input": "constraint = SpecifierSet(\">=1,<2\").to_range()\ncopy(constraint)\ndeepcopy(constraint)\npickle.loads(pickle.dumps(constraint))",
+    "expected_behavior": "Not stated in the report: copy, deepcopy and a pickle round trip of SpecifierSet(\">=1,<2\").to_range() return an equal VersionRange instead of raising TypeError.",
+    "affected_component": "packaging.ranges.VersionRange (copy, deepcopy, pickle)",
+    "expected_failure": {
+      "observable": "exception_raised",
+      "exception_types": [
+        "TypeError"
+      ],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported specifier set converted to a range",
+          "any_of": [
+            "\">=1,<2\""
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "copy, deepcopy and pickle.loads(pickle.dumps(...)) of SpecifierSet(\">=1,<2\").to_range() do not raise TypeError",
+    "uncertainty": [
+      "The report states the error, not an expected result; it says the public constructor 'can remain disabled'."
+    ],
+    "clarification_required": null,
+    "out_of_scope": [
+      "subclasses and complemented ranges",
+      "other specifier sets than >=1,<2"
+    ],
+    "proof": null
+  },
+  "claim_fingerprint": "c55d9cc265d0b13ebb107897cd6771bfcd3f9c7c23e9014100b2248bf189598c",
+  "profile_fingerprint": "49b4d77df4a88549a2a147353b5fdf2b1f6c216114e790179ab0e789bf15180e",
+  "pool_fingerprint": "085a56f6883a49f40d8cb446f9b4cd53dcffd7a81e279055ddacc294cb990082",
+  "candidate_count": 368,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "770d61e081d374547bd9aecd1fa61088f733b49cf6f38acbd8a51d844176d3a7",
+      "pool_fingerprint": "085a56f6883a49f40d8cb446f9b4cd53dcffd7a81e279055ddacc294cb990082",
+      "candidate_count": 368,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-copy]",
+          "score": 368.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-deepcopy]",
+          "score": 367.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>0]",
+          "score": 366.0,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>1]",
+          "score": 365.0,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>2]",
+          "score": 364.0,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>3]",
+          "score": 363.0,
+          "rank": 5
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>4]",
+          "score": 362.0,
+          "rank": 6
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>5]",
+          "score": 361.0,
+          "rank": 7
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-copy]",
+          "score": 360.0,
+          "rank": 8
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-deepcopy]",
+          "score": 359.0,
+          "rank": 9
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>0]",
+          "score": 358.0,
+          "rank": 10
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>1]",
+          "score": 357.0,
+          "rank": 11
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>2]",
+          "score": 356.0,
+          "rank": 12
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>3]",
+          "score": 355.0,
+          "rank": 13
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>4]",
+          "score": 354.0,
+          "rank": 14
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>5]",
+          "score": 353.0,
+          "rank": 15
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-copy]",
+          "score": 352.0,
+          "rank": 16
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-deepcopy]",
+          "score": 351.0,
+          "rank": 17
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>0]",
+          "score": 350.0,
+          "rank": 18
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>1]",
+          "score": 349.0,
+          "rank": 19
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>2]",
+          "score": 348.0,
+          "rank": 20
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>3]",
+          "score": 347.0,
+          "rank": 21
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>4]",
+          "score": 346.0,
+          "rank": 22
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>5]",
+          "score": 345.0,
+          "rank": 23
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-copy]",
+          "score": 344.0,
+          "rank": 24
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-deepcopy]",
+          "score": 343.0,
+          "rank": 25
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>0]",
+          "score": 342.0,
+          "rank": 26
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>1]",
+          "score": 341.0,
+          "rank": 27
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>2]",
+          "score": 340.0,
+          "rank": 28
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>3]",
+          "score": 339.0,
+          "rank": 29
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>4]",
+          "score": 338.0,
+          "rank": 30
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>5]",
+          "score": 337.0,
+          "rank": 31
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-copy]",
+          "score": 336.0,
+          "rank": 32
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-deepcopy]",
+          "score": 335.0,
+          "rank": 33
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>0]",
+          "score": 334.0,
+          "rank": 34
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>1]",
+          "score": 333.0,
+          "rank": 35
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>2]",
+          "score": 332.0,
+          "rank": 36
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>3]",
+          "score": 331.0,
+          "rank": 37
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>4]",
+          "score": 330.0,
+          "rank": 38
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>5]",
+          "score": 329.0,
+          "rank": 39
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-copy]",
+          "score": 328.0,
+          "rank": 40
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-deepcopy]",
+          "score": 327.0,
+          "rank": 41
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>0]",
+          "score": 326.0,
+          "rank": 42
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>1]",
+          "score": 325.0,
+          "rank": 43
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>2]",
+          "score": 324.0,
+          "rank": 44
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>3]",
+          "score": 323.0,
+          "rank": 45
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>4]",
+          "score": 322.0,
+          "rank": 46
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>5]",
+          "score": 321.0,
+          "rank": 47
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-copy]",
+          "score": 320.0,
+          "rank": 48
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-deepcopy]",
+          "score": 319.0,
+          "rank": 49
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>0]",
+          "score": 318.0,
+          "rank": 50
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>1]",
+          "score": 317.0,
+          "rank": 51
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>2]",
+          "score": 316.0,
+          "rank": 52
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>3]",
+          "score": 315.0,
+          "rank": 53
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>4]",
+          "score": 314.0,
+          "rank": 54
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>5]",
+          "score": 313.0,
+          "rank": 55
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-copy]",
+          "score": 312.0,
+          "rank": 56
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-deepcopy]",
+          "score": 311.0,
+          "rank": 57
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>0]",
+          "score": 310.0,
+          "rank": 58
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>1]",
+          "score": 309.0,
+          "rank": 59
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>2]",
+          "score": 308.0,
+          "rank": 60
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>3]",
+          "score": 307.0,
+          "rank": 61
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>4]",
+          "score": 306.0,
+          "rank": 62
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>5]",
+          "score": 305.0,
+          "rank": 63
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-copy]",
+          "score": 304.0,
+          "rank": 64
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-deepcopy]",
+          "score": 303.0,
+          "rank": 65
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>0]",
+          "score": 302.0,
+          "rank": 66
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>1]",
+          "score": 301.0,
+          "rank": 67
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>2]",
+          "score": 300.0,
+          "rank": 68
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>3]",
+          "score": 299.0,
+          "rank": 69
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>4]",
+          "score": 298.0,
+          "rank": 70
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>5]",
+          "score": 297.0,
+          "rank": 71
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-copy]",
+          "score": 296.0,
+          "rank": 72
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-deepcopy]",
+          "score": 295.0,
+          "rank": 73
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>0]",
+          "score": 294.0,
+          "rank": 74
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>1]",
+          "score": 293.0,
+          "rank": 75
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>2]",
+          "score": 292.0,
+          "rank": 76
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>3]",
+          "score": 291.0,
+          "rank": 77
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>4]",
+          "score": 290.0,
+          "rank": 78
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>5]",
+          "score": 289.0,
+          "rank": 79
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-copy]",
+          "score": 288.0,
+          "rank": 80
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-deepcopy]",
+          "score": 287.0,
+          "rank": 81
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>0]",
+          "score": 286.0,
+          "rank": 82
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>1]",
+          "score": 285.0,
+          "rank": 83
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>2]",
+          "score": 284.0,
+          "rank": 84
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>3]",
+          "score": 283.0,
+          "rank": 85
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>4]",
+          "score": 282.0,
+          "rank": 86
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>5]",
+          "score": 281.0,
+          "rank": 87
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-copy]",
+          "score": 280.0,
+          "rank": 88
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-deepcopy]",
+          "score": 279.0,
+          "rank": 89
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>0]",
+          "score": 278.0,
+          "rank": 90
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>1]",
+          "score": 277.0,
+          "rank": 91
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>2]",
+          "score": 276.0,
+          "rank": 92
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>3]",
+          "score": 275.0,
+          "rank": 93
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>4]",
+          "score": 274.0,
+          "rank": 94
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>5]",
+          "score": 273.0,
+          "rank": 95
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-copy]",
+          "score": 272.0,
+          "rank": 96
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-deepcopy]",
+          "score": 271.0,
+          "rank": 97
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>0]",
+          "score": 270.0,
+          "rank": 98
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>1]",
+          "score": 269.0,
+          "rank": 99
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>2]",
+          "score": 268.0,
+          "rank": 100
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>3]",
+          "score": 267.0,
+          "rank": 101
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>4]",
+          "score": 266.0,
+          "rank": 102
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>5]",
+          "score": 265.0,
+          "rank": 103
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-copy]",
+          "score": 264.0,
+          "rank": 104
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-deepcopy]",
+          "score": 263.0,
+          "rank": 105
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>0]",
+          "score": 262.0,
+          "rank": 106
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>1]",
+          "score": 261.0,
+          "rank": 107
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>2]",
+          "score": 260.0,
+          "rank": 108
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>3]",
+          "score": 259.0,
+          "rank": 109
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>4]",
+          "score": 258.0,
+          "rank": 110
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>5]",
+          "score": 257.0,
+          "rank": 111
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-copy]",
+          "score": 256.0,
+          "rank": 112
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-deepcopy]",
+          "score": 255.0,
+          "rank": 113
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>0]",
+          "score": 254.0,
+          "rank": 114
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>1]",
+          "score": 253.0,
+          "rank": 115
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>2]",
+          "score": 252.0,
+          "rank": 116
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>3]",
+          "score": 251.0,
+          "rank": 117
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>4]",
+          "score": 250.0,
+          "rank": 118
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>5]",
+          "score": 249.0,
+          "rank": 119
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-copy]",
+          "score": 248.0,
+          "rank": 120
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-deepcopy]",
+          "score": 247.0,
+          "rank": 121
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>0]",
+          "score": 246.0,
+          "rank": 122
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>1]",
+          "score": 245.0,
+          "rank": 123
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>2]",
+          "score": 244.0,
+          "rank": 124
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>3]",
+          "score": 243.0,
+          "rank": 125
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>4]",
+          "score": 242.0,
+          "rank": 126
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>5]",
+          "score": 241.0,
+          "rank": 127
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-copy]",
+          "score": 240.0,
+          "rank": 128
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-deepcopy]",
+          "score": 239.0,
+          "rank": 129
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>0]",
+          "score": 238.0,
+          "rank": 130
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>1]",
+          "score": 237.0,
+          "rank": 131
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>2]",
+          "score": 236.0,
+          "rank": 132
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>3]",
+          "score": 235.0,
+          "rank": 133
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>4]",
+          "score": 234.0,
+          "rank": 134
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>5]",
+          "score": 233.0,
+          "rank": 135
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-copy]",
+          "score": 232.0,
+          "rank": 136
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-deepcopy]",
+          "score": 231.0,
+          "rank": 137
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>0]",
+          "score": 230.0,
+          "rank": 138
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>1]",
+          "score": 229.0,
+          "rank": 139
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>2]",
+          "score": 228.0,
+          "rank": 140
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>3]",
+          "score": 227.0,
+          "rank": 141
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>4]",
+          "score": 226.0,
+          "rank": 142
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>5]",
+          "score": 225.0,
+          "rank": 143
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-copy]",
+          "score": 224.0,
+          "rank": 144
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-deepcopy]",
+          "score": 223.0,
+          "rank": 145
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>0]",
+          "score": 222.0,
+          "rank": 146
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>1]",
+          "score": 221.0,
+          "rank": 147
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>2]",
+          "score": 220.0,
+          "rank": 148
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>3]",
+          "score": 219.0,
+          "rank": 149
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>4]",
+          "score": 218.0,
+          "rank": 150
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>5]",
+          "score": 217.0,
+          "rank": 151
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-copy]",
+          "score": 216.0,
+          "rank": 152
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-deepcopy]",
+          "score": 215.0,
+          "rank": 153
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>0]",
+          "score": 214.0,
+          "rank": 154
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>1]",
+          "score": 213.0,
+          "rank": 155
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>2]",
+          "score": 212.0,
+          "rank": 156
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>3]",
+          "score": 211.0,
+          "rank": 157
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>4]",
+          "score": 210.0,
+          "rank": 158
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>5]",
+          "score": 209.0,
+          "rank": 159
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-copy]",
+          "score": 208.0,
+          "rank": 160
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-deepcopy]",
+          "score": 207.0,
+          "rank": 161
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>0]",
+          "score": 206.0,
+          "rank": 162
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>1]",
+          "score": 205.0,
+          "rank": 163
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>2]",
+          "score": 204.0,
+          "rank": 164
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>3]",
+          "score": 203.0,
+          "rank": 165
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>4]",
+          "score": 202.0,
+          "rank": 166
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>5]",
+          "score": 201.0,
+          "rank": 167
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-copy]",
+          "score": 200.0,
+          "rank": 168
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-deepcopy]",
+          "score": 199.0,
+          "rank": 169
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>0]",
+          "score": 198.0,
+          "rank": 170
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>1]",
+          "score": 197.0,
+          "rank": 171
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>2]",
+          "score": 196.0,
+          "rank": 172
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>3]",
+          "score": 195.0,
+          "rank": 173
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>4]",
+          "score": 194.0,
+          "rank": 174
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>5]",
+          "score": 193.0,
+          "rank": 175
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-copy]",
+          "score": 192.0,
+          "rank": 176
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-deepcopy]",
+          "score": 191.0,
+          "rank": 177
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>0]",
+          "score": 190.0,
+          "rank": 178
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>1]",
+          "score": 189.0,
+          "rank": 179
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>2]",
+          "score": 188.0,
+          "rank": 180
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>3]",
+          "score": 187.0,
+          "rank": 181
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>4]",
+          "score": 186.0,
+          "rank": 182
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>5]",
+          "score": 185.0,
+          "rank": 183
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-copy]",
+          "score": 184.0,
+          "rank": 184
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-deepcopy]",
+          "score": 183.0,
+          "rank": 185
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>0]",
+          "score": 182.0,
+          "rank": 186
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>1]",
+          "score": 181.0,
+          "rank": 187
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>2]",
+          "score": 180.0,
+          "rank": 188
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>3]",
+          "score": 179.0,
+          "rank": 189
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>4]",
+          "score": 178.0,
+          "rank": 190
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>5]",
+          "score": 177.0,
+          "rank": 191
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-copy]",
+          "score": 176.0,
+          "rank": 192
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-deepcopy]",
+          "score": 175.0,
+          "rank": 193
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>0]",
+          "score": 174.0,
+          "rank": 194
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>1]",
+          "score": 173.0,
+          "rank": 195
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>2]",
+          "score": 172.0,
+          "rank": 196
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>3]",
+          "score": 171.0,
+          "rank": 197
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>4]",
+          "score": 170.0,
+          "rank": 198
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>5]",
+          "score": 169.0,
+          "rank": 199
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-copy]",
+          "score": 168.0,
+          "rank": 200
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-deepcopy]",
+          "score": 167.0,
+          "rank": 201
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>0]",
+          "score": 166.0,
+          "rank": 202
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>1]",
+          "score": 165.0,
+          "rank": 203
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>2]",
+          "score": 164.0,
+          "rank": 204
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>3]",
+          "score": 163.0,
+          "rank": 205
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>4]",
+          "score": 162.0,
+          "rank": 206
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>5]",
+          "score": 161.0,
+          "rank": 207
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-copy]",
+          "score": 160.0,
+          "rank": 208
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-deepcopy]",
+          "score": 159.0,
+          "rank": 209
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>0]",
+          "score": 158.0,
+          "rank": 210
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>1]",
+          "score": 157.0,
+          "rank": 211
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>2]",
+          "score": 156.0,
+          "rank": 212
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>3]",
+          "score": 155.0,
+          "rank": 213
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>4]",
+          "score": 154.0,
+          "rank": 214
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>5]",
+          "score": 153.0,
+          "rank": 215
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-copy]",
+          "score": 152.0,
+          "rank": 216
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-deepcopy]",
+          "score": 151.0,
+          "rank": 217
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>0]",
+          "score": 150.0,
+          "rank": 218
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>1]",
+          "score": 149.0,
+          "rank": 219
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>2]",
+          "score": 148.0,
+          "rank": 220
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>3]",
+          "score": 147.0,
+          "rank": 221
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>4]",
+          "score": 146.0,
+          "rank": 222
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>5]",
+          "score": 145.0,
+          "rank": 223
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-copy]",
+          "score": 144.0,
+          "rank": 224
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-deepcopy]",
+          "score": 143.0,
+          "rank": 225
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>0]",
+          "score": 142.0,
+          "rank": 226
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>1]",
+          "score": 141.0,
+          "rank": 227
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>2]",
+          "score": 140.0,
+          "rank": 228
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>3]",
+          "score": 139.0,
+          "rank": 229
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>4]",
+          "score": 138.0,
+          "rank": 230
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>5]",
+          "score": 137.0,
+          "rank": 231
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-copy]",
+          "score": 136.0,
+          "rank": 232
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-deepcopy]",
+          "score": 135.0,
+          "rank": 233
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>0]",
+          "score": 134.0,
+          "rank": 234
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>1]",
+          "score": 133.0,
+          "rank": 235
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>2]",
+          "score": 132.0,
+          "rank": 236
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>3]",
+          "score": 131.0,
+          "rank": 237
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>4]",
+          "score": 130.0,
+          "rank": 238
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>5]",
+          "score": 129.0,
+          "rank": 239
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-copy]",
+          "score": 128.0,
+          "rank": 240
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-deepcopy]",
+          "score": 127.0,
+          "rank": 241
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>0]",
+          "score": 126.0,
+          "rank": 242
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>1]",
+          "score": 125.0,
+          "rank": 243
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>2]",
+          "score": 124.0,
+          "rank": 244
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>3]",
+          "score": 123.0,
+          "rank": 245
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>4]",
+          "score": 122.0,
+          "rank": 246
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>5]",
+          "score": 121.0,
+          "rank": 247
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-copy]",
+          "score": 120.0,
+          "rank": 248
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-deepcopy]",
+          "score": 119.0,
+          "rank": 249
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>0]",
+          "score": 118.0,
+          "rank": 250
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>1]",
+          "score": 117.0,
+          "rank": 251
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>2]",
+          "score": 116.0,
+          "rank": 252
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>3]",
+          "score": 115.0,
+          "rank": 253
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>4]",
+          "score": 114.0,
+          "rank": 254
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>5]",
+          "score": 113.0,
+          "rank": 255
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-copy]",
+          "score": 112.0,
+          "rank": 256
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-deepcopy]",
+          "score": 111.0,
+          "rank": 257
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>0]",
+          "score": 110.0,
+          "rank": 258
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>1]",
+          "score": 109.0,
+          "rank": 259
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>2]",
+          "score": 108.0,
+          "rank": 260
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>3]",
+          "score": 107.0,
+          "rank": 261
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>4]",
+          "score": 106.0,
+          "rank": 262
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>5]",
+          "score": 105.0,
+          "rank": 263
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-copy]",
+          "score": 104.0,
+          "rank": 264
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-deepcopy]",
+          "score": 103.0,
+          "rank": 265
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>0]",
+          "score": 102.0,
+          "rank": 266
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>1]",
+          "score": 101.0,
+          "rank": 267
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>2]",
+          "score": 100.0,
+          "rank": 268
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>3]",
+          "score": 99.0,
+          "rank": 269
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>4]",
+          "score": 98.0,
+          "rank": 270
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>5]",
+          "score": 97.0,
+          "rank": 271
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-copy]",
+          "score": 96.0,
+          "rank": 272
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-deepcopy]",
+          "score": 95.0,
+          "rank": 273
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>0]",
+          "score": 94.0,
+          "rank": 274
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>1]",
+          "score": 93.0,
+          "rank": 275
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>2]",
+          "score": 92.0,
+          "rank": 276
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>3]",
+          "score": 91.0,
+          "rank": 277
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>4]",
+          "score": 90.0,
+          "rank": 278
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>5]",
+          "score": 89.0,
+          "rank": 279
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-copy]",
+          "score": 88.0,
+          "rank": 280
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-deepcopy]",
+          "score": 87.0,
+          "rank": 281
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>0]",
+          "score": 86.0,
+          "rank": 282
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>1]",
+          "score": 85.0,
+          "rank": 283
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>2]",
+          "score": 84.0,
+          "rank": 284
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>3]",
+          "score": 83.0,
+          "rank": 285
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>4]",
+          "score": 82.0,
+          "rank": 286
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>5]",
+          "score": 81.0,
+          "rank": 287
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_subclass_state",
+          "score": 80.0,
+          "rank": 288
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_pickle_has_no_private_references",
+          "score": 79.0,
+          "rank": 289
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[copy-SlottedRange]",
+          "score": 78.0,
+          "rank": 290
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[copy-InheritedSlottedRange]",
+          "score": 77.0,
+          "rank": 291
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[copy-MixedSlottedRange]",
+          "score": 76.0,
+          "rank": 292
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[deepcopy-SlottedRange]",
+          "score": 75.0,
+          "rank": 293
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[deepcopy-InheritedSlottedRange]",
+          "score": 74.0,
+          "rank": 294
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[deepcopy-MixedSlottedRange]",
+          "score": 73.0,
+          "rank": 295
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>0-SlottedRange]",
+          "score": 72.0,
+          "rank": 296
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>0-InheritedSlottedRange]",
+          "score": 71.0,
+          "rank": 297
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>0-MixedSlottedRange]",
+          "score": 70.0,
+          "rank": 298
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>1-SlottedRange]",
+          "score": 69.0,
+          "rank": 299
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>1-InheritedSlottedRange]",
+          "score": 68.0,
+          "rank": 300
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>1-MixedSlottedRange]",
+          "score": 67.0,
+          "rank": 301
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>2-SlottedRange]",
+          "score": 66.0,
+          "rank": 302
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>2-InheritedSlottedRange]",
+          "score": 65.0,
+          "rank": 303
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>2-MixedSlottedRange]",
+          "score": 64.0,
+          "rank": 304
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>3-SlottedRange]",
+          "score": 63.0,
+          "rank": 305
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>3-InheritedSlottedRange]",
+          "score": 62.0,
+          "rank": 306
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>3-MixedSlottedRange]",
+          "score": 61.0,
+          "rank": 307
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[copy]",
+          "score": 60.0,
+          "rank": 308
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[deepcopy]",
+          "score": 59.0,
+          "rank": 309
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[<lambda>0]",
+          "score": 58.0,
+          "rank": 310
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[<lambda>1]",
+          "score": 57.0,
+          "rank": 311
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[<lambda>2]",
+          "score": 56.0,
+          "rank": 312
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[<lambda>3]",
+          "score": 55.0,
+          "rank": 313
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[copy-CachedRange-args0-kwargs0]",
+          "score": 54.0,
+          "rank": 314
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[copy-PositionalCachedRange-args1-kwargs1]",
+          "score": 53.0,
+          "rank": 315
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[copy-KeywordCachedRange-args2-kwargs2]",
+          "score": 52.0,
+          "rank": 316
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[deepcopy-CachedRange-args0-kwargs0]",
+          "score": 51.0,
+          "rank": 317
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[deepcopy-PositionalCachedRange-args1-kwargs1]",
+          "score": 50.0,
+          "rank": 318
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[deepcopy-KeywordCachedRange-args2-kwargs2]",
+          "score": 49.0,
+          "rank": 319
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[2-CachedRange-args0-kwargs0]",
+          "score": 48.0,
+          "rank": 320
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[2-PositionalCachedRange-args1-kwargs1]",
+          "score": 47.0,
+          "rank": 321
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[2-KeywordCachedRange-args2-kwargs2]",
+          "score": 46.0,
+          "rank": 322
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[3-CachedRange-args0-kwargs0]",
+          "score": 45.0,
+          "rank": 323
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[3-PositionalCachedRange-args1-kwargs1]",
+          "score": 44.0,
+          "rank": 324
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[3-KeywordCachedRange-args2-kwargs2]",
+          "score": 43.0,
+          "rank": 325
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[4-CachedRange-args0-kwargs0]",
+          "score": 42.0,
+          "rank": 326
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[4-PositionalCachedRange-args1-kwargs1]",
+          "score": 41.0,
+          "rank": 327
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[4-KeywordCachedRange-args2-kwargs2]",
+          "score": 40.0,
+          "rank": 328
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[5-CachedRange-args0-kwargs0]",
+          "score": 39.0,
+          "rank": 329
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[5-PositionalCachedRange-args1-kwargs1]",
+          "score": 38.0,
+          "rank": 330
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[5-KeywordCachedRange-args2-kwargs2]",
+          "score": 37.0,
+          "rank": 331
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[copy-False]",
+          "score": 36.0,
+          "rank": 332
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[copy-True]",
+          "score": 35.0,
+          "rank": 333
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[deepcopy-False]",
+          "score": 34.0,
+          "rank": 334
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[deepcopy-True]",
+          "score": 33.0,
+          "rank": 335
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[2-False]",
+          "score": 32.0,
+          "rank": 336
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[2-True]",
+          "score": 31.0,
+          "rank": 337
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[3-False]",
+          "score": 30.0,
+          "rank": 338
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[3-True]",
+          "score": 29.0,
+          "rank": 339
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[4-False]",
+          "score": 28.0,
+          "rank": 340
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[4-True]",
+          "score": 27.0,
+          "rank": 341
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[5-False]",
+          "score": 26.0,
+          "rank": 342
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[5-True]",
+          "score": 25.0,
+          "rank": 343
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[copy-StaticStateRange-constraint]",
+          "score": 24.0,
+          "rank": 344
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[copy-ClassStateRange-ClassStateRange]",
+          "score": 23.0,
+          "rank": 345
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[deepcopy-StaticStateRange-constraint]",
+          "score": 22.0,
+          "rank": 346
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[deepcopy-ClassStateRange-ClassStateRange]",
+          "score": 21.0,
+          "rank": 347
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[2-StaticStateRange-constraint]",
+          "score": 20.0,
+          "rank": 348
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[2-ClassStateRange-ClassStateRange]",
+          "score": 19.0,
+          "rank": 349
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[3-StaticStateRange-constraint]",
+          "score": 18.0,
+          "rank": 350
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[3-ClassStateRange-ClassStateRange]",
+          "score": 17.0,
+          "rank": 351
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[4-StaticStateRange-constraint]",
+          "score": 16.0,
+          "rank": 352
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[4-ClassStateRange-ClassStateRange]",
+          "score": 15.0,
+          "rank": 353
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[5-StaticStateRange-constraint]",
+          "score": 14.0,
+          "rank": 354
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[5-ClassStateRange-ClassStateRange]",
+          "score": 13.0,
+          "rank": 355
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[copy]",
+          "score": 12.0,
+          "rank": 356
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[deepcopy]",
+          "score": 11.0,
+          "rank": 357
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[2]",
+          "score": 10.0,
+          "rank": 358
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[3]",
+          "score": 9.0,
+          "rank": 359
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[4]",
+          "score": 8.0,
+          "rank": 360
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[5]",
+          "score": 7.0,
+          "rank": 361
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSetAlgebra::test_subtraction_does_not_construct_a_complement[False]",
+          "score": 6.0,
+          "rank": 362
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSetAlgebra::test_subtraction_does_not_construct_a_complement[None]",
+          "score": 5.0,
+          "rank": 363
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSetAlgebra::test_subtraction_does_not_construct_a_complement[True]",
+          "score": 4.0,
+          "rank": 364
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSyntheticEmptyGaps::test_empty_interval_contributes_no_difference[False]",
+          "score": 3.0,
+          "rank": 365
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSyntheticEmptyGaps::test_empty_interval_contributes_no_difference[True]",
+          "score": 2.0,
+          "rank": 366
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSyntheticEmptyGaps::test_subtraction_drops_a_gap_below_a_boundary_successor",
+          "score": 1.0,
+          "rank": 367
+        }
+      ],
+      "latency_ms": 7.502,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "770d61e081d374547bd9aecd1fa61088f733b49cf6f38acbd8a51d844176d3a7",
+      "pool_fingerprint": "085a56f6883a49f40d8cb446f9b4cd53dcffd7a81e279055ddacc294cb990082",
+      "candidate_count": 368,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_pickle_has_no_private_references",
+          "score": 22.13974689,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[deepcopy]",
+          "score": 17.7397978,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[2]",
+          "score": 16.04797014,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[copy]",
+          "score": 14.4751529,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[3]",
+          "score": 14.46800623,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[4]",
+          "score": 14.46800623,
+          "rank": 5
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[5]",
+          "score": 14.46800623,
+          "rank": 6
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSyntheticEmptyGaps::test_subtraction_drops_a_gap_below_a_boundary_successor",
+          "score": 13.18491807,
+          "rank": 7
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[deepcopy-StaticStateRange-constraint]",
+          "score": 11.76468246,
+          "rank": 8
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[deepcopy-SlottedRange]",
+          "score": 10.80722501,
+          "rank": 9
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[deepcopy-InheritedSlottedRange]",
+          "score": 10.68730292,
+          "rank": 10
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[deepcopy-MixedSlottedRange]",
+          "score": 10.68730292,
+          "rank": 11
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSetAlgebra::test_subtraction_does_not_construct_a_complement[False]",
+          "score": 10.62441496,
+          "rank": 12
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSetAlgebra::test_subtraction_does_not_construct_a_complement[None]",
+          "score": 10.62441496,
+          "rank": 13
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSetAlgebra::test_subtraction_does_not_construct_a_complement[True]",
+          "score": 10.62441496,
+          "rank": 14
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[2-StaticStateRange-constraint]",
+          "score": 10.17893818,
+          "rank": 15
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[deepcopy-KeywordCachedRange-args2-kwargs2]",
+          "score": 9.63919815,
+          "rank": 16
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>2-SlottedRange]",
+          "score": 9.12603289,
+          "rank": 17
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>2-InheritedSlottedRange]",
+          "score": 9.02488838,
+          "rank": 18
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>2-MixedSlottedRange]",
+          "score": 9.02488838,
+          "rank": 19
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[deepcopy-PositionalCachedRange-args1-kwargs1]",
+          "score": 8.83773151,
+          "rank": 20
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[copy-StaticStateRange-constraint]",
+          "score": 8.70569294,
+          "rank": 21
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[3-StaticStateRange-constraint]",
+          "score": 8.69804341,
+          "rank": 22
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[4-StaticStateRange-constraint]",
+          "score": 8.69804341,
+          "rank": 23
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[5-StaticStateRange-constraint]",
+          "score": 8.69804341,
+          "rank": 24
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[deepcopy-ClassStateRange-ClassStateRange]",
+          "score": 8.5445472,
+          "rank": 25
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[deepcopy-False]",
+          "score": 8.50761727,
+          "rank": 26
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[deepcopy-True]",
+          "score": 8.50761727,
+          "rank": 27
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>1-SlottedRange]",
+          "score": 8.46824343,
+          "rank": 28
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>1-InheritedSlottedRange]",
+          "score": 8.37379816,
+          "rank": 29
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>1-MixedSlottedRange]",
+          "score": 8.37379816,
+          "rank": 30
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[deepcopy]",
+          "score": 8.04732113,
+          "rank": 31
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[deepcopy-CachedRange-args0-kwargs0]",
+          "score": 7.93817188,
+          "rank": 32
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[copy-SlottedRange]",
+          "score": 7.76421201,
+          "rank": 33
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[copy-InheritedSlottedRange]",
+          "score": 7.67574834,
+          "rank": 34
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[copy-MixedSlottedRange]",
+          "score": 7.67574834,
+          "rank": 35
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>0-SlottedRange]",
+          "score": 7.66799413,
+          "rank": 36
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>3-SlottedRange]",
+          "score": 7.66799413,
+          "rank": 37
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>0-InheritedSlottedRange]",
+          "score": 7.58169899,
+          "rank": 38
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>0-MixedSlottedRange]",
+          "score": 7.58169899,
+          "rank": 39
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>3-InheritedSlottedRange]",
+          "score": 7.58169899,
+          "rank": 40
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_extra_slots[<lambda>3-MixedSlottedRange]",
+          "score": 7.58169899,
+          "rank": 41
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[2-PositionalCachedRange-args1-kwargs1]",
+          "score": 7.34555199,
+          "rank": 42
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[2-ClassStateRange-ClassStateRange]",
+          "score": 6.99126822,
+          "rank": 43
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[2-KeywordCachedRange-args2-kwargs2]",
+          "score": 6.9326677,
+          "rank": 44
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[2-False]",
+          "score": 6.87933171,
+          "rank": 45
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[2-True]",
+          "score": 6.87933171,
+          "rank": 46
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[copy-KeywordCachedRange-args2-kwargs2]",
+          "score": 6.76152784,
+          "rank": 47
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[3-KeywordCachedRange-args2-kwargs2]",
+          "score": 6.75350212,
+          "rank": 48
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[4-KeywordCachedRange-args2-kwargs2]",
+          "score": 6.75350212,
+          "rank": 49
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[5-KeywordCachedRange-args2-kwargs2]",
+          "score": 6.75350212,
+          "rank": 50
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSyntheticEmptyGaps::test_empty_interval_contributes_no_difference[False]",
+          "score": 6.61618758,
+          "rank": 51
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::TestSyntheticEmptyGaps::test_empty_interval_contributes_no_difference[True]",
+          "score": 6.61618758,
+          "rank": 52
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[2-CachedRange-args0-kwargs0]",
+          "score": 6.43117262,
+          "rank": 53
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[<lambda>2]",
+          "score": 6.35772174,
+          "rank": 54
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[copy-PositionalCachedRange-args1-kwargs1]",
+          "score": 5.9600612,
+          "rank": 55
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[3-PositionalCachedRange-args1-kwargs1]",
+          "score": 5.95203548,
+          "rank": 56
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[4-PositionalCachedRange-args1-kwargs1]",
+          "score": 5.95203548,
+          "rank": 57
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[5-PositionalCachedRange-args1-kwargs1]",
+          "score": 5.95203548,
+          "rank": 58
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[<lambda>1]",
+          "score": 5.68611151,
+          "rank": 59
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[copy-ClassStateRange-ClassStateRange]",
+          "score": 5.54847959,
+          "rank": 60
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[3-ClassStateRange-ClassStateRange]",
+          "score": 5.54069215,
+          "rank": 61
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[4-ClassStateRange-ClassStateRange]",
+          "score": 5.54069215,
+          "rank": 62
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_bind_getstate[5-ClassStateRange-ClassStateRange]",
+          "score": 5.54069215,
+          "rank": 63
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[copy-False]",
+          "score": 5.3661658,
+          "rank": 64
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[copy-True]",
+          "score": 5.3661658,
+          "rank": 65
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[3-False]",
+          "score": 5.35870849,
+          "rank": 66
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[3-True]",
+          "score": 5.35870849,
+          "rank": 67
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[4-False]",
+          "score": 5.35870849,
+          "rank": 68
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[4-True]",
+          "score": 5.35870849,
+          "rank": 69
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[5-False]",
+          "score": 5.35870849,
+          "rank": 70
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_default_setstate[5-True]",
+          "score": 5.35870849,
+          "rank": 71
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_subclass_state",
+          "score": 5.34025447,
+          "rank": 72
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-deepcopy]",
+          "score": 5.24525791,
+          "rank": 73
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-deepcopy]",
+          "score": 5.24525791,
+          "rank": 74
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-deepcopy]",
+          "score": 5.24525791,
+          "rank": 75
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-deepcopy]",
+          "score": 5.24525791,
+          "rank": 76
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-deepcopy]",
+          "score": 5.24525791,
+          "rank": 77
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-deepcopy]",
+          "score": 5.24525791,
+          "rank": 78
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-deepcopy]",
+          "score": 5.24525791,
+          "rank": 79
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-deepcopy]",
+          "score": 5.24525791,
+          "rank": 80
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-deepcopy]",
+          "score": 5.24525791,
+          "rank": 81
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-deepcopy]",
+          "score": 5.24525791,
+          "rank": 82
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-deepcopy]",
+          "score": 5.24525791,
+          "rank": 83
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-deepcopy]",
+          "score": 5.24525791,
+          "rank": 84
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[copy-CachedRange-args0-kwargs0]",
+          "score": 5.03178676,
+          "rank": 85
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[3-CachedRange-args0-kwargs0]",
+          "score": 5.02381623,
+          "rank": 86
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[4-CachedRange-args0-kwargs0]",
+          "score": 5.02381623,
+          "rank": 87
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_recreate_transient_state[5-CachedRange-args0-kwargs0]",
+          "score": 5.02381623,
+          "rank": 88
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[copy]",
+          "score": 4.93938128,
+          "rank": 89
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[<lambda>0]",
+          "score": 4.86904823,
+          "rank": 90
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_state_hooks[<lambda>3]",
+          "score": 4.86904823,
+          "rank": 91
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-deepcopy]",
+          "score": 3.85855976,
+          "rank": 92
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-deepcopy]",
+          "score": 3.85855976,
+          "rank": 93
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-deepcopy]",
+          "score": 3.85855976,
+          "rank": 94
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-deepcopy]",
+          "score": 3.85855976,
+          "rank": 95
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-deepcopy]",
+          "score": 3.85855976,
+          "rank": 96
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-deepcopy]",
+          "score": 3.85855976,
+          "rank": 97
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-deepcopy]",
+          "score": 3.82051855,
+          "rank": 98
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-deepcopy]",
+          "score": 3.82051855,
+          "rank": 99
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-deepcopy]",
+          "score": 3.82051855,
+          "rank": 100
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-deepcopy]",
+          "score": 3.82051855,
+          "rank": 101
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-deepcopy]",
+          "score": 3.82051855,
+          "rank": 102
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-deepcopy]",
+          "score": 3.82051855,
+          "rank": 103
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-deepcopy]",
+          "score": 3.16068952,
+          "rank": 104
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-deepcopy]",
+          "score": 3.16068952,
+          "rank": 105
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-deepcopy]",
+          "score": 3.16068952,
+          "rank": 106
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-deepcopy]",
+          "score": 3.16068952,
+          "rank": 107
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-deepcopy]",
+          "score": 3.16068952,
+          "rank": 108
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-deepcopy]",
+          "score": 3.16068952,
+          "rank": 109
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-deepcopy]",
+          "score": 3.12875582,
+          "rank": 110
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-deepcopy]",
+          "score": 3.12875582,
+          "rank": 111
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-deepcopy]",
+          "score": 3.12875582,
+          "rank": 112
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-deepcopy]",
+          "score": 3.12875582,
+          "rank": 113
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-deepcopy]",
+          "score": 3.12875582,
+          "rank": 114
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-deepcopy]",
+          "score": 3.12875582,
+          "rank": 115
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 116
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 117
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 118
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 119
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 120
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 121
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 122
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 123
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 124
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 125
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 126
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>2]",
+          "score": 2.73673215,
+          "rank": 127
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 128
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 129
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 130
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 131
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 132
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 133
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 134
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 135
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 136
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 137
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 138
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>1]",
+          "score": 2.56227277,
+          "rank": 139
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-copy]",
+          "score": 2.38173364,
+          "rank": 140
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-copy]",
+          "score": 2.38173364,
+          "rank": 141
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-copy]",
+          "score": 2.38173364,
+          "rank": 142
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-copy]",
+          "score": 2.38173364,
+          "rank": 143
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-copy]",
+          "score": 2.38173364,
+          "rank": 144
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-copy]",
+          "score": 2.38173364,
+          "rank": 145
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-copy]",
+          "score": 2.38173364,
+          "rank": 146
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-copy]",
+          "score": 2.38173364,
+          "rank": 147
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-copy]",
+          "score": 2.38173364,
+          "rank": 148
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-copy]",
+          "score": 2.38173364,
+          "rank": 149
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-copy]",
+          "score": 2.38173364,
+          "rank": 150
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-copy]",
+          "score": 2.38173364,
+          "rank": 151
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>2]",
+          "score": 2.3500301,
+          "rank": 152
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>2]",
+          "score": 2.3500301,
+          "rank": 153
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>2]",
+          "score": 2.3500301,
+          "rank": 154
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 155
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 156
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 157
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-False-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 158
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 159
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 160
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 161
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 162
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 163
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 164
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 165
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-True-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 166
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 167
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 168
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 169
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-False-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 170
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 171
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 172
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 173
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-None-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 174
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 175
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 176
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 177
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2,<1-True-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 178
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>2]",
+          "score": 2.3500301,
+          "rank": 179
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>2]",
+          "score": 2.3500301,
+          "rank": 180
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>2]",
+          "score": 2.3500301,
+          "rank": 181
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 182
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 183
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 184
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-False-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 185
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 186
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 187
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 188
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-None-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 189
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 190
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 191
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 192
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=1,<2-True-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 193
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 194
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 195
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 196
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-False-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 197
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 198
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 199
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 200
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-None-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 201
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>0]",
+          "score": 2.3500301,
+          "rank": 202
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>3]",
+          "score": 2.3500301,
+          "rank": 203
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>4]",
+          "score": 2.3500301,
+          "rank": 204
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2,<1-True-<lambda>5]",
+          "score": 2.3500301,
+          "rank": 205
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>2]",
+          "score": 2.32684991,
+          "rank": 206
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>2]",
+          "score": 2.32684991,
+          "rank": 207
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>2]",
+          "score": 2.32684991,
+          "rank": 208
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>2]",
+          "score": 2.32684991,
+          "rank": 209
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>2]",
+          "score": 2.32684991,
+          "rank": 210
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>2]",
+          "score": 2.32684991,
+          "rank": 211
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>2]",
+          "score": 1.62920304,
+          "rank": 212
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>2]",
+          "score": 1.62920304,
+          "rank": 213
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>2]",
+          "score": 1.62920304,
+          "rank": 214
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>2]",
+          "score": 1.62920304,
+          "rank": 215
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>2]",
+          "score": 1.62920304,
+          "rank": 216
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>2]",
+          "score": 1.62920304,
+          "rank": 217
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>2]",
+          "score": 1.61258758,
+          "rank": 218
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>2]",
+          "score": 1.61258758,
+          "rank": 219
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>2]",
+          "score": 1.61258758,
+          "rank": 220
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>2]",
+          "score": 1.61258758,
+          "rank": 221
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>2]",
+          "score": 1.61258758,
+          "rank": 222
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>2]",
+          "score": 1.61258758,
+          "rank": 223
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>1]",
+          "score": 1.18901311,
+          "rank": 224
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>1]",
+          "score": 1.18901311,
+          "rank": 225
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>1]",
+          "score": 1.18901311,
+          "rank": 226
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>1]",
+          "score": 1.18901311,
+          "rank": 227
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>1]",
+          "score": 1.18901311,
+          "rank": 228
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>1]",
+          "score": 1.18901311,
+          "rank": 229
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>1]",
+          "score": 1.18028605,
+          "rank": 230
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>1]",
+          "score": 1.18028605,
+          "rank": 231
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>1]",
+          "score": 1.18028605,
+          "rank": 232
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>1]",
+          "score": 1.18028605,
+          "rank": 233
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>1]",
+          "score": 1.18028605,
+          "rank": 234
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>1]",
+          "score": 1.18028605,
+          "rank": 235
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>1]",
+          "score": 0.9974161,
+          "rank": 236
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>1]",
+          "score": 0.9974161,
+          "rank": 237
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>1]",
+          "score": 0.9974161,
+          "rank": 238
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>1]",
+          "score": 0.9974161,
+          "rank": 239
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>1]",
+          "score": 0.9974161,
+          "rank": 240
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>1]",
+          "score": 0.9974161,
+          "rank": 241
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-copy]",
+          "score": 0.99503549,
+          "rank": 242
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-copy]",
+          "score": 0.99503549,
+          "rank": 243
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-copy]",
+          "score": 0.99503549,
+          "rank": 244
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-copy]",
+          "score": 0.99503549,
+          "rank": 245
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-copy]",
+          "score": 0.99503549,
+          "rank": 246
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-copy]",
+          "score": 0.99503549,
+          "rank": 247
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>1]",
+          "score": 0.9869832,
+          "rank": 248
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>1]",
+          "score": 0.9869832,
+          "rank": 249
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>1]",
+          "score": 0.9869832,
+          "rank": 250
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>1]",
+          "score": 0.9869832,
+          "rank": 251
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>1]",
+          "score": 0.9869832,
+          "rank": 252
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>1]",
+          "score": 0.9869832,
+          "rank": 253
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-copy]",
+          "score": 0.98487387,
+          "rank": 254
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-copy]",
+          "score": 0.98487387,
+          "rank": 255
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-copy]",
+          "score": 0.98487387,
+          "rank": 256
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-copy]",
+          "score": 0.98487387,
+          "rank": 257
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-copy]",
+          "score": 0.98487387,
+          "rank": 258
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-copy]",
+          "score": 0.98487387,
+          "rank": 259
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>0]",
+          "score": 0.97677043,
+          "rank": 260
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>3]",
+          "score": 0.97677043,
+          "rank": 261
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>4]",
+          "score": 0.97677043,
+          "rank": 262
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-False-<lambda>5]",
+          "score": 0.97677043,
+          "rank": 263
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>0]",
+          "score": 0.97677043,
+          "rank": 264
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>3]",
+          "score": 0.97677043,
+          "rank": 265
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>4]",
+          "score": 0.97677043,
+          "rank": 266
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-None-<lambda>5]",
+          "score": 0.97677043,
+          "rank": 267
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>0]",
+          "score": 0.97677043,
+          "rank": 268
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>3]",
+          "score": 0.97677043,
+          "rank": 269
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>4]",
+          "score": 0.97677043,
+          "rank": 270
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===1.0a1-True-<lambda>5]",
+          "score": 0.97677043,
+          "rank": 271
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>0]",
+          "score": 0.97677043,
+          "rank": 272
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>3]",
+          "score": 0.97677043,
+          "rank": 273
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>4]",
+          "score": 0.97677043,
+          "rank": 274
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-False-<lambda>5]",
+          "score": 0.97677043,
+          "rank": 275
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>0]",
+          "score": 0.97677043,
+          "rank": 276
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>3]",
+          "score": 0.97677043,
+          "rank": 277
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>4]",
+          "score": 0.97677043,
+          "rank": 278
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-None-<lambda>5]",
+          "score": 0.97677043,
+          "rank": 279
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>0]",
+          "score": 0.97677043,
+          "rank": 280
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>3]",
+          "score": 0.97677043,
+          "rank": 281
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>4]",
+          "score": 0.97677043,
+          "rank": 282
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===1.0a1-True-<lambda>5]",
+          "score": 0.97677043,
+          "rank": 283
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>0]",
+          "score": 0.96677077,
+          "rank": 284
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>3]",
+          "score": 0.96677077,
+          "rank": 285
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>4]",
+          "score": 0.96677077,
+          "rank": 286
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-False-<lambda>5]",
+          "score": 0.96677077,
+          "rank": 287
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>0]",
+          "score": 0.96677077,
+          "rank": 288
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>3]",
+          "score": 0.96677077,
+          "rank": 289
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>4]",
+          "score": 0.96677077,
+          "rank": 290
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-None-<lambda>5]",
+          "score": 0.96677077,
+          "rank": 291
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>0]",
+          "score": 0.96677077,
+          "rank": 292
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>3]",
+          "score": 0.96677077,
+          "rank": 293
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>4]",
+          "score": 0.96677077,
+          "rank": 294
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=2.0b1,<3-True-<lambda>5]",
+          "score": 0.96677077,
+          "rank": 295
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>0]",
+          "score": 0.96677077,
+          "rank": 296
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>3]",
+          "score": 0.96677077,
+          "rank": 297
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>4]",
+          "score": 0.96677077,
+          "rank": 298
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-False-<lambda>5]",
+          "score": 0.96677077,
+          "rank": 299
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>0]",
+          "score": 0.96677077,
+          "rank": 300
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>3]",
+          "score": 0.96677077,
+          "rank": 301
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>4]",
+          "score": 0.96677077,
+          "rank": 302
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-None-<lambda>5]",
+          "score": 0.96677077,
+          "rank": 303
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>0]",
+          "score": 0.96677077,
+          "rank": 304
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>3]",
+          "score": 0.96677077,
+          "rank": 305
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>4]",
+          "score": 0.96677077,
+          "rank": 306
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True->=2.0b1,<3-True-<lambda>5]",
+          "score": 0.96677077,
+          "rank": 307
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-copy]",
+          "score": 0.23973139,
+          "rank": 308
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-copy]",
+          "score": 0.23973139,
+          "rank": 309
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-copy]",
+          "score": 0.23973139,
+          "rank": 310
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-copy]",
+          "score": 0.23973139,
+          "rank": 311
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-copy]",
+          "score": 0.23973139,
+          "rank": 312
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-copy]",
+          "score": 0.23973139,
+          "rank": 313
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-copy]",
+          "score": 0.23679926,
+          "rank": 314
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-copy]",
+          "score": 0.23679926,
+          "rank": 315
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-copy]",
+          "score": 0.23679926,
+          "rank": 316
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-copy]",
+          "score": 0.23679926,
+          "rank": 317
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-copy]",
+          "score": 0.23679926,
+          "rank": 318
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-copy]",
+          "score": 0.23679926,
+          "rank": 319
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>0]",
+          "score": 0.22880079,
+          "rank": 320
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>3]",
+          "score": 0.22880079,
+          "rank": 321
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>4]",
+          "score": 0.22880079,
+          "rank": 322
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--False-<lambda>5]",
+          "score": 0.22880079,
+          "rank": 323
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>0]",
+          "score": 0.22880079,
+          "rank": 324
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>3]",
+          "score": 0.22880079,
+          "rank": 325
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>4]",
+          "score": 0.22880079,
+          "rank": 326
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-<lambda>5]",
+          "score": 0.22880079,
+          "rank": 327
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>0]",
+          "score": 0.22880079,
+          "rank": 328
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>3]",
+          "score": 0.22880079,
+          "rank": 329
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>4]",
+          "score": 0.22880079,
+          "rank": 330
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--True-<lambda>5]",
+          "score": 0.22880079,
+          "rank": 331
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>0]",
+          "score": 0.22880079,
+          "rank": 332
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>3]",
+          "score": 0.22880079,
+          "rank": 333
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>4]",
+          "score": 0.22880079,
+          "rank": 334
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--False-<lambda>5]",
+          "score": 0.22880079,
+          "rank": 335
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>0]",
+          "score": 0.22880079,
+          "rank": 336
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>3]",
+          "score": 0.22880079,
+          "rank": 337
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>4]",
+          "score": 0.22880079,
+          "rank": 338
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--None-<lambda>5]",
+          "score": 0.22880079,
+          "rank": 339
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>0]",
+          "score": 0.22880079,
+          "rank": 340
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>3]",
+          "score": 0.22880079,
+          "rank": 341
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>4]",
+          "score": 0.22880079,
+          "rank": 342
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True--True-<lambda>5]",
+          "score": 0.22880079,
+          "rank": 343
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>0]",
+          "score": 0.22588942,
+          "rank": 344
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>3]",
+          "score": 0.22588942,
+          "rank": 345
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>4]",
+          "score": 0.22588942,
+          "rank": 346
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-False-<lambda>5]",
+          "score": 0.22588942,
+          "rank": 347
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>0]",
+          "score": 0.22588942,
+          "rank": 348
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>3]",
+          "score": 0.22588942,
+          "rank": 349
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>4]",
+          "score": 0.22588942,
+          "rank": 350
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-None-<lambda>5]",
+          "score": 0.22588942,
+          "rank": 351
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>0]",
+          "score": 0.22588942,
+          "rank": 352
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>3]",
+          "score": 0.22588942,
+          "rank": 353
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>4]",
+          "score": 0.22588942,
+          "rank": 354
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False-===wat-True-<lambda>5]",
+          "score": 0.22588942,
+          "rank": 355
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>0]",
+          "score": 0.22588942,
+          "rank": 356
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>3]",
+          "score": 0.22588942,
+          "rank": 357
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>4]",
+          "score": 0.22588942,
+          "rank": 358
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-False-<lambda>5]",
+          "score": 0.22588942,
+          "rank": 359
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>0]",
+          "score": 0.22588942,
+          "rank": 360
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>3]",
+          "score": 0.22588942,
+          "rank": 361
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>4]",
+          "score": 0.22588942,
+          "rank": 362
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-None-<lambda>5]",
+          "score": 0.22588942,
+          "rank": 363
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>0]",
+          "score": 0.22588942,
+          "rank": 364
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>3]",
+          "score": 0.22588942,
+          "rank": 365
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>4]",
+          "score": 0.22588942,
+          "rank": 366
+        },
+        {
+          "candidate_id": "pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[True-===wat-True-<lambda>5]",
+          "score": 0.22588942,
+          "rank": 367
+        }
+      ],
+      "latency_ms": 93.662,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_ranges.py::test_pickle_has_no_private_references",
+      "selector": "tests/test_ranges.py::test_pickle_has_no_private_references",
+      "classname": "tests.test_ranges",
+      "name": "test_pickle_has_no_private_references",
+      "test_file": "tests/test_ranges.py",
+      "test_file_sha256": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+      "overlays": [
+        {
+          "path": "tests/test_ranges.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_ranges.py\n+++ overlay/tests/test_ranges.py\n@@ -6,4 +6,6 @@\n \n import operator\n+import pickle\n+from copy import copy, deepcopy\n from typing import TYPE_CHECKING\n \n@@ -25,4 +27,6 @@\n if TYPE_CHECKING:\n     from collections.abc import Callable, Sequence\n+\n+    from typing_extensions import Self\n \n     from packaging._ranges import Interval\n@@ -2954,2 +2958,338 @@\n             admit_arbitrary=False\n         )\n+\n+\n+@pytest.mark.parametrize(\n+    \"roundtrip\",\n+    [\n+        copy,\n+        deepcopy,\n+        *[\n+            lambda r, protocol=protocol: pickle.loads(pickle.dumps(r, protocol))\n+            for protocol in range(pickle.HIGHEST_PROTOCOL + 1)\n+        ],\n+    ],\n+)\n+@pytest.mark.parametrize(\"prereleases\", [None, False, True])\n+@pytest.mark.parametrize(\n+    \"spec\", [\"\", \">=2,<1\", \">=1,<2\", \"===wat\", \"===1.0a1\", \">=2.0b1,<3\"]\n+)\n+@pytest.mark.parametrize(\"complement\", [False, True])\n+def test_copy_and_pickle_preserve_state(\n+    roundtrip: Callable[[VersionRange], VersionRange],\n+    prereleases: bool | None,\n+    spec: str,\n+    complement: bool,\n+) -> None:\n+    original = vr(spec, prereleases)\n+    if complement:\n+        original = ~original\n+    clone = roundtrip(original)\n+    assert clone is not original\n+    assert clone == original\n+    assert hash(clone) == hash(original)\n+    candidates = [\"wat\", \"1.0a1\", \"1.0\", \"1.5b1\", \"1.5\", \"2.0b1\", \"2.5\", \"3.0\"]\n+    assert [clone.contains(v) for v in candidates] == [\n+        original.contains(v) for v in candidates\n+    ]\n+    assert list(clone.filter(candidates)) == list(original.filter(candidates))\n+    assert (clone | original) == (original | original)\n+    assert (clone & original) == (original & original)\n+    assert ~clone == ~original\n+\n+\n+class DerivedRange(VersionRange):\n+    extra: list[int]\n+    owner: VersionRange\n+\n+\n+def test_copy_and_pickle_subclass_state() -> None:\n+    original = DerivedRange.from_bounds(\"1\", \"2\")\n+    assert isinstance(original, DerivedRange)\n+    original.extra = [1]\n+    original.owner = original\n+    shallow = copy(original)\n+    assert type(shallow) is DerivedRange\n+    assert shallow.extra is original.extra\n+    assert shallow.owner is original\n+    for clone in [deepcopy(original), pickle.loads(pickle.dumps(original))]:\n+        assert isinstance(clone, DerivedRange)\n+        assert clone == original\n+        assert clone.extra == original.extra\n+        assert clone.extra is not original.extra\n+        assert clone.owner is clone\n+\n+\n+def test_pickle_has_no_private_references() -> None:\n+    original = ~vr(\">1.0a1,!=1.5,<2\")\n+    data = pickle.dumps(original, pickle.HIGHEST_PROTOCOL)\n+    assert pickle.loads(data) == original\n+    assert b\"_ranges\" not in data\n+    assert b\"BoundaryVersion\" not in data\n+    assert b\"packaging.version\" not in data\n+\n+\n+class SlottedRange(VersionRange):\n+    __slots__ = (\"__label\", \"optional\", \"owner\")\n+    owner: VersionRange\n+\n+    def set_label(self, value: list[str]) -> None:\n+        self.__label = value\n+\n+    def get_label(self) -> list[str]:\n+        return self.__label\n+\n+\n+class InheritedSlottedRange(SlottedRange):\n+    __slots__ = (\"tag\",)\n+    tag: str\n+\n+\n+class MixedSlottedRange(SlottedRange):\n+    tag: str\n+\n+\n+class StateHookRange(VersionRange):\n+    label: list[str]\n+    owner: VersionRange\n+\n+    def __getstate__(self) -> tuple[list[str], VersionRange]:\n+        return self.label, self.owner\n+\n+    def __setstate__(self, state: tuple[list[str], VersionRange]) -> None:\n+        self.label, self.owner = state\n+\n+\n+@pytest.mark.parametrize(\n+    \"cls\", [SlottedRange, InheritedSlottedRange, MixedSlottedRange]\n+)\n+@pytest.mark.parametrize(\n+    \"roundtrip\",\n+    [\n+        copy,\n+        deepcopy,\n+        *[\n+            lambda r, protocol=protocol: pickle.loads(pickle.dumps(r, protocol))\n+            for protocol in range(2, pickle.HIGHEST_PROTOCOL + 1)\n+        ],\n+    ],\n+)\n+def test_copy_and_pickle_extra_slots(\n+    cls: type[SlottedRange], roundtrip: Callable[[VersionRange], VersionRange]\n+) -> None:\n+    original = cls.from_bounds(\"1\", \"2\")\n+    assert isinstance(original, SlottedRange)\n+    original.set_label([\"constraint\"])\n+    original.owner = original\n+    if isinstance(original, (InheritedSlottedRange, MixedSlottedRange)):\n+        original.tag = \"extra\"\n+    clone = roundtrip(original)\n+    assert isinstance(clone, SlottedRange)\n+    assert type(clone) is cls\n+    assert clone == original\n+    assert clone.get_label() == [\"constraint\"]\n+    assert not hasattr(clone, \"optional\")\n+    if isinstance(clone, (InheritedSlottedRange, MixedSlottedRange)):\n+        assert clone.tag == \"extra\"\n+    if roundtrip is copy:\n+        assert clone.get_label() is original.get_label()\n+        assert clone.owner is original\n+    else:\n+        assert clone.get_label() is not original.get_label()\n+        assert clone.owner is clone\n+\n+\n+@pytest.mark.parametrize(\n+    \"roundtrip\",\n+    [\n+        copy,\n+        deepcopy,\n+        *[\n+            lambda r, protocol=protocol: pickle.loads(pickle.dumps(r, protocol))\n+            for protocol in range(2, pickle.HIGHEST_PROTOCOL + 1)\n+        ],\n+    ],\n+)\n+def test_copy_and_pickle_state_hooks(\n+    roundtrip: Callable[[VersionRange], VersionRange],\n+) -> None:\n+    original = StateHookRange.from_bounds(\"1\", \"2\")\n+    assert isinstance(original, StateHookRange)\n+    original.label = [\"constraint\"]\n+    original.owner = original\n+    clone = roundtrip(original)\n+    assert isinstance(clone, StateHookRange)\n+    assert clone == original\n+    assert clone.label == [\"constraint\"]\n+    if roundtrip is copy:\n+        assert clone.label is original.label\n+        assert clone.owner is original\n+    else:\n+        assert clone.label is not original.label\n+        assert clone.owner is clone\n+\n+\n+@pytest.fixture(params=[\"copy\", \"deepcopy\", *range(2, pickle.HIGHEST_PROTOCOL + 1)])\n+def roundtrip_range(\n+    request: pytest.FixtureRequest,\n+) -> Callable[[VersionRange], VersionRange]:\n+    operation: object = request.param\n+\n+    def roundtrip(value: VersionRange) -> VersionRange:\n+        if operation == \"copy\":\n+            return copy(value)\n+        if operation == \"deepcopy\":\n+            return deepcopy(value)\n+        assert isinstance(operation, int)\n+\n+        result = pickle.loads(pickle.dumps(value, operation))\n+        assert isinstance(result, VersionRange)\n+        return result\n+\n+    return roundtrip\n+\n+\n+class CachedRange(VersionRange):\n+    \"\"\"Recreate a transient cache in __new__.\"\"\"\n+\n+    label: str\n+    cache: dict[str, str]\n+\n+    def __new__(cls, label: str = \"default\") -> Self:\n+        instance = cls.full()\n+        assert isinstance(instance, cls)\n+        instance.label = label\n+        instance.cache = {\"label\": label}\n+        return instance\n+\n+    def __getstate__(self) -> str:\n+        return self.label\n+\n+    def __setstate__(self, state: str) -> None:\n+        self.label = state\n+\n+\n+class PositionalCachedRange(CachedRange):\n+    def __getnewargs__(self) -> tuple[str]:\n+        return (self.label,)\n+\n+\n+class KeywordCachedRange(CachedRange):\n+    def __new__(cls, *, label: str) -> Self:\n+        return super().__new__(cls, label)\n+\n+    def __getnewargs_ex__(self) -> tuple[tuple[()], dict[str, str]]:\n+        return (), {\"label\": self.label}\n+\n+\n+@pytest.mark.parametrize(\n+    (\"cls\", \"args\", \"kwargs\"),\n+    [\n+        (CachedRange, (), {}),\n+        (PositionalCachedRange, (\"positional\",), {}),\n+        (KeywordCachedRange, (), {\"label\": \"keyword\"}),\n+    ],\n+)\n+def test_copy_and_pickle_recreate_transient_state(\n+    roundtrip_range: Callable[[VersionRange], VersionRange],\n+    cls: type[CachedRange],\n+    args: tuple[str, ...],\n+    kwargs: dict[str, str],\n+) -> None:\n+    original = cls(*args, **kwargs)\n+    original.cache[\"stale\"] = \"discard\"\n+\n+    clone = roundtrip_range(original)\n+\n+    assert isinstance(clone, CachedRange)\n+    assert type(clone) is cls\n+    assert clone == original\n+    assert clone.label == original.label\n+    assert clone.cache == {\"label\": original.label}\n+\n+\n+class SetstateRange(VersionRange):\n+    \"\"\"Restore the default dictionary and slots, then initialize a cache.\"\"\"\n+\n+    label: str\n+    cache: dict[str, bool]\n+\n+    def __setstate__(\n+        self, state: tuple[dict[str, object] | None, dict[str, object]]\n+    ) -> None:\n+        attributes, slots = state\n+        if attributes is not None:\n+            self.__dict__.update(attributes)\n+        for name, value in slots.items():\n+            setattr(self, name, value)\n+        self.cache = {}\n+\n+\n+@pytest.mark.parametrize(\"with_label\", [False, True])\n+def test_copy_and_pickle_preserve_default_setstate(\n+    roundtrip_range: Callable[[VersionRange], VersionRange], with_label: bool\n+) -> None:\n+    original = SetstateRange.from_bounds(\"1\", \"2\")\n+    assert isinstance(original, SetstateRange)\n+    if with_label:\n+        original.label = \"constraint\"\n+\n+    clone = roundtrip_range(original)\n+\n+    assert isinstance(clone, SetstateRange)\n+    assert clone == original\n+    assert clone.cache == {}\n+    if with_label:\n+        assert clone.label == \"constraint\"\n+\n+\n+class StaticStateRange(VersionRange):\n+    label: str\n+\n+    @staticmethod\n+    def __getstate__() -> dict[str, str]:\n+        return {\"label\": \"constraint\"}\n+\n+\n+class ClassStateRange(VersionRange):\n+    label: str\n+\n+    @classmethod\n+    def __getstate__(cls) -> dict[str, str]:\n+        return {\"label\": cls.__name__}\n+\n+\n+@pytest.mark.parametrize(\n+    (\"cls\", \"label\"),\n+    [(StaticStateRange, \"constraint\"), (ClassStateRange, \"ClassStateRange\")],\n+)\n+def test_copy_and_pickle_bind_getstate(\n+    roundtrip_range: Callable[[VersionRange], VersionRange],\n+    cls: type[StaticStateRange | ClassStateRange],\n+    label: str,\n+) -> None:\n+    original = cls.from_bounds(\"1\", \"2\")\n+\n+    clone = roundtrip_range(original)\n+\n+    assert isinstance(clone, (StaticStateRange, ClassStateRange))\n+    assert type(clone) is cls\n+    assert clone == original\n+    assert clone.label == label\n+\n+\n+class ReducedRange(VersionRange):\n+    def __reduce__(self) -> str | tuple[Callable[[], VersionRange], tuple[()]]:\n+        if self.is_empty:\n+            return \"REDUCED_EMPTY_RANGE\"\n+        return type(self).empty, ()\n+\n+\n+REDUCED_EMPTY_RANGE = ReducedRange.empty()\n+\n+\n+def test_copy_and_pickle_preserve_custom_reduction(\n+    roundtrip_range: Callable[[VersionRange], VersionRange],\n+) -> None:\n+    assert roundtrip_range(ReducedRange.full()).is_empty\n+    assert roundtrip_range(REDUCED_EMPTY_RANGE) is REDUCED_EMPTY_RANGE\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 368 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 600,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

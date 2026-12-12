@@ -1,0 +1,80 @@
+{
+  "side": "candidate",
+  "repeat": 1,
+  "revision": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+  "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+  "test_file": "tests/test_syntax/extensions/test_footnotes.py",
+  "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+  "overlay_digest": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+  "started_at": "2026-12-12T12:14:20.047+00:00",
+  "finished_at": "2026-12-12T12:14:28.333+00:00",
+  "duration_s": 8.286,
+  "exit_code": 0,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "d1214f122c1cd5b34bc481273252d21b8f043405582e735011ad3e36c882934b"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+      "name": "test_footnote_order_by_doc_order",
+      "status": "passed",
+      "duration_s": 0.02,
+      "failure_type": null,
+      "failure_message": null,
+      "failure_location": null,
+      "failing_line": null,
+      "production_frames": [],
+      "trace_excerpt": null,
+      "assertion": null
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/markdown/__init__.py",
+    "files": {
+      "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+      "__main__.py": "624e4ad0b779374b45f49fd0d190bbce85a54800589e92aa0c02e04f2758e995",
+      "__meta__.py": "728da4c7f045b41d9ca07b616fc52b85ba988adc922bf170f67dd59aae213012",
+      "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+      "blockprocessors.py": "928639aeaf038b1cc108772abaf649a7ac76258c811a3af0c4c58d66177a0f65",
+      "core.py": "b31c6908bbaa4b4f53ac87b378e3324728f7e0a13efcbf9997c9830616df4201",
+      "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+      "extensions/abbr.py": "be0c6d9f4ba880f790ed5e12ff5b2df53314dc4eee6d4e079136746e96cef198",
+      "extensions/admonition.py": "563d5590c7682b5817ebfefd1d2913d2609c9d788e1de10048dc0bd1d61f555b",
+      "extensions/attr_list.py": "bc174266724c253f02f542cfb02093e610d9d18c255938739d53b3d7e8f37899",
+      "extensions/codehilite.py": "0a1966a4ce92fbe8fe50aeedf36f39f54a588e6f047ed7622ea9a00e7927c9eb",
+      "extensions/def_list.py": "2773556ba0a595f64fb1ba09084c9c3f2461b630479ce9fc113ea8984bd5943a",
+      "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+      "extensions/fenced_code.py": "f9f61299167d0d3610f073bd6ffefc8b8ee457256eea6715265a954cc773be8e",
+      "extensions/footnotes.py": "d94b999496fb4cb4a8f4c130ee8e6fc39a35072cd99395a3f25d8313f48ca8b4",
+      "extensions/legacy_attrs.py": "a1673236b7cfd05eb3b01a0139a0f9362c2b272cb8902a6040b975d8703b2465",
+      "extensions/legacy_em.py": "f99ff0e0f106492f9783edbe06d1809d7c30cb983918382fdad9e00129cf8318",
+      "extensions/md_in_html.py": "2ccdc578d12b7c94c4e85d76e5b0984b3b106609054c29a294de0e66ada33763",
+      "extensions/meta.py": "bffe14abb9db710efa575600bea54f88d2db44b2101c9b277ec93eb4def44666",
+      "extensions/nl2br.py": "a8ee45527ae40073ed09f1df15b63909b9b5855856ec28b74d167fffc133c627",
+      "extensions/sane_lists.py": "a2000a726ee012971757b7d24dff09647e5874a02cb0f084394cdd18cdc2f53c",
+      "extensions/smarty.py": "3370f4d7905cbd774a8bf0ce861654d4440af1e759615b34b0ed360bd251a241",
+      "extensions/tables.py": "7f76c5a7e7c0da6d87c2c0de05390b975c8efd22185f45d96baac7b594a6ceed",
+      "extensions/toc.py": "be0e6ce44f320f1a352ad0bbe4a085197d5227c3566f9e881d4904c0b9eee097",
+      "extensions/wikilinks.py": "8fb0f6b28ce271aeaca973946bf1ae017a88cf1a7eec78bad1b7d7ca68ae99af",
+      "htmlparser.py": "51c5f57c5660336c7c9b3c86b05a9668b7e58006999ac0e1665c325d79c0aece",
+      "inlinepatterns.py": "7fa0587a0874c28085c48ae92d4a059a835574760bdf87d51005f568e1112b3f",
+      "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+      "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+      "serializers.py": "62d005610a0e769fd3026606a30ea7068d1e07a23e4a5e0f4cb74b0df4091f04",
+      "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+      "treeprocessors.py": "42d5a3e4ca87ddd37985fd521e0ae26645757594a4f3ffee9c276e62e69d1459",
+      "util.py": "274656b2fb82ffbd6cc7fb8a49890704803855d8a3c50298e5b93add26dd286d"
+    }
+  },
+  "problems": [],
+  "status": "passed",
+  "failure_match": null,
+  "failure_match_reason": null,
+  "artifacts": "./attempt-1/candidate-1",
+  "observations": []
+}

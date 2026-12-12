@@ -1,0 +1,420 @@
+{
+  "repository": "pyparsing/pyparsing",
+  "baseline": "77c50a89cd0b91005b570a1c926900f484ca4421",
+  "candidate": "d0673488e389b36989f495d5006b78f0b9ff9527",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+      "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+      "framework": "pytest",
+      "path": "tests/test_issue_633.py",
+      "container": "tests.test_issue_633",
+      "name": "test_issue_633_recursive_whitespace_bug",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assert list(expr.scan_string('1:1'))",
+        "assert not list(expr.scan_string('1:2'))",
+        "assert not list(expr.scan_string('1:a'))"
+      ],
+      "context": "",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c"
+    },
+    {
+      "id": "pytest:tests/test_issue_633.py::test_issue_633_control_case",
+      "selector": "tests/test_issue_633.py::test_issue_633_control_case",
+      "framework": "pytest",
+      "path": "tests/test_issue_633.py",
+      "container": "tests.test_issue_633",
+      "name": "test_issue_633_control_case",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [
+        "assert list(expr.scan_string('1:1'))",
+        "assert not list(expr.scan_string('1:2'))"
+      ],
+      "context": "",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c"
+    },
+    {
+      "id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_false_still_works",
+      "selector": "tests/test_issue_633.py::test_issue_633_recursive_false_still_works",
+      "framework": "pytest",
+      "path": "tests/test_issue_633.py",
+      "container": "tests.test_issue_633",
+      "name": "test_issue_633_recursive_false_still_works",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 2,
+      "assertions": [
+        "assert list(expr.scan_string('1:1'))",
+        "assert not list(expr.scan_string('1:2'))"
+      ],
+      "context": "",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c"
+    },
+    {
+      "id": "pytest:tests/test_pre_pep8_deprecation_warnings.py::test_common_stripHTMLTags_emits_DeprecationWarning",
+      "selector": "tests/test_pre_pep8_deprecation_warnings.py::test_common_stripHTMLTags_emits_DeprecationWarning",
+      "framework": "pytest",
+      "path": "tests/test_pre_pep8_deprecation_warnings.py",
+      "container": "tests.test_pre_pep8_deprecation_warnings",
+      "name": "test_common_stripHTMLTags_emits_DeprecationWarning",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert res.body == 'Click here'"
+      ],
+      "context": "",
+      "symbols": [
+        "helpers"
+      ],
+      "source_sha256": "68e9a3d1b6b3bd0c0a9e0f3969e0b204e29c7bc80eed690af0b76cedc1c20a85"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testRepeater",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testRepeater",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater4",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testRepeater4",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testRepeater4",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater5",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testRepeater5",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testRepeater5",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRepeater",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testRepeater",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testRepeater",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRepeater4",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testRepeater4",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testRepeater4",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRepeater5",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testRepeater5",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testRepeater5",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testRepeater",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater4",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater4",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testRepeater4",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater5",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater5",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testRepeater5",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testRepeater",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater4",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater4",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testRepeater4",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater5",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater5",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testRepeater5",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testRepeater",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater4",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater4",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testRepeater4",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater5",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater5",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testRepeater5",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testRepeater",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater4",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater4",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testRepeater4",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater5",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater5",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testRepeater5",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "match_previous_expr"
+      ],
+      "source_sha256": "8dc575d321d377f372d51422c2ecbf9618cd3be40d2af6c2ddf678bbe10b4c6a"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: helpers, match_previous_expr",
+    "changed test files: 1",
+    "static node IDs for 3 file(s): read from source; no repository code ran"
+  ]
+}

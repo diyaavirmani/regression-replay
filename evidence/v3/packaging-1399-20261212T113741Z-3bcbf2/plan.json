@@ -1,0 +1,211 @@
+{
+  "schema_version": "1",
+  "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+  "created_at": "2026-12-12T11:38:13.410+00:00",
+  "repository": "pypa/packaging",
+  "repository_url": "https://github.com/pypa/packaging",
+  "baseline": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+  "candidate": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+  "claim": {
+    "repository": "pypa/packaging",
+    "source_url": "https://github.com/pypa/packaging/issues/1399",
+    "issue_title": "`Value.serialize()` does not escape backslashes, so `str(Marker(x))` can re-parse to a marker that evaluates differently",
+    "reported_symptom": "str(m)                        # sys_platform == \"linu\\x78\"   <- one backslash\nMarker(str(m)).evaluate(env)  # True",
+    "triggering_input": "m = Marker(r'sys_platform == \"linu\\\\x78\"')   # two literal backslashes on the wire\nenv = {\"sys_platform\": \"linux\"}\nm.evaluate(env)               # False\nMarker(str(m)).evaluate(env)  # True",
+    "expected_behavior": "Not stated in the report: the reporter's title implies that str(Marker(x)) re-parses to a marker that evaluates like x, so Marker(str(m)).evaluate(env) is False like m.evaluate(env).",
+    "affected_component": "packaging.markers.Marker serialisation (Value.serialize in packaging._parser)",
+    "expected_failure": {
+      "observable": "assertion_mismatch",
+      "exception_types": [],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported marker with two literal backslashes",
+          "any_of": [
+            "sys_platform == \"linu\\\\x78\""
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "for m = Marker(r'sys_platform == \"linu\\\\x78\"'), Marker(str(m)).evaluate({\"sys_platform\": \"linux\"}) equals m.evaluate(...) (False)",
+    "uncertainty": [
+      "A maintainer answered that backslashes are not in the marker grammar and such markers should raise an error rather than round-trip; the reporter's follow-up agreed."
+    ],
+    "clarification_required": null,
+    "out_of_scope": [
+      "Metadata.as_rfc822 output",
+      "values holding both quote characters"
+    ],
+    "proof": null
+  },
+  "claim_fingerprint": "d7a7b0288f64845238ffdb41da71ed8a159ecc15fd721cc0c336014a14107a0c",
+  "profile_fingerprint": "49b4d77df4a88549a2a147353b5fdf2b1f6c216114e790179ab0e789bf15180e",
+  "pool_fingerprint": "d0dab0838d7a6e4307b7bbbc0c7da3666b32e1ff7e24f12aa1eb3da9c8a4442b",
+  "candidate_count": 9,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "b7e2c1ce655b4e7becc0beaf50c70c348f9bcf8e6b651acb9f3f91d9c4f003ca",
+      "pool_fingerprint": "d0dab0838d7a6e4307b7bbbc0c7da3666b32e1ff7e24f12aa1eb3da9c8a4442b",
+      "candidate_count": 9,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+          "score": 9.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+          "score": 8.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+          "score": 7.0,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+          "score": 6.0,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_metadata.py::TestMetadataWriting::test_write_metadata_rejects_marker_value_with_backslash",
+          "score": 5.0,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\nb\"]",
+          "score": 4.0,
+          "rank": 5
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\rb\"]",
+          "score": 3.0,
+          "rank": 6
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\tb\"]",
+          "score": 2.0,
+          "rank": 7
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\x00b\"]",
+          "score": 1.0,
+          "rank": 8
+        }
+      ],
+      "latency_ms": 0.307,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "b7e2c1ce655b4e7becc0beaf50c70c348f9bcf8e6b651acb9f3f91d9c4f003ca",
+      "pool_fingerprint": "d0dab0838d7a6e4307b7bbbc0c7da3666b32e1ff7e24f12aa1eb3da9c8a4442b",
+      "candidate_count": 9,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+          "score": 8.42525988,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+          "score": 8.42525988,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+          "score": 8.42525988,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+          "score": 8.42525988,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\nb\"]",
+          "score": 3.53641059,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\rb\"]",
+          "score": 3.53641059,
+          "rank": 5
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\tb\"]",
+          "score": 3.53641059,
+          "rank": 6
+        },
+        {
+          "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\x00b\"]",
+          "score": 3.53641059,
+          "rank": 7
+        },
+        {
+          "candidate_id": "pytest:tests/test_metadata.py::TestMetadataWriting::test_write_metadata_rejects_marker_value_with_backslash",
+          "score": 2.72674358,
+          "rank": 8
+        }
+      ],
+      "latency_ms": 2.933,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+      "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+      "classname": "tests.test_markers.TestMarker",
+      "name": "test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+      "test_file": "tests/test_markers.py",
+      "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+      "overlays": [
+        {
+          "path": "tests/test_markers.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_markers.py\n+++ overlay/tests/test_markers.py\n@@ -141,6 +141,4 @@\n         \"python_str\",\n         [\n-            r'\"a\\\\b\"',\n-            r'\"C:\\\\Program Files\\\\Python\"',\n             '\"a\\tb\"',\n             '\"a\\nb\"',\n@@ -404,4 +402,19 @@\n         assert err.args == (message,)\n         assert err.message == str(err) == \"invalid marker\"\n+\n+    @pytest.mark.parametrize(\n+        \"marker_string\",\n+        [\n+            r'sys_platform == \"linu\\x78\"',\n+            r'sys_platform == \"linu\\\\x78\"',\n+            r\"sys_platform == 'linu\\x78'\",\n+            r\"sys_platform == 'linu\\\\x78'\",\n+        ],\n+    )\n+    def test_parses_invalid_quoted_string_with_backslash(\n+        self, marker_string: str\n+    ) -> None:\n+        with pytest.raises(InvalidMarker):\n+            Marker(marker_string)\n \n     @pytest.mark.parametrize(\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 9 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 600,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

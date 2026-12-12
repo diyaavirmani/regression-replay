@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.980" timestamp="2026-12-12T12:15:16.187365+00:00" hostname="eb96d7216725"><testcase classname="tests.test_unit.Test04_WithPackrat" name="testEmptyDictReturnsDictWhenCallingAsDict" time="0.005"><failure message="AssertionError: {'fubar': {}} != {'fubar': []}&#10;- {'fubar': {}}&#10;?           ^ -&#10;&#10;+ {'fubar': []}&#10;?           ^^">self = &lt;tests.test_unit.Test04_WithPackrat testMethod=testEmptyDictReturnsDictWhenCallingAsDict&gt;
+
+    def testEmptyDictReturnsDictWhenCallingAsDict(self):
+        parser1 = pp.Dict(pp.ZeroOrMore(pp.Group(pp.Word(pp.alphas) + pp.Word(pp.alphas))))
+        parser2 = parser1.copy()('fubar')
+    
+        p1_result = parser1.parse_string('foo bar').as_dict()  # {'foo': 'bar'}  ✓
+        p2_result = parser2.parse_string('foo bar').as_dict()  # {'fubar': {'foo': 'bar'}}  ✓
+        self.assertEqual({"foo": "bar"}, p1_result)
+        self.assertEqual({"fubar": {"foo": "bar"}}, p2_result)
+    
+        p1_result = parser1.parse_string('').as_dict()  # {}  ✓
+        p2_result = parser2.parse_string('').as_dict()  # {'fubar': []}  ✗  should be {'fubar': {}}
+        self.assertEqual({}, p1_result)
+&gt;       self.assertEqual({"fubar": {}}, p2_result)
+E       AssertionError: {'fubar': {}} != {'fubar': []}
+E       - {'fubar': {}}
+E       ?           ^ -
+E       
+E       + {'fubar': []}
+E       ?           ^^
+
+tests/test_unit.py:9527: AssertionError</failure></testcase></testsuite></testsuites>

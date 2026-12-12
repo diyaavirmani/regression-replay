@@ -1,0 +1,32 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "source_url": "https://github.com/Python-Markdown/markdown/issues/1651",
+  "issue_title": "Text after an unclosed end tag such as `</dev/null` is dropped on Python 3.13.6+",
+  "reported_symptom": "On recent Python releases, a `</` followed by a letter with no closing `>` drops the rest of the document from the output.\n<p>Run `cmd 2</p>",
+  "triggering_input": "markdown.markdown(\"Run `cmd 2</dev/null` here.\\n\\nThis paragraph disappears.\")",
+  "expected_behavior": "Python 3.13.5 and earlier:\n<p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n<p>This paragraph disappears.</p>",
+  "affected_component": "markdown raw HTML handling (markdown.htmlparser) of an unterminated end tag",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported code span holding an unterminated end tag",
+        "any_of": [
+          "Run `cmd 2</dev/null` here."
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "the reported text renders the code span and keeps the following paragraph",
+  "uncertainty": [
+    "The report says the trigger is the Python version: text is lost on Python 3.12.14 and 3.13.6+, kept on 3.13.5 and earlier. The pinned image runs CPython 3.12.15."
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "other unterminated tags than the reported `</dev/null` inside a code span"
+  ],
+  "proof": null
+}

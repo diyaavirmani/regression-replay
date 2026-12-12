@@ -1,0 +1,184 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "baseline": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+  "candidate": "b126ba5b2004474e9ad899456c077f976b761319",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_order[ASC]",
+      "selector": "tests/test_tokenize.py::test_parse_order[ASC]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_order",
+      "parameter": "ASC",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert p.tokens[0].ttype is T.Keyword.Order"
+      ],
+      "context": "case values: 'ASC' fixtures: s",
+      "symbols": [],
+      "source_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_order[DESC]",
+      "selector": "tests/test_tokenize.py::test_parse_order[DESC]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_order",
+      "parameter": "DESC",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert p.tokens[0].ttype is T.Keyword.Order"
+      ],
+      "context": "case values: 'DESC' fixtures: s",
+      "symbols": [],
+      "source_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS FIRST]",
+      "selector": "tests/test_tokenize.py::test_parse_order[NULLS FIRST]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_order",
+      "parameter": "NULLS FIRST",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 2,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert p.tokens[0].ttype is T.Keyword.Order"
+      ],
+      "context": "case values: 'NULLS FIRST' fixtures: s",
+      "symbols": [],
+      "source_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS LAST]",
+      "selector": "tests/test_tokenize.py::test_parse_order[NULLS LAST]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_order",
+      "parameter": "NULLS LAST",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 3,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert p.tokens[0].ttype is T.Keyword.Order"
+      ],
+      "context": "case values: 'NULLS LAST' fixtures: s",
+      "symbols": [],
+      "source_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+      "selector": "tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_order",
+      "parameter": "ASC NULLS FIRST",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 4,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert p.tokens[0].ttype is T.Keyword.Order"
+      ],
+      "context": "case values: 'ASC NULLS FIRST' fixtures: s",
+      "symbols": [],
+      "source_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS LAST]",
+      "selector": "tests/test_tokenize.py::test_parse_order[ASC NULLS LAST]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_order",
+      "parameter": "ASC NULLS LAST",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 5,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert p.tokens[0].ttype is T.Keyword.Order"
+      ],
+      "context": "case values: 'ASC NULLS LAST' fixtures: s",
+      "symbols": [],
+      "source_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS FIRST]",
+      "selector": "tests/test_tokenize.py::test_parse_order[DESC NULLS FIRST]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_order",
+      "parameter": "DESC NULLS FIRST",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 6,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert p.tokens[0].ttype is T.Keyword.Order"
+      ],
+      "context": "case values: 'DESC NULLS FIRST' fixtures: s",
+      "symbols": [],
+      "source_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS LAST]",
+      "selector": "tests/test_tokenize.py::test_parse_order[DESC NULLS LAST]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_order",
+      "parameter": "DESC NULLS LAST",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 7,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert p.tokens[0].ttype is T.Keyword.Order"
+      ],
+      "context": "case values: 'DESC NULLS LAST' fixtures: s",
+      "symbols": [],
+      "source_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+    },
+    {
+      "id": "pytest:tests/test_parse.py::test_configurable_regex",
+      "selector": "tests/test_parse.py::test_configurable_regex",
+      "framework": "pytest",
+      "path": "tests/test_parse.py",
+      "container": "tests.test_parse",
+      "name": "test_configurable_regex",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert list(((t.ttype, t.value) for t in tokens if t.ttype not in sqlparse.tokens.Whitespace))[4] == (sqlparse.tokens.Keyword, 'zorder by')"
+      ],
+      "context": "",
+      "symbols": [
+        "keywords"
+      ],
+      "source_sha256": "f979f4024d44443d50a17a0169ace2f6fd8693e2e513529f222f6e56e2898838"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: keywords",
+    "changed test files: 1",
+    "collected 146 node IDs from 2 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+  ]
+}

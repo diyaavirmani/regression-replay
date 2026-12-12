@@ -1,0 +1,3529 @@
+{
+  "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+  "state": "UNVERIFIED",
+  "final_verdict": "UNVERIFIED",
+  "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+    "created_at": "2026-12-12T11:35:57.136+00:00",
+    "repository": "marshmallow-code/marshmallow",
+    "repository_url": "https://github.com/marshmallow-code/marshmallow",
+    "baseline": "070dde08bad456e743a0d2e1842c142a799a9568",
+    "candidate": "65374df0c31cdc45acc4435741779298201306a2",
+    "claim": {
+      "repository": "marshmallow-code/marshmallow",
+      "source_url": "https://github.com/marshmallow-code/marshmallow/issues/2869",
+      "issue_title": "`OneOf.options()` emits extra pairs when labels outnumber choices",
+      "reported_symptom": "When `labels` is longer than `choices`, `options()` yields phantom entries whose value is the empty string, even though no such choice exists.\n# Actual: [('', 'extra')]  # bogus option with empty string value",
+      "triggering_input": "oneof = OneOf(choices=[], labels=[\"extra\"])\nprint(list(oneof.options()))",
+      "expected_behavior": "# Expected: []",
+      "affected_component": "marshmallow.validate.OneOf.options",
+      "expected_failure": {
+        "observable": "assertion_mismatch",
+        "exception_types": [],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported OneOf with no choices and one label",
+            "any_of": [
+              "OneOf(choices=[], labels=[\"extra\"])"
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "list(OneOf(choices=[], labels=[\"extra\"]).options()) returns []",
+      "uncertainty": [
+        "The reporter also asks 'Better to raise a ValueErorr?'; a maintainer suggested a warning until the next major version."
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "raising or warning when labels outnumber choices"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "2a03f91d6002e9983c789382b7ca8ebda539d1289cfe15aa61934a56cf3849c6",
+    "profile_fingerprint": "0caeaef5c38ce0e26ac2ec2ee225fc6c98506b619bff91c783f9fbab348c6b4d",
+    "pool_fingerprint": "eccd3327ec34954e05c06fb38b7a08269d6ea511cdd3ef393d615ec2cc2e4bc2",
+    "candidate_count": 251,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "352dd1f51dc8bfae6c75db5a2c7900a7e052b198806748f215f5524e6f560a30",
+        "pool_fingerprint": "eccd3327ec34954e05c06fb38b7a08269d6ea511cdd3ef393d615ec2cc2e4bc2",
+        "candidate_count": 251,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_oneof_options",
+            "score": 251.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_field_not_present",
+            "score": 250.0,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_precedence",
+            "score": 249.0,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_validates_decorator",
+            "score": 248.0,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_validates_with_data_key",
+            "score": 247.0,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_allow_arbitrary_field_names_in_error",
+            "score": 246.0,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_allow_reporting_field_errors_in_schema_validator",
+            "score": 245.0,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_decorated_validators",
+            "score": 244.0,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_multiple_validators",
+            "score": 243.0,
+            "rank": 8
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_passing_original_data",
+            "score": 242.0,
+            "rank": 9
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_skip_on_field_errors",
+            "score": 241.0,
+            "rank": 10
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_validator_nested_many_field_error",
+            "score": 240.0,
+            "rank": 11
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_validator_nested_many_invalid_data",
+            "score": 239.0,
+            "rank": 12
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_validator_nested_many_pass_original_and_pass_collection[False-expected_data1-expected_original_data1-data0]",
+            "score": 238.0,
+            "rank": 13
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_validator_nested_many_pass_original_and_pass_collection[True-expected_data0-expected_original_data0-data0]",
+            "score": 237.0,
+            "rank": 14
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_validator_nested_many_schema_error",
+            "score": 236.0,
+            "rank": 15
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_email_field_deserialization",
+            "score": 235.0,
+            "rank": 16
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_email_field_non_list_validators",
+            "score": 234.0,
+            "rank": 17
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_field_deserialization_with_user_validator_that_raises_error_with_list",
+            "score": 233.0,
+            "rank": 18
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_field_deserialization_with_validator_with_nonascii_input",
+            "score": 232.0,
+            "rank": 19
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_function_field_deserialization_missing_with_length_validator",
+            "score": 231.0,
+            "rank": 20
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_list_field_deserialize_multiple_invalid_items",
+            "score": 230.0,
+            "rank": 21
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_value_deserialization",
+            "score": 229.0,
+            "rank": 22
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_tuple_field_deserialize_multiple_invalid_items",
+            "score": 228.0,
+            "rank": 23
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_url_field_non_list_validators",
+            "score": 227.0,
+            "rank": 24
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_multiple_errors_can_be_stored_for_an_email_field",
+            "score": 226.0,
+            "rank": 25
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_nested_many_non_not_allowed",
+            "score": 225.0,
+            "rank": 26
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_nested_many_required_missing",
+            "score": 224.0,
+            "rank": 27
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_nested_single_none_not_allowed",
+            "score": 223.0,
+            "rank": 28
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_nested_single_required_missing",
+            "score": 222.0,
+            "rank": 29
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_partial_fields_validation",
+            "score": 221.0,
+            "rank": 30
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_function_validator",
+            "score": 220.0,
+            "rank": 31
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_function_validators[field0]",
+            "score": 219.0,
+            "rank": 32
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_function_validators[field1]",
+            "score": 218.0,
+            "rank": 33
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_function_validators[field2]",
+            "score": 217.0,
+            "rank": 34
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_integer_with_validator",
+            "score": 216.0,
+            "rank": 35
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_method_validator",
+            "score": 215.0,
+            "rank": 36
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_nested_data_is_stored_when_validation_fails",
+            "score": 214.0,
+            "rank": 37
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_string_validator",
+            "score": 213.0,
+            "rank": 38
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none",
+            "score": 212.0,
+            "rank": 39
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestFieldValidation::test_ignored_if_not_in_only",
+            "score": 211.0,
+            "rank": 40
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestFieldValidation::test_raises_error_with_dict",
+            "score": 210.0,
+            "rank": 41
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestFieldValidation::test_raises_error_with_list",
+            "score": 209.0,
+            "rank": 42
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestRequiredFields::test_allow_none_custom_message",
+            "score": 208.0,
+            "rank": 43
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestRequiredFields::test_allow_none_param",
+            "score": 207.0,
+            "rank": 44
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestRequiredFields::test_required_string_field_failure",
+            "score": 206.0,
+            "rank": 45
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestRequiredFields::test_required_string_field_missing",
+            "score": 205.0,
+            "rank": 46
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestValidate::test_validate",
+            "score": 204.0,
+            "rank": 47
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestValidate::test_validate_many",
+            "score": 203.0,
+            "rank": 48
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestValidate::test_validate_many_doesnt_store_index_if_index_errors_option_is_false",
+            "score": 202.0,
+            "rank": 49
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestValidate::test_validate_raises_with_errors_dict",
+            "score": 201.0,
+            "rank": 50
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestValidate::test_validate_required",
+            "score": 200.0,
+            "rank": 51
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::test_multiple_errors_can_be_stored_for_a_given_index",
+            "score": 199.0,
+            "rank": 52
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_and",
+            "score": 198.0,
+            "rank": 53
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_contains_only_in_string",
+            "score": 197.0,
+            "rank": 54
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_contains_only_unhashable_types",
+            "score": 196.0,
+            "rank": 55
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_custom_message",
+            "score": 195.0,
+            "rank": 56
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_error_message",
+            "score": 194.0,
+            "rank": 57
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_in_list",
+            "score": 193.0,
+            "rank": 58
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_in_string",
+            "score": 192.0,
+            "rank": 59
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_in_tuple",
+            "score": 191.0,
+            "rank": 60
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_mixing_types",
+            "score": 190.0,
+            "rank": 61
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_unhashable_types",
+            "score": 189.0,
+            "rank": 62
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsonly_custom_message",
+            "score": 188.0,
+            "rank": 63
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsonly_in_list",
+            "score": 187.0,
+            "rank": 64
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsonly_in_tuple",
+            "score": 186.0,
+            "rank": 65
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsonly_repr",
+            "score": 185.0,
+            "rank": 66
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_custom_message",
+            "score": 184.0,
+            "rank": 67
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[\" \"@example.org]",
+            "score": 183.0,
+            "rank": 68
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[\"much.more unusual\"@example.com]",
+            "score": 182.0,
+            "rank": 69
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[\"very.(),:;<>[]\".VERY.\"very@\\\\ \"very\".unusual\"@strange.example.com]",
+            "score": 181.0,
+            "rank": 70
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[@nouser.com]",
+            "score": 180.0,
+            "rank": 71
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[NiCeAnDsImPlE@eXaMpLe.CoM\\n]",
+            "score": 179.0,
+            "rank": 72
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[None]",
+            "score": 178.0,
+            "rank": 73
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[]",
+            "score": 177.0,
+            "rank": 74
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[a\"b(c)d,e:f;g<h>i[j\\\\k]l@example.com]",
+            "score": 176.0,
+            "rank": 75
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[example.com]",
+            "score": 175.0,
+            "rank": 76
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[just\"not\"right@example.com]",
+            "score": 174.0,
+            "rank": 77
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[niceandsimple\\n@example.com]",
+            "score": 173.0,
+            "rank": 78
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[this is\"not\\x07llowed@example.com]",
+            "score": 172.0,
+            "rank": 79
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[this\\\\ still\\\\\"not\\\\\\\\allowed@example.com]",
+            "score": 171.0,
+            "rank": 80
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[user@example]",
+            "score": 170.0,
+            "rank": 81
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[user]",
+            "score": 169.0,
+            "rank": 82
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_repr",
+            "score": 168.0,
+            "rank": 83
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[!#$%&'*+-/=?^_`{}|~@example.org]",
+            "score": 167.0,
+            "rank": 84
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[\"very.unusual.@.unusual.com\"@example.com]",
+            "score": 166.0,
+            "rank": 85
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[NiCeAnDsImPlE@eXaMpLe.CoM]",
+            "score": 165.0,
+            "rank": 86
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[\\u03b4\\u03bf\\u03ba.\\u03b9\\u03bc\\u03ae@\\u03c0\\u03b1\\u03c1\\u03ac\\u03b4\\u03b5\\u03b9\\u03b3\\u03bc\\u03b1.\\u03b4\\u03bf\\u03ba\\u03b9\\u03bc\\u03ae]",
+            "score": 164.0,
+            "rank": 87
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[a.little.lengthy.but.fine@a.iana-servers.net]",
+            "score": 163.0,
+            "rank": 88
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[disposable.style.email.with+symbol@example.com]",
+            "score": 162.0,
+            "rank": 89
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[jos\\xe9@blah.com]",
+            "score": 161.0,
+            "rank": 90
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[niceandsimple@[64.233.160.0]]",
+            "score": 160.0,
+            "rank": 91
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[niceandsimple@example.com]",
+            "score": 159.0,
+            "rank": 92
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[niceandsimple@localhost]",
+            "score": 158.0,
+            "rank": 93
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[very.common@example.com]",
+            "score": 157.0,
+            "rank": 94
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_equal",
+            "score": 156.0,
+            "rank": 95
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_equal_custom_message",
+            "score": 155.0,
+            "rank": 96
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_equal_repr",
+            "score": 154.0,
+            "rank": 97
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_length_custom_message",
+            "score": 153.0,
+            "rank": 98
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_length_equal",
+            "score": 152.0,
+            "rank": 99
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_length_max",
+            "score": 151.0,
+            "rank": 100
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_length_min",
+            "score": 150.0,
+            "rank": 101
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_length_repr",
+            "score": 149.0,
+            "rank": 102
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_noneof",
+            "score": 148.0,
+            "rank": 103
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_noneof_custom_message",
+            "score": 147.0,
+            "rank": 104
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_noneof_repr",
+            "score": 146.0,
+            "rank": 105
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_oneof",
+            "score": 145.0,
+            "rank": 106
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_oneof_custom_message",
+            "score": 144.0,
+            "rank": 107
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_oneof_repr",
+            "score": 143.0,
+            "rank": 108
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_oneof_text",
+            "score": 142.0,
+            "rank": 109
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_predicate",
+            "score": 141.0,
+            "rank": 110
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_predicate_custom_message",
+            "score": 140.0,
+            "rank": 111
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_predicate_repr",
+            "score": 139.0,
+            "rank": 112
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_range_custom_message",
+            "score": 138.0,
+            "rank": 113
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_range_max",
+            "score": 137.0,
+            "rank": 114
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_range_min",
+            "score": 136.0,
+            "rank": 115
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_range_repr",
+            "score": 135.0,
+            "rank": 116
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_regexp_compile",
+            "score": 134.0,
+            "rank": 117
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_regexp_custom_message",
+            "score": 133.0,
+            "rank": 118
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_regexp_repr",
+            "score": 132.0,
+            "rank": 119
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_regexp_str",
+            "score": 131.0,
+            "rank": 120
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[ ]",
+            "score": 130.0,
+            "rank": 121
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[../icons/logo.gif]",
+            "score": 129.0,
+            "rank": 122
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[..]",
+            "score": 128.0,
+            "rank": 123
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[/]",
+            "score": 127.0,
+            "rank": 124
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[None]",
+            "score": 126.0,
+            "rank": 125
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[]",
+            "score": 125.0,
+            "rank": 126
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[abc]",
+            "score": 124.0,
+            "rank": 127
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[foo://example.org]",
+            "score": 123.0,
+            "rank": 128
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[ftp:///example.com/]",
+            "score": 122.0,
+            "rank": 129
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[ftps:///example.com/]",
+            "score": 121.0,
+            "rank": 130
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http//example.org]",
+            "score": 120.0,
+            "rank": 131
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://%0G@example.com]",
+            "score": 119.0,
+            "rank": 132
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://%@example.com]",
+            "score": 118.0,
+            "rank": 133
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http:///]",
+            "score": 117.0,
+            "rank": 134
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http:///example.com/]",
+            "score": 116.0,
+            "rank": 135
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://2001:db8::ff00:42:8329]",
+            "score": 115.0,
+            "rank": 136
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://@@example.com]",
+            "score": 114.0,
+            "rank": 137
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://@pass@example.com]",
+            "score": 113.0,
+            "rank": 138
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://[192.168.1.1]:8329]",
+            "score": 112.0,
+            "rank": 139
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://^@example.com]",
+            "score": 111.0,
+            "rank": 140
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://user@pass@example.com]",
+            "score": 110.0,
+            "rank": 141
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http:/example.org]",
+            "score": 109.0,
+            "rank": 142
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[https:///example.com/]",
+            "score": 108.0,
+            "rank": 143
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[https://example.org\\\\]",
+            "score": 107.0,
+            "rank": 144
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[https://example.org\\n]",
+            "score": 106.0,
+            "rank": 145
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[ftp://example.org]",
+            "score": 105.0,
+            "rank": 146
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[ftps://example.org]",
+            "score": 104.0,
+            "rank": 147
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://123.45.67.8/]",
+            "score": 103.0,
+            "rank": 148
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://123.45.67.8:8329/]",
+            "score": 102.0,
+            "rank": 149
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://:pass@example.com]",
+            "score": 101.0,
+            "rank": 150
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://@example.com]",
+            "score": 100.0,
+            "rank": 151
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://AZaz09-._~%2A!$&'()*+,;=:@example.com]",
+            "score": 99.0,
+            "rank": 152
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://[2001::1]:8329]",
+            "score": 98.0,
+            "rank": 153
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://[2001:db8::ff00:42]:8329]",
+            "score": 97.0,
+            "rank": 154
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://example.co.jp]",
+            "score": 96.0,
+            "rank": 155
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://example.com/blue/red%3Fand+green]",
+            "score": 95.0,
+            "rank": 156
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://example.org]",
+            "score": 94.0,
+            "rank": 157
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://info.example.com/?fred]",
+            "score": 93.0,
+            "rank": 158
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://user:pass@example.com]",
+            "score": 92.0,
+            "rank": 159
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://user@example.com]",
+            "score": 91.0,
+            "rank": 160
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://www.example.com/?array%5Bkey%5D=value]",
+            "score": 90.0,
+            "rank": 161
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://www.example.com/a%C2%B1b]",
+            "score": 89.0,
+            "rank": 162
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://www.example.com/~username/]",
+            "score": 88.0,
+            "rank": 163
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://www.example.com:8000/foo]",
+            "score": 87.0,
+            "rank": 164
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://xn--mgbh0fb.xn--kgbechtv/]",
+            "score": 86.0,
+            "rank": 165
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://xn--rsum-bpad.example.org/]",
+            "score": 85.0,
+            "rank": 166
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[https://example.org]",
+            "score": 84.0,
+            "rank": 167
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE:///C:/Users/test/file.txt]",
+            "score": 83.0,
+            "rank": 168
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE:///]",
+            "score": 82.0,
+            "rank": 169
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE:///home/user/documents/test.pdf]",
+            "score": 81.0,
+            "rank": 170
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE:///tmp/test%20file.txt]",
+            "score": 80.0,
+            "rank": 171
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE:///tmp/tmp1234]",
+            "score": 79.0,
+            "rank": 172
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE://localhost/C:/Program%20Files/file.exe]",
+            "score": 78.0,
+            "rank": 173
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE://localhost/]",
+            "score": 77.0,
+            "rank": 174
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE://localhost/tmp/tmp1234]",
+            "score": 76.0,
+            "rank": 175
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file:///C:/Users/test/file.txt]",
+            "score": 75.0,
+            "rank": 176
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file:///]",
+            "score": 74.0,
+            "rank": 177
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file:///home/user/documents/test.pdf]",
+            "score": 73.0,
+            "rank": 178
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file:///tmp/test%20file.txt]",
+            "score": 72.0,
+            "rank": 179
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file:///tmp/tmp1234]",
+            "score": 71.0,
+            "rank": 180
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file://localhost/C:/Program%20Files/file.exe]",
+            "score": 70.0,
+            "rank": 181
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file://localhost/]",
+            "score": 69.0,
+            "rank": 182
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file://localhost/tmp/tmp1234]",
+            "score": 68.0,
+            "rank": 183
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_custom_message",
+            "score": 67.0,
+            "rank": 184
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_custom_scheme",
+            "score": 66.0,
+            "rank": 185
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_custom_scheme_case_insensitive",
+            "score": 65.0,
+            "rank": 186
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[None]",
+            "score": 64.0,
+            "rank": 187
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[]",
+            "score": 63.0,
+            "rank": 188
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[http//example]",
+            "score": 62.0,
+            "rank": 189
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[http:// /foo/bar]",
+            "score": 61.0,
+            "rank": 190
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[http://.example.org]",
+            "score": 60.0,
+            "rank": 191
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[http:///foo/bar]",
+            "score": 59.0,
+            "rank": 192
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[http://example\\n]",
+            "score": 58.0,
+            "rank": 193
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://123.45.67.8/]",
+            "score": 57.0,
+            "rank": 194
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://example.]",
+            "score": 56.0,
+            "rank": 195
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://example.org]",
+            "score": 55.0,
+            "rank": 196
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://example/foo/bar]",
+            "score": 54.0,
+            "rank": 197
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://example:80]",
+            "score": 53.0,
+            "rank": 198
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://example]",
+            "score": 52.0,
+            "rank": 199
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://user.name:pass.word@example]",
+            "score": 51.0,
+            "rank": 200
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_file_urls[file:///tmp/test file.txt]",
+            "score": 50.0,
+            "rank": 201
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_file_urls[file://]",
+            "score": 49.0,
+            "rank": 202
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_file_urls[file://hostname/path]",
+            "score": 48.0,
+            "rank": 203
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_file_urls[file:/tmp/file.txt]",
+            "score": 47.0,
+            "rank": 204
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_file_urls[file:tmp/file.txt]",
+            "score": 46.0,
+            "rank": 205
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_relative_usage",
+            "score": 45.0,
+            "rank": 206
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_and_custom_schemes",
+            "score": 44.0,
+            "rank": 207
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[ ]",
+            "score": 43.0,
+            "rank": 208
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[...]",
+            "score": 42.0,
+            "rank": 209
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[../.../g]",
+            "score": 41.0,
+            "rank": 210
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[../icons/logo.gif]",
+            "score": 40.0,
+            "rank": 211
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[None]",
+            "score": 39.0,
+            "rank": 212
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[\\\\]",
+            "score": 38.0,
+            "rank": 213
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[]",
+            "score": 37.0,
+            "rank": 214
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[http//example.org]",
+            "score": 36.0,
+            "rank": 215
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[http://example.org\\n]",
+            "score": 35.0,
+            "rank": 216
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[icons/logo.gif]",
+            "score": 34.0,
+            "rank": 217
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[suppliers.html]",
+            "score": 33.0,
+            "rank": 218
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[ ]",
+            "score": 32.0,
+            "rank": 219
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[...]",
+            "score": 31.0,
+            "rank": 220
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[../.../g]",
+            "score": 30.0,
+            "rank": 221
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[../icons/logo.gif]",
+            "score": 29.0,
+            "rank": 222
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[\\\\]",
+            "score": 28.0,
+            "rank": 223
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[]",
+            "score": 27.0,
+            "rank": 224
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[ftp://example.com/../../../../g]",
+            "score": 26.0,
+            "rank": 225
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http//example.org]",
+            "score": 25.0,
+            "rank": 226
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://123.45.67.8/]",
+            "score": 24.0,
+            "rank": 227
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://example.com/./icons/logo.gif]",
+            "score": 23.0,
+            "rank": 228
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://example.com/foo/bar/../baz]",
+            "score": 22.0,
+            "rank": 229
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://example.com/g?y/./x]",
+            "score": 21.0,
+            "rank": 230
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://example.org\\n]",
+            "score": 20.0,
+            "rank": 231
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://example.org]",
+            "score": 19.0,
+            "rank": 232
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[https://example.com/../icons/logo.gif]",
+            "score": 18.0,
+            "rank": 233
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[icons/logo.gif]",
+            "score": 17.0,
+            "rank": 234
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[suppliers.html]",
+            "score": 16.0,
+            "rank": 235
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_valid[/foo/bar]",
+            "score": 15.0,
+            "rank": 236
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_valid[/foo?bar#baz]",
+            "score": 14.0,
+            "rank": 237
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_valid[/foo?bar]",
+            "score": 13.0,
+            "rank": 238
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_valid[?bar]",
+            "score": 12.0,
+            "rank": 239
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[/foo/bar]",
+            "score": 11.0,
+            "rank": 240
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[/foo?bar#baz]",
+            "score": 10.0,
+            "rank": 241
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[/foo?bar]",
+            "score": 9.0,
+            "rank": 242
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[ftp://example.com/../../../../g]",
+            "score": 8.0,
+            "rank": 243
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[http://123.45.67.8/]",
+            "score": 7.0,
+            "rank": 244
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[http://example.com/./icons/logo.gif]",
+            "score": 6.0,
+            "rank": 245
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[http://example.com/foo/bar/../baz]",
+            "score": 5.0,
+            "rank": 246
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[http://example.com/g?y/./x]",
+            "score": 4.0,
+            "rank": 247
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[http://example.org]",
+            "score": 3.0,
+            "rank": 248
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[https://example.com/../icons/logo.gif]",
+            "score": 2.0,
+            "rank": 249
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_repr",
+            "score": 1.0,
+            "rank": 250
+          }
+        ],
+        "latency_ms": 4.287,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "352dd1f51dc8bfae6c75db5a2c7900a7e052b198806748f215f5524e6f560a30",
+        "pool_fingerprint": "eccd3327ec34954e05c06fb38b7a08269d6ea511cdd3ef393d615ec2cc2e4bc2",
+        "candidate_count": 251,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_oneof_options",
+            "score": 31.53060602,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_oneof_text",
+            "score": 26.09550738,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_oneof_repr",
+            "score": 26.03691007,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsonly_repr",
+            "score": 17.35898439,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_and",
+            "score": 15.73396331,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_error_message",
+            "score": 13.16053674,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_oneof_custom_message",
+            "score": 12.58972008,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_oneof",
+            "score": 12.18372949,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_list_field_deserialize_multiple_invalid_items",
+            "score": 9.68307988,
+            "rank": 8
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_field_deserialization_with_validator_with_nonascii_input",
+            "score": 8.98516972,
+            "rank": 9
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_length_custom_message",
+            "score": 8.56209844,
+            "rank": 10
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_email_field_non_list_validators",
+            "score": 8.2463147,
+            "rank": 11
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_url_field_non_list_validators",
+            "score": 8.2463147,
+            "rank": 12
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_structured_dict_key_value_deserialization",
+            "score": 8.07650838,
+            "rank": 13
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestValidate::test_validate_many_doesnt_store_index_if_index_errors_option_is_false",
+            "score": 7.41073472,
+            "rank": 14
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_allow_reporting_field_errors_in_schema_validator",
+            "score": 7.40526384,
+            "rank": 15
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_predicate",
+            "score": 6.85741719,
+            "rank": 16
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsonly_custom_message",
+            "score": 6.70078224,
+            "rank": 17
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_validator_nested_many_pass_original_and_pass_collection[False-expected_data1-expected_original_data1-data0]",
+            "score": 6.55358675,
+            "rank": 18
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_validator_nested_many_pass_original_and_pass_collection[True-expected_data0-expected_original_data0-data0]",
+            "score": 6.55358675,
+            "rank": 19
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_email_field_deserialization",
+            "score": 6.45591777,
+            "rank": 20
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_regexp_repr",
+            "score": 5.78996134,
+            "rank": 21
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestRequiredFields::test_required_string_field_failure",
+            "score": 5.68460045,
+            "rank": 22
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestRequiredFields::test_required_string_field_missing",
+            "score": 5.68460045,
+            "rank": 23
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_tuple_field_deserialize_multiple_invalid_items",
+            "score": 5.54514553,
+            "rank": 24
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_passing_original_data",
+            "score": 5.48352046,
+            "rank": 25
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_string_validator",
+            "score": 5.21961544,
+            "rank": 26
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestFieldValidation::test_raises_error_with_list",
+            "score": 5.17605317,
+            "rank": 27
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_field_deserialization_with_user_validator_that_raises_error_with_list",
+            "score": 4.85209532,
+            "rank": 28
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://www.example.com/?array%5Bkey%5D=value]",
+            "score": 4.7453236,
+            "rank": 29
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_in_string",
+            "score": 4.50228036,
+            "rank": 30
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_custom_message",
+            "score": 4.43415507,
+            "rank": 31
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_range_custom_message",
+            "score": 4.33302925,
+            "rank": 32
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_contains_only_in_string",
+            "score": 4.31458729,
+            "rank": 33
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_noneof_custom_message",
+            "score": 4.02456315,
+            "rank": 34
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_in_list",
+            "score": 3.81145399,
+            "rank": 35
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsonly_in_list",
+            "score": 3.78820498,
+            "rank": 36
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_validator_nested_many_invalid_data",
+            "score": 3.73033559,
+            "rank": 37
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestRequiredFields::test_allow_none_param",
+            "score": 3.60646788,
+            "rank": 38
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_predicate_repr",
+            "score": 3.54914816,
+            "rank": 39
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_noneof_repr",
+            "score": 3.48094016,
+            "rank": 40
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_field_not_present",
+            "score": 3.43635489,
+            "rank": 41
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_relative_usage",
+            "score": 3.39725391,
+            "rank": 42
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_precedence",
+            "score": 2.92097922,
+            "rank": 43
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_multiple_validators",
+            "score": 2.80865012,
+            "rank": 44
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_decorated_validators",
+            "score": 2.78190491,
+            "rank": 45
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_range_max",
+            "score": 2.58718734,
+            "rank": 46
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_range_min",
+            "score": 2.58718734,
+            "rank": 47
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_noneof",
+            "score": 0.00418776,
+            "rank": 48
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_regexp_str",
+            "score": 0.00418776,
+            "rank": 49
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_length_min",
+            "score": 0.00410763,
+            "rank": 50
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_length_max",
+            "score": 0.00408529,
+            "rank": 51
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_regexp_compile",
+            "score": 0.00405224,
+            "rank": 52
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestValidate::test_validate",
+            "score": 0.00394391,
+            "rank": 53
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestValidate::test_validate_many",
+            "score": 0.00390293,
+            "rank": 54
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestValidate::test_validate_required",
+            "score": 0.00388276,
+            "rank": 55
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_equal",
+            "score": 0.00385957,
+            "rank": 56
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_length_equal",
+            "score": 0.00385742,
+            "rank": 57
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_in_tuple",
+            "score": 0.00385473,
+            "rank": 58
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsonly_in_tuple",
+            "score": 0.00384487,
+            "rank": 59
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_contains_only_unhashable_types",
+            "score": 0.00372109,
+            "rank": 60
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestValidate::test_validate_raises_with_errors_dict",
+            "score": 0.0037102,
+            "rank": 61
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_unhashable_types",
+            "score": 0.00370523,
+            "rank": 62
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_repr",
+            "score": 0.00369196,
+            "rank": 63
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_equal_repr",
+            "score": 0.00356919,
+            "rank": 64
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_repr",
+            "score": 0.00347408,
+            "rank": 65
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_length_repr",
+            "score": 0.00331468,
+            "rank": 66
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_equal_custom_message",
+            "score": 0.00329979,
+            "rank": 67
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[]",
+            "score": 0.00327106,
+            "rank": 68
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_predicate_custom_message",
+            "score": 0.00327106,
+            "rank": 69
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_regexp_custom_message",
+            "score": 0.00327106,
+            "rank": 70
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_custom_message",
+            "score": 0.00327106,
+            "rank": 71
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_custom_scheme",
+            "score": 0.00327106,
+            "rank": 72
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_custom_message",
+            "score": 0.00324282,
+            "rank": 73
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[]",
+            "score": 0.00321507,
+            "rank": 74
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_and_custom_schemes",
+            "score": 0.00321507,
+            "rank": 75
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[]",
+            "score": 0.00321507,
+            "rank": 76
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[ ]",
+            "score": 0.00318778,
+            "rank": 77
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[..]",
+            "score": 0.00318778,
+            "rank": 78
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[/]",
+            "score": 0.00318778,
+            "rank": 79
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[ ]",
+            "score": 0.00318778,
+            "rank": 80
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[...]",
+            "score": 0.00318778,
+            "rank": 81
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[../.../g]",
+            "score": 0.00318778,
+            "rank": 82
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[\\\\]",
+            "score": 0.00318778,
+            "rank": 83
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_function_validators[field0]",
+            "score": 0.00317151,
+            "rank": 84
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[None]",
+            "score": 0.00316096,
+            "rank": 85
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[user]",
+            "score": 0.00316096,
+            "rank": 86
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[]",
+            "score": 0.00316096,
+            "rank": 87
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_range_repr",
+            "score": 0.00313702,
+            "rank": 88
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[ ]",
+            "score": 0.00313459,
+            "rank": 89
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[...]",
+            "score": 0.00313459,
+            "rank": 90
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[../.../g]",
+            "score": 0.00313459,
+            "rank": 91
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[\\\\]",
+            "score": 0.00313459,
+            "rank": 92
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[None]",
+            "score": 0.00310865,
+            "rank": 93
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[abc]",
+            "score": 0.00310865,
+            "rank": 94
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http:///]",
+            "score": 0.00310865,
+            "rank": 95
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[]",
+            "score": 0.00310865,
+            "rank": 96
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[None]",
+            "score": 0.00310865,
+            "rank": 97
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[\" \"@example.org]",
+            "score": 0.00308313,
+            "rank": 98
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[@nouser.com]",
+            "score": 0.00308313,
+            "rank": 99
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[a\"b(c)d,e:f;g<h>i[j\\\\k]l@example.com]",
+            "score": 0.00308313,
+            "rank": 100
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[example.com]",
+            "score": 0.00308313,
+            "rank": 101
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[user@example]",
+            "score": 0.00308313,
+            "rank": 102
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_containsnoneof_mixing_types",
+            "score": 0.00305803,
+            "rank": 103
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[!#$%&'*+-/=?^_`{}|~@example.org]",
+            "score": 0.00303334,
+            "rank": 104
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[niceandsimple@[64.233.160.0]]",
+            "score": 0.00303334,
+            "rank": 105
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[niceandsimple@localhost]",
+            "score": 0.00303334,
+            "rank": 106
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[suppliers.html]",
+            "score": 0.00303334,
+            "rank": 107
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[niceandsimple\\n@example.com]",
+            "score": 0.00300905,
+            "rank": 108
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[None]",
+            "score": 0.00300905,
+            "rank": 109
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_valid[?bar]",
+            "score": 0.00300905,
+            "rank": 110
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://123.45.67.8/]",
+            "score": 0.00298513,
+            "rank": 111
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://123.45.67.8/]",
+            "score": 0.00298513,
+            "rank": 112
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[suppliers.html]",
+            "score": 0.00298513,
+            "rank": 113
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[/foo/bar]",
+            "score": 0.00298513,
+            "rank": 114
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[/foo?bar]",
+            "score": 0.00298513,
+            "rank": 115
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[http://123.45.67.8/]",
+            "score": 0.00298513,
+            "rank": 116
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[niceandsimple@example.com]",
+            "score": 0.0029616,
+            "rank": 117
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[../icons/logo.gif]",
+            "score": 0.0029616,
+            "rank": 118
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[foo://example.org]",
+            "score": 0.0029616,
+            "rank": 119
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[ftp:///example.com/]",
+            "score": 0.0029616,
+            "rank": 120
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[ftps:///example.com/]",
+            "score": 0.0029616,
+            "rank": 121
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http//example.org]",
+            "score": 0.0029616,
+            "rank": 122
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://%@example.com]",
+            "score": 0.0029616,
+            "rank": 123
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http:///example.com/]",
+            "score": 0.0029616,
+            "rank": 124
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://@@example.com]",
+            "score": 0.0029616,
+            "rank": 125
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://[192.168.1.1]:8329]",
+            "score": 0.0029616,
+            "rank": 126
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://^@example.com]",
+            "score": 0.0029616,
+            "rank": 127
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http:/example.org]",
+            "score": 0.0029616,
+            "rank": 128
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[https:///example.com/]",
+            "score": 0.0029616,
+            "rank": 129
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[https://example.org\\\\]",
+            "score": 0.0029616,
+            "rank": 130
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[https://example.org\\n]",
+            "score": 0.0029616,
+            "rank": 131
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE:///]",
+            "score": 0.0029616,
+            "rank": 132
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file:///]",
+            "score": 0.0029616,
+            "rank": 133
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_custom_scheme_case_insensitive",
+            "score": 0.0029616,
+            "rank": 134
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[../icons/logo.gif]",
+            "score": 0.0029616,
+            "rank": 135
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[http//example.org]",
+            "score": 0.0029616,
+            "rank": 136
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[http://example.org\\n]",
+            "score": 0.0029616,
+            "rank": 137
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_invalid[icons/logo.gif]",
+            "score": 0.0029616,
+            "rank": 138
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[http//example]",
+            "score": 0.00293843,
+            "rank": 139
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[http://example\\n]",
+            "score": 0.00293843,
+            "rank": 140
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_valid[/foo/bar]",
+            "score": 0.00293843,
+            "rank": 141
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_valid[/foo?bar]",
+            "score": 0.00293843,
+            "rank": 142
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[ftp://example.org]",
+            "score": 0.00291563,
+            "rank": 143
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[ftps://example.org]",
+            "score": 0.00291563,
+            "rank": 144
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://123.45.67.8:8329/]",
+            "score": 0.00291563,
+            "rank": 145
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://@example.com]",
+            "score": 0.00291563,
+            "rank": 146
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://example.org]",
+            "score": 0.00291563,
+            "rank": 147
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[https://example.org]",
+            "score": 0.00291563,
+            "rank": 148
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[../icons/logo.gif]",
+            "score": 0.00291563,
+            "rank": 149
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[ftp://example.com/../../../../g]",
+            "score": 0.00291563,
+            "rank": 150
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http//example.org]",
+            "score": 0.00291563,
+            "rank": 151
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://example.com/g?y/./x]",
+            "score": 0.00291563,
+            "rank": 152
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://example.org\\n]",
+            "score": 0.00291563,
+            "rank": 153
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://example.org]",
+            "score": 0.00291563,
+            "rank": 154
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[icons/logo.gif]",
+            "score": 0.00291563,
+            "rank": 155
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[/foo?bar#baz]",
+            "score": 0.00291563,
+            "rank": 156
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[ftp://example.com/../../../../g]",
+            "score": 0.00291563,
+            "rank": 157
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[http://example.com/g?y/./x]",
+            "score": 0.00291563,
+            "rank": 158
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[http://example.org]",
+            "score": 0.00291563,
+            "rank": 159
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[this is\"not\\x07llowed@example.com]",
+            "score": 0.00289317,
+            "rank": 160
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[very.common@example.com]",
+            "score": 0.00289317,
+            "rank": 161
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://%0G@example.com]",
+            "score": 0.00289317,
+            "rank": 162
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://@pass@example.com]",
+            "score": 0.00289317,
+            "rank": 163
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE://localhost/]",
+            "score": 0.00289317,
+            "rank": 164
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file://localhost/]",
+            "score": 0.00289317,
+            "rank": 165
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://123.45.67.8/]",
+            "score": 0.00289317,
+            "rank": 166
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://example.]",
+            "score": 0.00289317,
+            "rank": 167
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://example]",
+            "score": 0.00289317,
+            "rank": 168
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[\"much.more unusual\"@example.com]",
+            "score": 0.00287106,
+            "rank": 169
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[just\"not\"right@example.com]",
+            "score": 0.00287106,
+            "rank": 170
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[this\\\\ still\\\\\"not\\\\\\\\allowed@example.com]",
+            "score": 0.00287106,
+            "rank": 171
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[jos\\xe9@blah.com]",
+            "score": 0.00287106,
+            "rank": 172
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[http:// /foo/bar]",
+            "score": 0.00287106,
+            "rank": 173
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[http://.example.org]",
+            "score": 0.00287106,
+            "rank": 174
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_invalid[http:///foo/bar]",
+            "score": 0.00287106,
+            "rank": 175
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_valid[/foo?bar#baz]",
+            "score": 0.00287106,
+            "rank": 176
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://:pass@example.com]",
+            "score": 0.00284929,
+            "rank": 177
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://example.co.jp]",
+            "score": 0.00284929,
+            "rank": 178
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://user@example.com]",
+            "score": 0.00284929,
+            "rank": 179
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://user@pass@example.com]",
+            "score": 0.00282784,
+            "rank": 180
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://[2001::1]:8329]",
+            "score": 0.00282784,
+            "rank": 181
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://example.org]",
+            "score": 0.00282784,
+            "rank": 182
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://example:80]",
+            "score": 0.00282784,
+            "rank": 183
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_file_urls[file://]",
+            "score": 0.00282784,
+            "rank": 184
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_function_validators[field2]",
+            "score": 0.0027859,
+            "rank": 185
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://info.example.com/?fred]",
+            "score": 0.0027859,
+            "rank": 186
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://user:pass@example.com]",
+            "score": 0.0027859,
+            "rank": 187
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://www.example.com/~username/]",
+            "score": 0.0027859,
+            "rank": 188
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[\"very.unusual.@.unusual.com\"@example.com]",
+            "score": 0.00276539,
+            "rank": 189
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[disposable.style.email.with+symbol@example.com]",
+            "score": 0.00276539,
+            "rank": 190
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE:///tmp/tmp1234]",
+            "score": 0.00276539,
+            "rank": 191
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file:///tmp/tmp1234]",
+            "score": 0.00276539,
+            "rank": 192
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://example/foo/bar]",
+            "score": 0.00276539,
+            "rank": 193
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://AZaz09-._~%2A!$&'()*+,;=:@example.com]",
+            "score": 0.00272526,
+            "rank": 194
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://www.example.com/a%C2%B1b]",
+            "score": 0.00272526,
+            "rank": 195
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://www.example.com:8000/foo]",
+            "score": 0.00272526,
+            "rank": 196
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://xn--rsum-bpad.example.org/]",
+            "score": 0.00272526,
+            "rank": 197
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://example.com/./icons/logo.gif]",
+            "score": 0.00272526,
+            "rank": 198
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[http://example.com/foo/bar/../baz]",
+            "score": 0.00272526,
+            "rank": 199
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_only_invalid[https://example.com/../icons/logo.gif]",
+            "score": 0.00272526,
+            "rank": 200
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[http://example.com/./icons/logo.gif]",
+            "score": 0.00272526,
+            "rank": 201
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[http://example.com/foo/bar/../baz]",
+            "score": 0.00272526,
+            "rank": 202
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_relative_valid[https://example.com/../icons/logo.gif]",
+            "score": 0.00272526,
+            "rank": 203
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[a.little.lengthy.but.fine@a.iana-servers.net]",
+            "score": 0.00270564,
+            "rank": 204
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE:///C:/Users/test/file.txt]",
+            "score": 0.00270564,
+            "rank": 205
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE://localhost/tmp/tmp1234]",
+            "score": 0.00270564,
+            "rank": 206
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file:///C:/Users/test/file.txt]",
+            "score": 0.00270564,
+            "rank": 207
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file://localhost/tmp/tmp1234]",
+            "score": 0.00270564,
+            "rank": 208
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_file_urls[file://hostname/path]",
+            "score": 0.00270564,
+            "rank": 209
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_function_validators[field1]",
+            "score": 0.00268629,
+            "rank": 210
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[\"very.(),:;<>[]\".VERY.\"very@\\\\ \"very\".unusual\"@strange.example.com]",
+            "score": 0.00268629,
+            "rank": 211
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://xn--mgbh0fb.xn--kgbechtv/]",
+            "score": 0.00266722,
+            "rank": 212
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE:///home/user/documents/test.pdf]",
+            "score": 0.00264841,
+            "rank": 213
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE:///tmp/test%20file.txt]",
+            "score": 0.00264841,
+            "rank": 214
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file:///home/user/documents/test.pdf]",
+            "score": 0.00264841,
+            "rank": 215
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file:///tmp/test%20file.txt]",
+            "score": 0.00264841,
+            "rank": 216
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_dont_require_tld_valid[http://user.name:pass.word@example]",
+            "score": 0.00264841,
+            "rank": 217
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_file_urls[file:/tmp/file.txt]",
+            "score": 0.00264841,
+            "rank": 218
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_file_urls[file:tmp/file.txt]",
+            "score": 0.00264841,
+            "rank": 219
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_invalid[NiCeAnDsImPlE@eXaMpLe.CoM\\n]",
+            "score": 0.00262987,
+            "rank": 220
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://example.com/blue/red%3Fand+green]",
+            "score": 0.00261159,
+            "rank": 221
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[NiCeAnDsImPlE@eXaMpLe.CoM]",
+            "score": 0.00259356,
+            "rank": 222
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[FILE://localhost/C:/Program%20Files/file.exe]",
+            "score": 0.00259356,
+            "rank": 223
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_accepts_valid_file_urls[file://localhost/C:/Program%20Files/file.exe]",
+            "score": 0.00259356,
+            "rank": 224
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_rejects_invalid_file_urls[file:///tmp/test file.txt]",
+            "score": 0.00259356,
+            "rank": 225
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_invalid[http://2001:db8::ff00:42:8329]",
+            "score": 0.00250702,
+            "rank": 226
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_url_absolute_valid[http://[2001:db8::ff00:42]:8329]",
+            "score": 0.002474,
+            "rank": 227
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_integer_with_validator",
+            "score": 0.00237715,
+            "rank": 228
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestFieldValidation::test_ignored_if_not_in_only",
+            "score": 0.00237715,
+            "rank": 229
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_function_validator",
+            "score": 0.00234744,
+            "rank": 230
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestFieldValidation::test_raises_error_with_dict",
+            "score": 0.00231847,
+            "rank": 231
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestDefaults::test_none_is_serialized_to_none",
+            "score": 0.00226261,
+            "rank": 232
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestFieldDeserialization::test_function_field_deserialization_missing_with_length_validator",
+            "score": 0.00220938,
+            "rank": 233
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_partial_fields_validation",
+            "score": 0.00220938,
+            "rank": 234
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::TestRequiredFields::test_allow_none_custom_message",
+            "score": 0.00220938,
+            "rank": 235
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_allow_arbitrary_field_names_in_error",
+            "score": 0.0021837,
+            "rank": 236
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_method_validator",
+            "score": 0.0021837,
+            "rank": 237
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_nested_many_required_missing",
+            "score": 0.0021586,
+            "rank": 238
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_nested_single_required_missing",
+            "score": 0.0021586,
+            "rank": 239
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_nested_many_non_not_allowed",
+            "score": 0.0021101,
+            "rank": 240
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_nested_single_none_not_allowed",
+            "score": 0.0021101,
+            "rank": 241
+          },
+          {
+            "candidate_id": "pytest:tests/test_schema.py::test_multiple_errors_can_be_stored_for_a_given_index",
+            "score": 0.00206373,
+            "rank": 242
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_validates_with_data_key",
+            "score": 0.00199788,
+            "rank": 243
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_validator_nested_many_field_error",
+            "score": 0.0019361,
+            "rank": 244
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_validator_nested_many_schema_error",
+            "score": 0.0019361,
+            "rank": 245
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestSchemaDeserialization::test_multiple_errors_can_be_stored_for_an_email_field",
+            "score": 0.00191635,
+            "rank": 246
+          },
+          {
+            "candidate_id": "pytest:tests/test_deserialization.py::TestValidation::test_nested_data_is_stored_when_validation_fails",
+            "score": 0.00187803,
+            "rank": 247
+          },
+          {
+            "candidate_id": "pytest:tests/test_validate.py::test_email_valid[\\u03b4\\u03bf\\u03ba.\\u03b9\\u03bc\\u03ae@\\u03c0\\u03b1\\u03c1\\u03ac\\u03b4\\u03b5\\u03b9\\u03b3\\u03bc\\u03b1.\\u03b4\\u03bf\\u03ba\\u03b9\\u03bc\\u03ae]",
+            "score": 0.00182498,
+            "rank": 248
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_validates_decorator",
+            "score": 0.00178861,
+            "rank": 249
+          },
+          {
+            "candidate_id": "pytest:tests/test_decorators.py::TestValidatesSchemaDecorator::test_skip_on_field_errors",
+            "score": 0.00177174,
+            "rank": 250
+          }
+        ],
+        "latency_ms": 40.442,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_validate.py::test_oneof_options",
+        "selector": "tests/test_validate.py::test_oneof_options",
+        "classname": "tests.test_validate",
+        "name": "test_oneof_options",
+        "test_file": "tests/test_validate.py",
+        "test_file_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb",
+        "overlays": [
+          {
+            "path": "tests/test_validate.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_validate.py\n+++ overlay/tests/test_validate.py\n@@ -727,5 +727,5 @@\n \n     oneof = validate.OneOf([1, 2], [\"one\", \"two\", \"three\"])\n-    expected = [(\"1\", \"one\"), (\"2\", \"two\"), (\"\", \"three\")]\n+    expected = [(\"1\", \"one\"), (\"2\", \"two\")]\n     assert list(oneof.options()) == expected\n \n@@ -733,4 +733,8 @@\n     expected = [(\"1\", \"\"), (\"2\", \"\")]\n     assert list(oneof.options()) == expected\n+\n+    # Empty choices with extra labels should produce no options\n+    oneof = validate.OneOf(choices=[], labels=[\"extra\"])\n+    assert list(oneof.options()) == []\n \n \n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 251 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 300,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_validate.py::test_oneof_options",
+        "selector": "tests/test_validate.py::test_oneof_options",
+        "classname": "tests.test_validate",
+        "name": "test_oneof_options",
+        "test_file": "tests/test_validate.py",
+        "test_file_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb",
+        "overlays": [
+          {
+            "path": "tests/test_validate.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_validate.py\n+++ overlay/tests/test_validate.py\n@@ -727,5 +727,5 @@\n \n     oneof = validate.OneOf([1, 2], [\"one\", \"two\", \"three\"])\n-    expected = [(\"1\", \"one\"), (\"2\", \"two\"), (\"\", \"three\")]\n+    expected = [(\"1\", \"one\"), (\"2\", \"two\")]\n     assert list(oneof.options()) == expected\n \n@@ -733,4 +733,8 @@\n     expected = [(\"1\", \"\"), (\"2\", \"\")]\n     assert list(oneof.options()) == expected\n+\n+    # Empty choices with extra labels should produce no options\n+    oneof = validate.OneOf(choices=[], labels=[\"extra\"])\n+    assert list(oneof.options()) == []\n \n \n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 251 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "UNVERIFIED",
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "list(OneOf(choices=[], labels=[\"extra\"]).options()) returns []",
+          "raising or warning when labels outnumber choices"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report",
+          "the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "2a03f91d6002e9983c789382b7ca8ebda539d1289cfe15aa61934a56cf3849c6"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "none",
+        "present": [],
+        "missing": [
+          "extra"
+        ],
+        "detail": "the selected test's source mentions none of the reported input values (extra); a result would concern a related input, not the reported one"
+      },
+      "observed": {
+        "status": "different condition",
+        "detail": "every baseline run failed at test_validate.py:730, but the failing assertion does not show the claimed input (OneOf(choices=[], labels=[\"extra\"])); it exercised: assert list(oneof.options()) == expected; the failing assertion and its message mention none of the reported input values"
+      },
+      "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "failed",
+          "revision": "070dde08bad456e743a0d2e1842c142a799a9568",
+          "exit_code": 1,
+          "duration_s": 6.772,
+          "test_file_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb",
+          "started_at": "2026-12-12T12:16:23.413+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "the failing assertion does not show the claimed input (OneOf(choices=[], labels=[\"extra\"])); it exercised: assert list(oneof.options()) == expected",
+          "imported_module": {
+            "file": "/tmp/rr-site/marshmallow/__init__.py",
+            "files": {
+              "__init__.py": "f571c1453acf99b55a53e67c096a3c9e571ff59e55be4443dfb77596e26e01a3",
+              "class_registry.py": "1d30bdb2b084691b22cb92ffbd4290b28ec841f7997915f165fcf8ff6362b683",
+              "constants.py": "bfceb327d9f2c3237b7ae887430f2125292e3f27ae7e552fbf48d956d7eb7bc3",
+              "decorators.py": "99a3a8cd6d37bd0ee4f6a66a67f4ef4d8477c3efa46f435f9003b2d50d139d9d",
+              "error_store.py": "e7eeb67a5f04cb6c39f71f050e1502e5a7cfbbadcd5e3ba62a201a80018bf5b6",
+              "exceptions.py": "d4bdd91f040d7a5594e6e8c83ec38de6d67a5903e4eb8a411963727f0873eb4f",
+              "experimental/__init__.py": "e7f89a5264fbfdfe9030bd8b257980df1aa093950102009e21acc7b42d465607",
+              "experimental/context.py": "ff8285eac34aea913431c932613197994de124bdad63e4cde2856613f783a1bd",
+              "fields.py": "ff2b29060877f73b3af1054dc3f0e934d81cf39f2e1c3d0e293339e9def043ae",
+              "orderedset.py": "69d5421b81ed7d815ec6a65386216c8b073f8b483c2cd588fdb17a723333dabd",
+              "schema.py": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+              "types.py": "5f60d5b20f07edf16a728e722b6b590f0a2a8f144f16356eac4753f98a20342f",
+              "utils.py": "608dfcbd56c8c1af53d643eb9d6f2c17a1e64db8b430565837320d2b0b5bc5ec",
+              "validate.py": "3fe27639f9c601a0d8f1b4f8fc8c111380e886b634cc1596ae85b55e279dac1c"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_validate",
+            "name": "test_oneof_options",
+            "status": "failed",
+            "duration_s": 0.002,
+            "failure_type": "AssertionError",
+            "failure_message": "AssertionError: assert [('1', 'one')...('', 'three')] == [('1', 'one'), ('2', 'two')]\n  \n  Left contains one more item: ('', 'three')\n  Use -v to get more diff",
+            "failure_location": "test_validate.py:730",
+            "failing_line": "assert list(oneof.options()) == expected",
+            "production_frames": [],
+            "trace_excerpt": "def test_oneof_options():\n        oneof = validate.OneOf([1, 2, 3], [\"one\", \"two\", \"three\"])\n        expected = [(\"1\", \"one\"), (\"2\", \"two\"), (\"3\", \"three\")]\n        assert list(oneof.options()) == expected\n    \n        oneof = validate.OneOf([1, 2, 3], [\"one\", \"two\"])\n        expected = [(\"1\", \"one\"), (\"2\", \"two\"), (\"3\", \"\")]\n        assert list(oneof.options()) == expected\n    \n        oneof = validate.OneOf([1, 2], [\"one\", \"two\", \"three\"])\n        expected = [(\"1\", \"one\"), (\"2\", \"two\")]\n>       assert list(oneof.options()) == expected\nE       AssertionError: assert [('1', 'one')...('', 'three')] == [('1', 'one'), ('2', 'two')]\nE         \nE         Left contains one more item: ('', 'three')\nE         Use -v to get more diff\n\ntests/test_validate.py:730: AssertionError",
+            "assertion": {
+              "location": "test_validate.py:730",
+              "source_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb",
+              "statement": "assert list(oneof.options()) == expected",
+              "message": "assert [('1', 'one')...('', 'three')] == [('1', 'one'), ('2', 'two')]\n  \n  Left contains one more item: ('', 'three')\n  Use -v to get more diff",
+              "bindings": {},
+              "parameter": null,
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "7fdaf497923d708c72501e04369ed35288e00ed24c4f4a4ed6e20b392ac8cbe7"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "65374df0c31cdc45acc4435741779298201306a2",
+          "exit_code": 0,
+          "duration_s": 6.871,
+          "test_file_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb",
+          "started_at": "2026-12-12T12:16:32.197+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/marshmallow/__init__.py",
+            "files": {
+              "__init__.py": "f571c1453acf99b55a53e67c096a3c9e571ff59e55be4443dfb77596e26e01a3",
+              "class_registry.py": "1d30bdb2b084691b22cb92ffbd4290b28ec841f7997915f165fcf8ff6362b683",
+              "constants.py": "bfceb327d9f2c3237b7ae887430f2125292e3f27ae7e552fbf48d956d7eb7bc3",
+              "decorators.py": "99a3a8cd6d37bd0ee4f6a66a67f4ef4d8477c3efa46f435f9003b2d50d139d9d",
+              "error_store.py": "e7eeb67a5f04cb6c39f71f050e1502e5a7cfbbadcd5e3ba62a201a80018bf5b6",
+              "exceptions.py": "d4bdd91f040d7a5594e6e8c83ec38de6d67a5903e4eb8a411963727f0873eb4f",
+              "experimental/__init__.py": "e7f89a5264fbfdfe9030bd8b257980df1aa093950102009e21acc7b42d465607",
+              "experimental/context.py": "ff8285eac34aea913431c932613197994de124bdad63e4cde2856613f783a1bd",
+              "fields.py": "ff2b29060877f73b3af1054dc3f0e934d81cf39f2e1c3d0e293339e9def043ae",
+              "orderedset.py": "69d5421b81ed7d815ec6a65386216c8b073f8b483c2cd588fdb17a723333dabd",
+              "schema.py": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+              "types.py": "5f60d5b20f07edf16a728e722b6b590f0a2a8f144f16356eac4753f98a20342f",
+              "utils.py": "608dfcbd56c8c1af53d643eb9d6f2c17a1e64db8b430565837320d2b0b5bc5ec",
+              "validate.py": "8ca3d68fea00cdc7e1dfee847602390403d856309bc227ff890c773499643e43"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_validate",
+            "name": "test_oneof_options",
+            "status": "passed",
+            "duration_s": 0.001,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "8eeb916d599708258855868ca59892fccc3617a431f3f67e900dc76c590312dc"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "failed",
+          "revision": "070dde08bad456e743a0d2e1842c142a799a9568",
+          "exit_code": 1,
+          "duration_s": 7.248,
+          "test_file_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb",
+          "started_at": "2026-12-12T12:16:41.055+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "the failing assertion does not show the claimed input (OneOf(choices=[], labels=[\"extra\"])); it exercised: assert list(oneof.options()) == expected",
+          "imported_module": {
+            "file": "/tmp/rr-site/marshmallow/__init__.py",
+            "files": {
+              "__init__.py": "f571c1453acf99b55a53e67c096a3c9e571ff59e55be4443dfb77596e26e01a3",
+              "class_registry.py": "1d30bdb2b084691b22cb92ffbd4290b28ec841f7997915f165fcf8ff6362b683",
+              "constants.py": "bfceb327d9f2c3237b7ae887430f2125292e3f27ae7e552fbf48d956d7eb7bc3",
+              "decorators.py": "99a3a8cd6d37bd0ee4f6a66a67f4ef4d8477c3efa46f435f9003b2d50d139d9d",
+              "error_store.py": "e7eeb67a5f04cb6c39f71f050e1502e5a7cfbbadcd5e3ba62a201a80018bf5b6",
+              "exceptions.py": "d4bdd91f040d7a5594e6e8c83ec38de6d67a5903e4eb8a411963727f0873eb4f",
+              "experimental/__init__.py": "e7f89a5264fbfdfe9030bd8b257980df1aa093950102009e21acc7b42d465607",
+              "experimental/context.py": "ff8285eac34aea913431c932613197994de124bdad63e4cde2856613f783a1bd",
+              "fields.py": "ff2b29060877f73b3af1054dc3f0e934d81cf39f2e1c3d0e293339e9def043ae",
+              "orderedset.py": "69d5421b81ed7d815ec6a65386216c8b073f8b483c2cd588fdb17a723333dabd",
+              "schema.py": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+              "types.py": "5f60d5b20f07edf16a728e722b6b590f0a2a8f144f16356eac4753f98a20342f",
+              "utils.py": "608dfcbd56c8c1af53d643eb9d6f2c17a1e64db8b430565837320d2b0b5bc5ec",
+              "validate.py": "3fe27639f9c601a0d8f1b4f8fc8c111380e886b634cc1596ae85b55e279dac1c"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_validate",
+            "name": "test_oneof_options",
+            "status": "failed",
+            "duration_s": 0.002,
+            "failure_type": "AssertionError",
+            "failure_message": "AssertionError: assert [('1', 'one')...('', 'three')] == [('1', 'one'), ('2', 'two')]\n  \n  Left contains one more item: ('', 'three')\n  Use -v to get more diff",
+            "failure_location": "test_validate.py:730",
+            "failing_line": "assert list(oneof.options()) == expected",
+            "production_frames": [],
+            "trace_excerpt": "def test_oneof_options():\n        oneof = validate.OneOf([1, 2, 3], [\"one\", \"two\", \"three\"])\n        expected = [(\"1\", \"one\"), (\"2\", \"two\"), (\"3\", \"three\")]\n        assert list(oneof.options()) == expected\n    \n        oneof = validate.OneOf([1, 2, 3], [\"one\", \"two\"])\n        expected = [(\"1\", \"one\"), (\"2\", \"two\"), (\"3\", \"\")]\n        assert list(oneof.options()) == expected\n    \n        oneof = validate.OneOf([1, 2], [\"one\", \"two\", \"three\"])\n        expected = [(\"1\", \"one\"), (\"2\", \"two\")]\n>       assert list(oneof.options()) == expected\nE       AssertionError: assert [('1', 'one')...('', 'three')] == [('1', 'one'), ('2', 'two')]\nE         \nE         Left contains one more item: ('', 'three')\nE         Use -v to get more diff\n\ntests/test_validate.py:730: AssertionError",
+            "assertion": {
+              "location": "test_validate.py:730",
+              "source_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb",
+              "statement": "assert list(oneof.options()) == expected",
+              "message": "assert [('1', 'one')...('', 'three')] == [('1', 'one'), ('2', 'two')]\n  \n  Left contains one more item: ('', 'three')\n  Use -v to get more diff",
+              "bindings": {},
+              "parameter": null,
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "2be964c666cf682ffaed7b88fea83ecdfae8e164f63e8ecc9ba828751ee9312b"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "65374df0c31cdc45acc4435741779298201306a2",
+          "exit_code": 0,
+          "duration_s": 7.285,
+          "test_file_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb",
+          "started_at": "2026-12-12T12:16:50.252+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/marshmallow/__init__.py",
+            "files": {
+              "__init__.py": "f571c1453acf99b55a53e67c096a3c9e571ff59e55be4443dfb77596e26e01a3",
+              "class_registry.py": "1d30bdb2b084691b22cb92ffbd4290b28ec841f7997915f165fcf8ff6362b683",
+              "constants.py": "bfceb327d9f2c3237b7ae887430f2125292e3f27ae7e552fbf48d956d7eb7bc3",
+              "decorators.py": "99a3a8cd6d37bd0ee4f6a66a67f4ef4d8477c3efa46f435f9003b2d50d139d9d",
+              "error_store.py": "e7eeb67a5f04cb6c39f71f050e1502e5a7cfbbadcd5e3ba62a201a80018bf5b6",
+              "exceptions.py": "d4bdd91f040d7a5594e6e8c83ec38de6d67a5903e4eb8a411963727f0873eb4f",
+              "experimental/__init__.py": "e7f89a5264fbfdfe9030bd8b257980df1aa093950102009e21acc7b42d465607",
+              "experimental/context.py": "ff8285eac34aea913431c932613197994de124bdad63e4cde2856613f783a1bd",
+              "fields.py": "ff2b29060877f73b3af1054dc3f0e934d81cf39f2e1c3d0e293339e9def043ae",
+              "orderedset.py": "69d5421b81ed7d815ec6a65386216c8b073f8b483c2cd588fdb17a723333dabd",
+              "schema.py": "1a8292f321044e09e7e3e19850bb6e9620a6bbd792396d344acf87b5391a10e7",
+              "types.py": "5f60d5b20f07edf16a728e722b6b590f0a2a8f144f16356eac4753f98a20342f",
+              "utils.py": "608dfcbd56c8c1af53d643eb9d6f2c17a1e64db8b430565837320d2b0b5bc5ec",
+              "validate.py": "8ca3d68fea00cdc7e1dfee847602390403d856309bc227ff890c773499643e43"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_validate",
+            "name": "test_oneof_options",
+            "status": "passed",
+            "duration_s": 0.002,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "f4fe3e80f7615847d439adb6f86243ea64ad7b04fc4e89514c44dc76e4b49521"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "b9860891601c54ace466467de03d28fc23bdcbe0c61be2b6e91faa4b779ea3f7",
+      "plan_run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T11:35:47.917+00:00",
+      "channel": "cli --allow-collection",
+      "note": ""
+    },
+    {
+      "scope_digest": "b4f4cde372d1f71e22f96ea047eba84d77bd69c5038dbc55aae26229606b5da5",
+      "plan_run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:16:21.726+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/marshmallow-code/marshmallow/issues/2869",
+      "detail": "report, profile and revisions received",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T11:35:41.725+00:00"
+    },
+    {
+      "baseline": "070dde08bad456e743a0d2e1842c142a799a9568",
+      "baseline_commit": {
+        "author": "Fridayworks",
+        "date": "2026-03-25T18:09:46-04:00",
+        "sha": "070dde08bad456e743a0d2e1842c142a799a9568",
+        "subject": "Fix Constant field with required=True raising ValueError (#2901)"
+      },
+      "candidate": "65374df0c31cdc45acc4435741779298201306a2",
+      "candidate_commit": {
+        "author": "rstar327",
+        "date": "2026-03-25T18:18:11-04:00",
+        "sha": "65374df0c31cdc45acc4435741779298201306a2",
+        "subject": "Fix OneOf.options() emitting phantom entries when labels outnumber choices (#2909)"
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T11:35:42.000+00:00"
+    },
+    {
+      "claim_fingerprint": "2a03f91d6002e9983c789382b7ca8ebda539d1289cfe15aa61934a56cf3849c6",
+      "detail": "structured claim frozen before execution",
+      "observable": "assertion_mismatch",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T11:35:42.000+00:00"
+    },
+    {
+      "candidate_count": 251,
+      "detail": "251 candidate tests",
+      "notes": [
+        "changed production symbols: validate",
+        "changed test files: 1",
+        "collected 827 node IDs from 4 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+      ],
+      "pool_fingerprint": "eccd3327ec34954e05c06fb38b7a08269d6ea511cdd3ef393d615ec2cc2e4bc2",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T11:35:56.799+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "352dd1f51dc8bfae6c75db5a2c7900a7e052b198806748f215f5524e6f560a30",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_validate.py::test_oneof_options",
+          "pytest:tests/test_validate.py::test_oneof_text",
+          "pytest:tests/test_validate.py::test_oneof_repr",
+          "pytest:tests/test_validate.py::test_containsonly_repr",
+          "pytest:tests/test_validate.py::test_and"
+        ],
+        "changed_first": [
+          "pytest:tests/test_validate.py::test_oneof_options",
+          "pytest:tests/test_decorators.py::TestValidatesDecorator::test_field_not_present",
+          "pytest:tests/test_decorators.py::TestValidatesDecorator::test_precedence",
+          "pytest:tests/test_decorators.py::TestValidatesDecorator::test_validates_decorator",
+          "pytest:tests/test_decorators.py::TestValidatesDecorator::test_validates_with_data_key"
+        ]
+      },
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T11:35:56.855+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_validate.py::test_oneof_options",
+      "overlays": [
+        "tests/test_validate.py"
+      ],
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "selected_by": "bm25",
+      "selector": "tests/test_validate.py::test_oneof_options",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T11:35:57.142+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "scope": {
+        "baseline": "070dde08bad456e743a0d2e1842c142a799a9568",
+        "candidate": "65374df0c31cdc45acc4435741779298201306a2",
+        "candidate_id": "pytest:tests/test_validate.py::test_oneof_options",
+        "claim": "2a03f91d6002e9983c789382b7ca8ebda539d1289cfe15aa61934a56cf3849c6",
+        "classname": "tests.test_validate",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "test_oneof_options",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_validate.py",
+            "test",
+            "baseline",
+            "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb"
+          ]
+        ],
+        "plan_run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+        "profile_fingerprint": "0caeaef5c38ce0e26ac2ec2ee225fc6c98506b619bff91c783f9fbab348c6b4d",
+        "repeats": 2,
+        "repository": "marshmallow-code/marshmallow",
+        "scope_version": 2,
+        "selector": "tests/test_validate.py::test_oneof_options",
+        "services": [],
+        "test_file": "tests/test_validate.py",
+        "test_file_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T11:35:57.143+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "scope_digest": "b4f4cde372d1f71e22f96ea047eba84d77bd69c5038dbc55aae26229606b5da5",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:16:22.503+00:00"
+    },
+    {
+      "detail": "tests/test_validate.py::test_oneof_options",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:16:22.504+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:16:58.770+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 36.3,
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:failed",
+        "candidate:passed",
+        "baseline:failed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:16:58.770+00:00"
+    },
+    {
+      "detail": "UNVERIFIED",
+      "reasons": [
+        "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+      ],
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:16:58.770+00:00"
+    },
+    {
+      "detail": "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:16:58.771+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "marshmallow-code/marshmallow"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:41.726+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "070dde08bad456e743a0d2e1842c142a799a9568",
+        "candidate": "65374df0c31cdc45acc4435741779298201306a2"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:41.726+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "070dde08bad456e743a0d2e1842c142a799a9568",
+        "candidate": "65374df0c31cdc45acc4435741779298201306a2"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:42.001+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:42.001+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "b9860891601c54ace466467de03d28fc23bdcbe0c61be2b6e91faa4b779ea3f7"
+      },
+      "reason": "collection approved by diyaavirmani via --allow-collection",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:47.918+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "b9860891601c54ace466467de03d28fc23bdcbe0c61be2b6e91faa4b779ea3f7"
+      },
+      "reason": "import the selected test modules with pytest --collect-only in a disposable, network-less container (this runs repository code: conftest.py files and module imports)",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:47.919+00:00",
+      "tool": "collect_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 251,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:56.800+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 251,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:56.805+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 251,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:56.846+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:56.849+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_validate.py::test_oneof_options"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:56.855+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T11:35:57.142+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "b4f4cde372d1f71e22f96ea047eba84d77bd69c5038dbc55aae26229606b5da5"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T12:16:21.728+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T12:16:22.502+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_validate.py::test_oneof_options"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T12:16:22.505+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_validate.py::test_oneof_options"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T12:16:22.505+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "070dde08bad456e743a0d2e1842c142a799a9568",
+        "selector": "tests/test_validate.py::test_oneof_options",
+        "test_file_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb"
+      },
+      "reason": "baseline repeat 1",
+      "result": "failed",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T12:16:31.382+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "65374df0c31cdc45acc4435741779298201306a2",
+        "selector": "tests/test_validate.py::test_oneof_options",
+        "test_file_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T12:16:40.203+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "070dde08bad456e743a0d2e1842c142a799a9568",
+        "selector": "tests/test_validate.py::test_oneof_options",
+        "test_file_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb"
+      },
+      "reason": "baseline repeat 2",
+      "result": "failed",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T12:16:49.457+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "65374df0c31cdc45acc4435741779298201306a2",
+        "selector": "tests/test_validate.py::test_oneof_options",
+        "test_file_sha256": "cab3859a14947bef09affb42e03f099068a7d62f0b785d3320dfa99a2083dedb"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T12:16:58.715+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "UNVERIFIED",
+      "run_id": "marshmallow-2869-20261212T113541Z-aeb304",
+      "timestamp": "2026-12-12T12:16:58.768+00:00",
+      "tool": "compare_evidence"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 251,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 4.287,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_validate.py::test_oneof_options",
+          "score": 251.0,
+          "change": "modified"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_field_not_present",
+          "score": 250.0,
+          "change": "unchanged"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_precedence",
+          "score": 249.0,
+          "change": "unchanged"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_validates_decorator",
+          "score": 248.0,
+          "change": "unchanged"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_decorators.py::TestValidatesDecorator::test_validates_with_data_key",
+          "score": 247.0,
+          "change": "unchanged"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 40.442,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_validate.py::test_oneof_options",
+          "score": 31.53060602,
+          "change": "modified"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_validate.py::test_oneof_text",
+          "score": 26.09550738,
+          "change": "unchanged"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_validate.py::test_oneof_repr",
+          "score": 26.03691007,
+          "change": "unchanged"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_validate.py::test_containsonly_repr",
+          "score": 17.35898439,
+          "change": "unchanged"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_validate.py::test_and",
+          "score": 15.73396331,
+          "change": "unchanged"
+        }
+      ]
+    }
+  ]
+}

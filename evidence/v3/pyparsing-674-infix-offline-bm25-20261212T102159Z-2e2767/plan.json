@@ -1,0 +1,180 @@
+{
+  "schema_version": "1",
+  "run_id": "pyparsing-674-infix-offline-bm25-20261212T102159Z-2e2767",
+  "created_at": "2026-12-12T10:22:59.505+00:00",
+  "repository": "pyparsing/pyparsing",
+  "repository_url": "https://github.com/pyparsing/pyparsing",
+  "baseline": "683f428cbff45b4d5751abb9d78ee71039f00cb6",
+  "candidate": "850e787a59e6fe6b23ce541e5e163fbff674f64f",
+  "claim": {
+    "repository": "pyparsing/pyparsing",
+    "source_url": "https://github.com/pyparsing/pyparsing/issues/674",
+    "issue_title": "3.3.3 vs 3.3.2 examples/ diff: expr[0, 1](\"name\") now returns a list (stackish.py crashes; from #652, also on master) and infix_notation nests tokens differently (oc.py, lox_parser.py, mongodb_query_expression.py)",
+    "reported_symptom": "### 2. `infix_notation` nests tokens differently (3.3.3_work only)",
+    "triggering_input": "W, A, L, R = pp.Word(pp.nums), pp.Word(pp.alphas), pp.OpAssoc.LEFT, pp.OpAssoc.RIGHT\npp.infix_notation(W + A, [('+', 2, L)]).parse_string(\"1 a\").as_list()             # ['1', 'a']                  -> [['1', 'a']]",
+    "expected_behavior": "Working on a 3.3.4rc1 release now, that puts infix_notation back the way it was for 3.3.2.",
+    "affected_component": "pyparsing.infix_notation (token nesting)",
+    "expected_failure": {
+      "observable": "assertion_mismatch",
+      "exception_types": [],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported infix_notation over W + A parsing \"1 a\"",
+          "any_of": [
+            "pp.infix_notation(W + A, [('+', 2, L)]).parse_string(\"1 a\")"
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "pp.infix_notation(W + A, [('+', 2, L)]).parse_string(\"1 a\").as_list() returns ['1', 'a'] as in 3.3.2",
+    "uncertainty": [
+      "The report marks this part '3.3.3_work only'; it may not be present on the branch the fix commit was made on."
+    ],
+    "clarification_required": null,
+    "out_of_scope": [
+      "part 1 of the report (expr[0, 1] results names)"
+    ],
+    "proof": null
+  },
+  "claim_fingerprint": "7ecde525bf13d596d9eb92305c4f65175f513c0ad408b5543d2d07a89fad3909",
+  "profile_fingerprint": "575578d8cf17bfd0fe1b3783d60c21e8a52b85f5fa19b09b37027636addb081b",
+  "pool_fingerprint": "600cdfb603eb1e22f5d515b5fdca7030a38e984ab1b34399d696a713a5845bda",
+  "candidate_count": 6,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "caee62703bf4bab2f5d79ef96903be3464e5a01b5a5b90264f5ee15032571779",
+      "pool_fingerprint": "600cdfb603eb1e22f5d515b5fdca7030a38e984ab1b34399d696a713a5845bda",
+      "candidate_count": 6,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 6.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 5.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 4.0,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 3.0,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 2.0,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 1.0,
+          "rank": 5
+        }
+      ],
+      "latency_ms": 0.308,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "caee62703bf4bab2f5d79ef96903be3464e5a01b5a5b90264f5ee15032571779",
+      "pool_fingerprint": "600cdfb603eb1e22f5d515b5fdca7030a38e984ab1b34399d696a713a5845bda",
+      "candidate_count": 6,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 1.14481796,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 1.11274743,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 0.12510359,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 0.12403888,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 0.12403888,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+          "score": 0.12403888,
+          "rank": 5
+        }
+      ],
+      "latency_ms": 2.259,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testSingleOptionalRepetitionKeepsScalarResultsName",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testSingleOptionalRepetitionKeepsScalarResultsName",
+      "classname": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testSingleOptionalRepetitionKeepsScalarResultsName",
+      "test_file": "tests/test_unit.py",
+      "test_file_sha256": "dce895ffdc1b032216744f929698a99b09464ed3356e9453f0d4ffa96bee2549",
+      "overlays": [
+        {
+          "path": "tests/test_unit.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "dce895ffdc1b032216744f929698a99b09464ed3356e9453f0d4ffa96bee2549",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_unit.py\n+++ overlay/tests/test_unit.py\n@@ -3687,4 +3687,15 @@\n                 )\n \n+    def testSingleOptionalRepetitionKeepsScalarResultsName(self):\n+        \"\"\"issue #674 - one optional repetition is Opt, not a one-item list.\"\"\"\n+        word = pp.Word(pp.nums)\n+        self.assertEqual(word[0, 1](\"a\").parse_string(\"5\").as_dict(), {\"a\": \"5\"})\n+        self.assertEqual(word[0, 1](\"a\").parse_string(\"\").as_dict(), {})\n+        self.assertEqual((word * (0, 1))(\"a\").parse_string(\"5\").as_dict(), {\"a\": \"5\"})\n+        self.assertEqual(word[..., 1](\"a\").parse_string(\"5\").as_dict(), {\"a\": \"5\"})\n+        # More than one optional element stays a list (issue #332).\n+        self.assertEqual(word[0, 2](\"a\").parse_string(\"5\").as_dict(), {\"a\": [\"5\"]})\n+        self.assertEqual(word[0, 2](\"a\").parse_string(\"\").as_dict(), {\"a\": []})\n+\n     def testBoundedRepetitionLargeUpperBound(self):\n         \"\"\"issue #332 - expr[..., upper_bound] (and expr * (0, upper_bound))\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 6 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 600,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

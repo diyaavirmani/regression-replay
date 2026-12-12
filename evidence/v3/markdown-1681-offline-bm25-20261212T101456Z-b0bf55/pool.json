@@ -1,0 +1,60 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "baseline": "27c014198021f71442301319981a3ed366ae2ad1",
+  "candidate": "b818f419a14b871efc93f18249790456375646c6",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_syntax/blocks/test_reference_links.py::TestReferenceLinks::test_reference_link_with_caret_id",
+      "selector": "tests/test_syntax/blocks/test_reference_links.py::TestReferenceLinks::test_reference_link_with_caret_id",
+      "framework": "pytest",
+      "path": "tests/test_syntax/blocks/test_reference_links.py",
+      "container": "tests.test_syntax.blocks.test_reference_links.TestReferenceLinks",
+      "name": "test_reference_link_with_caret_id",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "46fcfd19d5577c2ea5e23d56b871cd89928ce8113b4950b261f10ea13c22ec81"
+    },
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition",
+      "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_footnotes.py",
+      "container": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+      "name": "test_indented_footnote_definition_within_footnote_definition",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "f77f0057bae09d3f8953b6368edcfc0523bdbe430bb325ca11da190f6c7e77f5"
+    },
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_referenced_indented_footnote_definition_within_footnote_definition",
+      "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_referenced_indented_footnote_definition_within_footnote_definition",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_footnotes.py",
+      "container": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+      "name": "test_referenced_indented_footnote_definition_within_footnote_definition",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 2,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "f77f0057bae09d3f8953b6368edcfc0523bdbe430bb325ca11da190f6c7e77f5"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: footnotes",
+    "changed test files: 2",
+    "static node IDs for 2 file(s): read from source; no repository code ran"
+  ]
+}

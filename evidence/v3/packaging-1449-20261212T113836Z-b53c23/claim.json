@@ -1,0 +1,35 @@
+{
+  "repository": "pypa/packaging",
+  "source_url": "https://github.com/pypa/packaging/issues/1449",
+  "issue_title": "Deeply nested markers raise `RecursionError` instead of `InvalidMarker` / `InvalidRequirement`",
+  "reported_symptom": "A marker with roughly 500 levels of nested parentheses makes `Marker()` and `Requirement()` raise a raw `RecursionError` instead of `InvalidMarker` / `InvalidRequirement`.",
+  "triggering_input": "nested = \"(\" * 500 + 'python_version > \"3\"' + \")\" * 500\nMarker(nested)                  # RecursionError: maximum recursion depth exceeded\nRequirement(\"foo; \" + nested)   # RecursionError: maximum recursion depth exceeded",
+  "expected_behavior": "Expected: `InvalidMarker` / `InvalidRequirement`, which in turn surface as `InvalidMetadata` from `Metadata.from_email()`.",
+  "affected_component": "packaging._parser marker parsing (_parse_marker / _parse_marker_atom) via Marker and Requirement",
+  "expected_failure": {
+    "observable": "exception_raised",
+    "exception_types": [
+      "RecursionError"
+    ],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported 500 levels of parentheses",
+        "any_of": [
+          "\"(\" * 500"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "Marker and Requirement given the reported 500-level nested marker raise InvalidMarker / InvalidRequirement, not RecursionError",
+  "uncertainty": [
+    "The report gives the first failing depth as 496 with the default recursion limit."
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "Metadata.from_email and resolve_dependency_groups",
+    "depths below 496"
+  ],
+  "proof": null
+}
