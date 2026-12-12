@@ -12,13 +12,18 @@ A reply may only say that something was reproduced, run or verified when the rec
 
 Each reply has a short body (reported behaviour, what was tested, the before and after result with versions, the
 next action, the uncertainty and evidence links) and the full measurements in a collapsed ``<details>`` block.
+
+With a decision record (decision.py, as finalize() writes it) the reply follows that issue's status: incomplete
+required evidence, mixed evidence from the discussion, intermittent repeats and partial resolution each get their
+own wording; counts are the actual valid repeats per version ("1 of 2"), never the planned number; and the PR is
+credited with a fix only when its own parent showed the symptom and its merge commit the expected behaviour.
 """
 from __future__ import annotations
 
 import re
 from typing import Callable
 
-from ..text import md_code, md_text
+from ..text import md_code, md_text, safe_url
 from .coverage import CLOSURE, OUR_LIMITATION
 
 KINDS = {
@@ -36,6 +41,19 @@ KINDS = {
     "already_closed": "Already closed in the recorded snapshot",
     "not_reproduced": "Not reproduced",
 }
+# Kinds that only a decision record produces. Kept apart from KINDS, whose list is printed in the historical
+# regenerated summaries, so those recorded outputs stay byte-identical.
+DECISION_KINDS = {
+    "evidence_incomplete": "Evidence incomplete: partial execution",
+    "mixed_evidence": "Mixed evidence: review required",
+    "intermittent": "Intermittent: review required",
+    "partial_resolution": "Partial resolution: review required",
+    "resolved_before_pr": "Already working before this PR",
+}
+LABELS = {**KINDS, **DECISION_KINDS}
+DECISION_STATUS_KIND = {"partial_execution": "evidence_incomplete", "mixed_evidence": "mixed_evidence",
+                        "intermittent": "intermittent", "partial_resolution": "partial_resolution",
+                        "resolved_before_pr": "resolved_before_pr"}
 DRAFT_NOTE = "DRAFT for a maintainer to edit. Not posted anywhere by Regression Replay."
 
 
@@ -198,9 +216,31 @@ def classify(issue: dict, outcomes: list[dict], runs_total: int) -> tuple[str, l
 
 
 # ------------------------------------------------------------------------------------------------ composition
+def _times(n: int) -> str:
+    return "once" if n == 1 else "twice" if n == 2 else f"{n} times"
+
+
+def actual_counts(evidence: dict, vname) -> str:
+    """The repeat counts that actually produced valid results, per version, against the plan."""
+    rbv = evidence.get("repeats_by_version") or {}
+    if not rbv:
+        return ""
+    planned = next(iter(rbv.values()))["planned"]
+    if all(c["valid"] == planned for c in rbv.values()):
+        return f"Each version is an exact commit, run {_times(planned)} in an isolated, offline container."
+    short = [f"{vname(label)} {c['valid']} of {c['planned']}" if c["valid"] <= c["planned"] else
+             f"{vname(label)} {c['valid']} times ({c['planned']} planned)" for label, c in rbv.items() if c["valid"] != planned]
+    rest = sum(1 for c in rbv.values() if c["valid"] == planned)
+    return ("Each version is an exact commit run in an isolated, offline container; "
+            f"{planned} runs per version were planned, and the runs with a valid result for every experiment of this "
+            "report were: " + "; ".join(short)
+            + (f" (the other {rest} version{'s' if rest != 1 else ''}: {planned} of {planned})." if rest else "."))
+
+
 def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
-            link: Callable[[str], str] | None = None) -> dict:
-    """The draft for one selected issue: ``{"kind", "modifiers", "labels", "text"}``."""
+            link: Callable[[str], str] | None = None, decision: dict | None = None, synthetic: dict | None = None) -> dict:
+    """The draft for one selected issue: ``{"kind", "modifiers", "labels", "text"}``. ``decision`` is this issue's
+    entry in the decision record; ``synthetic`` the record's counterfactual label, if any."""
     link = link or (lambda path: path)
     project = project_name(record.get("repository", ""))
     pr = (record.get("pr") or {}).get("number")
@@ -212,6 +252,11 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
     mine = {o.get("experiment_id") or o["scenario_id"]: o for o in outcomes if o["scenario_id"].startswith(f"i{n}_")}
     roles = {e["id"]: e["role"] for e in issue["experiments"]}
     kind, modifiers = classify(issue, outcomes, runs_total)
+    if decision is not None:
+        kind = DECISION_STATUS_KIND.get(decision["status"], kind)
+        if decision["evidence"]["planned"] and not decision["evidence"]["complete"] and kind != "evidence_incomplete":
+            modifiers.append("evidence_incomplete")
+    attr = (decision or {}).get("attribution") or {}
 
     def vname(label: str) -> str:
         return version_name(vby.get(label, {"label": label}), project, pr)
@@ -247,14 +292,97 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
         later = [vname(v["version"]) for v in fixed if v is not fix_v and vby[v["version"]].get("kind") == "release"]
         para.append(f"We reproduced the reported behaviour on {vname(before['version'])}, where {invocation(exp)} "
                     f"{value_phrase((before.get('observed') or [''])[0])}.")
-        if fix_v:
+        if fix_v and (decision is None or attr.get("merge") == "fixed_by_pr"):
             para.append(f"After PR #{pr}, the same configuration {value_phrase((fix_v.get('observed') or [''])[0])}"
                         + (f", and so did {_join(later)}." if later else "."))
+        elif fix_v:
+            para.append(f"On {span(fixed)}, which contain PR #{pr}, the same configuration "
+                        f"{value_phrase((fix_v.get('observed') or [''])[0])}.")
+            uncertainty.append(f"The PR's parent and merge commit were not both measured completely, so this does not "
+                               f"show that PR #{pr} itself made the change.")
         para.append("The evidence supports closure for this specific scenario.")
         next_step = ("No change to the issue is needed: it was already closed when the snapshot was recorded."
                      if issue["recorded_state"]["state"] == "closed" else
                      f"Suggested next step: close this issue as fixed by #{pr}, if the maintainers agree.")
         next_step += f" If you still see this, could you share your {project} version and the exact command?"
+        uncertainty.append("This covers only the configuration above.")
+    elif kind == "evidence_incomplete":
+        ev = decision["evidence"]
+        k, o = next(((k, o) for k, o in report_first if o["scenario_id"] in report_ids), report_first[0]) \
+            if report_first else (None, {})
+        para.append(f"We ran the configuration from this report ({invocation(exps.get(k))}), but the evidence this "
+                    f"investigation requires is incomplete: {ev['settled_observations']} of {ev['planned_observations']} "
+                    "planned observations have a valid result.")
+        short = [f"{vname(label)} ran {c['valid']} of {c['planned']} planned repeats"
+                 for label, c in ev["repeats_by_version"].items() if c["valid"] < c["planned"]]
+        if short:
+            para.append("In particular, " + _join(short[:4]) + (f", and {len(short) - 4} more versions are incomplete"
+                                                                 if len(short) > 4 else "") + ".")
+        groups = _groups(o) if o else []
+        if groups:
+            para.append("So far it " + "; ".join(f"{value_phrase(seen)} on {span(vs)}" for seen, vs in groups)
+                        + ", but partial results do not support a decision either way.")
+        next_step = ("Suggested next step: complete the missing approved runs listed under Limits, then recompute "
+                     "the report before deciding.")
+    elif kind == "mixed_evidence":
+        c = decision["contradictions"][0]
+        co = mine.get(c["experiment_id"], {})
+        where = "a comment" if c["origin"] == "comment" else "this report"
+        url = safe_url(c["source_url"])
+        if c["state"] == "STILL_REPRODUCIBLE":
+            still = [v for v in co.get("versions", []) if v.get("status") == "REPRODUCED"
+                     and vby.get(v["version"], {}).get("contains_fix")]
+            detail = (f"still {value_phrase((still[0].get('observed') or [''])[0])} on {span(still)}, which contain PR #{pr}"
+                      if still else "still showed the reported behaviour with the fix")
+        else:
+            flaky = [v for v in co.get("versions", []) if v.get("status") == "INTERMITTENT"]
+            detail = "gave different results in repeated runs on " + (span(flaky) if flaky else "the tested versions")
+        para.append(f"Mixed evidence: a configuration from {where} ({url or md_text(c['source_url'])}; "
+                    f"{invocation(exps.get(c['experiment_id']))}) {detail}.")
+        fixed = pick("RESOLVED_FOR_SCENARIO")
+        if fixed:
+            para.append(f"The configuration from the report itself ({invocation(exps.get(fixed[0]))}) behaves as expected "
+                        f"on the versions that contain PR #{pr}.")
+        para.append("Because these results disagree, the evidence does not support closing this issue without a "
+                    "maintainer's review.")
+        next_step = ("Suggested next step: review whether the closure should stand, given the configuration above."
+                     if issue["recorded_state"]["state"] == "closed" else
+                     "Suggested next step: keep this open and check whether that configuration is the same problem.")
+    elif kind == "intermittent":
+        k, o = pick("INTERMITTENT") or (report_first[0] if report_first else (None, {}))
+        rows = [v for v in o.get("versions", []) if v.get("status") == "INTERMITTENT"]
+        desc = "; ".join(f"on {vname(v['version'])} the reported behaviour appeared in {v['symptom']} of {v['executions']} "
+                         f"runs and the expected behaviour in {v['expected']} of {v['executions']}" for v in rows) or \
+            "repeats disagree on " + ", ".join(decision["evidence"]["inconsistent"][:3])
+        para.append(f"We ran the configuration from this report ({invocation(exps.get(k))}). Its repeated runs "
+                    f"disagreed: {desc}.")
+        para.append("Intermittent results do not support closing or reopening the issue; a maintainer should review them.")
+        next_step = "Suggested next step: review the intermittent runs, or re-run with more repeats, before deciding."
+    elif kind == "partial_resolution":
+        fixed = pick("RESOLVED_FOR_SCENARIO")
+        left = [x for x in decision["scenarios"] if x["material"] and x["role"] == "scenario"
+                and x["state"] not in ("RESOLVED_FOR_SCENARIO", "PRESERVED")]
+        if fixed:
+            para.append(f"The configuration from this report ({invocation(exps.get(fixed[0]))}) behaves as expected on "
+                        f"the versions that contain PR #{pr}.")
+        para.append("Not every configuration in the discussion is resolved: " + _join(
+            [f"`{x['scenario_id']}` from {'a comment' if x['origin'] == 'comment' else 'the report'}"
+             + (f" ({safe_url(x['source_url'])})" if safe_url(x["source_url"]) else "") + f" is {x['state']}" for x in left[:3]])
+            + ", so the evidence supports only a partial resolution.")
+        next_step = "Suggested next step: a maintainer should review the remaining configurations before deciding."
+    elif kind == "resolved_before_pr":
+        k, o = pick("RESOLVED_FOR_SCENARIO") or report_first[0]
+        older = [v for v in o["versions"] if v["version"] in (attr.get("older_failures") or [])]
+        parent = attr.get("parent") or {}
+        if older:
+            para.append(f"The reported behaviour was measured on {span(older)}, where {invocation(exps.get(k))} "
+                        f"{value_phrase((older[0].get('observed') or [''])[0])}.")
+        para.append(f"The commit just before PR #{pr} already {value_phrase((parent.get('observed') or [''])[0])}, and so "
+                    f"did the merge commit, so the evidence suggests this was already working before PR #{pr}: an "
+                    "earlier change resolved it, not this PR.")
+        next_step = ("No change to the issue is needed: it was already closed when the snapshot was recorded."
+                     if issue["recorded_state"]["state"] == "closed" else
+                     f"Suggested next step: if the maintainers agree, close this issue as resolved before #{pr}.")
         uncertainty.append("This covers only the configuration above.")
     elif kind == "still_reproducible":
         k, o = pick("STILL_REPRODUCIBLE")
@@ -376,16 +504,28 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
         if incomplete:
             uncertainty.append(f"{len(incomplete)} experiment{'s' if len(incomplete) != 1 else ''} did not produce valid "
                                "results on every planned version.")
+    if "evidence_incomplete" in modifiers:
+        ev = decision["evidence"]
+        uncertainty.append(f"Required evidence is incomplete ({ev['settled_observations']} of {ev['planned_observations']} "
+                           "planned observations have a valid result).")
+    if decision is not None and decision["evidence"]["remaining_checks"]:
+        uncertainty.append("Missing: " + "; ".join(md_text(c, 200) for c in decision["evidence"]["remaining_checks"][:3])
+                           + ("." if len(decision["evidence"]["remaining_checks"]) <= 3 else "; and more."))
+    if decision is not None and decision["contradictions"] and kind != "mixed_evidence":
+        uncertainty.append("Mixed evidence: " + "; ".join(f"`{c['scenario_id']}` ({c['origin']}) is {c['state']}"
+                                                         for c in decision["contradictions"][:3]) + ".")
     if "behaviour_change_via_control" in modifiers:
         uncertainty.append(f"A control from this report changed behaviour at PR #{pr}; a maintainer should check it is intended.")
     if "already_closed_review" in modifiers or "already_closed" in modifiers:
         state = issue["recorded_state"]
         when = f" ({state['closed_at'][:10]})" if state.get("closed_at") else ""
+        decisive = issue["valid_evidence"] and kind != "evidence_incomplete"  # incomplete evidence decides nothing
         uncertainty.append(f"The issue was already closed in the recorded snapshot{when}; "
                            + ("the evidence above suggests reviewing that decision or its explanation."
-                              if issue["valid_evidence"] else "nothing here confirms or contradicts that decision."))
+                              if decisive else "nothing here confirms or contradicts that decision."))
     if issue["valid_evidence"]:
-        uncertainty.append(f"Each version is an exact commit, run {_repeats_text(issue, versions)} in an isolated, offline container.")
+        uncertainty.append(actual_counts(decision["evidence"], vname) if decision is not None else
+                           f"Each version is an exact commit, run {_repeats_text(issue, versions)} in an isolated, offline container.")
 
     evidence = [f"[investigation record]({link('investigation.json')})"]
     if issue["observed"]:
@@ -398,7 +538,10 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
         body.append("**Limits:** " + " ".join(uncertainty))
     body.append("**Evidence:** " + ", ".join(evidence))
     body.append(_details(issue, mine, exps, scen, vname))
-    labels = [KINDS[kind]] + [KINDS[m] for m in modifiers]
+    if synthetic:
+        body.append(f"_Synthetic counterfactual ({md_text(synthetic.get('label', ''), 80)}): computed from a modified copy "
+                    "of recorded evidence for testing; not a recorded result._")
+    labels = [LABELS[kind]] + [LABELS[m] for m in modifiers]
     return {"kind": kind, "modifiers": modifiers, "labels": labels, "text": "\n\n".join(body).strip() + "\n"}
 
 

@@ -14,12 +14,22 @@ The stages are kept apart on purpose, because each one is a weaker claim than th
 * **coverage** ``complete``: every scenario taken from the report has an experiment, and every planned experiment
   has a valid observation on every planned version in every repeat. ``partial``: something ran but at least one
   scenario, experiment, version or repeat has no valid evidence. ``none``: nothing ran for this report.
-  Missing evidence is reported as missing, never as a failure of the fix.
+  Missing evidence is reported as missing, never as a failure of the fix. Repeats are counted as distinct accepted
+  repeats from the evidence ledger (decision.py), so a duplicate or copied run never stands in for a missing repeat.
 * **outcome group** (a partition of the selected reports, from the deterministic recommendation):
   ``closure_supported`` (for the tested scenario only), ``clarification`` (expected behaviour disputed) and
   ``further_investigation`` (everything else, including reports with nothing executed).
 """
 from __future__ import annotations
+
+try:
+    from . import decision as _decision
+except ImportError:  # loaded by path (site/build.py): load the sibling module the same way
+    import importlib.util as _util
+    from pathlib import Path as _Path
+    _spec = _util.spec_from_file_location("rr_decision", _Path(__file__).with_name("decision.py"))
+    _decision = _util.module_from_spec(_spec)
+    _spec.loader.exec_module(_decision)
 
 CLOSURE = "Evidence supports closure for the reported scenario"
 CLARIFY = "Clarify intended behaviour"
@@ -63,10 +73,7 @@ DISCOVERY_LABEL = {"explicit": "Explicitly linked", "linked": "Linked from a rel
 
 
 def _repeats(plan: dict | None, runs: list[dict]) -> int:
-    value = (plan or {}).get("repeats")
-    if isinstance(value, int) and value > 0:
-        return value
-    return max((r.get("repeat", 1) for r in runs), default=1) or 1
+    return _decision.planned_repeats(plan, runs)
 
 
 def recorded_state(related: dict, perspective: str, retrieved_at: str | None) -> dict:
@@ -82,7 +89,7 @@ def recorded_state(related: dict, perspective: str, retrieved_at: str | None) ->
 
 
 def issue_coverage(number: int, record: dict, outcomes: list[dict], recommendations: list[dict], runs: list[dict],
-                   repeats: int, retrieved_at: str | None = None) -> dict:
+                   repeats: int, retrieved_at: str | None = None, ledger: dict | None = None) -> dict:
     prefix = f"i{number}_"
     related = next((r for r in record.get("related", []) if r.get("number") == number), {})
     scenarios = [s for s in record.get("scenarios", []) if s["id"].startswith(prefix)]
@@ -91,19 +98,27 @@ def issue_coverage(number: int, record: dict, outcomes: list[dict], recommendati
     versions = [v["label"] for v in record.get("versions", [])]
     origin = {s["id"]: (s.get("extraction") or {}).get("origin") for s in scenarios}
 
+    led = ledger if ledger is not None else _decision.ledger(record, None, runs)
+    slots: dict = {}
+    for s in led["slots"]:
+        slots.setdefault((s["experiment_id"], s["version"]), []).append(s)
     exp_rows = []
     for e in experiments:
         per_version = {}
         for label in versions:
             obs = [o for r in runs if r.get("version") == label for o in r.get("observations", [])
                    if o.get("experiment_id") == e["id"]]
+            mine = slots.get((e["id"], label), [])
+            # one count per accepted repeat: duplicates, copies and rejected runs never add a repeat
             per_version[label] = {"observations": len(obs),
-                                  "valid": sum(o.get("classification") in VALID for o in obs),
-                                  "incompatible": sum(o.get("classification") == "incompatible" for o in obs),
-                                  "invalid": sum(o.get("classification") == "invalid" for o in obs)}
+                                  "valid": sum(s["state"] == "valid" for s in mine),
+                                  "incompatible": sum(s["state"] == "incompatible" for s in mine),
+                                  "invalid": sum(s["state"] in ("invalid", "stale", "conflicting") for s in mine),
+                                  "settled": sum(s["state"] in _decision.SETTLED for s in mine if s["required"]),
+                                  "required": sum(1 for s in mine if s["required"])}
         total = sum(v["observations"] for v in per_version.values())
         valid = sum(v["valid"] for v in per_version.values())
-        complete = bool(versions) and all(v["valid"] >= repeats for v in per_version.values())
+        complete = bool(versions) and all(v["required"] and v["settled"] >= v["required"] for v in per_version.values())
         exp_rows.append({"id": e["id"], "scenario_id": e["scenario_id"], "role": e.get("role", "scenario"),
                          "template": e.get("template"), "observations": total, "valid": valid,
                          "incompatible": sum(v["incompatible"] for v in per_version.values()),
@@ -119,7 +134,7 @@ def issue_coverage(number: int, record: dict, outcomes: list[dict], recommendati
         gaps.append({"scenario_id": sid, "origin": origin.get(sid), "reason": why, "category": reason_category(why)})
     for e in exp_rows:
         if not e["complete"]:
-            missing = len(versions) * repeats - e["valid"]
+            missing = max(0, len(versions) * repeats - e["valid"])
             gaps.append({"scenario_id": e["scenario_id"], "experiment_id": e["id"], "origin": origin.get(e["scenario_id"]),
                          "reason": f"{missing} of {len(versions) * repeats} planned observations have no valid evidence",
                          "category": "execution_incomplete"})
@@ -187,16 +202,20 @@ def issue_coverage(number: int, record: dict, outcomes: list[dict], recommendati
 
 
 def summarise(record: dict, outcomes: dict, recommendations: list[dict] | None, runs: list[dict], plan: dict | None = None,
-              retrieved: dict | None = None) -> dict:
+              retrieved: dict | None = None, ledger: dict | None = None) -> dict:
     """Per-issue coverage and the investigation totals. ``outcomes`` is the outcomes.json dict; ``recommendations``
-    defaults to its own list. ``retrieved`` maps an issue number to when its snapshot was retrieved."""
+    defaults to its own list. ``retrieved`` maps an issue number to when its snapshot was retrieved. ``ledger`` is
+    the evidence ledger from decision.py; without it one is built from ``plan`` and ``runs``."""
     recs = recommendations if recommendations is not None else outcomes.get("recommendations", [])
     repeats = _repeats(plan, runs)
+    led = ledger if ledger is not None else _decision.ledger(record, plan, runs)
     versions = len(record.get("versions", []))
-    issues = [issue_coverage(n, record, outcomes.get("outcomes", []), recs, runs, repeats, (retrieved or {}).get(n))
+    issues = [issue_coverage(n, record, outcomes.get("outcomes", []), recs, runs, repeats, (retrieved or {}).get(n), led)
               for n in record.get("selected", [])]
     expected_runs = versions * repeats if record.get("experiments") else 0
-    valid_runs = [r for r in runs if not r.get("infrastructure") and not r.get("problems")]
+    accepted = {i for i in led["accepted_index"]}
+    valid_runs = [r for i, r in enumerate(runs) if i in accepted and r.get("repeat", 1) <= repeats
+                  and not r.get("infrastructure") and not r.get("problems")]
     if not runs:
         status = "not_executed"
     elif len(valid_runs) < expected_runs:
