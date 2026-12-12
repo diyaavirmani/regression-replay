@@ -55,13 +55,29 @@ def test_the_infinity_claim_never_verifies_the_saved_date_run_and_stays_unapprov
         assert approved.analysis_id != r.analysis_id  # a re-analysis has its own identity
 
 
+ISSUE_524 = Path("/tmp/rr-1212/data/humanize-524-issue.json")  # read-only snapshot of the upstream issue
+
+
 def test_the_infinity_claim_is_typed_and_grounded():
     infinity = claim_file("examples/cases/humanize-524.claim.toml")
+    assert infinity.proof.input.callable == "naturaltime" and infinity.proof.input.exact
     assert infinity.proof.input.arguments[0].value == 'float("inf")'
-    assert infinity.proof.expected.kind == "does_not_raise" and infinity.proof.symptom.kind == "raises"
+    assert (infinity.proof.expected.kind, infinity.proof.expected.value) == ("equals", "'inf'")  # as naturaldelta
+    assert (infinity.proof.symptom.kind, infinity.proof.symptom.type) == ("raises", "OverflowError")
     with pytest.raises(ValueError, match="not quoted verbatim"):
         Claim.model_validate(infinity.model_dump() | {"proof": infinity.proof.model_dump() | {
-            "input": infinity.proof.input.model_dump() | {"quote": 'naturaltime(float( "inf"))'}}})
+            "input": infinity.proof.input.model_dump() | {"quote": 'for v in (float( "inf"), float("nan")):'}}})
+
+
+@pytest.mark.skipif(not ISSUE_524.is_file(), reason="the issue snapshot is kept outside the repository")
+def test_the_infinity_claim_quotes_the_issue_snapshot_verbatim():
+    issue = json.loads(ISSUE_524.read_text(encoding="utf-8"))
+    infinity = claim_file("examples/cases/humanize-524.claim.toml")
+    text = issue["title"] + "\n" + issue["body"].replace("\r\n", "\n")
+    assert infinity.issue_title == issue["title"] and infinity.source_url == issue["html_url"]
+    for quoted in (infinity.proof.input.quote, infinity.reported_symptom, infinity.triggering_input,
+                   "naturaldelta inf -> 'inf'"):
+        assert quoted in text, quoted
 
 
 def test_the_humanize_diagnostic_matches_its_requirements():

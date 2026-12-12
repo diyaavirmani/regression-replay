@@ -1,17 +1,29 @@
-# Claim for python-humanize/humanize #524 (rules v3 typed conditions). WRITTEN OFFLINE, 2026-12-12: no network access
-# was available, so the upstream report text could not be read. Every report field below restates the brief's
-# one-line summary ("naturaltime(float("inf")) still raises on both sides"), and the typed conditions quote these
-# fields. Re-read the upstream report and correct the wording before approving a run with this claim.
+# Claim for python-humanize/humanize #524, grounded in a read-only snapshot of the issue taken on 2026-12-12 (not
+# kept in this repository): /tmp/rr-1212/data/humanize-524-issue.json, sha256
+# 3dac414bee0a4323b4af4e94b5619a87785705e57a89fa88687269f91490fc36 (issue state open, created 2026-11-26), and
+# /tmp/rr-1212/data/humanize-524-comments.json (0 comments). issue_title, reported_symptom and triggering_input are
+# verbatim spans of that issue; the typed input quote is the issue's own code line that passes float("inf").
+# Scope: naturaltime only. The expected outcome is the reporter's ("The same result from all three", with
+# naturaldelta inf -> 'inf'); no maintainer has answered, so it is not an accepted specification.
 # Never approved and never executed. On the saved #479 run it is a retrospective re-analysis only.
 repository = "python-humanize/humanize"
 source_url = "https://github.com/python-humanize/humanize/issues/524"
-issue_title = "naturaltime(float(\"inf\")) raises OverflowError"
-reported_symptom = "naturaltime(float(\"inf\")) raises OverflowError (cannot convert float infinity to integer) instead of returning text."
-triggering_input = "naturaltime(float(\"inf\"))"
-expected_behavior = "naturaltime(float(\"inf\")) returns text instead of raising OverflowError."
-affected_component = "humanize.time.naturaltime"
-observable_assertion = "naturaltime(float(\"inf\")) returns text without raising OverflowError"
-out_of_scope = ["other non-finite inputs (nan, -inf) and precisedelta"]
+issue_title = "naturaltime() and precisedelta() raise OverflowError on float('inf'), unlike naturaldelta()"
+reported_symptom = "naturaltime inf -> OverflowError cannot convert float infinity to integer"
+triggering_input = """for f in (humanize.naturaldelta, humanize.naturaltime, humanize.precisedelta):
+    for v in (float("inf"), float("nan")):"""
+expected_behavior = "The same result from all three. naturaldelta inf -> 'inf'"
+affected_component = "humanize.time.naturaltime (the report traces it to _date_and_delta)"
+observable_assertion = "naturaltime(float(\"inf\")) returns 'inf', as naturaldelta does, instead of raising OverflowError"
+uncertainty = [
+    "The issue is open with no maintainer reply; the reporter asks whether inf should be handled like naturaldelta.",
+    "The report says #434 adds a test that expects naturaltime(inf) to raise, which contradicts this expectation.",
+]
+out_of_scope = [
+    "precisedelta(float(\"inf\")), the same report's second function (a separate claim)",
+    "float(\"nan\"), which the report says already returns 'nan'",
+    "finite values that are too large, such as 1e30, which the report says still raise",
+]
 
 [expected_failure]
 observable = "exception_raised"
@@ -20,15 +32,15 @@ exception_types = ["OverflowError"]
 [proof.input]
 callable = "naturaltime"
 exact = true
-quote = "naturaltime(float(\"inf\"))"
+quote = "    for v in (float(\"inf\"), float(\"nan\")):"
 
 [[proof.input.arguments]]
 position = 0
 value = "float(\"inf\")"
 
 [proof.expected]
-kind = "does_not_raise"
-type = "OverflowError"
+kind = "equals"
+value = "'inf'"
 
 [proof.symptom]
 kind = "raises"
