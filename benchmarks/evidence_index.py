@@ -51,7 +51,7 @@ def _short(selector: str) -> str:
 
 def load_inputs(root: Path = ROOT) -> dict:
     def j(path):
-        return json.loads(path.read_text())
+        return json.loads(path.read_text(encoding="utf-8"))
     registry = j(root / "benchmarks" / "runs.json")["runs"]
     reports = {e["run_id"]: j(root / "evidence" / e["run_id"] / "report.json") for e in registry}
     blocked = sorted(p for p in (root / "evidence").iterdir() if p.is_dir() and (p / "blocked.json").exists())
@@ -412,9 +412,9 @@ def _v2() -> str:
     """V2 investigation dashboards, listed separately from every V1 number on this page."""
     rows = []
     for inv in sorted((ROOT / "evidence" / "v2").glob("*/*/investigation.json")):
-        rec = json.loads(inv.read_text())
+        rec = json.loads(inv.read_text(encoding="utf-8"))
         res_path = inv.parent / "outcomes.json"
-        res = json.loads(res_path.read_text()) if res_path.exists() else {"executed": False, "runs": 0, "recommendations": []}
+        res = json.loads(res_path.read_text(encoding="utf-8")) if res_path.exists() else {"executed": False, "runs": 0, "recommendations": []}
         rel = inv.parent.relative_to(ROOT / "evidence").as_posix()
         sie = rec["sie"]["summary"]
         actions = sorted({r["action"] for r in res["recommendations"] if r.get("issue")})

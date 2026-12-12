@@ -132,7 +132,7 @@ class PublicRefs:
         if stored is not None:
             stored.parent.mkdir(parents=True, exist_ok=True)
             stored.write_text(json.dumps({"url": raw_url, "link": url, "access": "anonymous", "retrieved_at": retrieved,
-                                          "bytes": len(body), "sha256": digest(text), "text": text}, indent=1, sort_keys=True))
+                                          "bytes": len(body), "sha256": digest(text), "text": text}, indent=1, sort_keys=True), encoding="utf-8", newline="\n")
         self._used += 1
         self.records.append({"url": url, "status": "used", "reason": "anonymous public retrieval", "access": "anonymous",
                              "retrieved_at": retrieved, "sha256": digest(text), "from": "live"})

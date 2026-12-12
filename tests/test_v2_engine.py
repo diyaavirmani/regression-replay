@@ -177,7 +177,7 @@ def test_sie_live_records_and_replays_without_credentials(tmp_path):
     live = SieService("live", tmp_path / "rec", client, approved_policy(tmp_path, b), b, ledger=tmp_path / "ledger.jsonl")
     scores, call = live.score("discovery.rerank", "q", [("1", "a"), ("2", "b")], None, "p")
     assert scores == {"2": 0.9, "1": 0.1} and call.mode == "live" and call.request_id == "t-1"
-    stored = next((tmp_path / "rec").glob("*.json")).read_text()
+    stored = next((tmp_path / "rec").glob("*.json")).read_text(encoding="utf-8")
     assert "secret" not in stored and "Authorization" not in stored
     again = SieService("live", tmp_path / "rec", client, approved_policy(tmp_path, b), b)
     assert again.score("discovery.rerank", "q", [("1", "a"), ("2", "b")], None, "p")[1].mode == "recorded"

@@ -83,11 +83,11 @@ def test_stop_message_names_stage_store_and_options(tmp_path, monkeypatch):
 def test_stop_message_counts_recordings_in_a_store_for_another_run(tmp_path):
     store = tmp_path / "other-run"
     store.mkdir()
-    (store / "0123456789abcdef01234567.json").write_text("{}")
+    (store / "0123456789abcdef01234567.json").write_text("{}", encoding="utf-8", newline="\n")
     msg = v2cli.sie_stop_message(_missing_recording_service(store), store, published=tmp_path / "no-published")
     assert f"Store searched: {store} (1 recording, none for this exact request)" in msg
     placeholder = tmp_path / "no-published" / "<case>"
-    assert f"--sie-store {placeholder / 'sie'} --snapshots {placeholder / 'github'} --offline" in msg
+    assert f"--sie-store {(placeholder / 'sie').as_posix()} --snapshots {(placeholder / 'github').as_posix()} --offline" in msg
     assert "published recordings:" not in msg
 
 
@@ -222,7 +222,7 @@ def test_mode_line_never_contains_the_key(tmp_path, monkeypatch):
 
 
 def _load():
-    return json.loads((V2 / "sie_comparison.json").read_text()), json.loads((V2 / "results.json").read_text())
+    return json.loads((V2 / "sie_comparison.json").read_text(encoding="utf-8")), json.loads((V2 / "results.json").read_text(encoding="utf-8"))
 
 
 def _arm_mismatches(comparison: dict, results: dict) -> list[str]:
@@ -273,7 +273,7 @@ def test_click_sie_found_more_reports_with_equal_targets_selected():
 
 def test_sie_doc_figures_follow_the_committed_comparison():
     comparison, results = _load()
-    doc = (ROOT / "docs" / "sie-integration.md").read_text()
+    doc = (ROOT / "docs" / "sie-integration.md").read_text(encoding="utf-8")
     row = comparison["cases"]["click-3030"]
     w, wo = row["with_sie"], row["without_sie"]
     tw, two, targets = len(row["targets_selected_with_sie"]), len(row["targets_selected_without_sie"]), len(row["targets"])
@@ -292,5 +292,5 @@ def test_sie_doc_figures_follow_the_committed_comparison():
         comparison["cases"]["kestra-231"]["targets_selected_without_sie"] == [216]
     assert all(r["experimental_stages_ablation"][k] for r in results["cases"].values()
                for k in ("same_selection", "same_experiments", "same_plan_digest"))
-    top1 = json.loads((ROOT / "benchmarks" / "results" / "metrics.json").read_text())["top1_agreement"]
+    top1 = json.loads((ROOT / "benchmarks" / "results" / "metrics.json").read_text(encoding="utf-8"))["top1_agreement"]
     assert f"same first test on {top1['same_top1']} of {top1['queries']} queries" in doc

@@ -85,7 +85,7 @@ class GitHub:
         key = self._key(path, params)
         snap = self._snapshot(key)
         if snap is not None and snap.exists():
-            stored = json.loads(snap.read_text())
+            stored = json.loads(snap.read_text(encoding="utf-8"))
             self.requests.append({"url": url, "retrieved_at": stored["retrieved_at"], "from": "snapshot"})
             return stored["data"]
         if self.offline:
@@ -94,7 +94,7 @@ class GitHub:
         retrieved = _now()
         if snap is not None:
             snap.parent.mkdir(parents=True, exist_ok=True)
-            snap.write_text(json.dumps({"url": url, "retrieved_at": retrieved, "data": data}, indent=1, sort_keys=True))
+            snap.write_text(json.dumps({"url": url, "retrieved_at": retrieved, "data": data}, indent=1, sort_keys=True), encoding="utf-8", newline="\n")
         self.requests.append({"url": url, "retrieved_at": retrieved, "from": "live"})
         return data
 

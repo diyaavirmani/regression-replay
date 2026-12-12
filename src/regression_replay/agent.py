@@ -38,7 +38,7 @@ def now() -> str:
 
 
 def load_claim(path: Path) -> Claim:
-    data = tomllib.loads(path.read_text(encoding="utf-8")) if path.suffix == ".toml" else json.loads(path.read_text())
+    data = tomllib.loads(path.read_text(encoding="utf-8")) if path.suffix == ".toml" else json.loads(path.read_text(encoding="utf-8"))
     return Claim.model_validate(data)
 
 
@@ -58,38 +58,38 @@ class Run:
     def transition(self, state: str, detail: str = "", **data) -> None:
         assert state in STATES, state
         event = {"timestamp": now(), "run_id": self.run_id, "state": state, "detail": detail, **data}
-        with (self.dir / "events.jsonl").open("a", encoding="utf-8") as fh:
+        with (self.dir / "events.jsonl").open("a", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(event, sort_keys=True) + "\n")
 
     def events(self) -> list[dict]:
         path = self.dir / "events.jsonl"
-        return [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
+        return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
 
     def state(self) -> str:
         events = self.events()
         return events[-1]["state"] if events else "RECEIVED"
 
     def plan(self) -> ReplayPlan:
-        return ReplayPlan.model_validate_json(self.plan_path.read_text())
+        return ReplayPlan.model_validate_json(self.plan_path.read_text(encoding="utf-8"))
 
     def save_plan(self, plan: ReplayPlan) -> None:
-        self.plan_path.write_text(plan.model_dump_json(indent=2))
+        self.plan_path.write_text(plan.model_dump_json(indent=2), encoding="utf-8", newline="\n")
 
     def pool(self) -> CandidatePool:
-        return CandidatePool.model_validate_json((self.dir / "pool.json").read_text())
+        return CandidatePool.model_validate_json((self.dir / "pool.json").read_text(encoding="utf-8"))
 
     def approvals(self) -> list[Approval]:
         path = self.dir / "approvals.json"
-        return [Approval.model_validate(a) for a in json.loads(path.read_text())] if path.exists() else []
+        return [Approval.model_validate(a) for a in json.loads(path.read_text(encoding="utf-8"))] if path.exists() else []
 
     def add_approval(self, approval: Approval) -> None:
         current = [a.model_dump() for a in self.approvals()] + [approval.model_dump()]
-        (self.dir / "approvals.json").write_text(json.dumps(current, indent=2))
+        (self.dir / "approvals.json").write_text(json.dumps(current, indent=2), encoding="utf-8", newline="\n")
 
     def results(self) -> list[dict]:
         out = []
         for path in sorted(self.dir.glob("attempt-*/attempt.json")):
-            out.append(json.loads(path.read_text()))
+            out.append(json.loads(path.read_text(encoding="utf-8")))
         return out
 
 
@@ -158,12 +158,12 @@ class Agent:
         if claim.clarification_required:
             run.transition("UNVERIFIED", "the report needs clarification before any test can be chosen",
                            question=claim.clarification_required)
-            (run.dir / "claim.json").write_text(claim.model_dump_json(indent=2))
+            (run.dir / "claim.json").write_text(claim.model_dump_json(indent=2), encoding="utf-8", newline="\n")
             return run
         policy.authorize("inspect_diff", inputs={"baseline": base, "candidate": head})
         policy.authorize("discover_tests", inputs={"adapter": self.profile.adapter.kind})
         pool = discover(self.repo, self.profile, base, head, self.docker, run.dir / "discovery")
-        (run.dir / "pool.json").write_text(pool.model_dump_json(indent=2))
+        (run.dir / "pool.json").write_text(pool.model_dump_json(indent=2), encoding="utf-8", newline="\n")
         run.transition("TESTS_DISCOVERED", f"{len(pool.candidates)} candidate tests", pool_fingerprint=pool.fingerprint(),
                        candidate_count=len(pool.candidates), notes=pool.discovery_notes[:20])
         if not pool.candidates:
@@ -179,7 +179,7 @@ class Agent:
             except RankingError as exc:
                 errors[name] = str(exc)
                 run.audit.record("rank_tests", "permitted", "not required", f"{name} ranking failed", result=str(exc))
-        (run.dir / "rankings.json").write_text(json.dumps([r.model_dump() for r in rankings], indent=2))
+        (run.dir / "rankings.json").write_text(json.dumps([r.model_dump() for r in rankings], indent=2), encoding="utf-8", newline="\n")
         primary = next((r for r in rankings if r.strategy == strategy), None)
         run.transition("CANDIDATES_RANKED", "rankings over the identical pool and query",
                        rankings={r.strategy: [e.candidate_id for e in r.entries[:5]] for r in rankings},
@@ -210,9 +210,9 @@ class Agent:
                                                 "run the selected test in disposable, network-less containers",
                                                 "apply the listed test-only overlay to the baseline snapshot",
                                                 "write local reports"],
-                          notes=[f"{k} ranking unavailable: {v}" for k, v in errors.items()])
+                          notes=[f"{k} ranking unavailable: {v}" for k, v in errors.items()], scope_version=2)
         run.save_plan(plan)
-        (run.dir / "claim.json").write_text(claim.model_dump_json(indent=2))
+        (run.dir / "claim.json").write_text(claim.model_dump_json(indent=2), encoding="utf-8", newline="\n")
         run.transition("PLAN_CREATED", f"attempt 1: {chosen.selector}", selector=chosen.selector,
                        selected_by=selected_by, overlays=[o.path for o in first.overlays])
         policy.authorize("validate_action", inputs={"scope_digest_for": "attempt 1"})
@@ -254,7 +254,7 @@ class Agent:
                 return run.state()
             scope = plan.scope(attempt)
             policy.authorize("validate_action", scope, {"attempt": attempt.attempt})
-            if not any(a.scope_digest == scope_digest(scope) for a in policy.approvals):
+            if not policy.approved(scope):
                 run.transition("AWAITING_APPROVAL", f"attempt {attempt.attempt} needs approval", scope=scope)
                 return "AWAITING_APPROVAL"
             run.transition("APPROVED", f"attempt {attempt.attempt} approved", scope_digest=scope_digest(scope))
@@ -305,7 +305,7 @@ class Agent:
         strategy = plan.primary_strategy
         ranking = rank(strategy, query, pool, self.sie, self.model, exclude=tried)  # RankingError: caller decides
         plan.rankings.append(ranking)
-        (run.dir / "rankings.json").write_text(json.dumps([r.model_dump() for r in plan.rankings], indent=2))
+        (run.dir / "rankings.json").write_text(json.dumps([r.model_dump() for r in plan.rankings], indent=2), encoding="utf-8", newline="\n")
         chosen = by_id[ranking.top()]
         if chosen.id in tried:
             return None

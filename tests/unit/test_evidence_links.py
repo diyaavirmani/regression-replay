@@ -16,7 +16,7 @@ BUNDLES = sorted(p for p in EVIDENCE.iterdir() if p.is_dir() and (p / "plan.json
 
 
 def local_links(report: Path) -> list[str]:
-    text = report.read_text()
+    text = report.read_text(encoding="utf-8")
     found = re.findall(r'href="([^"]+)"', text) if report.suffix == ".html" else re.findall(r"\]\(([^)]+)\)", text)
     return [unquote(link) for link in found if not urlparse(link).scheme and not link.startswith("#")]
 
@@ -32,7 +32,7 @@ def assert_links_resolve(bundle: Path) -> int:
 
 
 def assert_links_match_records(bundle: Path) -> int:
-    report = json.loads((bundle / "report.json").read_text())
+    report = json.loads((bundle / "report.json").read_text(encoding="utf-8"))
     html_side_links = {link for link in local_links(bundle / "report.html") if link.endswith("side.json")}
     seen = set()
     for attempt in report["attempts"]:
@@ -41,7 +41,7 @@ def assert_links_match_records(bundle: Path) -> int:
             ev = run["evidence"]
             assert ev["status"] == "ok", f"{bundle.name}: {ev}"
             assert ev["side_json"].startswith(f"attempt-{number}/{run['side']}-{run['repeat']}/")
-            stored = json.loads((bundle / ev["side_json"]).read_text())
+            stored = json.loads((bundle / ev["side_json"]).read_text(encoding="utf-8"))
             assert (stored["side"], stored["repeat"], stored["revision"], stored["selector"]) == \
                    (run["side"], run["repeat"], run["revision"], selector)
             assert stored["revision"] == report["plan"]["baseline" if run["side"] == "baseline" else "candidate"]
@@ -66,7 +66,7 @@ def test_reports_regenerate_identically_from_committed_evidence(tmp_path):
         shutil.copytree(bundle, copy)
         write_reports(copy, index=False)
         for name in ("report.html", "report.md", "report.json"):
-            assert (copy / name).read_text() == (bundle / name).read_text(), \
+            assert (copy / name).read_text(encoding="utf-8") == (bundle / name).read_text(encoding="utf-8"), \
                 f"{bundle.name}/{name} is stale: run `python benchmarks/evaluate.py reports`"
 
 
@@ -79,7 +79,7 @@ def test_bundle_relocated_to_an_unrelated_directory(tmp_path, bundle):
     write_reports(elsewhere, index=False)               # and a report rendered in the new place
     assert assert_links_resolve(elsewhere) > 0
     assert_links_match_records(elsewhere)
-    assert str(tmp_path) not in (elsewhere / "report.html").read_text()
+    assert str(tmp_path) not in (elsewhere / "report.html").read_text(encoding="utf-8")
 
 
 def test_local_run_layout_links_full_logs(tmp_path):
@@ -89,7 +89,7 @@ def test_local_run_layout_links_full_logs(tmp_path):
     for tail in run.rglob("std*.tail.txt"):
         tail.rename(tail.with_name(tail.name.replace(".tail", "")))
     write_reports(run, index=False)
-    report = json.loads((run / "report.json").read_text())
+    report = json.loads((run / "report.json").read_text(encoding="utf-8"))
     assert all(r["evidence"]["stdout"].endswith("/stdout.txt") for a in report["attempts"] for r in a["runs"])
     assert_links_resolve(run)
 
@@ -99,11 +99,11 @@ def test_a_side_record_that_disagrees_is_not_linked(tmp_path):
     run = tmp_path / bundle.name
     shutil.copytree(bundle, run)
     side = run / "attempt-1" / "candidate-1" / "side.json"
-    record = json.loads(side.read_text())
+    record = json.loads(side.read_text(encoding="utf-8"))
     record["revision"] = "0" * 40
-    side.write_text(json.dumps(record))
+    side.write_text(json.dumps(record), encoding="utf-8", newline="\n")
     write_reports(run, index=False)
-    rows = json.loads((run / "report.json").read_text())["attempts"][0]["runs"]
+    rows = json.loads((run / "report.json").read_text(encoding="utf-8"))["attempts"][0]["runs"]
     bad = next(r for r in rows if r["side"] == "candidate" and r["repeat"] == 1)
     assert bad["evidence"]["status"] == "mismatch"
-    assert "candidate-1/side.json" not in (run / "report.html").read_text()
+    assert "candidate-1/side.json" not in (run / "report.html").read_text(encoding="utf-8")

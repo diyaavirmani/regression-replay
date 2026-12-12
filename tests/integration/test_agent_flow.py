@@ -32,7 +32,7 @@ class Recorder:
         out = run_dir / f"attempt-{attempt.attempt}"
         out.mkdir(parents=True, exist_ok=True)
         decision = Decision(verdict, [f"scripted {verdict}"])
-        (out / "attempt.json").write_text(json.dumps({"attempt": attempt.model_dump(), "decision": decision.to_dict(), "runs": []}))
+        (out / "attempt.json").write_text(json.dumps({"attempt": attempt.model_dump(), "decision": decision.to_dict(), "runs": []}), encoding="utf-8", newline="\n")
         return [], decision
 
 
@@ -141,9 +141,9 @@ def test_an_edited_claim_cannot_reuse_its_approval(setup):
     monkeypatch.setattr(agent_module, "run_attempt", recorder)
     run = agent.plan(claim, base, head, strategy="bm25", strategies=("changed_first", "bm25"))
     approve(run)
-    data = json.loads(run.plan_path.read_text())
+    data = json.loads(run.plan_path.read_text(encoding="utf-8"))
     data["claim"]["expected_failure"]["conditions"] = []  # the stored claim_fingerprint is left unchanged
-    run.plan_path.write_text(json.dumps(data))
+    run.plan_path.write_text(json.dumps(data), encoding="utf-8", newline="\n")
     assert agent.execute(run) == "BLOCKED"
     assert recorder.executed == []
     assert "claim changed after planning" in run.events()[-1]["detail"]

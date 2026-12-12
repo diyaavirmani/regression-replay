@@ -25,11 +25,11 @@ RESULT_CLAIMS = re.compile(r"\b(We reproduced|reproduced the reported behaviour|
 
 def recorded(case: str, perspective: str = "after_merge"):
     d = V2 / case / perspective
-    record = json.loads((d / "investigation.json").read_text())
-    out = json.loads((d / "outcomes.json").read_text())
-    plan = json.loads((d / "plan.json").read_text()) if (d / "plan.json").exists() else {}
-    runs = [json.loads(p.read_text()) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
-    recs = json.loads((d / "regenerated" / "recommendations.json").read_text())["recommendations"]
+    record = json.loads((d / "investigation.json").read_text(encoding="utf-8"))
+    out = json.loads((d / "outcomes.json").read_text(encoding="utf-8"))
+    plan = json.loads((d / "plan.json").read_text(encoding="utf-8")) if (d / "plan.json").exists() else {}
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
+    recs = json.loads((d / "regenerated" / "recommendations.json").read_text(encoding="utf-8"))["recommendations"]
     return record, out, plan, runs, recs
 
 
@@ -73,7 +73,7 @@ def test_partitions_count_each_issue_once_even_with_follow_up_recommendations():
 
 def test_every_recorded_investigation_is_consistent_and_regenerated_files_are_current():
     for d in regenerate.investigations():
-        stored = json.loads((d / "regenerated" / "coverage.json").read_text())
+        stored = json.loads((d / "regenerated" / "coverage.json").read_text(encoding="utf-8"))
         assert stored["checks"] == [], d
     assert regenerate.main(["--check"]) == 0
 
@@ -90,10 +90,10 @@ def test_recorded_scenario_outcomes_match_a_fresh_computation_from_the_runs():
     """The regenerated outputs reuse the recorded outcomes; those outcomes must follow from the recorded runs."""
     for case in ("click-3030", "humanize-479"):
         d = V2 / case / "after_merge"
-        record = json.loads((d / "investigation.json").read_text())
-        out = json.loads((d / "outcomes.json").read_text())
+        record = json.loads((d / "investigation.json").read_text(encoding="utf-8"))
+        out = json.loads((d / "outcomes.json").read_text(encoding="utf-8"))
         versions = [VersionRef.model_validate(v) for v in record["versions"]]
-        runs = [ExecutionRun.model_validate_json(p.read_text()) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
+        runs = [ExecutionRun.model_validate_json(p.read_text(encoding="utf-8")) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
         stored = {o["experiment_id"]: o for o in out["outcomes"] if o["experiment_id"]}
         for e in record["experiments"]:
             if e["role"] == "contrast":
@@ -105,9 +105,9 @@ def test_recorded_scenario_outcomes_match_a_fresh_computation_from_the_runs():
 
 def test_unexecuted_issues_never_claim_reproduction():
     for d in regenerate.investigations():
-        cov = json.loads((d / "regenerated" / "coverage.json").read_text())
+        cov = json.loads((d / "regenerated" / "coverage.json").read_text(encoding="utf-8"))
         for i in cov["issues"]:
-            text = (d / "regenerated" / "drafts" / f"issue-{i['number']}.md").read_text()
+            text = (d / "regenerated" / "drafts" / f"issue-{i['number']}.md").read_text(encoding="utf-8")
             if i["coverage"] == "none":
                 assert not CLAIMS.search(text), (d, i["number"], CLAIMS.search(text))
             if not i["observed"]:
@@ -115,7 +115,7 @@ def test_unexecuted_issues_never_claim_reproduction():
             if i["observed"] and not i["valid_evidence"]:
                 assert i["reply"]["kind"] in ("infrastructure_failure", "invalid_evidence") and not RESULT_CLAIMS.search(text)
     # and the original drafts did make that claim, which is why they were regenerated
-    original = (V2 / "click-3030/after_merge/drafts/issue-3028.md").read_text()
+    original = (V2 / "click-3030/after_merge/drafts/issue-3028.md").read_text(encoding="utf-8")
     assert "re-ran" in original
 
 
@@ -153,16 +153,16 @@ def test_no_recommendation_or_draft_tells_anyone_to_keep_a_closed_issue_open():
     """A recommendation must make sense for the issue's recorded state (design review, decision integrity)."""
     checked = 0
     for inv in regenerate.investigations():
-        record = json.loads((inv / "investigation.json").read_text())
+        record = json.loads((inv / "investigation.json").read_text(encoding="utf-8"))
         state = {r["number"]: r.get("state") for r in record["related"]}
-        recs = json.loads((inv / "regenerated" / "recommendations.json").read_text())["recommendations"]
+        recs = json.loads((inv / "regenerated" / "recommendations.json").read_text(encoding="utf-8"))["recommendations"]
         for r in recs:
             if r["issue"] is not None and state.get(r["issue"]) == "closed":
                 checked += 1
                 assert "keep open" not in r["action"].lower(), (inv, r)
         for p in (inv / "regenerated" / "drafts").glob("issue-*.md"):
             if state.get(int(p.stem.split("-")[1])) == "closed":
-                assert not re.search(r"keep (this|it) open|reopen it", p.read_text(), re.I), p
+                assert not re.search(r"keep (this|it) open|reopen it", p.read_text(encoding="utf-8"), re.I), p
     assert checked
     issue_3085 = [r for r in recorded("click-3030")[4] if r["issue"] == 3085]
     assert issue_3085[0]["action"] == "Review the closure decision"
@@ -286,11 +286,11 @@ def test_v2_report_refuses_unsafe_links_and_labels_partial_runs(tmp_path):
     src = V2 / "click-3030" / "after_merge"
     d = tmp_path / "inv"
     shutil.copytree(src, d, ignore=shutil.ignore_patterns("regenerated", "report.*"))
-    rec = json.loads((d / "investigation.json").read_text())
+    rec = json.loads((d / "investigation.json").read_text(encoding="utf-8"))
     rec["pr_url"] = "javascript:alert(1)"
     rec["related"][0]["url"] = "data:text/html,<script>alert(1)</script>"
     rec["pr"]["title"] = "[click me](javascript:alert(1)) <img src=x onerror=alert(1)>"
-    (d / "investigation.json").write_text(json.dumps(rec))
+    (d / "investigation.json").write_text(json.dumps(rec), encoding="utf-8", newline="\n")
     for p in sorted((d / "executions").glob("8.3.1/run-*")):  # drop the last version's runs: execution is now partial
         shutil.rmtree(p)
     page, md = render(d)
@@ -306,7 +306,7 @@ def test_dashboard_audit_data_is_the_aggregation():
     spec.loader.exec_module(build)
     for key, slug in build.V2_CASES.items():
         case = build.v2_case(key, slug)
-        stored = json.loads((V2 / slug / "after_merge" / "regenerated" / "coverage.json").read_text())
+        stored = json.loads((V2 / slug / "after_merge" / "regenerated" / "coverage.json").read_text(encoding="utf-8"))
         assert case["coverage"]["counts"] == stored["counts"]
         assert [i["number"] for i in case["coverage"]["issues"]] == [i["number"] for i in stored["issues"]]
         assert {str(i["number"]) for i in case["coverage"]["issues"]} == set(case["regenerated"]["drafts"])

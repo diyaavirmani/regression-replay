@@ -20,12 +20,12 @@ RECORDINGS = {"inside": "kestra-231-guided-20261204T093818Z-b4ddbe",
 
 
 def _claim(symptom: str) -> Claim:
-    return Claim.model_validate(tomllib.loads((ROOT / "examples/cases" / f"{CLAIMS[symptom]}.claim.toml").read_text()))
+    return Claim.model_validate(tomllib.loads((ROOT / "examples/cases" / f"{CLAIMS[symptom]}.claim.toml").read_text(encoding="utf-8")))
 
 
 def _saved_runs(exercised: str) -> list[SideRun]:
     path = ROOT / "evidence" / RECORDINGS[exercised] / "attempt-1" / "attempt.json"
-    return [SideRun.model_validate(x) for x in json.loads(path.read_text())["runs"]]
+    return [SideRun.model_validate(x) for x in json.loads(path.read_text(encoding="utf-8"))["runs"]]
 
 
 def _diagnostic(symptom: str, exercised: str) -> str:

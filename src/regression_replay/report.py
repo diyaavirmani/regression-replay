@@ -128,7 +128,7 @@ def evidence_links(run_dir: Path, attempt_no: int, run: SideRun, records: dict) 
     path = records.get((attempt_no, run.side, run.repeat))
     if path is None:
         return {"status": "missing", "detail": "no side record is present for this run"}
-    stored = json.loads(path.read_text())
+    stored = json.loads(path.read_text(encoding="utf-8"))
     wrong = [k for k in ("side", "repeat", "revision", "selector") if stored.get(k) != getattr(run, k)]
     if wrong:
         return {"status": "mismatch", "detail": "side record disagrees on " + ", ".join(wrong)}
@@ -179,13 +179,13 @@ def sie_selection(plan: dict, attempt: dict, decision: dict, observed: dict, poo
 
 
 def load_run(run_dir: Path) -> dict:
-    plan = json.loads((run_dir / "plan.json").read_text()) if (run_dir / "plan.json").exists() else None
-    pool = json.loads((run_dir / "pool.json").read_text()) if (run_dir / "pool.json").exists() else {"candidates": []}
-    events = [json.loads(x) for x in (run_dir / "events.jsonl").read_text().splitlines()] if (run_dir / "events.jsonl").exists() else []
-    audit = [json.loads(x) for x in (run_dir / "audit.jsonl").read_text().splitlines()] if (run_dir / "audit.jsonl").exists() else []
-    approvals = json.loads((run_dir / "approvals.json").read_text()) if (run_dir / "approvals.json").exists() else []
-    attempts = [json.loads(p.read_text()) for p in sorted(run_dir.glob("attempt-*/attempt.json"))]
-    blocked = json.loads((run_dir / "blocked.json").read_text()) if (run_dir / "blocked.json").exists() else None
+    plan = json.loads((run_dir / "plan.json").read_text(encoding="utf-8")) if (run_dir / "plan.json").exists() else None
+    pool = json.loads((run_dir / "pool.json").read_text(encoding="utf-8")) if (run_dir / "pool.json").exists() else {"candidates": []}
+    events = [json.loads(x) for x in (run_dir / "events.jsonl").read_text(encoding="utf-8").splitlines()] if (run_dir / "events.jsonl").exists() else []
+    audit = [json.loads(x) for x in (run_dir / "audit.jsonl").read_text(encoding="utf-8").splitlines()] if (run_dir / "audit.jsonl").exists() else []
+    approvals = json.loads((run_dir / "approvals.json").read_text(encoding="utf-8")) if (run_dir / "approvals.json").exists() else []
+    attempts = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(run_dir.glob("attempt-*/attempt.json"))]
+    blocked = json.loads((run_dir / "blocked.json").read_text(encoding="utf-8")) if (run_dir / "blocked.json").exists() else None
     return {"plan": plan, "pool": pool, "events": events, "audit": audit, "approvals": approvals,
             "attempts": attempts, "blocked": blocked, "run_id": run_dir.name}
 
@@ -250,9 +250,9 @@ def write_reports(run, index: bool = True) -> dict[str, str]:
     summary = summarise(run_dir)
     summary_out = {k: v for k, v in summary.items() if k != "candidates"}
     summary_out["rankings"] = _rankings_table(summary["plan"], summary["candidates"]) if summary["plan"] else []
-    (run_dir / "report.json").write_text(json.dumps(summary_out, indent=2, default=str))
-    (run_dir / "report.md").write_text(render_markdown(summary_out))
-    (run_dir / "report.html").write_text(render_html(summary_out))
+    (run_dir / "report.json").write_text(json.dumps(summary_out, indent=2, default=str), encoding="utf-8", newline="\n")
+    (run_dir / "report.md").write_text(render_markdown(summary_out), encoding="utf-8", newline="\n")
+    (run_dir / "report.html").write_text(render_html(summary_out), encoding="utf-8", newline="\n")
     if index:  # local runs only; exported evidence bundles carry no history database
         from .history import record
         record(run_dir, summary_out)

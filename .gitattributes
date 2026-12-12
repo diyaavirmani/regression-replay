@@ -1,0 +1,6 @@
+# Line endings. Recorded evidence is checked byte for byte against recorded SHA-256 digests, and generated results are
+# regenerated and diffed, so Git must never rewrite these files, whatever core.autocrlf is set to (Windows clones
+# often convert LF to CRLF on checkout, which made `python benchmarks/recheck.py` fail every integrity check).
+* text=auto eol=lf
+evidence/** -text
+benchmarks/results/** -text

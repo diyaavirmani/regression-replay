@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("evaluate", ROOT / "benchmarks" / "evaluate.py")
 evaluate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(evaluate)
-REGISTRY = json.loads((ROOT / "benchmarks" / "runs.json").read_text())["runs"]
+REGISTRY = json.loads((ROOT / "benchmarks" / "runs.json").read_text(encoding="utf-8"))["runs"]
 
 
 def run(side, repeat, status, match=None, problems=(), **kw):
@@ -52,7 +52,7 @@ def test_comparison_on_recorded_evidence_only_differs_where_the_symptom_did_not_
     rows = [r for entry in REGISTRY for r in evaluate.evidence_rows(entry)]
     comparison = evaluate.compare_verifiers(rows)
     for r in rows:
-        record = json.loads((ROOT / r["evidence_path"] / "attempt.json").read_text())
+        record = json.loads((ROOT / r["evidence_path"] / "attempt.json").read_text(encoding="utf-8"))
         base = [x for x in record["runs"] if x["side"] == "baseline"]
         mismatch = all(x["status"] == "failed" and x["failure_match"] is False for x in base)
         assert (r["verdict"] != r["red_to_green_verdict"]) == (mismatch and r["red_to_green_verdict"] == "VERIFIED")
@@ -68,25 +68,25 @@ def test_comparison_on_recorded_evidence_only_differs_where_the_symptom_did_not_
 def test_committed_comparison_files_are_current():
     rows = [r for entry in REGISTRY for r in evaluate.evidence_rows(entry)]
     comparison = evaluate.compare_verifiers(rows)
-    assert json.loads((ROOT / "benchmarks" / "results" / "verifier_comparison.json").read_text()) == comparison
-    assert (ROOT / "benchmarks" / "results" / "verifier_comparison.md").read_text() == evaluate.verifier_markdown(comparison) + "\n"
+    assert json.loads((ROOT / "benchmarks" / "results" / "verifier_comparison.json").read_text(encoding="utf-8")) == comparison
+    assert (ROOT / "benchmarks" / "results" / "verifier_comparison.md").read_text(encoding="utf-8") == evaluate.verifier_markdown(comparison) + "\n"
 
 
 def test_sie_costs_count_each_recorded_response_once():
-    ranking_doc = json.loads((ROOT / "benchmarks" / "results" / "ranking.json").read_text())
+    ranking_doc = json.loads((ROOT / "benchmarks" / "results" / "ranking.json").read_text(encoding="utf-8"))
     costs = evaluate.sie_costs(REGISTRY, ranking_doc)
     # The same SIE response is repeated in plan.json and report.json; it must equal the rankings.json copy.
     for entry in REGISTRY:
         bundle = ROOT / "evidence" / entry["run_id"]
-        from_rankings = [r for r in json.loads((bundle / "rankings.json").read_text()) if r["strategy"] == "sie"]
-        from_plan = [r for r in json.loads((bundle / "plan.json").read_text())["rankings"] if r["strategy"] == "sie"]
+        from_rankings = [r for r in json.loads((bundle / "rankings.json").read_text(encoding="utf-8")) if r["strategy"] == "sie"]
+        from_plan = [r for r in json.loads((bundle / "plan.json").read_text(encoding="utf-8"))["rankings"] if r["strategy"] == "sie"]
         assert from_rankings == from_plan
     replay_runs = {e["run_id"] for e in REGISTRY if any(
-        r["strategy"] == "sie" for r in json.loads((ROOT / "evidence" / e["run_id"] / "rankings.json").read_text()))}
+        r["strategy"] == "sie" for r in json.loads((ROOT / "evidence" / e["run_id"] / "rankings.json").read_text(encoding="utf-8")))}
     assert set(costs["replay_plan_rankings"]["by_run"]) == replay_runs
     assert costs["replay_plan_rankings"]["credits"] == sum(costs["replay_plan_rankings"]["by_run"].values())
     assert costs["documented_total_credits"] == costs["benchmark_rankings"]["credits"] + costs["replay_plan_rankings"]["credits"]
     measured = [r for run in ranking_doc["runs"] for r in run["rows"] if r["strategy"] == "sie" and r["status"] == "measured"]
     assert costs["benchmark_rankings"]["calls"] == len(measured)
-    metrics = json.loads((ROOT / "benchmarks" / "results" / "metrics.json").read_text())
+    metrics = json.loads((ROOT / "benchmarks" / "results" / "metrics.json").read_text(encoding="utf-8"))
     assert metrics["sie_costs"] == costs

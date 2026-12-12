@@ -27,9 +27,9 @@ def test_demo_blocked_command_launches_nothing(tmp_path, capsys):
     assert [r["tool"] for r in record["requests"]][0] == "push_branch"
     assert all(r["allowed"] is False and r["approval"] == "denied" for r in record["requests"])
     run = next(tmp_path.iterdir())
-    audit = [json.loads(line) for line in (run / "audit.jsonl").read_text().splitlines()]
+    audit = [json.loads(line) for line in (run / "audit.jsonl").read_text(encoding="utf-8").splitlines()]
     assert {e["tool"] for e in audit if e["decision"] == "denied"} >= {"push_branch", "force_push"}
-    assert json.loads((run / "events.jsonl").read_text().splitlines()[-1])["state"] == "BLOCKED"
+    assert json.loads((run / "events.jsonl").read_text(encoding="utf-8").splitlines()[-1])["state"] == "BLOCKED"
 
 
 def test_unknown_and_destructive_tools_are_denied(tmp_path):
@@ -61,5 +61,5 @@ def test_read_only_tools_need_no_approval(tmp_path):
 def test_audit_log_scrubs_credentials(tmp_path):
     audit = AuditLog(tmp_path / "a.jsonl", "r")
     audit.record("rank_tests", "permitted", "not required", "x", inputs={"api_key": "s3cr3t", "nested": {"token": "t"}})
-    text = (tmp_path / "a.jsonl").read_text()
+    text = (tmp_path / "a.jsonl").read_text(encoding="utf-8")
     assert "s3cr3t" not in text and '"t"' not in text
