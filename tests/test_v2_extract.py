@@ -42,7 +42,8 @@ def test_version_roles_reported_and_inferred():
     bad, good, facts = classify_versions("I have noticed since upgrading to 1.2.0 from 1.1.0 that it fails.", TAGS, "u")
     assert bad == ["1.2.0"] and good == ["1.1.0"] and {f.basis for f in facts} == {"reported"}
     bad, good, facts = classify_versions("With 1.1.0, this produced x, but in 1.2.0 it produces y; a regression.", TAGS, "u")
-    assert bad == ["1.2.0"] and good == ["1.1.0"] and all(f.basis == "inferred" for f in facts)
+    # "a regression" is the clause next to 1.2.0 (reported); 1.1.0 is the other version of a regression report (inferred)
+    assert bad == ["1.2.0"] and good == ["1.1.0"] and {f.value: f.basis for f in facts} == {"1.2.0": "reported", "1.1.0": "inferred"}
     assert classify_versions("Python 3.13.2 and werkzeug==3.1.3", TAGS, "u")[:2] == ([], [])
 
 

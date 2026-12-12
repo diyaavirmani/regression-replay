@@ -1,0 +1,76 @@
+{
+"data": [
+{
+"author_association": "MEMBER",
+"body": "Thanks for the clear report! We will work on this",
+"created_at": "2025-09-24T17:11:20Z",
+"html_url": "https://github.com/pallets/click/issues/3084#issuecomment-3329912479",
+"id": 3329912479,
+"minimized": null,
+"pin": null,
+"updated_at": "2025-09-24T17:11:20Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3329912479",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"author_association": "NONE",
+"body": "MkDocs seems to be affected by this again, like with version 8.2.2. Here's how it declares its boolean flags: https://github.com/mkdocs/mkdocs/blob/f68e5fc18d3cd3811dbddfdeda1a57721f9e2e4e/mkdocs/__main__.py#L253-L264. Should MkDocs change something or is Click 8.3.0 suffering from the same kind of issue as 8.2.2?",
+"created_at": "2025-10-02T12:42:12Z",
+"html_url": "https://github.com/pallets/click/issues/3084#issuecomment-3361051459",
+"id": 3361051459,
+"minimized": null,
+"pin": null,
+"updated_at": "2025-10-02T12:42:12Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3361051459",
+"user": {
+"html_url": "https://github.com/pawamoy",
+"id": 3999221,
+"login": "pawamoy",
+"url": "https://api.github.com/users/pawamoy"
+}
+},
+{
+"author_association": "MEMBER",
+"body": "This is still broken in 8.3.0. ",
+"created_at": "2025-10-02T21:25:12Z",
+"html_url": "https://github.com/pallets/click/issues/3084#issuecomment-3363141588",
+"id": 3363141588,
+"minimized": null,
+"pin": null,
+"updated_at": "2025-10-02T21:25:12Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3363141588",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"author_association": "NONE",
+"body": "Could we know if this will be fixed and what would be the timeline for it? looks like v8.3.1 does not contain that fix, no?",
+"created_at": "2025-11-19T09:03:02Z",
+"html_url": "https://github.com/pallets/click/issues/3084#issuecomment-3551577712",
+"id": 3551577712,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2025-11-19T14:43:17Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3551577712",
+"user": {
+"html_url": "https://github.com/uriii3",
+"id": 45894267,
+"login": "uriii3",
+"url": "https://api.github.com/users/uriii3"
+}
+}
+],
+"retrieved_at": "2026-12-12T07:34:59+00:00",
+"url": "https://api.github.com/repos/pallets/click/issues/3084/comments?page=1&per_page=100"
+}

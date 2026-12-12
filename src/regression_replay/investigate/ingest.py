@@ -131,26 +131,52 @@ def ingest_pr(gh: GitHub, owner: str, repo: str, number: int, cutoff: str | None
     return record
 
 
+TIMELINE_EVENTS = ("marked_as_duplicate", "transferred", "closed", "reopened", "cross-referenced", "connected", "referenced")
+COMMENT_PAGES = 3  # issue_comments reads up to this many pages of 100
+
+
 def ingest_issue(gh: GitHub, owner: str, repo: str, number: int, cutoff: str | None, retrieved: str,
-                 max_comments: int = 60) -> tuple[dict, list[Document], list[dict]]:
-    """The issue, its visible comments (as documents) and its timeline events of interest."""
+                 max_comments: int = 60, diagnostics: list | None = None) -> tuple[dict, list[Document], list[dict]]:
+    """The issue, its visible comments (as documents) and its timeline events of interest.
+
+    Visibility is applied before the comment limit, so comments after the cutoff never take the place of earlier
+    ones. Every limit that drops something is reported in ``diagnostics`` (kind ``comments_truncated``,
+    ``comments_after_cutoff``, ``comment_pages_exhausted``, ``timeline_unavailable``)."""
     issue = gh.issue(owner, repo, number)
     docs = [Document(_source("issue", issue, number, retrieved), issue.get("body") or "", issue.get("title", ""))]
-    for c in gh.issue_comments(owner, repo, number)[:max_comments]:
-        if visible(c.get("created_at", ""), cutoff):
-            docs.append(Document(_source("issue_comment", c, number, retrieved), c.get("body") or ""))
+    comments = gh.issue_comments(owner, repo, number)
+    shown = [c for c in comments if visible(c.get("created_at", ""), cutoff)]
+    if diagnostics is not None:
+        if len(comments) >= COMMENT_PAGES * 100:
+            diagnostics.append({"kind": "comment_pages_exhausted", "issue": number, "message":
+                                f"#{number}: {len(comments)} comments were read, the most the reader fetches; later comments "
+                                "may exist and were not read"})
+        if len(shown) < len(comments):
+            diagnostics.append({"kind": "comments_after_cutoff", "issue": number, "count": len(comments) - len(shown),
+                                "message": f"#{number}: {len(comments) - len(shown)} comment(s) created after the cutoff "
+                                           "were not read"})
+        if len(shown) > max_comments:
+            diagnostics.append({"kind": "comments_truncated", "issue": number, "count": len(shown) - max_comments,
+                                "message": f"#{number}: only the first {max_comments} of {len(shown)} visible comments "
+                                           "were read"})
+    for c in shown[:max_comments]:
+        docs.append(Document(_source("issue_comment", c, number, retrieved), c.get("body") or ""))
     events = []
     try:
         for ev in gh.timeline(owner, repo, number):
-            if ev.get("event") in ("marked_as_duplicate", "transferred", "closed", "reopened", "cross-referenced") and \
-                    visible(ev.get("created_at", ""), cutoff):
+            if ev.get("event") in TIMELINE_EVENTS and visible(ev.get("created_at", ""), cutoff):
                 src = (ev.get("source") or {}).get("issue") or {}
                 m = re.search(r"/repos/([\w.-]+/[\w.-]+)/issues/", src.get("url") or "")
                 events.append({"event": ev.get("event"), "created_at": ev.get("created_at", ""),
                                "actor": (ev.get("actor") or {}).get("login", ""), "source_number": src.get("number"),
-                               "source_repo": m.group(1) if m else None, "source_is_pr": "pull_request" in src})
+                               "source_repo": m.group(1) if m else None, "source_is_pr": "pull_request" in src,
+                               **({"commit_id": ev["commit_id"]} if ev.get("commit_id") else {})})
     except GitHubError:
         events.append({"event": "timeline unavailable"})
+        if diagnostics is not None:
+            diagnostics.append({"kind": "timeline_unavailable", "issue": number,
+                                "message": f"#{number}: the timeline could not be read; links, closures and duplicates "
+                                           "from it are missing"})
     return issue, docs, events
 
 

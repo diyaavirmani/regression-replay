@@ -1,0 +1,101 @@
+{
+"data": [
+{
+"author": null,
+"commit": {
+"author": {
+"date": "2025-10-07T15:22:09Z",
+"email": "animesh@Animeshs-MacBook-Air.local",
+"name": "Animesh Tripathi"
+},
+"comment_count": 0,
+"committer": {
+"date": "2025-11-19T20:45:44Z",
+"email": "sirosen@globus.org",
+"name": "Stephen Rosen"
+},
+"message": "Fix #3084: Correct flag optional value behavior and add comprehensive tests\n\n- [pre-commit.ci lite] apply automatic fixes\n- added required test in test_options, removed seperate test files. Maintained consistency throughout the docs.\n- Fixed Missing indentaion in CHANGES.rst\n\nCo-authored-by: Stephen Rosen <1300022+sirosen@users.noreply.github.com>",
+"tree": {
+"sha": "6ad682c6292cf470c5c1e0f3182e92ee7223607a",
+"url": "https://api.github.com/repos/pallets/click/git/trees/6ad682c6292cf470c5c1e0f3182e92ee7223607a"
+},
+"url": "https://api.github.com/repos/pallets/click/git/commits/91de59c6c8abc8251e7af551cd4546cc964288af",
+"verification": {
+"payload": null,
+"reason": "unsigned",
+"signature": null,
+"verified": false,
+"verified_at": null
+}
+},
+"committer": {
+"html_url": "https://github.com/sirosen",
+"id": 1300022,
+"login": "sirosen",
+"url": "https://api.github.com/users/sirosen"
+},
+"html_url": "https://github.com/pallets/click/commit/91de59c6c8abc8251e7af551cd4546cc964288af",
+"parents": [
+{
+"html_url": "https://github.com/pallets/click/commit/7f7bbe4569ea68e8dabee232eade069ef3310aea",
+"sha": "7f7bbe4569ea68e8dabee232eade069ef3310aea",
+"url": "https://api.github.com/repos/pallets/click/commits/7f7bbe4569ea68e8dabee232eade069ef3310aea"
+}
+],
+"sha": "91de59c6c8abc8251e7af551cd4546cc964288af",
+"url": "https://api.github.com/repos/pallets/click/commits/91de59c6c8abc8251e7af551cd4546cc964288af"
+},
+{
+"author": {
+"html_url": "https://github.com/sirosen",
+"id": 1300022,
+"login": "sirosen",
+"url": "https://api.github.com/users/sirosen"
+},
+"commit": {
+"author": {
+"date": "2025-11-19T21:06:11Z",
+"email": "sirosen@globus.org",
+"name": "Stephen Rosen"
+},
+"comment_count": 0,
+"committer": {
+"date": "2025-11-19T21:07:25Z",
+"email": "sirosen@globus.org",
+"name": "Stephen Rosen"
+},
+"message": "Cleanup changes to fix flag_value bug",
+"tree": {
+"sha": "00e4ad8027ca662cd109a8573e93b8f29623ff00",
+"url": "https://api.github.com/repos/pallets/click/git/trees/00e4ad8027ca662cd109a8573e93b8f29623ff00"
+},
+"url": "https://api.github.com/repos/pallets/click/git/commits/955ca492a6b9e8de0660dae1c415568ca6f9c4b3",
+"verification": {
+"payload": null,
+"reason": "unsigned",
+"signature": null,
+"verified": false,
+"verified_at": null
+}
+},
+"committer": {
+"html_url": "https://github.com/sirosen",
+"id": 1300022,
+"login": "sirosen",
+"url": "https://api.github.com/users/sirosen"
+},
+"html_url": "https://github.com/pallets/click/commit/955ca492a6b9e8de0660dae1c415568ca6f9c4b3",
+"parents": [
+{
+"html_url": "https://github.com/pallets/click/commit/91de59c6c8abc8251e7af551cd4546cc964288af",
+"sha": "91de59c6c8abc8251e7af551cd4546cc964288af",
+"url": "https://api.github.com/repos/pallets/click/commits/91de59c6c8abc8251e7af551cd4546cc964288af"
+}
+],
+"sha": "955ca492a6b9e8de0660dae1c415568ca6f9c4b3",
+"url": "https://api.github.com/repos/pallets/click/commits/955ca492a6b9e8de0660dae1c415568ca6f9c4b3"
+}
+],
+"retrieved_at": "2026-12-12T07:34:50+00:00",
+"url": "https://api.github.com/repos/pallets/click/pulls/3152/commits?page=1&per_page=100"
+}

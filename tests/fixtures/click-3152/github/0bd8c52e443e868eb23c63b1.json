@@ -1,0 +1,1125 @@
+{
+"data": [
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-12-25T21:42:24Z",
+"event": "issue_type_added",
+"id": 21753456549,
+"intent": null,
+"issue_type": {
+"color": "blue",
+"id": 2218509,
+"name": "Feature"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/21753456549"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-12-25T21:42:25Z",
+"event": "labeled",
+"id": 21753456574,
+"intent": null,
+"label": {
+"color": "207de5",
+"name": "docs"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/21753456574"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-12-25T21:42:25Z",
+"event": "labeled",
+"id": 21753456575,
+"intent": null,
+"label": {
+"color": "fbca04",
+"name": "good first issue"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/21753456575"
+},
+{
+"actor": {
+"html_url": "https://github.com/developer-rpai",
+"id": 41351936,
+"login": "developer-rpai",
+"url": "https://api.github.com/users/developer-rpai"
+},
+"author_association": "NONE",
+"body": "@Rowlando13 I've found few duplicates and problems with clarification of arguments, in General Reference section. Can you please assign me this issue, as I would like to cover more sections once initial iterations are approved",
+"created_at": "2025-12-31T13:04:56Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3702175348",
+"id": 3702175348,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-22T04:44:09Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3702175348",
+"user": {
+"html_url": "https://github.com/developer-rpai",
+"id": 41351936,
+"login": "developer-rpai",
+"url": "https://api.github.com/users/developer-rpai"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-12-31T13:04:57Z",
+"event": "mentioned",
+"id": 21808558496,
+"url": "https://api.github.com/repos/pallets/click/issues/events/21808558496"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-12-31T13:04:57Z",
+"event": "subscribed",
+"id": 21808558498,
+"url": "https://api.github.com/repos/pallets/click/issues/events/21808558498"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"author_association": "MEMBER",
+"body": "The general reference section is 20 plus files. Lets start with one. Which one or would you like to work on? ",
+"created_at": "2026-01-01T09:41:37Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3703476838",
+"id": 3703476838,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-01T09:41:37Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3703476838",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/AmoghDeshmukh",
+"id": 71930347,
+"login": "AmoghDeshmukh",
+"url": "https://api.github.com/users/AmoghDeshmukh"
+},
+"author_association": "NONE",
+"body": "Hello, I want to contribute on this issue. Should I proceed with it?",
+"created_at": "2026-01-01T13:06:46Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3703673953",
+"id": 3703673953,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-22T04:44:12Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3703673953",
+"user": {
+"html_url": "https://github.com/AmoghDeshmukh",
+"id": 71930347,
+"login": "AmoghDeshmukh",
+"url": "https://api.github.com/users/AmoghDeshmukh"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/developer-rpai",
+"id": 41351936,
+"login": "developer-rpai",
+"url": "https://api.github.com/users/developer-rpai"
+},
+"author_association": "NONE",
+"body": "> The general reference section is 20 plus files. Lets start with one. Which one or would you like to work on?\n\nI found a typo and a logical inconsistency in documentation pages for `src/click/core.py` and `src/click/decorators.py` modules . Specifically in options and arguments CLI parameters.\nAdditionally, can you please clear this confusion?\n\n1. Arguments class states that arguments are required by default when no default value is provided (and nargs > 0) and arguments become optional when a default value is set. But the note on required arguments (in `docs/arguments.rst`) states the following:\n\"It is possible to make an argument required by setting ``required=True``.  It is not recommended since we think command line tools should gracefully degrade into becoming no ops. \"\n- this implies that arguments are not required by default.",
+"created_at": "2026-01-01T16:39:02Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3703883957",
+"id": 3703883957,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-01T16:56:20Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3703883957",
+"user": {
+"html_url": "https://github.com/developer-rpai",
+"id": 41351936,
+"login": "developer-rpai",
+"url": "https://api.github.com/users/developer-rpai"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/safiq-gh",
+"id": 253568810,
+"login": "safiq-gh",
+"url": "https://api.github.com/users/safiq-gh"
+},
+"created_at": "2026-01-12T18:40:06Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "This PR improves clarity in the **Options** documentation by:\r\n- Expanding descriptions of commonly used option kwargs.\r\n- Clarifying how option names map to function parameters.\r\n- Adding a help argument to the decorator example.\r\n\r\nFixes #3175\r\n\r\n",
+"closed_at": "2026-01-12T20:42:26Z",
+"comments": 0,
+"created_at": "2026-01-12T18:40:04Z",
+"draft": false,
+"html_url": "https://github.com/pallets/click/pull/3184",
+"id": 3805519890,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "cfd3d7",
+"default": false,
+"description": "Contribution rejected because of its untrustworthy AI origin",
+"id": 11769530935,
+"name": "rejected AI",
+"url": "https://api.github.com/repos/pallets/click/labels/rejected%20AI"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3184,
+"pull_request": {
+"html_url": "https://github.com/pallets/click/pull/3184",
+"merged_at": null,
+"url": "https://api.github.com/repos/pallets/click/pulls/3184"
+},
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2014-04-24T09:52:19Z",
+"default_branch": "main",
+"description": "Python composable command line interface toolkit",
+"disabled": false,
+"fork": false,
+"forks": 3369,
+"forks_count": 3369,
+"full_name": "pallets/click",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": false,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://click.palletsprojects.com",
+"html_url": "https://github.com/pallets/click",
+"id": 19103692,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "bsd-3-clause",
+"name": "BSD 3-Clause \"New\" or \"Revised\" License",
+"spdx_id": "BSD-3-Clause",
+"url": "https://api.github.com/licenses/bsd-3-clause"
+},
+"name": "click",
+"open_issues": 83,
+"open_issues_count": 83,
+"owner": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2026-12-10T00:37:21Z",
+"size": 5795,
+"stargazers_count": 17875,
+"topics": [
+"cli",
+"click",
+"pallets",
+"python"
+],
+"updated_at": "2026-12-12T05:56:22Z",
+"url": "https://api.github.com/repos/pallets/click",
+"visibility": "public",
+"watchers": 17875,
+"watchers_count": 17875,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": null,
+"title": "docs: clarify option kwargs and decorator example",
+"updated_at": "2026-08-08T08:20:15Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3184",
+"user": {
+"html_url": "https://github.com/safiq-gh",
+"id": 253568810,
+"login": "safiq-gh",
+"url": "https://api.github.com/users/safiq-gh"
+}
+}
+},
+"updated_at": "2026-01-12T18:40:06Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/Mariakourmpi",
+"id": 183986153,
+"login": "Mariakourmpi",
+"url": "https://api.github.com/users/Mariakourmpi"
+},
+"author_association": "NONE",
+"body": "Hi! I\u2019ve read through the discussion above and I\u2019d like to help work on this issue as my first contribution.\nIf no one is currently working on it, could you please let me know if I can take it and how you\u2019d suggest I start?\nThank you!\n",
+"created_at": "2026-01-21T21:39:58Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3781286821",
+"id": 3781286821,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-22T04:44:17Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3781286821",
+"user": {
+"html_url": "https://github.com/Mariakourmpi",
+"id": 183986153,
+"login": "Mariakourmpi",
+"url": "https://api.github.com/users/Mariakourmpi"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/cnaples79",
+"id": 28323262,
+"login": "cnaples79",
+"url": "https://api.github.com/users/cnaples79"
+},
+"author_association": "NONE",
+"body": "Working on docs/options.md to clarify option decorator argument wording (inference, defaults) for this issue.",
+"created_at": "2026-01-22T00:49:55Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3781906612",
+"id": 3781906612,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-22T00:49:55Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3781906612",
+"user": {
+"html_url": "https://github.com/cnaples79",
+"id": 28323262,
+"login": "cnaples79",
+"url": "https://api.github.com/users/cnaples79"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/cnaples79",
+"id": 28323262,
+"login": "cnaples79",
+"url": "https://api.github.com/users/cnaples79"
+},
+"created_at": "2026-01-22T00:54:04Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "## Summary\n- clarify that option decorators accept one or more option names and can optionally specify the function argument name\n- explain the common inference pattern for dashed option names mapping to underscored parameter names\n- rewrite the basic example description to state the default optional behavior and type\n\n## Rationale\n- improves docs readability per issue #3175 by fixing confusing grammar and clarifying defaults\n\n## Changes\n- update docs/options.md with clearer language around argument inference and default option behavior\n\nTests\n- not run (docs-only change)\n\nFixes #3175",
+"closed_at": "2026-03-15T17:35:20Z",
+"comments": 2,
+"created_at": "2026-01-22T00:54:02Z",
+"draft": false,
+"html_url": "https://github.com/pallets/click/pull/3191",
+"id": 3840693721,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "cfd3d7",
+"default": false,
+"description": "Contribution rejected because of its untrustworthy AI origin",
+"id": 11769530935,
+"name": "rejected AI",
+"url": "https://api.github.com/repos/pallets/click/labels/rejected%20AI"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3191,
+"pull_request": {
+"html_url": "https://github.com/pallets/click/pull/3191",
+"merged_at": null,
+"url": "https://api.github.com/repos/pallets/click/pulls/3191"
+},
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2014-04-24T09:52:19Z",
+"default_branch": "main",
+"description": "Python composable command line interface toolkit",
+"disabled": false,
+"fork": false,
+"forks": 3369,
+"forks_count": 3369,
+"full_name": "pallets/click",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": false,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://click.palletsprojects.com",
+"html_url": "https://github.com/pallets/click",
+"id": 19103692,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "bsd-3-clause",
+"name": "BSD 3-Clause \"New\" or \"Revised\" License",
+"spdx_id": "BSD-3-Clause",
+"url": "https://api.github.com/licenses/bsd-3-clause"
+},
+"name": "click",
+"open_issues": 83,
+"open_issues_count": 83,
+"owner": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2026-12-10T00:37:21Z",
+"size": 5795,
+"stargazers_count": 17875,
+"topics": [
+"cli",
+"click",
+"pallets",
+"python"
+],
+"updated_at": "2026-12-12T05:56:22Z",
+"url": "https://api.github.com/repos/pallets/click",
+"visibility": "public",
+"watchers": 17875,
+"watchers_count": 17875,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": null,
+"title": "Clarify option decorator argument wording",
+"updated_at": "2026-08-08T09:01:08Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3191",
+"user": {
+"html_url": "https://github.com/cnaples79",
+"id": 28323262,
+"login": "cnaples79",
+"url": "https://api.github.com/users/cnaples79"
+}
+}
+},
+"updated_at": "2026-01-22T00:54:04Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/brihall",
+"id": 54636632,
+"login": "brihall",
+"url": "https://api.github.com/users/brihall"
+},
+"author_association": "CONTRIBUTOR",
+"body": "I know someone already submitted a PR for `options.md`, but there were some unaddressed grammar and readability issues that I thought deserved attention.",
+"created_at": "2026-01-22T15:09:16Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3784921579",
+"id": 3784921579,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-22T15:09:16Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3784921579",
+"user": {
+"html_url": "https://github.com/brihall",
+"id": 54636632,
+"login": "brihall",
+"url": "https://api.github.com/users/brihall"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/brihall",
+"id": 54636632,
+"login": "brihall",
+"url": "https://api.github.com/users/brihall"
+},
+"created_at": "2026-01-22T15:09:30Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "CONTRIBUTOR",
+"body": "#3175 \r\n\r\nIf #3191 is approved I'd be happy to go back and handle any merge conflicts caused by this PR's changes.\r\n\r\n### Clarity improvements\r\n- The \"Option Decorator\" section refers to \"positional arguments\" of the `click.option()` decorator and to the \"function argument\" of the decorated callback function. Using \"positional arguments\" as shorthand for \"positional arguments passed to the `option()` decorator\" introduces ambiguity, because the decorated function can also accept positional arguments (and in fact does in every provided example). Using \"function\" as shorthand for \"decorated function\" is also ambiguous. References to the positional arguments for `click.option()` are changed to \"parameter declarations\" (for consistency with the API docs), and \"function argument\" is replaced with the more specific \"callback argument\".\r\n\r\n- When describing the steps to infer the callback argument name from the parameter declarations, the following is misleading (possibly outdated?):\r\n\r\n  > 1. If a positional argument name does not have a prefix, it is chosen.\r\n\r\n  The actual criteria is that the argument is a valid identifier, i.e. `str.isidentifier()` returns `True` (see `Option._parse_decls()`). A string that is \"prefixed\" with `_` would therefore be chosen. The step is updated to reflect this and links to Python's \"Lexical analysis\" documentation. \r\n\r\n- Several sections use \"pass in\" back-to-back when referencing `option()` arguments and command line usage. This makes it unclear when the command line usage is being referenced. When referring to `option()`, instead use \"declare\" for positional arguments or \"set\" for keyword arguments.\r\n\r\n### Consistency improvements\r\n- All instances of \"underlying function\" are replaced with \"decorated function\".\r\n\r\n- References to \"dash(es)\" are replaced with `-` or `--`. This establishes consistency with the \"Other Prefix Characters\" section and allows for several sentences to be reworded for concision.\r\n\r\n### Miscellaneous\r\nMinor grammar and concision edits throughout.",
+"closed_at": "2026-03-15T05:01:45Z",
+"comments": 9,
+"created_at": "2026-01-22T15:09:28Z",
+"draft": false,
+"html_url": "https://github.com/pallets/click/pull/3192",
+"id": 3843379089,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "006b75",
+"default": false,
+"description": "Updates to documentation, readme, docstrings, typos",
+"id": 104560051,
+"name": "docs",
+"url": "https://api.github.com/repos/pallets/click/labels/docs"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-04-03T19:13:35Z",
+"closed_issues": 32,
+"created_at": "2025-11-18T08:46:16Z",
+"creator": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"description": "",
+"due_on": "2026-04-03T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/29",
+"id": 14164715,
+"number": 29,
+"open_issues": 0,
+"state": "closed",
+"title": "8.3.2",
+"updated_at": "2026-08-08T09:37:59Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/29"
+},
+"number": 3192,
+"pull_request": {
+"html_url": "https://github.com/pallets/click/pull/3192",
+"merged_at": "2026-03-15T05:01:45Z",
+"url": "https://api.github.com/repos/pallets/click/pulls/3192"
+},
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2014-04-24T09:52:19Z",
+"default_branch": "main",
+"description": "Python composable command line interface toolkit",
+"disabled": false,
+"fork": false,
+"forks": 3369,
+"forks_count": 3369,
+"full_name": "pallets/click",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": false,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://click.palletsprojects.com",
+"html_url": "https://github.com/pallets/click",
+"id": 19103692,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "bsd-3-clause",
+"name": "BSD 3-Clause \"New\" or \"Revised\" License",
+"spdx_id": "BSD-3-Clause",
+"url": "https://api.github.com/licenses/bsd-3-clause"
+},
+"name": "click",
+"open_issues": 83,
+"open_issues_count": 83,
+"owner": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2026-12-10T00:37:21Z",
+"size": 5795,
+"stargazers_count": 17875,
+"topics": [
+"cli",
+"click",
+"pallets",
+"python"
+],
+"updated_at": "2026-12-12T05:56:22Z",
+"url": "https://api.github.com/repos/pallets/click",
+"visibility": "public",
+"watchers": 17875,
+"watchers_count": 17875,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": null,
+"title": "revise 'Options' documentation",
+"updated_at": "2026-03-30T00:33:55Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3192",
+"user": {
+"html_url": "https://github.com/brihall",
+"id": 54636632,
+"login": "brihall",
+"url": "https://api.github.com/users/brihall"
+}
+}
+},
+"updated_at": "2026-01-22T15:09:30Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/DevThilag",
+"id": 191582486,
+"login": "DevThilag",
+"url": "https://api.github.com/users/DevThilag"
+},
+"author_association": "NONE",
+"body": "Hi! I would like to improve the Quickstart section in the documentatation.",
+"created_at": "2026-02-21T15:36:20Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3938970608",
+"id": 3938970608,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2026-02-25T13:43:32Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3938970608",
+"user": {
+"html_url": "https://github.com/DevThilag",
+"id": 191582486,
+"login": "DevThilag",
+"url": "https://api.github.com/users/DevThilag"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"commit_id": null,
+"created_at": "2026-02-23T00:32:00Z",
+"event": "user_blocked",
+"id": 22987340006,
+"url": "https://api.github.com/repos/pallets/click/issues/events/22987340006"
+},
+{
+"actor": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"commit_id": null,
+"created_at": "2026-02-23T00:32:18Z",
+"event": "comment_deleted",
+"id": 22987342708,
+"url": "https://api.github.com/repos/pallets/click/issues/events/22987342708"
+},
+{
+"actor": {
+"html_url": "https://github.com/adenbad",
+"id": 163685587,
+"login": "adenbad",
+"url": "https://api.github.com/users/adenbad"
+},
+"author_association": "NONE",
+"body": "I would like to be added to this issue\n",
+"created_at": "2026-02-24T01:05:04Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3948276899",
+"id": 3948276899,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2026-02-25T13:43:26Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3948276899",
+"user": {
+"html_url": "https://github.com/adenbad",
+"id": 163685587,
+"login": "adenbad",
+"url": "https://api.github.com/users/adenbad"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/brihall",
+"id": 54636632,
+"login": "brihall",
+"url": "https://api.github.com/users/brihall"
+},
+"commit_id": null,
+"created_at": "2026-02-24T04:41:40Z",
+"event": "unsubscribed",
+"id": 23021433042,
+"url": "https://api.github.com/repos/pallets/click/issues/events/23021433042"
+},
+{
+"actor": {
+"html_url": "https://github.com/Alita41",
+"id": 138730748,
+"login": "Alita41",
+"url": "https://api.github.com/users/Alita41"
+},
+"author_association": "NONE",
+"body": "I'd like to improve clarity and correct minor grammatical issues in the Parameters and Parameter Names sections of the documentation.",
+"created_at": "2026-02-24T06:48:23Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3949593122",
+"id": 3949593122,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2026-02-25T13:43:20Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3949593122",
+"user": {
+"html_url": "https://github.com/Alita41",
+"id": 138730748,
+"login": "Alita41",
+"url": "https://api.github.com/users/Alita41"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/Alita41",
+"id": 138730748,
+"login": "Alita41",
+"url": "https://api.github.com/users/Alita41"
+},
+"commit_id": "4a802ba6daa18b91166fd6186382f0a95898922c",
+"created_at": "2026-02-24T06:54:25Z",
+"event": "referenced",
+"id": 23024005538,
+"url": "https://api.github.com/repos/pallets/click/issues/events/23024005538"
+},
+{
+"actor": {
+"html_url": "https://github.com/pdonizete",
+"id": 2013236,
+"login": "pdonizete",
+"url": "https://api.github.com/users/pdonizete"
+},
+"author_association": "NONE",
+"body": "Hi! I\u2019d like to work on this issue. I\u2019ll take **docs/prompts.md** (one file) to improve clarity and examples.",
+"created_at": "2026-02-25T11:54:25Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3958758516",
+"id": 3958758516,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2026-02-25T13:43:14Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3958758516",
+"user": {
+"html_url": "https://github.com/pdonizete",
+"id": 2013236,
+"login": "pdonizete",
+"url": "https://api.github.com/users/pdonizete"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/pdonizete",
+"id": 2013236,
+"login": "pdonizete",
+"url": "https://api.github.com/users/pdonizete"
+},
+"created_at": "2026-02-25T11:55:24Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "## Summary\nImproves wording clarity in `docs/prompts.md` (one file) as requested in #3175.\n\n## Changes\n- rewrote the opening paragraph into a short bullet list for readability\n- clarified recommendation around `prompt` with `multiple=True`\n- tightened wording for `required=True` behavior with `prompt_required=False`\n- clarified `show_default` wording for callable defaults\n\n## Scope\nDocumentation-only updates. No behavior changes.\n\nRefs #3175.",
+"closed_at": "2026-02-25T13:42:31Z",
+"comments": 0,
+"created_at": "2026-02-25T11:55:23Z",
+"draft": false,
+"html_url": "https://github.com/pallets/click/pull/3230",
+"id": 3989032605,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "cfd3d7",
+"default": false,
+"description": "Contribution rejected because of its untrustworthy AI origin",
+"id": 11769530935,
+"name": "rejected AI",
+"url": "https://api.github.com/repos/pallets/click/labels/rejected%20AI"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3230,
+"pull_request": {
+"html_url": "https://github.com/pallets/click/pull/3230",
+"merged_at": null,
+"url": "https://api.github.com/repos/pallets/click/pulls/3230"
+},
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2014-04-24T09:52:19Z",
+"default_branch": "main",
+"description": "Python composable command line interface toolkit",
+"disabled": false,
+"fork": false,
+"forks": 3369,
+"forks_count": 3369,
+"full_name": "pallets/click",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": false,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://click.palletsprojects.com",
+"html_url": "https://github.com/pallets/click",
+"id": 19103692,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "bsd-3-clause",
+"name": "BSD 3-Clause \"New\" or \"Revised\" License",
+"spdx_id": "BSD-3-Clause",
+"url": "https://api.github.com/licenses/bsd-3-clause"
+},
+"name": "click",
+"open_issues": 83,
+"open_issues_count": 83,
+"owner": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2026-12-10T00:37:21Z",
+"size": 5795,
+"stargazers_count": 17875,
+"topics": [
+"cli",
+"click",
+"pallets",
+"python"
+],
+"updated_at": "2026-12-12T05:56:22Z",
+"url": "https://api.github.com/repos/pallets/click",
+"visibility": "public",
+"watchers": 17875,
+"watchers_count": 17875,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": null,
+"title": "docs: improve clarity in prompts guide",
+"updated_at": "2026-08-08T08:21:11Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3230",
+"user": {
+"html_url": "https://github.com/pdonizete",
+"id": 2013236,
+"login": "pdonizete",
+"url": "https://api.github.com/users/pdonizete"
+}
+}
+},
+"updated_at": "2026-02-25T11:55:24Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"commit_id": null,
+"created_at": "2026-02-25T13:43:01Z",
+"event": "comment_deleted",
+"id": 23068995804,
+"url": "https://api.github.com/repos/pallets/click/issues/events/23068995804"
+},
+{
+"actor": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"commit_id": null,
+"created_at": "2026-02-25T13:43:06Z",
+"event": "comment_deleted",
+"id": 23068997767,
+"url": "https://api.github.com/repos/pallets/click/issues/events/23068997767"
+},
+{
+"actor": {
+"html_url": "https://github.com/mitre88",
+"id": 30060514,
+"login": "mitre88",
+"url": "https://api.github.com/users/mitre88"
+},
+"author_association": "NONE",
+"body": "I\u2019ll take `docs/arguments.rst` for this issue.\n\nPlanned scope (single file):\n- clarify the \"required arguments\" note so it matches current `Argument` behavior\n- fix a few wording/grammar inconsistencies in the same page",
+"created_at": "2026-03-05T16:35:42Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-4006333916",
+"id": 4006333916,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2026-03-05T17:25:32Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/4006333916",
+"user": {
+"html_url": "https://github.com/mitre88",
+"id": 30060514,
+"login": "mitre88",
+"url": "https://api.github.com/users/mitre88"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/abhii734",
+"id": 128232984,
+"login": "abhii734",
+"url": "https://api.github.com/users/abhii734"
+},
+"author_association": "NONE",
+"body": "I'd like to work on improving the documentation. Please assign this to me.",
+"created_at": "2026-03-09T10:17:07Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-4022670132",
+"id": 4022670132,
+"minimized": {
+"reason": "spam"
+},
+"pin": null,
+"updated_at": "2026-03-09T10:30:29Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/4022670132",
+"user": {
+"html_url": "https://github.com/abhii734",
+"id": 128232984,
+"login": "abhii734",
+"url": "https://api.github.com/users/abhii734"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"author_association": "COLLABORATOR",
+"body": "> I'd like to work on improving the documentation. Please assign this to me.\n\nUser displayed un-authentic behavior: https://github.com/pallets/click/issues/2865#issuecomment-4022746483",
+"created_at": "2026-03-09T10:31:02Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-4022752314",
+"id": 4022752314,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-03-09T10:31:02Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/4022752314",
+"user": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2026-03-12T01:59:49Z",
+"event": "closed",
+"id": 23490793965,
+"intent": null,
+"state_reason": null,
+"url": "https://api.github.com/repos/pallets/click/issues/events/23490793965"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"author_association": "MEMBER",
+"body": "@kdeldycke closed it since it's getting so much spam. Will reopen for Pycon ",
+"created_at": "2026-03-12T02:00:23Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-4043373747",
+"id": 4043373747,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-03-12T02:00:23Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/4043373747",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"commit_id": null,
+"created_at": "2026-03-12T02:00:25Z",
+"event": "mentioned",
+"id": 23490801915,
+"url": "https://api.github.com/repos/pallets/click/issues/events/23490801915"
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"commit_id": null,
+"created_at": "2026-03-12T02:00:25Z",
+"event": "subscribed",
+"id": 23490801924,
+"url": "https://api.github.com/repos/pallets/click/issues/events/23490801924"
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"commit_id": null,
+"created_at": "2026-03-15T17:20:18Z",
+"event": "unsubscribed",
+"id": 23586552362,
+"url": "https://api.github.com/repos/pallets/click/issues/events/23586552362"
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"commit_id": null,
+"created_at": "2026-03-15T17:22:45Z",
+"event": "milestoned",
+"id": 23586572715,
+"milestone": {
+"title": "8.3.2"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/23586572715"
+},
+{
+"actor": {
+"html_url": "https://github.com/apps/github-actions",
+"id": 41898282,
+"login": "github-actions[bot]",
+"url": "https://api.github.com/users/github-actions%5Bbot%5D"
+},
+"commit_id": null,
+"created_at": "2026-03-30T00:33:50Z",
+"event": "locked",
+"id": 24016841622,
+"lock_reason": "resolved",
+"url": "https://api.github.com/repos/pallets/click/issues/events/24016841622"
+}
+],
+"retrieved_at": "2026-12-12T07:34:59+00:00",
+"url": "https://api.github.com/repos/pallets/click/issues/3175/timeline?page=1&per_page=100"
+}

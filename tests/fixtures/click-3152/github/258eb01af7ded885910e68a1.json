@@ -1,0 +1,273 @@
+{
+"data": [
+{
+"author_association": "NONE",
+"body": "@Rowlando13 I've found few duplicates and problems with clarification of arguments, in General Reference section. Can you please assign me this issue, as I would like to cover more sections once initial iterations are approved",
+"created_at": "2025-12-31T13:04:56Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3702175348",
+"id": 3702175348,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-22T04:44:09Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3702175348",
+"user": {
+"html_url": "https://github.com/developer-rpai",
+"id": 41351936,
+"login": "developer-rpai",
+"url": "https://api.github.com/users/developer-rpai"
+}
+},
+{
+"author_association": "MEMBER",
+"body": "The general reference section is 20 plus files. Lets start with one. Which one or would you like to work on? ",
+"created_at": "2026-01-01T09:41:37Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3703476838",
+"id": 3703476838,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-01T09:41:37Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3703476838",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"author_association": "NONE",
+"body": "Hello, I want to contribute on this issue. Should I proceed with it?",
+"created_at": "2026-01-01T13:06:46Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3703673953",
+"id": 3703673953,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-22T04:44:12Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3703673953",
+"user": {
+"html_url": "https://github.com/AmoghDeshmukh",
+"id": 71930347,
+"login": "AmoghDeshmukh",
+"url": "https://api.github.com/users/AmoghDeshmukh"
+}
+},
+{
+"author_association": "NONE",
+"body": "> The general reference section is 20 plus files. Lets start with one. Which one or would you like to work on?\n\nI found a typo and a logical inconsistency in documentation pages for `src/click/core.py` and `src/click/decorators.py` modules . Specifically in options and arguments CLI parameters.\nAdditionally, can you please clear this confusion?\n\n1. Arguments class states that arguments are required by default when no default value is provided (and nargs > 0) and arguments become optional when a default value is set. But the note on required arguments (in `docs/arguments.rst`) states the following:\n\"It is possible to make an argument required by setting ``required=True``.  It is not recommended since we think command line tools should gracefully degrade into becoming no ops. \"\n- this implies that arguments are not required by default.",
+"created_at": "2026-01-01T16:39:02Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3703883957",
+"id": 3703883957,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-01T16:56:20Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3703883957",
+"user": {
+"html_url": "https://github.com/developer-rpai",
+"id": 41351936,
+"login": "developer-rpai",
+"url": "https://api.github.com/users/developer-rpai"
+}
+},
+{
+"author_association": "NONE",
+"body": "Hi! I\u2019ve read through the discussion above and I\u2019d like to help work on this issue as my first contribution.\nIf no one is currently working on it, could you please let me know if I can take it and how you\u2019d suggest I start?\nThank you!\n",
+"created_at": "2026-01-21T21:39:58Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3781286821",
+"id": 3781286821,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-22T04:44:17Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3781286821",
+"user": {
+"html_url": "https://github.com/Mariakourmpi",
+"id": 183986153,
+"login": "Mariakourmpi",
+"url": "https://api.github.com/users/Mariakourmpi"
+}
+},
+{
+"author_association": "NONE",
+"body": "Working on docs/options.md to clarify option decorator argument wording (inference, defaults) for this issue.",
+"created_at": "2026-01-22T00:49:55Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3781906612",
+"id": 3781906612,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-22T00:49:55Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3781906612",
+"user": {
+"html_url": "https://github.com/cnaples79",
+"id": 28323262,
+"login": "cnaples79",
+"url": "https://api.github.com/users/cnaples79"
+}
+},
+{
+"author_association": "CONTRIBUTOR",
+"body": "I know someone already submitted a PR for `options.md`, but there were some unaddressed grammar and readability issues that I thought deserved attention.",
+"created_at": "2026-01-22T15:09:16Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3784921579",
+"id": 3784921579,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-01-22T15:09:16Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3784921579",
+"user": {
+"html_url": "https://github.com/brihall",
+"id": 54636632,
+"login": "brihall",
+"url": "https://api.github.com/users/brihall"
+}
+},
+{
+"author_association": "NONE",
+"body": "Hi! I would like to improve the Quickstart section in the documentatation.",
+"created_at": "2026-02-21T15:36:20Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3938970608",
+"id": 3938970608,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2026-02-25T13:43:32Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3938970608",
+"user": {
+"html_url": "https://github.com/DevThilag",
+"id": 191582486,
+"login": "DevThilag",
+"url": "https://api.github.com/users/DevThilag"
+}
+},
+{
+"author_association": "NONE",
+"body": "I would like to be added to this issue\n",
+"created_at": "2026-02-24T01:05:04Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3948276899",
+"id": 3948276899,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2026-02-25T13:43:26Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3948276899",
+"user": {
+"html_url": "https://github.com/adenbad",
+"id": 163685587,
+"login": "adenbad",
+"url": "https://api.github.com/users/adenbad"
+}
+},
+{
+"author_association": "NONE",
+"body": "I'd like to improve clarity and correct minor grammatical issues in the Parameters and Parameter Names sections of the documentation.",
+"created_at": "2026-02-24T06:48:23Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3949593122",
+"id": 3949593122,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2026-02-25T13:43:20Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3949593122",
+"user": {
+"html_url": "https://github.com/Alita41",
+"id": 138730748,
+"login": "Alita41",
+"url": "https://api.github.com/users/Alita41"
+}
+},
+{
+"author_association": "NONE",
+"body": "Hi! I\u2019d like to work on this issue. I\u2019ll take **docs/prompts.md** (one file) to improve clarity and examples.",
+"created_at": "2026-02-25T11:54:25Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-3958758516",
+"id": 3958758516,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2026-02-25T13:43:14Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3958758516",
+"user": {
+"html_url": "https://github.com/pdonizete",
+"id": 2013236,
+"login": "pdonizete",
+"url": "https://api.github.com/users/pdonizete"
+}
+},
+{
+"author_association": "NONE",
+"body": "I\u2019ll take `docs/arguments.rst` for this issue.\n\nPlanned scope (single file):\n- clarify the \"required arguments\" note so it matches current `Argument` behavior\n- fix a few wording/grammar inconsistencies in the same page",
+"created_at": "2026-03-05T16:35:42Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-4006333916",
+"id": 4006333916,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2026-03-05T17:25:32Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/4006333916",
+"user": {
+"html_url": "https://github.com/mitre88",
+"id": 30060514,
+"login": "mitre88",
+"url": "https://api.github.com/users/mitre88"
+}
+},
+{
+"author_association": "NONE",
+"body": "I'd like to work on improving the documentation. Please assign this to me.",
+"created_at": "2026-03-09T10:17:07Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-4022670132",
+"id": 4022670132,
+"minimized": {
+"reason": "spam"
+},
+"pin": null,
+"updated_at": "2026-03-09T10:30:29Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/4022670132",
+"user": {
+"html_url": "https://github.com/abhii734",
+"id": 128232984,
+"login": "abhii734",
+"url": "https://api.github.com/users/abhii734"
+}
+},
+{
+"author_association": "COLLABORATOR",
+"body": "> I'd like to work on improving the documentation. Please assign this to me.\n\nUser displayed un-authentic behavior: https://github.com/pallets/click/issues/2865#issuecomment-4022746483",
+"created_at": "2026-03-09T10:31:02Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-4022752314",
+"id": 4022752314,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-03-09T10:31:02Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/4022752314",
+"user": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+}
+},
+{
+"author_association": "MEMBER",
+"body": "@kdeldycke closed it since it's getting so much spam. Will reopen for Pycon ",
+"created_at": "2026-03-12T02:00:23Z",
+"html_url": "https://github.com/pallets/click/issues/3175#issuecomment-4043373747",
+"id": 4043373747,
+"minimized": null,
+"pin": null,
+"updated_at": "2026-03-12T02:00:23Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/4043373747",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+}
+],
+"retrieved_at": "2026-12-12T07:34:58+00:00",
+"url": "https://api.github.com/repos/pallets/click/issues/3175/comments?page=1&per_page=100"
+}
