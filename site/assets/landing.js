@@ -123,7 +123,7 @@ window.RRLanding = (() => {
     const rtg = (side) => M.recordings[side].baseline.every((s) => s === "failed") && M.recordings[side].candidate.every((s) => s === "passed");
     const grid = (who) =>
       `<div class="mx" role="table" aria-label="${who === "plain" ? "Plain red-to-green check" : "Regression Replay"}: claim by test">
-   <div class="mx-h" role="row"><span role="columnheader" class="sr">Claim</span>${M.order.map((s) => `<span role="columnheader">${esc(M.recordings[s].label.replace(/^Test that puts /, ""))}</span>`).join("")}</div>
+   <div class="mx-h" role="row"><span role="columnheader" class="mx-corner">Claim</span>${M.order.map((s) => `<span role="columnheader">${esc(M.recordings[s].label.replace(/^Test that puts /, ""))}</span>`).join("")}</div>
    ${M.order
      .map((claim) => {
        const cl = M.claims[claim];

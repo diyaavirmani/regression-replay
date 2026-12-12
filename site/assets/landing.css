@@ -157,6 +157,7 @@ body.on-landing #loading { display: none; }
 #landing .mx { display: grid; gap: 8px; }
 #landing .mx-h, #landing .mx-r { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; align-items: stretch; }
 #landing .mx-h span { font-size: 13px; color: var(--l-cyan-sub); font-weight: 500; }
+#landing .mx-h .mx-corner { opacity: 0; } /* keeps the corner cell in the grid so the test headers sit over their columns */
 #landing .mx-r [role="rowheader"] { font-size: 14px; color: var(--l-cyan-ink); overflow-wrap: anywhere; }
 #landing .mx-r [role="rowheader"] code { display: block; font-size: 12px; color: var(--l-cyan-sub); margin-top: 2px; }
 #landing .mx-c { display: flex; align-items: center; gap: 8px; padding: 14px; border-radius: 10px; font: 500 13px var(--l-mono); }
