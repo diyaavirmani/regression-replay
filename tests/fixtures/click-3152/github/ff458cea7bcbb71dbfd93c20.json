@@ -1,0 +1,634 @@
+{
+"data": [
+{
+"author": {
+"date": "2025-10-07T15:22:09Z",
+"email": "animesh@Animeshs-MacBook-Air.local",
+"name": "Animesh Tripathi"
+},
+"committer": {
+"date": "2025-11-19T20:45:44Z",
+"email": "sirosen@globus.org",
+"name": "Stephen Rosen"
+},
+"event": "committed",
+"html_url": "https://github.com/pallets/click/commit/91de59c6c8abc8251e7af551cd4546cc964288af",
+"message": "Fix #3084: Correct flag optional value behavior and add comprehensive tests\n\n- [pre-commit.ci lite] apply automatic fixes\n- added required test in test_options, removed seperate test files. Maintained consistency throughout the docs.\n- Fixed Missing indentaion in CHANGES.rst\n\nCo-authored-by: Stephen Rosen <1300022+sirosen@users.noreply.github.com>",
+"parents": [
+{
+"html_url": "https://github.com/pallets/click/commit/7f7bbe4569ea68e8dabee232eade069ef3310aea",
+"sha": "7f7bbe4569ea68e8dabee232eade069ef3310aea",
+"url": "https://api.github.com/repos/pallets/click/git/commits/7f7bbe4569ea68e8dabee232eade069ef3310aea"
+}
+],
+"sha": "91de59c6c8abc8251e7af551cd4546cc964288af",
+"tree": {
+"sha": "6ad682c6292cf470c5c1e0f3182e92ee7223607a",
+"url": "https://api.github.com/repos/pallets/click/git/trees/6ad682c6292cf470c5c1e0f3182e92ee7223607a"
+},
+"url": "https://api.github.com/repos/pallets/click/git/commits/91de59c6c8abc8251e7af551cd4546cc964288af",
+"verification": {
+"payload": null,
+"reason": "unsigned",
+"signature": null,
+"verified": false,
+"verified_at": null
+}
+},
+{
+"author": {
+"date": "2025-11-19T21:06:11Z",
+"email": "sirosen@globus.org",
+"name": "Stephen Rosen"
+},
+"committer": {
+"date": "2025-11-19T21:07:25Z",
+"email": "sirosen@globus.org",
+"name": "Stephen Rosen"
+},
+"event": "committed",
+"html_url": "https://github.com/pallets/click/commit/955ca492a6b9e8de0660dae1c415568ca6f9c4b3",
+"message": "Cleanup changes to fix flag_value bug",
+"parents": [
+{
+"html_url": "https://github.com/pallets/click/commit/91de59c6c8abc8251e7af551cd4546cc964288af",
+"sha": "91de59c6c8abc8251e7af551cd4546cc964288af",
+"url": "https://api.github.com/repos/pallets/click/git/commits/91de59c6c8abc8251e7af551cd4546cc964288af"
+}
+],
+"sha": "955ca492a6b9e8de0660dae1c415568ca6f9c4b3",
+"tree": {
+"sha": "00e4ad8027ca662cd109a8573e93b8f29623ff00",
+"url": "https://api.github.com/repos/pallets/click/git/trees/00e4ad8027ca662cd109a8573e93b8f29623ff00"
+},
+"url": "https://api.github.com/repos/pallets/click/git/commits/955ca492a6b9e8de0660dae1c415568ca6f9c4b3",
+"verification": {
+"payload": null,
+"reason": "unsigned",
+"signature": null,
+"verified": false,
+"verified_at": null
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-11-20T03:49:06Z",
+"event": "labeled",
+"id": 21058817768,
+"intent": null,
+"label": {
+"color": "fc2929",
+"name": "bug"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/21058817768"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": "ebcd548d50662bc8fa4f8b9ec7fe13cb8310bfaa",
+"created_at": "2025-11-20T03:49:38Z",
+"event": "merged",
+"id": 21058822824,
+"url": "https://api.github.com/repos/pallets/click/issues/events/21058822824"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-11-20T03:49:38Z",
+"event": "closed",
+"id": 21058822839,
+"intent": null,
+"state_reason": null,
+"url": "https://api.github.com/repos/pallets/click/issues/events/21058822839"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-11-20T03:50:15Z",
+"event": "connected",
+"id": 21058827884,
+"subject": {
+"issue_type": {
+"color": "red",
+"id": 2218506,
+"name": "Bug"
+},
+"number": 3084,
+"repository": {
+"description": "Python composable command line interface toolkit",
+"fork": false,
+"full_name": "pallets/click",
+"html_url": "https://github.com/pallets/click",
+"id": 19103692,
+"name": "click",
+"owner": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"private": false,
+"url": "https://api.github.com/repos/pallets/click"
+},
+"state": "closed",
+"state_reason": null,
+"title": "Bug: Optional value not optional anymore"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/21058827884"
+},
+{
+"actor": {
+"html_url": "https://github.com/sirosen",
+"id": 1300022,
+"login": "sirosen",
+"url": "https://api.github.com/users/sirosen"
+},
+"commit_id": null,
+"created_at": "2025-11-20T06:03:40Z",
+"event": "head_ref_deleted",
+"id": 21060558372,
+"url": "https://api.github.com/repos/pallets/click/issues/events/21060558372"
+},
+{
+"actor": {
+"html_url": "https://github.com/M5oul",
+"id": 4758871,
+"login": "M5oul",
+"url": "https://api.github.com/users/M5oul"
+},
+"created_at": "2025-11-21T16:06:31Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": null,
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "## Problem\n\n> Updated by @squidfunk with explanation + workarounds\n\nWhen serving the documentation with `mkdocs serve` and making a change to a document in the `docs` folder, MkDocs does not automatically rebuild the documentation and reload the browser anymore. This was working before.\n\n### What is impacted\n\n- Every new virtual environment created with a fresh Material for MkDocs installation\n- Material for MkDocs' Docker image [9.6.21 and later](https://github.com/squidfunk/mkdocs-material/issues/8478#issuecomment-3360863095) (see below why)\n\n### Why this is happening\n\n[Click 8.3.0](https://github.com/pallets/click/releases/tag/8.3.0), which MkDocs depends on and has [covered by its version range](https://github.com/mkdocs/mkdocs/blob/f68e5fc18d3cd3811dbddfdeda1a57721f9e2e4e/pyproject.toml#L36), includes some changes to how command line arguments are handled. It's still unclear whether MkDocs needs to adapt or the error is within Click. We're still waiting on the upstream maintainers to fix the issue.\n\nBefore Click 8.3.0, [Click 8.2.2](https://github.com/pallets/click/releases/tag/8.2.2) was released [and later yanked](https://pypi.org/project/click/8.2.2/) because of [fatal behavior](https://github.com/mkdocs/mkdocs/issues/4014), so we limited the version range of Click to < 8.2.2 in 9.6.17 via https://github.com/squidfunk/mkdocs-material/issues/8375. However, this led to the problem that our users were unable to install Material for MkDocs alongside other packages that needed later versions of Click as reported in #8458, which is why we removed the version pin again in 9.6.21 (since 8.2.2 has been yanked by that time). The Docker images as of 9.6.21 contain the latest versions of Click that MkDocs requires, which is why they are affected as well.\n\nNote that [MkDocs is currently unmaintained](https://github.com/mkdocs/mkdocs/discussions/4010), so it's unclear when a fix will land. However, we haven't been idle in the meantime: in https://github.com/squidfunk/mkdocs-material/discussions/8461, we explain how we are handling this situation and how we intend to move forward.\n\n### Temporary solution\n\nThere are two things you can do to work around this problem and restore live reload functionality:\n\n#### Use the `--livereload` flag explicitly\n\n```\nmkdocs serve --livereload\n```\n\n#### Downgrade to Click 8.2.1\n\n```\npip install click==8.2.1\n```\n\nSubscribe to this issue to be notified when something changes.\n\n---\n\n<details>\n<summary><b>Original report</b></summary>\n\n### Context\n\n_No response_\n\n### Bug description\n\nAfter upgrading the mkdocs-material Docker image from `ghcr.io/squidfunk/mkdocs-material:9.6.20` to `ghcr.io/squidfunk/mkdocs-material:9.6.21`, the live-reloading feature has stopped working.\n\nWhen running `mkdocs serve --dev-addr=0.0.0.0:7070`, the server starts and serves the site correctly. However, it no longer detects changes to source files (like Markdown files or `mkdocs.yml`). Consequently, the site does not rebuild, and the browser page does not auto-refresh.\n\nTo confirm this was not a container-specific issue, I performed A/B testing with a local Python virtual environment. The same bug occurs when using `mkdocs-material==9.6.21` installed via pip, while version `9.6.20` works as expected.\n\nMy environment is Windows 11 with WSL2 (Debian 13), with all files and commands being executed within the Linux environment.\n\n### Related links\n\nN/A\n\n### Reproduction\n\nThis is basically just 1:1 the original guide. No special changes required.\n\n[9.6.21-mkdocs-serve-no-longer-watches-for-filechanges.zip](https://github.com/user-attachments/files/22656989/9.6.21-mkdocs-serve-no-longer-watches-for-filechanges.zip)\n\n### Steps to reproduce\n\n1. Run `mkdocs serve --dev-addr=0.0.0.0:7070`\n2. Modify index.md\n3. Watch Log\n\n### with `mkdocs-material==9.6.21`\n\n```bash\nmkdocs serve --dev-addr=0.0.0.0:7070                           \nINFO    -  Building documentation...\nINFO    -  Cleaning site directory\nINFO    -  Documentation built in 0.22 seconds\nINFO    -  [11:38:35] Serving on http://0.0.0.0:7070/\n```\n\nNothing happens when modifing my index.md\n\n### with `mkdocs-material==9.6.20`\n\n```bash\nmkdocs serve --dev-addr=0.0.0.0:7070                           \nINFO    -  Building documentation...\nINFO    -  Cleaning site directory\nINFO    -  Documentation built in 0.21 seconds\nINFO    -  [11:37:24] Watching paths for changes: 'docs', 'mkdocs.yml'\nINFO    -  [11:37:24] Serving on http://0.0.0.0:7070/\nINFO    -  [11:37:28] Detected file changes\nINFO    -  Building documentation...\nINFO    -  [11:37:28] Reloading browsers\nINFO    -  [11:37:30] Detected file changes\nINFO    -  Building documentation...\nINFO    -  [11:37:30] Reloading browsers\n```\n\n### Browser\n\n_No response_\n\n### Before submitting\n\n- [x] I have read and followed the [bug reporting guidelines](https://squidfunk.github.io/mkdocs-material/contributing/reporting-a-bug/).\n- [x] I have attached links to [the documentation](https://squidfunk.github.io/mkdocs-material/), and possibly related [issues](https://github.com/squidfunk/mkdocs-material/issues) and [discussions](https://github.com/squidfunk/mkdocs-material/discussions).\n- [x] I assure that I have [removed all customizations](https://squidfunk.github.io/mkdocs-material/contributing/reporting-a-bug/#remove-customizations) before submitting this bug report.\n- [x] I have attached a __.zip file__ with a [minimal reproduction](https://squidfunk.github.io/mkdocs-material/guides/creating-a-reproduction/) using the [built-in info plugin](https://squidfunk.github.io/mkdocs-material/plugins/info/).\n\n</details>",
+"closed_at": "2026-03-13T10:32:47Z",
+"comments": 33,
+"created_at": "2025-10-02T09:44:47Z",
+"html_url": "https://github.com/squidfunk/mkdocs-material/issues/8478",
+"id": 3476831556,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "ffcdd2",
+"default": true,
+"description": "Issue reports a bug",
+"id": 318217778,
+"name": "bug",
+"url": "https://api.github.com/repos/squidfunk/mkdocs-material/labels/bug"
+},
+{
+"archived_at": null,
+"archived_by": null,
+"color": "dddddd",
+"default": false,
+"description": "Issue must be taken upstream",
+"id": 5013848279,
+"name": "upstream",
+"url": "https://api.github.com/repos/squidfunk/mkdocs-material/labels/upstream"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 8478,
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2016-01-28T22:09:23Z",
+"default_branch": "master",
+"description": "Documentation that simply works",
+"disabled": false,
+"fork": false,
+"forks": 4148,
+"forks_count": 4148,
+"full_name": "squidfunk/mkdocs-material",
+"has_discussions": true,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": true,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://squidfunk.github.io/mkdocs-material/",
+"html_url": "https://github.com/squidfunk/mkdocs-material",
+"id": 50617428,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "mit",
+"name": "MIT License",
+"spdx_id": "MIT",
+"url": "https://api.github.com/licenses/mit"
+},
+"name": "mkdocs-material",
+"open_issues": 1,
+"open_issues_count": 1,
+"owner": {
+"html_url": "https://github.com/squidfunk",
+"id": 932156,
+"login": "squidfunk",
+"url": "https://api.github.com/users/squidfunk"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "all",
+"pushed_at": "2026-12-08T20:02:49Z",
+"size": 148566,
+"stargazers_count": 27674,
+"topics": [
+"documentation",
+"framework",
+"material-design",
+"mkdocs",
+"plugins",
+"theme"
+],
+"updated_at": "2026-12-11T20:24:17Z",
+"url": "https://api.github.com/repos/squidfunk/mkdocs-material",
+"visibility": "public",
+"watchers": 27674,
+"watchers_count": 27674,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "`mkdocs serve` doesn't reload upon change anymore",
+"updated_at": "2026-03-13T10:33:01Z",
+"url": "https://api.github.com/repos/squidfunk/mkdocs-material/issues/8478",
+"user": {
+"html_url": "https://github.com/Skaronator",
+"id": 2886913,
+"login": "Skaronator",
+"url": "https://api.github.com/users/Skaronator"
+}
+}
+},
+"updated_at": "2025-11-21T16:06:31Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/johnthagen",
+"id": 10340167,
+"login": "johnthagen",
+"url": "https://api.github.com/users/johnthagen"
+},
+"created_at": "2025-11-21T19:54:47Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": null,
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "Closes #4032\r\n\r\nAs requested by a maintainer:\r\n\r\n- https://github.com/mkdocs/mkdocs/issues/4032#issuecomment-3490948321",
+"closed_at": "2026-05-18T11:51:58Z",
+"comments": 9,
+"created_at": "2025-11-06T14:39:12Z",
+"draft": false,
+"html_url": "https://github.com/mkdocs/mkdocs/pull/4058",
+"id": 3596102541,
+"issue_field_values": [],
+"labels": [],
+"locked": false,
+"milestone": null,
+"number": 4058,
+"pull_request": {
+"html_url": "https://github.com/mkdocs/mkdocs/pull/4058",
+"merged_at": null,
+"url": "https://api.github.com/repos/mkdocs/mkdocs/pulls/4058"
+},
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2014-01-11T21:05:21Z",
+"default_branch": "master",
+"description": "Project documentation with Markdown.",
+"disabled": false,
+"fork": false,
+"forks": 2683,
+"forks_count": 2683,
+"full_name": "mkdocs/mkdocs",
+"has_discussions": true,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": true,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://www.mkdocs.org",
+"html_url": "https://github.com/mkdocs/mkdocs",
+"id": 15830664,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "bsd-2-clause",
+"name": "BSD 2-Clause \"Simplified\" License",
+"spdx_id": "BSD-2-Clause",
+"url": "https://api.github.com/licenses/bsd-2-clause"
+},
+"name": "mkdocs",
+"open_issues": 182,
+"open_issues_count": 182,
+"owner": {
+"html_url": "https://github.com/mkdocs",
+"id": 9692741,
+"login": "mkdocs",
+"url": "https://api.github.com/users/mkdocs"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2025-10-20T13:17:06Z",
+"size": 33238,
+"stargazers_count": 22606,
+"topics": [
+"documentation",
+"markdown",
+"mkdocs",
+"python",
+"static-site-generator"
+],
+"updated_at": "2026-12-11T14:22:39Z",
+"url": "https://api.github.com/repos/mkdocs/mkdocs",
+"visibility": "public",
+"watchers": 22606,
+"watchers_count": 22606,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": null,
+"title": "Restrict click dependency version to `<=8.2.1`",
+"updated_at": "2026-05-18T11:52:07Z",
+"url": "https://api.github.com/repos/mkdocs/mkdocs/issues/4058",
+"user": {
+"html_url": "https://github.com/johnthagen",
+"id": 10340167,
+"login": "johnthagen",
+"url": "https://api.github.com/users/johnthagen"
+}
+}
+},
+"updated_at": "2025-11-21T19:54:47Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/dotlambda",
+"id": 6806011,
+"login": "dotlambda",
+"url": "https://api.github.com/users/dotlambda"
+},
+"created_at": "2025-11-21T20:21:52Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": null,
+"assignee": null,
+"assignees": [],
+"author_association": "MEMBER",
+"body": "Diff: https://github.com/pallets/click/compare/8.2.1...8.3.1\r\n\r\nChangelog: https://github.com/pallets/click/blob/8.3.1/CHANGES.rst\r\n\r\n\r\n<!--\r\n^ Please summarise the changes you have done and explain why they are necessary here ^\r\n\r\nFor package updates please link to a changelog or describe changes, this helps your fellow maintainers discover breaking updates.\r\nFor new packages please briefly describe the package or provide a link to its homepage.\r\n-->\r\n\r\n## Things done\r\n\r\n<!-- Please check what applies. Note that these are not hard requirements but merely serve as information for reviewers. -->\r\n\r\n- Built on platform:\r\n  - [x] x86_64-linux\r\n  - [ ] aarch64-linux\r\n  - [ ] x86_64-darwin\r\n  - [ ] aarch64-darwin\r\n- Tested, as applicable:\r\n  - [ ] [NixOS tests] in [nixos/tests].\r\n  - [ ] [Package tests] at `passthru.tests`.\r\n  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and \"core\" functionality.\r\n- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].\r\n- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.\r\n- Nixpkgs Release Notes\r\n  - [ ] Package update: when the change is major or breaking.\r\n- NixOS Release Notes\r\n  - [ ] Module addition: when adding a new NixOS module.\r\n  - [ ] Module update: when the change is significant.\r\n- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.\r\n\r\n[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests\r\n[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests\r\n[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage\r\n\r\n[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md\r\n[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests\r\n[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md\r\n[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests\r\n[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md\r\n[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test\r\n\r\n---\r\n\r\nAdd a :+1: [reaction] to [pull requests you find important].\r\n\r\n[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/\r\n[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc\r\n",
+"closed_at": "2025-11-16T15:30:05Z",
+"comments": 9,
+"created_at": "2025-10-22T03:55:20Z",
+"draft": false,
+"html_url": "https://github.com/NixOS/nixpkgs/pull/454434",
+"id": 3539017582,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "fef2c0",
+"default": false,
+"description": "Python is a high-level, general-purpose programming language.",
+"id": 9820195,
+"name": "6.topic: python",
+"url": "https://api.github.com/repos/NixOS/nixpkgs/labels/6.topic:%20python"
+},
+{
+"archived_at": null,
+"archived_by": null,
+"color": "d93f0b",
+"default": false,
+"description": "This PR causes many rebuilds on Linux and should normally target the staging branches.",
+"id": 731734523,
+"name": "10.rebuild-linux: 501+",
+"url": "https://api.github.com/repos/NixOS/nixpkgs/labels/10.rebuild-linux:%20501+"
+},
+{
+"archived_at": null,
+"archived_by": null,
+"color": "d93f0b",
+"default": false,
+"description": "This PR causes many rebuilds on Darwin and should normally target the staging branches.",
+"id": 731735740,
+"name": "10.rebuild-darwin: 501+",
+"url": "https://api.github.com/repos/NixOS/nixpkgs/labels/10.rebuild-darwin:%20501+"
+},
+{
+"archived_at": null,
+"archived_by": null,
+"color": "b60205",
+"default": false,
+"description": "This PR causes many rebuilds on Darwin and must target the staging branches.",
+"id": 1214722289,
+"name": "10.rebuild-darwin: 5001+",
+"url": "https://api.github.com/repos/NixOS/nixpkgs/labels/10.rebuild-darwin:%205001+"
+},
+{
+"archived_at": null,
+"archived_by": null,
+"color": "b60205",
+"default": false,
+"description": "This PR causes many rebuilds on Linux and must target the staging branches.",
+"id": 1215578560,
+"name": "10.rebuild-linux: 5001+",
+"url": "https://api.github.com/repos/NixOS/nixpkgs/labels/10.rebuild-linux:%205001+"
+},
+{
+"archived_at": null,
+"archived_by": null,
+"color": "0E8A16",
+"default": false,
+"description": "This PR was reviewed and approved by one person.",
+"id": 4022792890,
+"name": "12.approvals: 1",
+"url": "https://api.github.com/repos/NixOS/nixpkgs/labels/12.approvals:%201"
+}
+],
+"locked": false,
+"milestone": null,
+"number": 454434,
+"pull_request": {
+"html_url": "https://github.com/NixOS/nixpkgs/pull/454434",
+"merged_at": "2025-11-16T15:30:05Z",
+"url": "https://api.github.com/repos/NixOS/nixpkgs/pulls/454434"
+},
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2012-06-04T02:49:46Z",
+"default_branch": "master",
+"description": "Nix Packages collection & NixOS",
+"disabled": false,
+"fork": false,
+"forks": 21045,
+"forks_count": 21045,
+"full_name": "NixOS/nixpkgs",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": false,
+"has_projects": true,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "",
+"html_url": "https://github.com/NixOS/nixpkgs",
+"id": 4542716,
+"is_template": false,
+"language": "Nix",
+"license": {
+"key": "mit",
+"name": "MIT License",
+"spdx_id": "MIT",
+"url": "https://api.github.com/licenses/mit"
+},
+"name": "nixpkgs",
+"open_issues": 23506,
+"open_issues_count": 23506,
+"owner": {
+"html_url": "https://github.com/NixOS",
+"id": 487568,
+"login": "NixOS",
+"url": "https://api.github.com/users/NixOS"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "all",
+"pushed_at": "2026-12-12T07:33:11Z",
+"size": 3681823,
+"stargazers_count": 27141,
+"topics": [
+"hacktoberfest",
+"linux",
+"nix",
+"nixos",
+"nixpkgs"
+],
+"updated_at": "2026-12-12T05:20:16Z",
+"url": "https://api.github.com/repos/NixOS/nixpkgs",
+"visibility": "public",
+"watchers": 27141,
+"watchers_count": 27141,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": null,
+"title": "python3Packages.click: 8.2.1 -> 8.3.1",
+"updated_at": "2025-11-21T20:21:51Z",
+"url": "https://api.github.com/repos/NixOS/nixpkgs/issues/454434",
+"user": {
+"html_url": "https://github.com/dotlambda",
+"id": 6806011,
+"login": "dotlambda",
+"url": "https://api.github.com/users/dotlambda"
+}
+}
+},
+"updated_at": "2025-11-21T20:21:52Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/apps/github-actions",
+"id": 41898282,
+"login": "github-actions[bot]",
+"url": "https://api.github.com/users/github-actions%5Bbot%5D"
+},
+"commit_id": null,
+"created_at": "2025-12-05T00:22:08Z",
+"event": "locked",
+"id": 21373529031,
+"lock_reason": "resolved",
+"url": "https://api.github.com/repos/pallets/click/issues/events/21373529031"
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"commit_id": null,
+"created_at": "2026-02-18T14:23:01Z",
+"event": "milestoned",
+"id": 22885892716,
+"milestone": {
+"title": "8.3.2"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/22885892716"
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"commit_id": null,
+"created_at": "2026-08-08T13:05:12Z",
+"event": "labeled",
+"id": 29158827843,
+"intent": null,
+"label": {
+"color": "e8a44a",
+"name": "parsing"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/29158827843"
+}
+],
+"retrieved_at": "2026-12-12T07:34:52+00:00",
+"url": "https://api.github.com/repos/pallets/click/issues/3152/timeline?page=1&per_page=100"
+}

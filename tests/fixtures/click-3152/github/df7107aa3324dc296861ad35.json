@@ -1,0 +1,1508 @@
+{
+"data": {
+"incomplete_results": false,
+"items": [
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "CONTRIBUTOR",
+"body": "\n  ---\n  Enhancement: Make shell completion descriptions use terminal width instead of fixed 45-character limit\n \ud83d\udccb Current Behavior\n\n  When generating shell completions, Click's get_short_help_str() method uses a hardcoded limit of 45 characters by default. This causes command descriptions to be truncated with ... even when there's plenty of terminal space available.\n\n  Code reference: https://github.com/pallets/click/blob/main/src/click/core.py#L1097\n\n```\n  def get_short_help_str(self, limit: int = 45) -> str:\n      \"\"\"Gets short help for the command or makes it by shortening the\n      long help string.\n      \"\"\"\n```\n\n  ---\n  \u274c Problem\n\n  Modern terminals typically have 80-200+ columns of width, but completion descriptions are limited to 45 characters. This truncation:\n\n  - \u274c Cuts off important information that would easily fit\n  - \u274c Creates a poor user experience in shell completion\n  - \u274c Doesn't adapt to the user's terminal size\n  - \u274c Feels dated compared to modern completion systems (zsh, fish, etc.)\n\n  ---\n  \ud83d\udcf8 Example\n\n  With current 45-character limit\n\n  Even with a terminal width of 150+ columns, completions are truncated:\n\n  admin      -- Import bootstrap data, backup/restore...\n  store      -- Import, export and bootstrap the knowledge...\n  workspace  -- Import, export and reload the project...\n\n  With terminal-aware limit\n\n  The full descriptions would easily fit and be more informative:\n\n  admin      -- Import bootstrap data, backup/restore workspace or get status.\n  store      -- Import, export and bootstrap the knowledge graph store.\n  workspace  -- Import, export and reload the project workspace.\n\n  ---\n  \ud83d\udca1 Proposed Solutions\n\n  Option 1: Use terminal width by default \u2b50 (Recommended)\n\n```\n  def get_short_help_str(self, limit: int | None = None) -> str:\n      \"\"\"Gets short help for the command or makes it by shortening the\n      long help string.\n      \"\"\"\n      if limit is None:\n          import shutil\n          limit = shutil.get_terminal_size(fallback=(80, 24)).columns\n\n      if self.short_help:\n          text = inspect.cleandoc(self.short_help)\n      elif self.help:\n          text = make_default_short_help(self.help, limit)\n      else:\n          text = \"\"\n\n      if self.deprecated:\n          deprecated_message = (\n              f\"(DEPRECATED: {self.deprecated})\"\n              if isinstance(self.deprecated, str)\n              else \"(DEPRECATED)\"\n          )\n          text = f\"{text} {deprecated_message}\" if text else deprecated_message\n\n      return text.strip()\n```\n\n  Pros:\n  - \u2705 Adapts automatically to user's terminal\n  - \u2705 Backward compatible (just better defaults)\n  - \u2705 No breaking changes\n  - \u2705 Simple implementation\n\n  ---\n  Option 2: Add class-level configuration\n\n```\n  class Command:\n      # Class-level default for completion descriptions\n      completion_description_limit: int | None = None  # None = use terminal width\n\n      def get_short_help_str(self, limit: int | None = None) -> str:\n          if limit is None:\n              limit = self.completion_description_limit\n          if limit is None:\n              import shutil\n              limit = shutil.get_terminal_size(fallback=(80, 24)).columns\n          # ... rest of implementation\n```\n\n  Pros:\n  - \u2705 Allows applications to customize behavior\n  - \u2705 More flexible for edge cases\n  - \u2705 Still maintains good defaults\n\n  ---\n  Option 3: At minimum, increase the default\n\n  Change the default from 45 to 100 or 120 characters.\n\n  Pros:\n  - \u2705 Easiest to implement\n  - \u2705 Minimal risk\n\n  Cons:\n  - \u26a0\ufe0f Still doesn't adapt to terminal width\n  - \u26a0\ufe0f Still arbitrary\n\n  ---\n  \ud83d\udd27 Current Workaround\n\n  Applications currently need to override Group.shell_complete() to work around this limitation:\n\n```\n  import shutil\n  from click import Command, Context\n  from click.core import _complete_visible_commands\n  from click.shell_completion import CompletionItem\n\n  class MyGroup(Group):\n      def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:\n          terminal_width = shutil.get_terminal_size(fallback=(200, 24)).columns\n\n          results = [\n              CompletionItem(name, help=command.get_short_help_str(limit=terminal_width))\n              for name, command in _complete_visible_commands(ctx, incomplete)\n          ]\n\n          results.extend(Command.shell_complete(self, ctx, incomplete))\n          return results\n```\n\n  This workaround:\n  - Requires understanding Click internals\n  - Must be implemented by every application\n  - Duplicates code across projects\n\n  ---\n  \u2728 Benefits\n\n  - \u2705 Better UX: More informative completion descriptions\n  - \u2705 Adaptive: Automatically uses available terminal space\n  - \u2705 Modern: Aligns with current shell completion standards\n  - \u2705 Universal: Benefits all Click-based applications\n  - \u2705 Compatible: Backward compatible with existing code\n  - \u2705 Simple: Applications passing explicit limit still work\n\n  ---\n  \ud83d\udd12 Compatibility Considerations\n\n  The proposed changes are backward compatible:\n\n  1. Existing code passing explicit limit parameter continues to work\n  2. Code not passing limit gets better behavior automatically\n  3. Fallback limit (80) ensures reasonable behavior in edge cases\n  4. No API changes or deprecations needed\n\n  ---\n  \ud83c\udf0d Environment\n\n  - Click Version: 8.x\n  - Python Version: 3.8+\n  - Shells tested: zsh, bash\n  - Terminal widths tested: 80-200 columns\n",
+"closed_at": "2025-12-29T16:42:55Z",
+"comments": 1,
+"created_at": "2025-12-29T11:06:16Z",
+"html_url": "https://github.com/pallets/click/issues/3176",
+"id": 3767118986,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Shell tab completion",
+"id": 1375656074,
+"name": "shell completion",
+"url": "https://api.github.com/repos/pallets/click/labels/shell%20completion"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3176,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Enhancement: Make shell completion descriptions use terminal width instead of fixed 45-character limit",
+"updated_at": "2026-08-08T13:05:51Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3176",
+"user": {
+"html_url": "https://github.com/msaipraneeth",
+"id": 2506664,
+"login": "msaipraneeth",
+"url": "https://api.github.com/users/msaipraneeth"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "MEMBER",
+"body": "<!--\nReplace this comment with a description of what the feature should do.\nInclude details such as links to relevant specs or previous discussions.\n-->\n\n<!--\nReplace this comment with an example of the problem which this feature\nwould resolve. Is this problem solvable without changes to Click, such\nas by subclassing or using an extension?\n-->\n\nPick a section of the docs and improve it. Look for\n- Typos\n- inconsistencies - somewhere else in the docs it says something different \n\nOr improve \n- coverage of click's behaviors\n- clarity of language \n- clarity of examples - each example should clearly and simply show the behavior explained \n\nPost on this issue which section(1 file at a time please) you are taking",
+"closed_at": "2026-03-12T01:59:49Z",
+"comments": 15,
+"created_at": "2025-12-25T21:42:24Z",
+"html_url": "https://github.com/pallets/click/issues/3175",
+"id": 3762382796,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "006b75",
+"default": false,
+"description": "Updates to documentation, readme, docstrings, typos",
+"id": 104560051,
+"name": "docs",
+"url": "https://api.github.com/repos/pallets/click/labels/docs"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-04-03T19:13:35Z",
+"closed_issues": 32,
+"created_at": "2025-11-18T08:46:16Z",
+"creator": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"description": "",
+"due_on": "2026-04-03T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/29",
+"id": 14164715,
+"number": 29,
+"open_issues": 0,
+"state": "closed",
+"title": "8.3.2",
+"updated_at": "2026-08-08T09:37:59Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/29"
+},
+"number": 3175,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Improve documentation",
+"updated_at": "2026-03-30T00:33:50Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3175",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "**Bug Summary**\nThe type annotation for `auto_wrap_for_ansi` at line 15 of `click/src/click/_compat.py` is inconsistent with its actual function signature at line 522, causing type checking errors that require `# type: ignore` comments.\n\n**Location**\n- File: `click/src/click/_compat.py`\n- Line 15: Incorrect type annotation\n- Line 522: Actual function definition\n- File: `click/src/click/utils.py` - Call site affected by the inconsistency\n\n**Problem Details**\n1. **Line 15 annotation**: `auto_wrap_for_ansi: t.Callable[[t.TextIO], t.TextIO] | None = None`\n   - This suggests the function takes only one `t.TextIO` parameter\n   \n2. **Line 522 actual signature**: `def auto_wrap_for_ansi(stream: t.TextIO, color: bool | None = None) -> t.TextIO:`\n   - The actual function takes two parameters: `stream` and an optional `color`\n\n3. **Impact**: \n   - In `utils.py`, the call `file = auto_wrap_for_ansi(file, color)` requires `# type: ignore` to bypass type checking\n   - This prevents proper type checking in the codebase\n   - May confuse static type checkers and IDEs\n\n**Expected Behavior**\nThe type annotation at line 15 should match the actual function signature, allowing proper type checking without the need for `# type: ignore` comments.\n\n**Proposed Fix**\nChange line 15 from:\n```python\nauto_wrap_for_ansi: t.Callable[[t.TextIO], t.TextIO] | None = None\n```\nto:\n```python\nauto_wrap_for_ansi: t.Callable[[t.TextIO, bool | None], t.TextIO] | None = None\n```\n\n**Additional Notes**\n- After fixing the type annotation, the `# type: ignore` comment in `utils.py` can be removed\n- This will improve code quality and enable better static analysis",
+"closed_at": "2025-12-14T04:38:12Z",
+"comments": 2,
+"created_at": "2025-12-14T03:02:09Z",
+"html_url": "https://github.com/pallets/click/issues/3168",
+"id": 3726664396,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Type annotations and stubs",
+"id": 2994469682,
+"name": "typing",
+"url": "https://api.github.com/repos/pallets/click/labels/typing"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3168,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Incorrect type annotation for `auto_wrap_for_ansi` in `_compat.py` causing type checking issues",
+"updated_at": "2026-08-08T13:05:39Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3168",
+"user": {
+"html_url": "https://github.com/Shuo-Sun20",
+"id": 97206823,
+"login": "Shuo-Sun20",
+"url": "https://api.github.com/users/Shuo-Sun20"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "`OSC 9;4` is a terminal feature that enables native (terminal) progress bar information. It supports various progress bar states and colors. There are various advantages to this system; one being that progress can still be displayed, even in a different tab.  \n\nYou can find some docs on this here https://conemu.github.io/en/AnsiEscapeCodes.html#ConEmu_specific_OSC or https://rockorager.dev/misc/osc-9-4-progress-bars/ (a really good post but the terminal support section is slightly outdated) \n\nWhen used, the sequence is consumed by the terminal and no text is displayed to the user. Meaning, this should be pretty lightweight to add to the logic where the progress bar is displayed.\n\nOne thing to note is that not all terminals do support this feature. More accurately, some older versions of the mainstream terminals do not support this feature. And so you might want to make this an opt-in feature. (Opt-in from the programmers side.) For example, iTerm2 only recently added support. But otherwise, it is supported in linux, macos, and windows.\n\nA good place to get a good sense of the discourse around this feature request would be in pytest. The initial request https://github.com/pytest-dev/pytest/issues/13072 the request to make it opt in https://github.com/pytest-dev/pytest/issues/13896. Although, notably, iTerm2 does now support the progress bar too (the reason for the change to opt-in by pytest).\n\nMy main justification for adding this here, instead of a library that extends click, is similar to why pytest made it part of their core. (The first pytest link I sent has that convo.)",
+"closed_at": "2025-12-11T21:11:43Z",
+"comments": 1,
+"created_at": "2025-12-11T20:55:05Z",
+"html_url": "https://github.com/pallets/click/issues/3167",
+"id": 3720922685,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Help text formatting, layout, and --help rendering",
+"id": 2202111823,
+"name": "help output",
+"url": "https://api.github.com/repos/pallets/click/labels/help%20output"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3167,
+"score": 1.0,
+"state": "closed",
+"state_reason": "not_planned",
+"status": null,
+"title": "Support `OSC 9;4` in progress bar",
+"updated_at": "2026-08-08T13:05:35Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3167",
+"user": {
+"html_url": "https://github.com/CoderJoshDK",
+"id": 74162303,
+"login": "CoderJoshDK",
+"url": "https://api.github.com/users/CoderJoshDK"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "CONTRIBUTOR",
+"body": "Environment:\n\n- Python version: 3,13\n- Click version: 8.3.1\n- OS: Windows (11)\n\nclick.launch() (precisely: click._termui_impl.open_url()) does not work for (non local) urls on Windows.\ne.g. click.launch(\"http://www.python.org\") does not work.\n\nThe patch:\n\n```diff\n--- click/_termui_impl.py.org\t2025-12-03 16:55:34.202910500 +0100\n+++ click/_termui_impl.py\t2025-12-03 21:44:31.351834200 +0100\n@@ -707,7 +707,7 @@\n             args.append(\"\")\n             args.append(url)\n         try:\n-            return subprocess.call(args)\n+            return subprocess.call(args, shell=True)\n         except OSError:\n             # Command not found\n             return 127\n```",
+"closed_at": "2026-04-29T23:25:39Z",
+"comments": 1,
+"created_at": "2025-12-03T21:14:20Z",
+"html_url": "https://github.com/pallets/click/issues/3164",
+"id": 3691929646,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Windows-specific behavior",
+"id": 932642518,
+"name": "windows",
+"url": "https://api.github.com/repos/pallets/click/labels/windows"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-05-17T05:21:02Z",
+"closed_issues": 60,
+"created_at": "2026-04-14T07:12:30Z",
+"creator": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"description": "",
+"due_on": "2026-05-17T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/31",
+"id": 15528847,
+"number": 31,
+"open_issues": 0,
+"state": "closed",
+"title": "8.4.0",
+"updated_at": "2026-08-08T09:53:45Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/31"
+},
+"number": 3164,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "`click.launch()` does not work for (non local) urls on Windows",
+"updated_at": "2026-05-14T00:48:29Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3164",
+"user": {
+"html_url": "https://github.com/karpierz",
+"id": 7438703,
+"login": "karpierz",
+"url": "https://api.github.com/users/karpierz"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "Version 8.3.0 breaks the documented behavior for [Optional Values](https://click.palletsprojects.com/en/stable/options/#optional-value). Running the documented example on 8.2.0 and 8.3.0 gives an error on the latter version:\n\n```bash\n~ \u276f cat optional_value.py\nimport click\n\n@click.command()\n@click.option(\"--name\", is_flag=False, flag_value=\"Flag\", default=\"Default\")\ndef hello(name):\n    click.echo(f\"Hello, {name}!\")\n\nif __name__ == '__main__':\n    hello()\n~ \u276f pip install click==8.2\nCollecting click==8.2\n  Using cached click-8.2.0-py3-none-any.whl.metadata (2.5 kB)\nUsing cached click-8.2.0-py3-none-any.whl (102 kB)\nInstalling collected packages: click\n  Attempting uninstall: click\n    Found existing installation: click 8.3.0\n    Uninstalling click-8.3.0:\n      Successfully uninstalled click-8.3.0\nSuccessfully installed click-8.2.0\n~ \u276f python optional_value.py --name\nHello, Flag!\n~ \u276f pip install click==8.3\nCollecting click==8.3\n  Using cached click-8.3.0-py3-none-any.whl.metadata (2.6 kB)\nUsing cached click-8.3.0-py3-none-any.whl (107 kB)\nInstalling collected packages: click\n  Attempting uninstall: click\n    Found existing installation: click 8.2.0\n    Uninstalling click-8.2.0:\n      Successfully uninstalled click-8.2.0\nSuccessfully installed click-8.3.0\n~ \u276f python optional_value.py --name\nError: Option '--name' requires an argument.\n```\n\nEnvironment:\n\n- Python version: 3.13.7\n- Click version: 8.3.0\n",
+"closed_at": "2025-11-30T18:49:57Z",
+"comments": 3,
+"created_at": "2025-11-30T18:39:39Z",
+"html_url": "https://github.com/pallets/click/issues/3163",
+"id": 3678203908,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3163,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Version 8.3 breaks documented example for optional values",
+"updated_at": "2026-08-08T13:05:27Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3163",
+"user": {
+"html_url": "https://github.com/mont-40",
+"id": 4014599,
+"login": "mont-40",
+"url": "https://api.github.com/users/mont-40"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "CONTRIBUTOR",
+"body": "Not sure if you'd want this but there's a plugin that I thought you might be interested in: https://pypi.org/p/flake8-typing-as-t. The only gotcha is that you'd have to re-add flake8 to pre-commit config for this.",
+"closed_at": "2026-05-19T23:16:44Z",
+"comments": 4,
+"created_at": "2025-11-28T02:01:51Z",
+"html_url": "https://github.com/pallets/click/issues/3161",
+"id": 3673387205,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Type annotations and stubs",
+"id": 2994469682,
+"name": "typing",
+"url": "https://api.github.com/repos/pallets/click/labels/typing"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-05-22T04:05:57Z",
+"closed_issues": 28,
+"created_at": "2026-05-17T05:18:06Z",
+"creator": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"description": "",
+"due_on": "2026-05-22T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/32",
+"id": 15959967,
+"number": 32,
+"open_issues": 0,
+"state": "closed",
+"title": "8.4.1",
+"updated_at": "2026-08-08T09:38:02Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/32"
+},
+"number": 3161,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Investigate adding Lint to pre-commit and CI using Ruff to ensure always using `import typing as t`",
+"updated_at": "2026-07-24T00:33:49Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3161",
+"user": {
+"html_url": "https://github.com/webknjaz",
+"id": 578543,
+"login": "webknjaz",
+"url": "https://api.github.com/users/webknjaz"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "MEMBER",
+"body": "<!--\nReplace this comment with a description of what the feature should do.\nInclude details such as links to relevant specs or previous discussions.\n-->\n\n<!--\nReplace this comment with an example of the problem which this feature\nwould resolve. Is this problem solvable without changes to Click, such\nas by subclassing or using an extension?\n-->\n\nUsing this workflow, add a CI job \n\n$ git clone https://github.com/pallets/flask      \n$ cd flask\n$ uv venv --python 3.14\n$ source .venv/bin/activate\n$ uv sync --all-extras     \n$ uv run --with \"git+https://github.com/pallets/click.git@main\" -- pytest\n\n\nAlso possibly at tox action to flask to run with click's latest",
+"closed_at": "2026-04-19T09:04:01Z",
+"comments": 1,
+"created_at": "2025-11-22T19:15:31Z",
+"html_url": "https://github.com/pallets/click/issues/3157",
+"id": 3654991199,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "CliRunner and Click's test utilities feature",
+"id": 2202112960,
+"name": "test runner",
+"url": "https://api.github.com/repos/pallets/click/labels/test%20runner"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-04-03T19:13:35Z",
+"closed_issues": 32,
+"created_at": "2025-11-18T08:46:16Z",
+"creator": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"description": "",
+"due_on": "2026-04-03T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/29",
+"id": 14164715,
+"number": 29,
+"open_issues": 0,
+"state": "closed",
+"title": "8.3.2",
+"updated_at": "2026-08-08T09:37:59Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/29"
+},
+"number": 3157,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Add flask test to click",
+"updated_at": "2026-05-04T00:43:34Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3157",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"active_lock_reason": null,
+"assignee": null,
+"assignees": [],
+"author_association": "MEMBER",
+"body": "<!--\nReplace this comment with a description of what the feature should do.\nInclude details such as links to relevant specs or previous discussions.\n-->\n\n<!--\nReplace this comment with an example of the problem which this feature\nwould resolve. Is this problem solvable without changes to Click, such\nas by subclassing or using an extension?\n-->",
+"closed_at": "2026-12-10T00:37:23Z",
+"comments": 7,
+"created_at": "2025-11-22T19:08:51Z",
+"html_url": "https://github.com/pallets/click/issues/3156",
+"id": 3654986254,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": false,
+"milestone": {
+"closed_at": null,
+"closed_issues": 22,
+"created_at": "2022-03-28T17:42:50Z",
+"creator": {
+"html_url": "https://github.com/davidism",
+"id": 1242887,
+"login": "davidism",
+"url": "https://api.github.com/users/davidism"
+},
+"description": "",
+"due_on": null,
+"html_url": "https://github.com/pallets/click/milestone/16",
+"id": 7812142,
+"number": 16,
+"open_issues": 9,
+"state": "open",
+"title": "9.0.0",
+"updated_at": "2026-12-10T00:55:16Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/16"
+},
+"number": 3156,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": {
+"category": "completed",
+"id": 5,
+"name": "Done"
+},
+"title": "Remove deprecated code for 9.0",
+"updated_at": "2026-12-10T00:37:23Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3156",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"assignees": [
+{
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+],
+"author_association": "MEMBER",
+"body": null,
+"closed_at": "2025-11-25T06:12:35Z",
+"comments": 0,
+"created_at": "2025-11-22T19:00:21Z",
+"html_url": "https://github.com/pallets/click/issues/3155",
+"id": 3654979329,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "006b75",
+"default": false,
+"description": "Updates to documentation, readme, docstrings, typos",
+"id": 104560051,
+"name": "docs",
+"url": "https://api.github.com/repos/pallets/click/labels/docs"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3155,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Create upgrade guide section in docs",
+"updated_at": "2026-08-08T13:05:19Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3155",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"active_lock_reason": null,
+"assignee": null,
+"assignees": [],
+"author_association": "MEMBER",
+"body": "Theme: reduce overhead and actually fix hacks that we had to make to patch bugs \n\nTentative Guidelines: \n- make sure to add guidance to the upgrade guide \n- Remove deprecations made in 8.5.0\n- https://github.com/pallets/click/pull/3827\n- https://github.com/pallets/click/discussions/3147#discussioncomment-14998543",
+"closed_at": null,
+"comments": 11,
+"created_at": "2025-11-22T18:57:01Z",
+"html_url": "https://github.com/pallets/click/issues/3154",
+"id": 3654976581,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": false,
+"milestone": {
+"closed_at": null,
+"closed_issues": 22,
+"created_at": "2022-03-28T17:42:50Z",
+"creator": {
+"html_url": "https://github.com/davidism",
+"id": 1242887,
+"login": "davidism",
+"url": "https://api.github.com/users/davidism"
+},
+"description": "",
+"due_on": null,
+"html_url": "https://github.com/pallets/click/milestone/16",
+"id": 7812142,
+"number": 16,
+"open_issues": 9,
+"state": "open",
+"title": "9.0.0",
+"updated_at": "2026-12-10T00:55:16Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/16"
+},
+"number": 3154,
+"score": 1.0,
+"state": "open",
+"state_reason": null,
+"status": {
+"category": "started",
+"id": 4,
+"name": "In progress"
+},
+"title": "Click 9.0",
+"updated_at": "2026-12-06T13:00:30Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3154",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "Upgrading click to 8.3.0 or 8.3.1 causes a regression in lookup_default\n\n# Reproduce\n\nChange the click dependency in the below reproduce case to 8.2.1 and the assertion does not fail.\n\nInstall uv.  Run with `uv run repro_click_unset_regression.py` or simply `repro_click_unset_regression.py'.\n \n```python\n#!/usr/bin/env -S uv run\n# /// script\n# dependencies = [\"click==8.3.1\"]\n# ///\n\"\"\"\nRun with uv installed:\n  repro_click_unset_regression.py\nExpected (pre 8.3.0): lookup_default returns the prefix-level default string or None.\nActual (8.3.0+): returns Sentinel.UNSET instead of None.\n\"\"\"\nimport importlib.metadata\nimport sys\nimport click\n\nclass CustomClickContext(click.Context):\n    def lookup_default(self, name: str, call: bool = False):\n        if call:\n            default = super().lookup_default(name, call=True)  # call: Literal[True]\n        else:\n            default = super().lookup_default(name, call=False)  # call: Literal[False]\n\n        # Original logic (kept to reproduce): treats any non-None (including sentinel) as a real default.\n        if default is not None:\n            return default\n        prefix = name.split(\"_\", 1)[0]\n        group = getattr(self, \"default_map\", {}).get(prefix)\n        if group:\n            return group.get(name)\n        return default\n\ndef describe(value):\n    cls = value.__class__\n    return {\n        \"repr\": repr(value),\n        \"type\": f\"{cls.__module__}.{cls.__qualname__}\",\n        \"has_name_attr\": hasattr(value, \"name\"),\n        \"name_attr\": getattr(value, \"name\", None),\n    }\n\ndef main():\n    default_map = {\"app\": {\"email\": \"prefix-param-level@example.com\"}}\n    cmd = click.Command(\"get-views\")\n    ctx = CustomClickContext(cmd, info_name=None)\n    ctx.default_map = default_map\n\n    val = ctx.lookup_default(\"email\", False)\n    info = describe(val)\n    print(f\"click version (importlib.metadata): {importlib.metadata.version('click')}\")\n    print(\"lookup_default raw:\", info)\n    # This assert fails under \u2265 8.3.0 because val is the internal Sentinel.UNSET object.\n    assert val is None, (\n        f\"Regression: got {info['repr']} ({info['type']}) instead of expected builtins.NoneType\"\n    )\n\nif __name__ == \"__main__\":\n    try:\n        main()\n    except AssertionError as e:\n        print(\"AssertionError:\", e)\n        sys.exit(1)\n\n```\n\n# Expected\nReturn None instead of internal Sentinel.UNSET detail.\n\nEnvironment:\n\n- Python version: 3.14\n- Click version: 8.30, 8.3.1\n",
+"closed_at": "2026-02-28T06:30:24Z",
+"comments": 4,
+"created_at": "2025-11-17T18:09:49Z",
+"html_url": "https://github.com/pallets/click/issues/3145",
+"id": 3634444542,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-04-03T19:13:35Z",
+"closed_issues": 32,
+"created_at": "2025-11-18T08:46:16Z",
+"creator": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"description": "",
+"due_on": "2026-04-03T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/29",
+"id": 14164715,
+"number": 29,
+"open_issues": 0,
+"state": "closed",
+"title": "8.3.2",
+"updated_at": "2026-08-08T09:37:59Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/29"
+},
+"number": 3145,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "`lookup_default` returns `Sentinel.UNSET` instead of `None`",
+"updated_at": "2026-08-08T06:01:02Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3145",
+"user": {
+"html_url": "https://github.com/peterlynch",
+"id": 193901,
+"login": "peterlynch",
+"url": "https://api.github.com/users/peterlynch"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "MEMBER",
+"body": "Sentinel is an implementation detail that is not intentionally exposed. However, it is in the context params during a callback: sentinel_in_callback.py\n\n```\nimport click\n\ndef _validate(ctx, param, value):\n\n    you_sentinel = ctx.params.get(\"you\")\n    you_too_sentinel = ctx.params.get(\"you_too\")\n    print(f\"you: {you_sentinel}\")\n    print(f\"you_too: {you_too_sentinel}\")\n    print(f\"param: {param}\")\n    print(f\"value: {value}\")\n    return value\n\n@click.group()\ndef basic():\n    pass\n\n@basic.command()\n@click.argument('you', required=False)\n@click.option('--you-too', )\n@click.option('--yall', callback=_validate)\n@click.pass_context\ndef hello(ctx, you, you_too, yall):\n    click.echo('Hello World!')\n\nif __name__ == '__main__':\n    basic()\n    # python -m sentinel_in_callback hello\n``` \n\n``` \n> python -m sentinel_in_callback hello\nyou: Sentinel.UNSET\nyou_too: Sentinel.UNSET\nparam: <Option yall>\nvalue: None\nHello World!\n```",
+"closed_at": "2025-11-16T00:03:12Z",
+"comments": 5,
+"created_at": "2025-11-10T05:51:07Z",
+"html_url": "https://github.com/pallets/click/issues/3136",
+"id": 3606236286,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2025-11-18T08:47:01Z",
+"closed_issues": 46,
+"created_at": "2025-09-18T17:34:20Z",
+"creator": {
+"html_url": "https://github.com/davidism",
+"id": 1242887,
+"login": "davidism",
+"url": "https://api.github.com/users/davidism"
+},
+"description": "",
+"due_on": "2025-11-15T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/28",
+"id": 13720762,
+"number": 28,
+"open_issues": 0,
+"state": "closed",
+"title": "8.3.1",
+"updated_at": "2026-08-18T07:11:49Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/28"
+},
+"number": 3136,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Sentinel available in context during option callbacks",
+"updated_at": "2026-08-08T13:04:56Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3136",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "When tab completing a path on the shell, the options only display a part and ommit the prefix path, making it much easier to read. I.e. completing \"/home/user\" will offer\n\n`Documents    Downloads    Pictures`\n\nrather than\n\n`/home/user/Documents    /home/user/Downloads    /home/user/Pictures`\n\nWhile click already supports this for paths, it would be nice if a similar feature would be implemented for custom parameters (i.e. comma separated values).\n",
+"closed_at": "2026-09-01T10:12:56Z",
+"comments": 5,
+"created_at": "2025-11-04T10:56:19Z",
+"html_url": "https://github.com/pallets/click/issues/3135",
+"id": 3586017157,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "006b75",
+"default": false,
+"description": "Updates to documentation, readme, docstrings, typos",
+"id": 104560051,
+"name": "docs",
+"url": "https://api.github.com/repos/pallets/click/labels/docs"
+},
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Shell tab completion",
+"id": 1375656074,
+"name": "shell completion",
+"url": "https://api.github.com/repos/pallets/click/labels/shell%20completion"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-11-06T17:37:52Z",
+"closed_issues": 41,
+"created_at": "2026-08-22T04:23:07Z",
+"creator": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"description": "",
+"due_on": "2026-11-06T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/66",
+"id": 17420145,
+"number": 66,
+"open_issues": 0,
+"state": "closed",
+"title": "8.5.1",
+"updated_at": "2026-11-12T12:19:24Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/66"
+},
+"number": 3135,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Add support for partial shell completion options like in Path",
+"updated_at": "2026-09-16T00:30:30Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3135",
+"user": {
+"html_url": "https://github.com/maltevesper",
+"id": 10866845,
+"login": "maltevesper",
+"url": "https://api.github.com/users/maltevesper"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "This feature should add a validation check to the `click.types.FloatRange` constructor.\n\nWhen a `FloatRange` object is created, if both `min` and `max` are provided (are not `None`), the constructor should check if `min > max`. If `min > max`, it should immediately raise a `ValueError` or swap the `min` and `max`.\n\nCurrently, it is possible to create an invalid range:\n```python\nfrom click.types import FloatRange\n\n# Problem: This is allowed, but creates an invalid state\n# where min (0.0) is greater than max (-1.0)\ninvalid_range = FloatRange(min=0.0, max=-1.0, clamp=True)\n\n# This invalid state leads to confusing behavior.\n# A user might expect 0.0, but it clamps to the 'max' value (-1.0).\nresult = invalid_range.convert(0.0, None, None)\nprint(result)  # Output: -1.0",
+"closed_at": "2025-11-11T05:39:34Z",
+"comments": 1,
+"created_at": "2025-10-31T05:42:56Z",
+"html_url": "https://github.com/pallets/click/issues/3133",
+"id": 3573480914,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3133,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Validate min <= max in `FloatRange` constructor",
+"updated_at": "2026-08-08T13:04:52Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3133",
+"user": {
+"html_url": "https://github.com/T90REAL",
+"id": 88570037,
+"login": "T90REAL",
+"url": "https://api.github.com/users/T90REAL"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "The `click.core.batch` function appears to incorrectly handle cases where the provided `batch_size` is larger than the number of items in the iterable.\nWhen the iterable is not empty but contains fewer items than `batch_size`, the batch function seems to return an empty iterator/list instead of a final, incomplete batch. This violates the invariant that the total number of elements processed by batch should equal the total number of elements in the original iterable.\n\n```python\nimport click\nfrom click.core import batch \ntest_iterable = [0]\nbatch_size = 2\n\nbatched_result = batch(test_iterable, batch_size)\n\nresult_list = list(batched_result)\n\ntotal_elements = sum(len(chunk) for chunk in result_list)\n\nprint(f\"Click version: {click.__version__}\")\nprint(f\"Original iterable size: {len(test_iterable)}\")\nprint(f\"Batch size: {batch_size}\")\nprint(f\"Batched result: {result_list}\")\nprint(f\"Total elements processed: {total_elements}\")\n\n\nexpected_result_list = [[0]]\nexpected_total_elements = 1\n\nassert result_list == expected_result_list, \\\n    f\"Expected {expected_result_list} but got {result_list}\"\n\nassert total_elements == expected_total_elements, \\\n    f\"Expected {expected_total_elements} element(s) but got {total_elements}\"\n\nprint(\"\\nAssertion passed: Behavior is correct.\")\n```\n\n```\nAssertionError: Expected [[0]] but got []\n```\n\nEnvironment: Linux\n\n- Python version: 3.12\n- Click version: 8.3.0\n",
+"closed_at": "2025-11-04T05:17:23Z",
+"comments": 1,
+"created_at": "2025-10-31T01:29:18Z",
+"html_url": "https://github.com/pallets/click/issues/3132",
+"id": 3573057188,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "cfd3d7",
+"default": true,
+"description": "Spam, junk, off-topic, users learning Git in public",
+"id": 4720881127,
+"name": "invalid",
+"url": "https://api.github.com/repos/pallets/click/labels/invalid"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3132,
+"score": 1.0,
+"state": "closed",
+"state_reason": "not_planned",
+"status": null,
+"title": "`click.core.batch` loses elements when batch_size is larger than iterable length",
+"updated_at": "2026-08-08T13:04:48Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3132",
+"user": {
+"html_url": "https://github.com/T90REAL",
+"id": 88570037,
+"login": "T90REAL",
+"url": "https://api.github.com/users/T90REAL"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "<!--\nThe `click.core.batch` function appears to incorrectly handle cases where the provided batch_size is larger than the number of items in the iterable.\n\nWhen the iterable is not empty but contains fewer items than batch_size, the batch function seems to return an empty iterator/list instead of a final, incomplete batch. This violates the invariant that the total number of elements processed by batch should equal the total number of elements in the original iterable.\n-->\n\n<!--\nimport click\nfrom click.core import batch \ntest_iterable = [0]\nbatch_size = 2\n\nbatched_result = batch(test_iterable, batch_size)\n\nresult_list = list(batched_result)\n\ntotal_elements = sum(len(chunk) for chunk in result_list)\n\n# --- Verification ---\nprint(f\"Click version: {click.__version__}\")\nprint(f\"Original iterable size: {len(test_iterable)}\")\nprint(f\"Batch size: {batch_size}\")\nprint(f\"Batched result: {result_list}\")\nprint(f\"Total elements processed: {total_elements}\")\n\n\nexpected_result_list = [[0]]\nexpected_total_elements = 1\n\nassert result_list == expected_result_list, \\\n    f\"Expected {expected_result_list} but got {result_list}\"\n\nassert total_elements == expected_total_elements, \\\n    f\"Expected {expected_total_elements} element(s) but got {total_elements}\"\n\nprint(\"\\nAssertion passed: Behavior is correct.\")\n-->\n\n<!--\nExpected [[0]] but got []\n-->\n\nEnvironment: Linux\n\n- Python version: Python 3.12 \n- Click version: 8.3.0\n",
+"closed_at": "2025-10-31T01:27:09Z",
+"comments": 0,
+"created_at": "2025-10-31T01:26:26Z",
+"html_url": "https://github.com/pallets/click/issues/3131",
+"id": 3573052502,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "cfd3d7",
+"default": true,
+"description": "Spam, junk, off-topic, users learning Git in public",
+"id": 4720881127,
+"name": "invalid",
+"url": "https://api.github.com/repos/pallets/click/labels/invalid"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3131,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "`click.core`.batch loses elements when batch_size is larger than iterable length",
+"updated_at": "2026-08-08T13:04:44Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3131",
+"user": {
+"html_url": "https://github.com/T90REAL",
+"id": 88570037,
+"login": "T90REAL",
+"url": "https://api.github.com/users/T90REAL"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "We found a **breaking change** in the latest version of click! \u2757 \n\nThe example for optional value for an option, using `flag_value` is not correctly working anymore.\n\n**Example**\n```\nimport click\n\n\n@click.command()\n@click.option(\"--number\", is_flag=False, flag_value=1, default=0)\ndef hello(number):\n    click.echo(f\"Hello, number is: {number}!\")\n\n\nhello()\n```\nWith this python script, then you can try 3 different options:\n\nWithout option: `python example.py` outputs `Hello, number is: 0!`\n\nWith option (no value): `python example.py --number` outputs `Error: Option '--number' requires an argument.` \u274c \n\nWith option an value: `python example.py --number 3` outputs `Hello, number is: 3!`\n\n**Expected behaviour**\n\nWith option (no value): `python example.py --number` outputs `Hello, number is: 1!` \u2705 \n\nThe expected behaviour is, as described in the click documentation (see [Optional Value](https://click.palletsprojects.com/en/stable/options/#optional-value)) that the option has a `flag_value` which is set to `1`.\n\nOr that is how I understand that it should also work.\n\nPD: it works the same way with string and not numbers (so the exact example set in the documentation, I put numbers because it is also my use case.\n\nEnvironment:\n\n- Python version: 3.12.3\n- Click version: 8.3.1\n",
+"closed_at": "2025-11-03T07:48:07Z",
+"comments": 2,
+"created_at": "2025-10-29T14:21:52Z",
+"html_url": "https://github.com/pallets/click/issues/3130",
+"id": 3566250122,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3130,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Flag value is not working (new breaking change!)",
+"updated_at": "2026-08-08T13:04:41Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3130",
+"user": {
+"html_url": "https://github.com/uriii3",
+"id": 45894267,
+"login": "uriii3",
+"url": "https://api.github.com/users/uriii3"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "CONTRIBUTOR",
+"body": "I'm running 8.3.0 tests with Python 3.14.0 and I see this failure:\n\n```\n=================================== FAILURES ===================================\n__________________________________ test_edit ___________________________________\ntests/test_termui.py:397: in test_edit\n    assert reopened_file.read() == \"aTest\\nbTest\"\nE   AssertionError: assert 'aTest\\nbTest\\n' == 'aTest\\nbTest'\nE\nE       aTest\nE     - bTest\nE     + bTest\nE     ?      +\n=========================== short test summary info ============================\nFAILED tests/test_termui.py::test_edit - AssertionError: assert 'aTest\\nbTest\\n' == 'aTest\\nbTest'\n\n    aTest\n  - bTest\n  + bTest\n  ?      +\n============ 1 failed, 1284 passed, 21 skipped, 1 xfailed in 5.26s =============\n```\n\nTo reproduce the issue I just downloaded the 8.3.0 sdist from PyPI, unpacked it and then started `tox -e py314`.\n\nPlease note that on this platform the `sed` is not GNU sed, but BSD sed.  When I force to use GNU sed in the test, then all tests pass.\n\nEnvironment:\n\n- Python version: 3.14.0\n- Click version: 8.3.0\n- OS: OpenIndiana\n",
+"closed_at": "2025-10-30T03:14:19Z",
+"comments": 4,
+"created_at": "2025-10-27T08:15:46Z",
+"html_url": "https://github.com/pallets/click/issues/3128",
+"id": 3555576946,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Click's own test suite and CI workflows",
+"id": 11769528883,
+"name": "tests",
+"url": "https://api.github.com/repos/pallets/click/labels/tests"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3128,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "`test_edit` fails with BSD sed",
+"updated_at": "2026-08-08T13:04:33Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3128",
+"user": {
+"html_url": "https://github.com/mtelka",
+"id": 3000173,
+"login": "mtelka",
+"url": "https://api.github.com/users/mtelka"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "```python\nimport click\n\nPACKAGE_NAME = \"click-sub-commands\"\n\n@click.command()\n@click.version_option(package_name=PACKAGE_NAME)\ndef main():\n    print(\"Hello world\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nExpected:\n```\nclick-sub-commands, version 0.1.0\n```\n\nActual:\n```\nmain.py, version 0.1.0\n```\n\n\nEnvironment:\n\n- Python version: 3.13.7\n- Click version: 8.3.0\n",
+"closed_at": "2026-06-14T20:31:27Z",
+"comments": 5,
+"created_at": "2025-10-22T22:24:40Z",
+"html_url": "https://github.com/pallets/click/issues/3125",
+"id": 3542548804,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-06-26T16:12:18Z",
+"closed_issues": 48,
+"created_at": "2026-05-22T06:50:15Z",
+"creator": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"description": "",
+"due_on": "2026-06-24T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/34",
+"id": 16038206,
+"number": 34,
+"open_issues": 0,
+"state": "closed",
+"title": "8.4.2",
+"updated_at": "2026-08-08T09:38:03Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/34"
+},
+"number": 3125,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "`version_option` ignores `package_name`",
+"updated_at": "2026-08-08T05:57:11Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3125",
+"user": {
+"html_url": "https://github.com/marcelloromani",
+"id": 7853581,
+"login": "marcelloromani",
+"url": "https://api.github.com/users/marcelloromani"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "The `CliRunner.isolated_filesystem` is find for testing tools that have no preconceived notion of what the directory structure should look like, or what files must be present. While it's true that you can provide a parent directory to `isolated_filesystem()`, it will still create a brand new empty directory and operate within it.\n\n`CliRunner.set_filesystem()` operates in the same way, except that you provide it with a pre-existing directory to operate in.\n\nSuppose your tool requires that it be run in a directory named 'library' containing certain data files. Your test might look start like this:\n\n```python\ndef test_library(tmp_path):\n    lib_dir = tmp_path / \"library\"\n    data_file = lib_dir / \"data\"\n    lib_dir.mkdir()\n    data_file.touch()\n```\n\nWith `isolated_filesystem()`, running your command in this directory will not work, because it will run not in the library directory just created, but in a sub-directory of that one.\n\nWith `set_filesystem()`, you get what you need:\n\n```python\n    ...\n    runner = CliRunner()\n    with runner.set_filesystem(lib_dir):\n        runner.invoke(...)\n```\n\n",
+"closed_at": "2025-10-22T19:30:50Z",
+"comments": 4,
+"created_at": "2025-10-22T18:37:31Z",
+"html_url": "https://github.com/pallets/click/issues/3123",
+"id": 3541954539,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "CliRunner and Click's test utilities feature",
+"id": 2202112960,
+"name": "test runner",
+"url": "https://api.github.com/repos/pallets/click/labels/test%20runner"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-08-27T04:01:17Z",
+"closed_issues": 61,
+"created_at": "2026-05-19T19:39:43Z",
+"creator": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"description": "",
+"due_on": "2026-08-26T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/33",
+"id": 15995310,
+"number": 33,
+"open_issues": 0,
+"state": "closed",
+"title": "8.5.0",
+"updated_at": "2026-08-27T14:23:44Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/33"
+},
+"number": 3123,
+"score": 1.0,
+"state": "closed",
+"state_reason": "not_planned",
+"status": null,
+"title": "Add `CliRunner.set_filesystem()` to use a specific working directory",
+"updated_at": "2026-05-23T06:33:23Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3123",
+"user": {
+"html_url": "https://github.com/bphunter1972",
+"id": 5446342,
+"login": "bphunter1972",
+"url": "https://api.github.com/users/bphunter1972"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "CONTRIBUTOR",
+"body": "Consider the following code:\n\n```python\nimport click\n\nclass Foo:\n    pass\n\nclass Bar:\n    pass\n\n@click.command()\n@click.option(\"--foo\", \"ty\", flag_value=Foo, type=click.UNPROCESSED, default=True)\n@click.option(\"--bar\", \"ty\", flag_value=Bar, type=click.UNPROCESSED)\ndef main(ty):\n    click.echo(repr(ty))\n\nif __name__ == \"__main__\":\n    main()\n```\n\nWhen run with no arguments using click 8.3.0, this prints `<__main__.Foo object at 0x10bed92b0>`, indicating that `Foo` has been instantiated, which is not what I want.  When using an older version of click, the script outputs `<class '__main__.Foo'>`, which is what I want.\n\nIf the script is passed an explicit `--foo` or `--bar` option, a class is output, indicating that the problem lies with the default handling.\n\nChanging the `default=True` to `default=Foo` does not help.",
+"closed_at": "2026-03-02T04:48:52Z",
+"comments": 6,
+"created_at": "2025-10-22T14:11:39Z",
+"html_url": "https://github.com/pallets/click/issues/3121",
+"id": 3541046556,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-04-03T19:13:35Z",
+"closed_issues": 32,
+"created_at": "2025-11-18T08:46:16Z",
+"creator": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"description": "",
+"due_on": "2026-04-03T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/29",
+"id": 14164715,
+"number": 29,
+"open_issues": 0,
+"state": "closed",
+"title": "8.3.2",
+"updated_at": "2026-08-08T09:37:59Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/29"
+},
+"number": 3121,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Using a class as a `flag_value` causes the default to be instantiated in click 8.3.0",
+"updated_at": "2026-08-08T05:57:16Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3121",
+"user": {
+"html_url": "https://github.com/jwodder",
+"id": 98207,
+"login": "jwodder",
+"url": "https://api.github.com/users/jwodder"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "The 8.3.0 documentation section covering flag values (https://click.palletsprojects.com/en/stable/options/#flag-value) currently has the following sample code:\n\n```python\nimport sys\n\n@click.command()\n@click.option('--upper', 'transformation', flag_value='upper', default=True)\n@click.option('--lower', 'transformation', flag_value='lower')\ndef info(transformation):\n    click.echo(getattr(sys.platform, transformation)())\n```\n\nThe code in this example works as documented, however there is an undocumented requirement: the option with `default=` set **MUST** be first for the code to behave as documented. In the sample code, moving the `--lower` option above the `--upper` option will break the documented behaviour.\n\nThe following two runnable scripts show the issue.\n\nFirst, the version as documented:\n\n```python\n#!/usr/bin/env python3\n\nimport click\n\nimport sys\n\n@click.command()\n@click.option('--upper', 'transformation', flag_value='upper', default=True)\n@click.option('--lower', 'transformation', flag_value='lower')\ndef info(transformation):\n    click.echo(getattr(sys.platform, transformation)())\n\n\nif __name__ == \"__main__\":\n    info()\n```\nThis gives the following output:\n\n```\n$ ./works.py --upper\nLINUX\n$ ./works.py --lower\nlinux\n$ ./works.py\nLINUX\n```\n\nChanging the order of the two `--upper` and `--lower` options:\n\n```python\n#!/usr/bin/env python3\n\nimport click\n\nimport sys\n\n@click.command()\n@click.option('--lower', 'transformation', flag_value='lower')\n@click.option('--upper', 'transformation', flag_value='upper', default=True)\ndef info(transformation):\n    click.echo(getattr(sys.platform, transformation)())\n\n\nif __name__ == \"__main__\":\n    info()\n```\n\nThis gives the following output:\n```\n$ ./broken.py --upper\nLINUX\n$ ./broken.py --lower\nlinux\n$ ./broken.py\nTraceback (most recent call last):\n  File \"/tmp/venv/./broken.py\", line 15, in <module>\n    info()\n  File \"/tmp/venv/test/lib/python3.12/site-packages/click/core.py\", line 1462, in __call__\n    return self.main(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv/test/lib/python3.12/site-packages/click/core.py\", line 1383, in main\n    rv = self.invoke(ctx)\n         ^^^^^^^^^^^^^^^^\n  File \"/tmp/venv/test/lib/python3.12/site-packages/click/core.py\", line 1246, in invoke\n    return ctx.invoke(self.callback, **ctx.params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv/test/lib/python3.12/site-packages/click/core.py\", line 814, in invoke\n    return callback(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/venv/./broken.py\", line 11, in info\n    click.echo(getattr(sys.platform, transformation)())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: attribute name must be string, not 'NoneType'\n```\n\nThis ordering requirement either needs to be documented clearly, or fixed.\n\nEnvironment:\n\nVerified with python 3.10.12 and 3.12.3, with click 8.3.0.",
+"closed_at": "2025-10-20T06:32:52Z",
+"comments": 1,
+"created_at": "2025-10-19T07:48:44Z",
+"html_url": "https://github.com/pallets/click/issues/3113",
+"id": 3529632706,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "006b75",
+"default": false,
+"description": "Updates to documentation, readme, docstrings, typos",
+"id": 104560051,
+"name": "docs",
+"url": "https://api.github.com/repos/pallets/click/labels/docs"
+},
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2025-11-18T08:47:01Z",
+"closed_issues": 46,
+"created_at": "2025-09-18T17:34:20Z",
+"creator": {
+"html_url": "https://github.com/davidism",
+"id": 1242887,
+"login": "davidism",
+"url": "https://api.github.com/users/davidism"
+},
+"description": "",
+"due_on": "2025-11-15T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/28",
+"id": 13720762,
+"number": 28,
+"open_issues": 0,
+"state": "closed",
+"title": "8.3.1",
+"updated_at": "2026-08-18T07:11:49Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/28"
+},
+"number": 3113,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "flag_value with default has undocumented ordering requirements in 8.3.0.",
+"updated_at": "2026-08-08T13:04:09Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3113",
+"user": {
+"html_url": "https://github.com/sjjf",
+"id": 10216812,
+"login": "sjjf",
+"url": "https://api.github.com/users/sjjf"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "The behaviour of `default=...` for flag values changed in Click 8.3.0, as documented in [the release notes](https://click.palletsprojects.com/en/stable/changes/#version-8-3-0). The new behaviour is broken for negative flags, unless I am holding it wrong. Here's a minimal reproducer (put this in `foo.py`):\n\n```python\nimport click\n\n@click.command('foo')\n@click.option('--without-xyz', 'enable_xyz',\n              help=\"Disable xyz\", flag_value=False, default=True, show_default=True)\ndef foo(enable_xyz):\n    print(f'enable_xyz = {enable_xyz}')\n\nfoo()\n```\n\nThe intent here is that we have an argument representing whether `xyz` is enabled, and a flag named `--without-xyz` which defaults to being disabled. Here, \"disabled\" means that the flag is *not* passed, which means the `default=True` value is used to initialize the `enable_xyz` variable. If `--without-xyz` were passed, the `flag_value=False` would be used to initialize `enable_xyz` instead, which makes sense. Or at least, that was the case in Click 8.2.x:\n\n```\n% ./foo.py\nenable_xyz = True\n\n % ./foo.py --without-xyz\nenable_xyz = False\n```\n\nHowever, with Click 8.3.0, `default=True` is now being treated as a special case. Special cases are often surprising, and indeed here this leads to the following behaviour:\n\n```\n% ./foo.py\nenable_xyz = False\n\n% ./foo.py --without-xyz\nenable_xyz = False\n```\n\nI don't see how the new behaviour makes sense, at least for negative flags. I do not understand why a special case is needed for flags, as documented:\n\n> But there is a special case for flags. If a flag has a flag_value, then setting default=True is interpreted as the flag should be activated by default. So instead of the underlying function receiving the True Python value, it will receive the flag_value.\n\nIs there a reason for this special case?\n\nFWIW, this is a pretty major breaking change that results in the negative flag being always unset. This will often result in a silent change in behaviour for software that used to work as intended. Such software may keep functioning (depending on what `--without-xyz` was disabling), but may change behaviour, performance characteristics, etc. This is pretty bad -- I would have much much preferred a loud error to this silent behaviour change.\n\nAnyway, here are some thoughts:\n- Is the special case really useful and necessary?\n- Would it make sense to make this an explicit error instead of silently changing behaviour in Click 8.3.x?\n- If the Click developers find that this is working as designed, what's the canonical way of adding options like `--without-xyz` that default to being \"off\"? This solution should not require flipping the logic of the application, i.e. using a `disable_xyz` variable name instead (which indeed simplifies the Click option definition but creates double-negatives in the user code that wants to check `if not disable_xyz`).\n- Once the path forward is decided, I believe that a documentation update might be helpful to at least cover how negative options should be done.\n\nCheers and sorry in advance in case I missed something in the documentation that explains my confusion.\n\nEnvironment:\n- Python version: Python 3.10 (but it should reproduce anywhere)\n- Click version: 8.3.x",
+"closed_at": "2026-04-16T08:19:55Z",
+"comments": 14,
+"created_at": "2025-10-16T18:12:54Z",
+"html_url": "https://github.com/pallets/click/issues/3111",
+"id": 3522977131,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-04-22T17:30:07Z",
+"closed_issues": 32,
+"created_at": "2026-03-15T05:08:33Z",
+"creator": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"description": "",
+"due_on": "2026-04-22T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/30",
+"id": 15156884,
+"number": 30,
+"open_issues": 0,
+"state": "closed",
+"title": "8.3.3",
+"updated_at": "2026-08-08T09:37:58Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/30"
+},
+"number": 3111,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "New \"default\" behaviour in Click 8.3.x is broken for negative boolean flags",
+"updated_at": "2026-08-08T05:58:27Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3111",
+"user": {
+"html_url": "https://github.com/ldionne",
+"id": 700834,
+"login": "ldionne",
+"url": "https://api.github.com/users/ldionne"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "Hi,\nI am a maintainer of [subliminal](https://github.com/Diaoul/subliminal) that uses `click` for its CLI. Some tests for the CLI are failing since the upgrade to click 8.3.0.\nI tracked the failures to a regression in click 8.3.0 due to #2991. Reverting this commit makes my tests pass with click 8.3.0.\n\nThe failing pytest tests are of the following form:\n\n```\ndef test_cli_download(tmp_path: os.PathLike[str]) -> None:\n    runner = CliRunner()\n\n    result = runner.invoke(subliminal_cli, ['download', '-l', 'en', '-p', 'podnapisi', 'video.mkv'])\n\n    # Curiously this test is not failing, subtitle is even downloaded\n    assert result.exit_code == 0\n\n    # The following two asserts are failing because `result.output` show a long error message.\n    assert result.output.startswith('Collecting videos')\n    assert result.output.endswith('Downloaded 1 subtitle\\n')\n\n```\n\nWhen I only run this test function with `pytest`, all the assertions pass, but when I run the whole file that has plenty of test functions with the same structure, all the functions fail at the `result.output` assert (although not consistently...)\n\nThe error message in `result.output` is like this:\n \n```\n--- Logging error ---\nTraceback (most recent call last):\n  File \"/usr/lib/python3.13/logging/__init__.py\", line 1154, in emit\n    stream.write(msg + self.terminator)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nValueError: I/O operation on closed file.\n[...]\n  File \"src/subliminal/score.py\", line 157, in compute_score\n    logger.debug('Found matches %r', matches)\nMessage: 'Found matches %r'\nArguments: ({'country', 'episode', 'season', 'series', 'year'},)\n```\n\nIt seems the logging files are closed after one `CliRunner.invoke` call and its giving rise to failures in the other tests.\n\n",
+"closed_at": "2026-03-01T16:20:13Z",
+"comments": 20,
+"created_at": "2025-10-16T17:08:16Z",
+"html_url": "https://github.com/pallets/click/issues/3110",
+"id": 3522750734,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "CliRunner and Click's test utilities feature",
+"id": 2202112960,
+"name": "test runner",
+"url": "https://api.github.com/repos/pallets/click/labels/test%20runner"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-04-03T19:13:35Z",
+"closed_issues": 32,
+"created_at": "2025-11-18T08:46:16Z",
+"creator": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"description": "",
+"due_on": "2026-04-03T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/29",
+"id": 14164715,
+"number": 29,
+"open_issues": 0,
+"state": "closed",
+"title": "8.3.2",
+"updated_at": "2026-08-08T09:37:59Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/29"
+},
+"number": 3110,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "CliRunner.invoke raises a \"ValueError: I/O operation on closed file\"",
+"updated_at": "2026-03-16T00:32:56Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3110",
+"user": {
+"html_url": "https://github.com/getzze",
+"id": 6518000,
+"login": "getzze",
+"url": "https://api.github.com/users/getzze"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "### Summary\n\nIt would be useful to end users of click CLI applications if when they misspelled CLI sub-commands they got a helpful `Did you mean...` error message in a similar way to when they misspell an `@option` name (e.g., `--name`).\n\n### Motivating Example\n\nConsider the following example Click CLI app:\n\n```py\nimport click\n\n\n@click.group()\ndef cli():\n    pass\n\n\n@cli.command()\n@click.option(\"--name\", \"-n\", default=\"World\")\ndef greet(name: str) -> None:\n    click.echo(f\"Hello, {name}\")\n\n\n@cli.command()\n@click.option(\"--name\", \"-n\", default=\"Friend\")\ndef farewell(name: str) -> None:\n    click.echo(f\"Goodbye, {name}\")\n\n\nif __name__ == \"__main__\":\n    cli()\n```\n\nIf the user misspells `--name`, they get a helpful `Did you mean` error message:\n\n```\n$ ./main.py greet --nme David \nUsage: main.py greet [OPTIONS]\nTry 'main.py greet --help' for help.\n\nError: No such option: --nme Did you mean --name?\n```\n\nBut if they misspell `greet`, they do not:\n\n```\n$ ./main.py gret --name David\nUsage: main.py [OPTIONS] COMMAND [ARGS]...\nTry 'main.py --help' for help.\n\nError: No such command 'gret'.\n```\n\n#### Test Environment\n\n- Click 8.3.0\n- Python 3.13.8\n\n### Related Work\n\n- #1446\n- #1455",
+"closed_at": "2026-04-29T23:53:16Z",
+"comments": 11,
+"created_at": "2025-10-13T12:17:36Z",
+"html_url": "https://github.com/pallets/click/issues/3107",
+"id": 3509835376,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "006b75",
+"default": false,
+"description": "Updates to documentation, readme, docstrings, typos",
+"id": 104560051,
+"name": "docs",
+"url": "https://api.github.com/repos/pallets/click/labels/docs"
+},
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Help text formatting, layout, and --help rendering",
+"id": 2202111823,
+"name": "help output",
+"url": "https://api.github.com/repos/pallets/click/labels/help%20output"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-05-17T05:21:02Z",
+"closed_issues": 60,
+"created_at": "2026-04-14T07:12:30Z",
+"creator": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"description": "",
+"due_on": "2026-05-17T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/31",
+"id": 15528847,
+"number": 31,
+"open_issues": 0,
+"state": "closed",
+"title": "8.4.0",
+"updated_at": "2026-08-08T09:53:45Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/31"
+},
+"number": 3107,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Suggest `Did you mean` for misspelled commands",
+"updated_at": "2026-05-15T00:45:40Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3107",
+"user": {
+"html_url": "https://github.com/johnthagen",
+"id": 10340167,
+"login": "johnthagen",
+"url": "https://api.github.com/users/johnthagen"
+}
+},
+{
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "FuncParamType currently just calls self.fail(value,...) if it self.func(value) raise a ValueError.  This is missing the point of the self.fail which is to give better feedback.  \nUsing typer so something like \n```python\n\n@dataclass\nclass MyClass:\n    myvalue: str\n     @staticmethod\n      def from_str(cls, input:Any) -> 'MyClass':\n              if input != 'works':\n                  raise ValueError(f'input was  {input=}, should be works')\n              return cls(input)\n@app.command('test', help='get snapshot')\nasync def test(\n    mydata: Annotated[\n        MyClass, typer.Argument(parser=MyClass.from_str)\n    ],\n) -> None:\n```\n<!--\nDescribe the expected behavior that should have happened but didn't.\n-->\nshould give str(error) not str(input)\n\n\nfix would be \n```python\nclass FuncParamType(ParamType):\n    def __init__(self, func: t.Callable[[t.Any], t.Any]) -> None:\n        self.name: str = func.__name__\n        self.func = func\n\n    def to_info_dict(self) -> dict[str, t.Any]:\n        info_dict = super().to_info_dict()\n        info_dict[\"func\"] = self.func\n        return info_dict\n\n    def convert(\n        self, value: t.Any, param: Parameter | None, ctx: Context | None\n    ) -> t.Any:\n        try:\n            return self.func(value)\n        except ValueError as e:\n            self.fail(str(e), param, ctx)\n```\nhappy to submit a PR if this makes sense.  Rather not have to create a customclass when `FuncParamType` is so close.  Not sure what else `FuncParamType` there there for, as there isn't really any documentation of why it exists, but typer uses it.",
+"closed_at": "2026-05-08T13:47:49Z",
+"comments": 2,
+"created_at": "2025-10-11T22:14:26Z",
+"html_url": "https://github.com/pallets/click/issues/3105",
+"id": 3506400704,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Help text formatting, layout, and --help rendering",
+"id": 2202111823,
+"name": "help output",
+"url": "https://api.github.com/repos/pallets/click/labels/help%20output"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-05-17T05:21:02Z",
+"closed_issues": 60,
+"created_at": "2026-04-14T07:12:30Z",
+"creator": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"description": "",
+"due_on": "2026-05-17T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/31",
+"id": 15528847,
+"number": 31,
+"open_issues": 0,
+"state": "closed",
+"title": "8.4.0",
+"updated_at": "2026-08-08T09:53:45Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/31"
+},
+"number": 3105,
+"score": 1.0,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "`FuncParamType` should use `ValueError` for `self.fail(message)`",
+"updated_at": "2026-05-23T00:47:54Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3105",
+"user": {
+"html_url": "https://github.com/toppk",
+"id": 6306634,
+"login": "toppk",
+"url": "https://api.github.com/users/toppk"
+}
+}
+],
+"search_type": "lexical",
+"total_count": 27
+},
+"retrieved_at": "2026-12-12T07:34:56+00:00",
+"url": "https://api.github.com/search/issues?page=1&per_page=100&q=repo%3Apallets%2Fclick+is%3Aissue+created%3A2025-10-05..2026-01-04"
+}

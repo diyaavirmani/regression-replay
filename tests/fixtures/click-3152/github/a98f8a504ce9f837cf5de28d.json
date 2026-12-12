@@ -1,0 +1,1839 @@
+{
+"data": [
+{
+"actor": {
+"html_url": "https://github.com/djkawa",
+"id": 28199474,
+"login": "djkawa",
+"url": "https://api.github.com/users/djkawa"
+},
+"created_at": "2025-09-24T14:34:42Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "Hi Click team,\n\nGreat library! Thanks!\n\n[Optional Value](https://click.palletsprojects.com/en/stable/options/#optional-value) does not work anymore after upgrading from 8.2.1 to 8.3.0. Funny enough, the documentation snippet shows the error too. \n\n\nMinimum replicating script:\n\n```\nimport click\n\n@click.command()\n@click.option(\"--name\", is_flag=False, flag_value=\"Flag\", default=\"Default\")\ndef hello(name):\n    click.echo(f\"Hello, {name}!\")\n\nif __name__ == '__main__':\n    hello()\n```\n\nClick 8.3.0:\n``` \n$ hello --name\nError: Option '--name' requires an argument.\n```\n\nClick 8.2.1:\n```\n$ hello --name\nHello, Flag!\n```\n\nPython 3.13.7\nWindows 10 64bit\n\nI know you changed some logic around flag behavior, this is probably linked?\n\nThanks\n\nGilles\n",
+"closed_at": "2025-09-24T14:34:41Z",
+"comments": 1,
+"created_at": "2025-09-24T14:31:35Z",
+"html_url": "https://github.com/pallets/click/issues/3085",
+"id": 3449704208,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3085,
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2014-04-24T09:52:19Z",
+"default_branch": "main",
+"description": "Python composable command line interface toolkit",
+"disabled": false,
+"fork": false,
+"forks": 3369,
+"forks_count": 3369,
+"full_name": "pallets/click",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": false,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://click.palletsprojects.com",
+"html_url": "https://github.com/pallets/click",
+"id": 19103692,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "bsd-3-clause",
+"name": "BSD 3-Clause \"New\" or \"Revised\" License",
+"spdx_id": "BSD-3-Clause",
+"url": "https://api.github.com/licenses/bsd-3-clause"
+},
+"name": "click",
+"open_issues": 83,
+"open_issues_count": 83,
+"owner": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2026-12-10T00:37:21Z",
+"size": 5795,
+"stargazers_count": 17875,
+"topics": [
+"cli",
+"click",
+"pallets",
+"python"
+],
+"updated_at": "2026-12-12T05:56:22Z",
+"url": "https://api.github.com/repos/pallets/click",
+"visibility": "public",
+"watchers": 17875,
+"watchers_count": 17875,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Optional Value does not work anymore",
+"updated_at": "2026-08-08T13:03:21Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3085",
+"user": {
+"html_url": "https://github.com/djkawa",
+"id": 28199474,
+"login": "djkawa",
+"url": "https://api.github.com/users/djkawa"
+}
+}
+},
+"updated_at": "2025-09-24T14:34:42Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-09-24T17:10:51Z",
+"event": "labeled",
+"id": 19897818268,
+"intent": null,
+"label": {
+"color": "fc2929",
+"name": "bug"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/19897818268"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-09-24T17:10:55Z",
+"event": "issue_type_added",
+"id": 19897819936,
+"intent": null,
+"issue_type": {
+"color": "red",
+"id": 2218506,
+"name": "Bug"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/19897819936"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"author_association": "MEMBER",
+"body": "Thanks for the clear report! We will work on this",
+"created_at": "2025-09-24T17:11:20Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3084#issuecomment-3329912479",
+"id": 3329912479,
+"minimized": null,
+"pin": null,
+"updated_at": "2025-09-24T17:11:20Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3329912479",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/pawamoy",
+"id": 3999221,
+"login": "pawamoy",
+"url": "https://api.github.com/users/pawamoy"
+},
+"created_at": "2025-10-02T12:16:12Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": null,
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "## Problem\n\n> Updated by @squidfunk with explanation + workarounds\n\nWhen serving the documentation with `mkdocs serve` and making a change to a document in the `docs` folder, MkDocs does not automatically rebuild the documentation and reload the browser anymore. This was working before.\n\n### What is impacted\n\n- Every new virtual environment created with a fresh Material for MkDocs installation\n- Material for MkDocs' Docker image [9.6.21 and later](https://github.com/squidfunk/mkdocs-material/issues/8478#issuecomment-3360863095) (see below why)\n\n### Why this is happening\n\n[Click 8.3.0](https://github.com/pallets/click/releases/tag/8.3.0), which MkDocs depends on and has [covered by its version range](https://github.com/mkdocs/mkdocs/blob/f68e5fc18d3cd3811dbddfdeda1a57721f9e2e4e/pyproject.toml#L36), includes some changes to how command line arguments are handled. It's still unclear whether MkDocs needs to adapt or the error is within Click. We're still waiting on the upstream maintainers to fix the issue.\n\nBefore Click 8.3.0, [Click 8.2.2](https://github.com/pallets/click/releases/tag/8.2.2) was released [and later yanked](https://pypi.org/project/click/8.2.2/) because of [fatal behavior](https://github.com/mkdocs/mkdocs/issues/4014), so we limited the version range of Click to < 8.2.2 in 9.6.17 via https://github.com/squidfunk/mkdocs-material/issues/8375. However, this led to the problem that our users were unable to install Material for MkDocs alongside other packages that needed later versions of Click as reported in #8458, which is why we removed the version pin again in 9.6.21 (since 8.2.2 has been yanked by that time). The Docker images as of 9.6.21 contain the latest versions of Click that MkDocs requires, which is why they are affected as well.\n\nNote that [MkDocs is currently unmaintained](https://github.com/mkdocs/mkdocs/discussions/4010), so it's unclear when a fix will land. However, we haven't been idle in the meantime: in https://github.com/squidfunk/mkdocs-material/discussions/8461, we explain how we are handling this situation and how we intend to move forward.\n\n### Temporary solution\n\nThere are two things you can do to work around this problem and restore live reload functionality:\n\n#### Use the `--livereload` flag explicitly\n\n```\nmkdocs serve --livereload\n```\n\n#### Downgrade to Click 8.2.1\n\n```\npip install click==8.2.1\n```\n\nSubscribe to this issue to be notified when something changes.\n\n---\n\n<details>\n<summary><b>Original report</b></summary>\n\n### Context\n\n_No response_\n\n### Bug description\n\nAfter upgrading the mkdocs-material Docker image from `ghcr.io/squidfunk/mkdocs-material:9.6.20` to `ghcr.io/squidfunk/mkdocs-material:9.6.21`, the live-reloading feature has stopped working.\n\nWhen running `mkdocs serve --dev-addr=0.0.0.0:7070`, the server starts and serves the site correctly. However, it no longer detects changes to source files (like Markdown files or `mkdocs.yml`). Consequently, the site does not rebuild, and the browser page does not auto-refresh.\n\nTo confirm this was not a container-specific issue, I performed A/B testing with a local Python virtual environment. The same bug occurs when using `mkdocs-material==9.6.21` installed via pip, while version `9.6.20` works as expected.\n\nMy environment is Windows 11 with WSL2 (Debian 13), with all files and commands being executed within the Linux environment.\n\n### Related links\n\nN/A\n\n### Reproduction\n\nThis is basically just 1:1 the original guide. No special changes required.\n\n[9.6.21-mkdocs-serve-no-longer-watches-for-filechanges.zip](https://github.com/user-attachments/files/22656989/9.6.21-mkdocs-serve-no-longer-watches-for-filechanges.zip)\n\n### Steps to reproduce\n\n1. Run `mkdocs serve --dev-addr=0.0.0.0:7070`\n2. Modify index.md\n3. Watch Log\n\n### with `mkdocs-material==9.6.21`\n\n```bash\nmkdocs serve --dev-addr=0.0.0.0:7070                           \nINFO    -  Building documentation...\nINFO    -  Cleaning site directory\nINFO    -  Documentation built in 0.22 seconds\nINFO    -  [11:38:35] Serving on http://0.0.0.0:7070/\n```\n\nNothing happens when modifing my index.md\n\n### with `mkdocs-material==9.6.20`\n\n```bash\nmkdocs serve --dev-addr=0.0.0.0:7070                           \nINFO    -  Building documentation...\nINFO    -  Cleaning site directory\nINFO    -  Documentation built in 0.21 seconds\nINFO    -  [11:37:24] Watching paths for changes: 'docs', 'mkdocs.yml'\nINFO    -  [11:37:24] Serving on http://0.0.0.0:7070/\nINFO    -  [11:37:28] Detected file changes\nINFO    -  Building documentation...\nINFO    -  [11:37:28] Reloading browsers\nINFO    -  [11:37:30] Detected file changes\nINFO    -  Building documentation...\nINFO    -  [11:37:30] Reloading browsers\n```\n\n### Browser\n\n_No response_\n\n### Before submitting\n\n- [x] I have read and followed the [bug reporting guidelines](https://squidfunk.github.io/mkdocs-material/contributing/reporting-a-bug/).\n- [x] I have attached links to [the documentation](https://squidfunk.github.io/mkdocs-material/), and possibly related [issues](https://github.com/squidfunk/mkdocs-material/issues) and [discussions](https://github.com/squidfunk/mkdocs-material/discussions).\n- [x] I assure that I have [removed all customizations](https://squidfunk.github.io/mkdocs-material/contributing/reporting-a-bug/#remove-customizations) before submitting this bug report.\n- [x] I have attached a __.zip file__ with a [minimal reproduction](https://squidfunk.github.io/mkdocs-material/guides/creating-a-reproduction/) using the [built-in info plugin](https://squidfunk.github.io/mkdocs-material/plugins/info/).\n\n</details>",
+"closed_at": "2026-03-13T10:32:47Z",
+"comments": 33,
+"created_at": "2025-10-02T09:44:47Z",
+"html_url": "https://github.com/squidfunk/mkdocs-material/issues/8478",
+"id": 3476831556,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "ffcdd2",
+"default": true,
+"description": "Issue reports a bug",
+"id": 318217778,
+"name": "bug",
+"url": "https://api.github.com/repos/squidfunk/mkdocs-material/labels/bug"
+},
+{
+"archived_at": null,
+"archived_by": null,
+"color": "dddddd",
+"default": false,
+"description": "Issue must be taken upstream",
+"id": 5013848279,
+"name": "upstream",
+"url": "https://api.github.com/repos/squidfunk/mkdocs-material/labels/upstream"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 8478,
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2016-01-28T22:09:23Z",
+"default_branch": "master",
+"description": "Documentation that simply works",
+"disabled": false,
+"fork": false,
+"forks": 4148,
+"forks_count": 4148,
+"full_name": "squidfunk/mkdocs-material",
+"has_discussions": true,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": true,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://squidfunk.github.io/mkdocs-material/",
+"html_url": "https://github.com/squidfunk/mkdocs-material",
+"id": 50617428,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "mit",
+"name": "MIT License",
+"spdx_id": "MIT",
+"url": "https://api.github.com/licenses/mit"
+},
+"name": "mkdocs-material",
+"open_issues": 1,
+"open_issues_count": 1,
+"owner": {
+"html_url": "https://github.com/squidfunk",
+"id": 932156,
+"login": "squidfunk",
+"url": "https://api.github.com/users/squidfunk"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "all",
+"pushed_at": "2026-12-08T20:02:49Z",
+"size": 148566,
+"stargazers_count": 27674,
+"topics": [
+"documentation",
+"framework",
+"material-design",
+"mkdocs",
+"plugins",
+"theme"
+],
+"updated_at": "2026-12-11T20:24:17Z",
+"url": "https://api.github.com/repos/squidfunk/mkdocs-material",
+"visibility": "public",
+"watchers": 27674,
+"watchers_count": 27674,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "`mkdocs serve` doesn't reload upon change anymore",
+"updated_at": "2026-03-13T10:33:01Z",
+"url": "https://api.github.com/repos/squidfunk/mkdocs-material/issues/8478",
+"user": {
+"html_url": "https://github.com/Skaronator",
+"id": 2886913,
+"login": "Skaronator",
+"url": "https://api.github.com/users/Skaronator"
+}
+}
+},
+"updated_at": "2025-10-02T12:16:12Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/pawamoy",
+"id": 3999221,
+"login": "pawamoy",
+"url": "https://api.github.com/users/pawamoy"
+},
+"author_association": "NONE",
+"body": "MkDocs seems to be affected by this again, like with version 8.2.2. Here's how it declares its boolean flags: https://github.com/mkdocs/mkdocs/blob/f68e5fc18d3cd3811dbddfdeda1a57721f9e2e4e/mkdocs/__main__.py#L253-L264. Should MkDocs change something or is Click 8.3.0 suffering from the same kind of issue as 8.2.2?",
+"created_at": "2025-10-02T12:42:12Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3084#issuecomment-3361051459",
+"id": 3361051459,
+"minimized": null,
+"pin": null,
+"updated_at": "2025-10-02T12:42:12Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3361051459",
+"user": {
+"html_url": "https://github.com/pawamoy",
+"id": 3999221,
+"login": "pawamoy",
+"url": "https://api.github.com/users/pawamoy"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/pawamoy",
+"id": 3999221,
+"login": "pawamoy",
+"url": "https://api.github.com/users/pawamoy"
+},
+"created_at": "2025-10-02T19:03:01Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": null,
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "I noticed when I did a dependency upgrade to some of the latest and greatest, that `mkdocs` was no longer watching for file changes. Eventually I narrows this down. With `click==8.2.1` everything works and file changes trigger everything to reload. However, when this gets bumped to `click=8.3.0` no files are being watched and no dynamic doc reloading when doing a `mkdocs serve`. \n\nIt is likely related to this issue: https://github.com/mkdocs/mkdocs/issues/4014\n\nCan we pin to 8.2.1 as a hot-fix until this is resolved?",
+"closed_at": null,
+"comments": 34,
+"created_at": "2025-10-02T13:11:23Z",
+"html_url": "https://github.com/mkdocs/mkdocs/issues/4032",
+"id": 3477477805,
+"issue_field_values": [],
+"labels": [],
+"locked": false,
+"milestone": null,
+"number": 4032,
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2014-01-11T21:05:21Z",
+"default_branch": "master",
+"description": "Project documentation with Markdown.",
+"disabled": false,
+"fork": false,
+"forks": 2683,
+"forks_count": 2683,
+"full_name": "mkdocs/mkdocs",
+"has_discussions": true,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": true,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://www.mkdocs.org",
+"html_url": "https://github.com/mkdocs/mkdocs",
+"id": 15830664,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "bsd-2-clause",
+"name": "BSD 2-Clause \"Simplified\" License",
+"spdx_id": "BSD-2-Clause",
+"url": "https://api.github.com/licenses/bsd-2-clause"
+},
+"name": "mkdocs",
+"open_issues": 182,
+"open_issues_count": 182,
+"owner": {
+"html_url": "https://github.com/mkdocs",
+"id": 9692741,
+"login": "mkdocs",
+"url": "https://api.github.com/users/mkdocs"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2025-10-20T13:17:06Z",
+"size": 33238,
+"stargazers_count": 22606,
+"topics": [
+"documentation",
+"markdown",
+"mkdocs",
+"python",
+"static-site-generator"
+],
+"updated_at": "2026-12-11T14:22:39Z",
+"url": "https://api.github.com/repos/mkdocs/mkdocs",
+"visibility": "public",
+"watchers": 22606,
+"watchers_count": 22606,
+"web_commit_signoff_required": false
+},
+"state": "open",
+"state_reason": null,
+"status": null,
+"title": "`mkdocs` does not watch for file changes when using `click>8.2.1`",
+"updated_at": "2026-05-18T11:54:18Z",
+"url": "https://api.github.com/repos/mkdocs/mkdocs/issues/4032",
+"user": {
+"html_url": "https://github.com/oliversheridanmethven",
+"id": 13259221,
+"login": "oliversheridanmethven",
+"url": "https://api.github.com/users/oliversheridanmethven"
+}
+}
+},
+"updated_at": "2025-10-02T19:03:01Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"author_association": "MEMBER",
+"body": "This is still broken in 8.3.0. ",
+"created_at": "2025-10-02T21:25:12Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3084#issuecomment-3363141588",
+"id": 3363141588,
+"minimized": null,
+"pin": null,
+"updated_at": "2025-10-02T21:25:12Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3363141588",
+"user": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/netrunnn3r",
+"id": 173360216,
+"login": "netrunnn3r",
+"url": "https://api.github.com/users/netrunnn3r"
+},
+"commit_id": null,
+"created_at": "2025-10-03T01:30:38Z",
+"event": "subscribed",
+"id": 20071823865,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20071823865"
+},
+{
+"actor": {
+"html_url": "https://github.com/cdwilson",
+"id": 14631,
+"login": "cdwilson",
+"url": "https://api.github.com/users/cdwilson"
+},
+"commit_id": null,
+"created_at": "2025-10-04T21:40:47Z",
+"event": "subscribed",
+"id": 20098487188,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20098487188"
+},
+{
+"actor": {
+"html_url": "https://github.com/yubiuser",
+"id": 26622301,
+"login": "yubiuser",
+"url": "https://api.github.com/users/yubiuser"
+},
+"commit_id": null,
+"created_at": "2025-10-06T09:05:41Z",
+"event": "subscribed",
+"id": 20109846977,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20109846977"
+},
+{
+"actor": {
+"html_url": "https://github.com/trippinganymess",
+"id": 135956311,
+"login": "trippinganymess",
+"url": "https://api.github.com/users/trippinganymess"
+},
+"commit_id": "5c7e719f995436c6d37e79a0c4a3a3c103eb2fb7",
+"created_at": "2025-10-07T14:55:27Z",
+"event": "referenced",
+"id": 20143066277,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20143066277"
+},
+{
+"actor": {
+"html_url": "https://github.com/trippinganymess",
+"id": 135956311,
+"login": "trippinganymess",
+"url": "https://api.github.com/users/trippinganymess"
+},
+"commit_id": "552d25de01fa2cb62a0876273b0f63023992ae7f",
+"created_at": "2025-10-07T15:22:11Z",
+"event": "referenced",
+"id": 20143676769,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20143676769"
+},
+{
+"actor": {
+"html_url": "https://github.com/trippinganymess",
+"id": 135956311,
+"login": "trippinganymess",
+"url": "https://api.github.com/users/trippinganymess"
+},
+"commit_id": "f702629067b3b79909c00af12974886715c37c24",
+"created_at": "2025-10-07T15:40:45Z",
+"event": "referenced",
+"id": 20144059884,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20144059884"
+},
+{
+"actor": {
+"html_url": "https://github.com/kattni",
+"id": 7865090,
+"login": "kattni",
+"url": "https://api.github.com/users/kattni"
+},
+"commit_id": null,
+"created_at": "2025-10-08T02:48:20Z",
+"event": "subscribed",
+"id": 20153512933,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20153512933"
+},
+{
+"actor": {
+"html_url": "https://github.com/trippinganymess",
+"id": 135956311,
+"login": "trippinganymess",
+"url": "https://api.github.com/users/trippinganymess"
+},
+"commit_id": "2f36965f822f7965e6c5f2681e717a38846967a2",
+"created_at": "2025-10-08T04:52:04Z",
+"event": "referenced",
+"id": 20154762117,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20154762117"
+},
+{
+"actor": {
+"html_url": "https://github.com/Scotchester",
+"id": 1044670,
+"login": "Scotchester",
+"url": "https://api.github.com/users/Scotchester"
+},
+"commit_id": null,
+"created_at": "2025-10-08T20:54:30Z",
+"event": "subscribed",
+"id": 20172271620,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20172271620"
+},
+{
+"actor": {
+"html_url": "https://github.com/Scotchester",
+"id": 1044670,
+"login": "Scotchester",
+"url": "https://api.github.com/users/Scotchester"
+},
+"created_at": "2025-10-08T21:09:08Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": null,
+"assignee": {
+"html_url": "https://github.com/Scotchester",
+"id": 1044670,
+"login": "Scotchester",
+"url": "https://api.github.com/users/Scotchester"
+},
+"assignees": [
+{
+"html_url": "https://github.com/Scotchester",
+"id": 1044670,
+"login": "Scotchester",
+"url": "https://api.github.com/users/Scotchester"
+}
+],
+"author_association": "MEMBER",
+"body": "When running the docs site manually with `docker compose up docs`, changes to Markdown files do not trigger a hot reload in the browser. Nor does it trigger a rebuild in the background, so changes aren't even visible on manual reload.\n\nHot reloading functions as expected when viewing the docs site that is started automatically when running the VS Code devcontainer.\n\nIt's not clear to me what the difference between the two scenarios is, since both are running the same MkDocs invocation command found in `compose.yml`.\n\n## To Reproduce\n\nSteps to reproduce the behavior:\n\nWithout the devcontainer being open in VS Code:\n\n1. `docker compose up docs`\n2. Get the dynamic port and open the site in your browser\n3. Make a change to the Markdown file for whatever page you're looking at\n4. Observe that the page doesn't automatically reload\n5. Manually reload the page and observe that your change is still not showing\n\n## Expected behavior\n\nThe page would automatically reload and reflect the change that was made.\n",
+"closed_at": "2025-10-08T21:35:10Z",
+"comments": 2,
+"created_at": "2025-10-08T15:52:30Z",
+"html_url": "https://github.com/cal-itp/benefits/issues/3229",
+"id": 3496012445,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "d73a4a",
+"default": true,
+"description": "Resolves a defect in existing behavior",
+"id": 2257466688,
+"name": "bug",
+"url": "https://api.github.com/repos/cal-itp/benefits/labels/bug"
+},
+{
+"archived_at": null,
+"archived_by": null,
+"color": "0075ca",
+"default": true,
+"description": "[auto] Improvements or additions to documentation",
+"id": 2257466689,
+"name": "documentation",
+"url": "https://api.github.com/repos/cal-itp/benefits/labels/documentation"
+}
+],
+"locked": false,
+"milestone": null,
+"number": 3229,
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2020-08-06T07:17:24Z",
+"default_branch": "main",
+"description": "Transit benefits enrollment, minus the paperwork.",
+"disabled": false,
+"fork": false,
+"forks": 13,
+"forks_count": 13,
+"full_name": "cal-itp/benefits",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": true,
+"has_projects": true,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://docs.calitp.org/benefits",
+"html_url": "https://github.com/cal-itp/benefits",
+"id": 285501392,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "agpl-3.0",
+"name": "GNU Affero General Public License v3.0",
+"spdx_id": "AGPL-3.0",
+"url": "https://api.github.com/licenses/agpl-3.0"
+},
+"name": "benefits",
+"open_issues": 218,
+"open_issues_count": 218,
+"owner": {
+"html_url": "https://github.com/cal-itp",
+"id": 43187356,
+"login": "cal-itp",
+"url": "https://api.github.com/users/cal-itp"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2026-12-11T23:03:01Z",
+"size": 88796,
+"stargazers_count": 38,
+"topics": [
+"django",
+"login-gov"
+],
+"updated_at": "2026-11-11T01:18:27Z",
+"url": "https://api.github.com/repos/cal-itp/benefits",
+"visibility": "public",
+"watchers": 38,
+"watchers_count": 38,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Docs site doesn't hot reload anymore",
+"updated_at": "2025-11-20T16:15:05Z",
+"url": "https://api.github.com/repos/cal-itp/benefits/issues/3229",
+"user": {
+"html_url": "https://github.com/Scotchester",
+"id": 1044670,
+"login": "Scotchester",
+"url": "https://api.github.com/users/Scotchester"
+}
+}
+},
+"updated_at": "2025-10-08T21:09:08Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/jgravois",
+"id": 3011734,
+"login": "jgravois",
+"url": "https://api.github.com/users/jgravois"
+},
+"commit_id": null,
+"created_at": "2025-10-08T21:34:30Z",
+"event": "subscribed",
+"id": 20172813801,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20172813801"
+},
+{
+"actor": {
+"html_url": "https://github.com/Hide-Yamauchi_ghub",
+"id": 87774908,
+"login": "Hide-Yamauchi_ghub",
+"url": "https://api.github.com/users/Hide-Yamauchi_ghub"
+},
+"commit_id": null,
+"created_at": "2025-10-10T18:24:26Z",
+"event": "subscribed",
+"id": 20214791922,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20214791922"
+},
+{
+"actor": {
+"html_url": "https://github.com/pascalberger",
+"id": 2190718,
+"login": "pascalberger",
+"url": "https://api.github.com/users/pascalberger"
+},
+"commit_id": null,
+"created_at": "2025-10-15T15:05:47Z",
+"event": "subscribed",
+"id": 20298428409,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20298428409"
+},
+{
+"actor": {
+"html_url": "https://github.com/ricekot",
+"id": 16446369,
+"login": "ricekot",
+"url": "https://api.github.com/users/ricekot"
+},
+"commit_id": null,
+"created_at": "2025-10-16T13:35:06Z",
+"event": "subscribed",
+"id": 20319179392,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20319179392"
+},
+{
+"actor": {
+"html_url": "https://github.com/omad",
+"id": 108979,
+"login": "omad",
+"url": "https://api.github.com/users/omad"
+},
+"created_at": "2025-10-16T23:42:33Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": null,
+"assignee": null,
+"assignees": [],
+"author_association": "MEMBER",
+"body": "**Update**\nThis has been reported as a bug against click 8.3 (linked below), I've had a go at working around it, and, it's not trivial, so we should just wait for a new click release and stick with 8.2.1 for now.\n\nThat said, the allowed values for `archive less mature` are confusing and error prone (None = disable, Positive Int = allowed difference in time values).\n\nAlso, I think that `click` is too flexible and confusing here too, allowing optional and flag values is documented and used to work, but also strange and confusing. I'm not entirely convinced it's not an anti-feature that should be deprecated and removed.\n\n**Bug**\n\nThe failure message from `fs-to-dc` in the tests is:\n\n    Usage: fs-to-dc [OPTIONS] INPUT_DIRECTORY\n    Try 'fs-to-dc --help' for help.\n\n    Error: Invalid value for '--archive-less-mature': '--env' is not a valid integer.\n\nIt looks like `--archive-less-mature` is defined to expect an `int`, and is given a `None` by default. Which, ~erroneously~ works fine in `click<8.3`, and fails in `click>=8.3`. See https://github.com/pallets/click/issues/3084\n\n\n\n\n_Originally posted by @omad in https://github.com/opendatacube/odc-tools/pull/674#issuecomment-3409507564_",
+"closed_at": null,
+"comments": 0,
+"created_at": "2025-10-16T07:42:14Z",
+"html_url": "https://github.com/opendatacube/odc-tools/issues/680",
+"id": 3520709194,
+"issue_field_values": [],
+"labels": [],
+"locked": false,
+"milestone": null,
+"number": 680,
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2018-10-11T22:46:28Z",
+"default_branch": "develop",
+"description": "Useful tools and libraries for working with Open Data Cube",
+"disabled": false,
+"fork": false,
+"forks": 31,
+"forks_count": 31,
+"full_name": "opendatacube/odc-tools",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": false,
+"has_projects": true,
+"has_pull_requests": true,
+"has_wiki": true,
+"homepage": "",
+"html_url": "https://github.com/opendatacube/odc-tools",
+"id": 152664678,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "apache-2.0",
+"name": "Apache License 2.0",
+"spdx_id": "Apache-2.0",
+"url": "https://api.github.com/licenses/apache-2.0"
+},
+"name": "odc-tools",
+"open_issues": 40,
+"open_issues_count": 40,
+"owner": {
+"html_url": "https://github.com/opendatacube",
+"id": 26125288,
+"login": "opendatacube",
+"url": "https://api.github.com/users/opendatacube"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "all",
+"pushed_at": "2026-12-08T06:19:28Z",
+"size": 4779,
+"stargazers_count": 64,
+"topics": [
+"opendatacube",
+"python3"
+],
+"updated_at": "2026-11-11T09:29:38Z",
+"url": "https://api.github.com/repos/opendatacube/odc-tools",
+"visibility": "public",
+"watchers": 64,
+"watchers_count": 64,
+"web_commit_signoff_required": false
+},
+"state": "open",
+"state_reason": null,
+"status": null,
+"title": "`--archive-less-mature` is defined to expect an `int`, and is given a `None` by default. Which, works fine in `click<8.3`, and fails in `click>=8.3`",
+"updated_at": "2025-10-16T23:42:32Z",
+"url": "https://api.github.com/repos/opendatacube/odc-tools/issues/680",
+"user": {
+"html_url": "https://github.com/omad",
+"id": 108979,
+"login": "omad",
+"url": "https://api.github.com/users/omad"
+}
+}
+},
+"updated_at": "2025-10-16T23:42:33Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/YDX-2147483647",
+"id": 73375426,
+"login": "YDX-2147483647",
+"url": "https://api.github.com/users/YDX-2147483647"
+},
+"commit_id": null,
+"created_at": "2025-10-21T03:40:06Z",
+"event": "subscribed",
+"id": 20393834234,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20393834234"
+},
+{
+"actor": {
+"html_url": "https://github.com/YDX-2147483647",
+"id": 73375426,
+"login": "YDX-2147483647",
+"url": "https://api.github.com/users/YDX-2147483647"
+},
+"commit_id": "14b3aa5b8d6c69526861b2bb8610f5331be2105f",
+"created_at": "2025-10-21T03:44:09Z",
+"event": "referenced",
+"id": 20393868180,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20393868180"
+},
+{
+"actor": {
+"html_url": "https://github.com/jortkoopmans",
+"id": 1008482,
+"login": "jortkoopmans",
+"url": "https://api.github.com/users/jortkoopmans"
+},
+"commit_id": null,
+"created_at": "2025-10-24T08:04:58Z",
+"event": "subscribed",
+"id": 20476229269,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20476229269"
+},
+{
+"actor": {
+"html_url": "https://github.com/wez",
+"id": 117777,
+"login": "wez",
+"url": "https://api.github.com/users/wez"
+},
+"commit_id": "8c0eb21df37fa66c81d9e753f9da4835470e0807",
+"created_at": "2025-10-29T09:02:08Z",
+"event": "referenced",
+"id": 20573962600,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20573962600"
+},
+{
+"actor": {
+"html_url": "https://github.com/uriii3",
+"id": 45894267,
+"login": "uriii3",
+"url": "https://api.github.com/users/uriii3"
+},
+"created_at": "2025-11-03T07:48:08Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "We found a **breaking change** in the latest version of click! \u2757 \n\nThe example for optional value for an option, using `flag_value` is not correctly working anymore.\n\n**Example**\n```\nimport click\n\n\n@click.command()\n@click.option(\"--number\", is_flag=False, flag_value=1, default=0)\ndef hello(number):\n    click.echo(f\"Hello, number is: {number}!\")\n\n\nhello()\n```\nWith this python script, then you can try 3 different options:\n\nWithout option: `python example.py` outputs `Hello, number is: 0!`\n\nWith option (no value): `python example.py --number` outputs `Error: Option '--number' requires an argument.` \u274c \n\nWith option an value: `python example.py --number 3` outputs `Hello, number is: 3!`\n\n**Expected behaviour**\n\nWith option (no value): `python example.py --number` outputs `Hello, number is: 1!` \u2705 \n\nThe expected behaviour is, as described in the click documentation (see [Optional Value](https://click.palletsprojects.com/en/stable/options/#optional-value)) that the option has a `flag_value` which is set to `1`.\n\nOr that is how I understand that it should also work.\n\nPD: it works the same way with string and not numbers (so the exact example set in the documentation, I put numbers because it is also my use case.\n\nEnvironment:\n\n- Python version: 3.12.3\n- Click version: 8.3.1\n",
+"closed_at": "2025-11-03T07:48:07Z",
+"comments": 2,
+"created_at": "2025-10-29T14:21:52Z",
+"html_url": "https://github.com/pallets/click/issues/3130",
+"id": 3566250122,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3130,
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2014-04-24T09:52:19Z",
+"default_branch": "main",
+"description": "Python composable command line interface toolkit",
+"disabled": false,
+"fork": false,
+"forks": 3369,
+"forks_count": 3369,
+"full_name": "pallets/click",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": false,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://click.palletsprojects.com",
+"html_url": "https://github.com/pallets/click",
+"id": 19103692,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "bsd-3-clause",
+"name": "BSD 3-Clause \"New\" or \"Revised\" License",
+"spdx_id": "BSD-3-Clause",
+"url": "https://api.github.com/licenses/bsd-3-clause"
+},
+"name": "click",
+"open_issues": 83,
+"open_issues_count": 83,
+"owner": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2026-12-10T00:37:21Z",
+"size": 5795,
+"stargazers_count": 17875,
+"topics": [
+"cli",
+"click",
+"pallets",
+"python"
+],
+"updated_at": "2026-12-12T05:56:22Z",
+"url": "https://api.github.com/repos/pallets/click",
+"visibility": "public",
+"watchers": 17875,
+"watchers_count": 17875,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Flag value is not working (new breaking change!)",
+"updated_at": "2026-08-08T13:04:41Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3130",
+"user": {
+"html_url": "https://github.com/uriii3",
+"id": 45894267,
+"login": "uriii3",
+"url": "https://api.github.com/users/uriii3"
+}
+}
+},
+"updated_at": "2025-11-03T07:48:08Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/uriii3",
+"id": 45894267,
+"login": "uriii3",
+"url": "https://api.github.com/users/uriii3"
+},
+"commit_id": null,
+"created_at": "2025-11-03T07:48:17Z",
+"event": "subscribed",
+"id": 20668110828,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20668110828"
+},
+{
+"actor": {
+"html_url": "https://github.com/glennmatthews",
+"id": 5603551,
+"login": "glennmatthews",
+"url": "https://api.github.com/users/glennmatthews"
+},
+"commit_id": null,
+"created_at": "2025-11-06T17:16:06Z",
+"event": "subscribed",
+"id": 20766116370,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20766116370"
+},
+{
+"actor": {
+"html_url": "https://github.com/nickeldan",
+"id": 21210592,
+"login": "nickeldan",
+"url": "https://api.github.com/users/nickeldan"
+},
+"commit_id": null,
+"created_at": "2025-11-09T02:00:17Z",
+"event": "subscribed",
+"id": 20815265821,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20815265821"
+},
+{
+"actor": {
+"html_url": "https://github.com/xs0ul",
+"id": 5802859,
+"login": "xs0ul",
+"url": "https://api.github.com/users/xs0ul"
+},
+"commit_id": null,
+"created_at": "2025-11-10T14:52:53Z",
+"event": "subscribed",
+"id": 20839012022,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20839012022"
+},
+{
+"actor": {
+"html_url": "https://github.com/wabiloo",
+"id": 4056263,
+"login": "wabiloo",
+"url": "https://api.github.com/users/wabiloo"
+},
+"commit_id": null,
+"created_at": "2025-11-10T15:04:27Z",
+"event": "subscribed",
+"id": 20839313580,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20839313580"
+},
+{
+"actor": {
+"html_url": "https://github.com/john-hen",
+"id": 65193098,
+"login": "john-hen",
+"url": "https://api.github.com/users/john-hen"
+},
+"commit_id": null,
+"created_at": "2025-11-11T09:01:39Z",
+"event": "subscribed",
+"id": 20857082506,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20857082506"
+},
+{
+"actor": {
+"html_url": "https://github.com/rasmusfaber",
+"id": 2798829,
+"login": "rasmusfaber",
+"url": "https://api.github.com/users/rasmusfaber"
+},
+"created_at": "2025-11-12T20:16:03Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": null,
+"assignee": null,
+"assignees": [],
+"author_association": "CONTRIBUTOR",
+"body": "Upgrade Inspect AI to get https://github.com/UKGovernmentBEIS/inspect_ai/pull/2746\r\n\r\nInspect AI has downgraded click to avoid https://github.com/pallets/click/issues/3084, so we need to downgrade as well.\r\n\r\nI have deployed it to dev1 and ran automatic smoke tests as well as a brief manual smoke test.",
+"closed_at": "2025-11-13T07:28:53Z",
+"comments": 1,
+"created_at": "2025-11-12T20:16:02Z",
+"draft": false,
+"html_url": "https://github.com/METR/inspect-action/pull/568",
+"id": 3618075430,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "aaaaaa",
+"default": false,
+"description": "Objective 3: We\u2019re a Lean, Mean, Low-Debt-Carrying Machine",
+"id": 8805084204,
+"name": "okr-tech-debt",
+"url": "https://api.github.com/repos/METR/inspect-action/labels/okr-tech-debt"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 568,
+"pull_request": {
+"html_url": "https://github.com/METR/inspect-action/pull/568",
+"merged_at": "2025-11-13T07:28:53Z",
+"url": "https://api.github.com/repos/METR/inspect-action/pulls/568"
+},
+"repository": {
+"allow_forking": true,
+"archived": true,
+"created_at": "2025-02-06T20:50:34Z",
+"default_branch": "main",
+"description": "Running UK AISI's Inspect in the Cloud",
+"disabled": false,
+"fork": false,
+"forks": 11,
+"forks_count": 11,
+"full_name": "METR/inspect-action",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": false,
+"has_projects": true,
+"has_pull_requests": true,
+"has_wiki": true,
+"homepage": "https://hawk.metr.org/",
+"html_url": "https://github.com/METR/inspect-action",
+"id": 928563243,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "mit",
+"name": "MIT License",
+"spdx_id": "MIT",
+"url": "https://api.github.com/licenses/mit"
+},
+"name": "inspect-action",
+"open_issues": 28,
+"open_issues_count": 28,
+"owner": {
+"html_url": "https://github.com/METR",
+"id": 115503932,
+"login": "METR",
+"url": "https://api.github.com/users/METR"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "all",
+"pushed_at": "2026-05-06T00:29:06Z",
+"size": 13894,
+"stargazers_count": 25,
+"topics": [
+"ai",
+"ai-evaluation",
+"elicitation",
+"evals",
+"inspect"
+],
+"updated_at": "2026-08-02T02:19:58Z",
+"url": "https://api.github.com/repos/METR/inspect-action",
+"visibility": "public",
+"watchers": 25,
+"watchers_count": 25,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": null,
+"title": "Upgrade Inspect AI to 0.3.146.dev9+gdeec1b7a",
+"updated_at": "2025-11-14T16:59:20Z",
+"url": "https://api.github.com/repos/METR/inspect-action/issues/568",
+"user": {
+"html_url": "https://github.com/rasmusfaber",
+"id": 2798829,
+"login": "rasmusfaber",
+"url": "https://api.github.com/users/rasmusfaber"
+}
+}
+},
+"updated_at": "2025-11-12T20:16:03Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/rasmusfaber",
+"id": 2798829,
+"login": "rasmusfaber",
+"url": "https://api.github.com/users/rasmusfaber"
+},
+"commit_id": "9ec9775a06193179e6f7117fb15a69940da02ee6",
+"created_at": "2025-11-13T07:28:55Z",
+"event": "referenced",
+"id": 20909242968,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20909242968"
+},
+{
+"actor": {
+"html_url": "https://github.com/eakoli",
+"id": 1852023,
+"login": "eakoli",
+"url": "https://api.github.com/users/eakoli"
+},
+"commit_id": null,
+"created_at": "2025-11-13T22:27:28Z",
+"event": "subscribed",
+"id": 20928649632,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20928649632"
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"commit_id": null,
+"created_at": "2025-11-16T05:31:15Z",
+"event": "subscribed",
+"id": 20968386566,
+"url": "https://api.github.com/repos/pallets/click/issues/events/20968386566"
+},
+{
+"actor": {
+"html_url": "https://github.com/uriii3",
+"id": 45894267,
+"login": "uriii3",
+"url": "https://api.github.com/users/uriii3"
+},
+"author_association": "NONE",
+"body": "Could we know if this will be fixed and what would be the timeline for it? looks like v8.3.1 does not contain that fix, no?",
+"created_at": "2025-11-19T09:03:02Z",
+"event": "commented",
+"html_url": "https://github.com/pallets/click/issues/3084#issuecomment-3551577712",
+"id": 3551577712,
+"minimized": {
+"reason": "off-topic"
+},
+"pin": null,
+"updated_at": "2025-11-19T14:43:17Z",
+"url": "https://api.github.com/repos/pallets/click/issues/comments/3551577712",
+"user": {
+"html_url": "https://github.com/uriii3",
+"id": 45894267,
+"login": "uriii3",
+"url": "https://api.github.com/users/uriii3"
+}
+},
+{
+"actor": {
+"html_url": "https://github.com/SRTigers98",
+"id": 24222460,
+"login": "SRTigers98",
+"url": "https://api.github.com/users/SRTigers98"
+},
+"commit_id": null,
+"created_at": "2025-11-19T10:44:14Z",
+"event": "subscribed",
+"id": 21039406371,
+"url": "https://api.github.com/repos/pallets/click/issues/events/21039406371"
+},
+{
+"actor": {
+"html_url": "https://github.com/sirosen",
+"id": 1300022,
+"login": "sirosen",
+"url": "https://api.github.com/users/sirosen"
+},
+"commit_id": "91de59c6c8abc8251e7af551cd4546cc964288af",
+"created_at": "2025-11-19T21:07:41Z",
+"event": "referenced",
+"id": 21053377553,
+"url": "https://api.github.com/repos/pallets/click/issues/events/21053377553"
+},
+{
+"actor": {
+"html_url": "https://github.com/sirosen",
+"id": 1300022,
+"login": "sirosen",
+"url": "https://api.github.com/users/sirosen"
+},
+"created_at": "2025-11-19T21:12:07Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "CONTRIBUTOR",
+"body": "Given that it's >1 month and the original contributor hasn't made changes, I've squashed #3104 and attempted to bring it up to spec so that the one-line fix itself can merge.\nTo preserve some level of attribution to the original author, I squashed those commits and added myself as a co-author on the resulting commit.\n\nThe separate \"cleanup\" commit aims to fix internal doc, presentation in the changelog, and to tidy up the new test.\nHappy to take further action if it's helpful.\n\n- Fix #3084: Correct flag optional value behavior and add comprehensive tests\n- Cleanup changes to fix flag_value bug\n\n<!--\nBefore opening a PR, open a ticket describing the issue or feature the\nPR will address. An issue is not required for fixing typos in\ndocumentation, or other simple non-code changes.\n\nReplace this comment with a description of the change. Describe how it\naddresses the linked ticket.\n-->\n\n<!--\nLink to relevant issues or previous PRs, one per line. Use \"fixes\" to\nautomatically close an issue.\n\nfixes #<issue number>\n-->\n\n<!--\nEnsure each step in CONTRIBUTING.rst is complete, especially the following:\n\n- Add tests that demonstrate the correct behavior of the change. Tests\n  should fail without the change.\n- Add or update relevant docs, in the docs folder and in code.\n- Add an entry in CHANGES.rst summarizing the change and linking to the issue.\n- Add `.. versionchanged::` entries in any relevant code docs.\n-->\n",
+"closed_at": "2025-11-20T03:49:38Z",
+"comments": 0,
+"created_at": "2025-11-19T21:12:06Z",
+"draft": false,
+"html_url": "https://github.com/pallets/click/pull/3152",
+"id": 3644439785,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": {
+"closed_at": "2026-04-03T19:13:35Z",
+"closed_issues": 32,
+"created_at": "2025-11-18T08:46:16Z",
+"creator": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"description": "",
+"due_on": "2026-04-03T00:00:00Z",
+"html_url": "https://github.com/pallets/click/milestone/29",
+"id": 14164715,
+"number": 29,
+"open_issues": 0,
+"state": "closed",
+"title": "8.3.2",
+"updated_at": "2026-08-08T09:37:59Z",
+"url": "https://api.github.com/repos/pallets/click/milestones/29"
+},
+"number": 3152,
+"pull_request": {
+"html_url": "https://github.com/pallets/click/pull/3152",
+"merged_at": "2025-11-20T03:49:38Z",
+"url": "https://api.github.com/repos/pallets/click/pulls/3152"
+},
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2014-04-24T09:52:19Z",
+"default_branch": "main",
+"description": "Python composable command line interface toolkit",
+"disabled": false,
+"fork": false,
+"forks": 3369,
+"forks_count": 3369,
+"full_name": "pallets/click",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": false,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://click.palletsprojects.com",
+"html_url": "https://github.com/pallets/click",
+"id": 19103692,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "bsd-3-clause",
+"name": "BSD 3-Clause \"New\" or \"Revised\" License",
+"spdx_id": "BSD-3-Clause",
+"url": "https://api.github.com/licenses/bsd-3-clause"
+},
+"name": "click",
+"open_issues": 83,
+"open_issues_count": 83,
+"owner": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2026-12-10T00:37:21Z",
+"size": 5795,
+"stargazers_count": 17875,
+"topics": [
+"cli",
+"click",
+"pallets",
+"python"
+],
+"updated_at": "2026-12-12T05:56:22Z",
+"url": "https://api.github.com/repos/pallets/click",
+"visibility": "public",
+"watchers": 17875,
+"watchers_count": 17875,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": null,
+"title": "Fix handling of options which set both is_flag=False and flag_value=...",
+"updated_at": "2026-08-08T13:05:12Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3152",
+"user": {
+"html_url": "https://github.com/sirosen",
+"id": 1300022,
+"login": "sirosen",
+"url": "https://api.github.com/users/sirosen"
+}
+}
+},
+"updated_at": "2025-11-19T21:12:07Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-11-20T03:50:15Z",
+"event": "connected",
+"id": 21058827891,
+"subject": {
+"draft": false,
+"merged_at": "2025-11-20T03:49:38Z",
+"number": 3152,
+"repository": {
+"description": "Python composable command line interface toolkit",
+"fork": false,
+"full_name": "pallets/click",
+"html_url": "https://github.com/pallets/click",
+"id": 19103692,
+"name": "click",
+"owner": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"private": false,
+"url": "https://api.github.com/repos/pallets/click"
+},
+"state": "merged",
+"title": "Fix handling of options which set both is_flag=False and flag_value=...",
+"url": "https://api.github.com/repos/pallets/click/pulls/3152"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/21058827891"
+},
+{
+"actor": {
+"html_url": "https://github.com/Rowlando13",
+"id": 67291205,
+"login": "Rowlando13",
+"url": "https://api.github.com/users/Rowlando13"
+},
+"commit_id": null,
+"created_at": "2025-11-20T03:50:23Z",
+"event": "closed",
+"id": 21058828972,
+"intent": null,
+"state_reason": null,
+"url": "https://api.github.com/repos/pallets/click/issues/events/21058828972"
+},
+{
+"actor": {
+"html_url": "https://github.com/johnthagen",
+"id": 10340167,
+"login": "johnthagen",
+"url": "https://api.github.com/users/johnthagen"
+},
+"created_at": "2025-11-21T19:54:47Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": null,
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "Closes #4032\r\n\r\nAs requested by a maintainer:\r\n\r\n- https://github.com/mkdocs/mkdocs/issues/4032#issuecomment-3490948321",
+"closed_at": "2026-05-18T11:51:58Z",
+"comments": 9,
+"created_at": "2025-11-06T14:39:12Z",
+"draft": false,
+"html_url": "https://github.com/mkdocs/mkdocs/pull/4058",
+"id": 3596102541,
+"issue_field_values": [],
+"labels": [],
+"locked": false,
+"milestone": null,
+"number": 4058,
+"pull_request": {
+"html_url": "https://github.com/mkdocs/mkdocs/pull/4058",
+"merged_at": null,
+"url": "https://api.github.com/repos/mkdocs/mkdocs/pulls/4058"
+},
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2014-01-11T21:05:21Z",
+"default_branch": "master",
+"description": "Project documentation with Markdown.",
+"disabled": false,
+"fork": false,
+"forks": 2683,
+"forks_count": 2683,
+"full_name": "mkdocs/mkdocs",
+"has_discussions": true,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": true,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://www.mkdocs.org",
+"html_url": "https://github.com/mkdocs/mkdocs",
+"id": 15830664,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "bsd-2-clause",
+"name": "BSD 2-Clause \"Simplified\" License",
+"spdx_id": "BSD-2-Clause",
+"url": "https://api.github.com/licenses/bsd-2-clause"
+},
+"name": "mkdocs",
+"open_issues": 182,
+"open_issues_count": 182,
+"owner": {
+"html_url": "https://github.com/mkdocs",
+"id": 9692741,
+"login": "mkdocs",
+"url": "https://api.github.com/users/mkdocs"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2025-10-20T13:17:06Z",
+"size": 33238,
+"stargazers_count": 22606,
+"topics": [
+"documentation",
+"markdown",
+"mkdocs",
+"python",
+"static-site-generator"
+],
+"updated_at": "2026-12-11T14:22:39Z",
+"url": "https://api.github.com/repos/mkdocs/mkdocs",
+"visibility": "public",
+"watchers": 22606,
+"watchers_count": 22606,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": null,
+"title": "Restrict click dependency version to `<=8.2.1`",
+"updated_at": "2026-05-18T11:52:07Z",
+"url": "https://api.github.com/repos/mkdocs/mkdocs/issues/4058",
+"user": {
+"html_url": "https://github.com/johnthagen",
+"id": 10340167,
+"login": "johnthagen",
+"url": "https://api.github.com/users/johnthagen"
+}
+}
+},
+"updated_at": "2025-11-21T19:54:47Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/mont-40",
+"id": 4014599,
+"login": "mont-40",
+"url": "https://api.github.com/users/mont-40"
+},
+"created_at": "2025-11-30T18:49:58Z",
+"event": "cross-referenced",
+"source": {
+"issue": {
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "Version 8.3.0 breaks the documented behavior for [Optional Values](https://click.palletsprojects.com/en/stable/options/#optional-value). Running the documented example on 8.2.0 and 8.3.0 gives an error on the latter version:\n\n```bash\n~ \u276f cat optional_value.py\nimport click\n\n@click.command()\n@click.option(\"--name\", is_flag=False, flag_value=\"Flag\", default=\"Default\")\ndef hello(name):\n    click.echo(f\"Hello, {name}!\")\n\nif __name__ == '__main__':\n    hello()\n~ \u276f pip install click==8.2\nCollecting click==8.2\n  Using cached click-8.2.0-py3-none-any.whl.metadata (2.5 kB)\nUsing cached click-8.2.0-py3-none-any.whl (102 kB)\nInstalling collected packages: click\n  Attempting uninstall: click\n    Found existing installation: click 8.3.0\n    Uninstalling click-8.3.0:\n      Successfully uninstalled click-8.3.0\nSuccessfully installed click-8.2.0\n~ \u276f python optional_value.py --name\nHello, Flag!\n~ \u276f pip install click==8.3\nCollecting click==8.3\n  Using cached click-8.3.0-py3-none-any.whl.metadata (2.6 kB)\nUsing cached click-8.3.0-py3-none-any.whl (107 kB)\nInstalling collected packages: click\n  Attempting uninstall: click\n    Found existing installation: click 8.2.0\n    Uninstalling click-8.2.0:\n      Successfully uninstalled click-8.2.0\nSuccessfully installed click-8.3.0\n~ \u276f python optional_value.py --name\nError: Option '--name' requires an argument.\n```\n\nEnvironment:\n\n- Python version: 3.13.7\n- Click version: 8.3.0\n",
+"closed_at": "2025-11-30T18:49:57Z",
+"comments": 3,
+"created_at": "2025-11-30T18:39:39Z",
+"html_url": "https://github.com/pallets/click/issues/3163",
+"id": 3678203908,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3163,
+"repository": {
+"allow_forking": true,
+"archived": false,
+"created_at": "2014-04-24T09:52:19Z",
+"default_branch": "main",
+"description": "Python composable command line interface toolkit",
+"disabled": false,
+"fork": false,
+"forks": 3369,
+"forks_count": 3369,
+"full_name": "pallets/click",
+"has_discussions": false,
+"has_downloads": false,
+"has_issues": true,
+"has_pages": false,
+"has_projects": false,
+"has_pull_requests": true,
+"has_wiki": false,
+"homepage": "https://click.palletsprojects.com",
+"html_url": "https://github.com/pallets/click",
+"id": 19103692,
+"is_template": false,
+"language": "Python",
+"license": {
+"key": "bsd-3-clause",
+"name": "BSD 3-Clause \"New\" or \"Revised\" License",
+"spdx_id": "BSD-3-Clause",
+"url": "https://api.github.com/licenses/bsd-3-clause"
+},
+"name": "click",
+"open_issues": 83,
+"open_issues_count": 83,
+"owner": {
+"html_url": "https://github.com/pallets",
+"id": 16748505,
+"login": "pallets",
+"url": "https://api.github.com/users/pallets"
+},
+"permissions": {
+"admin": false,
+"maintain": false,
+"pull": true,
+"push": false,
+"triage": false
+},
+"private": false,
+"pull_request_creation_policy": "collaborators_only",
+"pushed_at": "2026-12-10T00:37:21Z",
+"size": 5795,
+"stargazers_count": 17875,
+"topics": [
+"cli",
+"click",
+"pallets",
+"python"
+],
+"updated_at": "2026-12-12T05:56:22Z",
+"url": "https://api.github.com/repos/pallets/click",
+"visibility": "public",
+"watchers": 17875,
+"watchers_count": 17875,
+"web_commit_signoff_required": false
+},
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Version 8.3 breaks documented example for optional values",
+"updated_at": "2026-08-08T13:05:27Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3163",
+"user": {
+"html_url": "https://github.com/mont-40",
+"id": 4014599,
+"login": "mont-40",
+"url": "https://api.github.com/users/mont-40"
+}
+}
+},
+"updated_at": "2025-11-30T18:49:58Z"
+},
+{
+"actor": {
+"html_url": "https://github.com/apps/github-actions",
+"id": 41898282,
+"login": "github-actions[bot]",
+"url": "https://api.github.com/users/github-actions%5Bbot%5D"
+},
+"commit_id": null,
+"created_at": "2025-12-05T00:22:06Z",
+"event": "locked",
+"id": 21373528649,
+"lock_reason": "resolved",
+"url": "https://api.github.com/repos/pallets/click/issues/events/21373528649"
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"commit_id": null,
+"created_at": "2026-02-18T14:19:22Z",
+"event": "milestoned",
+"id": 22885793995,
+"milestone": {
+"title": "8.3.2"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/22885793995"
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"commit_id": null,
+"created_at": "2026-02-18T14:27:31Z",
+"event": "unsubscribed",
+"id": 22886016214,
+"url": "https://api.github.com/repos/pallets/click/issues/events/22886016214"
+},
+{
+"actor": {
+"html_url": "https://github.com/thebaptiste",
+"id": 19856429,
+"login": "thebaptiste",
+"url": "https://api.github.com/users/thebaptiste"
+},
+"commit_id": null,
+"created_at": "2026-03-27T15:07:09Z",
+"event": "subscribed",
+"id": 23975661113,
+"url": "https://api.github.com/repos/pallets/click/issues/events/23975661113"
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"commit_id": null,
+"created_at": "2026-04-14T06:42:56Z",
+"event": "marked_as_duplicate",
+"id": 24475339256,
+"url": "https://api.github.com/repos/pallets/click/issues/events/24475339256"
+},
+{
+"actor": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"commit_id": null,
+"created_at": "2026-08-08T13:03:18Z",
+"event": "labeled",
+"id": 29158795217,
+"intent": null,
+"label": {
+"color": "e8a44a",
+"name": "parsing"
+},
+"url": "https://api.github.com/repos/pallets/click/issues/events/29158795217"
+}
+],
+"retrieved_at": "2026-12-12T07:35:01+00:00",
+"url": "https://api.github.com/repos/pallets/click/issues/3084/timeline?page=1&per_page=100"
+}

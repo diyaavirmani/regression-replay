@@ -1,0 +1,50 @@
+{
+"data": {
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "We found a **breaking change** in the latest version of click! \u2757 \n\nThe example for optional value for an option, using `flag_value` is not correctly working anymore.\n\n**Example**\n```\nimport click\n\n\n@click.command()\n@click.option(\"--number\", is_flag=False, flag_value=1, default=0)\ndef hello(number):\n    click.echo(f\"Hello, number is: {number}!\")\n\n\nhello()\n```\nWith this python script, then you can try 3 different options:\n\nWithout option: `python example.py` outputs `Hello, number is: 0!`\n\nWith option (no value): `python example.py --number` outputs `Error: Option '--number' requires an argument.` \u274c \n\nWith option an value: `python example.py --number 3` outputs `Hello, number is: 3!`\n\n**Expected behaviour**\n\nWith option (no value): `python example.py --number` outputs `Hello, number is: 1!` \u2705 \n\nThe expected behaviour is, as described in the click documentation (see [Optional Value](https://click.palletsprojects.com/en/stable/options/#optional-value)) that the option has a `flag_value` which is set to `1`.\n\nOr that is how I understand that it should also work.\n\nPD: it works the same way with string and not numbers (so the exact example set in the documentation, I put numbers because it is also my use case.\n\nEnvironment:\n\n- Python version: 3.12.3\n- Click version: 8.3.1\n",
+"closed_at": "2025-11-03T07:48:07Z",
+"closed_by": {
+"html_url": "https://github.com/uriii3",
+"id": 45894267,
+"login": "uriii3",
+"url": "https://api.github.com/users/uriii3"
+},
+"comments": 2,
+"created_at": "2025-10-29T14:21:52Z",
+"html_url": "https://github.com/pallets/click/issues/3130",
+"id": 3566250122,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3130,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Flag value is not working (new breaking change!)",
+"updated_at": "2026-08-08T13:04:41Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3130",
+"user": {
+"html_url": "https://github.com/uriii3",
+"id": 45894267,
+"login": "uriii3",
+"url": "https://api.github.com/users/uriii3"
+}
+},
+"retrieved_at": "2026-12-12T07:35:03+00:00",
+"url": "https://api.github.com/repos/pallets/click/issues/3130"
+}
