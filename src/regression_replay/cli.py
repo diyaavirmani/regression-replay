@@ -26,6 +26,9 @@ def _runs_dir(value: str | None) -> Path:
 
 
 def cmd_doctor(args) -> int:
+    """Without --profile: git, Docker and the SIE key. With --profile: whether that profile can run here now (daemon,
+    pinned image and platform, prepared cache and its pins, clone history, disk, trust store), leading with the first
+    problem and its remedy."""
     from .sandbox import Docker, SandboxError
     ok = True
     print(f"regression-replay {__version__}")
@@ -33,16 +36,39 @@ def cmd_doctor(args) -> int:
     git = shutil.which("git")
     print(f"git         {'found' if git else 'MISSING'}")
     ok &= bool(git)
-    try:
-        d = Docker()
-        out = subprocess.run([d.binary, "version", "--format", "{{.Server.Version}}"], capture_output=True, text=True, timeout=20, encoding="utf-8")
-        print(f"docker      {out.stdout.strip() or 'daemon unreachable'}")
-        ok &= out.returncode == 0
-    except (SandboxError, subprocess.TimeoutExpired) as exc:
-        print(f"docker      MISSING ({exc})")
-        ok = False
+    if not args.profile:
+        try:
+            d = Docker()
+            out = subprocess.run([d.binary, "version", "--format", "{{.Server.Version}}"], capture_output=True, text=True, timeout=20, encoding="utf-8")
+            print(f"docker      {out.stdout.strip() or 'daemon unreachable'}")
+            ok &= out.returncode == 0
+        except (SandboxError, subprocess.TimeoutExpired) as exc:
+            print(f"docker      MISSING ({exc})")
+            ok = False
     print(f"SIE_API_KEY {'set' if SieClient().available() else 'not set (SIE ranking unavailable; offline strategies still work)'}")
-    return 0 if ok else 1
+    if not args.profile:
+        print("\nAdd --profile <profile.toml> --repo <clone> to check whether a profile can run here.")
+        return 0 if ok else 1
+    from . import readiness
+    profile = load_profile(Path(args.profile))
+    try:
+        probe = readiness.DockerProbe()
+    except readiness.ProbeError as exc:
+        probe = readiness.NoDocker(str(exc))
+    checks = readiness.readiness(profile, Path(args.repo) if args.repo else None, probe, _runs_dir(args.runs_dir))
+    print(f"\nReadiness of {profile.repository.name} ({args.profile})")
+    for check in checks:
+        print(f"  {check.status.upper():4}  {check.name:15} {check.detail}")
+    problem = readiness.first_problem(checks) or (None if git else readiness.Check(
+        "git", "fail", "git is not on PATH", "install Git and make sure `git --version` works in this shell"))
+    if problem is not None:
+        print(f"\nFirst problem: {problem.name}\nRemedy: {problem.remedy}")
+        return 1
+    if not args.repo:
+        print("\nNo blocking problem found; add --repo <clone> to check the clone's history as well.")
+    else:
+        print("\nReady: nothing blocks discovery, planning or approved replays with this profile here.")
+    return 0
 
 
 def _confirm(digest_value: str, confirm: str | None, what: str) -> tuple[bool, str]:
@@ -59,10 +85,73 @@ def _confirm(digest_value: str, confirm: str | None, what: str) -> tuple[bool, s
     return False, "non-interactive approval needs --confirm <first 12+ characters of the scope digest>"
 
 
+WHEEL_NAME = r"[A-Za-z0-9_.+-]+\.whl"
+
+
+def _prepare_inputs(args, profile) -> tuple[dict[str, bytes], str | None]:
+    """Read the offline wheels and the managed CA bundle once. These exact bytes are hashed into the approval scope
+    and are what gets copied into the container, so a file changed after the preview cannot slip in."""
+    import re
+    files: dict[str, bytes] = {}
+    if (args.wheels or args.ca_bundle) and profile.adapter.kind == "gradle-junit5":
+        return {}, ("--wheels and --ca-bundle apply to pytest profiles. For Gradle behind a TLS-intercepting proxy, "
+                    "import the CA into the pinned image's Java trust store in a derived image and pin its digest")
+    if args.wheels:
+        folder = Path(args.wheels)
+        if not folder.is_dir():
+            return {}, f"--wheels {folder} is not a directory"
+        wheels = sorted(p for p in folder.iterdir() if p.is_file() and p.suffix == ".whl")
+        if not wheels:
+            return {}, f"no .whl files in {folder} (offline preparation installs wheels only, never source builds)"
+        total = 0
+        for wheel in wheels:
+            if not re.fullmatch(WHEEL_NAME, wheel.name):
+                return {}, f"unexpected wheel file name {wheel.name!r}"
+            data = wheel.read_bytes()
+            total += len(data)
+            if total > 1024 ** 3:
+                return {}, "the wheels add up to more than 1 GB; offline preparation keeps them in memory"
+            files[f".rr/wheels/{wheel.name}"] = data
+    if args.ca_bundle:
+        bundle = Path(args.ca_bundle)
+        if not bundle.is_file() or bundle.stat().st_size > 4 * 1024 * 1024:
+            return {}, f"--ca-bundle {bundle} is not a readable PEM file of at most 4 MB"
+        data = bundle.read_bytes()
+        if b"-----BEGIN CERTIFICATE-----" not in data:
+            return {}, f"--ca-bundle {bundle} has no PEM certificate (-----BEGIN CERTIFICATE-----)"
+        files[".rr/ca-bundle.pem"] = data
+    return files, None
+
+
+def _prepare_failure(result, out: Path) -> str:
+    """Name the first actionable error of a failed preparation, its remedy and where the full logs are."""
+    from .readiness import prepare_diagnosis
+    paths = [Path(p) for p in (getattr(result, "stderr_path", ""), getattr(result, "stdout_path", "")) if p]
+    paths = paths or [out / "stderr.txt", out / "stdout.txt"]
+    text = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in paths if p.is_file())
+    found = prepare_diagnosis(text)
+    lines = []
+    if found:
+        lines += [f"First error: {found[0]}", f"Remedy: {found[1]}"]
+    else:
+        last = next((line.strip() for line in reversed(text.splitlines()) if line.strip()), "")
+        lines += [f"Last log line: {last[:300] or '(the logs are empty)'}",
+                  "Remedy: no known cause matched; read the log below"]
+    if getattr(result, "timed_out", False):
+        lines.append("The preparation hit its time limit (the profile's prepare timeout).")
+    if getattr(result, "truncated", None):
+        lines.append("Part of the output was dropped over the log limit: " +
+                     ", ".join(f"{k} {v} bytes" for k, v in result.truncated.items()))
+    lines += [f"Log: {p}" for p in paths]
+    return "\n".join(lines)
+
+
 def cmd_prepare(args) -> int:
-    """Fill the profile's dependency cache from one revision. This is the only stage with network access, and it runs
-    the repository's own build (Gradle) or installs pinned tools (pytest), so it needs an approval of the exact
-    preview, recorded in its own audit log, before any container starts."""
+    """Fill the profile's dependency cache from one revision. By default this is the only stage with network access,
+    and it runs the repository's own build (Gradle) or installs pinned tools (pytest), so it needs an approval of the
+    exact preview, recorded in its own audit log, before any container starts. With --wheels a pytest profile is
+    prepared offline from local wheels whose hashes are part of the approval; with --ca-bundle a managed network's CA
+    is trusted (verification stays on), and its hash is part of the approval too."""
     from .adapters import gradle, pytest_adapter
     from .agent import new_run_id
     from .gitrepo import Repo
@@ -71,29 +160,49 @@ def cmd_prepare(args) -> int:
     profile = load_profile(Path(args.profile))
     repo = Repo(Path(args.repo))
     revision = repo.resolve(args.revision)
-    adapter = gradle if profile.adapter.kind == "gradle-junit5" else pytest_adapter
-    spec = adapter.prepare_spec(profile)
+    extra, problem = _prepare_inputs(args, profile)
+    if problem:
+        print(f"Nothing was run: {problem}")
+        return 2
+    if profile.adapter.kind == "gradle-junit5":
+        adapter, spec = gradle, gradle.prepare_spec(profile)
+    else:
+        adapter = pytest_adapter
+        spec = pytest_adapter.prepare_spec(profile, offline_wheels=bool(args.wheels), ca_bundle=bool(args.ca_bundle))
+    offline = spec.network == "none"
     helpers = {target: digest(Path(source).read_bytes()) for target, source in adapter.prepare_files().items()}
     scope = {"operation": "prepare_dependencies", "repository": profile.repository.name, "revision": revision,
              "profile_fingerprint": profile.fingerprint(), "image": spec.image, "network": spec.network,
              "command": list(spec.command), "volumes": dict(spec.volumes), "helper_files": helpers,
              "limits": {"cpus": spec.limits.cpus, "memory_mb": spec.limits.memory_mb, "pids": spec.limits.pids,
                         "timeout_s": spec.limits.timeout_s}}
+    if extra:
+        scope["local_files"] = {target: digest(data) for target, data in extra.items()}
+        scope["env"] = dict(spec.env)
     sd = scope_digest(scope)
     run = Run(_runs_dir(args.runs_dir) / new_run_id("prepare"))
-    print("Dependency preparation (networked; runs the repository's own build or pinned installs)")
+    print("Dependency preparation (offline; installs only the local wheels listed below)" if offline else
+          "Dependency preparation (networked; runs the repository's own build or pinned installs)")
     print(f"Repository     {profile.repository.name} at {revision}")
     print(f"Image          {spec.image}")
-    print(f"Network        {spec.network} (outbound access; the only stage that has it)")
+    print("Network        none (no network access)" if offline else
+          f"Network        {spec.network} (outbound access; the only stage that has it)")
     print(f"Command        {' '.join(spec.command)[:400]}")
     print(f"Cache volume   {', '.join(f'{k} -> {v}' for k, v in spec.volumes.items())} (written by this stage)")
     for target, sha in helpers.items():
         print(f"Helper file    {target}  sha256 {sha[:16]}")
+    for target, data in extra.items():
+        if target.startswith(".rr/wheels/"):
+            print(f"Wheel          {target.rsplit('/', 1)[1]}  sha256 {digest(data)}")
+    if ".rr/ca-bundle.pem" in extra:
+        print(f"Trust store    {Path(args.ca_bundle).name} -> /work/{'.rr/ca-bundle.pem'}  sha256 "
+              f"{digest(extra['.rr/ca-bundle.pem'])} (PIP_CERT and SSL_CERT_FILE; certificate verification stays on)")
     print(f"Limits         {spec.limits.cpus} CPUs, {spec.limits.memory_mb} MB, {spec.limits.timeout_s} s")
     print(f"Scope digest   {sd}")
     approval = Approval(scope_digest=sd, plan_run_id=run.run_id, approved_by=args.by or "", approved_at=now(),
                         channel=args.channel)
-    ok, how = _confirm(sd, args.confirm, "run exactly this networked preparation")
+    ok, how = _confirm(sd, args.confirm, "run exactly this offline preparation" if offline else
+                       "run exactly this networked preparation")
     if ok and not args.by:
         ok, how = False, "an approval needs --by <name>"
     policy = Policy(run.audit, [approval] if ok else [])
@@ -114,16 +223,23 @@ def cmd_prepare(args) -> int:
     for target, source in adapter.prepare_files().items():
         (snapshot / target).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, snapshot / target)
+    for target, data in extra.items():
+        (snapshot / target).parent.mkdir(parents=True, exist_ok=True)
+        (snapshot / target).write_bytes(data)
     out = Path(args.out or (run.dir / "out"))
     try:
         policy.launched()
-        result = docker.run(spec, snapshot, out, allow_network=True)
+        result = docker.run(spec, snapshot, out, allow_network=not offline)
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    run.audit.record("prepare_dependencies", "permitted", "approved", "networked preparation finished",
+    failure = _prepare_failure(result, out) if result.exit_code != 0 else ""
+    run.audit.record("prepare_dependencies", "permitted", "approved",
+                     "preparation finished" if not failure else "preparation failed: " + failure.splitlines()[0][:300],
                      result=f"exit {result.exit_code}", artifact=str(out))
     print(json.dumps({"revision": revision, "exit_code": result.exit_code, "duration_s": result.duration_s,
                       "logs": str(out), "audit": str(run.audit.path)}, indent=2))
+    if failure:
+        print("\n" + failure)
     return 0 if result.exit_code == 0 else 1
 
 
@@ -478,7 +594,12 @@ def main(argv: list[str] | None = None) -> int:
                             "collection imports repository code in a network-less sandbox")
         p.add_argument("--by", help="who approves the collection")
 
-    sub.add_parser("doctor", help="check git, Docker and whether SIE_API_KEY is set (never prints it)").set_defaults(func=cmd_doctor)
+    p = sub.add_parser("doctor", help="check git, Docker and whether SIE_API_KEY is set (never prints it); with "
+                                      "--profile, whether that profile can run here")
+    p.add_argument("--profile", help="profile.toml to check: pinned image, platform, prepared cache and its pins")
+    p.add_argument("--repo", help="the clone to check (full history, origin)")
+    p.add_argument("--runs-dir", help="where runs are written (checked for free space)")
+    p.set_defaults(func=cmd_doctor)
     p = sub.add_parser("sie-warmup", help="wake an SIE model before a run (dry run unless --spend)")
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--spend", action="store_true", help="send the request (spends SIE credits)")
@@ -494,6 +615,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--confirm", help="scope digest prefix shown in the preview (non-interactive approval)")
     p.add_argument("--by", help="who approves the networked preparation")
     p.add_argument("--channel", default="cli", help="how the approval was given")
+    p.add_argument("--wheels", metavar="DIR", help="prepare a pytest profile offline from these local .whl files "
+                   "(no network; their sha256 hashes are part of the approval)")
+    p.add_argument("--ca-bundle", metavar="PEM", help="trust this managed network's CA bundle during preparation "
+                   "(certificate verification stays on; its sha256 is part of the approval)")
     p.set_defaults(func=cmd_prepare)
     p = sub.add_parser("discover", help="V1: list the candidate tests for a fix (read-only)")
     common(p)

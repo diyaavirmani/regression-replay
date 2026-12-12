@@ -49,8 +49,10 @@ class Probe:
 def _repo(path: Path, shallow: bool = False) -> Path:
     subprocess.run(["git", "init", "-q", str(path)], check=True)
     cfg = ["-c", "user.name=t", "-c", "user.email=t@example.invalid"]
-    for i in range(2):
-        subprocess.run(["git", *cfg, "-C", str(path), "commit", "-q", "--allow-empty", "-m", f"c{i}"], check=True)
+    for i in range(2):  # real revisions have files; the snapshot exporter refuses an empty archive
+        (path / "README.md").write_text(f"revision {i}\n", encoding="utf-8", newline="\n")
+        subprocess.run(["git", "-C", str(path), "add", "README.md"], check=True)
+        subprocess.run(["git", *cfg, "-C", str(path), "commit", "-q", "-m", f"c{i}"], check=True)
     if shallow:
         clone = path.parent / (path.name + "-shallow")
         subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{path}", str(clone)], check=True)
