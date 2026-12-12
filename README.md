@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+  <a href="https://diyaavirmani.github.io/regression-replay/"><b>Live dashboard</b></a> ·
   <a href="#use-case"><b>Use case</b></a> ·
   <a href="#superlinked-sie-integration"><b>How it uses Superlinked</b></a> ·
   <a href="#results"><b>Results</b></a> ·
