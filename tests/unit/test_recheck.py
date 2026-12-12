@@ -296,12 +296,11 @@ def test_stored_sources_hash_to_their_names():
 
 # ------------------------------------------------------------------------------------------- the one command
 def _copy_tree(tmp_path: Path) -> Path:
-    """The files benchmarks/recheck.py reads, copied so a corruption never touches the repository."""
+    """The files benchmarks/recheck.py reads, copied so a corruption never touches the repository. That is all of
+    evidence/: the proof checks every recorded file against benchmarks/evidence.sha256."""
     dest = tmp_path / "repo"
-    for d in ("benchmarks", "examples", "profiles", "evidence/sources"):
+    for d in ("benchmarks", "examples", "profiles", "evidence"):
         shutil.copytree(ROOT / d, dest / d, ignore=shutil.ignore_patterns("__pycache__", "pools"))
-    for entry in json.loads((ROOT / "benchmarks" / "runs.json").read_text(encoding="utf-8"))["runs"]:
-        shutil.copytree(ROOT / "evidence" / entry["run_id"], dest / "evidence" / entry["run_id"])
     return dest
 
 
