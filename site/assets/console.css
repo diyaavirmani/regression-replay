@@ -113,6 +113,8 @@ body.on-console { margin: 0; background: var(--l-bg); color: var(--l-ink); }
 #console-view .ctable thead th { color: var(--l-sub); font-weight: 500; border-top: 0; }
 @media (max-width: 800px) {
   #console-view .cgrid.two, #console-view .big-tiles { grid-template-columns: 1fr; }
+  #console-view .ctable { table-layout: fixed; font-size: 12.5px; }
+  #console-view .ctable th, #console-view .ctable td { padding: 8px 4px; overflow-wrap: anywhere; }
   #console-view .big-list li { grid-template-columns: 1fr; }
   #console-view .big-list .chip { grid-column: 1; grid-row: auto; justify-self: start; }
   #console-view .cwhy { grid-column: 1; }
