@@ -1067,9 +1067,18 @@ def _ablation_cost() -> dict | None:
 
 # ------------------------------------------------------------------------------------------- the landing page
 # The landing page tells the story with the same build data. Nothing on it is typed into the HTML or JS: quotes are
-# read from the README and checked word for word against the saved GitHub snapshots, the replay film is a slice of a
+# cited in QUOTE_SOURCE and checked word for word against the saved GitHub snapshots, the replay film is a slice of a
 # committed run, and every figure is copied from a committed results file.
 QUOTE_SNAPSHOTS = "evidence/v2/click-3030/github"
+# The two Click maintainer citations, in the form the README used until 2026-12-12. The build checks each one
+# against QUOTE_SNAPSHOTS, so a quote that drifts from the saved comment stops the build.
+QUOTE_SOURCE = """\
+[davidism on PR #3030, 2025-08-20](https://github.com/pallets/click/pull/3030#issuecomment-3208015805):
+
+> I was trying to figure out exactly what you did to address #2012, and I think you just added tests for what's already happening, didn't change anything? Can you confirm how you addressed it.
+
+Issue #2012 was [reopened on 2025-08-25](https://github.com/pallets/click/issues/2012#issuecomment-3219000764): "Looks like some details pointed here are not completely solved by #3030."
+"""
 FILM_RUN = "evidence/rerun/kestra-231-recovery-20261212T115420Z-6dea10"
 V3_SCORES = "benchmarks/v3/results/executed-2026-12-12.scores.json"
 V3_GROUP = "executed-bm25#1"
@@ -1084,28 +1093,28 @@ QUOTE_PATTERNS = (
 )
 
 
-def maintainer_quotes(readme: str | None = None) -> list[dict]:
-    """The two Click maintainer quotes the README cites. Each must appear verbatim in the saved comment it links to,
+def maintainer_quotes(source: str | None = None) -> list[dict]:
+    """The two Click maintainer quotes in QUOTE_SOURCE. Each must appear verbatim in the saved comment it links to,
     by the same date, or the build stops; the author is read from the snapshot. A reopening is also checked against
     the saved issue timeline."""
-    readme = (ROOT / "README.md").read_text(encoding="utf-8") if readme is None else readme
+    source = QUOTE_SOURCE if source is None else source
     snapshots = [(p, load(p)) for p in sorted((ROOT / QUOTE_SNAPSHOTS).glob("*.json"))]
     comments = {c.get("id"): (p, c) for p, s in snapshots if "/comments" in s.get("url", "")
                 for c in s.get("data") or [] if isinstance(c, dict)}
     out = []
     for kind, pattern in zip(("comment", "reopened"), QUOTE_PATTERNS, strict=True):
-        m = pattern.search(readme)
+        m = pattern.search(source)
         if not m:
-            raise SystemExit(f"README.md: the {kind} quote from Click is missing; the landing page cites it")
+            raise SystemExit(f"QUOTE_SOURCE: the {kind} quote from Click is missing; the landing page cites it")
         path, c = comments.get(int(m["id"]), (None, None))
         if c is None:
-            raise SystemExit(f"README.md quotes comment {m['id']}, which is not in {QUOTE_SNAPSHOTS}")
+            raise SystemExit(f"QUOTE_SOURCE quotes comment {m['id']}, which is not in {QUOTE_SNAPSHOTS}")
         if m["text"] not in (c.get("body") or "") or not str(c.get("created_at", "")).startswith(m["date"]):
-            raise SystemExit(f"README.md quote from comment {m['id']} does not appear verbatim in {rel(path)}, "
+            raise SystemExit(f"QUOTE_SOURCE quote from comment {m['id']} does not appear verbatim in {rel(path)}, "
                              f"dated {m['date']}")
         login = (c.get("user") or {}).get("login")
         if kind == "comment" and login != m["who"]:
-            raise SystemExit(f"README.md attributes comment {m['id']} to {m['who']}; the snapshot says {login}")
+            raise SystemExit(f"QUOTE_SOURCE attributes comment {m['id']} to {m['who']}; the snapshot says {login}")
         if kind == "reopened":
             events = [e for p, s in snapshots if f"/issues/{m['on']}/timeline" in s.get("url", "")
                       for e in s.get("data") or [] if e.get("event") == "reopened"
@@ -1258,7 +1267,7 @@ def quickstart() -> list[dict]:
     clone = find("git clone https://github.com/" + REPO)
     folder = find("cd regression-replay")
     return [{"step": "Clone", "command": f"{clone} && {folder}"},
-            {"step": "Install", "command": find('pip install -e ".[dev]"')},
+            {"step": "Install", "command": find('python -m pip install -e ".[dev]"')},
             {"step": "Watch it refuse an unsafe action", "command": find("rr demo-blocked")},
             {"step": "Re-check every recorded replay", "command": find("python benchmarks/recheck.py")}]
 
