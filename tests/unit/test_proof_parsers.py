@@ -162,6 +162,52 @@ def test_pytest_report_observations():
         _value(truncated.operands[0])
 
 
+HELD = textwrap.dedent('''\
+    def test_held():
+        got = drink("mint tea")
+        twice = drink("a")
+        twice = drink("b")
+        moved = drink("m")
+        moved.append(1)
+        later = drink("l")
+        other = brew("x")
+        if other:
+            inner = drink("i")
+        assert got == "fresh"
+        assert twice == "x"
+        assert moved == ["x"]
+        assert later == ["y"]
+        assert later == "y"
+        assert inner == "z"
+        if other:
+            assert got == "fresh"
+    ''')
+
+
+def test_a_held_result_stands_for_its_call_only_when_provable():
+    t = PythonTest(HELD, "test_held")
+    checks = {}
+    for c in t.checks:
+        checks.setdefault(c.text, c)  # the top-level check comes first
+
+    def held(text):
+        c = checks[text]
+        return [(i.text, i.via, [(f.kind, f.value) for f in t.entailed(c, i)[0]], t.entailed(c, i)[1])
+                for i in c.invocations if i.via]
+    [(call, via, facts, _)] = held('assert got == "fresh"')
+    assert call == 'drink("mint tea")' and via == ('local variable got, assigned once at line 2 from drink("mint tea"); '
+                                                  "other calls run in between (line 3, 4, 5, 6, 7, 8, 9)")
+    assert facts == [("returned", None), ("equals", "fresh")]  # a str cannot be changed by those calls
+    [(_, via, facts, why)] = held('assert later == ["y"]')  # brew(...) ran in between: a list could have changed
+    assert "other calls run in between (line 8, 9)" in via and facts == [("returned", None)] and "list" in why
+    assert held('assert later == "y"')[0][2] == [("returned", None), ("equals", "y")]  # a str could not
+    for text, why in [('assert twice == "x"', "assigned 2 times"), ('assert moved == ["x"]', "used at line 6"),
+                      ('assert inner == "z"', "inside an if block at line 9"), ]:
+        assert not held(text) and why in checks[text].unproven[0][2], checks[text].unproven
+    nested = [c for c in t.checks if c.text == 'assert got == "fresh"' and c.line == 18][0]
+    assert not [i for i in nested.invocations if i.via] and "read inside an if block" in nested.unproven[0][2]
+
+
 # ------------------------------------------------------------------------------------------ JUnit analyser
 JAVA = textwrap.dedent('''\
     class ParserTest {

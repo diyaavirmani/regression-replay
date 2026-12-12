@@ -341,3 +341,71 @@ def test_the_report_rechecks_a_v3_record_only_with_the_kept_source_and_shows_its
     assert s["attempts"][0]["consistent"] and s["final_verdict"] == "VERIFIED"
     md, html = report.render_markdown(s), report.render_html(s)
     assert "**Proof chain (rules 3)**" in md and "- input: established." in md and "Proof chain (rules 3)</h3>" in html
+
+
+# ------------------------------------------------------------------------------------------ a result held in a local
+def _reasons(decision) -> str:
+    return " ".join(decision.reasons + [s["reason"] for s in decision.proof])
+
+
+@pytest.mark.parametrize("body", [
+    'def test_held():\n    got = drink("mint tea")\n    assert got == "fresh"\n',
+    'def test_held():\n    got = drink("mint tea")\n    other = brew("green tea")\n    assert got is not None\n'
+    '    assert other\n    assert got == "fresh"\n',  # an unrelated call in between cannot change an immutable str
+])
+def test_a_result_held_in_a_local_and_checked_exactly_verifies(tmp_path, body):
+    fx, _, live, offline = scenario(tmp_path, MINT_BASE, MINT_FRESH, source_of(body), "test_held", mint_claim())
+    assert pyrepo.call(fx, tmp_path, "candidate", "cafe.drink('mint tea')") == "'fresh'"
+    assert live.verdict == offline.verdict == "VERIFIED", _reasons(live)
+    assert "local variable got" in live.proof[0]["reason"] and live.proof[1]["observed"] == "returned str 'iced tea'"
+
+
+def test_a_result_held_in_a_local_reports_the_wrong_fix(tmp_path):
+    source = source_of('def test_held():\n    got = drink("mint tea")\n    assert got == "fresh"\n')
+    fx, _, live, offline = scenario(tmp_path, MINT_BASE, MINT_WARM, source, "test_held", mint_claim())
+    assert pyrepo.call(fx, tmp_path, "candidate", "cafe.drink('mint tea')") == "'warm'"
+    assert live.verdict == offline.verdict == "STILL_FAILING", _reasons(live)
+    assert "'warm'" in " ".join(live.reasons)
+
+
+def test_a_result_held_in_a_local_with_parametrize_and_a_fixture_verifies(tmp_path):
+    source = source_of(
+        "import pytest\n\n\n@pytest.fixture\ndef wanted():\n    return 'fresh'\n\n\n"
+        "@pytest.mark.parametrize('leaf', ['green', 'mint tea'])\n"
+        "def test_held(leaf, wanted):\n    got = drink(leaf)\n    assert got == wanted\n")
+    base, cand = cafe({"mint tea": "iced tea", "green": "fresh"}), cafe({"mint tea": "fresh", "green": "fresh"})
+    _, _, live, offline = scenario(tmp_path, base, cand, source, "test_held[mint tea]", mint_claim())
+    assert live.verdict == offline.verdict == "VERIFIED", _reasons(live)
+    assert "parametrize" in live.proof[0]["reason"]
+
+
+@pytest.mark.parametrize("case,base,cand,body,claim_value,call,truth,reason", [
+    ("reassigned", {"mint tea": "iced tea"}, {"mint tea": " fresh "},
+     'def test_held():\n    got = drink("mint tea")\n    got = got.strip()\n    assert got == "fresh"\n',
+     '"fresh"', "cafe.drink('mint tea')", "' fresh '", "assigned 2 times"),
+    ("mutated", {"mint tea": ["iced tea"]}, {"mint tea": []},
+     'def test_held():\n    got = drink("mint tea")\n    got.append("fresh")\n    assert got == ["fresh"]\n',
+     '["fresh"]', "cafe.drink('mint tea')", "[]", "used at line 6"),
+    ("inside an if", {"mint tea": "iced tea"}, {"mint tea": "fresh"},
+     'def test_held():\n    if len("x"):\n        got = drink("mint tea")\n    assert got == "fresh"\n',
+     '"fresh"', "cafe.drink('mint tea')", "'fresh'", "inside an if block"),
+    ("another call", {"mint tea": "iced tea"}, {"mint tea": "iced tea"},
+     'def test_held():\n    got = brew("mint tea")\n    assert got == "fresh"\n',
+     '"fresh"', "cafe.drink('mint tea')", "'iced tea'", "does not call drink"),
+    ("other arguments", {"mint tea": "iced tea", "mint": "iced tea"}, {"mint tea": "iced tea", "mint": "fresh"},
+     'def test_held():\n    got = drink("mint")\n    assert got == "fresh"\n',
+     '"fresh"', "cafe.drink('mint tea')", "'iced tea'", "str 'mint', not str 'mint tea'"),
+])
+def test_a_local_that_is_not_provably_the_reported_result_never_verifies(tmp_path, case, base, cand, body, claim_value,
+                                                                         call, truth, reason):
+    brews = {"mint tea": "iced tea"} if case != "another call" else None
+    base_code = cafe(base, brews=brews if brews else {"mint tea": "iced tea"})
+    cand_code = cafe(cand, brews=brews if brews else {"mint tea": "fresh"})
+    claim = typed_claim("drink(\"mint tea\") returns the wrong drink", 'drink("mint tea") returns the wrong drink.',
+                        'drink("mint tea")', f'drink("mint tea") returns {claim_value}.', "drink", [(0, '"mint tea"')],
+                        {"kind": "equals", "value": claim_value})
+    fx, runs, live, offline = scenario(tmp_path, base_code, cand_code, source_of(body), "test_held", claim)
+    assert pyrepo.call(fx, tmp_path, "candidate", call) == truth  # ground truth for the reported call
+    assert [r.status for r in runs] == ["failed", "passed", "failed", "passed"]
+    assert live.verdict == offline.verdict == "UNVERIFIED", _reasons(live)
+    assert reason in _reasons(live)

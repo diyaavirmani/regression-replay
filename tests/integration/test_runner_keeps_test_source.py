@@ -29,9 +29,9 @@ def test_run_attempt_decides_with_and_keeps_the_approved_test_source(java_repo, 
     policy = Policy(AuditLog(run.dir / "audit.jsonl", plan.run_id), run.approvals())
     _, decision = replay.run_attempt(agent.repo, agent.profile, plan, attempt, run.dir, object(), policy, log=lambda *a: None)
 
-    source = agent.repo.show(plan.candidate, attempt.test_file)
+    blob = agent.repo.show_bytes(plan.candidate, attempt.test_file)
     kept = run.dir / "sources" / f"{attempt.test_file_sha256}.java"
-    assert digest(source) == attempt.test_file_sha256 and kept.read_bytes() == source.encode("utf-8")
+    assert digest(blob) == attempt.test_file_sha256 and kept.read_bytes() == blob  # the blob exactly as committed
     assert not any("test source" in r and "not provided" in r for r in decision.reasons), decision.reasons
 
     from regression_replay.cli import export_run

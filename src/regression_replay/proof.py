@@ -255,6 +255,10 @@ def match_input(inv: Invocation, cond: InputCondition, language: str) -> tuple[b
 
 
 # ----------------------------------------------------------------------------------------------- Python runs
+def _reads(inv: Invocation) -> str:
+    return f"checks {inv.via}: " if inv.via else "calls "
+
+
 def _matching(t: PythonTest, check: Check, cond: InputCondition) -> tuple[list[Invocation], list[str], list[str]]:
     matched, mismatched, unknown = [], [], []
     for inv in check.invocations:
@@ -272,7 +276,10 @@ def _observed_in_failure(t: PythonTest, check: Check, inv: Invocation, outcome: 
                           (outcome.failure_location or "").rsplit(":", 1)[0], outcome.failure_location)
     ref = f"{run_label}: {outcome.failure_location} ({check.kind} statement), pytest failure report"
     if report.kind == "exception":
-        same_calls = [i for i in check.invocations if i.callable == inv.callable]
+        if inv.via:  # the held call ran at an earlier statement; this exception came from the check itself
+            return Result("none", evidence=ref), (f"{report.exception} was raised at {outcome.failure_location}, after "
+                                                  f"{inv.via}; it is not the call's outcome")
+        same_calls = [i for i in check.invocations if i.callable == inv.callable and not i.via]
         if report.callee is None:
             return Result("none", evidence=ref), (f"{report.exception} was raised in the test statement itself, not "
                                                   f"by a call below it")
@@ -303,11 +310,15 @@ def _observed_in_failure(t: PythonTest, check: Check, inv: Invocation, outcome: 
         if any(op is inv.node for op in static):
             text = report.operands[[i for i, op in enumerate(static) if op is inv.node][0]]
             try:
-                from .python_assertion import _value
-                return Result("returned", value=_value(text),
-                              evidence=f"{ref}; pytest showed the operand as {text}"), ""
+                from .python_assertion import _value, immutable
+                value = _value(text)
             except Unresolved as exc:
                 return Result("none", evidence=ref), f"pytest's value for {inv.text} is unusable: {exc}"
+            if inv.immutable_only and not immutable(value):
+                return Result("none", evidence=ref), (f"{inv.via}; pytest showed {text}, a {type(value).__name__} "
+                                                      "those calls could have changed")
+            held = f" (held in {inv.via})" if inv.via else ""
+            return Result("returned", value=value, evidence=f"{ref}; pytest showed the operand as {text}{held}"), ""
     for w in report.where:
         if w.callable == inv.callable and w.args is not None and len(w.args) == len(inv.args) and not inv.keywords \
                 and all(a.resolved and same(a.value, v) for a, v in zip(inv.args, w.args, strict=True)):
@@ -352,6 +363,7 @@ def python_run(spec: ProofSpec, run: SideRun, source: str, test_name: str) -> Ru
                             Step("input", UNDETERMINED, label, "the failing statement was not found"),
                             Step(step_name, CONTRADICTED, f"{label}: {outcome.failure_location}", reason))
         matched, mismatched, unknown = _matching(t, check, cond)
+        untraced = [why for _, call, why in check.unproven if call == cond.name]
         ref = f"{label}: {outcome.failure_location}, statement `{check.text[:160]}`"
         if not matched:
             later = [c.line for c, i in candidates if c.line > check.line and match_input(i, cond, "python")[0]]
@@ -365,6 +377,12 @@ def python_run(spec: ProofSpec, run: SideRun, source: str, test_name: str) -> Ru
                 inp = Step("input", UNDETERMINED, ref, "; ".join(unknown), expected=wanted,
                            missing="the value of the unresolved argument at the failing call",
                            next_action="record the argument values (a parametrize case, a literal or a message)")
+            elif untraced:
+                inp = Step("input", UNDETERMINED, ref, "the failing statement reads a local that is not provably the "
+                           f"result of {cond.name}: " + "; ".join(untraced), expected=wanted,
+                           missing=f"a check that provably holds the result of {wanted}",
+                           next_action="select a test that checks the call directly, or through a local assigned once "
+                                       "at the top level just before the check")
             else:
                 inp = Step("input", CONTRADICTED, ref, f"the failing statement does not call {cond.name}" +
                            (f"; the statement that does (line {later[0]}) was never reached" if later else ""),
@@ -373,7 +391,7 @@ def python_run(spec: ProofSpec, run: SideRun, source: str, test_name: str) -> Ru
                             Step(step_name, CONTRADICTED if inp.status == CONTRADICTED else UNDETERMINED, ref,
                                  "the failure is not tied to the reported invocation"), check.line)
         inv = matched[0]
-        inp = Step("input", ESTABLISHED, ref, "the failing statement calls " + match_input(inv, cond, "python")[1],
+        inp = Step("input", ESTABLISHED, ref, "the failing statement " + _reads(inv) + match_input(inv, cond, "python")[1],
                    observed=inv.text, expected=wanted, comparison="typed equality of the actual arguments")
         result, why = _observed_in_failure(t, check, inv, outcome, label, outcome.production_frames)
         pred = spec.symptom if run.side == "baseline" and spec.symptom else spec.expected
@@ -414,13 +432,15 @@ def python_run(spec: ProofSpec, run: SideRun, source: str, test_name: str) -> Ru
                    expected=wanted)
         return RunProof(label, run.side, run.status, inp, Step("outcome", UNDETERMINED, label, "input not exercised"))
     best: tuple[Check, Invocation, list[Fact], str] | None = None
-    for check, inv in matches:
+    rank: tuple = ()
+    for check, inv in matches:  # a check that decides the expected outcome first, then the one that proves most
         facts, why = t.entailed(check, inv)
-        if best is None or len(facts) > len(best[2]):
-            best = (check, inv, facts, why)
+        decisive = bool(facts) and holds(spec.expected, Result("completed", facts=facts), "python") is not None
+        if best is None or (decisive, len(facts)) > rank:
+            best, rank = (check, inv, facts, why), (decisive, len(facts))
     check, inv, facts, why = best
     ref = f"{label}: passed; statement at line {check.line} `{check.text[:160]}`"
-    inp = Step("input", ESTABLISHED, ref, "the statement calls " + match_input(inv, cond, "python")[1],
+    inp = Step("input", ESTABLISHED, ref, "the statement " + _reads(inv) + match_input(inv, cond, "python")[1],
                observed=inv.text, expected=wanted, comparison="typed equality of the actual arguments")
     result = Result("completed", facts=facts, evidence=ref) if facts else Result("none", evidence=ref)
     for obs in run.observations:
