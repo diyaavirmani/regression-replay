@@ -1,0 +1,3649 @@
+{
+ "schema": "regression-replay/v3-scores",
+ "manifest_version": "3.0",
+ "labels_sha256": "3b17422066f3e5e05a61725fbe56726957ca6d0d31b9d0dfb4405ae7b41fc17d",
+ "groups": {
+  "offline-bm25#1": {
+   "cases_scored": 30,
+   "cases_missing_from_registry": [],
+   "aggregate": {
+    "all": {
+     "recall_at_1": {
+      "numerator": 8,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.6667,
+      "wilson_95": [
+       0.3906,
+       0.8619
+      ]
+     },
+     "recall_at_1_lenient": {
+      "numerator": 9,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.75,
+      "wilson_95": [
+       0.4677,
+       0.9111
+      ]
+     },
+     "recall_at_3": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_3_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_5": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_5_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_10": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_10_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "relevant_test_in_pool": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.1843
+      ]
+     },
+     "not_planned": {
+      "count": 13,
+      "unit": "cases",
+      "cases": [
+       "markdown-1619",
+       "markdown-1690-attrlist",
+       "marshmallow-2869",
+       "packaging-1399",
+       "packaging-1449",
+       "packaging-1503",
+       "sqlparse-532",
+       "sqlparse-672",
+       "sqlparse-742",
+       "sqlparse-782",
+       "sqlparse-784",
+       "sqlparse-812",
+       "sqlparse-826"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_abstention": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "abstention_rate": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "execution_errors": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "blocked": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "call_counts": {
+      "numerator": 173,
+      "denominator": 17,
+      "unit": "audited tool calls per planned case",
+      "value": 10.176,
+      "median": 10,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 3,
+       "create_replay_plan": 17,
+       "discover_tests": 17,
+       "inspect_diff": 17,
+       "inspect_repository": 17,
+       "rank_tests": 68,
+       "resolve_revisions": 17,
+       "validate_action": 17
+      }
+     },
+     "credits_per_useful_finding": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals); credits spent in this group: 0.0"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    },
+    "low_uncertainty": {
+     "recall_at_1": {
+      "numerator": 6,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.75,
+      "wilson_95": [
+       0.4093,
+       0.9285
+      ]
+     },
+     "recall_at_1_lenient": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "recall_at_3": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "recall_at_3_lenient": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "recall_at_5": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "recall_at_5_lenient": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "recall_at_10": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "recall_at_10_lenient": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "relevant_test_in_pool": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2425
+      ]
+     },
+     "not_planned": {
+      "count": 6,
+      "unit": "cases",
+      "cases": [
+       "markdown-1619",
+       "markdown-1690-attrlist",
+       "packaging-1399",
+       "sqlparse-782",
+       "sqlparse-812",
+       "sqlparse-826"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_abstention": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "abstention_rate": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "execution_errors": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "blocked": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "call_counts": {
+      "numerator": 122,
+      "denominator": 12,
+      "unit": "audited tool calls per planned case",
+      "value": 10.167,
+      "median": 10.0,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 2,
+       "create_replay_plan": 12,
+       "discover_tests": 12,
+       "inspect_diff": 12,
+       "inspect_repository": 12,
+       "rank_tests": 48,
+       "resolve_revisions": 12,
+       "validate_action": 12
+      }
+     },
+     "credits_per_useful_finding": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals); credits spent in this group: 0.0"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    }
+   },
+   "by_kind": {
+    "positive": {
+     "recall_at_1": {
+      "numerator": 8,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.6667,
+      "wilson_95": [
+       0.3906,
+       0.8619
+      ]
+     },
+     "recall_at_1_lenient": {
+      "numerator": 9,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.75,
+      "wilson_95": [
+       0.4677,
+       0.9111
+      ]
+     },
+     "recall_at_3": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_3_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_5": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_5_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_10": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_10_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "relevant_test_in_pool": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2425
+      ]
+     },
+     "not_planned": {
+      "count": 5,
+      "unit": "cases",
+      "cases": [
+       "marshmallow-2869",
+       "packaging-1503",
+       "sqlparse-784",
+       "sqlparse-812",
+       "sqlparse-826"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_abstention": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "abstention_rate": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "execution_errors": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "blocked": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "call_counts": {
+      "numerator": 122,
+      "denominator": 12,
+      "unit": "audited tool calls per planned case",
+      "value": 10.167,
+      "median": 10.0,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 2,
+       "create_replay_plan": 12,
+       "discover_tests": 12,
+       "inspect_diff": 12,
+       "inspect_repository": 12,
+       "rank_tests": 48,
+       "resolve_revisions": 12,
+       "validate_action": 12
+      }
+     },
+     "credits_per_useful_finding": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals); credits spent in this group: 0.0"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    },
+    "same_class": {
+     "recall_at_1": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_1_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_3": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_3_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_5": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_5_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_10": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_10_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "relevant_test_in_pool": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "collection_withheld": {
+      "status": "not measured",
+      "reason": "no case was planned"
+     },
+     "not_planned": {
+      "count": 3,
+      "unit": "cases",
+      "cases": [
+       "packaging-1449",
+       "sqlparse-672",
+       "sqlparse-782"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_abstention": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "abstention_rate": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "execution_errors": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "blocked": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "call_counts": {
+      "status": "not measured",
+      "reason": "no case was planned",
+      "by_tool": null
+     },
+     "credits_per_useful_finding": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals); credits spent in this group: 0.0"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    },
+    "control": {
+     "recall_at_1": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_1_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_3": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_3_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_5": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_5_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_10": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_10_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "relevant_test_in_pool": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 5,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.4345
+      ]
+     },
+     "not_planned": {
+      "count": 5,
+      "unit": "cases",
+      "cases": [
+       "markdown-1619",
+       "markdown-1690-attrlist",
+       "packaging-1399",
+       "sqlparse-532",
+       "sqlparse-742"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_abstention": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "abstention_rate": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "execution_errors": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "blocked": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "call_counts": {
+      "numerator": 51,
+      "denominator": 5,
+      "unit": "audited tool calls per planned case",
+      "value": 10.2,
+      "median": 10,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 1,
+       "create_replay_plan": 5,
+       "discover_tests": 5,
+       "inspect_diff": 5,
+       "inspect_repository": 5,
+       "rank_tests": 20,
+       "resolve_revisions": 5,
+       "validate_action": 5
+      }
+     },
+     "credits_per_useful_finding": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals); credits spent in this group: 0.0"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    }
+   },
+   "per_case": [
+    {
+     "case": "sqlparse-826",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-812",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-784",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-672",
+     "kind": "same_class",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-532",
+     "kind": "control",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-742",
+     "kind": "control",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-782",
+     "kind": "same_class",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "markdown-1705",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 3,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1712",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 3,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1700",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 3,
+      "first_relevant_position": 3,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1668",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 2,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1651",
+     "kind": "positive",
+     "uncertainty": "high",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 3,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1713",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 11,
+      "first_relevant_position": 3,
+      "first_relevant_position_lenient": 3,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1681",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 3,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1690-attrlist",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "markdown-1619",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "markdown-1561",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 1,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-674-optional",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 6,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-674-infix",
+     "kind": "control",
+     "uncertainty": "medium",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 6,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 4,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-679",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 6,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-633",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 22,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-632",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 134,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 28,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-444",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 6,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "marshmallow-2868",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 16,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "collect_tests": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "marshmallow-2900",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 16,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "collect_tests": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "marshmallow-2869",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "marshmallow-1636",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "bm25",
+      "candidate_count": 16,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "collect_tests": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "packaging-1503",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "packaging-1399",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "packaging-1449",
+     "kind": "same_class",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    }
+   ]
+  },
+  "offline-changed_first#1": {
+   "cases_scored": 30,
+   "cases_missing_from_registry": [],
+   "aggregate": {
+    "all": {
+     "recall_at_1": {
+      "numerator": 8,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.6667,
+      "wilson_95": [
+       0.3906,
+       0.8619
+      ]
+     },
+     "recall_at_1_lenient": {
+      "numerator": 9,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.75,
+      "wilson_95": [
+       0.4677,
+       0.9111
+      ]
+     },
+     "recall_at_3": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_3_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_5": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_5_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_10": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_10_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "relevant_test_in_pool": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 17,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.1843
+      ]
+     },
+     "not_planned": {
+      "count": 13,
+      "unit": "cases",
+      "cases": [
+       "markdown-1619",
+       "markdown-1690-attrlist",
+       "marshmallow-2869",
+       "packaging-1399",
+       "packaging-1449",
+       "packaging-1503",
+       "sqlparse-532",
+       "sqlparse-672",
+       "sqlparse-742",
+       "sqlparse-782",
+       "sqlparse-784",
+       "sqlparse-812",
+       "sqlparse-826"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_abstention": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "abstention_rate": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "execution_errors": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "blocked": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "call_counts": {
+      "numerator": 173,
+      "denominator": 17,
+      "unit": "audited tool calls per planned case",
+      "value": 10.176,
+      "median": 10,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 3,
+       "create_replay_plan": 17,
+       "discover_tests": 17,
+       "inspect_diff": 17,
+       "inspect_repository": 17,
+       "rank_tests": 68,
+       "resolve_revisions": 17,
+       "validate_action": 17
+      }
+     },
+     "credits_per_useful_finding": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals); credits spent in this group: 0.0"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    },
+    "low_uncertainty": {
+     "recall_at_1": {
+      "numerator": 5,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.625,
+      "wilson_95": [
+       0.3057,
+       0.8632
+      ]
+     },
+     "recall_at_1_lenient": {
+      "numerator": 6,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.75,
+      "wilson_95": [
+       0.4093,
+       0.9285
+      ]
+     },
+     "recall_at_3": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "recall_at_3_lenient": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "recall_at_5": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "recall_at_5_lenient": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "recall_at_10": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "recall_at_10_lenient": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "relevant_test_in_pool": {
+      "numerator": 7,
+      "denominator": 8,
+      "unit": "cases",
+      "value": 0.875,
+      "wilson_95": [
+       0.5291,
+       0.9776
+      ]
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2425
+      ]
+     },
+     "not_planned": {
+      "count": 6,
+      "unit": "cases",
+      "cases": [
+       "markdown-1619",
+       "markdown-1690-attrlist",
+       "packaging-1399",
+       "sqlparse-782",
+       "sqlparse-812",
+       "sqlparse-826"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_abstention": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "abstention_rate": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "execution_errors": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "blocked": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "call_counts": {
+      "numerator": 122,
+      "denominator": 12,
+      "unit": "audited tool calls per planned case",
+      "value": 10.167,
+      "median": 10.0,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 2,
+       "create_replay_plan": 12,
+       "discover_tests": 12,
+       "inspect_diff": 12,
+       "inspect_repository": 12,
+       "rank_tests": 48,
+       "resolve_revisions": 12,
+       "validate_action": 12
+      }
+     },
+     "credits_per_useful_finding": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals); credits spent in this group: 0.0"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    }
+   },
+   "by_kind": {
+    "positive": {
+     "recall_at_1": {
+      "numerator": 8,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.6667,
+      "wilson_95": [
+       0.3906,
+       0.8619
+      ]
+     },
+     "recall_at_1_lenient": {
+      "numerator": 9,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.75,
+      "wilson_95": [
+       0.4677,
+       0.9111
+      ]
+     },
+     "recall_at_3": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_3_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_5": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_5_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_10": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "recall_at_10_lenient": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "relevant_test_in_pool": {
+      "numerator": 10,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.8333,
+      "wilson_95": [
+       0.552,
+       0.953
+      ]
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 12,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.2425
+      ]
+     },
+     "not_planned": {
+      "count": 5,
+      "unit": "cases",
+      "cases": [
+       "marshmallow-2869",
+       "packaging-1503",
+       "sqlparse-784",
+       "sqlparse-812",
+       "sqlparse-826"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_abstention": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "abstention_rate": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "execution_errors": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "blocked": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "call_counts": {
+      "numerator": 122,
+      "denominator": 12,
+      "unit": "audited tool calls per planned case",
+      "value": 10.167,
+      "median": 10.0,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 2,
+       "create_replay_plan": 12,
+       "discover_tests": 12,
+       "inspect_diff": 12,
+       "inspect_repository": 12,
+       "rank_tests": 48,
+       "resolve_revisions": 12,
+       "validate_action": 12
+      }
+     },
+     "credits_per_useful_finding": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals); credits spent in this group: 0.0"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    },
+    "same_class": {
+     "recall_at_1": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_1_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_3": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_3_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_5": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_5_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_10": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_10_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "relevant_test_in_pool": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "collection_withheld": {
+      "status": "not measured",
+      "reason": "no case was planned"
+     },
+     "not_planned": {
+      "count": 3,
+      "unit": "cases",
+      "cases": [
+       "packaging-1449",
+       "sqlparse-672",
+       "sqlparse-782"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_abstention": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "abstention_rate": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "execution_errors": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "blocked": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "call_counts": {
+      "status": "not measured",
+      "reason": "no case was planned",
+      "by_tool": null
+     },
+     "credits_per_useful_finding": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals); credits spent in this group: 0.0"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    },
+    "control": {
+     "recall_at_1": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_1_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_3": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_3_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_5": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_5_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_10": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "recall_at_10_lenient": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "relevant_test_in_pool": {
+      "status": "not measured",
+      "reason": "no positive case in this group has a ranking"
+     },
+     "collection_withheld": {
+      "numerator": 0,
+      "denominator": 5,
+      "unit": "cases",
+      "value": 0.0,
+      "wilson_95": [
+       0.0,
+       0.4345
+      ]
+     },
+     "not_planned": {
+      "count": 5,
+      "unit": "cases",
+      "cases": [
+       "markdown-1619",
+       "markdown-1690-attrlist",
+       "packaging-1399",
+       "sqlparse-532",
+       "sqlparse-742"
+      ]
+     },
+     "correct_test_choice_first_attempt": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "valid_positives_accepted": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_negatives": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "false_verification_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_abstention": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "abstention_rate": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_strict": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "correct_final_verdict_lenient": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "execution_errors": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "blocked": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "recovery_success": {
+      "status": "not measured",
+      "reason": "no case in this group used a second attempt"
+     },
+     "unnecessary_experiments": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "time_to_first_correct_result": {
+      "status": "not measured",
+      "reason": "no positive case in this group reached VERIFIED"
+     },
+     "wall_time": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals)"
+     },
+     "call_counts": {
+      "numerator": 51,
+      "denominator": 5,
+      "unit": "audited tool calls per planned case",
+      "value": 10.2,
+      "median": 10,
+      "wilson_95": "not applicable (not a proportion)",
+      "by_tool": {
+       "collect_tests": 1,
+       "create_replay_plan": 5,
+       "discover_tests": 5,
+       "inspect_diff": 5,
+       "inspect_repository": 5,
+       "rank_tests": 20,
+       "resolve_revisions": 5,
+       "validate_action": 5
+      }
+     },
+     "credits_per_useful_finding": {
+      "status": "not measured",
+      "reason": "no case in this group has an executed attempt (execution needs approvals); credits spent in this group: 0.0"
+     },
+     "red_to_green_baseline": {
+      "plain_first": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      },
+      "plain_any": {
+       "valid_positives_accepted": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "false_verification_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       },
+       "correct_final_verdict_strict": {
+        "status": "not measured",
+        "reason": "no case in this group has an executed attempt (execution needs approvals)"
+       }
+      }
+     },
+     "human_baseline": {
+      "status": "not measured",
+      "reason": "no paired human sessions have been run; the protocol is in docs/evaluation-v3.md"
+     },
+     "native_baseline": {
+      "status": "not measured",
+      "reason": "no native (git + GitHub search + pytest) sessions have been run; the protocol is in docs/evaluation-v3.md"
+     }
+    }
+   },
+   "per_case": [
+    {
+     "case": "sqlparse-826",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-812",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-784",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-672",
+     "kind": "same_class",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-532",
+     "kind": "control",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-742",
+     "kind": "control",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "sqlparse-782",
+     "kind": "same_class",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "markdown-1705",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 3,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1712",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 3,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1700",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 3,
+      "first_relevant_position": 2,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 3,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1668",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 2,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1651",
+     "kind": "positive",
+     "uncertainty": "high",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 3,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1713",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 11,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1681",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 3,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "markdown-1690-attrlist",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "markdown-1619",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "markdown-1561",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 1,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-674-optional",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 6,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-674-infix",
+     "kind": "control",
+     "uncertainty": "medium",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 6,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-679",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 6,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-633",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 22,
+      "first_relevant_position": 1,
+      "first_relevant_position_lenient": 1,
+      "first_distractor_position": 2,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-632",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 134,
+      "first_relevant_position": 2,
+      "first_relevant_position_lenient": 2,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "pyparsing-444",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 6,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": 1,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "marshmallow-2868",
+     "kind": "positive",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 16,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "collect_tests": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "marshmallow-2900",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 16,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "collect_tests": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "marshmallow-2869",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "marshmallow-1636",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": null,
+     "planned": true,
+     "retrieval": {
+      "strategy": "changed_first",
+      "candidate_count": 16,
+      "first_relevant_position": null,
+      "first_relevant_position_lenient": null,
+      "first_distractor_position": null,
+      "credits": 0,
+      "unmatched_label_ids": []
+     },
+     "collection_withheld": false,
+     "executed": false,
+     "final_verdict": null,
+     "correct_strict": null,
+     "correct_lenient": null,
+     "attempts": [],
+     "side_runs": 0,
+     "invalid_side_runs": 0,
+     "plain_first": null,
+     "plain_any": null,
+     "seconds_to_first_correct": null,
+     "machine_wall_seconds": null,
+     "calls": {
+      "collect_tests": 1,
+      "create_replay_plan": 1,
+      "discover_tests": 1,
+      "inspect_diff": 1,
+      "inspect_repository": 1,
+      "rank_tests": 4,
+      "resolve_revisions": 1,
+      "validate_action": 1
+     },
+     "credits": 0
+    },
+    {
+     "case": "packaging-1503",
+     "kind": "positive",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "packaging-1399",
+     "kind": "control",
+     "uncertainty": "low",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    },
+    {
+     "case": "packaging-1449",
+     "kind": "same_class",
+     "uncertainty": "medium",
+     "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld",
+     "planned": false,
+     "retrieval": null,
+     "executed": false
+    }
+   ]
+  }
+ }
+}

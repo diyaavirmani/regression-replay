@@ -1,0 +1,425 @@
+{
+ "schema": "regression-replay/v3-runs",
+ "runs": [
+  {
+   "case": "sqlparse-826",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-826-offline-changed_first-20261212T101116Z-8abdb7",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-826",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-826-offline-bm25-20261212T101119Z-a0cbc5",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-812",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-812-offline-changed_first-20261212T101126Z-6bb7a8",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-812",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-812-offline-bm25-20261212T101129Z-07a0fb",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-784",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-784-offline-changed_first-20261212T101136Z-4d5a34",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-784",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-784-offline-bm25-20261212T101139Z-9f55e0",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-672",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-672-offline-changed_first-20261212T101147Z-1d24d7",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-672",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-672-offline-bm25-20261212T101150Z-b8c848",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-532",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-532-offline-changed_first-20261212T101157Z-f97ce6",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-532",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-532-offline-bm25-20261212T101200Z-3026aa",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-742",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-742-offline-changed_first-20261212T101207Z-184549",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-742",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-742-offline-bm25-20261212T101211Z-7025ec",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-782",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-782-offline-changed_first-20261212T101218Z-5f94a0",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "sqlparse-782",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/sqlparse-782-offline-bm25-20261212T101221Z-087682",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "markdown-1705",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/markdown-1705-offline-changed_first-20261212T101232Z-d32874",
+   "note": null
+  },
+  {
+   "case": "markdown-1705",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+   "note": null
+  },
+  {
+   "case": "markdown-1712",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/markdown-1712-offline-changed_first-20261212T101256Z-8d617a",
+   "note": null
+  },
+  {
+   "case": "markdown-1712",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/markdown-1712-offline-bm25-20261212T101305Z-d77934",
+   "note": null
+  },
+  {
+   "case": "markdown-1700",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/markdown-1700-offline-changed_first-20261212T101319Z-047b43",
+   "note": null
+  },
+  {
+   "case": "markdown-1700",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/markdown-1700-offline-bm25-20261212T101326Z-cefc9c",
+   "note": null
+  },
+  {
+   "case": "markdown-1668",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/markdown-1668-offline-changed_first-20261212T101340Z-a9d754",
+   "note": null
+  },
+  {
+   "case": "markdown-1668",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/markdown-1668-offline-bm25-20261212T101347Z-d68eab",
+   "note": null
+  },
+  {
+   "case": "markdown-1651",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/markdown-1651-offline-changed_first-20261212T101401Z-ee98a1",
+   "note": null
+  },
+  {
+   "case": "markdown-1651",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+   "note": null
+  },
+  {
+   "case": "markdown-1713",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/markdown-1713-offline-changed_first-20261212T101422Z-907545",
+   "note": null
+  },
+  {
+   "case": "markdown-1713",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+   "note": null
+  },
+  {
+   "case": "markdown-1681",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/markdown-1681-offline-changed_first-20261212T101446Z-726550",
+   "note": null
+  },
+  {
+   "case": "markdown-1681",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/markdown-1681-offline-bm25-20261212T101456Z-b0bf55",
+   "note": null
+  },
+  {
+   "case": "markdown-1690-attrlist",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/markdown-1690-attrlist-offline-changed_first-20261212T101513Z-360c01",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "markdown-1690-attrlist",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/markdown-1690-attrlist-offline-bm25-20261212T101520Z-49f8db",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "markdown-1619",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/markdown-1619-offline-changed_first-20261212T101533Z-15f427",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED"
+  },
+  {
+   "case": "markdown-1619",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/markdown-1619-offline-bm25-20261212T101539Z-c20965",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED"
+  },
+  {
+   "case": "markdown-1561",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/markdown-1561-offline-changed_first-20261212T101551Z-e977e2",
+   "note": null
+  },
+  {
+   "case": "markdown-1561",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+   "note": null
+  },
+  {
+   "case": "pyparsing-674-optional",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-674-optional-offline-changed_first-20261212T101712Z-dc70ad",
+   "note": null
+  },
+  {
+   "case": "pyparsing-674-optional",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-674-optional-offline-bm25-20261212T101825Z-7985a2",
+   "note": null
+  },
+  {
+   "case": "pyparsing-674-infix",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-674-infix-offline-changed_first-20261212T102054Z-2de3cb",
+   "note": null
+  },
+  {
+   "case": "pyparsing-674-infix",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-674-infix-offline-bm25-20261212T102159Z-2e2767",
+   "note": null
+  },
+  {
+   "case": "pyparsing-679",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-679-offline-changed_first-20261212T102402Z-9f6cc3",
+   "note": null
+  },
+  {
+   "case": "pyparsing-679",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-679-offline-bm25-20261212T102513Z-2e41a2",
+   "note": null
+  },
+  {
+   "case": "pyparsing-633",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-633-offline-changed_first-20261212T102722Z-956723",
+   "note": null
+  },
+  {
+   "case": "pyparsing-633",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+   "note": null
+  },
+  {
+   "case": "pyparsing-632",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-632-offline-changed_first-20261212T105906Z-b4c11f",
+   "note": null
+  },
+  {
+   "case": "pyparsing-632",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-632-offline-bm25-20261212T105959Z-eae4b0",
+   "note": null
+  },
+  {
+   "case": "pyparsing-444",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-444-offline-changed_first-20261212T110122Z-05cd4f",
+   "note": null
+  },
+  {
+   "case": "pyparsing-444",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+   "note": null
+  },
+  {
+   "case": "marshmallow-2868",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/marshmallow-2868-offline-changed_first-20261212T110235Z-d9fca2",
+   "note": null
+  },
+  {
+   "case": "marshmallow-2868",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/marshmallow-2868-offline-bm25-20261212T110243Z-7977d1",
+   "note": null
+  },
+  {
+   "case": "marshmallow-2900",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/marshmallow-2900-offline-changed_first-20261212T110257Z-0eeff8",
+   "note": null
+  },
+  {
+   "case": "marshmallow-2900",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/marshmallow-2900-offline-bm25-20261212T110304Z-c49100",
+   "note": null
+  },
+  {
+   "case": "marshmallow-2869",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/marshmallow-2869-offline-changed_first-20261212T110318Z-218477",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "marshmallow-2869",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/marshmallow-2869-offline-bm25-20261212T110325Z-ab4213",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "marshmallow-1636",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/marshmallow-1636-offline-changed_first-20261212T110340Z-f4fa59",
+   "note": null
+  },
+  {
+   "case": "marshmallow-1636",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/marshmallow-1636-offline-bm25-20261212T110347Z-0507b7",
+   "note": null
+  },
+  {
+   "case": "packaging-1503",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/packaging-1503-offline-changed_first-20261212T110419Z-49be17",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "packaging-1503",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/packaging-1503-offline-bm25-20261212T110443Z-176e69",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "packaging-1399",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/packaging-1399-offline-changed_first-20261212T110531Z-d77e33",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "packaging-1399",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/packaging-1399-offline-bm25-20261212T110555Z-d83e0b",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "packaging-1449",
+   "condition": "offline-changed_first",
+   "strategy": "changed_first",
+   "run_dir": "/tmp/rr-F/runs/packaging-1449-offline-changed_first-20261212T110644Z-bbf55e",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  },
+  {
+   "case": "packaging-1449",
+   "condition": "offline-bm25",
+   "strategy": "bm25",
+   "run_dir": "/tmp/rr-F/runs/packaging-1449-offline-bm25-20261212T110709Z-b6cf83",
+   "note": "rr plan exit 0; no plan.json; last state UNVERIFIED; collection withheld"
+  }
+ ]
+}
