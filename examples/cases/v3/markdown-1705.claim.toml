@@ -1,0 +1,48 @@
+# Evaluation v3 claim markdown-1705 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/markdown/1705.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "Python-Markdown/markdown"
+source_url = "https://github.com/Python-Markdown/markdown/issues/1705"
+issue_title = "toc + attr_list: bare {id} attribute crashes toc with TypeError (unescape(None))"
+reported_symptom = "Enabling the `toc` extension together with `attr_list` raises an unhandled `TypeError` for any heading that carries a bare (valueless) attribute — the simplest case being `{id}`:\nTypeError: expected string or bytes-like object, got 'NoneType'"
+triggering_input = '''
+markdown.markdown(
+    "#d {id}",
+    extensions=[attr_list.AttrListExtension(), toc.TocExtension()],
+)'''
+expected_behavior = "A valueless `id` should be treated like a missing id: the toc extension should generate a slug id (and an anchor) for the heading instead of crashing. `#d {id}` should render like any other heading with no explicit id."
+affected_component = "markdown.extensions.toc (TocTreeprocessor.run) with attr_list"
+observable_assertion = "markdown.markdown(\"#d {id}\") with the toc and attr_list extensions renders the heading with a generated id instead of raising TypeError"
+uncertainty = []
+out_of_scope = [
+  "other valueless attributes than id (see #1712 for data-toc-label)",
+]
+
+[expected_failure]
+observable = "exception_raised"
+exception_types = ["TypeError"]
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported heading with a bare id attribute"
+any_of = [
+  "#d {id}",
+]
+
+[proof.input]
+callable = "markdown"
+quote = "    \"#d {id}\","
+
+[[proof.input.arguments]]
+position = 0
+value = "\"#d {id}\""
+
+[proof.expected]
+kind = "does_not_raise"
+type = "TypeError"
+
+[proof.symptom]
+kind = "raises"
+type = "TypeError"

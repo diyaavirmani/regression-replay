@@ -1,0 +1,37 @@
+# Evaluation v3 claim markdown-1561 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/markdown/1561.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "Python-Markdown/markdown"
+source_url = "https://github.com/Python-Markdown/markdown/issues/1561"
+issue_title = "Nested block footnotes rendered in wrong order"
+reported_symptom = '''
+Footnote anchors and footnotes themselves are rendered out of order when, in the source and in addition to other document-level footnotes, one ore more footnotes are being referenced from within a nested block, such as a list element or a quote block.
+1. should be the second one, but mkdocs renders it in fourth place.[^2]'''
+triggering_input = '''
+The following footnote anchor is the first one.[^1]
+1. should be the second one, but mkdocs renders it in fourth place.[^2]
+The following footnote anchor is the third one, but will be rendered in second place. [^3]
+> Now in a quote block, possibly reproducible in any other nested block. Fourth yet shown as fifth footnote anchor.[^4]
+Last, fifth footnote anchor.[^5]'''
+expected_behavior = "If Python Markdown is downgraded to version 3.8.2, footnotes will be rendered correctly."
+affected_component = "markdown.extensions.footnotes (footnote numbering order with USE_DEFINITION_ORDER)"
+observable_assertion = "footnotes referenced from a list item and a block quote in the reported text are numbered in the order of their references, as in 3.8.2"
+uncertainty = [
+  "The issue is still open: a maintainer reverted the default and wrote 'the new behavior is still not working consistently as reported here.'",
+]
+out_of_scope = [
+  "USE_DEFINITION_ORDER set explicitly to False",
+  "rendering through mkdocs",
+]
+
+[expected_failure]
+observable = "assertion_mismatch"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported footnote referenced from inside a list item"
+any_of = [
+  "1. should be the second one, but mkdocs renders it in fourth place.[^2]",
+]

@@ -1,0 +1,37 @@
+# Evaluation v3 claim packaging-1503 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/packaging/1503.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "pypa/packaging"
+source_url = "https://github.com/pypa/packaging/issues/1503"
+issue_title = "VersionRange cannot be copied or pickled"
+reported_symptom = '''
+`VersionRange` cannot currently be copied or pickled.
+TypeError: cannot create 'VersionRange' instances directly; use SpecifierSet.to_range(), VersionRange.full(), VersionRange.empty(), VersionRange.singleton(), or VersionRange.from_bounds() instead'''
+triggering_input = '''
+constraint = SpecifierSet(">=1,<2").to_range()
+copy(constraint)
+deepcopy(constraint)
+pickle.loads(pickle.dumps(constraint))'''
+expected_behavior = "Not stated in the report: copy, deepcopy and a pickle round trip of SpecifierSet(\">=1,<2\").to_range() return an equal VersionRange instead of raising TypeError."
+affected_component = "packaging.ranges.VersionRange (copy, deepcopy, pickle)"
+observable_assertion = "copy, deepcopy and pickle.loads(pickle.dumps(...)) of SpecifierSet(\">=1,<2\").to_range() do not raise TypeError"
+uncertainty = [
+  "The report states the error, not an expected result; it says the public constructor 'can remain disabled'.",
+]
+out_of_scope = [
+  "subclasses and complemented ranges",
+  "other specifier sets than >=1,<2",
+]
+
+[expected_failure]
+observable = "exception_raised"
+exception_types = ["TypeError"]
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported specifier set converted to a range"
+any_of = [
+  "\">=1,<2\"",
+]
