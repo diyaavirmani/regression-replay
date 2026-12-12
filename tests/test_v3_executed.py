@@ -25,10 +25,12 @@ def test_every_executed_run_is_committed_and_listed_in_the_evidence_manifest():
 
 
 def test_scores_regenerate_byte_for_byte(tmp_path, monkeypatch):
+    # The frozen scorer writes in text mode, so on Windows its file has CRLF line ends. JSON escapes any CR inside a
+    # string, so turning CRLF back into LF recovers exactly the bytes it computed; everything else must match.
     monkeypatch.chdir(ROOT)
     out = tmp_path / "scores.json"
     score.main(["--runs", str(RESULTS / "executed-2026-12-12.registry.json"), "--out", str(out)])
-    assert out.read_bytes() == (RESULTS / "executed-2026-12-12.scores.json").read_bytes()
+    assert out.read_bytes().replace(b"\r\n", b"\n") == (RESULTS / "executed-2026-12-12.scores.json").read_bytes()
 
 
 def test_the_documented_headline_numbers_are_the_scored_ones():
