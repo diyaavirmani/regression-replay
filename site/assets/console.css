@@ -1,6 +1,6 @@
 /* Console: the landing page's colours and type, one calm screen. Tokens come from landing.css (:root). */
 body.on-console { margin: 0; background: var(--l-bg); color: var(--l-ink); }
-#console-view { font-family: var(--l-sans); color: var(--l-ink); font-size: 15px; line-height: 1.5; min-height: 100vh; padding: 28px;
+#console-view { font-family: var(--l-sans); color: var(--l-ink); font-size: 15px; line-height: 1.5; min-height: 100vh; padding: 12px;
   background: radial-gradient(1200px 600px at 75% -10%, rgba(76, 201, 228, .10), transparent 60%), var(--l-bg); box-sizing: border-box; }
 #console-view *, #console-view *::before, #console-view *::after { box-sizing: border-box; }
 #console-view a { color: inherit; }
@@ -8,11 +8,11 @@ body.on-console { margin: 0; background: var(--l-bg); color: var(--l-ink); }
 #console-view .mono, #console-view code { font-family: var(--l-mono); font-size: .86em; }
 #console-view h1, #console-view h2 { margin: 0; letter-spacing: -.02em; }
 
-#console-view .cshell { display: grid; grid-template-columns: 232px 1fr; gap: 20px; max-width: 1440px; margin: 0 auto;
-  padding: 16px; border-radius: 28px; border: 1px solid var(--l-line); background: rgba(255, 255, 255, .02); }
+#console-view .cshell { display: grid; grid-template-columns: 240px 1fr; gap: 16px; margin: 0;
+  padding: 12px; min-height: calc(100vh - 24px); border-radius: 28px; border: 1px solid var(--l-line); background: rgba(255, 255, 255, .02); }
 
 /* sidebar */
-#console-view .cside { display: flex; flex-direction: column; gap: 28px; padding: 22px 14px; border-radius: 20px; background: var(--l-panel); border: 1px solid var(--l-line); position: sticky; top: 28px; height: calc(100vh - 88px); }
+#console-view .cside { display: flex; flex-direction: column; gap: 28px; padding: 22px 14px; border-radius: 20px; background: var(--l-panel); border: 1px solid var(--l-line); position: sticky; top: 24px; height: calc(100vh - 48px); }
 #console-view .cbrand { font-weight: 600; font-size: 18px; letter-spacing: -.02em; text-decoration: none; padding: 0 10px; }
 #console-view .cside ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 #console-view .cside nav a { display: block; padding: 10px 12px; border-radius: 12px; color: var(--l-sub); text-decoration: none; font-size: 15px; }
@@ -23,7 +23,15 @@ body.on-console { margin: 0; background: var(--l-bg); color: var(--l-ink); }
 #console-view .cside-end a:hover { color: #fff; }
 
 /* main */
-#console-view .cmain { min-width: 0; outline: none; }
+#console-view .cmain { min-width: 0; outline: none; display: flex; flex-direction: column; }
+@media (min-width: 1101px) {
+  #console-view .cmain > .cgrid:not(.two) { flex: 1; }
+  #console-view .cgrid:not(.two) > .card:not(.list-card) { display: flex; flex-direction: column; }
+  #console-view .cgrid:not(.two) > .card:not(.list-card) > :is(.big, .tiles, .bars, .kv) { margin-block: auto; padding-block: 16px; }
+  #console-view .cgrid:not(.two) > .card:not(.list-card) > .sub:last-child { border-top: 1px solid var(--l-line); padding-top: 12px; }
+  #console-view .cgrid:not(.two) .kv dd { font-size: 40px; }
+  #console-view .cgrid:not(.two) .big { font-size: 88px; }
+}
 #console-view .chead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 8px 4px 20px; }
 #console-view .chead h1 { font-size: 30px; font-weight: 600; }
 #console-view .chead p { margin: 4px 0 0; color: var(--l-sub); font-size: 14px; }
