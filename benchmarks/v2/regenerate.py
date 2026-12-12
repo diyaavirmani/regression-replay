@@ -61,14 +61,14 @@ def regenerate(inv_dir: Path) -> dict[str, str]:
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
     record, stored, plan = read("investigation.json", None), read("outcomes.json", None), read("plan.json", {})
-    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((inv_dir / "executions").glob("*/run-*/run.json"))]
+    runs, folders = decision_mod.read_runs(inv_dir)  # raw run.json objects, read strictly by the ledger as finalize does
     rel = inv_dir.relative_to(ROOT).as_posix()
 
     def link(path: str) -> str:
         kind = "tree" if path.endswith("/") else "blob"
         return f"{REPO_URL}/{kind}/main/{quote(rel + '/' + path)}"
 
-    led = decision_mod.ledger(record, plan, runs, read("approvals.json", []))
+    led = decision_mod.ledger(record, plan, runs, read("approvals.json", []), folders=folders)
     d = decide(record, [ScenarioOutcome.model_validate(o) for o in stored["outcomes"]],
                [BackportFinding.model_validate(b) for b in stored.get("backport", [])],
                [Contrast.model_validate(c) for c in stored.get("contrasts", [])], plan, runs, led, link=link,
@@ -103,11 +103,13 @@ def regenerate(inv_dir: Path) -> dict[str, str]:
 def summary(record: dict, cov: dict, dec: dict, replies: dict) -> str:
     c = cov["counts"]
     by_number = {i["number"]: i for i in dec["issues"]}
+    skipped = decision_mod.skipped_line(dec.get("checks_skipped") or [], bool(dec["plan"]["experiments"]))
     pr = (record.get("pr") or {}).get("number")
     lines = [f"# {md_text(record['repository'])} PR #{pr}: {cov['perspective']} coverage (regenerated)", "", LABEL, "",
              f"Execution status: **{cov['execution_status'].replace('_', ' ')}** "
              f"({c['container_runs']} of {c['expected_container_runs']} planned container runs, "
-             f"{c['versions']} versions x {c['repeats']} repeats).", "",
+             f"{c['versions']} versions x {c['repeats']} repeats; {dec['execution']['settled_observations']} of "
+             f"{dec['execution']['planned_observations']} planned observations with a valid result).", "",
              "| Stage | Reports |", "| --- | --- |",
              f"| Discovered | {c['discovered']} |", f"| Selected for investigation | {c['selected']} |",
              f"| With planned experiments | {c['with_planned_experiments']} |",
@@ -122,7 +124,8 @@ def summary(record: dict, cov: dict, dec: dict, replies: dict) -> str:
              f"{c['container_runs']} container runs.", "",
              f"Decision record (`decision.json`): scope **{dec['scope_status'].replace('_', ' ')}**; closure supported for "
              f"{dec['counts']['closure_supported']} of {dec['counts']['selected']} selected issues, withheld for "
-             f"{dec['counts']['closure_withheld']}; {dec['counts']['review_required']} need review.", "",
+             f"{dec['counts']['closure_withheld']}; {dec['counts']['review_required']} need review."
+             + (" " + md_text(skipped, 2000) if skipped else ""), "",
              "| Issue | Recorded status | Coverage | Decision | Draft kind | Recommendation |",
              "| --- | --- | --- | --- | --- | --- |"]
     for i in cov["issues"]:

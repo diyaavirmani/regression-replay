@@ -2,7 +2,7 @@
 
 REGENERATED. Recomputed from the recorded evidence by benchmarks/v2/regenerate.py with the current evidence-aware rules. The original outcomes.json, drafts/ and report files from the run are unchanged.
 
-Execution status: **not executed** (0 of 0 planned container runs, 4 versions x 1 repeats).
+Execution status: **not executed** (0 of 0 planned container runs, 4 versions x 1 repeats; 0 of 0 planned observations with a valid result).
 
 | Stage | Reports |
 | --- | --- |

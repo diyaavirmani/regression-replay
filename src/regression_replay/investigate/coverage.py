@@ -17,6 +17,8 @@ The stages are kept apart on purpose, because each one is a weaker claim than th
   scenario, experiment, version or repeat has no valid evidence. ``none``: nothing ran for this report.
   Missing evidence is reported as missing, never as a failure of the fix. Repeats are counted as distinct accepted
   repeats from the evidence ledger (decision.py), so a duplicate or copied run never stands in for a missing repeat.
+* **execution status** (``not_executed`` / ``partial`` / ``complete``) is the ledger's own: coverage never computes a
+  second one, so it always agrees with ``decision.json`` ``execution.status``.
 * **outcome group** (a partition of the selected reports, from the deterministic recommendation):
   ``closure_supported`` (for the tested scenario only), ``clarification`` (expected behaviour disputed) and
   ``further_investigation`` (everything else, including reports with nothing executed).
@@ -73,10 +75,6 @@ DISCOVERY_LABEL = {"explicit": "Explicitly linked", "linked": "Linked from a rel
                    "similarity": "Found by similarity search", "mention": "Mentioned", "other": "Other"}
 
 
-def _repeats(plan: dict | None, runs: list[dict]) -> int:
-    return _decision.planned_repeats(plan, runs)
-
-
 def recorded_state(related: dict, perspective: str, retrieved_at: str | None) -> dict:
     """The status this investigation recorded, with where it came from. Never presented as the live status."""
     hist = related.get("historical") or {}
@@ -106,7 +104,7 @@ def issue_coverage(number: int, record: dict, outcomes: list[dict], recommendati
     for e in experiments:
         per_version = {}
         for label in versions:
-            obs = [o for r in runs if r.get("version") == label for o in r.get("observations", [])
+            obs = [o for r in runs if r.get("version") == label for o in _decision._observations(r)
                    if o.get("experiment_id") == e["id"]]
             mine = slots.get((e["id"], label), [])
             # one count per accepted repeat: duplicates, copies and rejected runs never add a repeat
@@ -144,9 +142,9 @@ def issue_coverage(number: int, record: dict, outcomes: list[dict], recommendati
         coverage = "partial"
     else:
         coverage = "complete"
-    infra_runs = [r for r in runs if r.get("infrastructure")]
+    infra_runs = [r for r in runs if r.get("infrastructure") is True]
     exp_ids = {e["id"] for e in exp_rows}
-    rejected = sorted({o.get("note") or "invalid observation" for r in runs for o in r.get("observations", [])
+    rejected = sorted({str(o.get("note") or "invalid observation") for r in runs for o in _decision._observations(r)
                        if o.get("experiment_id") in exp_ids and o.get("classification") == "invalid"})
 
     mine = [o for o in outcomes if o.get("scenario_id", "").startswith(prefix)]
@@ -193,7 +191,7 @@ def issue_coverage(number: int, record: dict, outcomes: list[dict], recommendati
                    "planned_observations": len(exp_rows) * len(versions) * repeats},
         "planned": bool(exp_rows), "observed": observed, "valid_evidence": valid, "coverage": coverage, "gaps": gaps,
         "infrastructure_runs": len(infra_runs),
-        "infrastructure_problems": sorted({p for r in infra_runs for p in r.get("problems", [])})[:3],
+        "infrastructure_problems": sorted({str(p) for r in infra_runs for p in r.get("problems") or []})[:3],
         "rejected_observations": rejected[:3], "outcomes": {o["scenario_id"] if not o.get("experiment_id") else o["experiment_id"]:
                                                               o.get("outcome") for o in mine},
         "controls_changed": controls_changed, "action": action, "secondary_actions": secondary,
@@ -208,21 +206,16 @@ def summarise(record: dict, outcomes: dict, recommendations: list[dict] | None, 
     the evidence ledger from decision.py over the same ``plan``, ``runs`` and the recorded approvals; it is required,
     so every surface counts repeats from the same accepted evidence."""
     recs = recommendations if recommendations is not None else outcomes.get("recommendations", [])
-    repeats = _repeats(plan, runs)
     led = ledger
+    repeats = led["repeats"]  # the approved repeat count, never the highest one recorded
+    runs = [r if isinstance(r, dict) else {} for r in runs]
     versions = len(record.get("versions", []))
     issues = [issue_coverage(n, record, outcomes.get("outcomes", []), recs, runs, repeats, (retrieved or {}).get(n), led)
               for n in record.get("selected", [])]
     expected_runs = versions * repeats if record.get("experiments") else 0
     accepted = {i for i in led["accepted_index"]}
-    valid_runs = [r for i, r in enumerate(runs) if i in accepted and r.get("repeat", 1) <= repeats
-                  and not r.get("infrastructure") and not r.get("problems")]
-    if not runs:
-        status = "not_executed"
-    elif len(valid_runs) < expected_runs:
-        status = "partial"
-    else:
-        status = "complete"
+    valid_runs = [r for i, r in enumerate(runs) if i in accepted and r["repeat"] <= repeats and not _decision.run_problem(r)]
+    status = led["execution"]["status"]  # the ledger's status, so coverage and decision.json never disagree
 
     def count(pred) -> int:
         return sum(1 for i in issues if pred(i))
@@ -247,12 +240,12 @@ def summarise(record: dict, outcomes: dict, recommendations: list[dict] | None, 
         "explicitly_linked": count(lambda i: i["flags"]["explicitly_linked"]),
         "recorded_closed": count(lambda i: i["recorded_state"]["state"] == "closed"),
         "experiments": len(record.get("experiments", [])),
-        "experiments_observed": len({o.get("experiment_id") for r in runs for o in r.get("observations", [])}),
+        "experiments_observed": len({str(o.get("experiment_id")) for r in runs for o in _decision._observations(r)}),
         "scenarios": len(record.get("scenarios", [])),
         "scenarios_not_executed": len(record.get("not_executed") or {}),
         "versions": versions, "repeats": repeats, "container_runs": len(runs),
         "expected_container_runs": expected_runs, "valid_container_runs": len(valid_runs),
-        "infrastructure_runs": sum(1 for r in runs if r.get("infrastructure")),
+        "infrastructure_runs": sum(1 for r in runs if r.get("infrastructure") is True),
     }
     return {"perspective": record.get("perspective"), "repository": record.get("repository"),
             "pr": (record.get("pr") or {}).get("number"), "execution_status": status, "counts": counts, "issues": issues,

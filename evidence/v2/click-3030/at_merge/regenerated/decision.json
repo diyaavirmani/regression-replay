@@ -3,17 +3,24 @@
   "approved": false,
   "approved_by": [],
   "checked": true,
+  "plan_digest": "25a4aab01b23edba760be9c73d9e71129c4adda8b0af693c951c53d10a796104",
+  "reason": "no recorded approval matches the scope of plan.json",
   "scope_digest": "25a4aab01b23edba760be9c73d9e71129c4adda8b0af693c951c53d10a796104"
  },
  "checks": [
+  "record",
   "version",
   "repeat",
+  "timing",
   "duplicate",
+  "evidence_dir",
   "conflict",
+  "run_problem",
   "revision",
   "digest",
   "environment",
   "test_file",
+  "folder",
   "approval"
  ],
  "checks_skipped": [],
@@ -747,6 +754,7 @@
      }
     },
     "required_experiments": 4,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -1276,6 +1284,7 @@
      }
     },
     "required_experiments": 2,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -1416,6 +1425,7 @@
      }
     },
     "required_experiments": 0,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -1835,6 +1845,7 @@
      }
     },
     "required_experiments": 2,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -2081,6 +2092,7 @@
      }
     },
     "required_experiments": 0,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -2210,6 +2222,7 @@
      }
     },
     "required_experiments": 0,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -3356,6 +3369,7 @@
      }
     },
     "required_experiments": 7,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -3592,6 +3606,7 @@
      }
     },
     "required_experiments": 0,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -3721,6 +3736,7 @@
      }
     },
     "required_experiments": 0,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -3796,6 +3812,7 @@
   ]
  },
  "schema": "rr.decision/1",
+ "scope_problems": [],
  "scope_status": "incomplete",
  "source": "evidence/v2/click-3030/at_merge",
  "synthetic": null

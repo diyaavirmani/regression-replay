@@ -3,17 +3,24 @@
   "approved": false,
   "approved_by": [],
   "checked": true,
+  "plan_digest": "67ee14311d65c5739402a817bf960857820f6c11835da1fffe18cb3c0ab428ce",
+  "reason": "no recorded approval matches the scope of plan.json",
   "scope_digest": "67ee14311d65c5739402a817bf960857820f6c11835da1fffe18cb3c0ab428ce"
  },
  "checks": [
+  "record",
   "version",
   "repeat",
+  "timing",
   "duplicate",
+  "evidence_dir",
   "conflict",
+  "run_problem",
   "revision",
   "digest",
   "environment",
   "test_file",
+  "folder",
   "approval"
  ],
  "checks_skipped": [],
@@ -92,6 +99,7 @@
   ]
  },
  "schema": "rr.decision/1",
+ "scope_problems": [],
  "scope_status": "incomplete",
  "source": "evidence/v2/humanize-479/at_merge",
  "synthetic": null

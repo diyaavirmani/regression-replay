@@ -2,7 +2,7 @@
 
 REGENERATED. Recomputed from the recorded evidence by benchmarks/v2/regenerate.py with the current evidence-aware rules. The original outcomes.json, drafts/ and report files from the run are unchanged.
 
-Execution status: **complete** (20 of 20 planned container runs, 10 versions x 2 repeats).
+Execution status: **complete** (20 of 20 planned container runs, 10 versions x 2 repeats; 340 of 340 planned observations with a valid result).
 
 | Stage | Reports |
 | --- | --- |

@@ -5,17 +5,24 @@
    "Diya Virmani"
   ],
   "checked": true,
+  "plan_digest": "66f861e7f681b435b470fb42e1e70a95edd384d0b81eca82033863f19b8f0761",
+  "reason": "",
   "scope_digest": "66f861e7f681b435b470fb42e1e70a95edd384d0b81eca82033863f19b8f0761"
  },
  "checks": [
+  "record",
   "version",
   "repeat",
+  "timing",
   "duplicate",
+  "evidence_dir",
   "conflict",
+  "run_problem",
   "revision",
   "digest",
   "environment",
   "test_file",
+  "folder",
   "approval"
  ],
  "checks_skipped": [],
@@ -199,6 +206,7 @@
      }
     },
     "required_experiments": 2,
+    "scope_problems": [],
     "settled_observations": 40,
     "stages": {
      "completed": 40,
@@ -393,6 +401,7 @@
      }
     },
     "required_experiments": 4,
+    "scope_problems": [],
     "settled_observations": 80,
     "stages": {
      "completed": 80,
@@ -648,6 +657,7 @@
      }
     },
     "required_experiments": 3,
+    "scope_problems": [],
     "settled_observations": 60,
     "stages": {
      "completed": 60,
@@ -815,6 +825,7 @@
      }
     },
     "required_experiments": 2,
+    "scope_problems": [],
     "settled_observations": 40,
     "stages": {
      "completed": 40,
@@ -971,6 +982,7 @@
      }
     },
     "required_experiments": 2,
+    "scope_problems": [],
     "settled_observations": 40,
     "stages": {
      "completed": 40,
@@ -1109,6 +1121,7 @@
      }
     },
     "required_experiments": 0,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -1230,6 +1243,7 @@
      }
     },
     "required_experiments": 0,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -1495,6 +1509,7 @@
      }
     },
     "required_experiments": 2,
+    "scope_problems": [],
     "settled_observations": 40,
     "stages": {
      "completed": 40,
@@ -1736,6 +1751,7 @@
      }
     },
     "required_experiments": 0,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -1811,6 +1827,7 @@
   ]
  },
  "schema": "rr.decision/1",
+ "scope_problems": [],
  "scope_status": "complete",
  "source": "evidence/v2/click-3030/after_merge",
  "synthetic": null

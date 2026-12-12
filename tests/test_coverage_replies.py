@@ -247,9 +247,12 @@ def _record(planned=True):
 
 
 def _run(version, cls="symptom", infra=False, returned="1", repeat=1):
+    """A run.json as execute.py writes it (every ExecutionRun field; the ledger rejects a malformed record)."""
     obs = {"experiment_id": "i7_s1", "spec_digest": "d", "returned": returned, "returned_type": "int",
            "returned_json": int(returned) if returned.isdigit() else returned, "classification": cls}
-    return {"version": version, "sha": SHA, "repeat": repeat, "observations": [obs], "infrastructure": infra,
+    return {"version": version, "sha": SHA, "repeat": repeat, "started_at": "", "finished_at": "", "duration_s": 1.0,
+            "exit_code": 0, "timed_out": False, "image": "i", "test_file": "t", "test_file_sha256": "x",
+            "evidence_dir": f"executions/{version}/run-{repeat}", "observations": [obs], "infrastructure": infra,
             "problems": ["container exited before writing results"] if infra else []}
 
 

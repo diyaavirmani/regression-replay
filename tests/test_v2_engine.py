@@ -29,7 +29,8 @@ def spec(sym=None, exp=None, role="scenario", eid="e1"):
 
 def run(version, eid, value=None, typ="NoneType", exc=None, cls="other", repeat=1):
     return ExecutionRun(version=version, sha=SHA["a"], repeat=repeat, started_at="", finished_at="", duration_s=1, exit_code=0,
-                        timed_out=False, image="i", test_file="t", test_file_sha256="x", evidence_dir="d",
+                        timed_out=False, image="i", test_file="t", test_file_sha256="x",
+                        evidence_dir=f"executions/{version}/run-{repeat}",  # where execute.py writes it
                         observations=[Observation(experiment_id=eid, spec_digest="s", returned=repr(value), returned_type=typ,
                                                   returned_json=value, exception=exc, classification=cls)])
 
