@@ -11,12 +11,13 @@ from ..sandbox import ContainerSpec, Limits
 ASSETS = Path(__file__).parent / "assets"
 RESULTS = "/work/.rr-out"
 VENV = "/cache/venv"
-NODE_ID = re.compile(r"^[\w./-]+\.py::[\w]+(?:\[[^\]\n\x00]{1,200}\])?$")
+# file.py::test_f, file.py::TestA::test_m or file.py::TestA::TestB::test_m, with an optional [parameter id]
+NODE_ID = re.compile(r"[\w./-]+\.py(?:::[A-Za-z_]\w*)+(?:\[[^\]\n\x00]{1,200}\])?")
 PACKAGE = re.compile(r"^[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*$")
 
 
 def validate_selector(selector: str) -> str:
-    if not NODE_ID.match(selector) or ".." in selector.split("::")[0].split("/") or selector.startswith("-"):
+    if not NODE_ID.fullmatch(selector) or ".." in selector.split("::")[0].split("/") or selector.startswith("-"):
         raise ValueError(f"not an exact pytest node ID: {selector!r}")
     return selector
 

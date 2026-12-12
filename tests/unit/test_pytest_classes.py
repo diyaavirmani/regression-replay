@@ -151,3 +151,41 @@ def test_junit_association_for_a_class_method_matches_real_pytest(project, tmp_p
     assert proc.returncode == 0, proc.stdout + proc.stderr
     outcomes, _ = parse_junit_xml(xml)
     assert [(o.classname, o.name, o.status) for o in outcomes] == [(*junit_identity(node), "passed")]
+
+
+def test_discovery_turns_class_methods_into_candidates_with_the_junit_identity(project, tmp_path, monkeypatch):
+    """discover_python on a changed test file with class methods: every collected node becomes a candidate whose
+    selector is the exact node ID and whose container/name are what pytest writes to JUnit XML."""
+    from types import SimpleNamespace
+
+    from regression_replay.discovery import python as discovery
+
+    path = "tests/test_widget.py"
+    native = _native_ids(project)
+
+    class FakeRepo:
+        def changed_files(self, base, head):
+            return [("A", path)]
+
+        def list_files(self, ref, root):
+            return [path]
+
+        def show(self, ref, name):
+            return MODULE if ref == "head" and name == path else None
+
+    profile = SimpleNamespace(adapter=SimpleNamespace(test_roots=["tests"]), repository=SimpleNamespace(name="w"))
+    monkeypatch.setattr(discovery, "changed_production_symbols", lambda *a: ([], []))
+    monkeypatch.setattr(discovery, "collect", lambda *a: native)
+    pool = discovery.discover_python(FakeRepo(), profile, "base", "head", None, tmp_path)
+
+    assert sorted(c.selector for c in pool.candidates) == sorted(native)
+    by_selector = {c.selector: c for c in pool.candidates}
+    case = by_selector["tests/test_widget.py::TestParse::test_cases[4-4]"]
+    assert (case.container, case.name, case.parameter) == ("tests.test_widget.TestParse", "test_cases", "4-4")
+    inner = by_selector["tests/test_widget.py::TestParse::TestNested::test_inner"]
+    assert (inner.container, inner.name) == ("tests.test_widget.TestParse.TestNested", "test_inner")
+    top = by_selector["tests/test_widget.py::test_top_level"]
+    assert (top.container, top.name) == ("tests.test_widget", "test_top_level")
+    assert all(c.change == "added" for c in pool.candidates)
+    for candidate in pool.candidates:
+        validate_selector(candidate.selector)

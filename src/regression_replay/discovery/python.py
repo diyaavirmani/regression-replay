@@ -45,10 +45,55 @@ class PyFunction:
         self.fixtures = [a.arg for a in node.args.args]
 
 
+def _is_test_class(node: ast.ClassDef) -> bool:
+    """pytest's default rule: a ``Test*`` class without ``__init__`` (pytest skips classes that define one)."""
+    return node.name.startswith("Test") and not any(
+        isinstance(n, ast.FunctionDef) and n.name == "__init__" for n in node.body)
+
+
+def _class_tests(cls: ast.ClassDef, classes: dict[str, ast.ClassDef], source: str, prefix: str,
+                 seen: frozenset[str]) -> dict[str, PyFunction]:
+    found: dict[str, PyFunction] = {}
+    # test methods inherited from base classes defined in the same module (a subclass method overrides them)
+    for base in cls.bases:
+        if isinstance(base, ast.Name) and base.id in classes and base.id not in seen:
+            inherited = _class_tests(classes[base.id], classes, source, prefix, seen | {base.id})
+            found.update({k: v for k, v in inherited.items() if k.count("::") == prefix.count("::") + 1})
+    for node in cls.body:
+        if isinstance(node, ast.FunctionDef) and node.name.startswith("test"):
+            found[f"{prefix}::{node.name}"] = PyFunction(node, source)
+        elif isinstance(node, ast.ClassDef) and _is_test_class(node):
+            found.update(_class_tests(node, classes, source, f"{prefix}::{node.name}", seen))
+    return found
+
+
 def parse_module(source: str) -> dict[str, PyFunction]:
+    """Test functions keyed by their pytest qualified name inside the module: ``test_f`` for a module-level function,
+    ``TestA::test_m`` for a method and ``TestA::TestB::test_m`` for a nested class. Methods inherited from a base class
+    defined in the same module are listed under the subclass, as pytest collects them. Bases imported from elsewhere
+    cannot be read statically; their tests show up in collection but not here (see ``discover_python``)."""
     tree = ast.parse(source)
-    return {n.name: PyFunction(n, source) for n in tree.body
-            if isinstance(n, ast.FunctionDef) and n.name.startswith("test")}
+    classes = {n.name: n for n in tree.body if isinstance(n, ast.ClassDef)}
+    found: dict[str, PyFunction] = {}
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name.startswith("test"):
+            found[node.name] = PyFunction(node, source)
+        elif isinstance(node, ast.ClassDef) and _is_test_class(node):
+            found.update(_class_tests(node, classes, source, node.name, frozenset({node.name})))
+    return found
+
+
+def qualified_tests(path: str, functions: dict[str, PyFunction]) -> dict[str, PyFunction]:
+    """Map each statically parsed test to the node ID pytest gives it (without parameters)."""
+    return {f"{path}::{qualname}": fn for qualname, fn in functions.items()}
+
+
+def junit_identity(node_id: str) -> tuple[str, str]:
+    """(classname, name) as pytest writes them into JUnit XML for a node ID collected from the repository root:
+    ``tests/test_x.py::TestA::test_m[1]`` -> (``tests.test_x.TestA``, ``test_m[1]``)."""
+    path, *parts = node_id.split("::")
+    module = PurePosixPath(path).with_suffix("").as_posix().replace("/", ".")
+    return ".".join([module, *parts[:-1]]), parts[-1]
 
 
 def collect(repo: Repo, profile: Profile, head: str, files: list[str], docker: Docker, work: Path) -> list[str]:
@@ -110,16 +155,20 @@ def discover_python(repo: Repo, profile: Profile, base: str, head: str, docker: 
                              discovery_notes=notes + ["no test references the changed code"])
     node_ids = collect(repo, profile, head, sorted(selected), docker, work)
     notes.append(f"collected {len(node_ids)} node IDs from {len(selected)} file(s) in the sandbox")
+    known = {node for path, (functions, _, _) in selected.items() for node in qualified_tests(path, functions)}
+    unmapped = [n for n in node_ids if n.split("[", 1)[0] not in known]
+    if unmapped:
+        notes.append(f"{len(unmapped)} collected node ID(s) have no statically readable source (for example a test "
+                     f"inherited from an imported base class) and are not candidates: {', '.join(unmapped[:3])}")
     candidates: list[Candidate] = []
     order = 0
     diff_rank = {p: i for i, p in enumerate(changed_tests)}
     for path in sorted(selected, key=lambda p: (diff_rank.get(p, len(diff_rank)), p)):
         functions, old, keep = selected[path]
         source_sha = digest(repo.show(head, path) or "")
-        module = PurePosixPath(path).with_suffix("").as_posix().replace("/", ".")
         for name in keep:
             fn = functions[name]
-            ids = [n for n in node_ids if n.split("::")[0] == path and n.split("::")[1].split("[")[0] == name]
+            ids = [n for n in node_ids if n.split("[", 1)[0] == f"{path}::{name}"]
             old_params = set(old[name].params) if name in old else set()
             if fn.params and len(ids) != len(fn.params):
                 notes.append(f"{path}::{name}: {len(ids)} collected cases for {len(fn.params)} parameters; "
@@ -139,8 +188,10 @@ def discover_python(repo: Repo, profile: Profile, base: str, head: str, docker: 
                 if change != "unchanged" and path in changed_tests:
                     diff_order, order = order, order + 1
                 exists = name in old and (param_src is None or param_src in old_params)
+                container, case = junit_identity(node)
                 candidates.append(Candidate(
-                    id=f"pytest:{node}", selector=node, framework="pytest", path=path, container=module, name=name,
+                    id=f"pytest:{node}", selector=node, framework="pytest", path=path, container=container,
+                    name=case.split("[", 1)[0],
                     parameter=param_id, change=change,
                     exists_in_baseline=exists, diff_order=diff_order, assertions=fn.asserts[:6],
                     context=" ".join(x for x in [f"case values: {param_src}" if param_src else "",
