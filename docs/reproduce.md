@@ -174,6 +174,32 @@ versions that fit the revisions you will replay. `rr profile check` names each p
 requirements, missing source or test folders, a build backend that is not pinned, an image without a digest). Use a
 full clone: a shallow one cannot answer ancestry, version or backport questions, and `rr doctor` reports it.
 
+## Add a template
+
+Generated experiments come from a closed set of templates, `click_option` and `python_call` (plus `existing_test`,
+which runs a test the project already has). A template turns typed, reviewed parameters into one test-only file; it
+never accepts free text as code. To add one:
+
+1. Add its name to `ExperimentSpec.template` in `src/regression_replay/investigate/models.py`.
+2. Write a `validate_<name>` function in `investigate/templates.py` that accepts only named fields with allow-listed
+   shapes (identifiers by pattern, values as JSON literals or the typed forms `_value` knows) and refuses everything
+   else with `TemplateError`. Call it from `validate`.
+3. Add its rendering to `render`. Put every parameter into the file with `repr()` or an allow-listed mapping, and
+   record the approved spec's fingerprint, as the existing templates do.
+4. Add the template to `CASES` in `tests/unit/test_template_contract.py`: a valid example, a copy with hostile text
+   in a literal, and the inputs it must refuse. Until then, that test fails.
+5. Never change what an existing rendering produces. Recorded plans are re-rendered byte for byte to check their
+   approved test file hash. If the output of a template already in use must change, add a new rendering number to
+   `templates.RENDERINGS`, keep the old one, and add its digest to `GOLDEN` in the same test.
+
+```bash
+python -m pytest -q tests/unit/test_template_contract.py tests/test_v2_container_comparison.py
+```
+
+The contract test checks that each template refuses fields outside its schema, keeps hostile text as data (the
+rendered test has the same syntax tree with or without it), renders the same file twice, compiles, defines exactly
+one test per experiment and leaves every existing rendering unchanged.
+
 ## Windows (PowerShell)
 
 The offline proof and the test suite run on Windows; CI checks both on `windows-latest`, with the default checkout
