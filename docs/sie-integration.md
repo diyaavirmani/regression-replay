@@ -172,14 +172,14 @@ V1 (rank the pool's tests for the claim; hit = an acceptable first test, from `b
 | `changed_first` | measured | 2/4 | 4/4 | local |
 | `bm25` (shipped) | measured | 3/4 | 4/4 | local; equals the recorded rows of `benchmarks/results/ranking.json` |
 | `bm25_ids` | measured | 3/4 | 4/4 | local |
-| dense (`Qwen3-Embedding-4B`) | not measured | | | no V1 embedding was ever recorded |
-| rerank (`sie`, shipped) | measured | 3/4 | 4/4 | full scores for 2 queries from `evidence/kestra-231-blind-sie-*` and `evidence/kestra-208-blind-sie-*` rankings; top 1 and label rank only for the other 2 (`ranking.json`, same query text per `examples/cases/history`) |
-| hybrid (`bm25_ids` + rerank) | partly measured | 1/2 | 2/2 | local fusion over the 2 full recorded rankings |
+| dense (`Qwen3-Embedding-4B`) | measured | 2/4 | 4/4 | recordings made on 2026-12-12 (`benchmarks/results/sie-ablation/`) |
+| rerank (`sie`, shipped) | measured | 3/4 | 4/4 | full scores from `evidence/kestra-231-blind-sie-*` and `evidence/kestra-208-blind-sie-*` rankings, and from recordings made on 2026-12-12 for the other 2 queries |
+| hybrid (`bm25_ids` + rerank) | measured | 3/4 | 4/4 | local fusion over the full rerank scores |
 
-Per query, the acceptable test's rank: Kestra #231 null-wrapper: changed_first 1, bm25 2, bm25_ids 2, rerank 3,
-hybrid 2. #231 null-sibling: 2, 1, 1, 1, not measured. Kestra #208: 1 in every measured arm. Humanize #354: 3, 1, 1, 1,
-not measured. Four queries cannot separate the arms; the table shows that the code path works and what it would take
-to measure the rest.
+Per query, the acceptable test's rank (changed_first, bm25, bm25_ids, dense, rerank, hybrid): Kestra #231
+null-wrapper: 1, 2, 2, 2, 3, 2. #231 null-sibling: 2, 1, 1, 1, 1, 1. Kestra #208: 1 in every arm. Humanize #354: 3, 1,
+1, 3, 1, 1. Four queries cannot separate the arms: the dense arm alone is no better than changing-first order, and the
+reranker ties BM25.
 
 V2 (rank the discovery candidates for the PR; hit = a labelled target issue from `benchmarks/v2/labels.json`; 7
 targets over 3 cases, 3 of them not explicitly linked by the PR):
@@ -191,21 +191,29 @@ targets over 3 cases, 3 of them not explicitly linked by the PR):
 | dense | measured | 3/7 | 4/7 | 5/7 | 2/3 | recorded embeddings (`sie-002`, `sie-003` of each case) |
 | dense + rerank (shipped) | measured | 2/7 | 4/7 | 6/7 | 2/3 | recorded rerank (`sie-004`); ranks are within the shortlist |
 | hybrid (`bm25_ids` + dense) | measured | 3/7 | 4/7 | 5/7 | 2/3 | local fusion over the recorded embeddings |
-| hybrid + rerank | not measured | | | | | the hybrid shortlist differs from the recorded one in all 3 cases |
+| hybrid + rerank | measured | 2/7 | 4/7 | 6/7 | 2/3 | recordings made on 2026-12-12 (`benchmarks/results/sie-ablation/`) |
 
-On these cases the hybrid did not beat dense recall (the same hits at 3, 8 and 15), and the identifier-preserving
-lexical arm alone did worse than the shipped BM25 on Click (#3050 and #3054 fell from ranks 13 and 14 to 18 and 19).
-So the default stays dense; `rr investigate --retrieval hybrid` and `rr plan --strategy hybrid` are opt-in.
+On these cases the hybrid did not beat dense recall (the same hits at 3, 8 and 15), and adding the reranker to the
+hybrid shortlist gives the same 6/7 at 15 as the shipped dense + rerank. The identifier-preserving lexical arm alone did
+worse than the shipped BM25 on Click (#3050 and #3054 fell from ranks 13 and 14 to 18 and 19). The reranker's gain
+over BM25 is one target at 15 (6/7 against 5/7), on 7 targets. So the default stays dense + rerank;
+`rr investigate --retrieval hybrid` and `rr plan --strategy hybrid` are opt-in.
 
-Not measured, with the exact requests (`python benchmarks/retrieval_ablation.py --sie plan` lists them and sends
-nothing; `--sie live --sie-budget <approved budget.json>` sends exactly these and records them in
-`benchmarks/results/sie-ablation/`, then a plain run replays them):
+The SIE arms above that are not read from earlier evidence were measured on 2026-12-12 with
+`python benchmarks/retrieval_ablation.py --sie live --sie-budget benchmarks/results/sie-ablation/budget-2026-12-12.json`,
+under a budget the project owner approved (at most 12 calls and 600 estimated credits; the approval record is next to
+it). It sent exactly the requests `--sie plan` listed and recorded them in `benchmarks/results/sie-ablation/`; a plain
+run replays them and sends nothing:
 
 | Arm | Requests | Input characters | Estimated credits |
 | --- | --- | --- | --- |
 | V1 dense | 7 (`Qwen3-Embedding-4B`: one per pool, one per query) | 123,405 | 185.1 |
-| V1 hybrid (missing full rerank scores for #231 null-sibling and Humanize #354) | 2 (`Qwen3-Reranker-4B`) | 79,823 | 175.3 |
+| V1 rerank for the 2 queries without full recorded scores | 2 (`Qwen3-Reranker-4B`) | 79,823 | 175.3 |
 | V2 hybrid + rerank (Click 20 items, Humanize 15, Kestra 15) | 3 (`Qwen3-Reranker-4B`) | 67,429 | 137.2 |
+| Total | 12 | 270,657 | 497.6 |
+
+SIE charged 603.0 credits for the 12 requests, 21% above the estimate (141,028 input tokens reported). Budgets and
+estimates here use 4 characters per token; the charge is what each recording's `credits` field reports.
 
 The V2 requests are byte for byte the ones `rr investigate ... --retrieval hybrid` would send for the same snapshots.
 

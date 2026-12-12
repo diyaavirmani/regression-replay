@@ -291,3 +291,14 @@ def test_kestra_reconstruction_shows_choice_mismatch_next_choice_and_approval():
     assert nxt["sie_calls"] == 0 and nxt["why"]
     assert data["approval_request"]["scope_digest"] != data["approval_request"]["first_attempt_scope_digest"]
     assert data["pending"]["lead_commands"]
+
+
+def test_kestra_sie_rerank_of_the_recovery_step_is_measured_from_its_committed_recording():
+    data = json.loads((ROOT / "benchmarks" / "results" / "recovery_kestra231.json").read_text(encoding="utf-8"))
+    sie = data["sie_rerank_with_missing_condition"]
+    assert sie["status"] == "measured" and (ROOT / sie["source"]).is_file()
+    assert sie["items"] == 122 and sie["credits_charged"] == 161 and sie["estimated_credits"] == pytest.approx(153.8)
+    assert sie["chosen"].endswith("shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull")
+    assert sie["same_choice_as_bm25"] and sie["same_scope_digest_as_bm25"]
+    assert sie["scope_digest"] == data["approval_request"]["scope_digest"]
+    assert sie["first_try"]["status"] == "stopped" and "nothing was sent" in sie["first_try"]["reason"]

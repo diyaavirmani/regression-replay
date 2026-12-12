@@ -76,8 +76,15 @@ executed second attempt:
    plan's profile fingerprint differs from today's profile, so executing it on the recorded plan would be `BLOCKED`;
    the lead's executed demonstration starts from a new `rr plan` (commands in the JSON's `pending.lead_commands`).
 
-Not measured: an SIE rerank of the 122 untried tests for the claim plus the missing condition (1 request, 54,086 input
-characters, about 154 estimated credits): `rr next-attempt <copy of the run> --strategy sie --max-credits 300`.
+Measured since (one live request on a copy of the run, approved on 2026-12-12; nothing was executed): the SIE rerank of
+the same 122 untried tests for the claim plus the missing condition also puts
+`shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull` first (raw score 0.9895), so it proposes the same
+attempt 2 with the same scope digest as BM25. It was charged 161 credits against an estimate of 153.8 (44,995 input
+tokens, request `01a269fe-0bba-7033-882e-c49f94e32e35`). A first try with `--max-credits 250` stopped before sending
+anything, because the limit counts the 142 credits the run had already been charged. On this case the reranker cost
+credits without changing the choice
+([`kestra231-rerank.json`](../benchmarks/results/recovery-sie/kestra231-rerank.json); the reconstruction reads it and
+checks that it was made for exactly this request).
 
 ## Why two models are off by default
 

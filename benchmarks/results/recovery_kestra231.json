@@ -136,16 +136,55 @@
   "max_credits": 300.0,
   "max_elapsed_s": 3600.0
  },
- "not_measured": {
-  "sie_rerank_with_missing_condition": {
-   "status": "not measured",
-   "why": "the recorded SIE ranking was made for the claim alone; a rerank of the 122 untried tests for the claim plus the missing condition was never requested",
-   "command": "rr next-attempt <copy of evidence/kestra-231-blind-sie-20261204T111441Z-096b44> --repo ../workspaces/plugin-mongodb --profile profiles/kestra-plugin-mongodb/profile.toml --strategy sie --max-credits 300",
-   "requests": 1,
-   "items": 122,
-   "input_chars": 54086,
-   "estimated_credits": 153.8
-  }
+ "sie_rerank_with_missing_condition": {
+  "status": "measured",
+  "source": "benchmarks/results/recovery-sie/kestra231-rerank.json",
+  "request_id": "01a269fe-0bba-7033-882e-c49f94e32e35",
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "items": 122,
+  "input_chars": 54086,
+  "estimated_credits": 153.8,
+  "credits_charged": 161,
+  "input_tokens": 44995,
+  "chosen": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+  "chosen_raw_score": 0.98947364,
+  "score_scale": "raw reranker relevance score from Qwen/Qwen3-Reranker-4B; not a probability",
+  "top": [
+   {
+    "rank": 1,
+    "candidate": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+    "raw_score": 0.98947364
+   },
+   {
+    "rank": 2,
+    "candidate": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+    "raw_score": 0.94830817
+   },
+   {
+    "rank": 3,
+    "candidate": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed",
+    "raw_score": 0.91823208
+   },
+   {
+    "rank": 4,
+    "candidate": "io.kestra.plugin.mongodb.LoadTest.runWithExtendedJson",
+    "raw_score": 0.85696995
+   },
+   {
+    "rank": 5,
+    "candidate": "io.kestra.plugin.mongodb.BsonTypesTest.triggerWithExtendedJsonObjectIdsWrapsObjectIds",
+    "raw_score": 0.13851756
+   }
+  ],
+  "same_choice_as_bm25": true,
+  "scope_digest": "5bcde50bdd0e79f573677ac84713cb22e9a86554653f1702d1d3bd06a782d807",
+  "same_scope_digest_as_bm25": true,
+  "first_try": {
+   "status": "stopped",
+   "max_credits": 250.0,
+   "reason": "cost budget exhausted: 142.0 credits charged so far plus an estimated 153.8 for the next sie ranking would pass the 250.0 credit limit; nothing was sent"
+  },
+  "note": "measured on a copy of the recorded run; nothing was executed. Here the reranker and BM25 choose the same next test, so the rerank cost credits without changing the choice."
  },
  "pending": {
   "note": "the executed demonstration is the lead's; these commands run Docker and (step 1 with --strategy sie) spend SIE credits. Both recorded rankings (SIE and BM25) put the same wrong test first, so --strategy bm25 reproduces the wrong first choice with zero SIE requests. The recorded plan's profile fingerprint differs from the current profile, so a new run is needed; a recovery attempt on the recorded plan would be BLOCKED. Under the current rules (rules 3) `rr recheck` reports that this legacy claim has no typed [proof], so the verdict of the second attempt is not predicted here.",

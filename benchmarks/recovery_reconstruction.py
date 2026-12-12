@@ -36,6 +36,7 @@ REPO = ROOT.parent / "workspaces" / "plugin-mongodb"
 PROFILE = "profiles/kestra-plugin-mongodb/profile.toml"
 SOURCES = "evidence/sources"
 OUT = "benchmarks/results/recovery_kestra231.json"
+MEASURED = "benchmarks/results/recovery-sie/kestra231-rerank.json"  # one live SIE rerank of this step, approved
 WRAPPER_NULL = "shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull"
 SIE_SCALE = "raw reranker relevance score from Qwen/Qwen3-Reranker-4B; not a probability"
 BM25_SCALE = "BM25 term-match score, unbounded; comparable only within one ranking"
@@ -142,15 +143,8 @@ def build() -> dict:
                                    f"--confirm {result.scope_digest[:16]}",
                 "warnings": step.get("warnings", [])},
             "limits": step["limits"],
-            "not_measured": {
-                "sie_rerank_with_missing_condition": {
-                    "status": "not measured",
-                    "why": "the recorded SIE ranking was made for the claim alone; a rerank of the 122 untried tests "
-                           "for the claim plus the missing condition was never requested",
-                    "command": f"rr next-attempt <copy of {RUN}> --repo ../workspaces/plugin-mongodb --profile {K} "
-                               "--strategy sie --max-credits 300",
-                    "requests": 1, "items": len(remaining), "input_chars": chars,
-                    "estimated_credits": round(estimate_credits(query, remaining), 1)}},
+            "sie_rerank_with_missing_condition": sie_rerank(plan, step, result.scope_digest, tried, remaining, query,
+                                                            chars),
             "pending": {
                 "note": "the executed demonstration is the lead's; these commands run Docker and (step 1 with "
                         "--strategy sie) spend SIE credits. Both recorded rankings (SIE and BM25) put the same wrong "
@@ -177,6 +171,42 @@ def build() -> dict:
                                                         "and 0 for next-attempt with --strategy bm25"}},
         }
     return out
+
+
+def sie_rerank(plan: dict, step: dict, bm25_scope: str, tried: set, remaining: list, query: str, chars: int) -> dict:
+    """The SIE rerank of the same recovery step, read from its committed measurement when that was made for exactly
+    this request (the recovery query, the pool and the excluded test); otherwise "not measured" with the request."""
+    estimated = round(estimate_credits(query, remaining), 1)
+    path = ROOT / MEASURED
+    if not path.exists():
+        return {"status": "not measured",
+                "why": "the recorded SIE ranking was made for the claim alone; a rerank of the 122 untried tests for "
+                       "the claim plus the missing condition was never requested",
+                "command": f"rr next-attempt <copy of {RUN}> --repo ../workspaces/plugin-mongodb --profile {K} "
+                           "--strategy sie --max-credits 300",
+                "requests": 1, "items": len(remaining), "input_chars": chars, "estimated_credits": estimated}
+    m = json.loads(path.read_text(encoding="utf-8"))
+    r, sie_step = m["ranking"], m["steps"][-1]
+    same_request = (r["query_fingerprint"] == step["query_digest"] and r["pool_fingerprint"] == plan["pool_fingerprint"]
+                    and set(r["excluded"]) == tried and len(r["entries"]) == len(remaining))
+    if not same_request:
+        raise SystemExit(f"{MEASURED} was not made for this recovery request (query, pool or excluded tests differ)")
+    entries = sorted(r["entries"], key=lambda e: e["rank"])
+    usage = r.get("usage") or {}
+    return {
+        "status": "measured", "source": MEASURED, "request_id": r["request_id"], "model": r["model"],
+        "items": len(entries), "input_chars": chars, "estimated_credits": estimated,
+        "credits_charged": usage.get("credits_charged"), "input_tokens": usage.get("input_tokens"),
+        "chosen": sie_step["chosen"].removeprefix("junit:"), "chosen_raw_score": entries[0]["score"],
+        "score_scale": SIE_SCALE,
+        "top": [{"rank": e["rank"] + 1, "candidate": e["candidate_id"].removeprefix("junit:"), "raw_score": e["score"]}
+                for e in entries[:5]],
+        "same_choice_as_bm25": sie_step["chosen"] == step["chosen"],
+        "scope_digest": sie_step["scope_digest"], "same_scope_digest_as_bm25": sie_step["scope_digest"] == bm25_scope,
+        "first_try": {"status": m["steps"][0]["status"], "max_credits": m["steps"][0]["limits"]["max_credits"],
+                      "reason": m["steps"][0]["reason"]},
+        "note": "measured on a copy of the recorded run; nothing was executed. Here the reranker and BM25 choose the "
+                "same next test, so the rerank cost credits without changing the choice."}
 
 
 def main(argv: list[str] | None = None) -> int:
