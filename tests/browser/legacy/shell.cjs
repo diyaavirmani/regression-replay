@@ -94,7 +94,7 @@ function audit({ scope, keys }) {
     }));
     check(menu.navs === 1 && menu.rail === 0, `${label} a single menu (${menu.navs} nav with page links, ${menu.rail} rails)`);
     check(JSON.stringify(menu.labels) === JSON.stringify(["Overview", "Investigations", "Results", "How it works", "Run locally", "GitHub"]), `${label} menu items: ${menu.labels.join(" / ")}`);
-    check(menu.name === "Regression Replay", `${label} product name beside the logo`);
+    check(menu.name === "Regression Replay", `${label} product name in the header`);
 
     // the first screen: one start, then three decisions with values from data.json
     const main = await page.$eval("#main-action", (x) => ({ text: x.textContent.trim(), href: x.getAttribute("href") }));

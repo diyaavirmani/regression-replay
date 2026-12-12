@@ -181,17 +181,10 @@ main:focus:not(:focus-visible) {
   flex: none;
 }
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   font-weight: 700;
   font-size: 1.01rem;
   letter-spacing: -0.045em;
   white-space: nowrap;
-}
-.brand img {
-  width: 33px;
-  height: 33px;
 }
 nav {
   padding: 0 14px 28px;
@@ -1211,11 +1204,6 @@ details[open] > summary:after {
   }
   .brand {
     font-size: 0.97rem;
-    gap: 8px;
-  }
-  .brand img {
-    width: 30px;
-    height: 30px;
   }
   main {
     padding: 28px 23px;
@@ -1272,10 +1260,6 @@ details[open] > summary:after {
   }
   .brand {
     font-size: 0.9rem;
-  }
-  .brand img {
-    width: 28px;
-    height: 28px;
   }
   nav a,
   .navTheme {
