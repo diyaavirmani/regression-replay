@@ -12,8 +12,8 @@ RESULTS = ROOT / "benchmarks" / "results"
 
 
 def test_organizer_format():
-    # The overview is the first table, directly after the title, description and demo links.
-    overview = README.split("\n\n", 4)[3].splitlines()
+    # The overview follows the title and description directly.
+    overview = README.split("\n\n", 3)[2].splitlines()
     assert overview[0] == "| Step | What happens |"
     labels = ["Workflow", "Input", "Action", "Proof"]
     for label, row in zip(labels, overview[2:], strict=True):

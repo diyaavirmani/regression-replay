@@ -24,10 +24,10 @@ def test_section_is_near_the_top_and_names_the_reranker():
 
 
 def test_fixed_content_is_preserved():
-    title, introduction, links, overview, _ = README.split("\n\n", 4)
+    title, introduction, overview, _ = README.split("\n\n", 3)
     assert title == "# Regression Replay"
     assert introduction.startswith("Regression Replay ") and "maintainers" in introduction
-    assert "(docs/img/dashboard-tour.mp4)" in links and "(#quick-start)" in links
+    assert overview.startswith("| Step | What happens |")
     assert "Superlinked" in overview and "Superlinked SIE reranker" in README
     assert "0 false verifications" in README.split("## Results", 1)[1]
     assert "Released under the [MIT License](LICENSE)." in README

@@ -2,8 +2,6 @@
 
 Regression Replay is an AI agent that helps software maintainers decide **which bugs a code change actually fixed**. It finds related GitHub issues, runs each supported example before and after the change, and drafts a reply with the results.
 
-[**Watch the 28-second demo**](docs/img/dashboard-tour.mp4) · [**Explore the dashboard**](https://diyaavirmani.github.io/regression-replay/) · [Try it locally](#quick-start)
-
 | Step | What happens |
 | --- | --- |
 | **Workflow** | Several people report similar problems. After merging a fix, the maintainer needs to know which issues can stay closed. |
