@@ -235,8 +235,9 @@ def test_working_parent_means_already_working_before_this_pr(tmp_path):
     draft = res["drafts"][3050]
     assert "already" in draft and "before PR #3030" in draft
     assert "After PR #3030, the same configuration" not in draft
-    assert res["decision"]["counts"]["already_working_before_pr"] == 1
-    assert res["decision"]["counts"]["fixed_by_pr"] == 2
+    assert res["decision"]["counts"]["attribution"]["already_working_before_pr"] == 1
+    assert res["decision"]["counts"]["attribution"]["fixed_by_pr"] == 2
+    assert res["decision"]["counts"]["closure_supported"] == 3  # closure for the scenario, credited to no PR for #3050
 
 
 # --------------------------------------------------------------------------------------------- consistency
