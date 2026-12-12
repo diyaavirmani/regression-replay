@@ -1,7 +1,9 @@
-"""The decision table. Rankers and models are not inputs to ``decide``."""
+"""The rules v2 decision table (frozen in rules_v2.py; rules v3 are covered by test_proof_*.py). Rankers and models are
+not inputs to ``decide``."""
 import inspect
 
-from regression_replay.verify import decide
+from regression_replay import verify
+from regression_replay.rules_v2 import decide
 from tests.conftest import make_claim, side
 
 
@@ -73,3 +75,4 @@ def test_clarification_withholds_a_verdict():
 
 def test_decide_takes_no_ranking_or_model_input():
     assert list(inspect.signature(decide).parameters) == ["claim", "runs", "scope"]
+    assert list(inspect.signature(verify.decide).parameters) == ["claim", "runs", "scope"]

@@ -371,6 +371,9 @@ def export_run(run_dir: Path, dest_root: Path) -> Path:
             copy(path, rel)
         elif path.name in ("stdout.txt", "stderr.txt") and rel.startswith("attempt-"):
             copy(path, rel.replace(".txt", ".tail.txt"), tail=60)
+        elif rel.startswith("sources/"):  # approved test sources are content-addressed: copy them byte for byte
+            (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+            (dest / rel).write_bytes(path.read_bytes())
     from .report import write_reports
     write_reports(dest, index=False)
     return dest

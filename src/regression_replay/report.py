@@ -16,7 +16,7 @@ from .text import md_code, md_text, safe_url
 from .models import Candidate, Claim, SideRun
 from . import rules_v1
 from .plan import AttemptPlan, ReplayPlan
-from .verify import ApprovedScope, _identity_problems, decide
+from .verify import ApprovedScope, _identity_problems, decide_under
 
 SYMBOL = {"passed": "✓ PASSED", "failed": "✗ FAILED", "invalid": "! INVALID"}
 VERDICT_TEXT = {
@@ -190,6 +190,17 @@ def load_run(run_dir: Path) -> dict:
             "attempts": attempts, "blocked": blocked, "run_id": run_dir.name}
 
 
+def _approved_source(run_dir: Path, sha256: str) -> str | None:
+    """The approved test source when the run folder keeps it (``sources/<sha256>.<ext>``) and it hashes to ``sha256``."""
+    from .models import digest
+
+    for path in sorted((run_dir / "sources").glob(f"{sha256}.*")) if (run_dir / "sources").is_dir() else []:
+        text = path.read_bytes().decode("utf-8")
+        if digest(text) == sha256:
+            return text
+    return None
+
+
 def summarise(run_dir: Path) -> dict:
     data = load_run(run_dir)
     plan = data["plan"]
@@ -207,9 +218,11 @@ def summarise(run_dir: Path) -> dict:
             recheck = rules_v1.decide(claim, runs)
         else:
             attempt_plan = next((a for a in plan.get("attempts", []) if a["attempt"] == record["attempt"]["attempt"]), None)
-            scope = ApprovedScope.from_plan(ReplayPlan.model_validate(plan), AttemptPlan.model_validate(attempt_plan)) \
-                if attempt_plan else None
-            recheck = decide(claim, runs, scope)
+            # rules v3 read the approved test source; a run folder may hold it content-addressed under sources/
+            source = _approved_source(run_dir, attempt_plan["test_file_sha256"]) if attempt_plan else None
+            scope = ApprovedScope.from_plan(ReplayPlan.model_validate(plan), AttemptPlan.model_validate(attempt_plan),
+                                            test_source=source) if attempt_plan else None
+            recheck = decide_under(stored["rules"], claim, runs, scope)
         number = record["attempt"]["attempt"]
         candidate = by_id.get(record["attempt"]["candidate_id"])
         run_rows = [{"side": r.side, "repeat": r.repeat, "status": r.status, "revision": r.revision,
@@ -317,6 +330,11 @@ def render_markdown(s: dict) -> str:
         lines += ["", "Reasons: " + "; ".join(md_text(x) for x in dec["reasons"]), ""]
         if dec["proves"]:
             lines += ["**What this proves**", *[f"- {md_text(p)}" for p in dec["proves"]], ""]
+        if dec.get("proof"):  # rules v3: each step with its evidence, observed value and reason
+            lines += [f"**Proof chain (rules {md_text(dec.get('rules', '?'))})**",
+                      *[f"- {md_text(x['step'])}: {md_text(x['status'])}. {md_text(x['reason'])}"
+                        + (f" Observed: {md_text(x['observed'])}." if x.get("observed") else "")
+                        + f" Evidence: {md_text(x['evidence'])}." for x in dec["proof"]], ""]
         lines += ["**What remains unverified**", *[f"- {md_text(p)}" for p in dec["does_not_prove"]], "",
                   f"Next action: {md_text(dec['next_action'])}", ""]
         if not a["consistent"]:
@@ -507,6 +525,11 @@ def render_html(s: dict) -> str:
                         "".join(f"<li>{_e(p)}</li>" for p in dec["does_not_prove"]) + "</ul></div></div>")
             body.append(f"<div class='panel'><h3>Why this verdict</h3><ul>{''.join(f'<li>{_e(r)}</li>' for r in dec['reasons'])}</ul>"
                         f"<p><strong>Recommended reviewer action:</strong> {_e(dec['next_action'])}</p></div>")
+            if dec.get("proof"):  # rules v3: each step with its evidence, observed value and reason
+                body.append(f"<div class='panel'><h3>Proof chain (rules {_e(dec.get('rules', '?'))})</h3><ul>" + "".join(
+                    f"<li><strong>{_e(x['step'])}: {_e(x['status'])}.</strong> {_e(x['reason'])}"
+                    + (f" Observed: <code>{_e(x['observed'])}</code>." if x.get("observed") else "")
+                    + f" <span class='muted'>Evidence: {_e(x['evidence'])}</span></li>" for x in dec["proof"]) + "</ul></div>")
             for o in att["overlays"]:
                 body.append(f"<details class='panel'><summary>{_e(o['kind'])} overlay · {_e(o['path'])} → {_e(o['applies_to'])} · sha256 {_e(o['sha256'][:16])}</summary>"
                             f"<p class='muted'>{_e(o['reason'])}</p>{'<pre>' + _e(o['diff']) + '</pre>' if o.get('diff') else ''}</details>")
