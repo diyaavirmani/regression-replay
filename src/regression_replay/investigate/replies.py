@@ -15,8 +15,10 @@ next action, the uncertainty and evidence links) and the full measurements in a 
 
 Every reply is written from the issue's entry in the decision record (decision.py; there is no other path): incomplete
 required evidence, mixed evidence from the discussion, intermittent repeats and partial resolution each get their
-own wording; counts are the actual valid repeats per version ("1 of 2"), never the planned number; and the PR is
-credited with a fix only when its own parent showed the symptom and its merge commit the expected behaviour.
+own wording; counts are the actual valid repeats per version ("1 of 2"), never the planned number, and a repeat that
+ran but did not record a valid observation is described as such, never as a repeat that did not run; and the PR is
+credited with a fix only when its own parent showed the symptom and its merge commit the expected behaviour: otherwise
+the suggested closure names no PR. Checks the evidence could not get (for example a missing plan.json) are listed.
 """
 from __future__ import annotations
 
@@ -25,7 +27,7 @@ from typing import Callable
 
 from ..text import md_code, md_text, safe_url
 from .coverage import CLOSURE, OUR_LIMITATION
-from .decision import RUN_PLANNED
+from .decision import RUN_PLANNED, skipped_line
 
 KINDS = {
     "reproduced_and_resolved": "Reproduced and resolved",
@@ -235,11 +237,39 @@ def actual_counts(evidence: dict, vname) -> str:
             + (f" (the other {rest} version{'s' if rest != 1 else ''}: {planned} of {planned})." if rest else "."))
 
 
+STATE_TEXT = {"not_recorded": "was not recorded", "invalid": "was not valid", "stale": "did not carry the approved spec",
+              "conflicting": "had conflicting records"}
+
+
+def repeat_gaps(evidence: dict, vname) -> list[str]:
+    """Per version, what is missing from the planned repeats, as it happened: repeats that never ran (or whose run does
+    not count) are counted as not run; a repeat that ran but lacks a valid observation names the observation."""
+    out = []
+    for label, c in (evidence.get("repeats_by_version") or {}).items():
+        if c["valid"] >= c["planned"]:
+            continue
+        mine = [m for m in evidence.get("missing") or [] if m["version"] == label]
+        not_run = {m["repeat"] for m in mine if m["state"] == "missing"}
+        if not_run:
+            out.append(f"{vname(label)} ran {c['planned'] - len(not_run)} of {c['planned']} planned repeats")
+        ran: dict = {}
+        for m in mine:
+            if m["state"] != "missing":
+                ran.setdefault(m["repeat"], []).append(m)
+        for rep, ms in sorted(ran.items()):
+            out.append(f"{vname(label)} repeat {rep} ran, but " + _join(
+                [f"`{m['experiment_id']}` {STATE_TEXT.get(m['state'], m['state'].replace('_', ' '))}" for m in ms[:3]]
+                + ([f"{len(ms) - 3} more"] if len(ms) > 3 else [])))
+    return out
+
+
 def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
-            link: Callable[[str], str] | None = None, *, decision: dict, synthetic: dict | None = None) -> dict:
+            link: Callable[[str], str] | None = None, *, decision: dict, synthetic: dict | None = None,
+            checks_skipped: list[str] | None = None) -> dict:
     """The draft for one selected issue: ``{"kind", "modifiers", "labels", "text"}``. ``issue`` is the issue's coverage
     (coverage.py), ``decision`` its entry in the decision record (required: a draft never states a status, a count or
-    a closure the record does not hold) and ``synthetic`` the record's counterfactual label, if any."""
+    a closure the record does not hold), ``synthetic`` the record's counterfactual label, if any, and
+    ``checks_skipped`` the record's own list."""
     link = link or (lambda path: path)
     project = project_name(record.get("repository", ""))
     pr = (record.get("pr") or {}).get("number")
@@ -294,29 +324,41 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
         later = [vname(v["version"]) for v in fixed if v is not fix_v and vby[v["version"]].get("kind") == "release"]
         para.append(f"We reproduced the reported behaviour on {vname(before['version'])}, where {invocation(exp)} "
                     f"{value_phrase((before.get('observed') or [''])[0])}.")
-        if fix_v and attr.get("merge") == "fixed_by_pr":
+        credited = attr.get("merge") == "fixed_by_pr"  # the PR's own parent-to-merge transition was measured
+        if fix_v and credited:
             para.append(f"After PR #{pr}, the same configuration {value_phrase((fix_v.get('observed') or [''])[0])}"
                         + (f", and so did {_join(later)}." if later else "."))
         elif fix_v:
             para.append(f"On {span(fixed)}, which contain PR #{pr}, the same configuration "
                         f"{value_phrase((fix_v.get('observed') or [''])[0])}.")
-            uncertainty.append(f"The PR's parent and merge commit were not both measured completely, so this does not "
+        if not credited:
+            side = next((w for w, k in (("merge commit", "merge_commit"), ("parent", "parent"))
+                         if (attr.get(k) or {}).get("status") == "INCOMPATIBLE"), None)
+            uncertainty.append(f"The experiment could not run on the PR's {side}, so this does not show that PR #{pr} "
+                               "itself made the change." if side else
+                               f"The PR's parent and merge commit were not both measured completely, so this does not "
                                f"show that PR #{pr} itself made the change.")
         para.append("The evidence supports closure for this specific scenario.")
         next_step = ("No change to the issue is needed: it was already closed when the snapshot was recorded."
                      if issue["recorded_state"]["state"] == "closed" else
-                     f"Suggested next step: close this issue as fixed by #{pr}, if the maintainers agree.")
+                     f"Suggested next step: close this issue as fixed by #{pr}, if the maintainers agree." if credited else
+                     "Suggested next step: close this issue as resolved for the tested scenario, if the maintainers "
+                     "agree; the measurements do not show which change resolved it.")
         next_step += f" If you still see this, could you share your {project} version and the exact command?"
         uncertainty.append("This covers only the configuration above.")
     elif kind == "evidence_incomplete":
         ev = decision["evidence"]
         k, o = next(((k, o) for k, o in report_first if o["scenario_id"] in report_ids), report_first[0]) \
             if report_first else (None, {})
-        para.append(f"We ran the configuration from this report ({invocation(exps.get(k))}), but the evidence this "
-                    f"investigation requires is incomplete: {ev['settled_observations']} of {ev['planned_observations']} "
-                    "planned observations have a valid result.")
-        short = [f"{vname(label)} ran {c['valid']} of {c['planned']} planned repeats"
-                 for label, c in ev["repeats_by_version"].items() if c["valid"] < c["planned"]]
+        if ev.get("scope_problems"):
+            para.append(f"We ran the configuration from this report ({invocation(exps.get(k))}), but "
+                        f"{ev['scope_problems'][0]}: {ev['settled_observations']} of {ev['planned_observations']} "
+                        "planned observations have a valid result, and none of them can support a decision yet.")
+        else:
+            para.append(f"We ran the configuration from this report ({invocation(exps.get(k))}), but the evidence this "
+                        f"investigation requires is incomplete: {ev['settled_observations']} of "
+                        f"{ev['planned_observations']} planned observations have a valid result.")
+        short = repeat_gaps(ev, vname)
         if short:
             para.append("In particular, " + _join(short[:4]) + (f", and {len(short) - 4} more versions are incomplete"
                                                                  if len(short) > 4 else "") + ".")
@@ -324,7 +366,9 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
         if groups:
             para.append("So far it " + "; ".join(f"{value_phrase(seen)} on {span(vs)}" for seen, vs in groups)
                         + ", but partial results do not support a decision either way.")
-        next_step = ("Suggested next step: complete the missing approved runs listed under Limits, then recompute "
+        next_step = ("Suggested next step: restore the approved plan.json (or plan and approve the investigation again), "
+                     "then recompute the report before deciding." if ev.get("scope_problems") else
+                     "Suggested next step: complete the missing approved runs listed under Limits, then recompute "
                      "the report before deciding.")
     elif kind == "mixed_evidence":
         c = decision["contradictions"][0]
@@ -525,8 +569,11 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
         uncertainty.append(f"The issue was already closed in the recorded snapshot{when}; "
                            + ("the evidence above suggests reviewing that decision or its explanation."
                               if decisive else "nothing here confirms or contradicts that decision."))
-    if issue["valid_evidence"] and actual_counts(decision["evidence"], vname):
+    if issue["valid_evidence"] and actual_counts(decision["evidence"], vname) \
+            and not decision["evidence"].get("scope_problems"):  # counts that cannot be checked against the plan
         uncertainty.append(actual_counts(decision["evidence"], vname))
+    if decision["evidence"]["planned"] and skipped_line(checks_skipped or [], True):
+        uncertainty.append(skipped_line(checks_skipped or [], True))
 
     evidence = [f"[investigation record]({link('investigation.json')})"]
     if issue["observed"]:

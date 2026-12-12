@@ -8,7 +8,8 @@ produce a closure recommendation on their own.
 Coverage comes first: ``decision.ledger`` matches every recorded observation to an approved experiment, version and
 repeat and rejects stale, duplicate, conflicting and out-of-scope evidence; outcomes are computed from the accepted
 evidence only, and the per-issue recommendations, drafts, ``outcomes.json`` and ``decision.json`` all come from the
-same decision record (decision.py).
+same decision record (decision.py). The ledger reads the raw run.json objects (``decision.read_runs``), exactly as the
+report, the regeneration script and the dashboard build do; only the runs it accepts are then read as ExecutionRun.
 """
 from __future__ import annotations
 
@@ -24,10 +25,6 @@ from .coverage import reason_category
 from .outcomes import comparison_key, contrast_finding, measured, same_behaviour, scenario_outcome
 from .replies import DRAFT_NOTE, compose
 from .versions import backport_findings
-
-
-def load_runs(inv_dir: Path) -> list[ExecutionRun]:
-    return [ExecutionRun.model_validate_json(p.read_text(encoding="utf-8")) for p in sorted((inv_dir / "executions").glob("*/run-*/run.json"))]
 
 
 def claim_checks(scenario: dict, spec: ExperimentSpec, runs: list[ExecutionRun]) -> list[dict]:
@@ -59,14 +56,15 @@ def _read(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
 
-def finalize(inv_dir: Path, repo: Repo, runs: list[ExecutionRun] | None = None) -> dict:
+def finalize(inv_dir: Path, repo: Repo) -> dict:
     record = json.loads((inv_dir / "investigation.json").read_text(encoding="utf-8"))
-    recorded = load_runs(inv_dir) if runs is None else runs
+    # the recorded files are the evidence: the raw run.json objects, checked strictly by the ledger (never coerced)
+    raw, folders = decision_mod.read_runs(inv_dir)
     plan = _read(inv_dir / "plan.json", {})
-    raw = [r.model_dump() for r in recorded]
-    led = decision_mod.ledger(record, plan, raw, _read(inv_dir / "approvals.json", []))
-    # outcomes are computed from accepted evidence only: rejected runs and duplicate copies never count
-    runs = [ExecutionRun.model_validate(r) for r in decision_mod.accepted_runs(raw, led)]
+    led = decision_mod.ledger(record, plan, raw, _read(inv_dir / "approvals.json", []), folders=folders)
+    # outcomes are computed from accepted evidence only: rejected runs and duplicate copies never count, and every
+    # accepted run is a well-formed record, so reading it as an ExecutionRun changes nothing
+    runs = [ExecutionRun.model_validate(r, strict=True) for r in decision_mod.accepted_runs(raw, led)]
     versions = [VersionRef.model_validate(v) for v in record["versions"]]
     specs = [ExperimentSpec.model_validate(e) for e in record["experiments"]]
     scen = {s["id"]: s for s in record["scenarios"]}
@@ -102,7 +100,7 @@ def finalize(inv_dir: Path, repo: Repo, runs: list[ExecutionRun] | None = None) 
     synthetic = decision_mod.synthetic_marker(inv_dir)
     d = decide(record, outcomes, backport, contrasts, plan, raw, led, synthetic=synthetic)
     dec, cov = d["decision"], d["coverage"]
-    result = {"executed": executed, "runs": len(recorded), "outcomes": d["outcomes"],
+    result = {"executed": executed, "runs": len(raw), "outcomes": d["outcomes"],
               "contrasts": [c.model_dump() for c in contrasts], "backport": [b.model_dump() for b in backport],
               "recommendations": d["recommendations"]}
     for r in result["recommendations"]:
@@ -150,7 +148,8 @@ def draft_replies(record: dict, result: dict, runs: list[dict], plan: dict | Non
     cov = coverage_mod.summarise(record, result, result["recommendations"], runs, plan, retrieved, ledger=ledger)
     by_number = {i["number"]: i for i in decision["issues"]}
     replies = {i["number"]: compose(i, record, result["outcomes"], ledger["execution"]["accepted_runs"], link,
-                                    decision=by_number[i["number"]], synthetic=decision.get("synthetic"))
+                                    decision=by_number[i["number"]], synthetic=decision.get("synthetic"),
+                                    checks_skipped=decision.get("checks_skipped"))
                for i in cov["issues"]}
     return replies, cov
 

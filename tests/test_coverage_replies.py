@@ -93,21 +93,62 @@ def test_regeneration_writes_only_inside_regenerated():
         assert all("REGENERATED" in files[p] for p in files if p.startswith("drafts/"))
 
 
+def outcome_mismatches(d: Path) -> list[tuple]:
+    """Where the recorded outcomes.json of one investigation does not follow from its run.json files: every planned
+    experiment's outcome and, per version, its status, observed values and execution count, recomputed from the runs
+    the evidence ledger accepts (the path finalize takes)."""
+    record = json.loads((d / "investigation.json").read_text(encoding="utf-8"))
+    out = json.loads((d / "outcomes.json").read_text(encoding="utf-8"))
+    plan = json.loads((d / "plan.json").read_text(encoding="utf-8")) if (d / "plan.json").exists() else {}
+    approvals = json.loads((d / "approvals.json").read_text(encoding="utf-8")) if (d / "approvals.json").exists() else []
+    raw, folders = decision.read_runs(d)
+    led = decision.ledger(record, plan, raw, approvals, folders=folders)
+    runs = [ExecutionRun.model_validate(r) for r in decision.accepted_runs(raw, led)]
+    versions = [VersionRef.model_validate(v) for v in record["versions"]]
+    stored = {o["experiment_id"]: o for o in out["outcomes"] if o["experiment_id"]}
+    wrong = []
+    for e in record["experiments"]:
+        if e["role"] == "contrast":
+            continue
+        fresh = scenario_outcome(ExperimentSpec.model_validate(e), versions, runs).model_dump()
+        mine = stored.get(e["id"])
+        if mine is None or fresh["outcome"] != mine["outcome"]:
+            wrong.append((e["id"], "outcome", fresh["outcome"], (mine or {}).get("outcome")))
+            continue
+        for f, s in zip(fresh["versions"], mine["versions"], strict=True):
+            for key in ("version", "status", "observed", "executions"):
+                if f[key] != s[key]:
+                    wrong.append((e["id"], f["version"], key, f[key], s[key]))
+    return wrong
+
+
 def test_recorded_scenario_outcomes_match_a_fresh_computation_from_the_runs():
-    """The regenerated outputs reuse the recorded outcomes; those outcomes must follow from the recorded runs."""
-    for case in ("click-3030", "humanize-479"):
-        d = V2 / case / "after_merge"
-        record = json.loads((d / "investigation.json").read_text(encoding="utf-8"))
-        out = json.loads((d / "outcomes.json").read_text(encoding="utf-8"))
-        versions = [VersionRef.model_validate(v) for v in record["versions"]]
-        runs = [ExecutionRun.model_validate_json(p.read_text(encoding="utf-8")) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
-        stored = {o["experiment_id"]: o for o in out["outcomes"] if o["experiment_id"]}
-        for e in record["experiments"]:
-            if e["role"] == "contrast":
-                continue
-            fresh = scenario_outcome(ExperimentSpec.model_validate(e), versions, runs).model_dump()
-            assert fresh["outcome"] == stored[e["id"]]["outcome"], (case, e["id"])
-            assert [v["status"] for v in fresh["versions"]] == [v["status"] for v in stored[e["id"]]["versions"]]
+    """The regenerated outputs and the dashboard reuse the recorded outcomes; in every recorded investigation those
+    outcomes must follow from the recorded runs, value for value."""
+    checked = regenerate.investigations()
+    assert {d.relative_to(V2).as_posix() for d in checked} >= {
+        "click-3030/after_merge", "click-3030/at_merge", "humanize-479/after_merge", "humanize-479/after_merge-run1",
+        "humanize-479/at_merge", "kestra-231/after_merge", "kestra-231/at_merge"}
+    for d in checked:
+        assert outcome_mismatches(d) == [], d
+
+
+def test_a_changed_run_no_longer_matches_its_recorded_outcomes(tmp_path):
+    """The reviewer's mutation (the merge commit's #3050 observations set to the symptom value) and a quieter one (one
+    observation gone, every status unchanged) are both caught."""
+    import shutil
+
+    from tests.fixtures import counterfactuals as cf
+    d = cf.copy_click(tmp_path, "outcomes-check")
+    shutil.copy2(cf.CLICK / "outcomes.json", d / "outcomes.json")
+    assert outcome_mismatches(d) == []
+    for r in (1, 2):
+        cf.copy_observation(d, "i3050_s2", ("pre-fix", 1), ("fix", r))
+    assert any(m[0] == "i3050_s2" for m in outcome_mismatches(d))
+    quiet = cf.copy_click(tmp_path, "outcomes-check-quiet")
+    shutil.copy2(cf.CLICK / "outcomes.json", quiet / "outcomes.json")
+    cf.drop_observation(quiet, "8.3.1", 2, "i3050_s2")
+    assert ("i3050_s2", "8.3.1", "executions", 1, 2) in outcome_mismatches(quiet)
 
 
 def test_unexecuted_issues_never_claim_reproduction():
@@ -206,9 +247,12 @@ def _record(planned=True):
 
 
 def _run(version, cls="symptom", infra=False, returned="1", repeat=1):
+    """A run.json as execute.py writes it (every ExecutionRun field; the ledger rejects a malformed record)."""
     obs = {"experiment_id": "i7_s1", "spec_digest": "d", "returned": returned, "returned_type": "int",
            "returned_json": int(returned) if returned.isdigit() else returned, "classification": cls}
-    return {"version": version, "sha": SHA, "repeat": repeat, "observations": [obs], "infrastructure": infra,
+    return {"version": version, "sha": SHA, "repeat": repeat, "started_at": "", "finished_at": "", "duration_s": 1.0,
+            "exit_code": 0, "timed_out": False, "image": "i", "test_file": "t", "test_file_sha256": "x",
+            "evidence_dir": f"executions/{version}/run-{repeat}", "observations": [obs], "infrastructure": infra,
             "problems": ["container exited before writing results"] if infra else []}
 
 

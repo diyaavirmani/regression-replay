@@ -20,6 +20,15 @@ From those slots and the deterministic scenario outcomes the record keeps separa
 Missing required evidence always withholds closure, but only for the issue it belongs to: an unrelated incomplete
 issue never invalidates an issue whose required evidence is independently complete. Nothing here is specific to a
 case; the same inputs always give a byte-identical record (``dumps``).
+
+Every surface (finalize, the report, the evidence regeneration script and the dashboard build) passes the raw run.json
+objects to ``ledger``, which reads them strictly and the same way everywhere: a run counts only when its record is a
+well-formed ExecutionRun (a repeat of ``2.0`` or ``"2"`` is not the integer 2), it ran after the approval of the scope
+recomputed from plan.json, it finished after it started, it is stored where it says it ran (its ``run-N`` folder and
+its ``evidence_dir``), it is not a copy of another container, and a run-level problem (infrastructure, timeout, a
+listed problem) invalidates every observation it recorded, as execute.py does. Without plan.json nothing can be
+checked against the approved plan: the planned repeats come from the approved execution budget in investigation.json,
+the check is listed in ``checks_skipped`` and closure is withheld.
 """
 from __future__ import annotations
 
@@ -27,6 +36,7 @@ import ast
 import hashlib
 import json
 import re
+from datetime import datetime, timezone
 
 SCHEMA = "rr.decision/1"
 CLOSURE = "Evidence supports closure for the reported scenario"
@@ -175,27 +185,253 @@ def behaviour_key(o: dict) -> dict | None:
     return None if v is None else {"returned": v}
 
 
+# ------------------------------------------------------------------------------------------------ run records
+CLASSIFICATIONS = ("symptom", "expected", "other", "incompatible", "invalid")
+# ExecutionRun and Observation (investigate/models.py), read strictly: field -> (kind, required)
+RUN_FIELDS = {"version": ("str", True), "sha": ("str", True), "repeat": ("int", True), "started_at": ("str", True),
+              "finished_at": ("str", True), "duration_s": ("number", True), "exit_code": ("int?", True),
+              "timed_out": ("bool", True), "image": ("str", True), "test_file": ("str", True),
+              "test_file_sha256": ("str", True), "observations": ("list", False), "junit": ("str_dict", False),
+              "problems": ("str_list", False), "infrastructure": ("bool", False), "evidence_dir": ("str", False),
+              "imported_from": ("str?", False)}
+OBSERVATION_FIELDS = {"experiment_id": ("str", True), "spec_digest": ("str", True), "returned": ("str?", False),
+                      "returned_type": ("str?", False), "returned_json": ("any", False), "exception": ("str?", False),
+                      "message": ("str?", False), "warnings": ("str_list", False), "exit_code": ("int?", False),
+                      "output": ("str?", False), "classification": ("classification", False), "note": ("str", False)}
+KIND_TEXT = {"str": "a string", "str?": "a string or null", "int": "an integer", "int?": "an integer or null",
+             "number": "a number", "bool": "true or false", "list": "a list", "str_list": "a list of strings",
+             "str_dict": "an object of strings", "classification": "one of " + ", ".join(CLASSIFICATIONS)}
+UNREADABLE = "_unreadable"  # read_runs stands this key in for a run.json that is not a JSON object
+
+
+def _is_int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _kind_ok(kind: str, v) -> bool:
+    if kind == "str":
+        return isinstance(v, str)
+    if kind == "str?":
+        return v is None or isinstance(v, str)
+    if kind == "int":
+        return _is_int(v)
+    if kind == "int?":
+        return v is None or _is_int(v)
+    if kind == "number":
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+    if kind == "bool":
+        return isinstance(v, bool)
+    if kind == "list":
+        return isinstance(v, list)
+    if kind == "str_list":
+        return isinstance(v, list) and all(isinstance(x, str) for x in v)
+    if kind == "str_dict":
+        return isinstance(v, dict) and all(isinstance(k, str) and isinstance(x, str) for k, x in v.items())
+    if kind == "classification":
+        return isinstance(v, str) and v in CLASSIFICATIONS
+    return True
+
+
+def _shape(data: dict, fields: dict, where: str) -> list[str]:
+    out = [f"{where}{k} is missing" for k, (_, required) in fields.items() if required and k not in data]
+    out += [f"{where}{k} is {json.dumps(data[k], default=str)[:40]}, not {KIND_TEXT[kind]}"
+            for k, (kind, _) in fields.items() if k in data and not _kind_ok(kind, data[k])]
+    out += [f"{where}{k} is not a field of the record" for k in sorted(set(data) - set(fields))[:1]]
+    return out
+
+
+def record_problem(run) -> str | None:
+    """Why a run.json object is not a well-formed run record (ExecutionRun and its observations, read strictly: a
+    repeat of 2.0, "2" or true is not the integer 2, and no field is coerced). None when it is well formed. The ledger
+    applies this to the raw JSON on every surface, so a malformed run is rejected the same way everywhere and every
+    run it accepts also validates as an ExecutionRun."""
+    if not isinstance(run, dict):
+        return "malformed run record: not a JSON object"
+    if UNREADABLE in run:
+        return f"malformed run record: {run[UNREADABLE]}"
+    problems = _shape(run, RUN_FIELDS, "")
+    for j, o in enumerate(run.get("observations") if isinstance(run.get("observations"), list) else []):
+        if problems:
+            break
+        problems = [f"observation {j + 1} is not an object"] if not isinstance(o, dict) else \
+            _shape(o, OBSERVATION_FIELDS, f"observation {j + 1}: ")
+    return "malformed run record: " + "; ".join(problems[:3]) if problems else None
+
+
+def read_runs(inv_dir) -> tuple[list[dict], list[str]]:
+    """Every ``executions/<version>/run-N/run.json`` of an investigation as raw JSON (nothing coerced) and the folder
+    each was read from (``<version>/run-N``), for ``ledger(..., folders=...)``. A file that is not a JSON object is
+    kept as a stand-in the ledger rejects, never dropped and never a crash."""
+    from pathlib import Path
+    root = Path(inv_dir) / "executions"
+    runs, folders = [], []
+    for p in sorted(root.glob("*/run-*/run.json")):
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, ValueError, RecursionError) as exc:
+            data = {UNREADABLE: f"run.json could not be read ({type(exc).__name__})"}
+        runs.append(data if isinstance(data, dict) else {UNREADABLE: "run.json is not a JSON object"})
+        folders.append(p.parent.relative_to(root).as_posix())
+    return runs, folders
+
+
+def timestamp(value):
+    """A recorded ISO 8601 time as an aware datetime (UTC when it names no offset), or None. Times with different
+    precision (whole seconds, milliseconds) and offsets compare by the instant they name."""
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        t = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def run_problem(run: dict) -> str | None:
+    """The run-level problem execute.py records for a container (a listed problem, an infrastructure failure or a
+    timeout), or None. Any of them invalidates every observation of that run."""
+    if run.get("problems"):
+        return "; ".join(str(p) for p in run["problems"])[:200]
+    if run.get("infrastructure"):
+        return "infrastructure problem"
+    if run.get("timed_out"):
+        return "timeout: the run exceeded its time limit"
+    return None
+
+
+def _observations(run) -> list[dict]:
+    obs = run.get("observations") if isinstance(run, dict) else None
+    return [o for o in obs if isinstance(o, dict)] if isinstance(obs, list) else []
+
+
+_FOLDER = re.compile(r"run-(\d+)(?!\d)")
+
+
+def _folder_repeat(name: str) -> int | None:
+    m = _FOLDER.match(name or "")
+    return int(m.group(1)) if m else None
+
+
+def _location(run: dict, folder: str | None) -> str | None:
+    """Whether a run is stored where it says it ran: execute.py writes ``executions/<version>/run-<repeat>`` and
+    records that path as ``evidence_dir``. A record that names another version or repeat is contradictory."""
+    label, rep = run["version"], run["repeat"]
+    said = f"{label} repeat {rep}"
+    path = (run.get("evidence_dir") or "").replace("\\", "/").rstrip("/")
+    if path:
+        parts = path.split("/")
+        if len(parts) < 3 or parts[-3] != "executions" or parts[-2] != label or _folder_repeat(parts[-1]) != rep:
+            return f"contradictory: the run says it is {said}, but its evidence_dir is {path[-80:]}"
+    if folder is not None:
+        parts = folder.split("/")
+        if len(parts) != 2 or parts[0] != label or _folder_repeat(parts[1]) != rep:
+            return f"contradictory: the run says it is {said}, but it is stored in the folder executions/{folder}"
+    return None
+
+
+def _timing(run: dict, approval: dict, approved_at) -> str | None:
+    """A run must record when it ran, finish after it starts and, once an approval is checked, start after it."""
+    start_raw, finish_raw = run.get("started_at"), run.get("finished_at")
+    start, finish = timestamp(start_raw), timestamp(finish_raw)
+    if (start_raw and start is None) or (finish_raw and finish is None):
+        return "malformed run record: started_at or finished_at is not an ISO 8601 time"
+    if bool(start_raw) != bool(finish_raw):
+        return "contradictory: the run records only one of its start and finish times"
+    if start and finish and finish < start:
+        return f"contradictory: the run finished before it started ({finish_raw} < {start_raw})"
+    if approval["checked"]:
+        if start is None:
+            return "the run records no start time, so it cannot be shown to follow the approval"
+        if approved_at is None:
+            return "the matching approval records no valid time, so no run can be shown to follow it"
+        if start < approved_at[0]:
+            return f"stale: the run started at {start_raw}, before the approval at {approved_at[1]}"
+    return None
+
+
+# ------------------------------------------------------------------------------------------------ the approved plan
+PLAN_DEFAULTS = {"test_file": "", "test_file_sha256": "", "image": "", "cache_volume": "", "limits": {}, "services": [],
+                 "repeats": 2, "max_repeats": 2, "time_budget_s": 900, "max_executions": 0,
+                 "operations": ["prepare_workspace", "execute_experiment"]}  # InvestigationPlan's defaults
+MISSING_PLAN = "plan.json is missing, so the runs cannot be checked against the approved plan"
+SKIPPED = {
+    "plan": MISSING_PLAN + "; closure is withheld until it is restored",
+    "revision": "the plan names no approved revisions",
+    "digest": "the plan names no approved experiment digests",
+    "environment": "the plan names no approved image",
+    "test_file": "the plan names no approved test file digest",
+    "folder": "the run folders were not supplied",
+    "approval": "no approval records were supplied",
+}
+
+
+def plan_scope(plan: dict) -> dict:
+    """``InvestigationPlan.scope()`` (plan.py) for a plan as plan.json records it: everything its approval covers.
+    A plan written before plans recorded a profile fingerprint has no such key, and neither had the scope that was
+    approved for it."""
+    p = {**PLAN_DEFAULTS, **plan}
+    versions = [[v.get("label"), v.get("sha")] for v in p.get("versions") or [] if isinstance(v, dict)]
+    most = p["max_executions"]
+    if _is_int(most) and most <= 0 and _is_int(p["max_repeats"]):
+        most = len(versions) * p["max_repeats"]  # the plan's validator fills in the ceiling
+    scope = {"repository": p.get("repository"), "pr": p.get("pr_url"), "profile_fingerprint": p.get("profile_fingerprint"),
+             "versions": versions,
+             "experiments": sorted(([e.get("id"), e.get("template"), fingerprint(e)] for e in p.get("experiments") or []
+                                    if isinstance(e, dict)), key=lambda x: (str(x[0]), str(x[1]), x[2])),
+             "test_file": p["test_file"], "test_file_sha256": p["test_file_sha256"], "image": p["image"],
+             "cache_volume": p["cache_volume"], "limits": p["limits"], "services": p["services"], "repeats": p["repeats"],
+             "max_repeats": p["max_repeats"], "time_budget_s": p["time_budget_s"], "max_executions": most,
+             "operations": p["operations"], "network": "none"}
+    if "profile_fingerprint" not in plan:
+        del scope["profile_fingerprint"]
+    return scope
+
+
+def plan_scope_digest(plan: dict) -> str:
+    """The scope digest an approval of this plan.json carries (``digest(InvestigationPlan.scope())``)."""
+    return digest(plan_scope(plan))
+
+
+def skipped_line(skipped: list[str], planned: bool) -> str:
+    """The one line every surface shows when a check could not run on planned evidence, or ''."""
+    if not planned or not skipped:
+        return ""
+    return "Checks skipped: " + "; ".join(f"{name} ({SKIPPED.get(name, 'not described by the plan')})" for name in skipped) + "."
+
+
 # ------------------------------------------------------------------------------------------------ evidence ledger
-def planned_repeats(plan: dict | None, runs: list[dict]) -> int:
+def planned_repeats(plan: dict | None, runs: list[dict], record: dict | None = None) -> int:
+    """The planned repeat count of the approved scope: plan.json's ``repeats``; without plan.json, the approved
+    execution budget in investigation.json over the approved versions; never the highest repeat that was recorded,
+    unless neither exists."""
     value = (plan or {}).get("repeats")
-    if isinstance(value, int) and value > 0:
+    if _is_int(value) and value > 0:
         return value
-    return max((r.get("repeat", 1) for r in runs if isinstance(r.get("repeat"), int)), default=1) or 1
+    approved = (record or {}).get("plan") or {}
+    budget, versions = approved.get("executions_max"), len((record or {}).get("versions") or [])
+    if _is_int(budget) and budget > 0 and versions:
+        return -(-budget // versions)
+    return max([1] + [r["repeat"] for r in runs if isinstance(r, dict) and _is_int(r.get("repeat"))])
 
 
 def _run_order(labels: list[str]):
     def key(item):
         i, r = item
-        label = r.get("version")
-        return (labels.index(label) if label in labels else len(labels), str(label), r.get("repeat") or 0,
+        r = r if isinstance(r, dict) else {}
+        label, rep = r.get("version"), r.get("repeat")
+        return (labels.index(label) if label in labels else len(labels), str(label), rep if _is_int(rep) else 0,
                 str(r.get("started_at") or ""), digest(r), i)
     return key
 
 
-def ledger(record: dict, plan: dict | None, runs: list[dict], approvals: list[dict] | None = None) -> dict:
-    """Match every recorded observation to an approved slot (experiment, version, repeat). Checks that the plan does
-    not describe (revision, environment, digest) are listed in ``checks_skipped`` instead of being assumed to pass."""
+def ledger(record: dict, plan: dict | None, runs: list[dict], approvals: list[dict] | None = None,
+           folders: list[str] | None = None) -> dict:
+    """Match every recorded observation to an approved slot (experiment, version, repeat). ``runs`` are the raw
+    run.json objects; ``folders`` the ``<version>/run-N`` folder each was read from (``read_runs``). Checks that the
+    inputs do not allow (revision, environment, digest, folder, approval, the plan itself) are listed in
+    ``checks_skipped`` instead of being assumed to pass."""
     plan = plan or {}
+    plan_missing = not plan and bool(record.get("plan") or record.get("experiments"))
     versions = plan.get("versions") or record.get("versions") or []
     labels = [v["label"] for v in versions]
     experiments = plan.get("experiments") or record.get("experiments") or []
@@ -204,29 +440,50 @@ def ledger(record: dict, plan: dict | None, runs: list[dict], approvals: list[di
     scenario_of = {e["id"]: e.get("scenario_id", e["id"]) for e in experiments}
     approved_sha = {v["label"]: v.get("sha") for v in plan.get("versions") or []}
     approved_fp = {e["id"]: fingerprint(e) for e in plan.get("experiments") or []}
-    repeats = planned_repeats(plan, runs)
-    max_repeats = plan.get("max_repeats") if isinstance(plan.get("max_repeats"), int) else None
+    repeats = planned_repeats(plan, runs, record)
+    max_repeats = plan.get("max_repeats") if _is_int(plan.get("max_repeats")) else None
     image, test_sha = plan.get("image") or None, plan.get("test_file_sha256") or None
-    checks, skipped = ["version", "repeat", "duplicate", "conflict"], []
-    for name, on in (("revision", approved_sha), ("digest", approved_fp), ("environment", image), ("test_file", test_sha)):
+    checks, skipped = ["record", "version", "repeat", "timing", "duplicate", "evidence_dir", "conflict", "run_problem"], []
+    if plan_missing:
+        skipped.append("plan")
+    for name, on in (("revision", approved_sha), ("digest", approved_fp), ("environment", image), ("test_file", test_sha),
+                     ("folder", folders is not None)):
         (checks if on else skipped).append(name)
     scope_digest = (record.get("plan") or {}).get("scope_digest")
+    plan_digest = plan_scope_digest(plan) if plan else None
+    approved_at = None
     if approvals is None:
-        approval = {"checked": False, "approved": None, "scope_digest": scope_digest, "approved_by": []}
+        approval = {"checked": False, "approved": None, "scope_digest": scope_digest, "plan_digest": plan_digest,
+                    "approved_by": [], "reason": "no approval records were supplied"}
         skipped.append("approval")
     else:
-        match = [a for a in approvals if scope_digest and a.get("scope_digest") == scope_digest]
-        approval = {"checked": True, "approved": bool(match), "scope_digest": scope_digest,
-                    "approved_by": sorted({a.get("approved_by", "") for a in match})}
+        # the approval must cover the plan as recorded now: its scope digest is recomputed from plan.json (without
+        # plan.json only the digest investigation.json recorded is left, and the plan check is skipped)
+        wanted = plan_digest if plan else scope_digest
+        why = ""
+        if plan and scope_digest and plan_digest != scope_digest:
+            why = "plan.json does not match the scope digest recorded in investigation.json"
+        match = [a for a in approvals if isinstance(a, dict) and wanted and a.get("scope_digest") == wanted] if not why else []
+        if not match and not why:
+            why = "no recorded approval matches the scope of " + ("plan.json" if plan else "the investigation record")
+        times = sorted((t, a.get("approved_at")) for a in match for t in [timestamp(a.get("approved_at"))] if t)
+        approved_at = times[0] if times else None
+        approval = {"checked": True, "approved": bool(match), "scope_digest": scope_digest, "plan_digest": plan_digest,
+                    "approved_by": sorted({str(a.get("approved_by", "")) for a in match}), "reason": why}
         checks.append("approval")
 
     rejected_runs, duplicate_runs, accepted = [], [], []
+    not_counted: dict = {}  # (version, repeat) -> why the run recorded for it does not count
     containers: dict = {}
     for i, r in sorted(enumerate(runs), key=_run_order(labels)):
+        reason = record_problem(r)
+        r = r if isinstance(r, dict) else {}
         label, rep = r.get("version"), r.get("repeat")
         where = {"version": label, "repeat": rep}
-        reason = None
-        if label not in labels:
+        slot = (label, rep) if isinstance(label, str) and _is_int(rep) else None
+        if reason:
+            pass
+        elif label not in labels:
             reason = "the version is not in the approved plan"
         elif approved_sha and r.get("sha") != approved_sha.get(label):
             reason = (f"wrong revision: ran {str(r.get('sha'))[:12]}, but the approved {label} revision is "
@@ -235,36 +492,52 @@ def ledger(record: dict, plan: dict | None, runs: list[dict], approvals: list[di
             reason = f"environment differs from the approved one (image {str(r.get('image'))[:40]})"
         elif test_sha and r.get("test_file_sha256") != test_sha:
             reason = "the rendered test file differs from the approved one"
-        elif not isinstance(rep, int) or rep < 1 or (max_repeats is not None and rep > max_repeats):
+        elif rep < 1 or (max_repeats is not None and rep > max_repeats):
             reason = "the repeat is outside the approved scope"
         elif approval["checked"] and not approval["approved"]:
-            reason = "no recorded approval matches the plan scope"
+            reason = "no recorded approval matches the plan scope" + (f" ({approval['reason']})" if approval["reason"] else "")
+        else:
+            reason = _timing(r, approval, approved_at)
         if reason:
             rejected_runs.append({**where, "reason": reason})
+            if slot:
+                not_counted.setdefault(slot, reason)
             continue
+        # one container is one run: a second record of the same container is a copy, wherever it claims to belong
         container = (label, r.get("sha"), r.get("started_at"), r.get("finished_at")) if r.get("started_at") else None
         if container is not None and container in containers:
             first = containers[container]
-            duplicate_runs.append({**where, "reason": f"a copy of the run recorded as {first[0]} repeat {first[1]}; "
-                                   "counted once"})
+            reason = f"a copy of the run recorded as {first[0]} repeat {first[1]}; counted once"
+            duplicate_runs.append({**where, "reason": reason})
+            not_counted.setdefault(slot, reason)
+            continue
+        reason = _location(r, folders[i] if folders is not None and i < len(folders) else None)
+        if reason:
+            rejected_runs.append({**where, "reason": reason})
+            not_counted.setdefault(slot, reason)
             continue
         if container is not None:
             containers[container] = (label, rep)
         accepted.append((i, r))
 
     started = {(r["version"], r["repeat"]) for _, r in accepted}
-    run_problem = {}
+    problem_of = {}
     for _, r in accepted:
-        if r.get("infrastructure") or r.get("problems"):
-            run_problem.setdefault((r["version"], r["repeat"]), "; ".join(r.get("problems") or ["infrastructure problem"])[:200])
+        if run_problem(r):
+            problem_of.setdefault((r["version"], r["repeat"]), run_problem(r))
     candidates: dict = {}
     rejected_obs = []
     for i, r in accepted:
+        trouble = run_problem(r)
         for j, o in enumerate(r.get("observations") or []):
             eid = o.get("experiment_id")
             where = {"experiment_id": eid, "version": r["version"], "repeat": r["repeat"]}
             if eid not in roles:
                 rejected_obs.append({**where, "reason": "the experiment is not in the approved plan"})
+                continue
+            if trouble:  # execute.py: a run-level problem invalidates every observation from that container
+                rejected_obs.append({**where, "reason": f"run-level problem: {trouble}"})
+                candidates.setdefault((eid, r["version"], r["repeat"]), []).append((i, j, o, "run_problem"))
                 continue
             if approved_fp and o.get("spec_digest") != approved_fp.get(eid):
                 rejected_obs.append({**where, "reason": "stale: the observation does not carry the approved spec digest"})
@@ -282,9 +555,13 @@ def ledger(record: dict, plan: dict | None, runs: list[dict], approvals: list[di
                 distinct = {_dump({k: v for k, v in c[2].items() if k != "note"}) for c in usable}
                 state, note, chosen = None, "", None
                 if (label, rep) not in started:
-                    state, note = "missing", "no accepted run for this version and repeat"
+                    why = not_counted.get((label, rep))
+                    state, note = "missing", (f"the run recorded for this version and repeat does not count: {why}" if why
+                                              else "no accepted run for this version and repeat")
                 elif not cands:
                     state, note = "not_recorded", "the run recorded no observation for this experiment"
+                elif not usable and any(c[3] == "run_problem" for c in cands):
+                    state, note = "invalid", f"run-level problem: {problem_of.get((label, rep), 'run-level problem')}"
                 elif not usable:
                     state, note = "stale", "the observation does not carry the approved spec digest"
                 elif len(distinct) > 1:
@@ -298,14 +575,14 @@ def ledger(record: dict, plan: dict | None, runs: list[dict], approvals: list[di
                         state, note = "incompatible", chosen[2].get("note") or ""
                     else:
                         state = "invalid"
-                        note = chosen[2].get("note") or run_problem.get((label, rep)) or "invalid observation"
+                        note = chosen[2].get("note") or problem_of.get((label, rep)) or "invalid observation"
                     if len(usable) > 1:
                         note = (note + "; " if note else "") + f"{len(usable) - 1} duplicate record(s) counted once"
                 if chosen is not None:
                     keep[(chosen[0], chosen[1])] = None
                 for c in cands:
                     if chosen is None or (c[0], c[1]) != (chosen[0], chosen[1]):
-                        if state in ("conflicting", "stale"):
+                        if state in ("conflicting", "stale") or (state == "invalid" and chosen is None):
                             keep[(c[0], c[1])] = f"rejected: {note}"
                 slots.append({"experiment_id": eid, "scenario_id": scenario_of[eid], "role": roles[eid], "version": label,
                               "repeat": rep, "required": rep <= repeats, "state": state, "note": note,
@@ -329,15 +606,16 @@ def ledger(record: dict, plan: dict | None, runs: list[dict], approvals: list[di
     return {
         "labels": labels, "repeats": repeats, "max_repeats": max_repeats, "experiments": exp_ids, "roles": roles,
         "scenario_of": scenario_of, "checks": checks, "checks_skipped": skipped, "approval": approval,
+        "scope_problems": [MISSING_PLAN] if plan_missing else [],
         "slots": slots, "consistency": {f"{e}@{v}": c for (e, v), c in sorted(consistency.items())},
-        "keep": keep, "accepted_index": [i for i, _ in accepted],
+        "keep": keep, "accepted_index": [i for i, _ in accepted], "not_counted": not_counted,
         "execution": {
             "status": status, "planned_runs": planned_runs, "recorded_runs": len(runs),
             "accepted_runs": len(accepted), "started_runs": len({k for k in started if k[1] <= repeats}),
-            "runs_without_problems": sum(1 for _, r in accepted if not r.get("infrastructure") and not r.get("problems")),
+            "runs_without_problems": sum(1 for _, r in accepted if not run_problem(r)),
             "rejected_runs": rejected_runs, "duplicate_runs": duplicate_runs,
             "planned_observations": len(required),
-            "recorded_observations": sum(len(r.get("observations") or []) for r in runs),
+            "recorded_observations": sum(len(_observations(r)) for r in runs),
             "completed_observations": sum(s["state"] not in ("missing", "not_recorded") for s in required),
             "accepted_observations": sum(s["state"] == "valid" for s in required),
             "settled_observations": settled,
@@ -347,8 +625,9 @@ def ledger(record: dict, plan: dict | None, runs: list[dict], approvals: list[di
 
 
 def accepted_runs(runs: list[dict], led: dict) -> list[dict]:
-    """The runs with only the evidence the ledger accepted: rejected runs and duplicate copies removed, stale or
-    conflicting observations marked invalid with the reason, so outcomes are computed from accepted evidence only."""
+    """The runs with only the evidence the ledger accepted: rejected runs and duplicate copies removed; stale or
+    conflicting observations, and those of a run with a run-level problem, marked invalid with the reason; so outcomes
+    are computed from accepted evidence only."""
     out = []
     for i in sorted(led["accepted_index"]):
         r = dict(runs[i])
@@ -388,16 +667,22 @@ def issue_evidence(number: int, led: dict, versions: list[dict] | None = None) -
                 "note": s["note"]} for s in req if s["state"] not in SETTLED]
     remaining = []
     order = {label: i for i, label in enumerate(led["labels"])}
+    not_counted = led.get("not_counted") or {}
     if req and all(s["state"] == "missing" for s in req):  # nothing ran at all: one line, not one per repeat
+        refused = sorted({why for why in not_counted.values()})
         remaining.append(f"no accepted run for any of the {len(led['labels'])} approved versions x {led['repeats']} "
-                         "repeats; run the approved experiments")
+                         "repeats; run the approved experiments"
+                         + (f" ({len(not_counted)} recorded run(s) do not count: {refused[0][:160]})" if refused else ""))
     else:
         for (label, rep), ss in sorted(by_repeat.items(), key=lambda kv: (order.get(kv[0][0], 99), kv[0][1])):
             bad = [x for x in ss if x["required"] and x["state"] not in SETTLED]
             if not bad:
                 continue
             name = _version_name(label, vby)
-            if all(x["state"] == "missing" for x in bad):
+            if all(x["state"] == "missing" for x in bad) and (label, rep) in not_counted:
+                remaining.append(f"{name} repeat {rep}: the recorded run does not count "
+                                 f"({not_counted[(label, rep)][:160]}); run this repeat again")
+            elif all(x["state"] == "missing" for x in bad):
                 remaining.append(f"{name} repeat {rep}: no accepted run; run the approved experiments for this repeat")
             else:
                 states = sorted({x["state"] for x in bad})
@@ -410,11 +695,14 @@ def issue_evidence(number: int, led: dict, versions: list[dict] | None = None) -
               "valid": sum(s["state"] == "valid" for s in req),
               "consistent": sum(s["state"] == "valid" and led["consistency"].get(f"{s['experiment_id']}@{s['version']}")
                                 == "consistent" for s in req)}
+    # evidence that cannot be checked against the approved scope (no plan.json) is never complete
+    scope = list(led.get("scope_problems") or []) if required else []
     return {"planned": bool(required), "required_experiments": len(required), "planned_observations": len(req),
             "stages": stages,
             "settled_observations": sum(s["state"] in SETTLED for s in req),
             "valid_observations": sum(s["state"] == "valid" for s in req),
-            "complete": bool(required) and all(s["state"] in SETTLED for s in req),
+            "complete": bool(required) and all(s["state"] in SETTLED for s in req) and not scope,
+            "scope_problems": scope,
             "missing": missing, "repeats_by_version": repeats_by_version, "remaining_checks": remaining,
             "inconsistent": inconsistent, "uncomparable": uncomparable}
 
@@ -597,8 +885,11 @@ def assess_issue(number: int, record: dict, outcomes: list[dict], evidence: dict
             review.append("some values have no stable representation and were not compared: "
                           + ", ".join(evidence["uncomparable"][:4]))
         if not evidence["complete"]:
-            gap = (f"required evidence incomplete: {evidence['settled_observations']} of {evidence['planned_observations']} "
-                   "planned observations have a valid result")
+            counted = (f"required evidence incomplete: {evidence['settled_observations']} of "
+                       f"{evidence['planned_observations']} planned observations have a valid result")
+            scope = evidence.get("scope_problems") or []
+            gap = "; ".join(scope + ([counted] if evidence["settled_observations"] < evidence["planned_observations"]
+                                     or not scope else []))
             review.append(gap)
             # keep findings that do not rest on the incomplete runs: a symptom measured with the fix, a contradiction,
             # a report the templates cannot run, or a disputed expectation; withhold everything else
@@ -704,6 +995,9 @@ def build(record: dict, led: dict, outcomes: list[dict], recommendations: list[d
         review = list(a["review"])
         if attr.get("merge") in ("unknown", "mixed") and closure == "supported":
             review.append("the fix cannot be attributed to the PR: " + attr["basis"])
+        refused = {(m["version"], m["repeat"]): m["note"] for m in ev["missing"] if m["state"] == "missing"
+                   and m["note"].startswith("the run recorded for this version and repeat does not count")}
+        review += [f"{v} repeat {rep}: {note}"[:240] for (v, rep), note in sorted(refused.items())][:3]
         rel = related.get(number, {})
         extraction = [(scen.get(sid) or {}).get("extraction") or {} for sid in a["report_scenarios"]]
         dispute = {"disputed": any(x.get("disputed") for x in extraction),
@@ -732,7 +1026,8 @@ def build(record: dict, led: dict, outcomes: list[dict], recommendations: list[d
     counts["attribution"] = {k: sum(i["attribution"].get("merge") == k for i in issues) for k in ATTRIBUTION + ("mixed",)}
     ex = led["execution"]
     incomplete = [i["number"] for i in issues if i["evidence"]["planned"] and not i["evidence"]["complete"]]
-    scope = "complete" if ex["status"] == "complete" and not incomplete else "incomplete" if led["experiments"] else "not_planned"
+    scope = ("complete" if ex["status"] == "complete" and not incomplete and not led["scope_problems"]
+             else "incomplete" if led["experiments"] else "not_planned")
     return {
         "schema": SCHEMA, "synthetic": synthetic,
         "investigation": {"repository": record.get("repository"), "pr": (record.get("pr") or {}).get("number"),
@@ -742,7 +1037,7 @@ def build(record: dict, led: dict, outcomes: list[dict], recommendations: list[d
         "plan": {"versions": led["labels"], "repeats": led["repeats"], "max_repeats": led["max_repeats"],
                  "experiments": len(led["experiments"]), "planned_runs": ex["planned_runs"],
                  "planned_observations": ex["planned_observations"]},
-        "checks": led["checks"], "checks_skipped": led["checks_skipped"],
+        "checks": led["checks"], "checks_skipped": led["checks_skipped"], "scope_problems": led["scope_problems"],
         "execution": {k: v for k, v in ex.items()},
         "consistency": {k: v for k, v in led["consistency"].items() if v != "consistent"},
         "counts": counts, "issues": issues,

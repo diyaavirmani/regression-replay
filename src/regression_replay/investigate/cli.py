@@ -270,7 +270,7 @@ def cmd_run(args) -> int:
     except ExecutionBlocked as exc:
         print(f"BLOCKED: {exc}")
         return 3
-    finalize(inv, repo, runs)
+    finalize(inv, repo)  # from the run.json files execute() wrote, exactly as investigation-report reads them
     print(f"{len(runs)} runs; report: {write(inv)}")
     return decision_summary(inv)
 
@@ -367,10 +367,16 @@ def decision_summary(inv: Path) -> int:
         ev = i["evidence"]
         counts = f"{ev['settled_observations']}/{ev['planned_observations']} observations" if ev["planned"] else "not planned"
         print(f"#{i['number']}: {i['status']} ({counts}) -> {i['action']}" + ("; review required" if i["review_required"] else ""))
+    from .decision import skipped_line
+    skipped = skipped_line(dec.get("checks_skipped") or [], bool((dec.get("plan") or {}).get("experiments")))
+    if skipped:
+        print(skipped)
     if dec["scope_status"] != "incomplete":
         return 0
     which = ", ".join(f"#{n}" for n in dec["incomplete_issues"])
-    print("scope incomplete: " + (f"required evidence is missing for {which}; closure is withheld for those issues"
-                                  if which else "planned experiments outside the selected issues did not all run")
+    problems = "; ".join(dec.get("scope_problems") or [])
+    print("scope incomplete: " + (f"{problems}; closure is withheld for {which}" if problems and which else
+                                  f"required evidence is missing for {which}; closure is withheld for those issues"
+                                  if which else problems or "planned experiments outside the selected issues did not all run")
           + f" (decision.json scope_status=incomplete; exit status {EXIT_INCOMPLETE})")
     return EXIT_INCOMPLETE

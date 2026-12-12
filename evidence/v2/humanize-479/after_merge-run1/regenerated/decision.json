@@ -5,17 +5,24 @@
    "Diya Virmani"
   ],
   "checked": true,
+  "plan_digest": "4dc33d0fcfac84a48bd48c0279da77f3da8988a21ef48978671ee896de966a29",
+  "reason": "",
   "scope_digest": "4dc33d0fcfac84a48bd48c0279da77f3da8988a21ef48978671ee896de966a29"
  },
  "checks": [
+  "record",
   "version",
   "repeat",
+  "timing",
   "duplicate",
+  "evidence_dir",
   "conflict",
+  "run_problem",
   "revision",
   "digest",
   "environment",
   "test_file",
+  "folder",
   "approval"
  ],
  "checks_skipped": [],
@@ -935,6 +942,7 @@
      }
     },
     "required_experiments": 6,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 60,
@@ -1083,6 +1091,7 @@
   ]
  },
  "schema": "rr.decision/1",
+ "scope_problems": [],
  "scope_status": "incomplete",
  "source": "evidence/v2/humanize-479/after_merge-run1",
  "synthetic": null

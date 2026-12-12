@@ -3,13 +3,20 @@
   "approved": false,
   "approved_by": [],
   "checked": true,
+  "plan_digest": null,
+  "reason": "no recorded approval matches the scope of the investigation record",
   "scope_digest": null
  },
  "checks": [
+  "record",
   "version",
   "repeat",
+  "timing",
   "duplicate",
+  "evidence_dir",
   "conflict",
+  "run_problem",
+  "folder",
   "approval"
  ],
  "checks_skipped": [
@@ -121,6 +128,7 @@
      }
     },
     "required_experiments": 0,
+    "scope_problems": [],
     "settled_observations": 0,
     "stages": {
      "completed": 0,
@@ -253,6 +261,7 @@
   ]
  },
  "schema": "rr.decision/1",
+ "scope_problems": [],
  "scope_status": "not_planned",
  "source": "evidence/v2/kestra-231/after_merge",
  "synthetic": null
