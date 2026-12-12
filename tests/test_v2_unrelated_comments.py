@@ -118,3 +118,30 @@ def test_a_comment_failing_on_the_reported_version_is_not_unrelated():
 def test_a_same_problem_remark_overrides_a_version_difference():
     sc, = comment_scenarios(doc("Same problem here. With click 8.2.1 this option fails:" + CODE, 2, "bob"))
     assert not sc.extraction.get("unrelated_reason")
+
+
+@pytest.mark.parametrize("text", [
+    "There is no way this is a different issue, here is mine:",
+    "Nobody said this was a separate bug; my example:",
+    "Hard to believe this is a different issue. Mine:",
+    "I doubt this is a separate issue. Mine:",
+    "The failure also shows up in another code path:",
+    "As mentioned in another issue, this breaks:",
+    "A different issue was closed last week, but this still fails:",
+])
+def test_doubt_far_negation_and_mentions_of_other_issues_record_nothing(text):
+    """Marking a comment unrelated lets it stop blocking closure, so only a plain statement about the comment's own
+    case counts: negation anywhere before it, doubt, and sentences about some other issue never do."""
+    sc, = comment_scenarios(doc(text + CODE, 2, "bob"))
+    assert not sc.extraction.get("unrelated_reason"), sc.extraction.get("unrelated_evidence")
+
+
+@pytest.mark.parametrize("text", [
+    "This is definitely a different issue. Mine:",
+    "My case is unrelated to this issue:",
+    "This is a separate bug, so I opened nothing yet:",
+])
+def test_plain_statements_about_the_comment_s_own_case_still_count(text):
+    sc, = comment_scenarios(doc(text + CODE, 2, "bob"))
+    assert sc.extraction["unrelated_evidence"]["basis"] == "statement"
+
