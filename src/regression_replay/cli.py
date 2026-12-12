@@ -243,6 +243,31 @@ def cmd_prepare(args) -> int:
     return 0 if result.exit_code == 0 else 1
 
 
+def cmd_profile(args) -> int:
+    """Draft a profile from a clone's committed files, or check one statically (no repository code runs)."""
+    from . import scaffold
+    if args.profile_command == "init":
+        out = Path(args.out)
+        if out.exists() and not args.force:
+            print(f"{out} already exists; nothing was written (pass --force to replace it)")
+            return 2
+        text = scaffold.draft(Path(args.repo), args.name, args.revision)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8", newline="\n")
+        print(f"Drafted {out} from {args.name} (committed files only; no repository code ran).")
+        print(f"Next: resolve its TODO lines, then rr profile check {out} --repo {args.repo}")
+        return 0
+    checks = scaffold.check(Path(args.profile), Path(args.repo) if args.repo else None, args.revision)
+    for c in checks:
+        print(f"  {c.status.upper():4}  {c.name:16} {c.detail}")
+        if c.status == "fail":
+            print(f"        Remedy: {c.remedy}")
+    failed = [c for c in checks if c.status == "fail"]
+    print("\n" + (f"{len(failed)} check(s) failed." if failed else
+                  "No failing check. Next: rr doctor --profile ... --repo ... and rr prepare (networked, needs approval)."))
+    return 1 if failed else 0
+
+
 def _agent(args) -> Agent:
     return Agent(Path(args.repo), Path(args.profile), _runs_dir(getattr(args, "runs_dir", None)), model=args.model,
                  sie_client=client_from_args(args, log=_stderr))
@@ -626,6 +651,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--ca-bundle", metavar="PEM", help="trust this managed network's CA bundle during preparation "
                    "(certificate verification stays on; its sha256 is part of the approval)")
     p.set_defaults(func=cmd_prepare)
+    p = sub.add_parser("profile", help="draft a profile from a clone's committed files, or check one (no code runs)")
+    psub = p.add_subparsers(dest="profile_command", required=True)
+    q = psub.add_parser("init", help="draft profile.toml from pyproject.toml and the file tree at one revision")
+    q.add_argument("--repo", required=True)
+    q.add_argument("--name", required=True, help="owner/repository as on GitHub")
+    q.add_argument("--out", required=True)
+    q.add_argument("--revision", default="HEAD")
+    q.add_argument("--force", action="store_true", help="replace an existing file")
+    q = psub.add_parser("check", help="validate a profile, and its fit to a clone when --repo is given")
+    q.add_argument("profile")
+    q.add_argument("--repo")
+    q.add_argument("--revision", default="HEAD")
+    p.set_defaults(func=cmd_profile)
     p = sub.add_parser("discover", help="V1: list the candidate tests for a fix (read-only)")
     common(p)
     p.add_argument("--baseline", required=True)
