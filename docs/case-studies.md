@@ -1,6 +1,6 @@
 # Three ways to check a bug fix
 
-[Back to the project](../README.md) · [Recorded dashboard](https://diyaavirmani.github.io/regression-replay/) · [How to reproduce the runs](reproduce.md)
+[Back to the project](../README.md) · [How to reproduce the runs](reproduce.md)
 
 ## Click
 
@@ -8,13 +8,13 @@
 
 ### Follow a report from search to reply
 
-1. Open [Bug reports](https://diyaavirmani.github.io/regression-replay/#reports) and search for **3050**. This is one of nine reports selected from 21 related issues in the recorded investigation.
-2. Open the report. Leaving out an option on Click 8.2.2 produced the text `"False"`. Programs can treat that nonempty string as true. After the merge, Click returned `None` for the same input.
-3. Choose **Draft reply**. Check the affected versions against the [saved measurements](../evidence/rerun/click-3030-20261212/drafts/issue-3050.md). Editing the draft changes only your browser tab.
+1. Open the [Click investigation](../evidence/rerun/click-3030-20261212/report.md) and find **#3050**. This is one of nine reports selected from 21 related issues in the recorded investigation.
+2. Leaving out an option on Click 8.2.2 produced the text `"False"`. Programs can treat that nonempty string as true. After the merge, Click returned `None` for the same input.
+3. Compare the [draft reply](../evidence/rerun/click-3030-20261212/drafts/issue-3050.md) with the measurements under **Full measurements**. The agent leaves the draft for a maintainer to review.
 
 ### Why changing one argument matters
 
-[Issue #3085](https://github.com/pallets/click/issues/3085) described an option that could be given without a value. The original dashboard recording used an empty argument list for its main check. A separate check captured the failure. The December 12 rerun used the reporter's arguments as the main check and kept two nearby examples for comparison.
+[Issue #3085](https://github.com/pallets/click/issues/3085) described an option that could be given without a value. The original investigation used an empty argument list for its main check. A separate check captured the failure. The December 12 rerun used the reporter's arguments as the main check and kept two nearby examples for comparison.
 
 | Command | Before #3030 | At the merge | What changed |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ The rerun measured the option values in the reporter's configuration. The error 
 
 **Can two passing tests prove different things?** [Kestra MongoDB issue #216](https://github.com/kestra-io/plugin-mongodb/issues/216) described two places a missing value could appear. [PR #231](https://github.com/kestra-io/plugin-mongodb/pull/231) added a test for each. Both failed twice before the change and passed twice afterward.
 
-Open the [recorded comparison](https://diyaavirmani.github.io/regression-replay/#replays/kestra-231/matrix). Switch between **Null inside** and **Null beside**. The same two tests stay on screen, but the matching test changes.
+Compare the [two test attempts](../evidence/rerun/README.md). The location of the null determines which test reproduces the reported behavior.
 
 | Reported input | Which test exercises it? |
 | --- | --- |

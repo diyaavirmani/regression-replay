@@ -12,8 +12,8 @@ RESULTS = ROOT / "benchmarks" / "results"
 
 
 def test_organizer_format():
-    # The overview follows the title and description directly.
-    overview = README.split("\n\n", 3)[2].splitlines()
+    intro = README.split("## Use case", 1)[0]
+    overview = [line for line in intro.splitlines() if line.startswith("|")]
     assert overview[0] == "| Step | What happens |"
     labels = ["Workflow", "Input", "Action", "Proof"]
     for label, row in zip(labels, overview[2:], strict=True):
@@ -52,7 +52,7 @@ def test_control_comparison_matches_metrics():
 def test_click_summary_matches_the_rerun():
     run = json.loads((ROOT / "evidence/rerun/click-3030-20261212/decision.json").read_text(encoding="utf-8"))
     counts, plan = run["counts"], run["plan"]
-    summary = README.split("## Which bugs did Click #3030 fix?", 1)[1].split("## Quick start", 1)[0]
+    summary = README.split("## Use case", 1)[1].split("## Superlinked SIE Integration", 1)[0]
     assert f"**{counts['selected']} reports**" in summary
     assert f"**{plan['experiments']} experiments across {len(plan['versions'])} revisions**" in summary
     assert run["execution"]["accepted_runs"] == plan["planned_runs"]
@@ -60,22 +60,21 @@ def test_click_summary_matches_the_rerun():
     assert f"**{counts['attribution']['regressed_by_pr']}** reports showed" in summary
     other = counts["not_executable"] + counts["needs_clarification"] + counts["insufficient_information"]
     assert f"remaining **{other}**" in summary
-    assert f"**{counts['closure_supported']} of {counts['selected']}**" in README.split("## Links", 1)[0]
+    assert f"**{counts['closure_supported']} of {counts['selected']}**" in README.split("## Use case", 1)[0]
 
 
 def test_current_results_include_false_verifications_and_valid_cases():
     scores = ROOT / "benchmarks/v3/results/executed-2026-12-12.scores.json"
     group = json.loads(scores.read_text(encoding="utf-8"))["groups"]["executed-bm25#1"]
     metrics = group["aggregate"]["all"]
-    row = next(line for line in README.splitlines() if "previously unseen reports" in line)
-    assert f"{group['cases_scored']} previously unseen reports" in row
+    results = README.split("## Results", 1)[1].split("<details>", 1)[0]
+    assert f"{group['cases_scored']} previously unseen reports" in results
     baseline = metrics["red_to_green_baseline"]["plain_first"]
-    false = baseline["false_verification_strict"]["numerator"]
-    valid = baseline["valid_positives_accepted"]["numerator"]
-    assert f"accepted {false} and {valid} respectively" in row
-    for metric, label in [("false_verification_strict", "misleading"), ("valid_positives_accepted", "valid")]:
-        score = metrics[metric]
-        assert f"{score['numerator']} of {score['denominator']} {label} cases" in row
+    for label, scores in (("Regression Replay (rules v3)", metrics), ("Simple fail-then-pass check", baseline)):
+        row = next(line for line in results.splitlines() if line.startswith(f"| {label} |"))
+        cells = [value.strip().strip("*") for value in row.strip("|").split("|")]
+        for value, metric in zip(cells[1:], ["false_verification_strict", "valid_positives_accepted"], strict=True):
+            assert value == f"{scores[metric]['numerator']} of {scores[metric]['denominator']}"
 
 
 def test_recheck_blocks_and_prose_match_the_recheck_artifact():

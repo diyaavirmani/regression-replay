@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="288" viewBox="0 0 960 288"
+     role="img" aria-labelledby="title desc" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+  <title id="title">Click #3085 · Three ways to run hello across pull request #3030</title>
+  <desc id="desc">The command hello --name returned Flag before the merge and failed with a missing argument error afterward. Omitting --name and providing an explicit value both kept working.</desc>
+  <rect x="1" y="1" width="958" height="286" rx="16" fill="#101b32" stroke="#344460" stroke-width="2"/>
+  <g font-weight="bold" font-size="20">
+    <path d="m30 26 9 8-9 8m15 0h10" fill="none" stroke="#82adff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="71" y="41" fill="#f6f9ff">Click #3085</text>
+    <text x="932" y="41" fill="#bdcff6" font-size="17" text-anchor="end">PR #3030 · Parent vs. merge</text>
+  </g>
+  <path stroke="#30405e" d="M1 63H959"/>
+  <g fill="#abbbd7" font-size="15" font-weight="bold" letter-spacing="1.4">
+    <text x="32" y="100">COMMAND</text><text x="383" y="100">BEFORE</text><text x="605" y="100">AFTER</text>
+  </g>
+  <rect x="15" y="165" width="930" height="52" rx="8" fill="#422b34"/>
+  <rect x="15" y="165" width="4" height="52" rx="2" fill="#ffae72"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#f4f7ff">
+    <text x="32" y="144">hello</text>
+    <text x="32" y="198" fill="#ffdfc1" font-weight="bold">hello --name</text>
+    <text x="32" y="252">hello --name Diya</text>
+    <text x="383" y="144">Default</text><text x="383" y="198">Flag</text><text x="383" y="252">Diya</text>
+    <text x="605" y="144" fill="#80e9c6">Default</text>
+    <text x="605" y="198" fill="#ffbf8a" font-weight="bold" font-family="Inter, Helvetica Neue, Arial, sans-serif">Error · argument required</text>
+    <text x="605" y="252" fill="#80e9c6">Diya</text>
+  </g>
+  <path d="M534 137h22l-6-6m6 6-6 6M534 191h22l-6-6m6 6-6 6M534 245h22l-6-6m6 6-6 6"
+        stroke="#859dc7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+</svg>

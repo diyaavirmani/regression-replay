@@ -24,38 +24,38 @@ def test_section_is_near_the_top_and_names_the_reranker():
 
 
 def test_fixed_content_is_preserved():
-    title, introduction, overview, _ = README.split("\n\n", 3)
-    assert title == "# Regression Replay"
-    assert introduction.startswith("Regression Replay ") and "maintainers" in introduction
-    assert overview.startswith("| Step | What happens |")
-    assert "Superlinked" in overview and "Superlinked SIE reranker" in README
+    intro = README.split("## Use case", 1)[0]
+    assert 'alt="Regression Replay"' in intro
+    assert "Regression Replay is an AI agent" in intro and "maintainers" in intro
+    assert "Superlinked" in intro and "Superlinked SIE reranker" in README
     assert "0 false verifications" in README.split("## Results", 1)[1]
     assert "Released under the [MIT License](LICENSE)." in README
     assert "Superlinked has permission to republish this project as an example." in README
     assert "PLACEHOLDER" not in README
 
 
-def test_sections_follow_the_judging_order():
-    order = ["## Links", "## Which bugs did Click #3030 fix?", "## Quick start", "## Superlinked SIE Integration",
-             "## How it works", "## Results", "## Safety and approval", "## Limitations", "## Architecture",
-             "## Upstream projects", "## License and permission"]
-    positions = [README.index("\n" + heading) for heading in order]
-    assert positions == sorted(positions)
-    assert "\n## Results\n" in README  # docs/evaluation.md links README.md#results
+def test_sections_follow_the_intro_and_navigation():
+    sections = re.findall(r"^## (.+)$", README, re.M)
+    order = ["Use case", "Superlinked SIE Integration", "Results", "How it works", "Quick start",
+             "Where the evidence lives", "Architecture", "Upstream projects", "License and permission"]
+    assert [section for section in sections if section in order] == order
+    anchors = {section.lower().replace(" ", "-") for section in sections}
+    targets = re.findall(r'href="#([^"]+)"', README)
+    assert targets and set(targets) <= anchors
 
 
-def test_links_table_keeps_the_video_and_the_dashboard_apart():
-    rows = README.splitlines()
-    demo = next(line for line in rows if line.startswith("| **Demo video** |"))
-    assert "(docs/img/dashboard-tour.mp4)" in demo
-    assert "(docs/img/click-review.gif)" in README.split("## Links", 1)[0]
-    assert ("| **Deployed dashboard** | [Open Regression Replay](https://diyaavirmani.github.io/regression-replay/) |"
-            in rows)
+def test_intro_example_links_to_the_recorded_command():
+    intro = README.split("## Use case", 1)[0]
+    assert 'src="docs/img/click-3085-comparison.svg"' in intro
+    assert 'href="evidence/rerun/click-3030-20261212/drafts/issue-3085.md"' in intro
+    assert "hello --name" in intro
 
 
 def test_relative_links_resolve():
     root = Path(__file__).resolve().parents[1]
     prose = re.sub(r"```.*?```", "", README, flags=re.S)
-    for target in re.findall(r"\]\(([^)\s]+)\)", prose):
+    links = re.findall(r"\]\(([^)\s]+)\)", prose)
+    links += re.findall(r'(?:href|src|srcset)="([^"]+)"', prose)
+    for target in links:
         if not target.startswith(("http:", "https:", "#", "mailto:")):
             assert (root / target.split("#", 1)[0]).exists(), target
