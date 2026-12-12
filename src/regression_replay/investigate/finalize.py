@@ -139,10 +139,6 @@ def draft_replies(record: dict, result: dict, runs: list[dict], plan: dict | Non
     return texts, cov
 
 
-def _versions_text(o: ScenarioOutcome, status: str) -> str:
-    return ", ".join(v.version for v in o.versions if v.status == status) or "none"
-
-
 def recommendations(record: dict, outcomes: list[ScenarioOutcome], specs: dict[str, ExperimentSpec],
                     backport: list[BackportFinding], contrasts: list[Contrast], evidence: dict | None = None) -> list[Recommendation]:
     """The main recommendation per selected issue comes from ``decision.assess_issue``, the same function the

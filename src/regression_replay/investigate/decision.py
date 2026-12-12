@@ -607,8 +607,9 @@ def assess_issue(number: int, record: dict, outcomes: list[dict], evidence: dict
         action = REVIEW_CLOSURE
     if state == "closed" and action != CLOSURE:
         measured_any = any(v.get("status") != "NOT_RUN" for o in mine for v in o.get("versions") or [])
+        decisive = status not in ("partial_execution", "not_executed")  # incomplete evidence decides nothing
         reasons.append("the issue is already closed; this finding suggests revisiting that decision or its explanation"
-                       if measured_any else
+                       if measured_any and decisive else
                        "the issue is already closed; nothing executed here confirms or contradicts that decision")
     if any(o.get("changed_by_pr") for o in controls):
         reasons.append("a control from this report changed behaviour at the PR (see the separate recommendation)")
@@ -685,6 +686,12 @@ def build(record: dict, led: dict, outcomes: list[dict], recommendations: list[d
         if attr.get("merge") in ("unknown", "mixed") and closure == "supported":
             review.append("the fix cannot be attributed to the PR: " + attr["basis"])
         rel = related.get(number, {})
+        extraction = [(scen.get(sid) or {}).get("extraction") or {} for sid in a["report_scenarios"]]
+        dispute = {"disputed": any(x.get("disputed") for x in extraction),
+                   "fix_claims": [c for x in extraction for c in x.get("fix_claims") or []][:4],
+                   "contradictions": [c for x in extraction for c in x.get("contradictions") or []][:4],
+                   "note": ("the discussion disputes the intended behaviour: a design question for maintainers, not a "
+                            "reproduced defect") if any(x.get("disputed") for x in extraction) else ""}
         issues.append({
             "number": number, "title": rel.get("title", ""), "url": rel.get("url"), "recorded_state": rel.get("state") or "unknown",
             "status": a["status"], "status_label": STATUS[a["status"]], "action": a["action"], "reasons": a["reasons"],
@@ -693,7 +700,7 @@ def build(record: dict, led: dict, outcomes: list[dict], recommendations: list[d
             "review_reasons": list(dict.fromkeys(review)), "follow_up_actions": follow_ups,
             "evidence": ev, "remaining_checks": ev["remaining_checks"], "contradictions": a["contradictions"],
             "unrelated_scenarios": a["unrelated_scenarios"], "uncovered_scenarios": uncovered,
-            "scenarios": rows, "attribution": attr,
+            "scenarios": rows, "attribution": attr, "dispute": dispute,
         })
     counts = {k: sum(1 for i in issues if i["status"] == k) for k in STATUS}
     counts.update({

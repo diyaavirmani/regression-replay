@@ -519,9 +519,10 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
     if "already_closed_review" in modifiers or "already_closed" in modifiers:
         state = issue["recorded_state"]
         when = f" ({state['closed_at'][:10]})" if state.get("closed_at") else ""
+        decisive = issue["valid_evidence"] and kind != "evidence_incomplete"  # incomplete evidence decides nothing
         uncertainty.append(f"The issue was already closed in the recorded snapshot{when}; "
                            + ("the evidence above suggests reviewing that decision or its explanation."
-                              if issue["valid_evidence"] else "nothing here confirms or contradicts that decision."))
+                              if decisive else "nothing here confirms or contradicts that decision."))
     if issue["valid_evidence"]:
         uncertainty.append(actual_counts(decision["evidence"], vname) if decision is not None else
                            f"Each version is an exact commit, run {_repeats_text(issue, versions)} in an isolated, offline container.")

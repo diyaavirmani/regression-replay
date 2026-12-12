@@ -270,6 +270,8 @@ def _decision_html(rec: dict, dec: dict) -> str:
         merge = i["attribution"].get("merge")
         if merge not in (None, "not_applicable"):
             notes.append(f"<li>Attribution: <code>{e(merge)}</code> ({e(i['attribution'].get('basis', ''))})</li>")
+        if i.get("dispute", {}).get("disputed"):
+            notes.append(f"<li><b>Disputed design choice:</b> {e(i['dispute']['note'])}</li>")
         if i["uncovered_scenarios"]:
             notes.append(f"<li>{len(i['uncovered_scenarios'])} scenario(s) not executable: "
                          + e(", ".join(u["scenario_id"] for u in i["uncovered_scenarios"][:6])) + "</li>")
@@ -407,6 +409,8 @@ def _decision_markdown(dec: dict) -> list[str]:
         merge = i["attribution"].get("merge")
         if merge not in (None, "not_applicable"):
             out.append(f"  - Attribution: `{merge}` ({md_text(i['attribution'].get('basis', ''), 240)})")
+        if i.get("dispute", {}).get("disputed"):
+            out.append(f"  - Disputed design choice: {md_text(i['dispute']['note'])}")
     return out + [""]
 
 
