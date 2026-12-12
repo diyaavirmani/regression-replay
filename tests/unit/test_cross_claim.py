@@ -1,7 +1,8 @@
 """Kestra MongoDB #216 / PR #231 has two symptoms: a null inside a wrapper and a null beside one.
 
 Each recorded test supports only its own claim. These tests re-evaluate the two recorded attempts under each
-claim (a retrospective diagnostic on saved observations, not four new executions).
+claim (a retrospective diagnostic on saved observations, not four new executions) with the frozen rules v2 that fixed
+it; rules v3 are checked on the same recordings in test_proof_upstream.py.
 """
 import json
 import tomllib
@@ -9,9 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from regression_replay.evidence import match_failure
 from regression_replay.models import Claim, SideRun
-from regression_replay.verify import decide
+from regression_replay.rules_v2 import decide, match_failure
 
 ROOT = Path(__file__).resolve().parents[2]
 CLAIMS = {"inside": "kestra-231", "beside": "kestra-231-sibling"}

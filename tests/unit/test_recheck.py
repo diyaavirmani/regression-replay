@@ -1,4 +1,5 @@
-"""Rules v2: assertion-scoped conditions, recomputed matches, approved-attempt checks and the offline re-check.
+"""Rules v2 (frozen in rules_v2.py): assertion-scoped conditions, recomputed matches, approved-attempt checks and the
+offline re-check. Each re-check here passes ``rules="2"``; rules v3 are covered by test_proof_*.py.
 
 Real recordings are re-evaluated from committed evidence (retrospective re-analysis, not new executions). Synthetic
 cases are labelled as such. A verifier that rejects everything would fail the positive cases here.
@@ -14,10 +15,11 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from regression_replay.evidence import assess_failure
 from regression_replay.models import Claim, ExpectedFailure, SideRun, digest
-from regression_replay.recheck import SourceStore, recheck_attempt
-from regression_replay.verify import ApprovedScope, decide
+from regression_replay.recheck import SourceStore
+from regression_replay.recheck import recheck_attempt as _recheck_attempt
+from regression_replay.rules_v2 import assess_failure, decide
+from regression_replay.verify import ApprovedScope
 from tests.conftest import SHOWS_CLAIM, SHOWS_OTHER, failed_outcome, make_claim, side
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,6 +30,11 @@ BESIDE_RUN = ROOT / "evidence" / "kestra-231-blind-sie-20261204T111441Z-096b44"
 spec = importlib.util.spec_from_file_location("synthetic", ROOT / "benchmarks" / "challenge" / "synthetic.py")
 synthetic = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(synthetic)
+
+
+def recheck_attempt(*args, **kwargs):
+    """The re-check under the frozen rules v2, which these tests pin."""
+    return _recheck_attempt(*args, rules="2", **kwargs)
 
 
 def claim_file(path: str) -> Claim:
@@ -125,7 +132,7 @@ def test_generic_words_alone_are_insufficient():
 
 
 def test_a_named_production_exception_needs_no_extra_condition():
-    """exception_raised is specific by itself; the Humanize holdout stays VERIFIED under the current rules."""
+    """exception_raised is specific by itself; the Humanize holdout stays VERIFIED under rules v2."""
     r = recheck_attempt(ROOT / "evidence" / "humanize-479-holdout-bm25-20261204T104059Z-869338", 1, STORE, profiles=ROOT / "profiles")
     assert r.verdict == r.recorded_verdict == "VERIFIED"
 

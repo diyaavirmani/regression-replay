@@ -5,12 +5,15 @@ What is recomputed, and from what:
     (falling back to the saved parsed outcome only when no XML was recorded, and saying so);
   * the failing frame, the whole failing statement and the values it used, from the approved test source, which is
     stored content-addressed (``evidence/sources/<sha256>.<ext>``) and must hash to the recorded ``test_file_sha256``;
-  * whether each failure shows the claim, with the same ``assess_failure`` the live runner uses;
-  * the verdict, with the same ``decide`` the live runner uses, against the approved attempt (revisions, selector,
-    test file and hash, overlay, image and repeat count);
+  * the verdict, with the same ``decide`` the live runner uses (rules v3: the typed proof chain read from the approved
+    test source and the re-parsed reports), against the approved attempt (revisions, selector, test file and hash,
+    overlay, image and repeat count); ``rules="1"`` or ``"2"`` reproduces a verdict under the frozen earlier rules;
   * the claim fingerprint, recomputed from the stored claim, and the approval: the scope a human approved must hash to
     a recorded approval and agree with the plan field by field.
 Stored ``failure_match`` flags and the stored verdict are compared, never reused.
+
+A re-check under any claim other than the approved one is a retrospective re-analysis: it has its own identity
+(``analysis_id``, ``kind``) and is never an approved run, whatever its verdict.
 """
 from __future__ import annotations
 
@@ -23,7 +26,7 @@ from .assertion import assertion_evidence
 from .evidence import EvidenceError, assess_failure, locate_failure, parse_junit_xml, source_line
 from .models import Claim, SideRun, digest
 from .plan import AttemptPlan, ReplayPlan
-from .verify import ApprovedScope, Decision, decide
+from .verify import RULES, ApprovedScope, Decision, decide_under
 
 
 @dataclass
@@ -39,7 +42,7 @@ class SourceStore:
         path = self.path(sha256)
         if path is None:
             return None, f"no stored test source for sha256 {sha256[:12]}"
-        text = path.read_text(encoding="utf-8")
+        text = path.read_bytes().decode("utf-8")
         if digest(text) != sha256:
             return None, f"{path.name} does not hash to its name"
         return text, ""
@@ -58,23 +61,37 @@ class Recheck:
     runs: list[dict] = field(default_factory=list)
     assertion: dict | None = None
     source: str | None = None
+    rules: str = RULES
 
     @property
     def verdict(self) -> str:
         return self.decision.verdict
 
+    @property
+    def kind(self) -> str:
+        """An approved-claim re-check of the recorded attempt, or a retrospective re-analysis under another claim."""
+        return "re-check of the approved claim" if self.approved_claim else \
+            "retrospective re-analysis under an unapproved claim (never an approved run)"
+
+    @property
+    def analysis_id(self) -> str:
+        """Identity of this analysis: the recorded attempt, the claim it was judged against and the rules."""
+        return digest({"run_id": self.run_id, "attempt": self.attempt, "claim": self.claim_fingerprint,
+                       "rules": self.rules})[:16]
+
     def to_dict(self) -> dict:
         return {"run_id": self.run_id, "attempt": self.attempt, "claim_fingerprint": self.claim_fingerprint,
                 "approved_claim": self.approved_claim, "recorded_verdict": self.recorded_verdict,
                 "verdict": self.verdict, "decision": self.decision.to_dict(), "provenance": self.provenance,
-                "integrity": self.integrity, "runs": self.runs, "assertion": self.assertion, "source": self.source}
+                "integrity": self.integrity, "runs": self.runs, "assertion": self.assertion, "source": self.source,
+                "rules": self.rules, "kind": self.kind, "analysis_id": self.analysis_id}
 
 
 def _markers(profiles: Path | None, repository: str) -> list[str] | None:
     if profiles is None or not profiles.is_dir():
         return None
     for path in sorted(profiles.glob("*/profile.toml")):
-        data = tomllib.loads(path.read_text())
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
         if data.get("repository", {}).get("name") == repository:
             return list(data.get("adapter", {}).get("production_markers", []))
     return None
@@ -138,10 +155,11 @@ def reparse(run: SideRun, side_dir: Path, attempt: AttemptPlan, source: str | No
 def approval_problems(run_dir: Path, plan: ReplayPlan, attempt: AttemptPlan) -> list[str]:
     """The scope a human approved for this attempt must hash to a recorded approval and agree with the plan."""
     approvals_path = run_dir / "approvals.json"
-    approvals = {a["scope_digest"] for a in json.loads(approvals_path.read_text())} if approvals_path.exists() else set()
+    approvals = {a["scope_digest"] for a in json.loads(approvals_path.read_text(encoding="utf-8"))} \
+        if approvals_path.exists() else set()
     if not approvals:
         return ["no approval is recorded"]
-    events = [json.loads(x) for x in (run_dir / "events.jsonl").read_text().splitlines() if x.strip()]
+    events = [json.loads(x) for x in (run_dir / "events.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     scopes = [e["scope"] for e in events if e.get("state") == "AWAITING_APPROVAL" and isinstance(e.get("scope"), dict)]
     approved = [s for s in scopes if digest(s) in approvals and s.get("selector") == attempt.selector]
     if not approved:
@@ -163,11 +181,12 @@ def approval_problems(run_dir: Path, plan: ReplayPlan, attempt: AttemptPlan) -> 
 
 
 def recheck_attempt(run_dir: Path, attempt_no: int, sources: SourceStore, *, claim: Claim | None = None,
-                    profiles: Path | None = None) -> Recheck:
+                    profiles: Path | None = None, rules: str = RULES) -> Recheck:
     """Re-check one recorded attempt. With ``claim`` it re-analyses the same observations under another hypothesis;
-    the recorded approval covers only the approved claim, which the result states."""
-    plan = ReplayPlan.model_validate_json((run_dir / "plan.json").read_text())
-    record = json.loads((run_dir / f"attempt-{attempt_no}" / "attempt.json").read_text())
+    the recorded approval covers only the approved claim, which the result states. ``rules`` picks the verifier rules
+    (the current ones by default; "1" and "2" are frozen)."""
+    plan = ReplayPlan.model_validate_json((run_dir / "plan.json").read_text(encoding="utf-8"))
+    record = json.loads((run_dir / f"attempt-{attempt_no}" / "attempt.json").read_text(encoding="utf-8"))
     integrity = plan.claim_problems()
     attempt = next((a for a in plan.attempts if a.attempt == attempt_no), None)
     if attempt is None:
@@ -193,7 +212,7 @@ def recheck_attempt(run_dir: Path, attempt_no: int, sources: SourceStore, *, cla
         decision = Decision("UNVERIFIED", ["the committed evidence failed its integrity checks: " + "; ".join(integrity)],
                             does_not_prove=[used.observable_assertion], next_action="restore the original evidence")
     else:
-        decision = decide(used, runs, ApprovedScope.from_plan(plan, attempt))
+        decision = decide_under(rules, used, runs, ApprovedScope.from_plan(plan, attempt, test_source=source))
     rows = []
     for r in runs:
         result = assess_failure(used.expected_failure, r.outcomes[0]) if r.status == "failed" and r.outcomes else None
@@ -207,4 +226,4 @@ def recheck_attempt(run_dir: Path, attempt_no: int, sources: SourceStore, *, cla
                    recorded_verdict=record["decision"]["verdict"], decision=decision, provenance=sorted(provenance),
                    integrity=integrity, runs=rows,
                    assertion=failing.assertion.model_dump() if failing and failing.assertion else None,
-                   source=path.name if path else None)
+                   source=path.name if path else None, rules=rules)
