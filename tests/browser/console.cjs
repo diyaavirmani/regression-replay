@@ -34,6 +34,18 @@ const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k
     const issues = await page.$$eval("#console-view .clist li .cnum", (els) => els.map((e) => e.textContent.trim()));
     check(issues.join() === data.v2.click.decision.issues.map((d) => `#${d.number}`).join(), `${w} every Click decision is listed, in order`);
     check(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `${w} no horizontal scroll`);
+    // each sidebar item opens its own page
+    const titles = { "": "Console", decisions: "Decisions", replays: "Replays", evaluation: "Evaluation", sie: "Superlinked SIE" };
+    for (const [view, title] of Object.entries(titles)) {
+      await page.goto(base + "#console" + (view ? "/" + view : ""), { waitUntil: "load" });
+      await page.locator("#console-view h1").waitFor({ state: "visible" });
+      const got = await page.evaluate(() => ({ h1: document.querySelector("#console-view h1").textContent, cur: document.querySelector("#console-view [aria-current]")?.dataset.view,
+        wide: document.documentElement.scrollWidth > innerWidth }));
+      check(got.h1 === title && got.cur === (view || "overview") && !got.wide, `${w} sidebar page ${view || "overview"}: "${got.h1}", highlighted, no horizontal scroll`);
+    }
+    await page.goto(base + "#console/decisions", { waitUntil: "load" });
+    const rows = await page.$$eval("#console-view .big-list li", (els) => els.length);
+    check(rows === data.v2.click.decision.issues.length, `${w} the decisions page lists all ${rows} reports`);
     await page.goto(base, { waitUntil: "load" });
     await page.locator("#landing h1").waitFor({ state: "visible" });
     check(await page.evaluate(() => document.getElementById("console-view").hidden), `${w} the bare URL shows the landing, not the console`);

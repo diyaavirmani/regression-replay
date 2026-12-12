@@ -56,8 +56,12 @@ const fmt = (v, d) => (d ? Number(v).toFixed(d) : Number(v).toLocaleString("en-U
     await page.locator("#film-restart").scrollIntoViewIfNeeded();
     await page.click("#film-restart");
     await page.click("#film-play"); // pause
+    // playback may advance a line before the pause lands, so count from wherever it stopped
+    await page.waitForTimeout(300);
+    const before = Number(await page.$eval("#film-bar", (b) => b.getAttribute("aria-valuenow")));
     for (let i = 0; i < 3; i++) await page.click("#film-next");
-    check(await page.$eval("#film-bar", (b) => b.getAttribute("aria-valuenow")) === "3", `${label} the player steps one line at a time`);
+    await page.waitForFunction((n) => Number(document.getElementById("film-bar").getAttribute("aria-valuenow")) >= n, Math.min(before + 3, lines.length), { timeout: 3000 }).catch(() => {});
+    check(Number(await page.$eval("#film-bar", (b) => b.getAttribute("aria-valuenow"))) === Math.min(before + 3, lines.length), `${label} the player steps one line at a time`);
     await page.locator("#film-log").focus();
     await page.keyboard.press("End");
     const rendered = await page.$$eval("#film-log li.on", (lis) => lis.map((li) => ({ t: li.querySelector("time").textContent, state: li.querySelector(".st").textContent, text: li.querySelector(".tx").textContent })));

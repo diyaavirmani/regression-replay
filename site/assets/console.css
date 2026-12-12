@@ -88,3 +88,24 @@ body.on-console { margin: 0; background: var(--l-bg); color: var(--l-ink); }
   #console-view .bars, #console-view .tiles, #console-view .kv { grid-template-columns: 1fr; }
   #console-view .big { font-size: 52px; }
 }
+
+/* pages behind the sidebar */
+#console-view .a-full { margin-top: 16px; }
+#console-view .cgrid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: none; }
+#console-view .big-list li { grid-template-columns: 64px 1fr auto; align-items: center; padding: 14px 0; }
+#console-view .big-list .chip { grid-column: 3; grid-row: 1; justify-self: end; }
+#console-view .big-list .ctitle { white-space: normal; }
+#console-view .cwhy { grid-column: 2 / span 2; color: var(--l-sub); font-size: 13px; }
+#console-view .cwhy code { display: block; margin-top: 4px; color: var(--l-grey); overflow-wrap: anywhere; }
+#console-view a.cnum { text-decoration: none; }
+#console-view .big-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+#console-view .big-tiles h2 { font-size: 20px; font-weight: 600; color: #fff; margin-top: 8px; }
+#console-view .ctable { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+#console-view .ctable th, #console-view .ctable td { text-align: left; padding: 10px 8px; border-top: 1px solid var(--l-line); }
+#console-view .ctable thead th { color: var(--l-sub); font-weight: 500; border-top: 0; }
+@media (max-width: 800px) {
+  #console-view .cgrid.two, #console-view .big-tiles { grid-template-columns: 1fr; }
+  #console-view .big-list li { grid-template-columns: 1fr; }
+  #console-view .big-list .chip { grid-column: 1; grid-row: auto; justify-self: start; }
+  #console-view .cwhy { grid-column: 1; }
+}

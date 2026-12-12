@@ -25,7 +25,49 @@ window.RRConsole = (() => {
      <div class="cbar-row"><span class="cbar-k">${esc(who[1])}</span><span class="cbar-t"><i class="pl" data-w="${pct(b.count, b.of)}"></i></span><span class="cbar-v">${pct(b.count, b.of)}%</span></div></div>`;
   }
 
-  function render() {
+  const TITLES = { overview: ["Console", "Recorded runs, read-only. Nothing here runs or posts anything."],
+    decisions: ["Decisions", "Which Click #" + click.pr.number + " reports can stay closed, and why."],
+    replays: ["Replays", "Each recorded replay of a bug report, re-decided offline."],
+    evaluation: ["Evaluation", "How often it is fooled, and how often it is too strict."],
+    sie: ["Superlinked SIE", "What the SIE models measurably add, and what they cost."] };
+
+  function decisionsPage() {
+    return `<section class="card a-full" aria-labelledby="c-dec"><h2 id="c-dec">${fig("v2.click.decision.counts.closure_supported", dec.counts.closure_supported)} of ${fig("v2.click.decision.counts.selected", dec.counts.selected)} reports can stay closed</h2>
+     <ul class="clist big-list">${dec.issues.map((d) => `<li><a class="cnum mono" href="${href(d.url)}" rel="noopener">#${d.number}</a><span class="ctitle">${esc(d.title)}</span>
+      <span class="chip ${tone(d.status)}">${esc(d.status_label)}</span><span class="cwhy">${esc(d.action)}${d.reasons && d.reasons[0] ? ` <code>${esc(d.reasons[0])}</code>` : ""}</span></li>`).join("")}</ul></section>`;
+  }
+  function replaysPage() {
+    const n = rc.counts;
+    const row = (k, x) => `<tr><th scope="row">${k}</th><td>${x.VERIFIED}</td><td>${x.UNVERIFIED}</td><td>${x.NOT_DEMONSTRATED}</td></tr>`;
+    return `<div class="tiles big-tiles">${D.replays.items.map((r) => `<section class="card"><p class="tile-v ${r.verdict === "VERIFIED" ? "good" : "warn"}">${esc(r.verdict.toLowerCase())}</p>
+      <h2>${esc(r.label)}</h2><p class="sub">${esc(r.claim.issue_title || "")}</p><p class="sub mono">${esc(r.repository)} · ${r.red_to_green ? "red then green" : "no red-to-green"}</p>
+      <p class="sub"><a href="${href(r.claim.source_url)}" rel="noopener">The report</a></p></section>`).join("")}</div>
+     <section class="card a-full" aria-labelledby="c-rc"><h2 id="c-rc">${fig("recheck.counts.attempts", n.attempts)} attempts, re-decided offline</h2>
+      <table class="ctable"><thead><tr><th scope="col">Rules</th><th scope="col">Verified</th><th scope="col">Unverified</th><th scope="col">Not demonstrated</th></tr></thead>
+      <tbody>${row("As recorded", n.recorded)}${row("Rules v2", n.recomputed)}${row("Rules v3", n.recomputed_v3)}</tbody></table>
+      <p class="sub">Run <code>python benchmarks/recheck.py</code> to recompute every row from the committed evidence.</p></section>`;
+  }
+  function evaluationPage() {
+    const c = rc.controls.attempt_level, v3 = L.v3;
+    return `<div class="cgrid two"><section class="card hero-card" aria-labelledby="c-fv2"><h2 id="c-fv2">False verifications on recorded controls</h2>
+      <p class="big">${fig("recheck.controls.attempt_level.regression_replay_recorded", c.regression_replay_recorded)}<span class="of"> of ${fig("recheck.controls.attempt_level.of", c.of)}</span></p>
+      <p class="sub">A plain red-to-green check called ${c.red_to_green} of ${c.of} fixed.</p></section>
+     <section class="card" aria-labelledby="c-run"><h2 id="c-run">Evaluation v3 runs</h2>
+      <dl class="kv"><div><dt>Unseen reports</dt><dd>${v3.cases}</dd></div><div><dt>Execution errors</dt><dd>${v3.execution_errors.count}<i>of ${v3.execution_errors.of} side runs</i></dd></div></dl></section></div>
+     <section class="card a-full" aria-labelledby="c-ev2"><h2 id="c-ev2">Regression Replay against a plain red-to-green check</h2>
+      <div class="bars">${bar("Wrong \u201cfixed\u201d on controls, lower is better", v3.false_verification.rr, v3.false_verification.red_to_green, ["Regression Replay", "Plain red-to-green"])}
+      ${bar("Real fixes accepted, higher is better", v3.valid_positives.rr, v3.valid_positives.red_to_green, ["Regression Replay", "Plain red-to-green"])}</div>
+      <p class="sub">Safe on controls, too strict on real fixes: without typed proofs in the claim it abstains. Scores from <code>${esc(v3.path)}</code>.</p></section>`;
+  }
+  function siePage() {
+    const s = L.sie;
+    return `<div class="cgrid two"><section class="card"><h2>Finding related reports</h2><p class="big">${s.discovery.sie.count}<span class="of">/${s.discovery.sie.of}</span></p><p class="sub">targets in the first 15 with SIE, against ${s.discovery.bm25.count}/${s.discovery.bm25.of} for BM25, over ${s.discovery.cases} cases. ${s.found_only_through_sie} reports were found only through SIE.</p></section>
+     <section class="card"><h2>Ranking the right test first</h2><p class="big">${s.ranking.sie.count}<span class="of">/${s.ranking.sie.of}</span></p><p class="sub">tied with BM25 (${s.ranking.bm25.count}/${s.ranking.bm25.of}).</p></section>
+     <section class="card"><h2>Choosing the next test after a miss</h2><p class="big">${s.recovery.charged}<span class="of"> credits</span></p><p class="sub">${s.recovery.same_choice ? "Same choice as BM25" : "A different choice from BM25"}, with <code>${esc(s.recovery.model)}</code>.</p></section>
+     <section class="card"><h2>Cost of the measurements</h2><p class="big">${s.cost.charged}<span class="of"> credits</span></p><p class="sub">${s.cost.requests} requests, against ${s.cost.estimated} estimated. Development data, small n.</p></section></div>`;
+  }
+
+  function render(view) {
     const c = rc.controls.attempt_level;
     const v3 = L.v3;
     const sie = L.sie;
@@ -38,13 +80,13 @@ window.RRConsole = (() => {
     root.innerHTML = `<div class="cshell">
  <aside class="cside" aria-label="Console">
   <a class="cbrand" href="#story-top">Regression Replay</a>
-  <nav><ul>${NAV.map(([id, t], i) => `<li><a href="#console" data-to="c-${id}"${i === 0 ? ' aria-current="true"' : ""}>${t}</a></li>`).join("")}</ul></nav>
+  <nav><ul>${NAV.map(([id, t]) => `<li><a href="#console${id === "overview" ? "" : "/" + id}" data-view="${id}"${id === view ? ' aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul></nav>
   <div class="cside-end"><a href="#story-top">Back to the story</a><a href="${href(repo)}" rel="noopener">GitHub</a></div>
  </aside>
  <main class="cmain" id="c-overview" tabindex="-1">
-  <header class="chead"><div><h1>Console</h1><p>Recorded runs, read-only. Nothing here runs or posts anything.</p></div>
+  <header class="chead"><div><h1>${esc(TITLES[view][0])}</h1><p>${esc(TITLES[view][1])}</p></div>
    <span class="cbuild mono">build ${esc(D.build.short || "")}</span></header>
-  <div class="cgrid">
+  ${view === "decisions" ? decisionsPage() : view === "replays" ? replaysPage() : view === "evaluation" ? evaluationPage() : view === "sie" ? siePage() : `<div class="cgrid">
    <section class="card hero-card a-hero" aria-labelledby="c-fv"><h2 id="c-fv">False verifications on controls</h2>
     <p class="big">${fig("recheck.controls.attempt_level.regression_replay_recorded", c.regression_replay_recorded)}<span class="of"> of ${fig("recheck.controls.attempt_level.of", c.of)}</span></p>
     <p class="sub">A plain red-to-green check called ${fig("recheck.controls.attempt_level.red_to_green", c.red_to_green)} of ${c.of} fixed.</p></section>
@@ -62,25 +104,18 @@ window.RRConsole = (() => {
     <dl class="kv"><div><dt>Targets in the first 15</dt><dd>${sie.discovery.sie.count}/${sie.discovery.sie.of} <i>vs BM25 ${sie.discovery.bm25.count}/${sie.discovery.bm25.of}</i></dd></div>
     <div><dt>Right test ranked first</dt><dd>${sie.ranking.sie.count}/${sie.ranking.sie.of} <i>tied with BM25</i></dd></div></dl>
     <p class="sub">Development data, small n.</p></section>
-  </div>
+  </div>`}
  </main></div>`;
     root.querySelectorAll(".cbar-t i").forEach((i) => { i.style.width = `${Math.max(i.dataset.w, 1)}%`; });
-    root.querySelectorAll("[data-to]").forEach((a) =>
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        root.querySelectorAll("[data-to]").forEach((x) => x.removeAttribute("aria-current"));
-        a.setAttribute("aria-current", "true");
-        document.getElementById(a.dataset.to).scrollIntoView({ behavior: "smooth", block: "start" });
-      }),
-    );
   }
 
-  let built = false;
   return {
     // every route that is not the landing page opens the console; the earlier workspace pages are retired
     matches: () => true,
-    show() {
-      if (!built) { render(); built = true; }
+    show(h) {
+      const m = /^console\/([a-z]+)$/.exec(h || "");
+      const view = m && TITLES[m[1]] ? m[1] : "overview";
+      render(view);
       root.hidden = false;
       document.body.classList.add("on-console");
       document.title = "Regression Replay · Console";
