@@ -18,7 +18,8 @@ from .ingest import Document
 from .invocations import Invocation, matches_option, option_names
 from .invocations import parse as parse_invocations
 from .models import Fact, Scenario
-from .version_text import BAD, NEGATOR, TagIndex, blank, classify, environment_versions, index, merge_evidence
+from .version_text import (BAD, NEGATOR, PHRASE_BREAK, TagIndex, blank, classify, environment_versions, index,
+                           merge_evidence, sentence_spans)
 from .version_text import versions_in as _versions_in
 
 FENCE = re.compile(r"```[ \t]*([\w+-]*)[^\n]*\n(.*?)```", re.S)
@@ -1013,6 +1014,78 @@ def _transcript_versions(invs: list[Invocation], bad: list[str], good: list[str]
             "conflicts": sorted(set(conflicts))}
 
 
+# A comment scenario is unrelated to the report only on stated grounds: its own author (or a maintainer or the reporter
+# replying to that author) says plainly that it is a different issue, or the comment reports its case failing on a
+# version the report says works. Hedges, questions, negations and "same problem" remarks never count, and nothing is
+# ever inferred from what a comment does not say.
+UNRELATED = re.compile(r"(?i)\b(?:different|separate|unrelated|distinct|another|other)\s+(?:issue|bug|problem|regression|"
+                       r"code path)\b|\bunrelated\b|\bnot related to\b|\bnothing to do with\b")
+HEDGE = re.compile(r"(?i)\b(?:maybe|might|may|perhaps|possibly|probably|not sure|unsure|wonder\w*|could|seems?|looks?|"
+                   r"if|whether|prefer|guess|think)\b")
+SAME = re.compile(r"(?i)\b(?:same (?:issue|problem|bug|thing|behaviou?r|error|here)|me too|also (?:seeing|having|getting|"
+                  r"affected|hit)|\+1)(?!\w)")
+
+
+def _statement(text: str) -> list[tuple[str, list[int]]]:
+    """Sentences of ``text`` (quotes, code and URLs blanked) that state plainly that a case is a different issue."""
+    clean = blank(text or "")  # keeps offsets; quoted lines, code and URLs become spaces
+    out = []
+    for a, b in sentence_spans(clean):
+        sentence = clean[a:b]
+        m = UNRELATED.search(sentence)
+        if not m or sentence.rstrip().endswith("?") or HEDGE.search(sentence) or SAME.search(sentence) \
+                or re.search(ISSUE_REF, sentence):
+            continue
+        before = sentence[:m.start()]
+        cut = max((x.end() for x in PHRASE_BREAK.finditer(before)), default=0)
+        if not m.group(0).lower().startswith(("not related", "nothing to do")) \
+                and NEGATOR.search(" ".join(before[cut:].split()[-4:])):
+            continue
+        out.append(((text or "")[a:b].strip(), [a, b]))
+    return out
+
+
+def _quotes_only(reply: Document, d: Document) -> bool:
+    quoted = [line.lstrip()[1:].strip() for line in (reply.text or "").splitlines() if line.lstrip().startswith(">")]
+    quoted = [q for q in quoted if q]
+    return bool(quoted) and any(len(q) >= 20 for q in quoted) and all(q in (d.text or "") for q in quoted)
+
+
+def unrelated_grounds(d: Document, later: list[Document], reporter: str, comment_facts: list[Fact],
+                      report_facts: list[Fact]) -> dict | None:
+    """Why the case in comment ``d`` is not the reported one, with the quote and its provenance; None without grounds."""
+    if SAME.search(blank(_strip_quotes(d.text or ""))):
+        return None
+    for quote, span in _statement(d.text):
+        return {"basis": "statement", "quote": quote[:300], "span": span, "source_url": d.source.url,
+                "author": d.source.author, "role": "other_user", "created_at": d.source.created_at or None,
+                "reason": f"its author says so: \"{quote[:160]}\""}
+    for reply in later:
+        by_reporter = bool(reporter) and reply.source.author == reporter
+        if not (by_reporter or reply.source.author_association in MAINTAINER):
+            continue
+        mention = re.compile(rf"(?i)(?<![\w@])@{re.escape(d.source.author)}(?![\w-])") if d.source.author else None
+        addressed = _quotes_only(reply, d)
+        for quote, span in _statement(reply.text):
+            if addressed or (mention and mention.search(quote)):
+                role = "reporter" if by_reporter else "maintainer"
+                return {"basis": "statement", "quote": quote[:300], "span": span, "source_url": reply.source.url,
+                        "author": reply.source.author, "role": role, "created_at": reply.source.created_at or None,
+                        "reason": f"the {role} says so in reply to {d.source.author}: \"{quote[:160]}\""}
+    good = {f.value: f for f in report_facts if f.field == "good_version" and f.basis == "reported"}
+    clash = [f for f in comment_facts if f.field == "bad_version" and f.basis == "reported" and f.value in good
+             and f.source_url == d.source.url]
+    if clash:
+        versions = list(dict.fromkeys(f.value for f in clash))
+        first, ref = clash[0], good[clash[0].value]
+        return {"basis": "version", "versions": versions, "quote": first.quote[:300], "span": first.span,
+                "source_url": d.source.url, "author": d.source.author, "role": "other_user",
+                "created_at": d.source.created_at or None, "report_quote": ref.quote[:300], "report_url": ref.source_url,
+                "reason": f"the comment reports its case failing on {', '.join(versions)}, which the report says works "
+                          f"(\"{first.quote[:100]}\" against \"{ref.quote[:100]}\")"}
+    return None
+
+
 def extract_issue(number: int, title: str, docs: list[Document], linked: list[Document], perspective: str,
                   package: str, tags, author: str, own=()) -> tuple[list[Scenario], list[dict]]:
     """Scenarios from one issue: the report's own code (and source lines it links to), then distinct code in
@@ -1080,6 +1153,10 @@ def extract_issue(number: int, title: str, docs: list[Document], linked: list[Do
                 if inherited:
                     sc.uncertainty.append("versions are inherited from the original report (inferred)")
                     sc.extraction["versions_inherited_from"] = body.source.url
+                grounds = unrelated_grounds(d, docs[docs.index(d) + 1:], author, [] if inherited else cf, vfacts)
+                if grounds:
+                    sc.extraction["unrelated_reason"] = grounds.pop("reason")
+                    sc.extraction["unrelated_evidence"] = grounds
                 scenarios.append(sc)
     # python package calls: transcripts (>>> lines), scripts with "# result" comments, literal loops
     for d in [body]:
