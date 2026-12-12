@@ -222,14 +222,7 @@ To browse the saved HTML reports, run `python -m http.server 8000 --bind 127.0.0
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[Find reports and tests] --> B{Plan approved?}
-    B -->|Yes| C[Run before and after]
-    B -->|No| D[Stop]
-    C --> E[Compare evidence]
-    E --> F[Draft a recommendation]
-```
+![Superlinked surfaced Click #3085. An approved Docker replay showed hello --name working on the parent commit and failing on the merge commit, prompting a recommendation to review the issue.](docs/img/click-3085-architecture.png)
 
 The agent can generate checks for supported Python examples and replay existing Python and Java tests. Each decision covers the versions and configurations tested. Two runs can miss intermittent failures.
 
