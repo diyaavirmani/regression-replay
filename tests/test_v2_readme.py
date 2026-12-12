@@ -24,16 +24,19 @@ def test_section_is_near_the_top_and_names_the_reranker():
 
 
 def test_fixed_content_is_preserved():
-    first = [re.sub(r"<[^>]+>", "", line) for line in README.splitlines()[:4]]
-    assert [line.split(":", 1)[0] for line in first] == ["Workflow", "Input", "Action", "Proof"]
-    assert "Superlinked SIE reranker" in first[2] and "0 false verifications" in first[3]
+    title, introduction, links, overview, _ = README.split("\n\n", 4)
+    assert title == "# Regression Replay"
+    assert introduction.startswith("Regression Replay ") and "maintainers" in introduction
+    assert "(docs/img/dashboard-tour.mp4)" in links and "(#quick-start)" in links
+    assert "Superlinked" in overview and "Superlinked SIE reranker" in README
+    assert "0 false verifications" in README.split("## Results", 1)[1]
     assert "Released under the [MIT License](LICENSE)." in README
     assert "Superlinked has permission to republish this project as an example." in README
     assert "PLACEHOLDER" not in README
 
 
 def test_sections_follow_the_judging_order():
-    order = ["# Regression Replay", "## Links", "## Closure Audit", "## Quick start", "## Superlinked SIE Integration",
+    order = ["## Links", "## Which bugs did Click #3030 fix?", "## Quick start", "## Superlinked SIE Integration",
              "## How it works", "## Results", "## Safety and approval", "## Limitations", "## Architecture",
              "## Upstream projects", "## License and permission"]
     positions = [README.index("\n" + heading) for heading in order]
@@ -44,7 +47,8 @@ def test_sections_follow_the_judging_order():
 def test_links_table_keeps_the_video_and_the_dashboard_apart():
     rows = README.splitlines()
     demo = next(line for line in rows if line.startswith("| **Demo video** |"))
-    assert "github.io" not in demo
+    assert "(docs/img/dashboard-tour.mp4)" in demo
+    assert "(docs/img/click-review.gif)" in README.split("## Links", 1)[0]
     assert ("| **Deployed dashboard** | [Open Regression Replay](https://diyaavirmani.github.io/regression-replay/) |"
             in rows)
 
