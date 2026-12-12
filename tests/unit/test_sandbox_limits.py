@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import shlex
 import stat
 import sys
 from pathlib import Path
@@ -47,8 +48,12 @@ elif args[0] == "cp" and args[-1] == "-":
 
 @pytest.fixture
 def fake_docker(tmp_path, monkeypatch):
+    # A shebang line cannot hold a path with spaces, so a POSIX shell starts this interpreter on the fake's code.
+    code = tmp_path / "fake_docker.py"
+    code.write_text(FAKE, encoding="utf-8", newline="\n")
     script = tmp_path / "fake-docker"
-    script.write_text(f"#!{sys.executable}\n" + FAKE, encoding="utf-8", newline="\n")
+    script.write_text(f'#!/bin/sh\nexec {shlex.quote(sys.executable)} {shlex.quote(str(code))} "$@"\n',
+                      encoding="utf-8", newline="\n")
     script.chmod(script.stat().st_mode | stat.S_IEXEC)
     log = tmp_path / "docker-calls.jsonl"
     monkeypatch.setenv("FAKE_DOCKER_LOG", str(log))

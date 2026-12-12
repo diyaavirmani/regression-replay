@@ -193,8 +193,9 @@ final verdict ≥ 0.70: **not met** (0.48). rr is **not** credited with an impro
 8 fewer strict false verifications, but its valid positives accepted are 15 cases lower, and the rule allows at most 2.
 
 **Why rr accepted no positive.** Rules v3 abstain unless the claim carries typed proof conditions that tie the
-failure to the reported input and outcome. 19 of the 29 executed claims have none, so every one of those ended
-UNVERIFIED whatever the tests did. Three markdown positives (markdown-1668, -1705, -1712) ended UNVERIFIED because
+failure to the reported input and outcome. 24 of the 29 executed claims have none (only markdown-1668,
+markdown-1690-attrlist, markdown-1705, markdown-1712 and sqlparse-782 do): 19 of them ended UNVERIFIED for that
+reason whatever the tests did, and the other 5 ended NOT_DEMONSTRATED first, because the test passed on both sides. Three markdown positives (markdown-1668, -1705, -1712) ended UNVERIFIED because
 the failing statement does not call `markdown` itself, and the same-class control sqlparse-782 because the failing
 statement passed another input. Six cases ended NOT_DEMONSTRATED because the chosen test passed on both revisions. In short, rules v3 are safe on these controls and
 too strict for claims written without typed proofs. Adding proof conditions to the v3 claims now would be tuning
