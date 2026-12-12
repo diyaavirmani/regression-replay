@@ -170,3 +170,18 @@ def test_a_disputed_design_choice_is_not_a_reproduced_defect(tmp_path):
     assert i["dispute"]["contradictions"] and "not a reproduced defect" in i["dispute"]["note"]
     assert not issue(res, 3050)["dispute"]["disputed"]
     assert "Disputed design choice" in res["md"].split("## Recommendations")[0]
+
+
+def test_stages_are_kept_apart(tmp_path):
+    def staged(d):
+        cf.drop_run(d, "8.3.1", 2)                                  # planned, never started
+        cf.drop_observation(d, "8.3.1", 1, "i3050_s2")              # started, not completed
+        cf.edit_observation(d, "8.3.0", 1, "i3050_s2", classification="invalid", note="validation rejected it")
+        cf.copy_observation(d, "i3050_s2", ("pre-fix", 1), ("8.3.0", 2))  # valid; repeat 1 is invalid, nothing to disagree with
+        cf.copy_observation(d, "i3050_s2", ("pre-fix", 1), ("fix", 2))    # valid, inconsistent with fix repeat 1
+    d, res = case(tmp_path, "stages", staged)
+    st = issue(res, 3050)["evidence"]["stages"]
+    assert st["planned"] == 60
+    assert st["started"] == 57 and st["completed"] == 56 and st["valid"] == 55
+    assert st["consistent"] == 53  # the two valid fix repeats disagree
+    assert issue(res, 3050)["closure"] == "withheld"

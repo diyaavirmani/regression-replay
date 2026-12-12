@@ -401,7 +401,13 @@ def issue_evidence(number: int, led: dict, versions: list[dict] | None = None) -
                              f"{'/'.join(states).replace('_', ' ')}; run this repeat again")
     inconsistent = sorted(k for k, c in led["consistency"].items() if c == "inconsistent" and k.split("@")[0] in required)
     uncomparable = sorted(k for k, c in led["consistency"].items() if c == "unknown" and k.split("@")[0] in required)
+    stages = {"planned": len(req), "started": sum(s["state"] != "missing" for s in req),
+              "completed": sum(s["state"] not in ("missing", "not_recorded") for s in req),
+              "valid": sum(s["state"] == "valid" for s in req),
+              "consistent": sum(s["state"] == "valid" and led["consistency"].get(f"{s['experiment_id']}@{s['version']}")
+                                == "consistent" for s in req)}
     return {"planned": bool(required), "required_experiments": len(required), "planned_observations": len(req),
+            "stages": stages,
             "settled_observations": sum(s["state"] in SETTLED for s in req),
             "valid_observations": sum(s["state"] == "valid" for s in req),
             "complete": bool(required) and all(s["state"] in SETTLED for s in req),
