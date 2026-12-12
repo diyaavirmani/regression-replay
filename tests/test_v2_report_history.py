@@ -25,7 +25,7 @@ def doc(text, author="reporter", assoc="NONE", url="https://github.com/o/r/issue
 
 def snapshot_docs(number: int) -> list[Document]:
     """The issue and its comments from the recorded #3152 GitHub snapshot (tests/fixtures/click-3152)."""
-    by_url = {json.loads(p.read_text())["url"]: json.loads(p.read_text())["data"] for p in (FIXTURE / "github").glob("*.json")}
+    by_url = {json.loads(p.read_text(encoding="utf-8"))["url"]: json.loads(p.read_text(encoding="utf-8"))["data"] for p in (FIXTURE / "github").glob("*.json")}
     issue = by_url[f"https://api.github.com/repos/pallets/click/issues/{number}"]
     comments = by_url[f"https://api.github.com/repos/pallets/click/issues/{number}/comments?page=1&per_page=100"]
     out = [doc(issue["body"], issue["user"]["login"], issue["author_association"], issue["html_url"], "issue", issue["created_at"])]
@@ -80,7 +80,7 @@ def test_v_prefixed_tags_match_and_keep_the_real_tag():
 
 
 def _git(cwd, *args):
-    return subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True, text=True, encoding="utf-8").stdout.strip()
 
 
 @pytest.fixture
@@ -91,7 +91,7 @@ def tagged_repo(tmp_path):
     _git(repo, "config", "user.name", "Fixture")
     shas = []
     for i, tag in enumerate(["v0.14.0", "v0.15.0", None]):
-        (repo / "a.py").write_text(f"x = {i}\n")
+        (repo / "a.py").write_text(f"x = {i}\n", encoding="utf-8", newline="\n")
         _git(repo, "add", "-A")
         _git(repo, "commit", "-q", "-m", f"c{i}")
         shas.append(_git(repo, "rev-parse", "HEAD"))
@@ -213,7 +213,7 @@ def test_click_3152_plan_is_faithful(tmp_path):
     rec = workflow.investigate("https://github.com/pallets/click/pull/3152", CLICK, tmp_path / "out", offline=True,
                                snapshots=snaps / "github", profile=load_profile(ROOT / "profiles/pallets-click/profile.toml"),
                                log=lambda *a: None)
-    plan = json.loads((tmp_path / "out" / "plan.json").read_text())
+    plan = json.loads((tmp_path / "out" / "plan.json").read_text(encoding="utf-8"))
     shas = {v["sha"] for v in plan["versions"]}
     for full in ("fd183b2ced1cb5857784fe7fb22f4982f671f098", "d1ba34cb322e7ff8bcdf21590a03cf8e7ccd73e5",
                  "2170eecdfd69bbda55e160ae9212848e1ec33525", "00fadb8904387158ce6e9aa1573be770446895c1",
@@ -236,7 +236,7 @@ def test_recorded_investigations_and_plans_still_load():
     found = sorted((ROOT / "evidence" / "v2").glob("*/*/investigation.json"))
     assert found
     for path in found:
-        rec = json.loads(path.read_text())
+        rec = json.loads(path.read_text(encoding="utf-8"))
         for s in rec["scenarios"] + rec.get("other_scenarios", []):
             Scenario.model_validate(s)
         for v in rec["versions"]:
@@ -244,7 +244,7 @@ def test_recorded_investigations_and_plans_still_load():
         specs = [ExperimentSpec.model_validate(e) for e in rec["experiments"]]
         plan = path.parent / "plan.json"
         if plan.exists():
-            loaded = InvestigationPlan.model_validate_json(plan.read_text())
+            loaded = InvestigationPlan.model_validate_json(plan.read_text(encoding="utf-8"))
             # the approval scope of a recorded plan is unchanged by the new optional fields
             assert {e.fingerprint() for e in loaded.experiments} == {e.fingerprint() for e in specs}
             assert all(set(v) == {"label", "sha"} or isinstance(v, tuple) for v in loaded.scope()["versions"])

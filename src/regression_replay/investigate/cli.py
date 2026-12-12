@@ -328,7 +328,7 @@ def decision_summary(inv: Path) -> int:
     path = inv / "decision.json"
     if not path.exists():
         return 0
-    dec = json.loads(path.read_text())
+    dec = json.loads(path.read_text(encoding="utf-8"))
     if dec.get("synthetic"):
         print(f"synthetic counterfactual: {dec['synthetic'].get('label', '')} (not recorded evidence)")
     for i in dec["issues"]:

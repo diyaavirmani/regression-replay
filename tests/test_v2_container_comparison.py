@@ -134,6 +134,9 @@ def test_a_negative_zero_observation_is_not_marked_invalid(tmp_path):
 
 
 # ------------------------------------------------------------------------------------------------ renderings
+OLDER_SPEC_MODEL = {"humanize-479/after_merge-run1"}
+
+
 def recorded_plans():
     for plan_path in sorted((ROOT / "evidence" / "v2").glob("*/*/plan.json")):
         if (plan_path.parent / "test_rr_scenarios.py").exists():
@@ -147,6 +150,9 @@ def test_recorded_test_files_regenerate_byte_identically(plan_path):
     assert hashlib.sha256(recorded).hexdigest() == plan["test_file_sha256"]
     specs = [ExperimentSpec.model_validate(e) for e in plan["experiments"]]
     if not all(s.fingerprint() in recorded.decode("utf-8") for s in specs):
+        # Only this recording predates the current ExperimentSpec model (7 of its 13 spec digests differ, already at
+        # 8873a48); any other recording whose digests drift is a failure, not a skip.
+        assert plan_path.parent.relative_to(ROOT / "evidence" / "v2").as_posix() in OLDER_SPEC_MODEL, plan_path
         pytest.skip("the recorded file carries spec digests from an older ExperimentSpec model (not a rendering change)")
     source = templates.render_recorded(specs, plan.get("package"), plan["test_file_sha256"])
     assert source.encode("utf-8") == recorded

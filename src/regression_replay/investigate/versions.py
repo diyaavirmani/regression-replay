@@ -18,7 +18,7 @@ TAG = re.compile(r"^[A-Za-z0-9._/-]{1,80}$")
 
 
 def _git(repo: Repo, *args: str) -> tuple[int, str]:
-    proc = subprocess.run(["git", "-C", str(repo.path), *args], capture_output=True, text=True)
+    proc = subprocess.run(["git", "-C", str(repo.path), *args], capture_output=True, text=True, encoding="utf-8")
     return proc.returncode, proc.stdout.strip()
 
 

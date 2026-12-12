@@ -58,14 +58,14 @@ def _now() -> str:
 
 
 def list_tags(repo: Repo) -> set[str]:
-    out = subprocess.run(["git", "-C", str(repo.path), "tag", "--list"], capture_output=True, text=True).stdout
+    out = subprocess.run(["git", "-C", str(repo.path), "tag", "--list"], capture_output=True, text=True, encoding="utf-8").stdout
     return {t.strip() for t in out.splitlines() if t.strip()}
 
 
 def tag_dates(repo: Repo) -> dict[str, str]:
     """Tag -> creation date (the tagger date of an annotated tag, else the commit date), ISO 8601."""
     out = subprocess.run(["git", "-C", str(repo.path), "for-each-ref", "--format=%(refname:short) %(creatordate:iso-strict)",
-                          "refs/tags"], capture_output=True, text=True).stdout
+                          "refs/tags"], capture_output=True, text=True, encoding="utf-8").stdout
     return {parts[0]: parts[1] for line in out.splitlines() if len(parts := line.split()) == 2}
 
 

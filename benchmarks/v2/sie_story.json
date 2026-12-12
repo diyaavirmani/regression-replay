@@ -1429,7 +1429,7 @@
   },
   "steps": [
    {
-    "code": "src/regression_replay/investigate/workflow.py#L154",
+    "code": "src/regression_replay/investigate/workflow.py#L178",
     "endpoint": null,
     "id": "candidates",
     "included": true,
@@ -1527,7 +1527,7 @@
     "threshold_code": "src/regression_replay/investigate/sie.py#L46"
    },
    {
-    "code": "src/regression_replay/investigate/workflow.py#L262",
+    "code": "src/regression_replay/investigate/workflow.py#L315",
     "endpoint": null,
     "id": "selection",
     "included": true,
@@ -1682,7 +1682,7 @@
    "flag": "--sie-experimental",
    "flag_code": "src/regression_replay/investigate/cli.py#L280",
    "gate": "experimental = (sie.enabled() or sie.mode == \"plan\") and sie.experimental",
-   "gate_code": "src/regression_replay/investigate/workflow.py#L209",
+   "gate_code": "src/regression_replay/investigate/workflow.py#L243",
    "note": "estimated_credits_saved is an estimate from catalog prices, not an SIE-reported charge",
    "same_experiments": true,
    "same_plan_digest": true,
