@@ -1,0 +1,51 @@
+# Evaluation v3 claim sqlparse-782 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/sqlparse/782.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "andialbrecht/sqlparse"
+source_url = "https://github.com/andialbrecht/sqlparse/issues/782"
+issue_title = "format does not produce same output for queries involving CTE which only differ by extra spaces"
+reported_symptom = "`format` with `strip_whitespace=True` generates different output depending on whether a space is present before the CTE statement closing paranthesis.\n'with cte as (select * from t1 where col1 = col2 ) select * from cte'"
+triggering_input = "sqlparse.format(\"with cte as ( select * from t1 where col1 = col2 ) select * from cte\", strip_whitespace=True)"
+expected_behavior = "Expected to get the same output for both the cases. Ideally, the output of query 2 with no space.\n'with cte as (select * from t1 where col1 = col2) select * from cte'"
+affected_component = "sqlparse.format with strip_whitespace=True (whitespace before a closing parenthesis)"
+observable_assertion = "sqlparse.format of the reported CTE query with strip_whitespace=True returns the text without the space before ')'"
+uncertainty = [
+  "The report says the same happens with reindent=True; that variant is out of scope.",
+]
+out_of_scope = [
+  "reindent=True",
+  "other queries with a space before a closing parenthesis",
+]
+
+[expected_failure]
+observable = "assertion_mismatch"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported CTE query with a space before the closing parenthesis"
+any_of = [
+  "with cte as ( select * from t1 where col1 = col2 ) select * from cte",
+]
+
+[proof.input]
+callable = "format"
+exact = true
+quote = "sqlparse.format(\"with cte as ( select * from t1 where col1 = col2 ) select * from cte\", strip_whitespace=True)"
+
+[[proof.input.arguments]]
+position = 0
+value = "\"with cte as ( select * from t1 where col1 = col2 ) select * from cte\""
+
+[[proof.input.arguments]]
+keyword = "strip_whitespace"
+value = "True"
+
+[proof.expected]
+kind = "equals"
+value = "'with cte as (select * from t1 where col1 = col2) select * from cte'"
+
+[proof.symptom]
+kind = "equals"
+value = "'with cte as (select * from t1 where col1 = col2 ) select * from cte'"

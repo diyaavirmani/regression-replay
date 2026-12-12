@@ -1,0 +1,33 @@
+# Evaluation v3 claim marshmallow-2869 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/marshmallow/2869.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "marshmallow-code/marshmallow"
+source_url = "https://github.com/marshmallow-code/marshmallow/issues/2869"
+issue_title = "`OneOf.options()` emits extra pairs when labels outnumber choices"
+reported_symptom = '''
+When `labels` is longer than `choices`, `options()` yields phantom entries whose value is the empty string, even though no such choice exists.
+# Actual: [('', 'extra')]  # bogus option with empty string value'''
+triggering_input = '''
+oneof = OneOf(choices=[], labels=["extra"])
+print(list(oneof.options()))'''
+expected_behavior = "# Expected: []"
+affected_component = "marshmallow.validate.OneOf.options"
+observable_assertion = "list(OneOf(choices=[], labels=[\"extra\"]).options()) returns []"
+uncertainty = [
+  "The reporter also asks 'Better to raise a ValueErorr?'; a maintainer suggested a warning until the next major version.",
+]
+out_of_scope = [
+  "raising or warning when labels outnumber choices",
+]
+
+[expected_failure]
+observable = "assertion_mismatch"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported OneOf with no choices and one label"
+any_of = [
+  "OneOf(choices=[], labels=[\"extra\"])",
+]

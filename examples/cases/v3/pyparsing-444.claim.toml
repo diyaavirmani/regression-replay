@@ -1,0 +1,27 @@
+# Evaluation v3 claim pyparsing-444 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/pyparsing/444.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "pyparsing/pyparsing"
+source_url = "https://github.com/pyparsing/pyparsing/issues/444"
+issue_title = "Semantics of `validate()` is unclear"
+reported_symptom = '''
+I tried with a very simple grammar (taken from https://github.com/pyparsing/pyparsing/blob/master/examples/simpleArith.py) and the `validate()` method fails:
+pyparsing.exceptions.RecursiveGrammarException: RecursiveGrammarException:'''
+triggering_input = '''
+expr = infixNotation(
+expr.validate()'''
+expected_behavior = "Not stated in the report: the reporter asks whether a grammar that does not validate is acceptable; read as a claim, expr.validate() on the reported infixNotation grammar completes without RecursiveGrammarException."
+affected_component = "pyparsing ParserElement.validate on an infixNotation grammar"
+observable_assertion = "expr.validate() on the reported simpleArith-style infixNotation grammar does not raise RecursiveGrammarException"
+uncertainty = [
+  "The report is a question. The maintainer answered that validate() is outdated and can give false positives, and planned to deprecate it.",
+]
+out_of_scope = [
+  "left-recursive grammars, which validate() is meant to reject",
+]
+
+[expected_failure]
+observable = "exception_raised"
+exception_types = ["RecursiveGrammarException"]

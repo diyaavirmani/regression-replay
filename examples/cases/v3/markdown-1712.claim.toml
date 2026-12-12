@@ -1,0 +1,52 @@
+# Evaluation v3 claim markdown-1712 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/markdown/1712.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "Python-Markdown/markdown"
+source_url = "https://github.com/Python-Markdown/markdown/issues/1712"
+issue_title = "toc + attr_list: valueless {: data-toc-label } crashes with TypeError (regression in 3.11.3)"
+reported_symptom = "A heading with a bare `data-toc-label` attribute crashes the toc extension:\nTypeError: expected string or bytes-like object, got 'NoneType'"
+triggering_input = "markdown.markdown(\"# Hello {: data-toc-label }\", extensions=[\"toc\", \"attr_list\"])"
+expected_behavior = '''
+This works in 3.11.2 (it renders `<h1 id="hello">Hello</h1>`) and crashes in 3.11.3 and on current master.
+I'd expect a valueless `data-toc-label` to be treated like a missing one: the heading text is used as the label and the attribute is removed, the same as #1705 did for a valueless `id`.'''
+affected_component = "markdown.extensions.toc (TocTreeprocessor.run, data-toc-label) with attr_list"
+observable_assertion = "markdown.markdown(\"# Hello {: data-toc-label }\", extensions=[\"toc\", \"attr_list\"]) returns <h1 id=\"hello\">Hello</h1>"
+uncertainty = []
+out_of_scope = [
+  "a valueless id attribute (#1705)",
+  "an explicit empty data-toc-label=\"\"",
+]
+
+[expected_failure]
+observable = "exception_raised"
+exception_types = ["TypeError"]
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported heading with a bare data-toc-label"
+any_of = [
+  "# Hello {: data-toc-label }",
+]
+
+[proof.input]
+callable = "markdown"
+exact = true
+quote = "markdown.markdown(\"# Hello {: data-toc-label }\", extensions=[\"toc\", \"attr_list\"])"
+
+[[proof.input.arguments]]
+position = 0
+value = "\"# Hello {: data-toc-label }\""
+
+[[proof.input.arguments]]
+keyword = "extensions"
+value = "[\"toc\", \"attr_list\"]"
+
+[proof.expected]
+kind = "equals"
+value = "'<h1 id=\"hello\">Hello</h1>'"
+
+[proof.symptom]
+kind = "raises"
+type = "TypeError"

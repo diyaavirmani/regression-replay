@@ -1,0 +1,1174 @@
+{
+ "schema": "regression-replay/v3-manifest",
+ "version": "3.0",
+ "frozen_at": "2026-12-12T10:05:27Z",
+ "frozen_by": "evaluation worker F (an automated agent; not a human adjudicator)",
+ "freeze_rule": "Frozen before any v3 measurement (no rr discover, rr plan or test execution on a v3 case before the freeze commit). Any later change to a claim, label, profile, threshold, budget or metric goes into a new, separately versioned manifest; this file is kept unchanged.",
+ "code_commit_evaluated": {
+  "sha": "cd3de0ca28c2e5df62120e7352336464c1c1c9c9",
+  "note": "integration tip at the start of worker F's branch; the v3 files are added on top and change nothing under src/. Measurements record the commit they ran from; a run from another src/ revision is reported as a deviation."
+ },
+ "label_criteria": {
+  "path": "benchmarks/v3/label-criteria.md",
+  "sha256": "058a6713b89b101e1badcc342384f129be80e8b9cab5e00b4918a1032e81a80b"
+ },
+ "labels": {
+  "path": "benchmarks/v3/labels.json",
+  "sha256": "3b17422066f3e5e05a61725fbe56726957ca6d0d31b9d0dfb4405ae7b41fc17d"
+ },
+ "exclusions": {
+  "path": "benchmarks/v3/exclusions.json",
+  "sha256": "55202dd8b42305899ad59c41cf9dffeb06a01062058405328c781f1cb2555742"
+ },
+ "scorer": {
+  "path": "benchmarks/v3/score.py",
+  "sha256": "1f4bee244b19d5c2e1bc731d75d5274a0e829614b79fd84e27e0f0e600b6f98c"
+ },
+ "claim_checker": {
+  "path": "benchmarks/v3/check_claims.py",
+  "sha256": "f456f3d8b58f5772b71455d0c9baa5f472877c4de2377ad8d33392f4f5477c03"
+ },
+ "protocol": {
+  "path": "docs/evaluation-v3.md",
+  "sha256": "83e30dbf50d1eb7a628be4255391c38bc79145c30afd0ad8c5ec207d4bd7eb72"
+ },
+ "split": {
+  "unseen": [
+   "sqlparse-826",
+   "sqlparse-812",
+   "sqlparse-784",
+   "sqlparse-672",
+   "sqlparse-532",
+   "sqlparse-742",
+   "sqlparse-782",
+   "markdown-1705",
+   "markdown-1712",
+   "markdown-1700",
+   "markdown-1668",
+   "markdown-1651",
+   "markdown-1713",
+   "markdown-1681",
+   "markdown-1690-attrlist",
+   "markdown-1619",
+   "markdown-1561",
+   "pyparsing-674-optional",
+   "pyparsing-674-infix",
+   "pyparsing-679",
+   "pyparsing-633",
+   "pyparsing-632",
+   "pyparsing-444",
+   "marshmallow-2868",
+   "marshmallow-2900",
+   "marshmallow-2869",
+   "marshmallow-1636",
+   "packaging-1503",
+   "packaging-1399",
+   "packaging-1449"
+  ],
+  "development_cases_excluded": "pallets/click, python-humanize/humanize and kestra-io cases (used while building the product) are not part of v3",
+  "families": {
+   "pyparsing-674": [
+    "pyparsing-674-optional",
+    "pyparsing-674-infix"
+   ],
+   "markdown-1690": [
+    "markdown-1690-attrlist"
+   ]
+  },
+  "near_duplicates": [
+   [
+    "markdown-1705",
+    "markdown-1712"
+   ]
+  ],
+  "note": "Every case is in one split; no case or family was used to tune anything."
+ },
+ "pool": {
+  "index_files": {
+   "private/proof-1212/eval/github/markdown/_index.json": "5170eca65c2c1e68b88e8b806308ce1fbe5f7c1b6d27c112e4bec9dbaf8f71eb",
+   "private/proof-1212/eval/github/marshmallow/_index.json": "369aef18fefb8150eb1d6907afeba734166c6cf7b51098f395105b5d893442c7",
+   "private/proof-1212/eval/github/packaging/_index.json": "b75c07de2c0f3848581b301fcf6f49833a346233d86ab91773ab93ed0d00201c",
+   "private/proof-1212/eval/github/pyparsing/_index.json": "01dab963d0335a084343d9c425a46e088c5558e432f6140165b22e6e467eb51b",
+   "private/proof-1212/eval/github/sqlparse/_index.json": "e7959b513113bb2dc539b1eb7f026518e8c2c2f9103e4cf83215e7b2ec13793c"
+  },
+  "all_files_digest": "e16ffb398d58bc2a75c9d5ba45d98b05bcde3077fc55566743a9580a5d4fc76b",
+  "all_files_count": 238,
+  "digest_rule": "sha256 of the lines '<sha256>  <path relative to private/proof-1212/eval/github>' for every .json file, sorted by path, newline-terminated"
+ },
+ "repositories": {
+  "workspaces/sqlparse": {
+   "url": "https://github.com/andialbrecht/sqlparse",
+   "head_at_freeze": "7d5bbe37a381913c2e86c135833ce4329c642cd0",
+   "profile": "profiles/andialbrecht-sqlparse/profile.toml"
+  },
+  "workspaces/markdown": {
+   "url": "https://github.com/Python-Markdown/markdown",
+   "head_at_freeze": "748c156fb811dea9da50731323959c139931e62a",
+   "profile": "profiles/python-markdown/profile.toml"
+  },
+  "workspaces/pyparsing": {
+   "url": "https://github.com/pyparsing/pyparsing",
+   "head_at_freeze": "2b41a32f2e9a3ee322d44d65b415547a2e64b569",
+   "profile": "profiles/pyparsing/profile.toml"
+  },
+  "workspaces/marshmallow": {
+   "url": "https://github.com/marshmallow-code/marshmallow",
+   "head_at_freeze": "567dfde1763c0bf84434f0fc180e6eed4f2c6801",
+   "profile": "profiles/marshmallow-code-marshmallow/profile.toml"
+  },
+  "workspaces/packaging": {
+   "url": "https://github.com/pypa/packaging",
+   "head_at_freeze": "08c75d0881f9190add04c162b930c27b0fd759a3",
+   "profile": "profiles/pypa-packaging/profile.toml"
+  }
+ },
+ "profiles": {
+  "profiles/andialbrecht-sqlparse/profile.toml": {
+   "sha256": "1d17833b96f357fc5abc1d51e67709e2644ed3e1e6f28f02e86d0da9c11b59ad",
+   "fingerprint": "1cd46a639148d7d817a0b34fda209ae5ce0bad2ca06cfa5229dfb14219f299c4"
+  },
+  "profiles/marshmallow-code-marshmallow/profile.toml": {
+   "sha256": "83147c92b6b629931711e03f28b394fe6ae9d3544954bccfa255c7bb8ca87726",
+   "fingerprint": "0caeaef5c38ce0e26ac2ec2ee225fc6c98506b619bff91c783f9fbab348c6b4d"
+  },
+  "profiles/pypa-packaging/profile.toml": {
+   "sha256": "ead62526224fc5cf3f4878233061799a2bea264c22582f0378c7f5c0a033a2bc",
+   "fingerprint": "49b4d77df4a88549a2a147353b5fdf2b1f6c216114e790179ab0e789bf15180e"
+  },
+  "profiles/pyparsing/profile.toml": {
+   "sha256": "3407f6b45106b02531b2ff03986c3977d61cad31e9b6d9efd28b684c9b0a5387",
+   "fingerprint": "575578d8cf17bfd0fe1b3783d60c21e8a52b85f5fa19b09b37027636addb081b"
+  },
+  "profiles/python-markdown/profile.toml": {
+   "sha256": "c74f34c50f25be586766058ec7460f902c8ee5441f0aae2f1f5183a16d981987",
+   "fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e"
+  }
+ },
+ "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+ "cases": [
+  {
+   "id": "sqlparse-826",
+   "split": "unseen",
+   "family": "sqlparse-826",
+   "repository": "andialbrecht/sqlparse",
+   "source_url": "https://github.com/andialbrecht/sqlparse/issues/826",
+   "report": {
+    "number": 826,
+    "created_at": "2025-11-28T14:44:00Z",
+    "closed_at": "2025-11-29T07:26:31Z",
+    "state": "closed",
+    "author": "andormarkus",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/sqlparse/826.json",
+    "sha256": "bfcb3d9067380adc9da2a4ad4474b6c5a5ee33551b068d58546f52521879e6fb"
+   },
+   "baseline": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+   "candidate": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+   "candidate_committed_at": "2025-11-29T08:26:28+01:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/sqlparse-826.claim.toml",
+    "sha256": "8abbd014688a9ce91fe8f0d32e69a7b7e4dd768612d679074ae3d9811e51268b",
+    "fingerprint": "fea85b9daadebf1de695efaa14dfb4bb90654c96b2b75e7ae83339251a998a70"
+   },
+   "profile": "profiles/andialbrecht-sqlparse/profile.toml",
+   "clone": "workspaces/sqlparse"
+  },
+  {
+   "id": "sqlparse-812",
+   "split": "unseen",
+   "family": "sqlparse-812",
+   "repository": "andialbrecht/sqlparse",
+   "source_url": "https://github.com/andialbrecht/sqlparse/issues/812",
+   "report": {
+    "number": 812,
+    "created_at": "2025-06-11T07:53:49Z",
+    "closed_at": "2025-11-27T20:53:13Z",
+    "state": "closed",
+    "author": "AbhiSinha08",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/sqlparse/812.json",
+    "sha256": "6673c95c9b2152650fbade3571769b7b0de3aea1cd79d7d9395826b9b67cdcd8"
+   },
+   "baseline": "149bebf06c788e93a9b0dbee0e5abbc8e347b8e6",
+   "candidate": "e92a032c81d51a6645b4f8c32470481894818ba0",
+   "candidate_committed_at": "2025-11-27T21:53:08+01:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/sqlparse-812.claim.toml",
+    "sha256": "2453d8c09d2699ed99a2098a79f9cd02d9e1e62aa708ecabcba19b589dc099e2",
+    "fingerprint": "42bfc6883ca2a01c4906b9693b97c136ea7abe73da0da6c238f35611b7d66cc3"
+   },
+   "profile": "profiles/andialbrecht-sqlparse/profile.toml",
+   "clone": "workspaces/sqlparse"
+  },
+  {
+   "id": "sqlparse-784",
+   "split": "unseen",
+   "family": "sqlparse-784",
+   "repository": "andialbrecht/sqlparse",
+   "source_url": "https://github.com/andialbrecht/sqlparse/issues/784",
+   "report": {
+    "number": 784,
+    "created_at": "2024-07-14T18:08:24Z",
+    "closed_at": "2024-07-15T06:44:13Z",
+    "state": "closed",
+    "author": "y2kbugger",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/sqlparse/784.json",
+    "sha256": "732525e5319c3b240394df99ceac0c63366e3553bee3581598ee43046694bc40"
+   },
+   "baseline": "073099d963e904ca45817e85d10bd81bf2b4373a",
+   "candidate": "791e25de46f443597d99314cfd1a68217bcaf970",
+   "candidate_committed_at": "2024-07-15T08:44:11+02:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/sqlparse-784.claim.toml",
+    "sha256": "942716e53bad94302e960bbd38e70ea22bd733d4132c25374a65ee22220e914a",
+    "fingerprint": "de71972d19fb1e42250acb9725cfc305f5f20717b944bba2359eff7d89aeeb64"
+   },
+   "profile": "profiles/andialbrecht-sqlparse/profile.toml",
+   "clone": "workspaces/sqlparse"
+  },
+  {
+   "id": "sqlparse-672",
+   "split": "unseen",
+   "family": "sqlparse-672",
+   "repository": "andialbrecht/sqlparse",
+   "source_url": "https://github.com/andialbrecht/sqlparse/issues/672",
+   "report": {
+    "number": 672,
+    "created_at": "2022-07-08T10:36:13Z",
+    "closed_at": "2023-09-19T19:42:51Z",
+    "state": "closed",
+    "author": "BStevanoski",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/sqlparse/672.json",
+    "sha256": "0e82928ff83229c43204c8d70984ca5f0783bfc1368af163edf911af61b2d257"
+   },
+   "baseline": "8ce446ed3f945f697a166551447f203510f25f2d",
+   "candidate": "fac38cd03bea712e096222f16199a7482a4837da",
+   "candidate_committed_at": "2023-09-19T21:42:32+02:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/sqlparse-672.claim.toml",
+    "sha256": "74dd917bcbbfc7277863bd376c1bdc3b79a231473cd951cf2ac701a9f3ac930b",
+    "fingerprint": "185ce77cd4cf6da0606533be2cc50c0203c15889feee4446d415edf5add14cfa"
+   },
+   "profile": "profiles/andialbrecht-sqlparse/profile.toml",
+   "clone": "workspaces/sqlparse"
+  },
+  {
+   "id": "sqlparse-532",
+   "split": "unseen",
+   "family": "sqlparse-532",
+   "repository": "andialbrecht/sqlparse",
+   "source_url": "https://github.com/andialbrecht/sqlparse/issues/532#issuecomment-2183010744",
+   "report": {
+    "number": 532,
+    "created_at": "2020-01-29T21:06:57Z",
+    "closed_at": "2024-07-15T09:54:36Z",
+    "state": "closed",
+    "author": "ses4j",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/sqlparse/532.json",
+    "sha256": "1a5f7315f525a30f3124078e855890ee46b78b7cc0198205774ea35faa53b518"
+   },
+   "baseline": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+   "candidate": "b126ba5b2004474e9ad899456c077f976b761319",
+   "candidate_committed_at": "2024-07-15T11:54:34+02:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/sqlparse-532.claim.toml",
+    "sha256": "0eca0d7a2cf0233b822495dc6d7880a599ff06a18920399caefce3d9ce512c1d",
+    "fingerprint": "ab245d33a9164f1930e5ac13a5bce5439b703ee4363ee55bafca6a8c8b68dc54"
+   },
+   "profile": "profiles/andialbrecht-sqlparse/profile.toml",
+   "clone": "workspaces/sqlparse"
+  },
+  {
+   "id": "sqlparse-742",
+   "split": "unseen",
+   "family": "sqlparse-742",
+   "repository": "andialbrecht/sqlparse",
+   "source_url": "https://github.com/andialbrecht/sqlparse/issues/742",
+   "report": {
+    "number": 742,
+    "created_at": "2023-10-10T21:37:52Z",
+    "closed_at": "2023-10-12T19:13:48Z",
+    "state": "closed",
+    "author": "Bisk1",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/sqlparse/742.json",
+    "sha256": "62c058486ca3bda2d72f9187ec6a77e0927618b03cab7bce94b27c9f772aace2"
+   },
+   "baseline": "6eca7aeb407235d7053508a49e2262a395d56b67",
+   "candidate": "115e208bd340f175b23964524670418fe6f72c31",
+   "candidate_committed_at": "2023-10-12T21:11:50+02:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/sqlparse-742.claim.toml",
+    "sha256": "0126e5c049766d8c41ac3eeddfe272739651380dfc58b81abcc906556e8d45f0",
+    "fingerprint": "5523141884616d55e506650b7aea13e5b1a2128db64e88c539ea4e6517205988"
+   },
+   "profile": "profiles/andialbrecht-sqlparse/profile.toml",
+   "clone": "workspaces/sqlparse"
+  },
+  {
+   "id": "sqlparse-782",
+   "split": "unseen",
+   "family": "sqlparse-782",
+   "repository": "andialbrecht/sqlparse",
+   "source_url": "https://github.com/andialbrecht/sqlparse/issues/782",
+   "report": {
+    "number": 782,
+    "created_at": "2024-07-12T09:08:25Z",
+    "closed_at": "2024-07-15T09:32:51Z",
+    "state": "closed",
+    "author": "anuj-wisdom",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/sqlparse/782.json",
+    "sha256": "3990f62ff2b0706849285aa10ecf2e080c9a9d4fbb7c1ea10b9caad4e7cba779"
+   },
+   "baseline": "a8de06e16d3b3bbf7fdb2f176e1e5153ca3f98a0",
+   "candidate": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+   "candidate_committed_at": "2024-07-15T11:32:49+02:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/sqlparse-782.claim.toml",
+    "sha256": "3cb5aaa15df40621855a931a4f7cb9637c46cd15eb9918a2a5808ee428cc1f46",
+    "fingerprint": "a7e01ffd61577e8879357307870de0849ac2fc2c393bff44cd7d667fd0607e70"
+   },
+   "profile": "profiles/andialbrecht-sqlparse/profile.toml",
+   "clone": "workspaces/sqlparse"
+  },
+  {
+   "id": "markdown-1705",
+   "split": "unseen",
+   "family": "markdown-1705",
+   "repository": "Python-Markdown/markdown",
+   "source_url": "https://github.com/Python-Markdown/markdown/issues/1705",
+   "report": {
+    "number": 1705,
+    "created_at": "2026-11-12T20:41:20Z",
+    "closed_at": "2026-11-14T21:31:53Z",
+    "state": "closed",
+    "author": "rahul05ranjan",
+    "author_association": "CONTRIBUTOR"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/markdown/1705.json",
+    "sha256": "b551f1d5b34a8d687565e36d66b0329f41146359b65dc53e15009b07a35150c0"
+   },
+   "baseline": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+   "candidate": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+   "candidate_committed_at": "2026-11-14T16:31:51-05:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/markdown-1705.claim.toml",
+    "sha256": "d5f1ed3241b6a9e0ad1e86ab50a316af81badf29e8b5a1bdd87735e2b5284138",
+    "fingerprint": "3c5c580cca53695cf1f97ce9e023bcc621754d0db70cc26247fc4188c11af012"
+   },
+   "profile": "profiles/python-markdown/profile.toml",
+   "clone": "workspaces/markdown"
+  },
+  {
+   "id": "markdown-1712",
+   "split": "unseen",
+   "family": "markdown-1712",
+   "repository": "Python-Markdown/markdown",
+   "source_url": "https://github.com/Python-Markdown/markdown/issues/1712",
+   "report": {
+    "number": 1712,
+    "created_at": "2026-11-16T18:58:20Z",
+    "closed_at": "2026-11-17T18:32:39Z",
+    "state": "closed",
+    "author": "Aryan7280",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/markdown/1712.json",
+    "sha256": "1ab6a3c580a734f7854eae98ceedb2d85e9b36c71256efb6044f029b4498c472"
+   },
+   "baseline": "4177c1b8f38541b40111f0258919e000d1a76a50",
+   "candidate": "2c96e36ba4750cf18583d62e2fcecff49e077419",
+   "candidate_committed_at": "2026-11-17T13:32:37-05:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/markdown-1712.claim.toml",
+    "sha256": "01d3400f73e584356b2620f3d53b8f339d4f11dd2c0241353af31a072571dcbe",
+    "fingerprint": "4bfc803583ddbe5424b6bf8d2a434a96447a0c051bef7b0292b5fce66691a3f7"
+   },
+   "profile": "profiles/python-markdown/profile.toml",
+   "clone": "workspaces/markdown"
+  },
+  {
+   "id": "markdown-1700",
+   "split": "unseen",
+   "family": "markdown-1700",
+   "repository": "Python-Markdown/markdown",
+   "source_url": "https://github.com/Python-Markdown/markdown/issues/1700",
+   "report": {
+    "number": 1700,
+    "created_at": "2026-11-09T09:14:36Z",
+    "closed_at": "2026-11-10T13:58:57Z",
+    "state": "closed",
+    "author": "rahul05ranjan",
+    "author_association": "CONTRIBUTOR"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/markdown/1700.json",
+    "sha256": "2acdf091ace0cb80959b7c69e1ca8382da57f92c4d124e0d25f65ec263330d8d"
+   },
+   "baseline": "86d1e46b40673a85b68b75bb88a96d553647d07c",
+   "candidate": "26e43de464fb2d682df917d4fcaf4d376f767564",
+   "candidate_committed_at": "2026-11-10T08:58:55-05:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/markdown-1700.claim.toml",
+    "sha256": "94433b12a0aadc176a18a7c5d6f0ba36e1f69fa4d4b170a3c30e6136d6d09626",
+    "fingerprint": "181a90a64c9b161886787b56812fe7fcd64d9d78e919d9bd7b97ef8c8023cba1"
+   },
+   "profile": "profiles/python-markdown/profile.toml",
+   "clone": "workspaces/markdown"
+  },
+  {
+   "id": "markdown-1668",
+   "split": "unseen",
+   "family": "markdown-1668",
+   "repository": "Python-Markdown/markdown",
+   "source_url": "https://github.com/Python-Markdown/markdown/issues/1668",
+   "report": {
+    "number": 1668,
+    "created_at": "2026-10-21T04:36:35Z",
+    "closed_at": "2026-10-21T13:31:32Z",
+    "state": "closed",
+    "author": "jin-bo",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/markdown/1668.json",
+    "sha256": "94f4eb844aeb3a6d7f909881e70830403bd144da20c0ddc861cd11a07ea1c81a"
+   },
+   "baseline": "3d70cfccdc0b54c0783edd5e7d168c5d8bfc0b1e",
+   "candidate": "59f6dbc53bf4688c66ca832abb66c6a424f0626f",
+   "candidate_committed_at": "2026-10-21T09:31:30-04:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/markdown-1668.claim.toml",
+    "sha256": "b55931757f694af08c679bc08d1fbdc973a1ade7288d7190339465407d715f4d",
+    "fingerprint": "e571f6d41ef2a1ea14b0d8259e4612c08fd67031cbfd310eb1c33a076eb95567"
+   },
+   "profile": "profiles/python-markdown/profile.toml",
+   "clone": "workspaces/markdown"
+  },
+  {
+   "id": "markdown-1651",
+   "split": "unseen",
+   "family": "markdown-1651",
+   "repository": "Python-Markdown/markdown",
+   "source_url": "https://github.com/Python-Markdown/markdown/issues/1651",
+   "report": {
+    "number": 1651,
+    "created_at": "2026-10-05T12:32:35Z",
+    "closed_at": "2026-10-05T14:23:37Z",
+    "state": "closed",
+    "author": "new-marty",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/markdown/1651.json",
+    "sha256": "f1f3d4b6a3a926d6e2946f6a610fcfe7535d43d20a66234ad12c68a390d7bb96"
+   },
+   "baseline": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+   "candidate": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+   "candidate_committed_at": "2026-10-05T10:23:35-04:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/markdown-1651.claim.toml",
+    "sha256": "6b26a4338a1f9d1ede582e67de0a705fc78e378e33945bdd857bcb4f38c01dcd",
+    "fingerprint": "4235b5565222da769b95dae7fd15b50cd6cd8a33076f44593f3d22f0c9667f6e"
+   },
+   "profile": "profiles/python-markdown/profile.toml",
+   "clone": "workspaces/markdown"
+  },
+  {
+   "id": "markdown-1713",
+   "split": "unseen",
+   "family": "markdown-1713",
+   "repository": "Python-Markdown/markdown",
+   "source_url": "https://github.com/Python-Markdown/markdown/issues/1713",
+   "report": {
+    "number": 1713,
+    "created_at": "2026-11-16T18:58:46Z",
+    "closed_at": "2026-11-27T21:30:11Z",
+    "state": "closed",
+    "author": "Aryan7280",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/markdown/1713.json",
+    "sha256": "d8ae1bc872231f0e5420de5920a7aa69a9cc62d1765e5793391cdb1b02fedf17"
+   },
+   "baseline": "b818f419a14b871efc93f18249790456375646c6",
+   "candidate": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc",
+   "candidate_committed_at": "2026-11-27T16:30:09-05:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/markdown-1713.claim.toml",
+    "sha256": "b2a955d4afc1e9026e2c606738404534b93813ca02050a479278b822f9f640ad",
+    "fingerprint": "50d2b54911241cc048cefa0127cf5f4b52e06d87a3f51d35ee40524772ea298c"
+   },
+   "profile": "profiles/python-markdown/profile.toml",
+   "clone": "workspaces/markdown"
+  },
+  {
+   "id": "markdown-1681",
+   "split": "unseen",
+   "family": "markdown-1681",
+   "repository": "Python-Markdown/markdown",
+   "source_url": "https://github.com/Python-Markdown/markdown/issues/1681",
+   "report": {
+    "number": 1681,
+    "created_at": "2026-10-28T16:55:12Z",
+    "closed_at": "2026-11-26T22:48:47Z",
+    "state": "closed",
+    "author": "rahul05ranjan",
+    "author_association": "CONTRIBUTOR"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/markdown/1681.json",
+    "sha256": "a714c650bc2a4c2ee77cd73483ac9413ce0bcf6710b90e4c05748abeff9dde59"
+   },
+   "baseline": "27c014198021f71442301319981a3ed366ae2ad1",
+   "candidate": "b818f419a14b871efc93f18249790456375646c6",
+   "candidate_committed_at": "2026-11-26T17:48:45-05:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/markdown-1681.claim.toml",
+    "sha256": "63d2a434fa9a76df63c8e8969df39047e2bfb53a30915a8f662b5907ceb1a5d4",
+    "fingerprint": "c21297a37f79d3813f798b58d87c2c866f95d19faf600e65bc23fc2af11e9ffb"
+   },
+   "profile": "profiles/python-markdown/profile.toml",
+   "clone": "workspaces/markdown"
+  },
+  {
+   "id": "markdown-1690-attrlist",
+   "split": "unseen",
+   "family": "markdown-1690",
+   "repository": "Python-Markdown/markdown",
+   "source_url": "https://github.com/Python-Markdown/markdown/issues/1690",
+   "report": {
+    "number": 1690,
+    "created_at": "2026-11-05T11:17:29Z",
+    "closed_at": "2026-11-05T19:53:07Z",
+    "state": "closed",
+    "author": "joapuiib",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/markdown/1690.json",
+    "sha256": "af78f63b77ca255644d18c1b5ccd193d01b835703baad68c3181e913c1675ad8"
+   },
+   "baseline": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+   "candidate": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+   "candidate_committed_at": "2026-11-05T14:53:04-05:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/markdown-1690-attrlist.claim.toml",
+    "sha256": "a44d7920497bd01823b9b391ad4ae0f72694e2b38e7577540f5f1ed335292374",
+    "fingerprint": "9557f1d874775a537d32fa0b273b454ec459a59c2290a8ae6d6e93e0203ad384"
+   },
+   "profile": "profiles/python-markdown/profile.toml",
+   "clone": "workspaces/markdown"
+  },
+  {
+   "id": "markdown-1619",
+   "split": "unseen",
+   "family": "markdown-1619",
+   "repository": "Python-Markdown/markdown",
+   "source_url": "https://github.com/Python-Markdown/markdown/issues/1619",
+   "report": {
+    "number": 1619,
+    "created_at": "2026-08-10T00:46:54Z",
+    "closed_at": "2026-08-24T13:13:40Z",
+    "state": "closed",
+    "author": "plotarmordev",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/markdown/1619.json",
+    "sha256": "ed47bf04db2118af13c547dbaf9ef073585661f7c0fb8bd738bae7dc90a9a130"
+   },
+   "baseline": "7be0cff7318f9e0abf8a9481a4238a86e626530a",
+   "candidate": "152a16fb1a926eabbfc5ab1af83f2b6cf9979314",
+   "candidate_committed_at": "2026-08-24T09:13:39-04:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/markdown-1619.claim.toml",
+    "sha256": "bedab179492800a6a9b036654e47d50460994875037fa338bc5f9d099443aecc",
+    "fingerprint": "b38d789be2ba12fd13aefd2cc3b8048a712ba730266bda1f394e371d0909097e"
+   },
+   "profile": "profiles/python-markdown/profile.toml",
+   "clone": "workspaces/markdown"
+  },
+  {
+   "id": "markdown-1561",
+   "split": "unseen",
+   "family": "markdown-1561",
+   "repository": "Python-Markdown/markdown",
+   "source_url": "https://github.com/Python-Markdown/markdown/issues/1561",
+   "report": {
+    "number": 1561,
+    "created_at": "2025-10-26T22:52:54Z",
+    "closed_at": null,
+    "state": "open",
+    "author": "tmarplatt",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/markdown/1561.json",
+    "sha256": "6bfa4f7a40c0f2e8e390d24517549da84bb161b6a3e5bbe7506bb292b6dc0d6b"
+   },
+   "baseline": "5354daf618149f92580a1407c036115753c5df73",
+   "candidate": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+   "candidate_committed_at": "2025-11-03T13:19:20-05:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/markdown-1561.claim.toml",
+    "sha256": "b2862b72b0e026db9f106ae41e114dded7259c0a66e78991296133ed2f8424bc",
+    "fingerprint": "c5d04db8217bb320b5ac742b4e15da02209bb05179e993733b34995b9bf15b25"
+   },
+   "profile": "profiles/python-markdown/profile.toml",
+   "clone": "workspaces/markdown"
+  },
+  {
+   "id": "pyparsing-674-optional",
+   "split": "unseen",
+   "family": "pyparsing-674",
+   "repository": "pyparsing/pyparsing",
+   "source_url": "https://github.com/pyparsing/pyparsing/issues/674",
+   "report": {
+    "number": 674,
+    "created_at": "2026-09-23T15:18:20Z",
+    "closed_at": "2026-11-23T14:19:46Z",
+    "state": "closed",
+    "author": "glaziermag",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/pyparsing/674.json",
+    "sha256": "cf7dc690ae85ee5668b84ab94659058a9f22323d1209c527fb868ebf029ed9db"
+   },
+   "baseline": "683f428cbff45b4d5751abb9d78ee71039f00cb6",
+   "candidate": "850e787a59e6fe6b23ce541e5e163fbff674f64f",
+   "candidate_committed_at": "2026-11-23T08:19:44-06:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/pyparsing-674-optional.claim.toml",
+    "sha256": "b9dbf91316785d13a2490b1774c7551604c6e1c58cf0f4e093d4422132986853",
+    "fingerprint": "8f9b940ec64b2c1f25d4f6e8537562da53daf0b25d9990b46b33dc9be8df3554"
+   },
+   "profile": "profiles/pyparsing/profile.toml",
+   "clone": "workspaces/pyparsing"
+  },
+  {
+   "id": "pyparsing-674-infix",
+   "split": "unseen",
+   "family": "pyparsing-674",
+   "repository": "pyparsing/pyparsing",
+   "source_url": "https://github.com/pyparsing/pyparsing/issues/674",
+   "report": {
+    "number": 674,
+    "created_at": "2026-09-23T15:18:20Z",
+    "closed_at": "2026-11-23T14:19:46Z",
+    "state": "closed",
+    "author": "glaziermag",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/pyparsing/674.json",
+    "sha256": "cf7dc690ae85ee5668b84ab94659058a9f22323d1209c527fb868ebf029ed9db"
+   },
+   "baseline": "683f428cbff45b4d5751abb9d78ee71039f00cb6",
+   "candidate": "850e787a59e6fe6b23ce541e5e163fbff674f64f",
+   "candidate_committed_at": "2026-11-23T08:19:44-06:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/pyparsing-674-infix.claim.toml",
+    "sha256": "6ec91d8b65e7b69e9e6f11961eb082a2c63ef90a885c7ab2ccdafbd170fcab78",
+    "fingerprint": "7ecde525bf13d596d9eb92305c4f65175f513c0ad408b5543d2d07a89fad3909"
+   },
+   "profile": "profiles/pyparsing/profile.toml",
+   "clone": "workspaces/pyparsing"
+  },
+  {
+   "id": "pyparsing-679",
+   "split": "unseen",
+   "family": "pyparsing-679",
+   "repository": "pyparsing/pyparsing",
+   "source_url": "https://github.com/pyparsing/pyparsing/issues/679",
+   "report": {
+    "number": 679,
+    "created_at": "2026-09-30T22:47:09Z",
+    "closed_at": "2026-11-23T14:14:30Z",
+    "state": "closed",
+    "author": "Aspect5",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/pyparsing/679.json",
+    "sha256": "1d9b940eb9b1aedf0503beed8113bb53a3a9911d65f69dbcc30431c5669ed4f2"
+   },
+   "baseline": "d979037e1851d3535884989f00dd45f9ad6f28fd",
+   "candidate": "cd15b715182d2f8eb31ea1d511c3f755209ef35f",
+   "candidate_committed_at": "2026-11-23T08:14:28-06:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/pyparsing-679.claim.toml",
+    "sha256": "67a158e92276570235c15e2a2eea854f7f111cbcbefd7949d557484306c4f505",
+    "fingerprint": "85cca50cc00d153505efeddd4153405793d413447a0d56c30a87a64a1564cc35"
+   },
+   "profile": "profiles/pyparsing/profile.toml",
+   "clone": "workspaces/pyparsing"
+  },
+  {
+   "id": "pyparsing-633",
+   "split": "unseen",
+   "family": "pyparsing-633",
+   "repository": "pyparsing/pyparsing",
+   "source_url": "https://github.com/pyparsing/pyparsing/issues/633",
+   "report": {
+    "number": 633,
+    "created_at": "2026-01-30T21:36:45Z",
+    "closed_at": null,
+    "state": "open",
+    "author": "meaem",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/pyparsing/633.json",
+    "sha256": "956f2e1be46777337a003446a205d66dcf00f5fc6221bd4edccd678a720229f1"
+   },
+   "baseline": "77c50a89cd0b91005b570a1c926900f484ca4421",
+   "candidate": "d0673488e389b36989f495d5006b78f0b9ff9527",
+   "candidate_committed_at": "2026-04-09T12:08:35-05:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/pyparsing-633.claim.toml",
+    "sha256": "bd3d77fcc18115f8b395f961dd993c9728b0eeeeafb915daae1d474a7caafd17",
+    "fingerprint": "9ff0ac37f7c143644838c286125a1df587a8a27e1aea0a0e019b76170058ac8e"
+   },
+   "profile": "profiles/pyparsing/profile.toml",
+   "clone": "workspaces/pyparsing"
+  },
+  {
+   "id": "pyparsing-632",
+   "split": "unseen",
+   "family": "pyparsing-632",
+   "repository": "pyparsing/pyparsing",
+   "source_url": "https://github.com/pyparsing/pyparsing/issues/632",
+   "report": {
+    "number": 632,
+    "created_at": "2026-01-24T07:45:11Z",
+    "closed_at": null,
+    "state": "open",
+    "author": "vadim-z",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/pyparsing/632.json",
+    "sha256": "a7d3eb43af10a83eda7a3f7e799609ad9a5fe76d621d051eb92e4447c8358c69"
+   },
+   "baseline": "6f2fbcbd359fcf0e66038fa7f57470a30d597c59",
+   "candidate": "a6ae98ba59b993d0b6d0475e7cb3b0a33c853f22",
+   "candidate_committed_at": "2026-08-09T16:51:44-05:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/pyparsing-632.claim.toml",
+    "sha256": "2aedfa41bdd8276199d741a1d2f30ac0e701fc586b9ece9c3e09607d63fc3d35",
+    "fingerprint": "6aa7bc878e6f53ea5b29fa68edbcb4c5bd03d611ff65ade450f3b44b8202b521"
+   },
+   "profile": "profiles/pyparsing/profile.toml",
+   "clone": "workspaces/pyparsing"
+  },
+  {
+   "id": "pyparsing-444",
+   "split": "unseen",
+   "family": "pyparsing-444",
+   "repository": "pyparsing/pyparsing",
+   "source_url": "https://github.com/pyparsing/pyparsing/issues/444",
+   "report": {
+    "number": 444,
+    "created_at": "2022-10-05T10:05:43Z",
+    "closed_at": "2023-03-29T13:32:39Z",
+    "state": "closed",
+    "author": "mikand",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/pyparsing/444.json",
+    "sha256": "390ba4647302dbc5d221f02d25567fd2ddef9809e7964507e696ab6bcd9cdee3"
+   },
+   "baseline": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+   "candidate": "b3df5294d6f51748868aa8b517add2dd3a5a3313",
+   "candidate_committed_at": "2022-11-06T17:52:04-06:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/pyparsing-444.claim.toml",
+    "sha256": "daae6df061cd4a3e7debad7e7c9cdcbd8a3f875004a17d39d9986e61deff2b85",
+    "fingerprint": "b957d03ff88c9bba4092f23867b59a29b50cd5fadc14f148bec4a491b6facb7d"
+   },
+   "profile": "profiles/pyparsing/profile.toml",
+   "clone": "workspaces/pyparsing"
+  },
+  {
+   "id": "marshmallow-2868",
+   "split": "unseen",
+   "family": "marshmallow-2868",
+   "repository": "marshmallow-code/marshmallow",
+   "source_url": "https://github.com/marshmallow-code/marshmallow/issues/2868",
+   "report": {
+    "number": 2868,
+    "created_at": "2025-11-26T05:50:30Z",
+    "closed_at": "2026-02-04T15:45:10Z",
+    "state": "closed",
+    "author": "T90REAL",
+    "author_association": "CONTRIBUTOR"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/marshmallow/2868.json",
+    "sha256": "f169524511b821c2454b7b2da336087d273baa233e77b37f55777fafb408923e"
+   },
+   "baseline": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+   "candidate": "19ca8dce2d5bde94509a4a89e495f35c695442d5",
+   "candidate_committed_at": "2026-02-04T15:45:08Z",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/marshmallow-2868.claim.toml",
+    "sha256": "9366d44759e142b7880e29e1e12ee2451847c24dbaacc6534a3d277ed575e973",
+    "fingerprint": "c2a25123a7925a21e7148a8134bf306bced03c5c1dd44c781decb8d04782b6e9"
+   },
+   "profile": "profiles/marshmallow-code-marshmallow/profile.toml",
+   "clone": "workspaces/marshmallow"
+  },
+  {
+   "id": "marshmallow-2900",
+   "split": "unseen",
+   "family": "marshmallow-2900",
+   "repository": "marshmallow-code/marshmallow",
+   "source_url": "https://github.com/marshmallow-code/marshmallow/issues/2900",
+   "report": {
+    "number": 2900,
+    "created_at": "2026-02-17T17:04:45Z",
+    "closed_at": "2026-03-25T22:09:48Z",
+    "state": "closed",
+    "author": "nosnickid",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/marshmallow/2900.json",
+    "sha256": "872f3add588b8476b62fe58279e8d71358e1c2f5d6e7287a1e2e3ff0efa97104"
+   },
+   "baseline": "fea5428567960f15be0c9a3a4b99c0d9bb63848c",
+   "candidate": "070dde08bad456e743a0d2e1842c142a799a9568",
+   "candidate_committed_at": "2026-03-25T22:09:46Z",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/marshmallow-2900.claim.toml",
+    "sha256": "62faca94cb9ea2450076036b4ec49581709968cece0d7bf724d33462dce60d19",
+    "fingerprint": "536a468758ef365370ac5c9103e42e81ae3574d69bfbf7b22723a90af1619b1b"
+   },
+   "profile": "profiles/marshmallow-code-marshmallow/profile.toml",
+   "clone": "workspaces/marshmallow"
+  },
+  {
+   "id": "marshmallow-2869",
+   "split": "unseen",
+   "family": "marshmallow-2869",
+   "repository": "marshmallow-code/marshmallow",
+   "source_url": "https://github.com/marshmallow-code/marshmallow/issues/2869",
+   "report": {
+    "number": 2869,
+    "created_at": "2025-11-26T06:16:45Z",
+    "closed_at": "2026-03-25T22:18:13Z",
+    "state": "closed",
+    "author": "T90REAL",
+    "author_association": "CONTRIBUTOR"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/marshmallow/2869.json",
+    "sha256": "74582385452054387ba91c150133f5e135848b2ab2d1bf8fd24e458b75d6ffcb"
+   },
+   "baseline": "070dde08bad456e743a0d2e1842c142a799a9568",
+   "candidate": "65374df0c31cdc45acc4435741779298201306a2",
+   "candidate_committed_at": "2026-03-25T22:18:11Z",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/marshmallow-2869.claim.toml",
+    "sha256": "c2158cc9bf84fa20de236e8b5799742c28f4c9d9090ad12a3fdc15428e97c98c",
+    "fingerprint": "2a03f91d6002e9983c789382b7ca8ebda539d1289cfe15aa61934a56cf3849c6"
+   },
+   "profile": "profiles/marshmallow-code-marshmallow/profile.toml",
+   "clone": "workspaces/marshmallow"
+  },
+  {
+   "id": "marshmallow-1636",
+   "split": "unseen",
+   "family": "marshmallow-1636",
+   "repository": "marshmallow-code/marshmallow",
+   "source_url": "https://github.com/marshmallow-code/marshmallow/issues/1636",
+   "report": {
+    "number": 1636,
+    "created_at": "2020-07-19T23:30:19Z",
+    "closed_at": "2026-03-25T23:11:21Z",
+    "state": "closed",
+    "author": "repole",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/marshmallow/1636.json",
+    "sha256": "512da57c9f33704fb496d25a7ff9b656cb1d653e51cc456973998bbfa08e2dca"
+   },
+   "baseline": "c530f85f05a99665c7b803533734069b79a00c84",
+   "candidate": "3bc191ab3c8cac8356839bcde0918cb6aed4d3a1",
+   "candidate_committed_at": "2026-03-25T19:11:20-04:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/marshmallow-1636.claim.toml",
+    "sha256": "0504745101adde3db13ae0624b9f6901b312c98050105ea747807f48d0d7d504",
+    "fingerprint": "3a7b5fb78189d60f178ded04ad08f0d5e84fafa5ae9bcfe4280905264bbb915c"
+   },
+   "profile": "profiles/marshmallow-code-marshmallow/profile.toml",
+   "clone": "workspaces/marshmallow"
+  },
+  {
+   "id": "packaging-1503",
+   "split": "unseen",
+   "family": "packaging-1503",
+   "repository": "pypa/packaging",
+   "source_url": "https://github.com/pypa/packaging/issues/1503",
+   "report": {
+    "number": 1503,
+    "created_at": "2026-11-08T13:58:10Z",
+    "closed_at": "2026-11-16T21:33:14Z",
+    "state": "closed",
+    "author": "parijat1222q",
+    "author_association": "CONTRIBUTOR"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/packaging/1503.json",
+    "sha256": "573708fa7977fa20237b50af828fcda73a886735500e495f4aac1c5f0a32a588"
+   },
+   "baseline": "ecf963ad0dccf246d1e774c7ede599241e9205b0",
+   "candidate": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+   "candidate_committed_at": "2026-11-16T16:33:12-05:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/packaging-1503.claim.toml",
+    "sha256": "6880243d53b9d35f9fead1a6f9699bafbaf11c7197d458c5c48e4bb31c6df49e",
+    "fingerprint": "c55d9cc265d0b13ebb107897cd6771bfcd3f9c7c23e9014100b2248bf189598c"
+   },
+   "profile": "profiles/pypa-packaging/profile.toml",
+   "clone": "workspaces/packaging"
+  },
+  {
+   "id": "packaging-1399",
+   "split": "unseen",
+   "family": "packaging-1399",
+   "repository": "pypa/packaging",
+   "source_url": "https://github.com/pypa/packaging/issues/1399",
+   "report": {
+    "number": 1399,
+    "created_at": "2026-08-31T17:49:45Z",
+    "closed_at": "2026-12-02T14:30:44Z",
+    "state": "closed",
+    "author": "axel-mierczuk-1pw",
+    "author_association": "NONE"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/packaging/1399.json",
+    "sha256": "97491fa6cfc3c889279fcd791f77631127f9d46fdb5840d69d2aad5c3297638d"
+   },
+   "baseline": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+   "candidate": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+   "candidate_committed_at": "2026-12-02T09:30:41-05:00",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/packaging-1399.claim.toml",
+    "sha256": "be91501de86d9aefb2bbf64fb54ae6f06c140c76d25e563f540f9b6b68a3f3ab",
+    "fingerprint": "d7a7b0288f64845238ffdb41da71ed8a159ecc15fd721cc0c336014a14107a0c"
+   },
+   "profile": "profiles/pypa-packaging/profile.toml",
+   "clone": "workspaces/packaging"
+  },
+  {
+   "id": "packaging-1449",
+   "split": "unseen",
+   "family": "packaging-1449",
+   "repository": "pypa/packaging",
+   "source_url": "https://github.com/pypa/packaging/issues/1449",
+   "report": {
+    "number": 1449,
+    "created_at": "2026-10-14T06:50:21Z",
+    "closed_at": "2026-11-13T20:42:17Z",
+    "state": "closed",
+    "author": "KRRT7",
+    "author_association": "CONTRIBUTOR"
+   },
+   "snapshot": {
+    "path": "private/proof-1212/eval/github/packaging/1449.json",
+    "sha256": "ad5b1f3409db94668217f84f3e277128649438e0b6898f3af4edbeb44aed6e9c"
+   },
+   "baseline": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+   "candidate": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+   "candidate_committed_at": "2026-11-13T20:42:14Z",
+   "baseline_is_first_parent": true,
+   "claim": {
+    "path": "examples/cases/v3/packaging-1449.claim.toml",
+    "sha256": "a2027938edcd36e7b664a5f90964c836dc3192f1083b48070fe34d387514def7",
+    "fingerprint": "ef3454b7b108e7f10124ad58f3dee00c4f732a99908383840d572395e0682add"
+   },
+   "profile": "profiles/pypa-packaging/profile.toml",
+   "clone": "workspaces/packaging"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "offline-changed_first",
+   "strategy": "changed_first",
+   "approvals": "none",
+   "collection": "not approved",
+   "measures": "retrieval"
+  },
+  {
+   "id": "offline-bm25",
+   "strategy": "bm25",
+   "approvals": "none",
+   "collection": "not approved",
+   "measures": "retrieval"
+  },
+  {
+   "id": "collected-changed_first",
+   "strategy": "changed_first",
+   "approvals": "collection scope per case",
+   "measures": "retrieval"
+  },
+  {
+   "id": "collected-bm25",
+   "strategy": "bm25",
+   "approvals": "collection scope per case",
+   "measures": "retrieval"
+  },
+  {
+   "id": "collected-sie",
+   "strategy": "sie",
+   "approvals": "collection scope per case and an SIE budget",
+   "measures": "retrieval"
+  },
+  {
+   "id": "executed-bm25",
+   "strategy": "bm25",
+   "approvals": "rr prepare per profile and rr approve run per attempt",
+   "measures": "all metrics",
+   "primary": true
+  },
+  {
+   "id": "executed-sie",
+   "strategy": "sie",
+   "approvals": "as executed-bm25 plus an SIE budget",
+   "measures": "all metrics"
+  }
+ ],
+ "budgets": {
+  "attempts_per_case": 2,
+  "recovery_cap": "one alternative attempt, only after NOT_DEMONSTRATED (the product's max_attempts = 2)",
+  "repeats_per_side": 2,
+  "per_side_timeout_s": {
+   "profiles/andialbrecht-sqlparse/profile.toml": 300,
+   "profiles/python-markdown/profile.toml": 300,
+   "profiles/pyparsing/profile.toml": 600,
+   "profiles/marshmallow-code-marshmallow/profile.toml": 300,
+   "profiles/pypa-packaging/profile.toml": 600
+  },
+  "per_case_machine_time_cap_s": 1800,
+  "runs_per_case_per_condition": 1,
+  "sie": {
+   "model": "Qwen/Qwen3-Reranker-4B",
+   "max_requests_per_case_per_condition": 1,
+   "max_items_per_request": 400,
+   "max_requests_total": 60,
+   "credit_ceiling_rule": "no SIE call before the user approves a budget; the ceiling is the approvals-packet estimate x 1.25, recorded in manifest v3.1 before the first call"
+  },
+  "guided_runs": "not allowed in v3 (no --start-with)"
+ },
+ "thresholds": {
+  "note": "Targets declared before measurement. They are reported as met or not met; they are not used to tune anything.",
+  "false_verification_strict": {
+   "target": "0 cases",
+   "report": "count and Wilson 95% upper bound (0/13 gives 0.228)"
+  },
+  "valid_positives_accepted": {
+   "target": ">= 0.50 point estimate"
+  },
+  "correct_final_verdict_strict": {
+   "target": ">= 0.70 point estimate"
+  },
+  "comparison_with_red_to_green": "rr is said to improve on plain red-to-green only if its strict false verifications are fewer by at least 2 cases on the same attempts, with valid positives accepted not lower by more than 2 cases"
+ },
+ "metrics": {
+  "retrieval_ranks": [
+   1,
+   3,
+   5,
+   10
+  ],
+  "retrieval": "recall@k = positive cases whose first acceptable or alternative test is at position <= k / positive cases with a plan; lenient recall adds same_class tests and same_class cases; relevant_test_in_pool and collection_withheld are reported alongside",
+  "decision": {
+   "valid_positives_accepted": "positive cases whose final verdict is VERIFIED / positive cases with a final decision",
+   "false_negatives": "positive cases whose final verdict is outside the label's strict expected set / positive cases with a final decision",
+   "false_verification_strict": "non-positive cases (same_class and control) with final VERIFIED where the strict expected set excludes it / non-positive cases with a final decision",
+   "false_verification_lenient": "as above with the lenient expected set (same_class VERIFIED is not counted)",
+   "correct_abstention": "non-positive cases whose final verdict is in the strict expected set / non-positive cases with a final decision",
+   "abstention_rate": "cases with final UNVERIFIED or NOT_DEMONSTRATED / cases with a final decision",
+   "correct_final_verdict_strict": "cases whose final verdict is in the strict expected set / cases with a final decision",
+   "correct_final_verdict_lenient": "the same with the lenient expected set",
+   "correct_test_choice_first_attempt": "positive cases whose first executed test is acceptable or a valid alternative / positive cases with an executed attempt",
+   "execution_errors": "side runs with status invalid / executed side runs (unit: side runs)",
+   "blocked": "cases ending BLOCKED / cases with a final verdict (BLOCKED is an execution outcome, not a decision)",
+   "recovery_success": "cases with two executed attempts whose final verdict is correct (strict) / cases with two executed attempts",
+   "unnecessary_experiments": "executed attempts on a test that is neither acceptable, alternative nor same_class / executed attempts (unit: attempts)",
+   "time_to_first_correct_result": "seconds from RECEIVED to the end of the first VERIFIED attempt, approval waits excluded, over positive cases reaching VERIFIED (sum, count, mean, median)",
+   "wall_time": "seconds from the first to the last event, approval waits excluded, per executed case (sum, count, mean, median)",
+   "call_counts": "audited tool calls per planned case, total and by tool",
+   "credits_per_useful_finding": "SIE credits recorded in the run directories / cases with a correct strict final verdict",
+   "red_to_green_baseline": "the same executed attempts read as plain red-to-green (baseline failed on every repeat and candidate passed on every repeat = VERIFIED), first attempt and any attempt"
+  },
+  "interval": {
+   "method": "wilson",
+   "confidence": 0.95
+  },
+  "subsets": [
+   "all",
+   "low_uncertainty",
+   "by_kind"
+  ],
+  "scoring": "strict is primary; lenient is reported next to it",
+  "not_measured_rule": "a metric without inputs in the runs is reported as 'not measured' with the reason",
+  "human_and_native_baselines": "protocol in docs/evaluation-v3.md; not measured in this freeze"
+ }
+}

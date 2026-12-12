@@ -1,0 +1,56 @@
+# Evaluation v3 claim markdown-1690-attrlist (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/markdown/1690.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+# Family markdown-1690: one report, several separable claims.
+repository = "Python-Markdown/markdown"
+source_url = "https://github.com/Python-Markdown/markdown/issues/1690"
+issue_title = "Strong with underscores not rendered when content has a word-initial underscore (regression in 3.11.1)"
+reported_symptom = '''
+A common way to hit this is a link with `{target="_blank"}` inside strong text, because emphasis is processed while the attribute list is still plain text.
+<p>__<a href="u" target="_blank">A</a>__: x</p>'''
+triggering_input = "print(markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']))"
+expected_behavior = '''
+I expected the output from 3.11.0 and earlier: the outer `__` pair renders as `<strong>`, and the unmatched `_` stays as literal text.
+<p><strong><a href="u" target="_blank">A</a></strong>: x</p>'''
+affected_component = "markdown emphasis (strong with underscores) together with the attr_list extension"
+observable_assertion = "markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']) renders the link inside <strong> with target=\"_blank\""
+uncertainty = [
+  "After the 3.11.3 release the reporter wrote that this input still fails on 3.11.3; a maintainer replied that two lines of the fix were missing and a later commit fixes it.",
+]
+out_of_scope = [
+  "the same input without attr_list",
+  "`__foo _bar__` and the other inputs without an attribute list",
+]
+
+[expected_failure]
+observable = "assertion_mismatch"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported strong link with an attribute list, rendered with attr_list"
+any_of = [
+  "'__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']",
+]
+
+[proof.input]
+callable = "markdown"
+exact = true
+quote = "markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list'])"
+
+[[proof.input.arguments]]
+position = 0
+value = "'__[A](u){target=\"_blank\"}__: x'"
+
+[[proof.input.arguments]]
+keyword = "extensions"
+value = "['attr_list']"
+
+[proof.expected]
+kind = "equals"
+value = "'<p><strong><a href=\"u\" target=\"_blank\">A</a></strong>: x</p>'"
+
+[proof.symptom]
+kind = "equals"
+value = "'<p>__<a href=\"u\" target=\"_blank\">A</a>__: x</p>'"

@@ -1,0 +1,40 @@
+# Evaluation v3 claim sqlparse-826 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/sqlparse/826.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "andialbrecht/sqlparse"
+source_url = "https://github.com/andialbrecht/sqlparse/issues/826"
+issue_title = "[BUG] - `sqlparse.split()` fails to split statements in v0.5.4 (regression from v0.5.3)"
+reported_symptom = '''
+In v0.5.4, `sqlparse.split()` fails to split the statements properly, returning the entire block as a single statement or splitting incorrectly.
+The issue occurs **specifically when SQL is wrapped with `BEGIN TRANSACTION` and `END TRANSACTION`**.'''
+triggering_input = '''
+sql = """BEGIN TRANSACTION;
+DELETE FROM "schema"."table_a" USING "table_a_temp" WHERE "schema"."table_a"."id" = "table_a_temp"."id";
+INSERT INTO "schema"."table_a" SELECT * FROM "table_a_temp";
+END TRANSACTION;"""
+formatted = sqlparse.format(sql, strip_comments=True, reindent_aligned=True)
+statements = sqlparse.split(formatted)'''
+expected_behavior = '''
+the function should split them into individual executable statements.
+Expected: 4 (BEGIN, DELETE, INSERT, END)'''
+affected_component = "sqlparse.split (statement splitting of BEGIN TRANSACTION ... END TRANSACTION)"
+observable_assertion = "sqlparse.split on the reported BEGIN TRANSACTION ... END TRANSACTION; text returns 4 statements"
+uncertainty = [
+  "The report splits the output of sqlparse.format(...); its key finding names BEGIN/END TRANSACTION as the trigger, independent of formatting.",
+]
+out_of_scope = [
+  "other BEGIN ... END block forms (procedures, triggers), which are separate reports",
+]
+
+[expected_failure]
+observable = "assertion_mismatch"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported transaction block, opened by BEGIN TRANSACTION;"
+any_of = [
+  "BEGIN TRANSACTION;",
+  "END TRANSACTION;",
+]

@@ -1,0 +1,42 @@
+# Evaluation v3 claim markdown-1681 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/markdown/1681.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "Python-Markdown/markdown"
+source_url = "https://github.com/Python-Markdown/markdown/issues/1681"
+issue_title = "Footnotes: indented nested footnote definition is silently dropped and produces a dead #fn: anchor"
+reported_symptom = '''
+An indented (i.e. within the multi-line content of another footnote) footnote definition is silently dropped from the output.
+the `[^2]: Second` line disappears completely — neither footnote content nor a `fn:2` anchor is emitted:'''
+triggering_input = '''
+Main[^1].
+[^1]: First
+    [^2]: Second
+print(markdown.markdown(text, extensions=['footnotes']))'''
+expected_behavior = "`[^2]` should render as its own footnote item (`<li id=\"fn:2\">`)."
+affected_component = "markdown.extensions.footnotes (FootnoteBlockProcessor)"
+observable_assertion = "the reported text renders [^2] as its own footnote item <li id=\"fn:2\">"
+uncertainty = [
+  "A maintainer replied that PHP Markdown Extra does not recognise footnote definitions inside a footnote: 'if we have a bug of any kind, it is that we recognize that as a footnote definition at all.'",
+]
+out_of_scope = [
+  "the referenced variant ([^1]: First [^2])",
+]
+
+[expected_failure]
+observable = "assertion_mismatch"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported indented definition inside footnote 1"
+any_of = [
+  "    [^2]: Second",
+]
+
+[[expected_failure.conditions]]
+kind = "observable"
+describe = "the footnote item the reporter expects"
+any_of = [
+  "<li id=\"fn:2\">",
+]

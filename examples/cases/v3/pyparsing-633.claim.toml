@@ -1,0 +1,34 @@
+# Evaluation v3 claim pyparsing-633 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/pyparsing/633.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "pyparsing/pyparsing"
+source_url = "https://github.com/pyparsing/pyparsing/issues/633"
+issue_title = "Unexpected Behavior of Recursive `leave_whitespace` with `match_previous_expr`"
+reported_symptom = "However, when `leave_whitespace(recursive=True)` is used, the matcher incorrectly matches both `1:1` AND `1:2`, which deviates from the expected result."
+triggering_input = '''
+first = pp.Char(pp.nums)
+second = pp.match_previous_expr(first)
+match_expr = first + ":" + second
+match_expr.leave_whitespace(recursive)
+tests = ["1:1", "1:2", "1:a"]'''
+expected_behavior = "As I understand from the documentation, the matcher `match_expr = first + \":\" + second` should only match `1:1`, and not `1:2` or `1:a`."
+affected_component = "pyparsing.match_previous_expr with ParserElement.leave_whitespace(recursive=True)"
+observable_assertion = "after leave_whitespace(recursive=True), scan_string(\"1:2\") finds no match"
+uncertainty = [
+  "The issue was still open in the snapshot although a maintainer wrote 'Fix will be in the next release.'",
+]
+out_of_scope = [
+  "leave_whitespace without recursion, which the report says already works",
+]
+
+[expected_failure]
+observable = "assertion_mismatch"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported second input, which must not match"
+any_of = [
+  "\"1:2\"",
+]

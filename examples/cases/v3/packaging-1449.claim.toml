@@ -1,0 +1,34 @@
+# Evaluation v3 claim packaging-1449 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/packaging/1449.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "pypa/packaging"
+source_url = "https://github.com/pypa/packaging/issues/1449"
+issue_title = "Deeply nested markers raise `RecursionError` instead of `InvalidMarker` / `InvalidRequirement`"
+reported_symptom = "A marker with roughly 500 levels of nested parentheses makes `Marker()` and `Requirement()` raise a raw `RecursionError` instead of `InvalidMarker` / `InvalidRequirement`."
+triggering_input = '''
+nested = "(" * 500 + 'python_version > "3"' + ")" * 500
+Marker(nested)                  # RecursionError: maximum recursion depth exceeded
+Requirement("foo; " + nested)   # RecursionError: maximum recursion depth exceeded'''
+expected_behavior = "Expected: `InvalidMarker` / `InvalidRequirement`, which in turn surface as `InvalidMetadata` from `Metadata.from_email()`."
+affected_component = "packaging._parser marker parsing (_parse_marker / _parse_marker_atom) via Marker and Requirement"
+observable_assertion = "Marker and Requirement given the reported 500-level nested marker raise InvalidMarker / InvalidRequirement, not RecursionError"
+uncertainty = [
+  "The report gives the first failing depth as 496 with the default recursion limit.",
+]
+out_of_scope = [
+  "Metadata.from_email and resolve_dependency_groups",
+  "depths below 496",
+]
+
+[expected_failure]
+observable = "exception_raised"
+exception_types = ["RecursionError"]
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported 500 levels of parentheses"
+any_of = [
+  "\"(\" * 500",
+]

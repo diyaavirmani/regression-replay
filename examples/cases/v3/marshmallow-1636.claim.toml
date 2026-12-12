@@ -1,0 +1,31 @@
+# Evaluation v3 claim marshmallow-1636 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/marshmallow/1636.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "marshmallow-code/marshmallow"
+source_url = "https://github.com/marshmallow-code/marshmallow/issues/1636"
+issue_title = "Field.error_messages should allow dict and list values"
+reported_symptom = '''
+According to typing, passing `error_messages` to `Field` should only accept `Dict[str, str]`:
+a `dict` and `list` value is used along with `str`.'''
+triggering_input = "error_messages: typing.Dict[str, str] = None,"
+expected_behavior = "Ah, it does appear that the typing is incorrect. It should allow dicts and lists."
+affected_component = "marshmallow.fields.Field error_messages type annotation"
+observable_assertion = "Field's error_messages parameter is annotated to accept dict and list values, not only str"
+uncertainty = [
+  "A type-annotation report: nothing fails at run time.",
+]
+out_of_scope = [
+  "Url and Email fields, which pass the message to validators that expect a string",
+]
+
+[expected_failure]
+observable = "assertion_mismatch"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported annotation of error_messages"
+any_of = [
+  "error_messages: typing.Dict[str, str]",
+]

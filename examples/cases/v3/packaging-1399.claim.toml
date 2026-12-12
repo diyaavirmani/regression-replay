@@ -1,0 +1,36 @@
+# Evaluation v3 claim packaging-1399 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/packaging/1399.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "pypa/packaging"
+source_url = "https://github.com/pypa/packaging/issues/1399"
+issue_title = "`Value.serialize()` does not escape backslashes, so `str(Marker(x))` can re-parse to a marker that evaluates differently"
+reported_symptom = '''
+str(m)                        # sys_platform == "linu\x78"   <- one backslash
+Marker(str(m)).evaluate(env)  # True'''
+triggering_input = '''
+m = Marker(r'sys_platform == "linu\\x78"')   # two literal backslashes on the wire
+env = {"sys_platform": "linux"}
+m.evaluate(env)               # False
+Marker(str(m)).evaluate(env)  # True'''
+expected_behavior = "Not stated in the report: the reporter's title implies that str(Marker(x)) re-parses to a marker that evaluates like x, so Marker(str(m)).evaluate(env) is False like m.evaluate(env)."
+affected_component = "packaging.markers.Marker serialisation (Value.serialize in packaging._parser)"
+observable_assertion = "for m = Marker(r'sys_platform == \"linu\\\\x78\"'), Marker(str(m)).evaluate({\"sys_platform\": \"linux\"}) equals m.evaluate(...) (False)"
+uncertainty = [
+  "A maintainer answered that backslashes are not in the marker grammar and such markers should raise an error rather than round-trip; the reporter's follow-up agreed.",
+]
+out_of_scope = [
+  "Metadata.as_rfc822 output",
+  "values holding both quote characters",
+]
+
+[expected_failure]
+observable = "assertion_mismatch"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported marker with two literal backslashes"
+any_of = [
+  "sys_platform == \"linu\\\\x78\"",
+]
