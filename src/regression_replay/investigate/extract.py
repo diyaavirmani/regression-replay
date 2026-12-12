@@ -1018,9 +1018,16 @@ def _transcript_versions(invs: list[Invocation], bad: list[str], good: list[str]
 # replying to that author) says plainly that it is a different issue, or the comment reports its case failing on a
 # version the report says works. Hedges, questions, negations and "same problem" remarks never count, and nothing is
 # ever inferred from what a comment does not say.
-UNRELATED = re.compile(r"(?i)\b(?:different|separate|unrelated|distinct|another|other)\s+(?:issue|bug|problem|regression|"
-                       r"code path)\b|\b(?:not related|unrelated) to (?:this|the) (?:issue|report|bug|problem|one)\b|"
-                       r"\b(?:this|it|that|mine|my (?:case|example|problem|issue)) (?:is|was) unrelated\b")
+# The statement must be about the comment's own case ("this", "my example", "your case" in a reply), never about some
+# other issue mentioned in passing, and nothing before it in its clause may negate or doubt it.
+_CASE = (r"(?:this|it|that(?: one)?|mine|(?:my|your|the above|this) (?:case|example|problem|issue|report|failure|"
+         r"repro(?:duction)?|snippet|code))")
+_SURE = r"(?:(?:definitely|clearly|certainly|obviously|really|actually|completely|totally|entirely)\s+)?"
+UNRELATED = re.compile(rf"(?i)\b{_CASE}\s+(?:is|was|'s|’s)\s+{_SURE}(?:"
+                       r"(?:a|an)\s+(?:different|separate|unrelated|distinct)\s+(?:issue|bug|problem|regression)"
+                       r"|unrelated(?:\s+to\s+(?:this|the)\s+(?:issue|report|bug|problem|one))?"
+                       r"|not\s+related\s+to\s+(?:this|the)\s+(?:issue|report|bug|problem|one))\b")
+DOUBT = re.compile(r"(?i)\b(?:doubt\w*|hard to believe|unlikely|nobody|no one|none)\b")
 HEDGE = re.compile(r"(?i)\b(?:maybe|might|may|perhaps|possibly|probably|not sure|unsure|wonder\w*|could|seems?|looks?|"
                    r"if|whether|prefer|guess|think)\b")
 SAME = re.compile(r"(?i)\b(?:same (?:issue|problem|bug|thing|behaviou?r|error|here)|me too|also (?:seeing|having|getting|"
@@ -1039,8 +1046,7 @@ def _statement(text: str) -> list[tuple[str, list[int]]]:
             continue
         before = sentence[:m.start()]
         cut = max((x.end() for x in PHRASE_BREAK.finditer(before)), default=0)
-        if not m.group(0).lower().startswith("not related") \
-                and NEGATOR.search(" ".join(before[cut:].split()[-4:])):
+        if NEGATOR.search(before[cut:]) or DOUBT.search(sentence):
             continue
         out.append(((text or "")[a:b].strip(), [a, b]))
     return out
