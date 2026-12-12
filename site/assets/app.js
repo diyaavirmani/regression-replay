@@ -1587,6 +1587,7 @@
       `<h3 class="sec-title">Test verification (V1): ${esc(rec?.values.verified.of ?? "")} recorded attempts, judged under each rule version</h3>` + RR.measurements.table(M, "test_verification") +
       `<h4>Acceptance against abstention</h4><p class="small">Stricter rules never accepted a control test, and they pay for it by abstaining on acceptable ones. The plain red-to-green check accepted ${esc(RR.measurements.pairText(rg?.values.false_on_control_attempts))} control attempts.</p><ul class="small trade">${trade}</ul>` +
       `<h3 class="sec-title">Issue investigations (V2)</h3>` + RR.measurements.table(M, "issue_investigation") +
+      (M.rows.some((r) => r.family === "retrieval") ? `<h3 class="sec-title">Retrieval and recovery (development data)</h3>` + RR.measurements.table(M, "retrieval") : "") +
       `<h4>What each label means</h4>` + RR.measurements.legend(M);
   }
   function resultsSection() {

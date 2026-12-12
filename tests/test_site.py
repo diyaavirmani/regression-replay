@@ -468,3 +468,22 @@ def test_readme_recheck_table_agrees_with_the_measurements(site):
     assert table["Distinct control tests accepted"] == [pair(v1["false_on_distinct_controls"]), pair(v2["false_on_distinct_controls"]), pair(rg["false_on_distinct_controls"])]
     assert table["Distinct real fixes verified under the approved claim"][:2] == [pair(v1["distinct_fixes"]), pair(v2["distinct_fixes"])]
     assert table["Attempts VERIFIED / UNVERIFIED / NOT_DEMONSTRATED"][:2] == [verdicts(v1), verdicts(v2)]
+
+
+def test_retrieval_rows_come_from_the_committed_ablation_and_recordings():
+    """The retrieval and recovery rows quote the committed results; the charged credits are summed from the
+    recordings and never typed in."""
+    build = _build_module()
+    rows = {r["id"]: r for r in build._retrieval_measurements()}
+    ab = json.loads((ROOT / "benchmarks/results/retrieval_ablation.json").read_text(encoding="utf-8"))
+    for name, arm in ab["v1"]["arms"].items():
+        hits = arm["top1_hits"]
+        assert f"{name} {hits['numerator']}/{hits['denominator']}" in rows["retrieval-v1"]["values"]["figures"]
+    recs = [json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "benchmarks/results/sie-ablation").glob("*.json")
+            if not p.name.startswith("budget-")]
+    charged = sum(float(r["credits"]) for r in recs)
+    assert f"{len(recs)} requests" in rows["retrieval-sie-cost"]["values"]["figures"]
+    assert f"{charged:.1f} credits charged" in rows["retrieval-sie-cost"]["values"]["figures"]
+    assert all(not r["counted"] for r in rows.values())
+    assert "same next test as BM25" in rows["recovery-sie"]["values"]["figures"]
+    assert all((ROOT / s).is_file() for r in rows.values() for s in r["sources"])

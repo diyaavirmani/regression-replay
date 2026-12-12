@@ -983,6 +983,7 @@ def measurements(metrics: dict, verifier: dict, rc: dict | None, v2: dict, v2res
                          "values": {"verdicts": retro.get("verdicts"), "attempts": retro.get("attempts")},
                          "note": retro.get("note")})
     rows.extend(_v2_measurements(v2, v2res, ledger_requests))
+    rows.extend(_retrieval_measurements())
     if rc and rc.get("synthetic"):
         s = rc["synthetic"]
         rows.append({"id": "synthetic", "family": "test_verification", "rules": None, "label": s["title"],
@@ -992,6 +993,64 @@ def measurements(metrics: dict, verifier: dict, rc: dict | None, v2: dict, v2res
                      "note": s["kind"]})
     return {"schema": MEASUREMENTS_SCHEMA, "basis": MEASUREMENT_BASIS, "rows": rows,
             "scope": (rc or {}).get("scope")}
+
+
+ABLATION = "benchmarks/results/retrieval_ablation.json"
+ABLATION_STORE = "benchmarks/results/sie-ablation"
+RECOVERY = "benchmarks/results/recovery_kestra231.json"
+
+
+def _retrieval_measurements() -> list[dict]:
+    """The retrieval ablation (development data) and the recovery rerank, from their committed results; the charged
+    credits are summed from the recordings, the estimates from the approved budget's ledger."""
+    rows = []
+    path = ROOT / ABLATION
+    if path.exists():
+        ab = json.loads(path.read_text(encoding="utf-8"))
+        def arms(section: str, key: str) -> str:
+            return ", ".join(f"{name} {_pair(a[key])}" for name, a in ab[section]["arms"].items() if a.get(key))
+        rows.append({"id": "retrieval-v1", "family": "retrieval", "rules": None,
+                     "label": "Test ranking on the development queries (V1): acceptable test ranked first",
+                     "basis": ["recorded", "live", "offline"], "counted": False, "sources": [ABLATION],
+                     "values": {"figures": arms("v1", "top1_hits")},
+                     "note": "development data only (4 queries); local arms computed, SIE arms from recordings"})
+        rows.append({"id": "retrieval-v2", "family": "retrieval", "rules": None,
+                     "label": "Issue discovery (V2): labelled target issues in the first 15",
+                     "basis": ["recorded", "live", "offline"], "counted": False, "sources": [ABLATION],
+                     "values": {"figures": arms("v2", "hits_at_15")},
+                     "note": "development data only (3 investigations, 7 targets)"})
+        store = ROOT / ABLATION_STORE
+        ledgers = sorted(store.glob("*.ledger.jsonl"))
+        if ledgers:
+            estimated = sum(json.loads(line)["estimated_credits"] for f in ledgers
+                            for line in f.read_text(encoding="utf-8").splitlines() if line.strip())
+            recs = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(store.glob("*.json"))
+                    if not f.name.startswith("budget-")]
+            charged = sum(float(r.get("credits") or 0) for r in recs)
+            rows.append({"id": "retrieval-sie-cost", "family": "retrieval", "rules": None,
+                         "label": "Live SIE requests for the retrieval ablation",
+                         "basis": ["live"], "counted": False,
+                         "sources": [f.relative_to(ROOT).as_posix() for f in ledgers],
+                         "values": {"figures": f"{len(recs)} requests under an approved budget; {charged:.1f} credits "
+                                               f"charged against {estimated:.1f} estimated"},
+                         "note": "the site and the offline commands replay the recordings and send nothing"})
+    path = ROOT / RECOVERY
+    if path.exists():
+        sie = json.loads(path.read_text(encoding="utf-8")).get("sie_rerank_with_missing_condition") or {}
+        if sie.get("status") == "measured":
+            same = "the same next test as BM25" if sie["same_choice_as_bm25"] else "a different next test from BM25"
+            rows.append({"id": "recovery-sie", "family": "retrieval", "rules": None,
+                         "label": "Recovery after a wrong first test (Kestra #231): SIE rerank of the untried tests",
+                         "basis": ["live", "offline"], "counted": False, "sources": [RECOVERY, sie["source"]],
+                         "values": {"figures": f"{same} ({sie['chosen'].rsplit('.', 1)[-1]}); "
+                                               f"{sie['credits_charged']} credits charged against "
+                                               f"{sie['estimated_credits']} estimated; nothing executed"},
+                         "note": "one request on a copy of the recorded run"})
+    return rows
+
+
+def _pair(v: dict) -> str:
+    return f"{v['numerator']}/{v['denominator']}"
 
 
 def _v2_measurements(v2: dict, v2res: dict, ledger_requests: int) -> list[dict]:

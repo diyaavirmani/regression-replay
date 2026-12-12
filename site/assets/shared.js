@@ -277,7 +277,9 @@ window.RR = (() => {
     return `<div class="dscroll"><table class="dmeasure" data-family="${esc(family)}"><thead><tr><th scope="col">Measurement</th><th scope="col">Basis</th><th scope="col">Figures</th><th scope="col">Counted</th><th scope="col">Source</th></tr></thead><tbody>${rows
       .map((r) => {
         const v = r.values;
-        const figs = v.selected !== undefined
+        const figs = v.figures !== undefined
+          ? v.figures
+          : v.selected !== undefined
           ? `${v.closure_supported} of ${v.selected} selected with closure supported; ${v.closure_withheld} withheld; ${v.review_required} need review; ${v.experiments} experiments; ${pairText(v.container_runs)} container runs; ${pairText(v.observations)} observations; scope ${v.scope_status}`
           : v.related_with_sie !== undefined
             ? `related ${v.related_with_sie} with SIE, ${v.related_without_sie} without; labelled targets ${v.targets_with_sie} and ${v.targets_without_sie} of ${v.targets}; experiments planned ${v.experiments_with_sie} and ${v.experiments_without_sie}`
