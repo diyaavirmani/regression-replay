@@ -311,6 +311,19 @@ def test_a_missing_plan_is_named_on_every_surface(tmp_path, monkeypatch, capsys)
         assert "supports closure" not in text.split("## Recommendations")[0], name
 
 
+def test_without_a_plan_the_planned_repeats_come_from_the_approved_budget(tmp_path):
+    """plan.json gone and every repeat-2 run removed: the 10 runs left are half of the 20 approved executions, not a
+    complete set of one repeat each (the highest recorded repeat is never taken as the plan)."""
+    d = cf.copy_click(tmp_path, "no-plan-half-runs")
+    (d / "plan.json").unlink()
+    for p in cf.runs(d):
+        if cf.load(p)["repeat"] == 2:
+            shutil.rmtree(p.parent)
+    _, dec = finalize_and_report(d)
+    assert dec["plan"]["repeats"] == 2
+    assert dec["execution"]["status"] == "partial" and dec["execution"]["planned_runs"] == 20
+
+
 def test_a_run_problem_marks_every_observation_of_that_run_invalid(tmp_path):
     d = cf.copy_click(tmp_path, "run-problem-slots")
     cf.edit_run(d, "fix", 2, problems=["docker daemon restarted"])
