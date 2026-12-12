@@ -156,6 +156,24 @@ rerunning the containers, and they send no SIE request. The test replay figures 
 `python benchmarks/evaluate.py metrics` and `python benchmarks/evaluate.py verifiers`; see
 [evaluation.md](evaluation.md#reproducing) for every subcommand.
 
+## Add a repository
+
+A repository needs a profile before anything runs. Draft one from a full clone; the draft reads `pyproject.toml` and
+the file tree with Git, so no repository code runs:
+
+```bash
+git clone https://github.com/OWNER/REPO.git ../workspaces/REPO
+rr profile init --repo ../workspaces/REPO --name OWNER/REPO --out profiles/REPO/profile.toml
+rr profile check profiles/REPO/profile.toml --repo ../workspaces/REPO
+rr doctor --profile profiles/REPO/profile.toml --repo ../workspaces/REPO
+rr prepare --repo ../workspaces/REPO --profile profiles/REPO/profile.toml --revision FULL_SHA
+```
+
+Resolve every `TODO` line in the draft first: it lists the test dependencies the project declares, which you pin to
+versions that fit the revisions you will replay. `rr profile check` names each problem with a remedy (unpinned
+requirements, missing source or test folders, a build backend that is not pinned, an image without a digest). Use a
+full clone: a shallow one cannot answer ancestry, version or backport questions, and `rr doctor` reports it.
+
 ## Windows (PowerShell)
 
 The offline proof and the test suite run on Windows; CI checks both on `windows-latest`, with the default checkout
