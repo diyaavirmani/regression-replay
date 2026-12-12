@@ -487,3 +487,60 @@ def test_retrieval_rows_come_from_the_committed_ablation_and_recordings():
     assert all(not r["counted"] for r in rows.values())
     assert "same next test as BM25" in rows["recovery-sie"]["values"]["figures"]
     assert all((ROOT / s).is_file() for r in rows.values() for s in r["sources"])
+
+
+# ------------------------------------------------------------------------------------------- the landing page
+def test_landing_quotes_match_the_saved_comments(site):
+    _, _, data = site
+    quotes = data["landing"]["quotes"]
+    assert [(q["kind"], q["author"]) for q in quotes] == [("comment", "davidism"), ("reopened", "kdeldycke")]
+    for q in quotes:
+        snapshot = json.loads((ROOT / q["snapshot"]).read_text(encoding="utf-8"))
+        assert any(q["text"] in (c.get("body") or "") for c in snapshot["data"])
+
+
+def test_landing_quotes_refuse_a_changed_or_missing_quote(site):
+    build, _, _ = site
+    with pytest.raises(SystemExit, match="does not appear verbatim"):
+        build.maintainer_quotes(build.QUOTE_SOURCE.replace("didn't change anything", "changed nothing"))
+    with pytest.raises(SystemExit, match="quote from Click is missing"):
+        build.maintainer_quotes(build.QUOTE_SOURCE.split("Issue #2012", 1)[0])
+
+
+def test_landing_film_is_a_slice_of_the_committed_run(site):
+    build, _, data = site
+    film = data["landing"]["film"]
+    report = json.loads((ROOT / build.FILM_RUN / "report.json").read_text(encoding="utf-8"))
+    assert film["final_verdict"] == report["final_verdict"]
+    assert len(film["attempts"]) == len(report["attempts"])
+    tracked = subprocess.run(["git", "ls-files", build.FILM_RUN], cwd=ROOT, capture_output=True, text=True,
+                             check=True).stdout.split()
+    assert film["lines"] and {line["source"] for line in film["lines"]} <= set(tracked)
+    assert all(re.fullmatch(r"(\d\d:\d\d:\d\d)?", line["t"]) for line in film["lines"])
+
+
+def test_landing_v3_figures_come_from_the_scores_file(site):
+    build, _, data = site
+    v3 = data["landing"]["v3"]
+    scores = json.loads((ROOT / build.V3_SCORES).read_text(encoding="utf-8"))
+    everything = scores["groups"][build.V3_GROUP]["aggregate"]["all"]
+    assert v3["cases"] == scores["groups"][build.V3_GROUP]["cases_scored"]
+    assert v3["false_verification"]["rr"]["count"] == everything["false_verification_strict"]["numerator"]
+    assert v3["valid_positives"]["rr"]["of"] == everything["valid_positives_accepted"]["denominator"]
+    assert build.v3_scores(set()) is None  # an uncommitted scores file is never shown
+
+
+def test_landing_quickstart_commands_are_documented(site):
+    _, _, data = site
+    docs = (ROOT / "README.md").read_text(encoding="utf-8") + (ROOT / "docs" / "reproduce.md").read_text(encoding="utf-8")
+    steps = data["landing"]["quickstart"]
+    assert [s["step"] for s in steps][:2] == ["Clone", "Install"]
+    assert all(part in docs for s in steps for part in s["command"].split(" && "))
+
+
+def test_landing_extraction_marks_quote_the_saved_issue(site):
+    _, _, data = site
+    example = data["landing"]["extraction"]
+    snapshot = json.loads((ROOT / example["snapshot"]).read_text(encoding="utf-8"))
+    body = snapshot["data"]["body"].replace("\r\n", "\n").split("\n")
+    assert example["lines"] and all(line["text"] in body and line["marks"] for line in example["lines"])

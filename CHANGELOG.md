@@ -3,9 +3,9 @@
 All notable changes to Regression Replay are listed here, in the style of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Nothing has been tagged or published to a package index; the version in `pyproject.toml` is still 0.2.0.
 
-## Unreleased (topic branch fix/regression-replay-proof-2026-12-12-0616)
+## Unreleased
 
-Post-deadline work after the submission commit `8873a48`. List it with `git log --oneline 8873a48..HEAD`.
+Post-deadline work after the submission commit `8873a48`, on `main` since 2026-12-12. List it with `git log --oneline 8873a48..HEAD`.
 The archived figures are unchanged: 7 of 11 recorded attempts VERIFIED and 0 of 4 false verifications on control
 attempts. Re-decided under stricter rules, the same recordings give 3 VERIFIED (rules v2) and 2 VERIFIED (rules v3);
 see `counts` in [`benchmarks/results/recheck.json`](benchmarks/results/recheck.json).
@@ -32,8 +32,10 @@ see `counts` in [`benchmarks/results/recheck.json`](benchmarks/results/recheck.j
   positives (plain: 15), so two of the three declared thresholds are not met.
 - Closure checks every run against its folder, its start and finish times, its approval time and the approved plan's
   scope digest; copied, retimed, stale or malformed runs leave their slot missing (`6d257d6`, `acca8c0`, `c92ac8f`).
-- Dashboard: leads with the decision record and generated, evidence-backed briefs, with one measurements page
-  (`3c1957a`, `17dcdbe`).
+- Dashboard: a story-first landing page and a read-only console with one page per sidebar item (Overview, Decisions,
+  Replays, Evaluation, SIE). Every figure and quote comes from the build data and is checked by
+  `tests/browser/landing.cjs` and `tests/browser/console.cjs`; the earlier workspace is no longer linked
+  (`66b7388`, `57e6346`, `8af83f2`, `f507d3a`).
 - Approvals bound to the exact run, test identity, bytes and image, with networked preparation gated (`a3bcef3`);
   dynamic pytest collection only after an approved preview (`17ca2a6`).
 - `rr profile init` and `rr profile check`, and profile readiness in `rr doctor` (`9067129`, `c0e6a96`).

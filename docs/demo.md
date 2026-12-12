@@ -86,7 +86,7 @@ python benchmarks/recheck.py          # no keys, Docker or clones; exits 1 on an
 The first block re-evaluates the two recorded #231 replays under both claims from the issue: a null *inside* a
 wrapper and a null *beside* one. Only the diagonal is VERIFIED. Say that this is a re-analysis of two recorded replays,
 not four new runs, and that the verifier itself used to accept the bottom-left cell (beside claim, inside test); rules
-v2 fixed that. The same matrix is on the dashboard's #231 page. The rest of the output re-checks all 11 recorded
+v2 fixed that. The same matrix is on the [dashboard](https://diyaavirmani.github.io/regression-replay/#story-problem). The rest of the output re-checks all 11 recorded
 replays from their original JUnit XML and compares Regression Replay with a plain red-to-green check on the controls.
 
 ## 3. Kestra #208: SIE picks the right test (recorded, autonomous, SIE)
