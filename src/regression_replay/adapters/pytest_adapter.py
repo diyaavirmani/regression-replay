@@ -59,7 +59,8 @@ def test_spec(profile: Profile, attempt, network: str, env: dict[str, str]) -> C
     return ContainerSpec(image=profile.runtime.image, label="test", network=network,
                          env={**profile.runtime.build_env, **env},
                          command=[f"{VENV}/bin/python", "/work/.rr/driver.py", "run", _package(profile), selector],
-                         volumes={profile.runtime.cache_volume: "/cache"}, copy_out=[RESULTS], limits=limits(profile))
+                         volumes={profile.runtime.cache_volume: "/cache"}, read_only_volumes=True, copy_out=[RESULTS],
+                         limits=limits(profile))
 
 
 def collect_spec(profile: Profile, files: list[str]) -> ContainerSpec:
@@ -69,7 +70,8 @@ def collect_spec(profile: Profile, files: list[str]) -> ContainerSpec:
     return ContainerSpec(image=profile.runtime.image, label="collect", network="none",
                          env=dict(profile.runtime.build_env),
                          command=[f"{VENV}/bin/python", "/work/.rr/driver.py", "collect", _package(profile), *files],
-                         volumes={profile.runtime.cache_volume: "/cache"}, copy_out=[RESULTS], limits=limits(profile))
+                         volumes={profile.runtime.cache_volume: "/cache"}, read_only_volumes=True, copy_out=[RESULTS],
+                         limits=limits(profile))
 
 
 def xml_reports(export_dir: str | None) -> list[Path]:

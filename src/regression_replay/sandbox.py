@@ -20,6 +20,7 @@ import re
 import shutil
 import subprocess
 import tarfile
+import threading
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -65,6 +66,8 @@ class Limits:
     pids: int = 4096
     timeout_s: int = 900
     tmpfs_mb: int = 1024
+    log_mb: int = 64        # per stream (stdout, stderr); the rest is counted and dropped
+    export_mb: int = 256    # per exported path; a larger export is refused, never read into memory
 
     def validate(self) -> None:
         if not (0.5 <= self.cpus <= 16):
@@ -75,6 +78,10 @@ class Limits:
             raise ValueError("pids out of range")
         if not (10 <= self.timeout_s <= 7200):
             raise ValueError("timeout out of range")
+        if not (1 <= self.log_mb <= 1024):
+            raise ValueError("log limit out of range")
+        if not (1 <= self.export_mb <= 4096):
+            raise ValueError("export limit out of range")
 
 
 @dataclass
@@ -88,6 +95,9 @@ class ContainerSpec:
     workdir: str = "/work"
     copy_out: list[str] = field(default_factory=list)
     label: str = "run"
+    # Test and collection stages only read the prepared dependencies: the cache is mounted read-only so code under
+    # test cannot change the tools later runs (either side, other attempts) use. Preparation fills it, so it writes.
+    read_only_volumes: bool = False
 
     def validate(self, allow_network: bool = False) -> None:
         self.limits.validate()
@@ -126,6 +136,7 @@ class ContainerResult:
     stderr_path: str
     exported: dict[str, str]
     missing_exports: list[str]
+    truncated: dict[str, int] = field(default_factory=dict)  # stream -> bytes dropped over the log limit
 
     def to_dict(self) -> dict:
         return dict(self.__dict__)
@@ -143,6 +154,31 @@ def _tar_directory(source: Path, arcname: str) -> bytes:
     with tarfile.open(fileobj=buffer, mode="w") as tar:
         tar.add(str(source), arcname=arcname, filter=owner)
     return buffer.getvalue()
+
+
+class _Pump:
+    """Copy a container's output stream to a file up to ``cap`` bytes, then keep reading (so the container never
+    blocks on a full pipe) and count what was dropped. The file ends with a marker when output was cut."""
+
+    def __init__(self, source, sink, cap: int):
+        self.source, self.sink, self.cap = source, sink, cap
+        self.written = self.dropped = 0
+        self.thread = threading.Thread(target=self._copy, daemon=True)
+        self.thread.start()
+
+    def _copy(self) -> None:
+        while chunk := self.source.read(65536):
+            room = max(self.cap - self.written, 0)
+            if room:
+                self.sink.write(chunk[:room])
+                self.written += min(room, len(chunk))
+            self.dropped += max(len(chunk) - room, 0)
+
+    def finish(self) -> None:
+        self.thread.join(timeout=60)
+        if self.dropped:
+            self.sink.write(f"\n[rr: output truncated after {self.cap // (1024 * 1024)} MB; "
+                            f"{self.dropped} more bytes were dropped]\n".encode())
 
 
 def _safe_extract(data: bytes, destination: Path) -> None:
@@ -169,6 +205,29 @@ class Docker:
             message = proc.stderr.decode(errors="replace").strip()[-600:]
             raise SandboxError(f"docker {args[0]} failed: {message}")
         return proc
+
+    def _export(self, name: str, path: str, cap: int) -> tuple[bytes, str | None]:
+        """Read ``docker cp name:path -`` up to ``cap`` bytes. A larger tar is refused and the copy is stopped."""
+        try:
+            proc = subprocess.Popen([self.binary, "cp", f"{name}:{path}", "-"], stdout=subprocess.PIPE,
+                                    stderr=subprocess.DEVNULL)
+        except OSError as exc:
+            raise SandboxError(f"docker cp could not be started: {exc}") from None
+        chunks, size = [], 0
+        try:
+            while chunk := proc.stdout.read(1024 * 1024):
+                size += len(chunk)
+                if size > cap:
+                    proc.kill()
+                    return b"", f"larger than the {cap // (1024 * 1024)} MB export limit"
+                chunks.append(chunk)
+            proc.wait(timeout=300)
+        finally:
+            proc.stdout.close()
+            if proc.poll() is None:
+                proc.kill()
+                proc.wait(timeout=30)
+        return (b"".join(chunks), None) if proc.returncode == 0 else (b"", "missing")
 
     def image_id(self, image: str) -> str:
         out = self._run(["image", "inspect", "--format", "{{.Id}}", image], check=False)
@@ -225,7 +284,7 @@ class Docker:
         for key, value in sorted(spec.env.items()):
             args += ["-e", f"{key}={value}"]
         for volume, target in sorted(spec.volumes.items()):
-            args += ["-v", f"{volume}:{target}"]
+            args += ["-v", f"{volume}:{target}" + (":ro" if spec.read_only_volumes else "")]
         args += [image_id, *spec.command]
         stdout_path = out_dir / "stdout.txt"
         stderr_path = out_dir / "stderr.txt"
@@ -238,7 +297,10 @@ class Docker:
             started_at, start = _now(), time.monotonic()
             timed_out = False
             with open(stdout_path, "wb") as out, open(stderr_path, "wb") as err:
-                proc = subprocess.Popen([self.binary, "start", "-a", name], stdout=out, stderr=err)
+                proc = subprocess.Popen([self.binary, "start", "-a", name], stdout=subprocess.PIPE,
+                                        stderr=subprocess.PIPE)
+                pumps = {stream: _Pump(source, sink, limits.log_mb * 1024 * 1024)
+                         for stream, source, sink in (("stdout", proc.stdout, out), ("stderr", proc.stderr, err))}
                 try:
                     proc.wait(timeout=limits.timeout_s)
                 except subprocess.TimeoutExpired:
@@ -252,6 +314,9 @@ class Docker:
                     except subprocess.TimeoutExpired:
                         proc.kill()
                         proc.wait(timeout=30)
+                for pump in pumps.values():
+                    pump.finish()
+            truncated = {stream: pump.dropped for stream, pump in pumps.items() if pump.dropped}
             duration = time.monotonic() - start
             finished_at = _now()
             exit_code = None
@@ -263,18 +328,19 @@ class Docker:
                     exit_code = -1
             exported, missing = {}, []
             for path in spec.copy_out:
-                cp = self._run(["cp", f"{name}:{path}", "-"], timeout=300, check=False)
-                if cp.returncode != 0:
-                    missing.append(path)
+                data, problem = self._export(name, path, limits.export_mb * 1024 * 1024)
+                if problem:
+                    missing.append(f"{path} ({problem})" if problem != "missing" else path)
                     continue
                 target = out_dir / "export" / path.strip("/").replace("/", "__")
                 try:
-                    _safe_extract(cp.stdout, target)
+                    _safe_extract(data, target)
                 except (tarfile.TarError, OSError) as exc:
                     raise SandboxError(f"refused to extract {path} from the container: {exc}") from None
                 exported[path] = str(target)
             return ContainerResult(name, image_id, exit_code, timed_out, started_at, finished_at,
-                                   round(duration, 3), str(stdout_path), str(stderr_path), exported, missing)
+                                   round(duration, 3), str(stdout_path), str(stderr_path), exported, missing,
+                                   truncated)
         finally:
             self.remove(name)
 

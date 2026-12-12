@@ -70,7 +70,7 @@ def container_spec(profile: Profile, plan: InvestigationPlan) -> ContainerSpec:
                          env=dict(profile.runtime.build_env),
                          command=[f"{pytest_adapter.VENV}/bin/python", "/work/.rr/scenario_driver.py",
                                   plan.package, plan.test_file],
-                         volumes={profile.runtime.cache_volume: "/cache"}, copy_out=[RESULTS],
+                         volumes={profile.runtime.cache_volume: "/cache"}, read_only_volumes=True, copy_out=[RESULTS],
                          limits=pytest_adapter.limits(profile))
 
 
