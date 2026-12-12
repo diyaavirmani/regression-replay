@@ -596,7 +596,10 @@ def assess_issue(number: int, record: dict, outcomes: list[dict], evidence: dict
             gap = (f"required evidence incomplete: {evidence['settled_observations']} of {evidence['planned_observations']} "
                    "planned observations have a valid result")
             review.append(gap)
-            if status in ("still_reproducible", "mixed_evidence") or (status == "needs_clarification" and any(
+            # keep findings that do not rest on the incomplete runs: a symptom measured with the fix, a contradiction,
+            # a report the templates cannot run, or a disputed expectation; withhold everything else
+            if status in ("still_reproducible", "mixed_evidence", "not_executable", "insufficient_information") or (
+                    status == "needs_clarification" and any(
                     ((scen.get(o["scenario_id"]) or {}).get("extraction") or {}).get("disputed") for o in report_side)):
                 reasons = reasons + [gap]
             elif evidence["settled_observations"] == 0:

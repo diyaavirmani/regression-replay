@@ -185,3 +185,10 @@ def test_stages_are_kept_apart(tmp_path):
     assert st["started"] == 57 and st["completed"] == 56 and st["valid"] == 55
     assert st["consistent"] == 53  # the two valid fix repeats disagree
     assert issue(res, 3050)["closure"] == "withheld"
+
+
+def test_a_recommendation_that_does_not_rest_on_the_missing_runs_is_kept(tmp_path):
+    d, res = case(tmp_path, "keeps-uncovered", lambda d: cf.drop_run(d, "fix", 2))
+    i = issue(res, 2012)  # the report itself cannot be run; only a comment experiment is incomplete
+    assert i["status"] == "not_executable" and i["action"] == "Add a regression test for an uncovered scenario"
+    assert any("required evidence incomplete" in r for r in i["reasons"]) and i["closure"] == "withheld"
