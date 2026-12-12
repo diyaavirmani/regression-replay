@@ -337,7 +337,8 @@ def decision_summary(inv: Path) -> int:
         print(f"#{i['number']}: {i['status']} ({counts}) -> {i['action']}" + ("; review required" if i["review_required"] else ""))
     if dec["scope_status"] != "incomplete":
         return 0
-    which = ", ".join(f"#{n}" for n in dec["incomplete_issues"]) or "no selected issue (other experiments)"
-    print(f"scope incomplete: required evidence is missing for {which}; closure is withheld for those issues "
-          f"(decision.json scope_status=incomplete; exit status {EXIT_INCOMPLETE})")
+    which = ", ".join(f"#{n}" for n in dec["incomplete_issues"])
+    print("scope incomplete: " + (f"required evidence is missing for {which}; closure is withheld for those issues"
+                                  if which else "planned experiments outside the selected issues did not all run")
+          + f" (decision.json scope_status=incomplete; exit status {EXIT_INCOMPLETE})")
     return EXIT_INCOMPLETE
