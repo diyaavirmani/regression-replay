@@ -167,6 +167,10 @@ python benchmarks/v2/evaluate.py          # with and without SIE, plus the GLiNE
 python benchmarks/v2/sie_comparison.py    # which reports each arm found, selected and planned
 ```
 
+On the current code `sie_comparison.py` exits 1: the planner changed after the submission, so the Click #3030 reruns
+plan more experiments than the recorded `results.json`. The differences are listed in
+[sie-integration.md](sie-integration.md#how-to-reproduce).
+
 The scripts read local clones, snapshots and saved outcomes. They recompute discovery, planning and scoring without
 rerunning the containers, and they send no SIE request. The test replay figures are recomputed with
 `python benchmarks/evaluate.py metrics` and `python benchmarks/evaluate.py verifiers`; see

@@ -259,6 +259,21 @@ Both scripts run offline: GitHub data comes from `evidence/v2/<case>/github`, SI
 `tests/test_sie_onboarding.py` fails if the two arms in `sie_comparison.json` are swapped or disagree with
 `results.json`.
 
+**Drift since the submission (measured 2026-12-12).** `results.json` and `sie_comparison.json` record the planner at
+the submission commit `8873a48`. The planner changed after it (clause-by-clause extraction, and the reported command
+as the primary experiment with controls), so on the current code the offline reruns differ from `results.json` and
+`sie_comparison.py` exits 1 without writing. The differences are all in Click #3030:
+
+- planned experiments: with SIE after merge 26 (recorded 17); at merge 17 for both arms (recorded 15);
+- at merge, #2894 and #2897 swap places in the selection order (the same nine reports are selected);
+- #3025's scenario is now tagged as coming from a comment, not the report, so the extraction score counts it as not
+  extracted, although its versions (bad 8.2.2, good 8.2.1) are still extracted correctly;
+- the recorded-replay check no longer reproduces the live run's experiment list.
+
+Discovery counts, the other selections and every Humanize and Kestra figure are unchanged. The recorded files are left
+as they are, because they are the submission's record; the executed Click run on the current planner is in
+[`evidence/rerun/click-3030-20261212`](../evidence/rerun/click-3030-20261212).
+
 To run one investigation by hand, use the Click command from the README quick start, then the same command with a
 new `--out` and `--sie off` for the BM25 baseline:
 
