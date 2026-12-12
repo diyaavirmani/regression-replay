@@ -304,11 +304,11 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
                                  repeats=repeats, max_repeats=max_repeats, time_budget_s=time_budget_s,
                                  notes=["every version is an immutable commit SHA", "network: none during execution"]
                                  + [f"{p['experiment']} ({p['role']}, {p['origin']}): {p['command']}" for p in preview][:40])
-        (out / "plan.json").write_text(plan.model_dump_json(indent=2))
-        (out / "test_rr_scenarios.py").write_text(test_source)
+        (out / "plan.json").write_text(plan.model_dump_json(indent=2), encoding="utf-8", newline="\n")
+        (out / "test_rr_scenarios.py").write_text(test_source, encoding="utf-8", newline="\n")
         record["plan"] = {"scope_digest": digest(plan.scope()), "executions_max": plan.max_executions}
     record["sie"] = {"summary": sie.summary(), "calls": [c.model_dump() for c in sie.calls]}
-    (out / "investigation.json").write_text(json.dumps(record, indent=1, default=str))
+    (out / "investigation.json").write_text(json.dumps(record, indent=1, default=str), encoding="utf-8", newline="\n")
     return record
 
 
@@ -401,7 +401,7 @@ def _v1_evidence(run_dirs) -> list[dict]:
         p = Path(d) / "report.json"
         if not p.exists():
             continue
-        r = json.loads(p.read_text())
+        r = json.loads(p.read_text(encoding="utf-8"))
         out.append({"run_id": r.get("run_id"), "state": r.get("state"), "verdict": r.get("final_verdict"),
                     "headline": r.get("headline", "")[:240], "dir": str(d), "label": "historical (V1 recorded run)"})
     return out
@@ -496,7 +496,7 @@ def _search_limits(gh: GitHub, d) -> list[dict]:
             snap = gh._snapshot(gh._key("search/issues", {"q": q, "per_page": per_page, "page": "1"}))
             if snap is None or not snap.exists():
                 continue
-            data = json.loads(snap.read_text()).get("data")
+            data = json.loads(snap.read_text(encoding="utf-8")).get("data")
             if isinstance(data, dict) and "total_count" in data:
                 read = len(data.get("items") or [])
                 if data["total_count"] > read or data.get("incomplete_results"):
