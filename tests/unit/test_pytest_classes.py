@@ -76,16 +76,16 @@ MODULE = textwrap.dedent('''\
 
 @pytest.fixture
 def project(tmp_path):
-    (tmp_path / "widget.py").write_text("def parse(text):\n    return int(text)\n", encoding="utf-8")
+    (tmp_path / "widget.py").write_text("def parse(text):\n    return int(text)\n", encoding="utf-8", newline="\n")
     (tmp_path / "tests").mkdir()
-    (tmp_path / "tests" / "__init__.py").write_text("", encoding="utf-8")
-    (tmp_path / "tests" / "test_widget.py").write_text(MODULE, encoding="utf-8")
+    (tmp_path / "tests" / "__init__.py").write_text("", encoding="utf-8", newline="\n")
+    (tmp_path / "tests" / "test_widget.py").write_text(MODULE, encoding="utf-8", newline="\n")
     return tmp_path
 
 
 def _pytest(project: Path, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *args], cwd=project,
-                          capture_output=True, text=True, env={"PYTHONPATH": str(project), "PATH": ""})
+                          capture_output=True, text=True, env={"PYTHONPATH": str(project), "PATH": ""}, encoding="utf-8")
 
 
 def _native_ids(project: Path) -> list[str]:

@@ -90,8 +90,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args(argv)
-    labels = json.loads((HERE / "labels.json").read_text())["cases"]
-    results = json.loads((HERE / "results.json").read_text())
+    labels = json.loads((HERE / "labels.json").read_text(encoding="utf-8"))["cases"]
+    results = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
     tmp = Path(tempfile.mkdtemp(prefix="rr-v2-sie-compare-"))
     out = {"schema": "regression-replay/v2-sie-comparison", "note": NOTE, "perspective": "after_merge", "cases": {}}
     problems = []
@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         print("not written: the reruns differ from benchmarks/v2/results.json:\n  " + "\n  ".join(problems))
         return 1
     if args.write:
-        (HERE / "sie_comparison.json").write_text(text)
+        (HERE / "sie_comparison.json").write_text(text, encoding="utf-8", newline="\n")
         print(f"wrote {(HERE / 'sie_comparison.json').relative_to(ROOT)}")
     else:
         print(text)

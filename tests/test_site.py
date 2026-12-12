@@ -26,7 +26,7 @@ def site(tmp_path_factory):
     build = _build_module()
     out = tmp_path_factory.mktemp("site") / "_site"
     build.build(out)
-    data = json.loads((out / "assets" / "data.json").read_text())
+    data = json.loads((out / "assets" / "data.json").read_text(encoding="utf-8"))
     return build, out, data
 
 
@@ -52,7 +52,7 @@ def test_only_committed_files_are_published(site):
     if not (ROOT / ".git").exists():
         pytest.skip("not a Git checkout")
     tracked = set(subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, text=True,
-                                 check=True).stdout.split("\0"))
+                                 check=True, encoding="utf-8").stdout.split("\0"))
     generated = {"index.html", "assets/data.js", "assets/data.json"}
     for p in out.rglob("*"):
         rel = p.relative_to(out).as_posix()
@@ -64,17 +64,17 @@ def test_only_committed_files_are_published(site):
 def test_pages_use_relative_links_only(site):
     _, out, _ = site
     for name in ("index.html", "assets/app.js", "assets/site.css"):
-        text = (out / name).read_text()
+        text = (out / name).read_text(encoding="utf-8")
         assert 'href="/' not in text and "src=\"/" not in text and "url(/" not in text, name
 
 
 def test_recorded_runs_are_labelled_as_recordings(site):
     _, out, _ = site
-    page = (out / "index.html").read_text()
+    page = (out / "index.html").read_text(encoding="utf-8")
     assert "Interactive walkthrough of recorded runs" in page
     assert "The fix merged. Which issues can you close?" in page
     assert "Recorded, not live." in page
-    assert "Playback of a recorded run" in (out / "assets/app.js").read_text()
+    assert "Playback of a recorded run" in (out / "assets/app.js").read_text(encoding="utf-8")
 
 
 def test_models_and_defaults_match_the_code(site):
@@ -91,8 +91,8 @@ def test_models_and_defaults_match_the_code(site):
 def test_click_figures_come_from_the_evidence(site):
     _, _, data = site
     d = ROOT / "evidence/v2/click-3030/after_merge"
-    inv = json.loads((d / "investigation.json").read_text())
-    out = json.loads((d / "outcomes.json").read_text())
+    inv = json.loads((d / "investigation.json").read_text(encoding="utf-8"))
+    out = json.loads((d / "outcomes.json").read_text(encoding="utf-8"))
     c = data["v2"]["click"]
     assert c["counts"] == {"related": len(inv["related"]), "investigated": len(inv["selected"]),
                            "scenarios": len(inv["scenarios"]), "experiments": len(inv["experiments"]),
@@ -102,7 +102,7 @@ def test_click_figures_come_from_the_evidence(site):
     assert [(r["issue"], r["action"]) for r in c["recommendations"]] == \
         [(r.get("issue"), r["action"]) for r in out["recommendations"]]
     rerank = next(x for x in c["sie_calls"] if x["stage"] == "discovery.rerank")
-    recording = json.loads((ROOT / rerank["recording"]).read_text())
+    recording = json.loads((ROOT / rerank["recording"]).read_text(encoding="utf-8"))
     assert [s["score"] for s in rerank["output"]["items"]] == [s["score"] for s in recording["response"]["scores"]]
     assert rerank["request_id"] == recording["request_id"]
 
@@ -115,9 +115,9 @@ def test_contrast_results_match_the_engine(site):
     _, _, data = site
     for key, c in data["v2"].items():
         d = ROOT / "evidence" / "v2" / c["slug"] / c["perspective"]
-        inv = json.loads((d / "investigation.json").read_text())
+        inv = json.loads((d / "investigation.json").read_text(encoding="utf-8"))
         paths = sorted((d / "executions").glob("*/run-*/run.json"))
-        runs = [ExecutionRun.model_validate(json.loads(p.read_text())) for p in paths]
+        runs = [ExecutionRun.model_validate(json.loads(p.read_text(encoding="utf-8"))) for p in paths]
         versions = [VersionRef.model_validate(v) for v in inv["versions"]]
         specs = [ExperimentSpec.model_validate(e) for e in inv["experiments"] if e["role"] == "contrast"]
         assert [r["experiment_id"] for r in c["contrast_runs"]] == [s.id for s in specs], key
@@ -127,7 +127,7 @@ def test_contrast_results_match_the_engine(site):
                 [(w.version, w.sha, w.status, w.observed, w.executions) for w in want], spec.id
             for v in got["versions"]:
                 assert v["evidence"] == sorted(f"{p.parent.relative_to(ROOT).as_posix()}/" for p in paths
-                                               if json.loads(p.read_text())["version"] == v["version"])
+                                               if json.loads(p.read_text(encoding="utf-8"))["version"] == v["version"])
         assert c["experiments_per_run"] == sorted({len({o.experiment_id for o in r.observations}) for r in runs}), key
     click = data["v2"]["click"]
     for k in click["contrasts"]:
@@ -142,7 +142,7 @@ def test_v1_cases_come_from_the_evidence(site):
     _, _, data = site
     for key, run_id in (("kestra", "kestra-231-blind-sie-20261204T111441Z-096b44"),
                         ("humanize", "humanize-479-holdout-bm25-20261204T104059Z-869338")):
-        rep = json.loads((ROOT / "evidence" / run_id / "report.json").read_text())
+        rep = json.loads((ROOT / "evidence" / run_id / "report.json").read_text(encoding="utf-8"))
         r = data["v1"][key]
         assert r["verdict"] == rep["final_verdict"] and r["pool_size"] == rep["pool_size"]
         att, src = r["attempts"][0], rep["attempts"][0]
@@ -156,8 +156,8 @@ def test_v1_cases_come_from_the_evidence(site):
 
 def test_results_come_from_the_results_files(site):
     _, _, data = site
-    metrics = json.loads((ROOT / "benchmarks/results/metrics.json").read_text())
-    v2 = json.loads((ROOT / "benchmarks/v2/results.json").read_text())
+    metrics = json.loads((ROOT / "benchmarks/results/metrics.json").read_text(encoding="utf-8"))
+    v2 = json.loads((ROOT / "benchmarks/v2/results.json").read_text(encoding="utf-8"))
     r = data["results"]
     assert r["v1"]["top1_agreement"] == metrics["top1_agreement"]
     assert r["v1"]["verifier"]["attempt_level"] == metrics["verifier_comparison"]["attempt_level"]
@@ -171,7 +171,7 @@ def test_results_come_from_the_results_files(site):
 
 def test_blocked_actions_come_from_the_evidence(site):
     _, _, data = site
-    blocked = json.loads((ROOT / "evidence/blocked-push-20261204T104424Z-1e1696/blocked.json").read_text())
+    blocked = json.loads((ROOT / "evidence/blocked-push-20261204T104424Z-1e1696/blocked.json").read_text(encoding="utf-8"))
     assert data["safety"]["requests"] == blocked["requests"]
     assert data["safety"]["execution_launches"] == blocked["execution_launches"] == 0
 
@@ -179,13 +179,13 @@ def test_blocked_actions_come_from_the_evidence(site):
 def test_evidence_folders_get_listing_pages(site):
     _, out, data = site
     folder = data["v1"]["humanize"]["attempts"][0]["runs"][0]["dir"]
-    page = (out / folder / "index.html").read_text()
+    page = (out / folder / "index.html").read_text(encoding="utf-8")
     assert "Recorded evidence, published as committed." in page and "side.json" in page
 
 
 def _rendered(out: Path) -> dict:
     """The data the page actually loads: assets/data.js, not the JSON copy."""
-    text = (out / "assets" / "data.js").read_text()
+    text = (out / "assets" / "data.js").read_text(encoding="utf-8")
     return json.loads(text[text.index("{"):text.rindex("}") + 1])
 
 
@@ -231,7 +231,7 @@ def test_focus_report_comes_from_the_recorded_runs(site):
     assert focus["number"] == 3085
     assert [i["label"] for i in focus["invocations"]] == ["Original check", "Control"]
     base = ROOT / "evidence/v2/click-3030/after_merge"
-    runs = [json.loads(p.read_text()) for p in sorted((base / "executions").glob("*/run-*/run.json"))]
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((base / "executions").glob("*/run-*/run.json"))]
     for inv in focus["invocations"]:
         for res in inv["results"]:
             obs = [o for r in runs if r["version"] == res["version"] for o in r["observations"]
@@ -250,10 +250,10 @@ def test_test_replays_come_from_the_recorded_runs(site):
     assert list(items) == ["kestra-231", "kestra-208", "humanize-479"]
     for x in items.values():
         for run in x["runs"]:
-            rep = json.loads((ROOT / "evidence" / run["run_id"] / "report.json").read_text())
+            rep = json.loads((ROOT / "evidence" / run["run_id"] / "report.json").read_text(encoding="utf-8"))
             assert run["verdict"] == rep["final_verdict"], run["run_id"]
     sie = items["kestra-208"]["runs"][0]["attempts"][-1]
-    plan = json.loads((ROOT / "evidence" / items["kestra-208"]["runs"][0]["run_id"] / "plan.json").read_text())
+    plan = json.loads((ROOT / "evidence" / items["kestra-208"]["runs"][0]["run_id"] / "plan.json").read_text(encoding="utf-8"))
     assert sie["selection"]["strategy"] == "sie" and sie["selection"]["candidates"] == plan["candidate_count"]
     assert sie["rows"] == 7000 and sie["checked"]
     assert [r["role"] for r in items["kestra-208"]["runs"]] == ["blind", "guided"]

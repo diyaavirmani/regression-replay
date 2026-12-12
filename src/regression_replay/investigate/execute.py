@@ -175,7 +175,7 @@ def run_once(repo: Repo, profile: Profile, plan: InvestigationPlan, test_source:
     export = Path(result.exported[RESULTS]) if RESULTS in result.exported else None
     run = validate_run(run, export, plan.experiments, expected_package_hashes(repo, profile, version.sha),
                        result.started_at, result.finished_at)
-    (out / "run.json").write_text(run.model_dump_json(indent=2))
+    (out / "run.json").write_text(run.model_dump_json(indent=2), encoding="utf-8", newline="\n")
     return run
 
 

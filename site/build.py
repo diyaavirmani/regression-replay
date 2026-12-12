@@ -77,7 +77,7 @@ ISSUE_FIELDS = ("number", "title", "url", "recorded_state", "discovered_by", "di
 
 # --------------------------------------------------------------------------------------------------------- helpers
 def load(path: Path):
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def rel(path: Path) -> str:
@@ -86,7 +86,7 @@ def rel(path: Path) -> str:
 
 def git(*args: str) -> str:
     try:
-        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True).stdout
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True, encoding="utf-8").stdout
     except (OSError, subprocess.CalledProcessError):
         return ""
 
@@ -240,7 +240,7 @@ def v1_run(run_id: str, registry: dict) -> dict:
                                              "expected_behavior", "affected_component", "observable_assertion",
                                              "out_of_scope")} | {"expected_failure": claim.get("expected_failure")},
         "attempts": attempts, "rankings": rankings, "approvals": approvals,
-        "audit": [json.loads(x) for x in (d / "audit.jsonl").read_text().splitlines() if x.strip()][:40],
+        "audit": [json.loads(x) for x in (d / "audit.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()][:40],
         "links": {"report": base + "report.html", "report_md": blob_url(base + "report.md", None),
                   "folder": base, "plan": base + "plan.json", "rankings": base + "rankings.json",
                   "pool": base + "pool.json", "claim": base + "claim.json", "audit": base + "audit.jsonl",
@@ -444,7 +444,7 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
                 for o in out["outcomes"]]
     drafts = {}
     for p in sorted((d / "drafts").glob("issue-*.md")):
-        text = p.read_text()
+        text = p.read_text(encoding="utf-8")
         text = re.sub(r"^<!--.*?-->\s*", "", text, flags=re.S)
         drafts[p.stem.split("-", 1)[1]] = {"text": text.strip(), "path": base + "drafts/" + p.name,
                                             "github": blob_url(base + "drafts/" + p.name, None)}
@@ -754,7 +754,7 @@ def v2_coverage(d: Path, base: str, inv: dict, out: dict, plan: dict) -> tuple[d
         raise SystemExit(f"{rel(regen)}: inconsistent coverage: {'; '.join(fresh['checks'])}")
     drafts = {}
     for p in sorted((regen / "drafts").glob("issue-*.md")):
-        text = re.sub(r"^(<!--.*?-->\s*)+", "", p.read_text(), flags=re.S)
+        text = re.sub(r"^(<!--.*?-->\s*)+", "", p.read_text(encoding="utf-8"), flags=re.S)
         drafts[p.stem.split("-", 1)[1]] = {"text": text.strip(), "path": base + "regenerated/drafts/" + p.name}
     coverage = {"execution_status": stored["execution_status"], "counts": stored["counts"], "label": stored.get("label"),
                 "issues": [{k: i.get(k) for k in ISSUE_FIELDS} for i in stored["issues"]]}
@@ -823,7 +823,7 @@ def results(metrics: dict, verifier: dict, v2: dict) -> dict:
 def safety() -> dict:
     d = ROOT / "evidence" / BLOCKED_RUN
     b = load(d / "blocked.json")
-    audit = [json.loads(x) for x in (d / "audit.jsonl").read_text().splitlines() if x.strip()]
+    audit = [json.loads(x) for x in (d / "audit.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     rep = load(d / "report.json")
     return {"run_id": BLOCKED_RUN, "requests": b["requests"], "approval_present_for_push_scope":
             b.get("approval_present_for_push_scope"), "execution_launches": b.get("execution_launches"),
@@ -848,7 +848,7 @@ def runs_index(registry: dict, commits: dict) -> list[dict]:
                      "report": f"evidence/{run_id}/report.html",
                      "evidence_commit": commits.get(f"evidence/{run_id}/report.json")})
     s = load(ROOT / "evidence" / BLOCKED_RUN / "report.json")
-    audit = (ROOT / "evidence" / BLOCKED_RUN / "audit.jsonl").read_text().splitlines()
+    audit = (ROOT / "evidence" / BLOCKED_RUN / "audit.jsonl").read_text(encoding="utf-8").splitlines()
     rows.append({"run_id": BLOCKED_RUN, "kind": "Blocked-action demo", "created_at": json.loads(audit[0])["timestamp"],
                  "repository": None, "verdict": s.get("final_verdict") or "BLOCKED", "selection": None,
                  "purpose": "unsafe requests with an approval present", "baseline": None, "candidate": None,
@@ -873,8 +873,8 @@ def runs_index(registry: dict, commits: dict) -> list[dict]:
 
 def models() -> list[dict]:
     """The SIE models the code is configured with (read from source so the site cannot drift from the code)."""
-    sie_src = (ROOT / "src/regression_replay/investigate/sie.py").read_text()
-    rank_src = (ROOT / "src/regression_replay/ranking.py").read_text()
+    sie_src = (ROOT / "src/regression_replay/investigate/sie.py").read_text(encoding="utf-8")
+    rank_src = (ROOT / "src/regression_replay/ranking.py").read_text(encoding="utf-8")
     m = re.search(r"MODELS\s*=\s*\{(.*?)\}", sie_src, re.S)
     configured = dict(re.findall(r'"([a-z_]+)"\s*:\s*"([^"]+)"', m.group(1))) if m else {}
     default = re.search(r'DEFAULT_MODEL\s*=\s*"([^"]+)"', rank_src)
@@ -912,7 +912,7 @@ CALL_SITES = {
 def model_call_sites(capability: str) -> list[tuple[str, int, str]]:
     out = []
     for path, pattern, what in CALL_SITES.get(capability, []):
-        lines = (ROOT / path).read_text().splitlines()
+        lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
         line = next((i for i, text in enumerate(lines, 1) if re.search(pattern, text)), None)
         if line is None:
             raise SystemExit(f"model call site for {capability} not found in {path}; update CALL_SITES")
@@ -940,9 +940,9 @@ def build_data(info: dict, tracked: set[str] | None = None) -> dict:
     verifier = load(ROOT / "benchmarks/results/verifier_comparison.json")
     v2res = load(ROOT / "benchmarks/v2/results.json")
     rc = recheck(tracked, info["commit"])
-    ledger = [json.loads(x) for x in (ROOT / "evidence/v2/sie-budget.ledger.jsonl").read_text().splitlines() if x]
+    ledger = [json.loads(x) for x in (ROOT / "evidence/v2/sie-budget.ledger.jsonl").read_text(encoding="utf-8").splitlines() if x]
     # Use the same offline quick start as the reproduction guide. Never embed a live or spending command.
-    guide = (ROOT / "docs/reproduce.md").read_text()
+    guide = (ROOT / "docs/reproduce.md").read_text(encoding="utf-8")
     command = guide.split("```bash\n", 1)[1].split("\n```", 1)[0]
     if "--sie recorded" not in command or "--offline" not in command or "--sie live" in command:
         raise ValueError("The first reproduction example must be the offline Click plan")
@@ -992,11 +992,11 @@ def attach_recheck(data: dict, rc: dict | None) -> dict:
 
 def discovery_settings() -> dict:
     """Constants of V2 discovery, read from the source so the explanation cannot drift from the code."""
-    src = (ROOT / "src/regression_replay/investigate/discovery.py").read_text()
+    src = (ROOT / "src/regression_replay/investigate/discovery.py").read_text(encoding="utf-8")
     m = re.search(r"^SHORTLIST\s*=\s*(\d+)", src, re.M)
     if not m:
         raise SystemExit("SHORTLIST not found in investigate/discovery.py")
-    py = re.search(r'requires-python\s*=\s*">=\s*([\d.]+)"', (ROOT / "pyproject.toml").read_text())
+    py = re.search(r'requires-python\s*=\s*">=\s*([\d.]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     return {"shortlist": int(m.group(1)), "python": py.group(1) if py else None}
 
 
@@ -1044,7 +1044,7 @@ def rewrite_outbound(out: Path, commit: str | None, tracked: set[str] | None = N
     """In the copied evidence pages, point links to repository files that are not published at GitHub instead."""
     changed = 0
     for page in (out / "evidence").rglob("*.html"):
-        text = page.read_text()
+        text = page.read_text(encoding="utf-8")
 
         def fix(m, page=page):
             nonlocal changed
@@ -1067,7 +1067,7 @@ def rewrite_outbound(out: Path, commit: str | None, tracked: set[str] | None = N
 
         new_text = LINK.sub(fix, text)
         if new_text != text:
-            page.write_text(new_text)
+            page.write_text(new_text, encoding="utf-8", newline="\n")
     return changed
 
 
@@ -1111,7 +1111,7 @@ def write_listings(out: Path, commit: str | None) -> int:
                 f'<a href="{tree_url(relpath, commit)}">View this folder on GitHub</a>.</p>'
                 f'<table><thead><tr><th>Name</th><th>Size</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
                 f'</main></body></html>')
-        (d / "index.html").write_text(page)
+        (d / "index.html").write_text(page, encoding="utf-8", newline="\n")
         count += 1
     return count
 
@@ -1153,12 +1153,12 @@ def build(out: Path) -> dict:
             (out / generated).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / generated, out / generated)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=False)
-    (out / "assets/data.js").write_text("window.RR_DATA = " + payload.replace("</", "<\\/") + ";\n")
-    (out / "assets/data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
-    page = (out / "index.html").read_text()
+    (out / "assets/data.js").write_text("window.RR_DATA = " + payload.replace("</", "<\\/") + ";\n", encoding="utf-8", newline="\n")
+    (out / "assets/data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    page = (out / "index.html").read_text(encoding="utf-8")
     page = page.replace("{{BUILD_COMMIT}}", info["short"] or "unknown").replace(
         "{{BUILD_TREE_URL}}", info["tree_url"])
-    (out / "index.html").write_text(page)
+    (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
     rewritten = rewrite_outbound(out, info["commit"], tracked)
     listings = write_listings(out, info["commit"])
     return {"out": str(out), "commit": info["commit"], "rewritten_links": rewritten, "listings": listings,
@@ -1197,13 +1197,13 @@ def check(out: Path) -> list[str]:
             if FORBIDDEN_NAME.search(p.name):
                 problems.append(f"forbidden file name in artifact: {relp}")
             if p.suffix in {".html", ".js", ".json", ".jsonl", ".md", ".txt", ".log", ".xml", ".py", ".css", ".csv"}:
-                if SECRET_TEXT.search(p.read_text(errors="replace")):
+                if SECRET_TEXT.search(p.read_text(errors="replace", encoding="utf-8")):
                     problems.append(f"credential-like text in {relp}")
     if total > 200 * 1024 * 1024:
         problems.append(f"artifact is {total / 1e6:.0f} MB; expected well under 200 MB")
     # every relative link in every page resolves inside the artifact, and no link escapes the project subpath
     for page in root.rglob("*.html"):
-        text = page.read_text(errors="replace")
+        text = page.read_text(errors="replace", encoding="utf-8")
         for m in LINK.finditer(text):
             url = m.group("url")
             if not url or url.startswith(("http:", "https:", "mailto:", "#", "data:", "javascript:")):
@@ -1218,7 +1218,7 @@ def check(out: Path) -> list[str]:
                 problems.append(f"folder link without an index page: {page.relative_to(root)} -> {url}")
             elif not target.exists():
                 problems.append(f"broken link: {page.relative_to(root)} -> {url}")
-    data = json.loads((root / "assets/data.json").read_text())
+    data = json.loads((root / "assets/data.json").read_text(encoding="utf-8"))
     for p in sorted(data_paths(data)):
         target = root / unquote(p.rstrip("/"))
         if not target.exists():
@@ -1226,7 +1226,7 @@ def check(out: Path) -> list[str]:
         elif target.is_dir() and not (target / "index.html").exists():
             problems.append(f"data points at a folder without an index page: {p}")
     for asset in ("assets/app.js", "assets/site.css", "assets/review.js", "assets/review.css", "index.html"):
-        text = (root / asset).read_text()
+        text = (root / asset).read_text(encoding="utf-8")
         for m in re.finditer(r"""(?:url\(|fetch\(|src=|href=)\s*["']?(/[^/"'][^"')]*)""", text):
             problems.append(f"root-relative reference in {asset}: {m.group(1)}")
     return problems

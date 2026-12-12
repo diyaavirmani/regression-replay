@@ -114,7 +114,7 @@ def outcome_metrics(inv: Path, label: dict) -> dict:
     p = inv / "outcomes.json"
     if not p.exists():
         return {"executed": False}
-    res = json.loads(p.read_text())
+    res = json.loads(p.read_text(encoding="utf-8"))
     acts = {str(r["issue"]): r["action"] for r in res["recommendations"] if r["issue"] and
             r["action"] != "Add a regression test for an uncovered scenario"}
     want = label.get("issue_actions", {})
@@ -128,7 +128,7 @@ def main() -> int:
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--fill-snapshots", action="store_true")
     args = ap.parse_args()
-    labels = json.loads((ROOT / "benchmarks" / "v2" / "labels.json").read_text())["cases"]
+    labels = json.loads((ROOT / "benchmarks" / "v2" / "labels.json").read_text(encoding="utf-8"))["cases"]
     if args.fill_snapshots:
         tmp = Path(tempfile.mkdtemp(prefix="rr-v2-fill-"))
         for case in labels:
@@ -141,7 +141,7 @@ def main() -> int:
                "with-SIE replays recorded responses, no new SIE requests", "cases": {}}
     tmp = Path(tempfile.mkdtemp(prefix="rr-v2-eval-"))
     for case, label in labels.items():
-        live = json.loads((ROOT / "evidence" / "v2" / case / "after_merge" / "investigation.json").read_text())
+        live = json.loads((ROOT / "evidence" / "v2" / case / "after_merge" / "investigation.json").read_text(encoding="utf-8"))
         row = {}
         for arm, mode in (("with_sie", "recorded"), ("without_sie", "off")):
             for perspective in ("after_merge", "at_merge"):
@@ -169,13 +169,13 @@ def main() -> int:
                                                  if c["stage"] in ("extraction.fields", "classification.stance")), 1)}
         row["executed_outcomes"] = outcome_metrics(ROOT / "evidence" / "v2" / case / "after_merge", label)
         results["cases"][case] = row
-    recs = [json.loads(p.read_text()) for p in sorted((ROOT / "evidence" / "v2").glob("*/sie/*.json"))]
+    recs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "evidence" / "v2").glob("*/sie/*.json"))]
     results["sie_spend"] = {"recordings": len(recs), "credits_reported_by_sie": sum(r.get("credits") or 0 for r in recs),
                             "recordings_without_credit_figure": sum(1 for r in recs if r.get("credits") is None),
-                            "ledger_requests": sum(1 for _ in open(ROOT / "evidence" / "v2" / "sie-budget.ledger.jsonl"))}
+                            "ledger_requests": sum(1 for _ in open(ROOT / "evidence" / "v2" / "sie-budget.ledger.jsonl", encoding="utf-8"))}
     text = json.dumps(results, indent=1)
     if args.write:
-        (ROOT / "benchmarks" / "v2" / "results.json").write_text(text)
+        (ROOT / "benchmarks" / "v2" / "results.json").write_text(text, encoding="utf-8", newline="\n")
     print(text)
     return 0
 

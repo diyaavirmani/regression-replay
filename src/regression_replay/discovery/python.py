@@ -115,7 +115,7 @@ def collect(repo: Repo, profile: Profile, head: str, files: list[str], docker: D
         listing = candidates[0] if candidates else None
     if result.exit_code != 0 or listing is None:
         raise RuntimeError(f"pytest collection failed (exit {result.exit_code}); see {work / 'out'}")
-    return [line.strip() for line in listing.read_text().splitlines() if "::" in line]
+    return [line.strip() for line in listing.read_text(encoding="utf-8").splitlines() if "::" in line]
 
 
 def discover_python(repo: Repo, profile: Profile, base: str, head: str, docker: Docker, work: Path) -> CandidatePool:

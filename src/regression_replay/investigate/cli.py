@@ -71,10 +71,10 @@ def _describe_store(store: Path | None) -> str:
 
 def _example_recordings(root: Path) -> tuple[str, list[Path]]:
     """An example --sie-store argument built from the published recordings found under ``root`` (relative to the
-    working directory), or a placeholder when there are none."""
+    working directory, with forward slashes, which every shell accepts), or a placeholder when there are none."""
     stores = sorted(p for p in root.glob("*/sie") if p.is_dir()) if root.is_dir() else []
     first = stores[0] if stores else root / "<case>" / "sie"
-    return f"--sie-store {first} --snapshots {first.parent / 'github'} --offline", stores
+    return f"--sie-store {first.as_posix()} --snapshots {(first.parent / 'github').as_posix()} --offline", stores
 
 
 def sie_stop_message(sie, store: Path | None, budget: str | None = None,
@@ -142,9 +142,9 @@ def _sie_service(args, out: Path):
     if not Path(args.sie_budget).is_file():
         raise ValueError(f"SIE budget {args.sie_budget} not found. No SIE request was sent and no credits were spent. "
                          "Write a budget (example: evidence/v2/sie-budget.json) and approve it with `rr sie-approve`.")
-    budget = SieBudget.model_validate_json(Path(args.sie_budget).read_text())
+    budget = SieBudget.model_validate_json(Path(args.sie_budget).read_text(encoding="utf-8"))
     approval_file = Path(args.sie_budget).with_suffix(".approval.json")
-    approvals = [Approval.model_validate(a) for a in json.loads(approval_file.read_text())] if approval_file.exists() else []
+    approvals = [Approval.model_validate(a) for a in json.loads(approval_file.read_text(encoding="utf-8"))] if approval_file.exists() else []
     policy = Policy(AuditLog(out / "audit.jsonl", out.name), approvals)
     return SieService("live", store, client_from_args(args), policy, budget,
                       ledger=Path(args.sie_budget).with_suffix(".ledger.jsonl"), **flags)
@@ -183,7 +183,7 @@ def cmd_investigate(args) -> int:
 def cmd_approve(args) -> int:
     from .plan import InvestigationPlan
     inv = Path(args.investigation)
-    plan = InvestigationPlan.model_validate_json((inv / "plan.json").read_text())
+    plan = InvestigationPlan.model_validate_json((inv / "plan.json").read_text(encoding="utf-8"))
     sd = digest(plan.scope())
     print(json.dumps({"versions": [(v.label, v.sha[:12]) for v in plan.versions], "experiments": [e.id for e in plan.experiments],
                       "image": plan.image, "profile_fingerprint": plan.profile_fingerprint[:16], "limits": plan.limits,
@@ -195,10 +195,10 @@ def cmd_approve(args) -> int:
         print("Not approved.")
         return 2
     path = inv / "approvals.json"
-    approvals = json.loads(path.read_text()) if path.exists() else []
+    approvals = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     approvals.append(Approval(scope_digest=sd, plan_run_id=plan.investigation_id, approved_by=args.by, approved_at=_now(),
                               channel=args.channel, note=args.note or "").model_dump())
-    path.write_text(json.dumps(approvals, indent=1))
+    path.write_text(json.dumps(approvals, indent=1), encoding="utf-8", newline="\n")
     audit.record("request_approval", "permitted", "approved", f"approved by {args.by} via {args.channel}", inputs={"scope_digest": sd})
     print(f"Approved {sd[:16]}.")
     return 0
@@ -206,17 +206,17 @@ def cmd_approve(args) -> int:
 
 def cmd_sie_approve(args) -> int:
     from .sie import SieBudget
-    budget = SieBudget.model_validate_json(Path(args.budget).read_text())
+    budget = SieBudget.model_validate_json(Path(args.budget).read_text(encoding="utf-8"))
     sd = digest(budget.scope())
     print(json.dumps({**budget.model_dump(), "scope_digest": sd}, indent=1))
     if not _confirm(args, sd):
         print("Not approved.")
         return 2
     path = Path(args.budget).with_suffix(".approval.json")
-    approvals = json.loads(path.read_text()) if path.exists() else []
+    approvals = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     approvals.append(Approval(scope_digest=sd, plan_run_id="sie-budget", approved_by=args.by, approved_at=_now(),
                               channel=args.channel, note=args.note or "").model_dump())
-    path.write_text(json.dumps(approvals, indent=1))
+    path.write_text(json.dumps(approvals, indent=1), encoding="utf-8", newline="\n")
     print(f"SIE budget approved ({sd[:16]}).")
     return 0
 
@@ -230,12 +230,12 @@ def cmd_run(args) -> int:
     from .plan import InvestigationPlan
     from .report import write
     inv = Path(args.investigation)
-    plan = InvestigationPlan.model_validate_json((inv / "plan.json").read_text())
-    approvals = [Approval.model_validate(a) for a in json.loads((inv / "approvals.json").read_text())] \
+    plan = InvestigationPlan.model_validate_json((inv / "plan.json").read_text(encoding="utf-8"))
+    approvals = [Approval.model_validate(a) for a in json.loads((inv / "approvals.json").read_text(encoding="utf-8"))] \
         if (inv / "approvals.json").exists() else []
     policy = Policy(AuditLog(inv / "audit.jsonl", plan.investigation_id), approvals)
     repo, profile = Repo(Path(args.repo)), load_profile(Path(args.profile))
-    test_source = (inv / "test_rr_scenarios.py").read_text()
+    test_source = (inv / "test_rr_scenarios.py").read_text(encoding="utf-8")
     from .execute import ExecutionBlocked
     try:
         runs = execute(repo, profile, plan, test_source, inv, Docker(), policy)

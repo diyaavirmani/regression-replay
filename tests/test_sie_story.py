@@ -30,7 +30,7 @@ story = _module()
 
 
 def _json(rel: str):
-    return json.loads((ROOT / rel).read_text())
+    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")
@@ -47,8 +47,8 @@ def steps(fresh) -> dict:
 
 
 def test_committed_outputs_equal_a_fresh_regeneration(fresh):
-    assert (ROOT / story.OUT_JSON).read_text() == story.dump(fresh), "run python benchmarks/v2/sie_story.py"
-    assert (ROOT / story.OUT_MD).read_text() == story.render_md(fresh), "run python benchmarks/v2/sie_story.py"
+    assert (ROOT / story.OUT_JSON).read_text(encoding="utf-8") == story.dump(fresh), "run python benchmarks/v2/sie_story.py"
+    assert (ROOT / story.OUT_MD).read_text(encoding="utf-8") == story.render_md(fresh), "run python benchmarks/v2/sie_story.py"
     assert fresh["schema"] == "regression-replay/sie-story/1"
     assert (fresh["issue"], fresh["pr"], fresh["repository"]) == (3085, 3030, "pallets/click")
     for key in ("retrieval", "invocations", "outcome", "tradeoffs", "budget_comparison"):
@@ -65,14 +65,14 @@ def test_inputs_are_committed_files_and_not_outputs(fresh):
     assert inputs and story.OUT_JSON not in inputs and story.OUT_MD not in inputs
     assert all(r.split("/")[0] in ("benchmarks", "evidence", "src") for r in inputs)
     try:
-        listed = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--", *inputs], capture_output=True, text=True, check=True)
+        listed = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--", *inputs], capture_output=True, text=True, check=True, encoding="utf-8")
     except (OSError, subprocess.CalledProcessError):
         pytest.skip("git is not available here")
     assert set(listed.stdout.split()) == set(inputs), "the story read a file that is not committed"
 
 
 def test_every_link_in_the_walkthrough_resolves():
-    text = (ROOT / story.OUT_MD).read_text()
+    text = (ROOT / story.OUT_MD).read_text(encoding="utf-8")
     links = re.findall(r"\]\(([^)]+)\)", text)
     assert len(links) > 20
     for link in links:
@@ -81,7 +81,7 @@ def test_every_link_in_the_walkthrough_resolves():
         assert ROOT in target.parents, link
     assert len(text.splitlines()) < 120
     em_dash = chr(0x2014)
-    assert em_dash not in text and em_dash not in (ROOT / story.OUT_JSON).read_text()
+    assert em_dash not in text and em_dash not in (ROOT / story.OUT_JSON).read_text(encoding="utf-8")
 
 
 # ------------------------------------------------------------------------------------- facts from data
@@ -110,7 +110,7 @@ def test_retrieval_ranks_and_scores_come_from_the_recorded_investigation(fresh, 
     assert (recorded["latency_ms"], recorded["credits"], recorded["input_tokens"]) == \
            (rec["latency_ms"], rec["credits"], rec["input_tokens"])
     assert recorded["mode"] == rr["mode"]
-    ledger = [json.loads(x) for x in (ROOT / "evidence/v2/sie-budget.ledger.jsonl").read_text().splitlines()]
+    ledger = [json.loads(x) for x in (ROOT / "evidence/v2/sie-budget.ledger.jsonl").read_text(encoding="utf-8").splitlines()]
     assert recorded["ledger_at"] == next(x["at"] for x in ledger if x["request_digest"] == rec["request_digest"][:24])
     assert 3085 in inv["selected"] and steps["selection"]["position_in_selection"] == inv["selected"].index(3085) + 1
 
@@ -118,13 +118,13 @@ def test_retrieval_ranks_and_scores_come_from_the_recorded_investigation(fresh, 
 def test_inclusion_rules_are_quoted_from_the_code(steps, fresh):
     for sid in ("bm25", "dense_recall", "rerank"):
         path, line = steps[sid]["code"].split("#L")
-        assert (ROOT / path).read_text().splitlines()[int(line) - 1].strip() in steps[sid]["rule"], sid
+        assert (ROOT / path).read_text(encoding="utf-8").splitlines()[int(line) - 1].strip() in steps[sid]["rule"], sid
     ex = fresh["retrieval"]["explicit_links"]
     path, line = ex["code"].split("#L")
-    assert (ROOT / path).read_text().splitlines()[int(line) - 1].strip() == ex["rule"]
+    assert (ROOT / path).read_text(encoding="utf-8").splitlines()[int(line) - 1].strip() == ex["rule"]
     exp = fresh["tradeoffs"]["experimental_stages"]
     path, line = exp["default_code"].split("#L")
-    assert "experimental: bool = False" in (ROOT / path).read_text().splitlines()[int(line) - 1]
+    assert "experimental: bool = False" in (ROOT / path).read_text(encoding="utf-8").splitlines()[int(line) - 1]
     assert exp["default_on"] is False
 
 
@@ -142,7 +142,7 @@ def test_invocations_match_the_plan_and_every_recorded_run(fresh):
         observed = {v["version"]: v["observed"] for v in outcomes[inv["experiment_id"]]["versions"]}
         for row in inv["results"]:
             runs = sorted((ROOT / row["evidence"]).glob("run-*/run.json"))
-            codes = {next(o for o in json.loads(p.read_text())["observations"] if o["experiment_id"] == inv["experiment_id"])
+            codes = {next(o for o in json.loads(p.read_text(encoding="utf-8"))["observations"] if o["experiment_id"] == inv["experiment_id"])
                      ["exit_code"] for p in runs}
             assert row["runs"] == len(runs) and {row["exit_code"]} == codes
             assert row["output"] == " | ".join(observed[row["version"]])
@@ -154,7 +154,7 @@ def test_outcome_and_tradeoffs_are_read_from_data(fresh):
     o, t = fresh["outcome"], fresh["tradeoffs"]
     regen = [r for r in _json(f"{INV}/regenerated/recommendations.json")["recommendations"] if r["issue"] == 3085]
     assert o["action"] == regen[0]["action"] and o["secondary_actions"] == [r["action"] for r in regen[1:]]
-    assert (ROOT / o["draft_path"]).is_file() and o["draft_question"] in (ROOT / o["draft_path"]).read_text()
+    assert (ROOT / o["draft_path"]).is_file() and o["draft_question"] in (ROOT / o["draft_path"]).read_text(encoding="utf-8")
     snap = _json(o["source"])["data"]
     assert (o["state_at_recording"], o["closed_at"]) == (snap["state"], snap["closed_at"])
     cmp = _json("benchmarks/v2/sie_comparison.json")["cases"]
@@ -209,7 +209,7 @@ def _keys(obj):
 
 def test_raw_scores_are_never_called_probabilities(fresh):
     assert not [k for k in _keys(fresh) if re.search(r"prob|confiden|calibrat|likelihood", k, re.I)]
-    for text in ((ROOT / story.OUT_JSON).read_text(), (ROOT / story.OUT_MD).read_text()):
+    for text in ((ROOT / story.OUT_JSON).read_text(encoding="utf-8"), (ROOT / story.OUT_MD).read_text(encoding="utf-8")):
         for m in re.finditer(r"probabilit|likelihood|confidence|calibrated", text, re.I):
             assert re.search(r"\bnot\b", text[max(0, m.start() - 30):m.start()]), text[max(0, m.start() - 60):m.end()]
     for step in fresh["retrieval"]["steps"]:
@@ -235,9 +235,9 @@ def test_an_unchanged_copy_of_the_inputs_reproduces_the_story(copy_root, fresh):
 
 
 def _edit_json(root: Path, rel: str, change) -> None:
-    data = json.loads((root / rel).read_text())
+    data = json.loads((root / rel).read_text(encoding="utf-8"))
     change(data)
-    (root / rel).write_text(json.dumps(data))
+    (root / rel).write_text(json.dumps(data), encoding="utf-8", newline="\n")
 
 
 def _candidate(data, number):
@@ -259,14 +259,14 @@ CORRUPTIONS = {
         r, "benchmarks/v2/sie_comparison.json", lambda d: d["cases"]["click-3030"]["without_sie"]["related"].append(
             {"number": 3085, "title": "x", "basis": "other", "rerank": None, "rerank_rank": None, "bm25_rank": 21}))),
     "BM25 rule widened in the code": ("error", lambda r: (r / story.DISCOVERY).write_text(
-        (r / story.DISCOVERY).read_text().replace('c.get("bm25_rank", 99) <= 3 and', 'c.get("bm25_rank", 99) <= 25 and'))),
+        (r / story.DISCOVERY).read_text(encoding="utf-8").replace('c.get("bm25_rank", 99) <= 3 and', 'c.get("bm25_rank", 99) <= 25 and'), encoding="utf-8", newline="\n")),
     "labelled targets changed": ("error", lambda r: _edit_json(
         r, "benchmarks/v2/labels.json", lambda d: d["cases"]["click-3030"]["target_issues"].remove(3054))),
     "ledger row missing": ("error", lambda r: (r / "evidence/v2/sie-budget.ledger.jsonl").write_text("".join(
-        line for line in (r / "evidence/v2/sie-budget.ledger.jsonl").read_text().splitlines(keepends=True)
-        if "3dfd1e620b3c8a9b5a86c65d" not in line))),
+        line for line in (r / "evidence/v2/sie-budget.ledger.jsonl").read_text(encoding="utf-8").splitlines(keepends=True)
+        if "3dfd1e620b3c8a9b5a86c65d" not in line), encoding="utf-8", newline="\n")),
     "executed test file edited": ("error", lambda r: (r / f"{INV}/test_rr_scenarios.py").write_text(
-        (r / f"{INV}/test_rr_scenarios.py").read_text() + "\n# edited\n")),
+        (r / f"{INV}/test_rr_scenarios.py").read_text(encoding="utf-8") + "\n# edited\n", encoding="utf-8", newline="\n")),
     "Kestra matching count changed": ("change", lambda r: _edit_json(
         r, "benchmarks/v2/results.json",
         lambda d: d["cases"]["kestra-231"]["with_sie/after_merge"]["test_matching"].update(sie_correct=1))),

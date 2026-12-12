@@ -828,7 +828,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"stale: {rel} differs from a fresh regeneration; run python benchmarks/v2/sie_story.py")
         return 1 if stale else 0
     for rel, text in outputs.items():
-        (ROOT / rel).write_text(text, encoding="utf-8")
+        (ROOT / rel).write_text(text, encoding="utf-8", newline="\n")
         print(f"wrote {rel}")
     return 0
 

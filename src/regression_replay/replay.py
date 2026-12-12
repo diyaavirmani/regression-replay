@@ -162,7 +162,7 @@ def run_side(repo: Repo, profile: Profile, plan: ReplayPlan, attempt: AttemptPla
     test_source = (repo.show(plan.candidate, attempt.test_file) or "")
     run = validate_side(run, xml, attempt.classname, attempt.name, test_source, claim.expected_failure,
                         profile.adapter.production_markers)
-    (out / "side.json").write_text(run.model_dump_json(indent=2))
+    (out / "side.json").write_text(run.model_dump_json(indent=2), encoding="utf-8", newline="\n")
     return run
 
 
@@ -196,5 +196,5 @@ def run_attempt(repo: Repo, profile: Profile, plan: ReplayPlan, attempt: Attempt
     policy.audit.record("compare_evidence", "permitted", "not required", "deterministic verdict",
                         result=decision.verdict, artifact=str(attempt_dir.relative_to(run_dir)))
     (attempt_dir / "attempt.json").write_text(json.dumps({"attempt": attempt.model_dump(), "decision": decision.to_dict(),
-                                                          "runs": [r.model_dump() for r in runs]}, indent=2))
+                                                          "runs": [r.model_dump() for r in runs]}, indent=2), encoding="utf-8", newline="\n")
     return runs, decision

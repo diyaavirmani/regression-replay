@@ -43,7 +43,7 @@ def snapshot_times(case: Path, repository: str) -> dict[int, str]:
     prefix = f"https://api.github.com/repos/{repository}/issues/"
     for p in sorted((case / "github").glob("*.json")):
         try:
-            rec = json.loads(p.read_text())
+            rec = json.loads(p.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
         url = str(rec.get("url") or "")
@@ -55,10 +55,10 @@ def snapshot_times(case: Path, repository: str) -> dict[int, str]:
 
 def regenerate(inv_dir: Path) -> dict[str, str]:
     """The regenerated files for one investigation, as {relative path: text}. Pure: nothing is written here."""
-    record = json.loads((inv_dir / "investigation.json").read_text())
-    stored = json.loads((inv_dir / "outcomes.json").read_text())
-    plan = json.loads((inv_dir / "plan.json").read_text()) if (inv_dir / "plan.json").exists() else {}
-    runs = [json.loads(p.read_text()) for p in sorted((inv_dir / "executions").glob("*/run-*/run.json"))]
+    record = json.loads((inv_dir / "investigation.json").read_text(encoding="utf-8"))
+    stored = json.loads((inv_dir / "outcomes.json").read_text(encoding="utf-8"))
+    plan = json.loads((inv_dir / "plan.json").read_text(encoding="utf-8")) if (inv_dir / "plan.json").exists() else {}
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((inv_dir / "executions").glob("*/run-*/run.json"))]
     specs = {e["id"]: ExperimentSpec.model_validate(e) for e in record["experiments"]}
     outcomes = [ScenarioOutcome.model_validate(o) for o in stored["outcomes"]]
     recs = recommendations(record, outcomes, specs, [BackportFinding.model_validate(b) for b in stored.get("backport", [])],
@@ -139,11 +139,11 @@ def main(argv: list[str] | None = None) -> int:
         for rel, text in files.items():
             path = out / rel
             if args.check:
-                if not path.exists() or path.read_text() != text:
+                if not path.exists() or path.read_text(encoding="utf-8") != text:
                     stale.append(path.relative_to(ROOT).as_posix())
                 continue
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text)
+            path.write_text(text, encoding="utf-8", newline="\n")
         existing = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()} if out.exists() else set()
         for extra in sorted(existing - set(files)):
             if args.check:

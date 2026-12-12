@@ -117,7 +117,7 @@ class SieService:
         self.ledger = ledger  # spend across every run under one approved budget (JSON lines, no credentials)
         self._sent_calls, self._sent_chars, self._sent_credits = 0, 0, 0.0
         if ledger is not None and ledger.exists():
-            for line in ledger.read_text().splitlines():
+            for line in ledger.read_text(encoding="utf-8").splitlines():
                 row = json.loads(line)
                 self._sent_calls += 1
                 self._sent_chars += row["chars"]
@@ -161,7 +161,7 @@ class SieService:
         if self.mode == "plan":
             return finish(None, status="planned")
         if rec is not None and rec.exists():
-            stored = json.loads(rec.read_text())
+            stored = json.loads(rec.read_text(encoding="utf-8"))
             return finish(stored["response"], mode="recorded", status="ok", recorded_at=stored.get("recorded_at"),
                           recording=rec.name, request_id=stored.get("request_id"), input_tokens=stored.get("input_tokens"),
                           credits=stored.get("credits"), latency_ms=stored.get("latency_ms"))
@@ -178,7 +178,7 @@ class SieService:
         self._sent_chars += chars
         self._sent_credits += credits
         if self.ledger is not None:
-            with self.ledger.open("a", encoding="utf-8") as fh:
+            with self.ledger.open("a", encoding="utf-8", newline="\n") as fh:
                 fh.write(json.dumps({"at": _now(), "stage": stage, "model": model, "chars": chars,
                                      "estimated_credits": credits, "request_digest": rdigest[:24]}) + "\n")
         start = self._clock()
@@ -205,7 +205,7 @@ class SieService:
             rec.write_text(json.dumps({"request_digest": rdigest, "endpoint": endpoint, "model": model, "stage": stage,
                                        "recorded_at": recorded_at, "request_id": request_id, "input_tokens": tokens,
                                        "credits": float(credits_charged) if credits_charged is not None else None,
-                                       "latency_ms": latency, "headers": safe_headers, "response": payload}, indent=1))
+                                       "latency_ms": latency, "headers": safe_headers, "response": payload}, indent=1), encoding="utf-8", newline="\n")
         return finish(payload, mode="live", status="ok", latency_ms=latency, request_id=request_id, input_tokens=tokens,
                       credits=float(credits_charged) if credits_charged is not None else None, recorded_at=recorded_at,
                       recording=rec.name if rec else None, **tries())

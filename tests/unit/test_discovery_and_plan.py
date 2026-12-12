@@ -110,7 +110,7 @@ def test_overlay_is_test_only_and_digest_bound(java_repo):
 def test_profile_rejects_answer_keys(tmp_path, java_repo):
     _, _, _, profile_path = java_repo
     bad = tmp_path / "bad.toml"
-    bad.write_text(profile_path.read_text() + '\n[hints]\nexpected_selector = "pkg.T.a"\n')
+    bad.write_text(profile_path.read_text(encoding="utf-8") + '\n[hints]\nexpected_selector = "pkg.T.a"\n', encoding="utf-8", newline="\n")
     with pytest.raises(ValueError, match="case answer"):
         load_profile(bad)
 
@@ -118,7 +118,7 @@ def test_profile_rejects_answer_keys(tmp_path, java_repo):
 def test_profile_rejects_paths_outside_repository(tmp_path, java_repo):
     _, _, _, profile_path = java_repo
     bad = tmp_path / "bad2.toml"
-    bad.write_text(profile_path.read_text().replace('test_roots = ["src/test/java"]', 'test_roots = ["../secrets"]'))
+    bad.write_text(profile_path.read_text(encoding="utf-8").replace('test_roots = ["src/test/java"]', 'test_roots = ["../secrets"]'), encoding="utf-8", newline="\n")
     with pytest.raises(ValueError):
         load_profile(bad)
 

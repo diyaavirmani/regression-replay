@@ -236,17 +236,17 @@ def test_warmup_waits_for_provisioning_and_logs_cost_to_its_own_ledger(fake_sie,
     assert cli.main(["sie-warmup", "--spend", "--ledger", str(ledger)]) == 0
     out = capsys.readouterr().out
     assert "SIE provisioning" in out and "SIE ready" in out and KEY not in out
-    row = json.loads(ledger.read_text())
+    row = json.loads(ledger.read_text(encoding="utf-8"))
     assert row["purpose"] == "warm-up" and row["status"] == "ready" and row["attempts"] == 2 and row["credits"] == 2.0
     assert len(fake_sie.seen) == 2 and fake_sie.seen[0]["path"] == "/v1/score/Qwen/Qwen3-Reranker-4B"
-    assert KEY not in ledger.read_text()
+    assert KEY not in ledger.read_text(encoding="utf-8")
 
 
 def test_warmup_reports_unavailable_when_the_model_cannot_load(fake_sie, tmp_path, capsys):
     fake_sie.plan = [(502, {"X-SIE-Error-Code": "MODEL_LOAD_FAILED"}, {"detail": {"code": "MODEL_LOAD_FAILED"}})]
     ledger = tmp_path / "warm.jsonl"
     assert cli.main(["sie-warmup", "--spend", "--ledger", str(ledger)]) == 3
-    assert json.loads(ledger.read_text())["status"] == "unavailable" and "unavailable" in capsys.readouterr().out
+    assert json.loads(ledger.read_text(encoding="utf-8"))["status"] == "unavailable" and "unavailable" in capsys.readouterr().out
 
 
 def test_warmup_refuses_a_short_timeout(fake_sie, tmp_path):
@@ -286,4 +286,4 @@ def test_v2_calls_record_attempts_and_waiting(tmp_path):
     s = SieService("live", tmp_path / "rec", c, policy, b, ledger=tmp_path / "ledger.jsonl")
     payload, rec = s._request("discovery.rerank", "rerank", "m", "/v1/score/m", {"q": 1}, items=1, chars=1, purpose="p")
     assert payload == OK and rec.status == "ok" and rec.attempts == 2 and rec.waited_s >= 3
-    assert len((tmp_path / "ledger.jsonl").read_text().splitlines()) == 1  # one logical request, one ledger row
+    assert len((tmp_path / "ledger.jsonl").read_text(encoding="utf-8").splitlines()) == 1  # one logical request, one ledger row

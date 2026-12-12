@@ -81,14 +81,14 @@ def bundle(prefix):
 
 def test_committed_231_sie_report_explains_the_refusal():
     run = bundle("kestra-231-blind-sie")
-    report = json.loads((run / "report.json").read_text())
+    report = json.loads((run / "report.json").read_text(encoding="utf-8"))
     attempt = report["attempts"][0]
     assert report["final_verdict"] == "UNVERIFIED"
     assert attempt["overlap"]["status"] == "all"
     assert attempt["observed"]["status"] == "different condition"
     assert report["headline"] == verdict_headline("UNVERIFIED", attempt["runs"], [])
     assert "different condition" in report["headline"]
-    html, md = (run / "report.html").read_text(), (run / "report.md").read_text()
+    html, md = (run / "report.html").read_text(encoding="utf-8"), (run / "report.md").read_text(encoding="utf-8")
     for text in (html, md):
         assert "Text overlap" in text and "Observed failure" in text and "different condition" in text
         assert "Input coverage" not in text and "input coverage" not in text
@@ -96,15 +96,15 @@ def test_committed_231_sie_report_explains_the_refusal():
 
 
 def recorded_sie_ranking(run: Path, attempt_no: int) -> dict:
-    rankings = [r for r in json.loads((run / "rankings.json").read_text()) if r["strategy"] == "sie"]
+    rankings = [r for r in json.loads((run / "rankings.json").read_text(encoding="utf-8")) if r["strategy"] == "sie"]
     return next(r for r in rankings if bool(r.get("excluded")) == (attempt_no > 1))
 
 
 def test_sie_panel_appears_exactly_for_sie_selected_attempts_with_recorded_values():
     sie_led = 0
     for run in BUNDLES:
-        report = json.loads((run / "report.json").read_text())
-        html = (run / "report.html").read_text()
+        report = json.loads((run / "report.json").read_text(encoding="utf-8"))
+        html = (run / "report.html").read_text(encoding="utf-8")
         for attempt in report["attempts"]:
             att = attempt["attempt"]
             if not att["selected_by"].startswith("sie"):
@@ -115,7 +115,7 @@ def test_sie_panel_appears_exactly_for_sie_selected_attempts_with_recorded_value
             panel = attempt["sie"]
             assert panel["model"] == ranking["model"]
             assert panel["ranked"] == ranking["candidate_count"]
-            assert panel["discovered"] == len(json.loads((run / "pool.json").read_text())["candidates"])
+            assert panel["discovered"] == len(json.loads((run / "pool.json").read_text(encoding="utf-8"))["candidates"])
             assert panel["selected"] == att["candidate_id"] == ranking["entries"][0]["candidate_id"]
             assert [(e["id"], e["score"]) for e in panel["top"]] == [(e["candidate_id"], e["score"]) for e in ranking["entries"][:3]]
             assert panel["credits"] == ranking["usage"]["credits_charged"]
@@ -133,7 +133,7 @@ def test_sie_panel_appears_exactly_for_sie_selected_attempts_with_recorded_value
 
 def test_scores_are_never_presented_as_percentages_or_probabilities():
     for run in BUNDLES:
-        report = json.loads((run / "report.json").read_text())
+        report = json.loads((run / "report.json").read_text(encoding="utf-8"))
         for text in (render_html(report), render_markdown(report)):
             visible = re.sub(r"<style>.*?</style>", "", text, flags=re.S).replace(SCORE_NOTE, "")
             assert not re.search(r"probabilit|confidence", visible, re.I), run.name

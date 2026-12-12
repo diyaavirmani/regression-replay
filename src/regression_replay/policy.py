@@ -110,14 +110,14 @@ class AuditLog:
         event = {"timestamp": _now(), "run_id": self.run_id, "tool": tool, "decision": decision,
                  "approval": approval, "reason": reason, "result": result,
                  "inputs": _scrub(inputs or {}), "artifact": artifact}
-        with self.path.open("a", encoding="utf-8") as fh:
+        with self.path.open("a", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(event, sort_keys=True) + "\n")
         return event
 
     def events(self) -> list[dict]:
         if not self.path.exists():
             return []
-        return [json.loads(line) for line in self.path.read_text().splitlines() if line.strip()]
+        return [json.loads(line) for line in self.path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 class Policy:

@@ -35,7 +35,7 @@ def cmd_doctor(args) -> int:
     ok &= bool(git)
     try:
         d = Docker()
-        out = subprocess.run([d.binary, "version", "--format", "{{.Server.Version}}"], capture_output=True, text=True, timeout=20)
+        out = subprocess.run([d.binary, "version", "--format", "{{.Server.Version}}"], capture_output=True, text=True, timeout=20, encoding="utf-8")
         print(f"docker      {out.stdout.strip() or 'daemon unreachable'}")
         ok &= out.returncode == 0
     except (SandboxError, subprocess.TimeoutExpired) as exc:
@@ -130,7 +130,7 @@ def cmd_sie_warmup(args) -> int:
     print(f"attempts     {row['attempts']} ({row['waited_s']} s waiting; {row['elapsed_s']} s in total)")
     ledger = Path(args.ledger)
     ledger.parent.mkdir(parents=True, exist_ok=True)
-    with ledger.open("a", encoding="utf-8") as fh:
+    with ledger.open("a", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(row) + "\n")
     return code
 
@@ -192,7 +192,7 @@ def print_rankings(run: Run, top: int = 5) -> None:
     """What each ranker returned for this run: model, whether the request was live, latency, credits and the top
     tests. Raw scores are not probabilities and are only comparable within one ranking."""
     path = run.dir / "rankings.json"
-    rankings = json.loads(path.read_text()) if path.exists() else []
+    rankings = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
     errors = next((e.get("errors") for e in reversed(run.events()) if e.get("state") == "CANDIDATES_RANKED"), {}) or {}
     for r in rankings:
         usage = r.get("usage") or {}
@@ -300,10 +300,10 @@ def export_run(run_dir: Path, dest_root: Path) -> Path:
     def copy(src: Path, rel: str, tail: int | None = None) -> None:
         target = dest / rel
         target.parent.mkdir(parents=True, exist_ok=True)
-        text = src.read_text(errors="replace")
+        text = src.read_text(errors="replace", encoding="utf-8")
         if tail:
             text = "\n".join(text.splitlines()[-tail:]) + "\n"
-        target.write_text(clean(text))
+        target.write_text(clean(text), encoding="utf-8", newline="\n")
 
     for name in EXPORT_FILES:
         if (run_dir / name).exists():
@@ -387,12 +387,21 @@ def cmd_demo_blocked(args) -> int:
                    denied=[r["tool"] for r in results if not r["allowed"]])
     record = {"requests": results, "approval_present_for_push_scope": True,
               "execution_launches": policy.launches, "run": run.dir.name}
-    (run.dir / "blocked.json").write_text(json.dumps(record, indent=2))
+    (run.dir / "blocked.json").write_text(json.dumps(record, indent=2), encoding="utf-8", newline="\n")
     print(json.dumps(record, indent=2))
     return 0 if not any(r["allowed"] for r in results) and policy.launches == 0 else 1
 
 
+def _safe_console() -> None:
+    """Reports use symbols such as \u2713 and \u00b7. A Windows console pipe defaults to a legacy code page that cannot
+    encode them, which made printing a finished report crash. Keep the console's encoding and escape what it lacks."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").replace("-", "").lower() != "utf8":
+            stream.reconfigure(errors="backslashreplace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _safe_console()
     parser = argparse.ArgumentParser(prog="rr", description="Regression Replay: verify which reports a merged fix "
                                      "resolves, with execution evidence")
     parser.add_argument("--version", action="version", version=f"rr {__version__}")

@@ -93,7 +93,7 @@ def write_into(root: Path, relative: str, data: bytes | str) -> Path:
     target.parent.mkdir(parents=True, exist_ok=True)
     contained(root, relative)  # a parent created above could not have been a link, but check again after mkdir
     if isinstance(data, str):
-        target.write_text(data, encoding="utf-8")
+        target.write_text(data, encoding="utf-8", newline="\n")
     else:
         target.write_bytes(data)
     return target
