@@ -1,0 +1,1023 @@
+{
+  "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+  "state": "UNVERIFIED",
+  "final_verdict": "NOT_DEMONSTRATED",
+  "headline": "The test passes on both revisions, so it cannot show that the fix changed anything.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+    "created_at": "2026-12-12T10:16:05.328+00:00",
+    "repository": "Python-Markdown/markdown",
+    "repository_url": "https://github.com/Python-Markdown/markdown",
+    "baseline": "5354daf618149f92580a1407c036115753c5df73",
+    "candidate": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+    "claim": {
+      "repository": "Python-Markdown/markdown",
+      "source_url": "https://github.com/Python-Markdown/markdown/issues/1561",
+      "issue_title": "Nested block footnotes rendered in wrong order",
+      "reported_symptom": "Footnote anchors and footnotes themselves are rendered out of order when, in the source and in addition to other document-level footnotes, one ore more footnotes are being referenced from within a nested block, such as a list element or a quote block.\n1. should be the second one, but mkdocs renders it in fourth place.[^2]",
+      "triggering_input": "The following footnote anchor is the first one.[^1]\n1. should be the second one, but mkdocs renders it in fourth place.[^2]\nThe following footnote anchor is the third one, but will be rendered in second place. [^3]\n> Now in a quote block, possibly reproducible in any other nested block. Fourth yet shown as fifth footnote anchor.[^4]\nLast, fifth footnote anchor.[^5]",
+      "expected_behavior": "If Python Markdown is downgraded to version 3.8.2, footnotes will be rendered correctly.",
+      "affected_component": "markdown.extensions.footnotes (footnote numbering order with USE_DEFINITION_ORDER)",
+      "expected_failure": {
+        "observable": "assertion_mismatch",
+        "exception_types": [],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported footnote referenced from inside a list item",
+            "any_of": [
+              "1. should be the second one, but mkdocs renders it in fourth place.[^2]"
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "footnotes referenced from a list item and a block quote in the reported text are numbered in the order of their references, as in 3.8.2",
+      "uncertainty": [
+        "The issue is still open: a maintainer reverted the default and wrote 'the new behavior is still not working consistently as reported here.'"
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "USE_DEFINITION_ORDER set explicitly to False",
+        "rendering through mkdocs"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "c5d04db8217bb320b5ac742b4e15da02209bb05179e993733b34995b9bf15b25",
+    "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+    "pool_fingerprint": "8f826f960dfd504b1e909944cfce1bb44af92513d586aae676b7fcc451697f72",
+    "candidate_count": 1,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "9a5d389896826f04a9fe9ed087957dfaf32d7c70aec43c32f26858d9ced557ae",
+        "pool_fingerprint": "8f826f960dfd504b1e909944cfce1bb44af92513d586aae676b7fcc451697f72",
+        "candidate_count": 1,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+            "score": 1.0,
+            "rank": 0
+          }
+        ],
+        "latency_ms": 0.143,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "9a5d389896826f04a9fe9ed087957dfaf32d7c70aec43c32f26858d9ced557ae",
+        "pool_fingerprint": "8f826f960dfd504b1e909944cfce1bb44af92513d586aae676b7fcc451697f72",
+        "candidate_count": 1,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+            "score": 1.63268916,
+            "rank": 0
+          }
+        ],
+        "latency_ms": 1.658,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "classname": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+        "name": "test_footnote_order_by_doc_order",
+        "test_file": "tests/test_syntax/extensions/test_footnotes.py",
+        "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+        "overlays": [
+          {
+            "path": "tests/test_syntax/extensions/test_footnotes.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_syntax/extensions/test_footnotes.py\n+++ overlay/tests/test_syntax/extensions/test_footnotes.py\n@@ -338,6 +338,6 @@\n         )\n \n-    def test_footnote_order(self):\n-        \"\"\"Test that footnotes occur in order of reference appearance.\"\"\"\n+    def test_footnote_order_by_doc_order(self):\n+        \"\"\"Test that footnotes occur in order of reference appearance when so configured.\"\"\"\n \n         self.assertMarkdownRenders(\n@@ -365,5 +365,6 @@\n             '</li>\\n'\n             '</ol>\\n'\n-            '</div>'\n+            '</div>',\n+            extension_configs={'footnotes': {'USE_DEFINITION_ORDER': False}}\n         )\n \n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 1 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 300,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "classname": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+        "name": "test_footnote_order_by_doc_order",
+        "test_file": "tests/test_syntax/extensions/test_footnotes.py",
+        "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+        "overlays": [
+          {
+            "path": "tests/test_syntax/extensions/test_footnotes.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_syntax/extensions/test_footnotes.py\n+++ overlay/tests/test_syntax/extensions/test_footnotes.py\n@@ -338,6 +338,6 @@\n         )\n \n-    def test_footnote_order(self):\n-        \"\"\"Test that footnotes occur in order of reference appearance.\"\"\"\n+    def test_footnote_order_by_doc_order(self):\n+        \"\"\"Test that footnotes occur in order of reference appearance when so configured.\"\"\"\n \n         self.assertMarkdownRenders(\n@@ -365,5 +365,6 @@\n             '</li>\\n'\n             '</ol>\\n'\n-            '</div>'\n+            '</div>',\n+            extension_configs={'footnotes': {'USE_DEFINITION_ORDER': False}}\n         )\n \n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 1 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "NOT_DEMONSTRATED",
+        "reasons": [
+          "the test passed on both revisions, so it cannot detect the reported bug"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "footnotes referenced from a list item and a block quote in the reported text are numbered in the order of their references, as in 3.8.2",
+          "USE_DEFINITION_ORDER set explicitly to False",
+          "rendering through mkdocs"
+        ],
+        "next_action": "try one distinct candidate that covers the missing condition",
+        "missing_evidence": [],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "c5d04db8217bb320b5ac742b4e15da02209bb05179e993733b34995b9bf15b25"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "not assessed",
+        "present": [],
+        "missing": [],
+        "detail": "the claim names no literal input values to compare"
+      },
+      "observed": {
+        "status": "no failure",
+        "detail": "the test passed on the baseline, so there is no failure to compare with the claim"
+      },
+      "headline": "The test passes on both revisions, so it cannot show that the fix changed anything.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "5354daf618149f92580a1407c036115753c5df73",
+          "exit_code": 0,
+          "duration_s": 8.422,
+          "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+          "started_at": "2026-12-12T12:14:09.223+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "624e4ad0b779374b45f49fd0d190bbce85a54800589e92aa0c02e04f2758e995",
+              "__meta__.py": "728da4c7f045b41d9ca07b616fc52b85ba988adc922bf170f67dd59aae213012",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "928639aeaf038b1cc108772abaf649a7ac76258c811a3af0c4c58d66177a0f65",
+              "core.py": "b31c6908bbaa4b4f53ac87b378e3324728f7e0a13efcbf9997c9830616df4201",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "be0c6d9f4ba880f790ed5e12ff5b2df53314dc4eee6d4e079136746e96cef198",
+              "extensions/admonition.py": "563d5590c7682b5817ebfefd1d2913d2609c9d788e1de10048dc0bd1d61f555b",
+              "extensions/attr_list.py": "bc174266724c253f02f542cfb02093e610d9d18c255938739d53b3d7e8f37899",
+              "extensions/codehilite.py": "0a1966a4ce92fbe8fe50aeedf36f39f54a588e6f047ed7622ea9a00e7927c9eb",
+              "extensions/def_list.py": "2773556ba0a595f64fb1ba09084c9c3f2461b630479ce9fc113ea8984bd5943a",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "f9f61299167d0d3610f073bd6ffefc8b8ee457256eea6715265a954cc773be8e",
+              "extensions/footnotes.py": "3065ec3fdd41b5ebff9aaf6c872f68ac251de329ab76fb7cf6783e34d5c72130",
+              "extensions/legacy_attrs.py": "a1673236b7cfd05eb3b01a0139a0f9362c2b272cb8902a6040b975d8703b2465",
+              "extensions/legacy_em.py": "f99ff0e0f106492f9783edbe06d1809d7c30cb983918382fdad9e00129cf8318",
+              "extensions/md_in_html.py": "2ccdc578d12b7c94c4e85d76e5b0984b3b106609054c29a294de0e66ada33763",
+              "extensions/meta.py": "bffe14abb9db710efa575600bea54f88d2db44b2101c9b277ec93eb4def44666",
+              "extensions/nl2br.py": "a8ee45527ae40073ed09f1df15b63909b9b5855856ec28b74d167fffc133c627",
+              "extensions/sane_lists.py": "a2000a726ee012971757b7d24dff09647e5874a02cb0f084394cdd18cdc2f53c",
+              "extensions/smarty.py": "3370f4d7905cbd774a8bf0ce861654d4440af1e759615b34b0ed360bd251a241",
+              "extensions/tables.py": "7f76c5a7e7c0da6d87c2c0de05390b975c8efd22185f45d96baac7b594a6ceed",
+              "extensions/toc.py": "be0e6ce44f320f1a352ad0bbe4a085197d5227c3566f9e881d4904c0b9eee097",
+              "extensions/wikilinks.py": "8fb0f6b28ce271aeaca973946bf1ae017a88cf1a7eec78bad1b7d7ca68ae99af",
+              "htmlparser.py": "51c5f57c5660336c7c9b3c86b05a9668b7e58006999ac0e1665c325d79c0aece",
+              "inlinepatterns.py": "7fa0587a0874c28085c48ae92d4a059a835574760bdf87d51005f568e1112b3f",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "62d005610a0e769fd3026606a30ea7068d1e07a23e4a5e0f4cb74b0df4091f04",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "42d5a3e4ca87ddd37985fd521e0ae26645757594a4f3ffee9c276e62e69d1459",
+              "util.py": "274656b2fb82ffbd6cc7fb8a49890704803855d8a3c50298e5b93add26dd286d"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+            "name": "test_footnote_order_by_doc_order",
+            "status": "passed",
+            "duration_s": 0.017,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "003e7d217a1db7d9d23ae3b0b2176d9ea246fb4716ee237c71525d1bf467ecf1"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+          "exit_code": 0,
+          "duration_s": 8.286,
+          "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+          "started_at": "2026-12-12T12:14:20.047+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "624e4ad0b779374b45f49fd0d190bbce85a54800589e92aa0c02e04f2758e995",
+              "__meta__.py": "728da4c7f045b41d9ca07b616fc52b85ba988adc922bf170f67dd59aae213012",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "928639aeaf038b1cc108772abaf649a7ac76258c811a3af0c4c58d66177a0f65",
+              "core.py": "b31c6908bbaa4b4f53ac87b378e3324728f7e0a13efcbf9997c9830616df4201",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "be0c6d9f4ba880f790ed5e12ff5b2df53314dc4eee6d4e079136746e96cef198",
+              "extensions/admonition.py": "563d5590c7682b5817ebfefd1d2913d2609c9d788e1de10048dc0bd1d61f555b",
+              "extensions/attr_list.py": "bc174266724c253f02f542cfb02093e610d9d18c255938739d53b3d7e8f37899",
+              "extensions/codehilite.py": "0a1966a4ce92fbe8fe50aeedf36f39f54a588e6f047ed7622ea9a00e7927c9eb",
+              "extensions/def_list.py": "2773556ba0a595f64fb1ba09084c9c3f2461b630479ce9fc113ea8984bd5943a",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "f9f61299167d0d3610f073bd6ffefc8b8ee457256eea6715265a954cc773be8e",
+              "extensions/footnotes.py": "d94b999496fb4cb4a8f4c130ee8e6fc39a35072cd99395a3f25d8313f48ca8b4",
+              "extensions/legacy_attrs.py": "a1673236b7cfd05eb3b01a0139a0f9362c2b272cb8902a6040b975d8703b2465",
+              "extensions/legacy_em.py": "f99ff0e0f106492f9783edbe06d1809d7c30cb983918382fdad9e00129cf8318",
+              "extensions/md_in_html.py": "2ccdc578d12b7c94c4e85d76e5b0984b3b106609054c29a294de0e66ada33763",
+              "extensions/meta.py": "bffe14abb9db710efa575600bea54f88d2db44b2101c9b277ec93eb4def44666",
+              "extensions/nl2br.py": "a8ee45527ae40073ed09f1df15b63909b9b5855856ec28b74d167fffc133c627",
+              "extensions/sane_lists.py": "a2000a726ee012971757b7d24dff09647e5874a02cb0f084394cdd18cdc2f53c",
+              "extensions/smarty.py": "3370f4d7905cbd774a8bf0ce861654d4440af1e759615b34b0ed360bd251a241",
+              "extensions/tables.py": "7f76c5a7e7c0da6d87c2c0de05390b975c8efd22185f45d96baac7b594a6ceed",
+              "extensions/toc.py": "be0e6ce44f320f1a352ad0bbe4a085197d5227c3566f9e881d4904c0b9eee097",
+              "extensions/wikilinks.py": "8fb0f6b28ce271aeaca973946bf1ae017a88cf1a7eec78bad1b7d7ca68ae99af",
+              "htmlparser.py": "51c5f57c5660336c7c9b3c86b05a9668b7e58006999ac0e1665c325d79c0aece",
+              "inlinepatterns.py": "7fa0587a0874c28085c48ae92d4a059a835574760bdf87d51005f568e1112b3f",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "62d005610a0e769fd3026606a30ea7068d1e07a23e4a5e0f4cb74b0df4091f04",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "42d5a3e4ca87ddd37985fd521e0ae26645757594a4f3ffee9c276e62e69d1459",
+              "util.py": "274656b2fb82ffbd6cc7fb8a49890704803855d8a3c50298e5b93add26dd286d"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+            "name": "test_footnote_order_by_doc_order",
+            "status": "passed",
+            "duration_s": 0.02,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "d1214f122c1cd5b34bc481273252d21b8f043405582e735011ad3e36c882934b"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "5354daf618149f92580a1407c036115753c5df73",
+          "exit_code": 0,
+          "duration_s": 8.341,
+          "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+          "started_at": "2026-12-12T12:14:30.229+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "624e4ad0b779374b45f49fd0d190bbce85a54800589e92aa0c02e04f2758e995",
+              "__meta__.py": "728da4c7f045b41d9ca07b616fc52b85ba988adc922bf170f67dd59aae213012",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "928639aeaf038b1cc108772abaf649a7ac76258c811a3af0c4c58d66177a0f65",
+              "core.py": "b31c6908bbaa4b4f53ac87b378e3324728f7e0a13efcbf9997c9830616df4201",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "be0c6d9f4ba880f790ed5e12ff5b2df53314dc4eee6d4e079136746e96cef198",
+              "extensions/admonition.py": "563d5590c7682b5817ebfefd1d2913d2609c9d788e1de10048dc0bd1d61f555b",
+              "extensions/attr_list.py": "bc174266724c253f02f542cfb02093e610d9d18c255938739d53b3d7e8f37899",
+              "extensions/codehilite.py": "0a1966a4ce92fbe8fe50aeedf36f39f54a588e6f047ed7622ea9a00e7927c9eb",
+              "extensions/def_list.py": "2773556ba0a595f64fb1ba09084c9c3f2461b630479ce9fc113ea8984bd5943a",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "f9f61299167d0d3610f073bd6ffefc8b8ee457256eea6715265a954cc773be8e",
+              "extensions/footnotes.py": "3065ec3fdd41b5ebff9aaf6c872f68ac251de329ab76fb7cf6783e34d5c72130",
+              "extensions/legacy_attrs.py": "a1673236b7cfd05eb3b01a0139a0f9362c2b272cb8902a6040b975d8703b2465",
+              "extensions/legacy_em.py": "f99ff0e0f106492f9783edbe06d1809d7c30cb983918382fdad9e00129cf8318",
+              "extensions/md_in_html.py": "2ccdc578d12b7c94c4e85d76e5b0984b3b106609054c29a294de0e66ada33763",
+              "extensions/meta.py": "bffe14abb9db710efa575600bea54f88d2db44b2101c9b277ec93eb4def44666",
+              "extensions/nl2br.py": "a8ee45527ae40073ed09f1df15b63909b9b5855856ec28b74d167fffc133c627",
+              "extensions/sane_lists.py": "a2000a726ee012971757b7d24dff09647e5874a02cb0f084394cdd18cdc2f53c",
+              "extensions/smarty.py": "3370f4d7905cbd774a8bf0ce861654d4440af1e759615b34b0ed360bd251a241",
+              "extensions/tables.py": "7f76c5a7e7c0da6d87c2c0de05390b975c8efd22185f45d96baac7b594a6ceed",
+              "extensions/toc.py": "be0e6ce44f320f1a352ad0bbe4a085197d5227c3566f9e881d4904c0b9eee097",
+              "extensions/wikilinks.py": "8fb0f6b28ce271aeaca973946bf1ae017a88cf1a7eec78bad1b7d7ca68ae99af",
+              "htmlparser.py": "51c5f57c5660336c7c9b3c86b05a9668b7e58006999ac0e1665c325d79c0aece",
+              "inlinepatterns.py": "7fa0587a0874c28085c48ae92d4a059a835574760bdf87d51005f568e1112b3f",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "62d005610a0e769fd3026606a30ea7068d1e07a23e4a5e0f4cb74b0df4091f04",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "42d5a3e4ca87ddd37985fd521e0ae26645757594a4f3ffee9c276e62e69d1459",
+              "util.py": "274656b2fb82ffbd6cc7fb8a49890704803855d8a3c50298e5b93add26dd286d"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+            "name": "test_footnote_order_by_doc_order",
+            "status": "passed",
+            "duration_s": 0.019,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "a26b5624a1210855b3afdcb585dab9c0622c06ab416ba7ef2f8333dc009c5432"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+          "exit_code": 0,
+          "duration_s": 8.381,
+          "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df",
+          "started_at": "2026-12-12T12:14:40.499+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "624e4ad0b779374b45f49fd0d190bbce85a54800589e92aa0c02e04f2758e995",
+              "__meta__.py": "728da4c7f045b41d9ca07b616fc52b85ba988adc922bf170f67dd59aae213012",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "928639aeaf038b1cc108772abaf649a7ac76258c811a3af0c4c58d66177a0f65",
+              "core.py": "b31c6908bbaa4b4f53ac87b378e3324728f7e0a13efcbf9997c9830616df4201",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "be0c6d9f4ba880f790ed5e12ff5b2df53314dc4eee6d4e079136746e96cef198",
+              "extensions/admonition.py": "563d5590c7682b5817ebfefd1d2913d2609c9d788e1de10048dc0bd1d61f555b",
+              "extensions/attr_list.py": "bc174266724c253f02f542cfb02093e610d9d18c255938739d53b3d7e8f37899",
+              "extensions/codehilite.py": "0a1966a4ce92fbe8fe50aeedf36f39f54a588e6f047ed7622ea9a00e7927c9eb",
+              "extensions/def_list.py": "2773556ba0a595f64fb1ba09084c9c3f2461b630479ce9fc113ea8984bd5943a",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "f9f61299167d0d3610f073bd6ffefc8b8ee457256eea6715265a954cc773be8e",
+              "extensions/footnotes.py": "d94b999496fb4cb4a8f4c130ee8e6fc39a35072cd99395a3f25d8313f48ca8b4",
+              "extensions/legacy_attrs.py": "a1673236b7cfd05eb3b01a0139a0f9362c2b272cb8902a6040b975d8703b2465",
+              "extensions/legacy_em.py": "f99ff0e0f106492f9783edbe06d1809d7c30cb983918382fdad9e00129cf8318",
+              "extensions/md_in_html.py": "2ccdc578d12b7c94c4e85d76e5b0984b3b106609054c29a294de0e66ada33763",
+              "extensions/meta.py": "bffe14abb9db710efa575600bea54f88d2db44b2101c9b277ec93eb4def44666",
+              "extensions/nl2br.py": "a8ee45527ae40073ed09f1df15b63909b9b5855856ec28b74d167fffc133c627",
+              "extensions/sane_lists.py": "a2000a726ee012971757b7d24dff09647e5874a02cb0f084394cdd18cdc2f53c",
+              "extensions/smarty.py": "3370f4d7905cbd774a8bf0ce861654d4440af1e759615b34b0ed360bd251a241",
+              "extensions/tables.py": "7f76c5a7e7c0da6d87c2c0de05390b975c8efd22185f45d96baac7b594a6ceed",
+              "extensions/toc.py": "be0e6ce44f320f1a352ad0bbe4a085197d5227c3566f9e881d4904c0b9eee097",
+              "extensions/wikilinks.py": "8fb0f6b28ce271aeaca973946bf1ae017a88cf1a7eec78bad1b7d7ca68ae99af",
+              "htmlparser.py": "51c5f57c5660336c7c9b3c86b05a9668b7e58006999ac0e1665c325d79c0aece",
+              "inlinepatterns.py": "7fa0587a0874c28085c48ae92d4a059a835574760bdf87d51005f568e1112b3f",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "62d005610a0e769fd3026606a30ea7068d1e07a23e4a5e0f4cb74b0df4091f04",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "42d5a3e4ca87ddd37985fd521e0ae26645757594a4f3ffee9c276e62e69d1459",
+              "util.py": "274656b2fb82ffbd6cc7fb8a49890704803855d8a3c50298e5b93add26dd286d"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+            "name": "test_footnote_order_by_doc_order",
+            "status": "passed",
+            "duration_s": 0.019,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "1346afd226f3ca004000cad982322c6ee68fb2108511bccc243b28a584db1f9c"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "d0e5d28824543ef4b0982174cd3180f50a224a1797a5eb3d0d8112650160c84c",
+      "plan_run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:14:06.365+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/Python-Markdown/markdown/issues/1561",
+      "detail": "report, profile and revisions received",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T10:15:58.617+00:00"
+    },
+    {
+      "baseline": "5354daf618149f92580a1407c036115753c5df73",
+      "baseline_commit": {
+        "author": "facelessuser",
+        "date": "2025-09-25T14:39:25-06:00",
+        "sha": "5354daf618149f92580a1407c036115753c5df73",
+        "subject": "Fix an HTML comment parsing case that can cause an infinite loop"
+      },
+      "candidate": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+      "candidate_commit": {
+        "author": "Waylan Limberg",
+        "date": "2025-11-03T12:00:48-05:00",
+        "sha": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+        "subject": "Revert the default behavior of `USE_DEFINITION_ORDER`"
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T10:15:58.960+00:00"
+    },
+    {
+      "claim_fingerprint": "c5d04db8217bb320b5ac742b4e15da02209bb05179e993733b34995b9bf15b25",
+      "detail": "structured claim frozen before execution",
+      "observable": "assertion_mismatch",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T10:15:58.961+00:00"
+    },
+    {
+      "candidate_count": 1,
+      "detail": "1 candidate tests",
+      "notes": [
+        "changed production symbols: footnotes",
+        "changed test files: 1",
+        "static node IDs for 1 file(s): read from source; no repository code ran"
+      ],
+      "pool_fingerprint": "8f826f960dfd504b1e909944cfce1bb44af92513d586aae676b7fcc451697f72",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T10:16:05.016+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "9a5d389896826f04a9fe9ed087957dfaf32d7c70aec43c32f26858d9ced557ae",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order"
+        ],
+        "changed_first": [
+          "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order"
+        ]
+      },
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T10:16:05.020+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+      "overlays": [
+        "tests/test_syntax/extensions/test_footnotes.py"
+      ],
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "selected_by": "bm25",
+      "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T10:16:05.330+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "scope": {
+        "baseline": "5354daf618149f92580a1407c036115753c5df73",
+        "candidate": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "claim": "c5d04db8217bb320b5ac742b4e15da02209bb05179e993733b34995b9bf15b25",
+        "classname": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "test_footnote_order_by_doc_order",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_syntax/extensions/test_footnotes.py",
+            "test",
+            "baseline",
+            "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df"
+          ]
+        ],
+        "plan_run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+        "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+        "repeats": 2,
+        "repository": "Python-Markdown/markdown",
+        "scope_version": 2,
+        "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "services": [],
+        "test_file": "tests/test_syntax/extensions/test_footnotes.py",
+        "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T10:16:05.331+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "scope_digest": "d0e5d28824543ef4b0982174cd3180f50a224a1797a5eb3d0d8112650160c84c",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:14:07.125+00:00"
+    },
+    {
+      "detail": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:14:07.126+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:14:49.448+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 42.3,
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:passed",
+        "candidate:passed",
+        "baseline:passed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:14:49.448+00:00"
+    },
+    {
+      "detail": "NOT_DEMONSTRATED",
+      "reasons": [
+        "the test passed on both revisions, so it cannot detect the reported bug"
+      ],
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:14:49.449+00:00"
+    },
+    {
+      "detail": "the test passed on both revisions; choosing one distinct alternative",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "state": "ALTERNATIVE_REQUIRED",
+      "timestamp": "2026-12-12T12:14:49.449+00:00"
+    },
+    {
+      "detail": "the first test passed on both revisions and the alternative ranking is unavailable (no candidates left to rank); no alternative was tried",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:14:49.452+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "Python-Markdown/markdown"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T10:15:58.618+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "5354daf618149f92580a1407c036115753c5df73",
+        "candidate": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T10:15:58.618+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "5354daf618149f92580a1407c036115753c5df73",
+        "candidate": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T10:15:58.962+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T10:15:58.962+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 1,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T10:16:05.016+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 1,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T10:16:05.017+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 1,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T10:16:05.019+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T10:16:05.019+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T10:16:05.020+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T10:16:05.330+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "d0e5d28824543ef4b0982174cd3180f50a224a1797a5eb3d0d8112650160c84c"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T12:14:06.367+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T12:14:07.123+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T12:14:07.127+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T12:14:07.127+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "5354daf618149f92580a1407c036115753c5df73",
+        "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df"
+      },
+      "reason": "baseline repeat 1",
+      "result": "passed",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T12:14:18.251+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+        "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T12:14:28.854+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "5354daf618149f92580a1407c036115753c5df73",
+        "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df"
+      },
+      "reason": "baseline repeat 2",
+      "result": "passed",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T12:14:39.083+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "a5ee2b4aad05531898ab8fd726c7ece31ddadf8b",
+        "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "test_file_sha256": "1fa66805cef0bed1c46352ce2e12dee112fe5d045c2ccee9464a5b377289c7df"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T12:14:49.399+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "NOT_DEMONSTRATED",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T12:14:49.446+00:00",
+      "tool": "compare_evidence"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "excluded": [
+          "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order"
+        ],
+        "missing": [
+          "anchors",
+          "themselves",
+          "rendered",
+          "out",
+          "source",
+          "addition",
+          "other",
+          "document"
+        ]
+      },
+      "reason": "choose one distinct candidate",
+      "result": "",
+      "run_id": "markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+      "timestamp": "2026-12-12T12:14:49.451+00:00",
+      "tool": "select_alternative"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 1,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 0.143,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+          "score": 1.0,
+          "change": "added"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 1.658,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+          "score": 1.63268916,
+          "change": "added"
+        }
+      ]
+    }
+  ]
+}

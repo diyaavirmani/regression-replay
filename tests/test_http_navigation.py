@@ -53,6 +53,6 @@ def test_every_relative_link_resolves_when_served_from_the_repository_root(serve
 
 
 def test_readme_serving_instruction_matches_the_links():
-    readme = (ROOT / "README.md").read_text()
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "python -m http.server -d evidence" not in readme
     assert "http://localhost:8000/evidence/" in readme

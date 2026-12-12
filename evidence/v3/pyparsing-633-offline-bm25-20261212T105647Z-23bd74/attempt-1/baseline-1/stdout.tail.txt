@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_issue_633.py F                                                [100%]
+
+=================================== FAILURES ===================================
+___________________ test_issue_633_recursive_whitespace_bug ____________________
+
+    def test_issue_633_recursive_whitespace_bug():
+        first = pp.Char(pp.nums)
+        second = pp.match_previous_expr(first)
+        expr = first + ":" + second
+        expr.leave_whitespace(recursive=True)
+        assert list(expr.scan_string("1:1"))
+>       assert not list(expr.scan_string("1:2"))
+E       AssertionError: assert not [(ParseResults(['1', ':', '2'], {}), 0, 3)]
+E        +  where [(ParseResults(['1', ':', '2'], {}), 0, 3)] = list(<generator object ParserElement.scan_string at 0x7f1ccbe74770>)
+E        +    where <generator object ParserElement.scan_string at 0x7f1ccbe74770> = scan_string('1:2')
+E        +      where scan_string = {(0-9) ':' (prev) (0-9)}.scan_string
+
+tests/test_issue_633.py:9: AssertionError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug - Ass...
+============================== 1 failed in 0.15s ===============================

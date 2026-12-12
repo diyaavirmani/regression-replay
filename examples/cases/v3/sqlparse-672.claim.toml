@@ -1,0 +1,36 @@
+# Evaluation v3 claim sqlparse-672 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/sqlparse/672.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "andialbrecht/sqlparse"
+source_url = "https://github.com/andialbrecht/sqlparse/issues/672"
+issue_title = "Error when copying a statement"
+reported_symptom = '''
+The following minimal code yields an error.
+TypeError: '_TokenType' object is not callable'''
+triggering_input = '''
+query = 'SELECT * FROM adults WHERE age < 20'
+parsed = sqlparse.parse(query)[0]
+copied_parsed = copy.deepcopy(parsed)'''
+expected_behavior = "Not stated in the report: copy.deepcopy(parsed) completes and returns a copy of the parsed statement instead of raising TypeError."
+affected_component = "copy.deepcopy of a parsed sqlparse statement (sqlparse.sql / sqlparse.tokens)"
+observable_assertion = "copy.deepcopy of the statement parsed from 'SELECT * FROM adults WHERE age < 20' does not raise TypeError"
+uncertainty = [
+  "The report gives no expected output, only the error.",
+  "The TypeError is raised by the standard library's copy module calling an attribute of a token type; whether a sqlparse frame is on the stack at the raise is not known from the report.",
+]
+out_of_scope = [
+  "copy.copy, pickling and other statements than the reported query",
+]
+
+[expected_failure]
+observable = "exception_raised"
+exception_types = ["TypeError"]
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported query that is parsed and then deep-copied"
+any_of = [
+  "SELECT * FROM adults WHERE age < 20",
+]

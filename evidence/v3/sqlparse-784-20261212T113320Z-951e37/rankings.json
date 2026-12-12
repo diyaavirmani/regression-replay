@@ -1,0 +1,38 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "3ce1153786fa4884db6867754ba5573d739bdbfdf2d9103dec3b974eed5b452e",
+    "pool_fingerprint": "9089ac782805f7c5f165c2b9eebed7b1273093f94718270b7017ed131954850c",
+    "candidate_count": 1,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_split.py::test_split_multiple_case_in_begin",
+        "score": 1.0,
+        "rank": 0
+      }
+    ],
+    "latency_ms": 0.261,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "3ce1153786fa4884db6867754ba5573d739bdbfdf2d9103dec3b974eed5b452e",
+    "pool_fingerprint": "9089ac782805f7c5f165c2b9eebed7b1273093f94718270b7017ed131954850c",
+    "candidate_count": 1,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_split.py::test_split_multiple_case_in_begin",
+        "score": 2.28775743,
+        "rank": 0
+      }
+    ],
+    "latency_ms": 2.708,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

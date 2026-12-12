@@ -11,12 +11,15 @@ from ..sandbox import ContainerSpec, Limits
 ASSETS = Path(__file__).parent / "assets"
 RESULTS = "/work/.rr-out"
 VENV = "/cache/venv"
-NODE_ID = re.compile(r"^[\w./-]+\.py::[\w]+(?:\[[^\]\n\x00]{1,200}\])?$")
+WHEELS = "/work/.rr/wheels"
+CA_BUNDLE = "/work/.rr/ca-bundle.pem"
+# file.py::test_f, file.py::TestA::test_m or file.py::TestA::TestB::test_m, with an optional [parameter id]
+NODE_ID = re.compile(r"[\w./-]+\.py(?:::[A-Za-z_]\w*)+(?:\[[^\]\n\x00]{1,200}\])?")
 PACKAGE = re.compile(r"^[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*$")
 
 
 def validate_selector(selector: str) -> str:
-    if not NODE_ID.match(selector) or ".." in selector.split("::")[0].split("/") or selector.startswith("-"):
+    if not NODE_ID.fullmatch(selector) or ".." in selector.split("::")[0].split("/") or selector.startswith("-"):
         raise ValueError(f"not an exact pytest node ID: {selector!r}")
     return selector
 
@@ -29,20 +32,28 @@ def limits(profile: Profile, prepare: bool = False) -> Limits:
 
 def _package(profile: Profile) -> str:
     package = profile.adapter.package or ""
-    if not PACKAGE.match(package):
+    if not PACKAGE.fullmatch(package):
         raise ValueError("pytest profiles must name the import package to verify")
     return package
 
 
-def prepare_spec(profile: Profile) -> ContainerSpec:
-    """Create the shared tool venv (pytest, plugins, build backend) in the cache volume. Network allowed."""
+def prepare_spec(profile: Profile, offline_wheels: bool = False, ca_bundle: bool = False) -> ContainerSpec:
+    """Create the shared tool venv (pytest, plugins, build backend) in the cache volume.
+
+    By default pip reaches the package index (network allowed). With ``offline_wheels`` it installs only from the
+    wheels copied into ``.rr/wheels`` (``--no-index``, binaries only) and the container has no network. With
+    ``ca_bundle`` pip and Python's ssl module trust the managed CA bundle copied into ``.rr/ca-bundle.pem``;
+    certificate verification itself stays on."""
     reqs = profile.runtime.python_requirements
-    if not reqs or not all(re.match(r"^[A-Za-z0-9_.-]+(\[[\w,]+\])?==[\w.]+$", r) for r in reqs):
+    if not reqs or not all(re.fullmatch(r"[A-Za-z0-9_.-]+(\[[\w,]+\])?==[\w.]+", r) for r in reqs):
         raise ValueError("python_requirements must be exact pins (name==version)")
-    script = (f"python -m venv {VENV} && {VENV}/bin/pip install --disable-pip-version-check -q " + " ".join(reqs) +
-              f" && {VENV}/bin/pip freeze --all > /cache/freeze.txt && cat /cache/freeze.txt")
-    return ContainerSpec(image=profile.runtime.image, label="prepare", network="bridge", command=["sh", "-c", script],
-                         volumes={profile.runtime.cache_volume: "/cache"}, limits=limits(profile, prepare=True))
+    source = f"--no-index --find-links {WHEELS} --only-binary :all: " if offline_wheels else ""
+    script = (f"python -m venv {VENV} && {VENV}/bin/pip install --disable-pip-version-check -q {source}" +
+              " ".join(reqs) + f" && {VENV}/bin/pip freeze --all > /cache/freeze.txt && cat /cache/freeze.txt")
+    env = {"PIP_CERT": CA_BUNDLE, "SSL_CERT_FILE": CA_BUNDLE} if ca_bundle else {}
+    return ContainerSpec(image=profile.runtime.image, label="prepare", network="none" if offline_wheels else "bridge",
+                         env=env, command=["sh", "-c", script], volumes={profile.runtime.cache_volume: "/cache"},
+                         limits=limits(profile, prepare=True))
 
 
 def prepare_files() -> dict[str, Path]:
@@ -58,17 +69,19 @@ def test_spec(profile: Profile, attempt, network: str, env: dict[str, str]) -> C
     return ContainerSpec(image=profile.runtime.image, label="test", network=network,
                          env={**profile.runtime.build_env, **env},
                          command=[f"{VENV}/bin/python", "/work/.rr/driver.py", "run", _package(profile), selector],
-                         volumes={profile.runtime.cache_volume: "/cache"}, copy_out=[RESULTS], limits=limits(profile))
+                         volumes={profile.runtime.cache_volume: "/cache"}, read_only_volumes=True, copy_out=[RESULTS],
+                         limits=limits(profile))
 
 
 def collect_spec(profile: Profile, files: list[str]) -> ContainerSpec:
     for f in files:
-        if not re.match(r"^[\w./-]+\.py$", f) or ".." in f.split("/"):
+        if not re.fullmatch(r"[\w./-]+\.py", f) or ".." in f.split("/"):
             raise ValueError(f"invalid test file {f!r}")
     return ContainerSpec(image=profile.runtime.image, label="collect", network="none",
                          env=dict(profile.runtime.build_env),
                          command=[f"{VENV}/bin/python", "/work/.rr/driver.py", "collect", _package(profile), *files],
-                         volumes={profile.runtime.cache_volume: "/cache"}, copy_out=[RESULTS], limits=limits(profile))
+                         volumes={profile.runtime.cache_volume: "/cache"}, read_only_volumes=True, copy_out=[RESULTS],
+                         limits=limits(profile))
 
 
 def xml_reports(export_dir: str | None) -> list[Path]:

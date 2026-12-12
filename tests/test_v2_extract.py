@@ -17,7 +17,8 @@ def doc(text, author="reporter", assoc="NONE", url="https://github.com/o/r/issue
 
 def test_malicious_snippets_are_only_parsed(tmp_path):
     marker = tmp_path / "pwned"
-    code = f"import os\nos.system('touch {marker}')\n__import__('os').system('touch {marker}')\n" \
+    # as_posix: a Windows path inside the snippet's string literal would read as escapes ("\\U...") and not parse
+    code = f"import os\nos.system('touch {marker.as_posix()}')\n__import__('os').system('touch {marker.as_posix()}')\n" \
            "@click.option('--x', default=__import__('os').getcwd())\ndef f(x): pass\n"
     opts = click_options(code)
     script_calls(code, "os")
@@ -41,7 +42,8 @@ def test_version_roles_reported_and_inferred():
     bad, good, facts = classify_versions("I have noticed since upgrading to 1.2.0 from 1.1.0 that it fails.", TAGS, "u")
     assert bad == ["1.2.0"] and good == ["1.1.0"] and {f.basis for f in facts} == {"reported"}
     bad, good, facts = classify_versions("With 1.1.0, this produced x, but in 1.2.0 it produces y; a regression.", TAGS, "u")
-    assert bad == ["1.2.0"] and good == ["1.1.0"] and all(f.basis == "inferred" for f in facts)
+    # "a regression" is the clause next to 1.2.0 (reported); 1.1.0 is the other version of a regression report (inferred)
+    assert bad == ["1.2.0"] and good == ["1.1.0"] and {f.value: f.basis for f in facts} == {"1.2.0": "reported", "1.1.0": "inferred"}
     assert classify_versions("Python 3.13.2 and werkzeug==3.1.3", TAGS, "u")[:2] == ([], [])
 
 
@@ -113,5 +115,5 @@ def test_production_code_has_no_case_specific_issue_numbers():
     src = Path(__file__).resolve().parents[1] / "src" / "regression_replay" / "investigate"
     numbers = r"\b(3030|3024|3025|3050|3054|3085|479|524|534|231|216)\b"
     for path in src.glob("*.py"):
-        assert not re.search(numbers, path.read_text()), f"{path.name} mentions a demo case number"
-    assert "labels.json" not in "".join(p.read_text() for p in src.glob("*.py"))
+        assert not re.search(numbers, path.read_text(encoding="utf-8")), f"{path.name} mentions a demo case number"
+    assert "labels.json" not in "".join(p.read_text(encoding="utf-8") for p in src.glob("*.py"))

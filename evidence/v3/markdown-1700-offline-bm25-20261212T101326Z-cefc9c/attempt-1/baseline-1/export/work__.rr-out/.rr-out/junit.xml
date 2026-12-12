@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.216" timestamp="2026-12-12T12:12:33.538624+00:00" hostname="441216e88acd"><testcase classname="tests.test_syntax.extensions.test_def_list.TestDefListNestingLimit" name="test_nesting_stops_short_of_the_recursion_limit" time="0.017"><failure message="AssertionError: 10 not less than 10">self = &lt;tests.test_syntax.extensions.test_def_list.TestDefListNestingLimit testMethod=test_nesting_stops_short_of_the_recursion_limit&gt;
+
+    def test_nesting_stops_short_of_the_recursion_limit(self):
+        # Ten levels of definitions is more than the limit below allows to nest.
+        with recursionlimit(120):
+            result = markdown.markdown('term\n: definition\n' * 10, extensions=['def_list'])
+    
+&gt;       self.assertLess(result.count('&lt;dl&gt;'), 10)
+E       AssertionError: 10 not less than 10
+
+tests/test_syntax/extensions/test_def_list.py:339: AssertionError</failure></testcase></testsuite></testsuites>

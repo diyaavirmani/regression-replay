@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_unit.py F                                                     [100%]
+
+=================================== FAILURES ===================================
+____ Test02_WithoutPackrat.testValidateCorrectlyDetectsInvalidLeftRecursion ____
+
+self = <tests.test_unit.Test02_WithoutPackrat testMethod=testValidateCorrectlyDetectsInvalidLeftRecursion>
+
+    def testValidateCorrectlyDetectsInvalidLeftRecursion(self):
+        # test validate
+        print("verify behavior of validate()")
+        if IRON_PYTHON_ENV:
+            print("disable this test under IronPython")
+            return
+    
+        def testValidation(grmr, gnam, isValid):
+            try:
+                grmr.streamline()
+                with self.assertWarns(DeprecationWarning, msg="failed to warn validate() is deprecated"):
+                    grmr.validate()
+                self.assertTrue(isValid, "validate() accepted invalid grammar " + gnam)
+            except pp.RecursiveGrammarException as rge:
+                print(grmr)
+                print(rge)
+                self.assertFalse(isValid, "validate() rejected valid grammar " + gnam)
+    
+        fwd = pp.Forward()
+        g1 = pp.OneOrMore((pp.Literal("A") + "B" + "C") | fwd)
+        g2 = ("C" + g1)[...]
+        fwd <<= pp.Group(g2)
+>       testValidation(fwd, "fwd", isValid=True)
+
+tests/test_unit.py:9126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_unit.py:9114: in testValidation
+    with self.assertWarns(DeprecationWarning, msg="failed to warn validate() is deprecated"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+tests/test_unit.py:115: in assertWarns
+    with super().assertWarns(expected_warning_type, msg=msg) as ar:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: DeprecationWarning not triggered : failed to warn validate() is deprecated
+----------------------------- Captured stdout call -----------------------------
+verify behavior of validate()
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion
+============================== 1 failed in 1.11s ===============================

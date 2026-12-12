@@ -1,0 +1,176 @@
+{
+  "repository": "pypa/packaging",
+  "baseline": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+  "candidate": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\tb\"]",
+      "selector": "tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\tb\"]",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers.TestNode",
+      "name": "test_process_python_str_uses_literal_eval_for_complex_string",
+      "parameter": "\"a\\tb\"",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert value.value == 'decoded'"
+      ],
+      "context": "case values: '\"a\\tb\"' fixtures: self, python_str",
+      "symbols": [],
+      "source_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+    },
+    {
+      "id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\nb\"]",
+      "selector": "tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\nb\"]",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers.TestNode",
+      "name": "test_process_python_str_uses_literal_eval_for_complex_string",
+      "parameter": "\"a\\nb\"",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert value.value == 'decoded'"
+      ],
+      "context": "case values: '\"a\\nb\"' fixtures: self, python_str",
+      "symbols": [],
+      "source_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+    },
+    {
+      "id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\rb\"]",
+      "selector": "tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\rb\"]",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers.TestNode",
+      "name": "test_process_python_str_uses_literal_eval_for_complex_string",
+      "parameter": "\"a\\rb\"",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert value.value == 'decoded'"
+      ],
+      "context": "case values: '\"a\\rb\"' fixtures: self, python_str",
+      "symbols": [],
+      "source_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+    },
+    {
+      "id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\x00b\"]",
+      "selector": "tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\x00b\"]",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers.TestNode",
+      "name": "test_process_python_str_uses_literal_eval_for_complex_string",
+      "parameter": "\"a\\x00b\"",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert value.value == 'decoded'"
+      ],
+      "context": "case values: '\"a\\x00b\"' fixtures: self, python_str",
+      "symbols": [],
+      "source_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+    },
+    {
+      "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+      "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers.TestMarker",
+      "name": "test_parses_invalid_quoted_string_with_backslash",
+      "parameter": "sys_platform == \"linu\\\\x78\"",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "pytest.raises(InvalidMarker)"
+      ],
+      "context": "case values: r'sys_platform == \"linu\\x78\"' fixtures: self, marker_string",
+      "symbols": [],
+      "source_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+    },
+    {
+      "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+      "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers.TestMarker",
+      "name": "test_parses_invalid_quoted_string_with_backslash",
+      "parameter": "sys_platform == \"linu\\\\\\\\x78\"",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [
+        "pytest.raises(InvalidMarker)"
+      ],
+      "context": "case values: r'sys_platform == \"linu\\\\x78\"' fixtures: self, marker_string",
+      "symbols": [],
+      "source_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+    },
+    {
+      "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+      "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers.TestMarker",
+      "name": "test_parses_invalid_quoted_string_with_backslash",
+      "parameter": "sys_platform == 'linu\\\\x78'",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 2,
+      "assertions": [
+        "pytest.raises(InvalidMarker)"
+      ],
+      "context": "case values: r\"sys_platform == 'linu\\x78'\" fixtures: self, marker_string",
+      "symbols": [],
+      "source_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+    },
+    {
+      "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+      "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers.TestMarker",
+      "name": "test_parses_invalid_quoted_string_with_backslash",
+      "parameter": "sys_platform == 'linu\\\\\\\\x78'",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 3,
+      "assertions": [
+        "pytest.raises(InvalidMarker)"
+      ],
+      "context": "case values: r\"sys_platform == 'linu\\\\x78'\" fixtures: self, marker_string",
+      "symbols": [],
+      "source_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+    },
+    {
+      "id": "pytest:tests/test_metadata.py::TestMetadataWriting::test_write_metadata_rejects_marker_value_with_backslash",
+      "selector": "tests/test_metadata.py::TestMetadataWriting::test_write_metadata_rejects_marker_value_with_backslash",
+      "framework": "pytest",
+      "path": "tests/test_metadata.py",
+      "container": "tests.test_metadata.TestMetadataWriting",
+      "name": "test_write_metadata_rejects_marker_value_with_backslash",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 4,
+      "assertions": [
+        "pytest.raises(metadata.InvalidMetadata)",
+        "assert exc_info.value.field == 'requires-dist'",
+        "assert isinstance(exc_info.value.__cause__, requirements.InvalidRequirement)"
+      ],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "d883a6975fee546bf259b6c9549fb8774f2f4efe013d8e2ce144d5fcf647fd94"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: process_env_var",
+    "changed test files: 2",
+    "collected 2858 node IDs from 2 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+  ]
+}

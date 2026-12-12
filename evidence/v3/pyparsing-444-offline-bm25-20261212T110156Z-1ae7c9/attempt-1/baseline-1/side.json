@@ -1,0 +1,71 @@
+{
+  "side": "baseline",
+  "repeat": 1,
+  "revision": "e9b0b1ba2a0c3e21dc46e16ae5274ae7aa3cb044",
+  "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+  "test_file": "tests/test_unit.py",
+  "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+  "overlay_digest": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+  "started_at": "2026-12-12T12:15:43.787+00:00",
+  "finished_at": "2026-12-12T12:15:52.445+00:00",
+  "duration_s": 8.657,
+  "exit_code": 1,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "25c20aa65ec89d76cd3fd082fa1f03bb73b4270af06915be6476f682b72300d0"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testValidateCorrectlyDetectsInvalidLeftRecursion",
+      "status": "failed",
+      "duration_s": 0.008,
+      "failure_type": "AssertionError",
+      "failure_message": "AssertionError: DeprecationWarning not triggered : failed to warn validate() is deprecated",
+      "failure_location": "test_unit.py:9126",
+      "failing_line": "testValidation(fwd, \"fwd\", isValid=True)",
+      "production_frames": [],
+      "trace_excerpt": "self = <tests.test_unit.Test02_WithoutPackrat testMethod=testValidateCorrectlyDetectsInvalidLeftRecursion>\n\n    def testValidateCorrectlyDetectsInvalidLeftRecursion(self):\n        # test validate\n        print(\"verify behavior of validate()\")\n        if IRON_PYTHON_ENV:\n            print(\"disable this test under IronPython\")\n            return\n    \n        def testValidation(grmr, gnam, isValid):\n            try:\n                grmr.streamline()\n                with self.assertWarns(DeprecationWarning, msg=\"failed to warn validate() is deprecated\"):\n                    grmr.validate()\n                self.assertTrue(isValid, \"validate() accepted invalid grammar \" + gnam)\n            except pp.RecursiveGrammarException as rge:\n                print(grmr)\n                print(rge)\n                self.assertFalse(isValid, \"validate() rejected valid grammar \" + gnam)\n    \n        fwd = pp.Forward()\n        g1 = pp.OneOrMore((pp.Literal(\"A\") + \"B\" + \"C\") | fwd)\n        g2 = (\"C\" + g1)[...]\n        fwd <<= pp.Group(g2)\n>       testValidation(fwd, \"fwd\", isValid=True)\n\ntests/test_unit.py:9126: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_unit.py:9114: in testValidation\n    with self.assertWarns(DeprecationWarning, msg=\"failed to warn validate() is deprecated\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/contextlib.py:144: in __exit__\n    next(self.gen)\ntests/test_unit.py:115: in assertWarns\n    with super().assertWarns(expected_warning_type, msg=msg) as ar:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: DeprecationWarning not triggered : failed to warn validate() is deprecated",
+      "assertion": {
+        "location": "test_unit.py:9126",
+        "source_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+        "statement": "testValidation(fwd, \"fwd\", isValid=True)",
+        "message": "DeprecationWarning not triggered : failed to warn validate() is deprecated",
+        "bindings": {
+          "self": "<tests.test_unit.Test02_WithoutPackrat testMethod=testValidateCorrectlyDetectsInvalidLeftRecursion>"
+        },
+        "parameter": null,
+        "inputs": [
+          "fwd"
+        ],
+        "unresolved": []
+      }
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/pyparsing/__init__.py",
+    "files": {
+      "__init__.py": "a02c44f118eec517d506b591767e146e061b4ce527dd9b3e5302d3aaf1430a79",
+      "actions.py": "d39b9a20f3b39c93d0ed5811766182986e2c0e750fb7082fe6a39822a6cbd946",
+      "common.py": "62e342aaeb72e61fe4534be15da4919a7951ec932516c3ce1cfdd1b8f743bd7c",
+      "core.py": "530c54ae2e6a502122ebbb11ae08134ccbc42401116117e3686ac94c31b87b77",
+      "diagram/__init__.py": "c76c794580202170f3f0a33d6069dfe976b05777c0233678823104e2103f16af",
+      "exceptions.py": "624c78e483571ff8a1752f0873861495f23b2c1bf67f5b7aaf4dbebf91b78bc9",
+      "helpers.py": "375890ce1f94ee2c2911e61be498d0465a75fc183cc26b7bde7ad29ffdfeb5fb",
+      "results.py": "6c020232909327d13250164dc02e4f44e58bef59083b5963f2c04d901a96032c",
+      "testing.py": "7899dc834a7cdf39b51533ef33d6ae353ea86af22f5da89b9911437f5aa6c246",
+      "unicode.py": "c142bc031861331e4778bb05161d2034a053e36bfb510c33ed0302f50cfa42a8",
+      "util.py": "0f957bc7b125a09bca6757fd2a687307c2bbfb09dbb2c896d237a705949b641d"
+    }
+  },
+  "problems": [],
+  "status": "failed",
+  "failure_match": false,
+  "failure_match_reason": "expected ['RecursiveGrammarException'], observed AssertionError",
+  "artifacts": "./attempt-1/baseline-1",
+  "observations": []
+}

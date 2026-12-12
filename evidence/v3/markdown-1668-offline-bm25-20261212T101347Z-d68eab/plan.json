@@ -1,0 +1,165 @@
+{
+  "schema_version": "1",
+  "run_id": "markdown-1668-offline-bm25-20261212T101347Z-d68eab",
+  "created_at": "2026-12-12T10:13:54.467+00:00",
+  "repository": "Python-Markdown/markdown",
+  "repository_url": "https://github.com/Python-Markdown/markdown",
+  "baseline": "3d70cfccdc0b54c0783edd5e7d168c5d8bfc0b1e",
+  "candidate": "59f6dbc53bf4688c66ca832abb66c6a424f0626f",
+  "claim": {
+    "repository": "Python-Markdown/markdown",
+    "source_url": "https://github.com/Python-Markdown/markdown/issues/1668",
+    "issue_title": "Unmatched backtick runs swallow text in 3.11 (inline code)",
+    "reported_symptom": "causes the text that follows it to be dropped. In 3.10.3 the backticks are\nActual output (3.11, 3.11.1, 3.11.2 and current master `b41e0aa`):\n<p>a <code></code> c</p>",
+    "triggering_input": "To reproduce, run `markdown.markdown(\"a ``` b ````` c\")` with no extensions.",
+    "expected_behavior": "Expected output (3.10.3):\n<p>a ``` b ````` c</p>",
+    "affected_component": "markdown inline code spans (backtick handling in markdown.inlinepatterns)",
+    "expected_failure": {
+      "observable": "assertion_mismatch",
+      "exception_types": [],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported unmatched backtick runs",
+          "any_of": [
+            "a ``` b ````` c"
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "markdown.markdown(\"a ``` b ````` c\") returns <p>a ``` b ````` c</p>",
+    "uncertainty": [],
+    "clarification_required": null,
+    "out_of_scope": [
+      "the report's two other inputs (`a`` b and ```abc`````)"
+    ],
+    "proof": {
+      "input": {
+        "callable": "markdown",
+        "arguments": [
+          {
+            "position": 0,
+            "keyword": null,
+            "value": "\"a ``` b ````` c\"",
+            "match": "equals"
+          }
+        ],
+        "exact": true,
+        "quote": "markdown.markdown(\"a ``` b ````` c\")",
+        "language": "python"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "'<p>a ``` b ````` c</p>'",
+        "type": null,
+        "scope": "call"
+      },
+      "symptom": {
+        "kind": "equals",
+        "value": "'<p>a <code></code> c</p>'",
+        "type": null,
+        "scope": "call"
+      }
+    }
+  },
+  "claim_fingerprint": "e571f6d41ef2a1ea14b0d8259e4612c08fd67031cbfd310eb1c33a076eb95567",
+  "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+  "pool_fingerprint": "1854e46dea682a23a937ab9e428bb8ca7747d80de47453dce32f31c31cac6f4b",
+  "candidate_count": 2,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "3f0d8c6bf35c6280db307557512534153f18f48f64408dae346875e1d05e5ce1",
+      "pool_fingerprint": "1854e46dea682a23a937ab9e428bb8ca7747d80de47453dce32f31c31cac6f4b",
+      "candidate_count": 2,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_bigger_end",
+          "score": 2.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_smaller_end",
+          "score": 1.0,
+          "rank": 1
+        }
+      ],
+      "latency_ms": 0.122,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "3f0d8c6bf35c6280db307557512534153f18f48f64408dae346875e1d05e5ce1",
+      "pool_fingerprint": "1854e46dea682a23a937ab9e428bb8ca7747d80de47453dce32f31c31cac6f4b",
+      "candidate_count": 2,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_bigger_end",
+          "score": 0.44278092,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_smaller_end",
+          "score": 0.44278092,
+          "rank": 1
+        }
+      ],
+      "latency_ms": 1.44,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_bigger_end",
+      "selector": "tests/test_syntax/inline/test_code.py::TestCode::test_bigger_end",
+      "classname": "tests.test_syntax.inline.test_code.TestCode",
+      "name": "test_bigger_end",
+      "test_file": "tests/test_syntax/inline/test_code.py",
+      "test_file_sha256": "316dc0e53b759159d758d6edbfaac65f195c915ddbde83adbe7691cca5142bf6",
+      "overlays": [
+        {
+          "path": "tests/test_syntax/inline/test_code.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "316dc0e53b759159d758d6edbfaac65f195c915ddbde83adbe7691cca5142bf6",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_syntax/inline/test_code.py\n+++ overlay/tests/test_syntax/inline/test_code.py\n@@ -80,2 +80,17 @@\n             )\n         )\n+\n+    def test_bigger_end(self):\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1668\n+        self.assertMarkdownRenders(\n+            'a ``` b ````` c',\n+            '<p>a ``` b ````` c</p>'\n+        )\n+\n+    def test_smaller_end(self):\n+\n+        self.assertMarkdownRenders(\n+            'a ``` b `` c',\n+            '<p>a <code>` b</code> c</p>'\n+        )\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 2 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 300,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

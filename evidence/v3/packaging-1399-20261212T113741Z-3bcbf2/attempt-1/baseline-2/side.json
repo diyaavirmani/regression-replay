@@ -1,0 +1,81 @@
+{
+  "side": "baseline",
+  "repeat": 2,
+  "revision": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+  "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+  "test_file": "tests/test_markers.py",
+  "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+  "overlay_digest": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+  "started_at": "2026-12-12T12:17:20.933+00:00",
+  "finished_at": "2026-12-12T12:17:27.319+00:00",
+  "duration_s": 6.386,
+  "exit_code": 1,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "a5796fb3d71dc5d62f133c717a5bbcc7dd4f33c28a61a7d40441e0c9c1fc9194"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_markers.TestMarker",
+      "name": "test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+      "status": "failed",
+      "duration_s": 0.001,
+      "failure_type": "Failed",
+      "failure_message": "Failed: DID NOT RAISE InvalidMarker",
+      "failure_location": "test_markers.py:417",
+      "failing_line": "with pytest.raises(InvalidMarker):",
+      "production_frames": [],
+      "trace_excerpt": "self = <tests.test_markers.TestMarker object at 0x7f8ce375d670>\nmarker_string = 'sys_platform == \"linu\\\\\\\\x78\"'\n\n    @pytest.mark.parametrize(\n        \"marker_string\",\n        [\n            r'sys_platform == \"linu\\x78\"',\n            r'sys_platform == \"linu\\\\x78\"',\n            r\"sys_platform == 'linu\\x78'\",\n            r\"sys_platform == 'linu\\\\x78'\",\n        ],\n    )\n    def test_parses_invalid_quoted_string_with_backslash(\n        self, marker_string: str\n    ) -> None:\n>       with pytest.raises(InvalidMarker):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE InvalidMarker\n\nmarker_string = 'sys_platform == \"linu\\\\\\\\x78\"'\nself       = <tests.test_markers.TestMarker object at 0x7f8ce375d670>\n\ntests/test_markers.py:417: Failed",
+      "assertion": {
+        "location": "test_markers.py:417",
+        "source_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+        "statement": "with pytest.raises(InvalidMarker):",
+        "message": "DID NOT RAISE InvalidMarker",
+        "bindings": {
+          "self": "<tests.test_markers.TestMarker object at 0x7f8ce375d670>",
+          "marker_string": "'sys_platform == \"linu\\\\\\\\x78\"'"
+        },
+        "parameter": "sys_platform == \"linu\\\\\\\\x78\"",
+        "inputs": [],
+        "unresolved": []
+      }
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/packaging/__init__.py",
+    "files": {
+      "__init__.py": "7105402e2c2f4ad251a04385bf0f025d4d965c806f8866429b4812b218a0a991",
+      "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+      "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+      "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+      "_parser.py": "8f86bec4c6d5926f6f073387fab3f17b0786428f129eac2b1d12f92646a06e5b",
+      "_ranges.py": "a59fd878d3513944b60b666f51104dfd9876a07efbc0b7f8005de487561d7f6c",
+      "_structures.py": "d667e8762ff00f28fe14e54690532041bdd98bd35fb12489adcd5b17957e3d4f",
+      "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+      "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+      "direct_url.py": "b1b0ad1a257afda1fad1fc6e7d965cd43ac1b5e4aded46134ba0f294e01b38ac",
+      "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+      "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+      "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+      "markers.py": "920c8f5e43283d12b43541e1dd70b4ddc4f5a1b3931b1709bac4857fc2bfb001",
+      "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+      "pylock.py": "5973120664ee86063b0f6108f0388c701097e10e3a8f4d4e9511fb60b0905e9b",
+      "ranges.py": "9877e225c8fb5a5f0abd28a2d9c49145ec4afe0d3fb86e47c4b9abb57ea6e76e",
+      "requirements.py": "b1e2bf677652017106042dab243ce3ce4d88dbad3e9ceebb9abb20245ed49c01",
+      "specifiers.py": "b47ebf492252df10f90527bb77561c97cedc0a087415a5bccd02c0347a206a2d",
+      "tags.py": "fd10aeb10311d9cdaddd40c1041ed9ad13cdf022142e5fe0f2993b92dddf2fed",
+      "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+      "version.py": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+    }
+  },
+  "problems": [],
+  "status": "failed",
+  "failure_match": false,
+  "failure_match_reason": "expected an assertion failure, observed Failed",
+  "artifacts": "./attempt-1/baseline-2",
+  "observations": []
+}

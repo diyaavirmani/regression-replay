@@ -1,0 +1,206 @@
+{
+ "schema": "rr.recovery-reconstruction/1",
+ "label": "reconstruction from the recorded blind SIE run of 2026-12-04; the recovery step was computed offline on a copy of the run and no second attempt was executed",
+ "source_run": "evidence/kestra-231-blind-sie-20261204T111441Z-096b44",
+ "recorded_files": {
+  "plan.json": "be883c861cc164dfdc96cb7a6849b100b84aefec6a7d85e7c6ed0d962ab10683",
+  "rankings.json": "75ff2b9fe52803706b0b45fef55cd39c33f6396b543a1d485ba0fd1138622197",
+  "pool.json": "2edad58991320552050375ea53796eba4f2ebb341d31bdc44e628642276cb448",
+  "claim.json": "e75310e69432b0a70c1a1f7fc7ba4e47e3160edf6fd486d99d9610145f1021a4",
+  "attempt-1/attempt.json": "57fc7eb3f41b4e7a8538fa3e0cc0bdae817d371bb4855ba7f5a219b5cc80c650",
+  "events.jsonl": "1f95f7a43f80e5f159c7e8cceca9a969e3f9456fc35669804456eb38d42ad26c"
+ },
+ "wrong_choice": {
+  "attempt": 1,
+  "candidate": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+  "strategy": "sie",
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "rank": 1,
+  "raw_score": 0.99636829,
+  "score_scale": "raw reranker relevance score from Qwen/Qwen3-Reranker-4B; not a probability",
+  "pool_size": 123,
+  "bm25_rank_of_same_test": 1,
+  "verdict": "UNVERIFIED",
+  "reason": "baseline failed, but not for the claimed reason: the failing assertion does not concern the claimed observable ['$date', '$numberLong']"
+ },
+ "wrapper_null_in_recorded_ranking": {
+  "candidate": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+  "rank": 3,
+  "raw_score": 0.99210781,
+  "score_scale": "raw reranker relevance score from Qwen/Qwen3-Reranker-4B; not a probability",
+  "bm25_rank": 2
+ },
+ "uninformed_next": {
+  "candidate": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed",
+  "rank": 2,
+  "raw_score": 0.9921456,
+  "note": "the recorded SIE order's next untried test, chosen without the evidence of attempt 1; its raw score differs from the wrapper-null test's only in the fifth decimal"
+ },
+ "uninformed_next_bm25": {
+  "candidate": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+  "rank": 2,
+  "raw_score": 41.31445236,
+  "score_scale": "BM25 term-match score, unbounded; comparable only within one ranking",
+  "note": "the recorded BM25 order's next untried test for the claim alone. With BM25 the evidence does not change which test comes next; it changes the choice only against the recorded SIE order (uninformed_next)"
+ },
+ "mismatch": {
+  "kind": "wrong_condition",
+  "verdict": "UNVERIFIED",
+  "missing": [
+   "$date",
+   "$numberLong"
+  ],
+  "terms": [
+   "holds",
+   "malformed",
+   "any",
+   "other",
+   "wrappers",
+   "accepts",
+   "error",
+   "rejects"
+  ],
+  "exercised": [
+   "{\"_id\": 2, \"o\": {\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}}"
+  ],
+  "reason": "the baseline failed for another condition: the failing assertion does not show the claimed observable ($date | $numberLong); it exercised: {\"_id\": 2, \"o\": {\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}}",
+  "evidence": "the failing assertion's statement, inputs and recorded values"
+ },
+ "next_choice": {
+  "candidate": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+  "attempt": 2,
+  "strategy": "bm25",
+  "model": "bm25(k1=1.5,b=0.75)",
+  "rank": 1,
+  "of": 122,
+  "raw_score": 43.21388711,
+  "score_scale": "BM25 term-match score, unbounded; comparable only within one ranking",
+  "covers": [
+   "holds"
+  ],
+  "why": "recovery: attempt 1 (shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper) failed on the baseline for another input: its failing assertion exercised {\"_id\": 2, \"o\": {\"$oid\": \"64b7f0a1c2d3e4f5a6b7c8d9\", \"x\": null}}, not $date | $numberLong. Rank 1 of 122 remaining by bm25 (bm25(k1=1.5,b=0.75)) for the claim plus the missing condition; it covers holds",
+  "sie_calls": 0,
+  "query_digest": "b39a3cf01fe0b71cfd4c2dcdb512a51bf50fb3bd200928fda6642e865c13d407",
+  "top": [
+   {
+    "rank": 1,
+    "candidate": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+    "score": 43.21388711,
+    "covers": [
+     "holds"
+    ]
+   },
+   {
+    "rank": 2,
+    "candidate": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed",
+    "score": 35.31489358,
+    "covers": [
+     "$date",
+     "date",
+     "malformed"
+    ]
+   },
+   {
+    "rank": 3,
+    "candidate": "junit:io.kestra.plugin.mongodb.NestingDepthTest.parseDoesNotOverflowTheStackOnAnyExtendedJsonWrapper",
+    "score": 17.01704083,
+    "covers": [
+     "any"
+    ]
+   },
+   {
+    "rank": 4,
+    "candidate": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldAcceptOidWrapperAsIdKey",
+    "score": 16.2641655,
+    "covers": []
+   },
+   {
+    "rank": 5,
+    "candidate": "junit:io.kestra.plugin.mongodb.LoadTest.retryWithoutIdKeyInsertsRecordsWithoutIdAgain",
+    "score": 15.60579142,
+    "covers": []
+   }
+  ]
+ },
+ "approval_request": {
+  "attempt": 2,
+  "scope_digest": "5bcde50bdd0e79f573677ac84713cb22e9a86554653f1702d1d3bd06a782d807",
+  "first_attempt_scope_digest": "d57b516365963c57b852703ac5adacdc4116028c14981e508ac2d54575413586",
+  "approve_command": "rr approve RUN --by \"<name>\" --attempt 2 --confirm 5bcde50bdd0e79f5",
+  "warnings": [
+   "the repository profile changed after planning (fingerprint 7e32a683cec5 -> 5c3e49c31c62); executing this plan will be BLOCKED until it is planned and approved again"
+  ]
+ },
+ "limits": {
+  "max_attempts": 3,
+  "max_credits": 300.0,
+  "max_elapsed_s": 3600.0
+ },
+ "sie_rerank_with_missing_condition": {
+  "status": "measured",
+  "source": "benchmarks/results/recovery-sie/kestra231-rerank.json",
+  "request_id": "01a269fe-0bba-7033-882e-c49f94e32e35",
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "items": 122,
+  "input_chars": 54086,
+  "estimated_credits": 153.8,
+  "credits_charged": 161,
+  "input_tokens": 44995,
+  "chosen": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+  "chosen_raw_score": 0.98947364,
+  "score_scale": "raw reranker relevance score from Qwen/Qwen3-Reranker-4B; not a probability",
+  "top": [
+   {
+    "rank": 1,
+    "candidate": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+    "raw_score": 0.98947364
+   },
+   {
+    "rank": 2,
+    "candidate": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+    "raw_score": 0.94830817
+   },
+   {
+    "rank": 3,
+    "candidate": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed",
+    "raw_score": 0.91823208
+   },
+   {
+    "rank": 4,
+    "candidate": "io.kestra.plugin.mongodb.LoadTest.runWithExtendedJson",
+    "raw_score": 0.85696995
+   },
+   {
+    "rank": 5,
+    "candidate": "io.kestra.plugin.mongodb.BsonTypesTest.triggerWithExtendedJsonObjectIdsWrapsObjectIds",
+    "raw_score": 0.13851756
+   }
+  ],
+  "same_choice_as_bm25": true,
+  "scope_digest": "5bcde50bdd0e79f573677ac84713cb22e9a86554653f1702d1d3bd06a782d807",
+  "same_scope_digest_as_bm25": true,
+  "first_try": {
+   "status": "stopped",
+   "max_credits": 250.0,
+   "reason": "cost budget exhausted: 142.0 credits charged so far plus an estimated 153.8 for the next sie ranking would pass the 250.0 credit limit; nothing was sent"
+  },
+  "note": "measured on a copy of the recorded run; nothing was executed. Here the reranker and BM25 choose the same next test, so the rerank cost credits without changing the choice."
+ },
+ "pending": {
+  "note": "the executed demonstration is the lead's; these commands run Docker and (step 1 with --strategy sie) spend SIE credits. Both recorded rankings (SIE and BM25) put the same wrong test first, so --strategy bm25 reproduces the wrong first choice with zero SIE requests. The recorded plan's profile fingerprint differs from the current profile, so a new run is needed; a recovery attempt on the recorded plan would be BLOCKED. Under the current rules (rules 3) `rr recheck` reports that this legacy claim has no typed [proof], so the verdict of the second attempt is not predicted here.",
+  "lead_commands": [
+   "K=profiles/kestra-plugin-mongodb/profile.toml",
+   "rr plan --repo ../workspaces/plugin-mongodb --profile $K --runs-dir runs/demo --case kestra-231-recovery --claim examples/cases/kestra-231.claim.toml --baseline bd7150a511f624d2f55f0251ababa6f08307cfde --candidate d7a43e9ca97d0b07470f140fc4a6a1abb3a985ff --strategy bm25",
+   "rr approve runs/demo/<run-id> --by \"<name>\" --confirm <first 16 of the scope digest shown>",
+   "rr run runs/demo/<run-id> --repo ../workspaces/plugin-mongodb --profile $K --report",
+   "rr next-attempt runs/demo/<run-id> --repo ../workspaces/plugin-mongodb --profile $K --strategy bm25 --sources evidence/sources",
+   "rr approve runs/demo/<run-id> --by \"<name>\" --attempt 2 --confirm <first 16 of the new digest>",
+   "rr run runs/demo/<run-id> --repo ../workspaces/plugin-mongodb --profile $K --report",
+   "rr trace runs/demo/<run-id>"
+  ],
+  "sie_requests": {
+   "with --strategy bm25": 0,
+   "with --strategy sie": "1 at planning (123 tests; the recorded request was charged 142 credits) and 0 for next-attempt with --strategy bm25"
+  }
+ }
+}

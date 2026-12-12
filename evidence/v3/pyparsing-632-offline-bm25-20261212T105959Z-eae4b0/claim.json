@@ -1,0 +1,32 @@
+{
+  "repository": "pyparsing/pyparsing",
+  "source_url": "https://github.com/pyparsing/pyparsing/issues/632",
+  "issue_title": "Possible inconsistency of as_dict() return when content is empty",
+  "reported_symptom": "As we see, an empty dict is returned from parser1 (which is ok) and parser2 returns an empty **list** (!) as a value which is rather confusing.\n>>> parser2.parse_string('').as_dict()\n{'fubar': []}",
+  "triggering_input": "parser1 = pp.Dict(pp.ZeroOrMore(pp.Group(pp.Word(pp.alphas) + pp.Word(pp.alphas))))\nparser2 = parser1.copy()('fubar')\n>>> parser2.parse_string('').as_dict()",
+  "expected_behavior": "Why do empty results have to be converted into an empty list (instead of an empty dict)?",
+  "affected_component": "pyparsing ParseResults.as_dict for an empty named Dict",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported empty parse with the named Dict",
+        "any_of": [
+          "parser2.parse_string('').as_dict()"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "parser2.parse_string('').as_dict() returns {'fubar': {}} (an empty dict under the name), not {'fubar': []}",
+  "uncertainty": [
+    "The report asks whether the behaviour is expected; a maintainer later merged a fix, and the issue was still open in the snapshot."
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "the non-empty input 'foo bar', which the report says is fine"
+  ],
+  "proof": null
+}

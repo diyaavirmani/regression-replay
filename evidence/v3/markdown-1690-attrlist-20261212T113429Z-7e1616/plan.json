@@ -1,0 +1,217 @@
+{
+  "schema_version": "1",
+  "run_id": "markdown-1690-attrlist-20261212T113429Z-7e1616",
+  "created_at": "2026-12-12T11:34:43.269+00:00",
+  "repository": "Python-Markdown/markdown",
+  "repository_url": "https://github.com/Python-Markdown/markdown",
+  "baseline": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+  "candidate": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+  "claim": {
+    "repository": "Python-Markdown/markdown",
+    "source_url": "https://github.com/Python-Markdown/markdown/issues/1690",
+    "issue_title": "Strong with underscores not rendered when content has a word-initial underscore (regression in 3.11.1)",
+    "reported_symptom": "A common way to hit this is a link with `{target=\"_blank\"}` inside strong text, because emphasis is processed while the attribute list is still plain text.\n<p>__<a href=\"u\" target=\"_blank\">A</a>__: x</p>",
+    "triggering_input": "print(markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']))",
+    "expected_behavior": "I expected the output from 3.11.0 and earlier: the outer `__` pair renders as `<strong>`, and the unmatched `_` stays as literal text.\n<p><strong><a href=\"u\" target=\"_blank\">A</a></strong>: x</p>",
+    "affected_component": "markdown emphasis (strong with underscores) together with the attr_list extension",
+    "expected_failure": {
+      "observable": "assertion_mismatch",
+      "exception_types": [],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported strong link with an attribute list, rendered with attr_list",
+          "any_of": [
+            "'__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']"
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']) renders the link inside <strong> with target=\"_blank\"",
+    "uncertainty": [
+      "After the 3.11.3 release the reporter wrote that this input still fails on 3.11.3; a maintainer replied that two lines of the fix were missing and a later commit fixes it."
+    ],
+    "clarification_required": null,
+    "out_of_scope": [
+      "the same input without attr_list",
+      "`__foo _bar__` and the other inputs without an attribute list"
+    ],
+    "proof": {
+      "input": {
+        "callable": "markdown",
+        "arguments": [
+          {
+            "position": 0,
+            "keyword": null,
+            "value": "'__[A](u){target=\"_blank\"}__: x'",
+            "match": "equals"
+          },
+          {
+            "position": null,
+            "keyword": "extensions",
+            "value": "['attr_list']",
+            "match": "equals"
+          }
+        ],
+        "exact": true,
+        "quote": "markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list'])",
+        "language": "python"
+      },
+      "expected": {
+        "kind": "equals",
+        "value": "'<p><strong><a href=\"u\" target=\"_blank\">A</a></strong>: x</p>'",
+        "type": null,
+        "scope": "call"
+      },
+      "symptom": {
+        "kind": "equals",
+        "value": "'<p>__<a href=\"u\" target=\"_blank\">A</a>__: x</p>'",
+        "type": null,
+        "scope": "call"
+      }
+    }
+  },
+  "claim_fingerprint": "9557f1d874775a537d32fa0b273b454ec459a59c2290a8ae6d6e93e0203ad384",
+  "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+  "pool_fingerprint": "bb498df7745f3ac5d6c0de4698be2119ac7725b81479c33e38f39f8251eded38",
+  "candidate_count": 2,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "9a8dfbfc2c026c0320e00fb64746aab34f62be327456409aed1d306d8f27e74c",
+      "pool_fingerprint": "bb498df7745f3ac5d6c0de4698be2119ac7725b81479c33e38f39f8251eded38",
+      "candidate_count": 2,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+          "score": 2.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+          "score": 1.0,
+          "rank": 1
+        }
+      ],
+      "latency_ms": 0.274,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "9a8dfbfc2c026c0320e00fb64746aab34f62be327456409aed1d306d8f27e74c",
+      "pool_fingerprint": "bb498df7745f3ac5d6c0de4698be2119ac7725b81479c33e38f39f8251eded38",
+      "candidate_count": 2,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+          "score": 0.88568822,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+          "score": 0.25833027,
+          "rank": 1
+        }
+      ],
+      "latency_ms": 2.055,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "60370b2011d2a79a5b370c632b40904471c27b09acecb8d879617a3af48b1a23",
+      "pool_fingerprint": "bb498df7745f3ac5d6c0de4698be2119ac7725b81479c33e38f39f8251eded38",
+      "candidate_count": 1,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+          "score": 0.98633853,
+          "rank": 0
+        }
+      ],
+      "latency_ms": 0.954,
+      "usage": {},
+      "request_id": null,
+      "excluded": [
+        "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark"
+      ]
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+      "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+      "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+      "name": "test_commonmark",
+      "test_file": "tests/test_syntax/inline/test_emphasis.py",
+      "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+      "overlays": [
+        {
+          "path": "tests/test_syntax/inline/test_emphasis.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_syntax/inline/test_emphasis.py\n+++ overlay/tests/test_syntax/inline/test_emphasis.py\n@@ -388,9 +388,9 @@\n                 <p><em><strong>a</strong>b</em>cd<strong>e<em>f</em></strong></p>\n                 <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em></p>\n-                <p><em><strong>a</strong>b</em>cd<em>e<strong>f<em>g</em>h</strong></em></p>\n+                <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em>h***</p>\n                 <p><strong><em>a</em></strong>bc<strong>d<em>e</em></strong></p>\n                 <p><em>a<strong>b</strong>c<strong>d</strong>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong>*e<strong>f</strong></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em>*</p>\n                 <p>_<em>a <em>b c</em></em></p>\n                 <p>_a __b __c __d __e _<em>f</em></p>\n@@ -832,4 +832,84 @@\n         )\n \n+        def test_ambiguous_closer_skips_rejected_opener(self):\n+            \"\"\"Test that an ambiguous closer can skip an opener rejected by the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\"__: x',\n+                '<p><strong>a \"_b\"</strong>: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_skips_rejected_opener_asterisk(self):\n+            \"\"\"Test the rule of 3 with asterisks.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '**a \"*b\"**: x',\n+                '<p><strong>a \"*b\"</strong>: x</p>'\n+            )\n+\n+        def test_attribute_list_like_content(self):\n+            \"\"\"Test the rule of 3 with a link followed by attribute list like content.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__[A](u){target=\"_blank\"}__: x',\n+                '<p><strong><a href=\"u\">A</a>{target=\"_blank\"}</strong>: x</p>'\n+            )\n+\n+        def test_rejected_opener_is_original_run_length(self):\n+            \"\"\"Test that the original length of a partially consumed run is used for the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a_ __\"_: x',\n+                '<p>_<em>a</em> __\"_: x</p>'\n+            )\n+\n+        def test_unambiguous_closer_unaffected(self):\n+            \"\"\"Test that an unambiguous closer is not subject to the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\" c__ x',\n+                '<p>_<em>a \"<em>b\" c</em></em> x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context(self):\n+            \"\"\"Test that the unused part of a closing run is classified by what preceded the run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a__\"__\"_: x',\n+                '<p><em>a</em>_\"__\"_: x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context_three(self):\n+            \"\"\"Test the unused part of a longer closing run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a___\"_\"__: x',\n+                '<p><em>a</em>__\"_\"__: x</p>'\n+            )\n+\n+        def test_placeholder_treated_as_punctuation(self):\n+            \"\"\"Test that a placeholder from a different delimiter is still treated as punctuation.\"\"\"\n+\n+            self.check_markdown(\n+                '*test*_\"test\"_',\n+                '<p><em>test</em><em>\"test\"</em></p>'\n+            )\n+\n+        def test_ambiguous_closer_pairs_with_partially_consumed_opener(self):\n+            \"\"\"Test that the rule of 3 uses the original run length of a partially consumed opener.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*_**: x',\n+                '<p><em><em>a</em>_</em>*: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_rejected_by_original_run_length(self):\n+            \"\"\"Test that the rule of 3 still rejects a pairing based on the original run lengths.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*b**: x',\n+                '<p>*<em>a<em>b</em></em>: x</p>'\n+            )\n+\n \n class TestProcessorRemoval(TestCase):\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 2 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    },
+    {
+      "attempt": 2,
+      "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+      "selector": "tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+      "classname": "tests.test_syntax.inline.test_emphasis.TestEmphasis",
+      "name": "test_advanced_nesting",
+      "test_file": "tests/test_syntax/inline/test_emphasis.py",
+      "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+      "overlays": [
+        {
+          "path": "tests/test_syntax/inline/test_emphasis.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_syntax/inline/test_emphasis.py\n+++ overlay/tests/test_syntax/inline/test_emphasis.py\n@@ -388,9 +388,9 @@\n                 <p><em><strong>a</strong>b</em>cd<strong>e<em>f</em></strong></p>\n                 <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em></p>\n-                <p><em><strong>a</strong>b</em>cd<em>e<strong>f<em>g</em>h</strong></em></p>\n+                <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em>h***</p>\n                 <p><strong><em>a</em></strong>bc<strong>d<em>e</em></strong></p>\n                 <p><em>a<strong>b</strong>c<strong>d</strong>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong>*e<strong>f</strong></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em>*</p>\n                 <p>_<em>a <em>b c</em></em></p>\n                 <p>_a __b __c __d __e _<em>f</em></p>\n@@ -832,4 +832,84 @@\n         )\n \n+        def test_ambiguous_closer_skips_rejected_opener(self):\n+            \"\"\"Test that an ambiguous closer can skip an opener rejected by the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\"__: x',\n+                '<p><strong>a \"_b\"</strong>: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_skips_rejected_opener_asterisk(self):\n+            \"\"\"Test the rule of 3 with asterisks.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '**a \"*b\"**: x',\n+                '<p><strong>a \"*b\"</strong>: x</p>'\n+            )\n+\n+        def test_attribute_list_like_content(self):\n+            \"\"\"Test the rule of 3 with a link followed by attribute list like content.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__[A](u){target=\"_blank\"}__: x',\n+                '<p><strong><a href=\"u\">A</a>{target=\"_blank\"}</strong>: x</p>'\n+            )\n+\n+        def test_rejected_opener_is_original_run_length(self):\n+            \"\"\"Test that the original length of a partially consumed run is used for the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a_ __\"_: x',\n+                '<p>_<em>a</em> __\"_: x</p>'\n+            )\n+\n+        def test_unambiguous_closer_unaffected(self):\n+            \"\"\"Test that an unambiguous closer is not subject to the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\" c__ x',\n+                '<p>_<em>a \"<em>b\" c</em></em> x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context(self):\n+            \"\"\"Test that the unused part of a closing run is classified by what preceded the run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a__\"__\"_: x',\n+                '<p><em>a</em>_\"__\"_: x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context_three(self):\n+            \"\"\"Test the unused part of a longer closing run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a___\"_\"__: x',\n+                '<p><em>a</em>__\"_\"__: x</p>'\n+            )\n+\n+        def test_placeholder_treated_as_punctuation(self):\n+            \"\"\"Test that a placeholder from a different delimiter is still treated as punctuation.\"\"\"\n+\n+            self.check_markdown(\n+                '*test*_\"test\"_',\n+                '<p><em>test</em><em>\"test\"</em></p>'\n+            )\n+\n+        def test_ambiguous_closer_pairs_with_partially_consumed_opener(self):\n+            \"\"\"Test that the rule of 3 uses the original run length of a partially consumed opener.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*_**: x',\n+                '<p><em><em>a</em>_</em>*: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_rejected_by_original_run_length(self):\n+            \"\"\"Test that the rule of 3 still rejects a pairing based on the original run lengths.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*b**: x',\n+                '<p>*<em>a<em>b</em></em>: x</p>'\n+            )\n+\n \n class TestProcessorRemoval(TestCase):\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25 (retry)",
+      "selection_reason": "rank 1 of 1 remaining by bm25 (bm25(k1=1.5,b=0.75)) after the first test passed on both revisions; missing condition: way, hit, link, target, blank, inside, strong, text",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 300,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

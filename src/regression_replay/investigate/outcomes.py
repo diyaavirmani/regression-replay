@@ -5,29 +5,53 @@ Per observation: ``symptom`` (matches what the reporter observed), ``expected`` 
 Per version: REPRODUCED, EXPECTED, OTHER, INTERMITTENT, INCOMPATIBLE, INCONCLUSIVE or NOT_RUN.
 Per scenario: an ``Outcome`` from models.py, with reasons. A version that cannot run the experiment is never
 read as unaffected, and the earliest working version is only ever chosen among the versions actually tested.
+
+Values are compared through a lossless tagged encoding (``decision.typed_value``): bytes, sets, NaN, None, False, 0
+and empty collections stay distinct, NaN equals NaN, and a value with no stable representation (nothing returned, or
+only a repr with a memory address) is never equal to anything: the comparison abstains instead.
 """
 from __future__ import annotations
 
+import json
 from collections import Counter
 
+from .decision import behaviour_key, literal_key, typed_value
 from .models import Expectation, ExecutionRun, ExperimentSpec, Observation, ScenarioOutcome, VersionRef, VersionResult
 
 
-def _type_of(e: Expectation) -> str:
-    return e.type_name or type(e.value).__name__
+class Measured(Expectation):
+    """A predicate resolved from one measurement; ``typed`` is the lossless encoding of the measured value.
+    Only ever held in memory while computing outcomes (never part of a plan, so it never changes a spec digest)."""
+
+    typed: dict | None = None
+
+
+def value_key(e: Expectation) -> dict | None:
+    """The tagged value an ``equals`` predicate stands for, or None when it cannot be compared."""
+    typed = getattr(e, "typed", None)
+    return typed if typed is not None else literal_key(e.value, e.type_name)
+
+
+def comparison_key(e: Expectation) -> str:
+    """A stable text key for one concrete predicate (used to group measurements)."""
+    if e.kind == "equals":
+        return json.dumps({"equals": value_key(e)}, sort_keys=True)
+    return json.dumps({"kind": e.kind, "exception": e.exception}, sort_keys=True)
 
 
 def same_behaviour(a: Expectation | None, b: Expectation | None) -> bool:
     """Whether two concrete predicates describe the same behaviour, compared by meaning rather than by how they
     were written: a measured ``returns 5 (int)`` equals a literal ``returns 5``; ``returns 1`` never equals
-    ``returns 10`` or ``returns True``; relative predicates are never equal to anything."""
+    ``returns 10`` or ``returns True``; relative predicates are never equal to anything; values without a stable
+    representation are never equal (abstain)."""
     if a is None or b is None or a.relative or b.relative or a.kind != b.kind:
         return False
     if a.kind == "raises":
         return a.exception == b.exception
     if a.kind == "no_exception":
         return True
-    return _type_of(a) == _type_of(b) and a.value == b.value
+    ka, kb = value_key(a), value_key(b)
+    return ka is not None and ka == kb
 
 
 def satisfies(raw: dict, e: Expectation | None) -> bool:
@@ -37,9 +61,8 @@ def satisfies(raw: dict, e: Expectation | None) -> bool:
         return raw.get("exception") == e.exception
     if e.kind == "no_exception":
         return raw.get("exception") is None
-    value = e.value
-    return (raw.get("exception") is None and raw.get("returned_type") == (e.type_name or type(value).__name__)
-            and raw.get("returned_json") == value)
+    observed, wanted = typed_value(raw), value_key(e)
+    return raw.get("exception") is None and observed is not None and observed == wanted
 
 
 def classify(raw: dict, spec: ExperimentSpec) -> Observation:
@@ -64,9 +87,10 @@ def measured(o: Observation) -> Expectation | None:
         return None
     if o.exception:
         return Expectation(kind="raises", exception=o.exception)
-    if o.returned_type is None:
+    typed = typed_value(o.model_dump())
+    if typed is None:  # nothing returned, or no stable representation: abstain
         return None
-    return Expectation(kind="equals", value=o.returned_json, type_name=o.returned_type)
+    return Measured(kind="equals", value=o.returned_json, type_name=o.returned_type, typed=typed)
 
 
 def resolve(spec: ExperimentSpec, runs: list[ExecutionRun]) -> tuple[ExperimentSpec, list[str]]:
@@ -78,15 +102,17 @@ def resolve(spec: ExperimentSpec, runs: list[ExecutionRun]) -> tuple[ExperimentS
         if e is None or not e.relative:
             continue
         obs = [o for r in runs if r.version == e.version for o in r.observations if o.experiment_id == spec.id]
-        found = {m.model_dump_json(): m for m in (measured(o) for o in obs) if m is not None}
-        if len(found) == 1:
+        found = {comparison_key(m): m for m in (measured(o) for o in obs) if m is not None}
+        usable = [o for o in obs if o.classification not in ("invalid", "incompatible")]
+        if len(found) == 1 and len(usable) == sum(1 for o in usable if measured(o) is not None):
             m = next(iter(found.values()))
             update[side] = m.model_copy(update={"resolved_from": e.version})
             notes.append(f"{side} resolved from {e.version}: {m.describe()}")
         else:
             update[side] = None
             notes.append(f"{side} could not be resolved from {e.version}: " +
-                         ("no valid observation" if not found else "repeats disagreed"))
+                         ("repeats disagreed" if len(found) > 1 else
+                          "a measured value has no stable representation to compare" if usable else "no valid observation"))
     if not update:
         return spec, notes
     return spec.model_copy(update=update), notes
@@ -157,10 +183,27 @@ def earliest_expected(results: list[VersionResult], versions: list[VersionRef]) 
     return answer
 
 
-def changed_by_pr(results: list[VersionResult], versions: list[VersionRef]) -> str | None:
+def behaviour_keys(spec: ExperimentSpec, label: str, runs: list[ExecutionRun]) -> set[str] | None:
+    """The distinct behaviours one experiment showed on one version (None if any value cannot be compared)."""
+    keys = set()
+    for r in runs:
+        if r.version != label:
+            continue
+        for o in r.observations:
+            if o.experiment_id == spec.id and o.classification not in ("invalid", "incompatible"):
+                k = behaviour_key(o.model_dump())
+                if k is None:
+                    return None
+                keys.add(json.dumps(k, sort_keys=True))
+    return keys
+
+
+def changed_by_pr(results: list[VersionResult], versions: list[VersionRef],
+                  keys: dict[str, set[str] | None] | None = None) -> str | None:
     """Text describing a behaviour change between the PR's parent and its merge commit, when both gave one
     consistent valid result and those results differ. Holds for any experiment; for a control it means the PR
-    changed behaviour the report did not ask to change."""
+    changed behaviour the report did not ask to change. With ``keys`` (typed behaviours per version) a change in
+    display text alone, such as a different memory address, is not a change."""
     kinds = {v.label: v.kind for v in versions}
     by_kind = {kinds.get(r.version): r for r in results}
     pre, fix = by_kind.get("pre_fix"), by_kind.get("fix")
@@ -169,6 +212,10 @@ def changed_by_pr(results: list[VersionResult], versions: list[VersionRef]) -> s
         return None
     if len(pre.observed) != 1 or len(fix.observed) != 1 or pre.observed == fix.observed:
         return None
+    if keys is not None:
+        a, b = keys.get(pre.version), keys.get(fix.version)
+        if a is None or b is None or len(a) != 1 or len(b) != 1 or a == b:
+            return None
     return (f"behaviour changed between the PR's parent and its merge commit: {pre.version} {pre.observed[0]}; "
             f"{fix.version} {fix.observed[0]}")
 
@@ -181,7 +228,7 @@ def scenario_outcome(spec: ExperimentSpec, versions: list[VersionRef], runs: lis
     fix = {v.label: v.contains_fix for v in versions}
     executed = [r for r in results if r.status not in ("NOT_RUN",)]
     reasons: list[str] = list(notes)
-    change = changed_by_pr(results, versions)
+    change = changed_by_pr(results, versions, {v.label: behaviour_keys(spec, v.label, runs) for v in versions})
     if change and spec.role == "control":
         reasons.insert(0, change)
 
@@ -252,10 +299,11 @@ def contrast_finding(left: ExperimentSpec, right: ExperimentSpec, versions: list
                    if o.experiment_id == spec.id and o.classification not in ("invalid", "incompatible")]
             return {observed_text(o) for o in obs}
         a, b = seen(left), seen(right)
-        if not a or not b or len(a) > 1 or len(b) > 1:
+        ka, kb = behaviour_keys(left, v.label, runs), behaviour_keys(right, v.label, runs)
+        if not a or not b or ka is None or kb is None or len(ka) != 1 or len(kb) != 1:
             unknown.append(v.label)
-        elif a != b:
-            changed.append(f"{v.label}: {next(iter(a))} vs {next(iter(b))}")
+        elif ka != kb:
+            changed.append(f"{v.label}: {sorted(a)[0]} vs {sorted(b)[0]}")
         else:
             same.append(v.label)
     if changed:

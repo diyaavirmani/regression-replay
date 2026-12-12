@@ -19,7 +19,7 @@ def hrefs(text: str) -> list[str]:
 
 
 def assert_links_resolve(index: Path) -> int:
-    text = index.read_text()
+    text = index.read_text(encoding="utf-8")
     ids = set(re.findall(r"id='([^']+)'", text))
     count = 0
     for link in hrefs(text):
@@ -36,7 +36,7 @@ def assert_links_resolve(index: Path) -> int:
 
 
 def test_committed_index_is_current():
-    assert INDEX.read_text() == evidence_index.build(ROOT), "run `python benchmarks/evaluate.py index`"
+    assert INDEX.read_text(encoding="utf-8") == evidence_index.build(ROOT), "run `python benchmarks/evaluate.py index`"
 
 
 def test_every_index_link_resolves_from_the_checkout_and_after_relocation(tmp_path):
@@ -48,7 +48,7 @@ def test_every_index_link_resolves_from_the_checkout_and_after_relocation(tmp_pa
 
 
 def test_index_has_no_external_resources_and_supports_both_themes():
-    text = INDEX.read_text()
+    text = INDEX.read_text(encoding="utf-8")
     assert not re.search(r"<(script|img|link|iframe)[^>]+(src|href)=", text, re.I)
     assert "@import" not in text and "url(" not in text and "http" not in text.split("<main>")[0]
     assert '@media (prefers-color-scheme:dark){:root:not([data-theme="light"])' in text
@@ -57,8 +57,8 @@ def test_index_has_no_external_resources_and_supports_both_themes():
 
 
 def test_index_lists_every_run_and_labels_the_special_ones():
-    text = INDEX.read_text()
-    registry = json.loads((ROOT / "benchmarks" / "runs.json").read_text())["runs"]
+    text = INDEX.read_text(encoding="utf-8")
+    registry = json.loads((ROOT / "benchmarks" / "runs.json").read_text(encoding="utf-8"))["runs"]
     for entry in registry:
         assert f"{entry['run_id']}/report.html" in text
     assert "blocked-push-" in text and "Execution workers launched" in text

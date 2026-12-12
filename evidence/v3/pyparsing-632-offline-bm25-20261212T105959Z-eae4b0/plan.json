@@ -1,0 +1,1460 @@
+{
+  "schema_version": "1",
+  "run_id": "pyparsing-632-offline-bm25-20261212T105959Z-eae4b0",
+  "created_at": "2026-12-12T11:00:48.674+00:00",
+  "repository": "pyparsing/pyparsing",
+  "repository_url": "https://github.com/pyparsing/pyparsing",
+  "baseline": "6f2fbcbd359fcf0e66038fa7f57470a30d597c59",
+  "candidate": "a6ae98ba59b993d0b6d0475e7cb3b0a33c853f22",
+  "claim": {
+    "repository": "pyparsing/pyparsing",
+    "source_url": "https://github.com/pyparsing/pyparsing/issues/632",
+    "issue_title": "Possible inconsistency of as_dict() return when content is empty",
+    "reported_symptom": "As we see, an empty dict is returned from parser1 (which is ok) and parser2 returns an empty **list** (!) as a value which is rather confusing.\n>>> parser2.parse_string('').as_dict()\n{'fubar': []}",
+    "triggering_input": "parser1 = pp.Dict(pp.ZeroOrMore(pp.Group(pp.Word(pp.alphas) + pp.Word(pp.alphas))))\nparser2 = parser1.copy()('fubar')\n>>> parser2.parse_string('').as_dict()",
+    "expected_behavior": "Why do empty results have to be converted into an empty list (instead of an empty dict)?",
+    "affected_component": "pyparsing ParseResults.as_dict for an empty named Dict",
+    "expected_failure": {
+      "observable": "assertion_mismatch",
+      "exception_types": [],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported empty parse with the named Dict",
+          "any_of": [
+            "parser2.parse_string('').as_dict()"
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "parser2.parse_string('').as_dict() returns {'fubar': {}} (an empty dict under the name), not {'fubar': []}",
+    "uncertainty": [
+      "The report asks whether the behaviour is expected; a maintainer later merged a fix, and the issue was still open in the snapshot."
+    ],
+    "clarification_required": null,
+    "out_of_scope": [
+      "the non-empty input 'foo bar', which the report says is fine"
+    ],
+    "proof": null
+  },
+  "claim_fingerprint": "6aa7bc878e6f53ea5b29fa68edbcb4c5bd03d611ff65ade450f3b44b8202b521",
+  "profile_fingerprint": "575578d8cf17bfd0fe1b3783d60c21e8a52b85f5fa19b09b37027636addb081b",
+  "pool_fingerprint": "d6571ca6e3571a869f361ed8aa2064e1c4bc2057848e06918c5eda5b7b019e6d",
+  "candidate_count": 134,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "bf09c01e30c662cc3971ac635ff6ebf5c0733c37a490be31f1f8e5fd629e2486",
+      "pool_fingerprint": "d6571ca6e3571a869f361ed8aa2064e1c4bc2057848e06918c5eda5b7b019e6d",
+      "candidate_count": 134,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseResultsPickle",
+          "score": 134.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 133.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseResultsPickle",
+          "score": 132.0,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 131.0,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseResultsPickle",
+          "score": 130.0,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 129.0,
+          "rank": 5
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseResultsPickle",
+          "score": 128.0,
+          "rank": 6
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 127.0,
+          "rank": 7
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseResultsPickle",
+          "score": 126.0,
+          "rank": 8
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 125.0,
+          "rank": 9
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseResultsPickle",
+          "score": 124.0,
+          "rank": 10
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 123.0,
+          "rank": 11
+        },
+        {
+          "candidate_id": "pytest:tests/test_pre_pep8_deprecation_warnings.py::test_scanString_emits_DeprecationWarning",
+          "score": 122.0,
+          "rank": 12
+        },
+        {
+          "candidate_id": "pytest:tests/test_pre_pep8_deprecation_warnings.py::test_scan_string_maxMatches_kwarg_emits_DeprecationWarning",
+          "score": 121.0,
+          "rank": 13
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testCloseMatch",
+          "score": 120.0,
+          "rank": 14
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testCloseMatchCaseless",
+          "score": 119.0,
+          "rank": 15
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testCommonExpressions",
+          "score": 118.0,
+          "rank": 16
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testEllipsisRepetitionWithResultsNames",
+          "score": 117.0,
+          "rank": 17
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testInfixNotationWithParseActions",
+          "score": 116.0,
+          "rank": 18
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testLineMethodSpecialCaseAtStart",
+          "score": 115.0,
+          "rank": 19
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testMatchFirstIteratesOverAllChoices",
+          "score": 114.0,
+          "rank": 20
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseActionNesting",
+          "score": 113.0,
+          "rank": 21
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseCommaSeparatedValues",
+          "score": 112.0,
+          "rank": 22
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseExpressionResults",
+          "score": 111.0,
+          "rank": 23
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseFile",
+          "score": 110.0,
+          "rank": 24
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseFourFn",
+          "score": 109.0,
+          "rank": 25
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseHTMLTags",
+          "score": 108.0,
+          "rank": 26
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseResultsWithNameMatchFirst",
+          "score": 107.0,
+          "rank": 27
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParserElementMulOperatorWithOtherTypes",
+          "score": 106.0,
+          "rank": 28
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParserElementMulOperatorWithTuples",
+          "score": 105.0,
+          "rank": 29
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testPrecededBy",
+          "score": 104.0,
+          "rank": 30
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRunTests",
+          "score": 103.0,
+          "rank": 31
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testSumParseResults",
+          "score": 102.0,
+          "rank": 32
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testWordBoundaryExpressions",
+          "score": 101.0,
+          "rank": 33
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testCloseMatch",
+          "score": 100.0,
+          "rank": 34
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testCloseMatchCaseless",
+          "score": 99.0,
+          "rank": 35
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testCommonExpressions",
+          "score": 98.0,
+          "rank": 36
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testEllipsisRepetitionWithResultsNames",
+          "score": 97.0,
+          "rank": 37
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testInfixNotationWithParseActions",
+          "score": 96.0,
+          "rank": 38
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testLineMethodSpecialCaseAtStart",
+          "score": 95.0,
+          "rank": 39
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testMatchFirstIteratesOverAllChoices",
+          "score": 94.0,
+          "rank": 40
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseActionNesting",
+          "score": 93.0,
+          "rank": 41
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseCommaSeparatedValues",
+          "score": 92.0,
+          "rank": 42
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseExpressionResults",
+          "score": 91.0,
+          "rank": 43
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseFile",
+          "score": 90.0,
+          "rank": 44
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseFourFn",
+          "score": 89.0,
+          "rank": 45
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseHTMLTags",
+          "score": 88.0,
+          "rank": 46
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseResultsWithNameMatchFirst",
+          "score": 87.0,
+          "rank": 47
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParserElementMulOperatorWithOtherTypes",
+          "score": 86.0,
+          "rank": 48
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParserElementMulOperatorWithTuples",
+          "score": 85.0,
+          "rank": 49
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testPrecededBy",
+          "score": 84.0,
+          "rank": 50
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRunTests",
+          "score": 83.0,
+          "rank": 51
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testSumParseResults",
+          "score": 82.0,
+          "rank": 52
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testWordBoundaryExpressions",
+          "score": 81.0,
+          "rank": 53
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testCloseMatch",
+          "score": 80.0,
+          "rank": 54
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testCloseMatchCaseless",
+          "score": 79.0,
+          "rank": 55
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testCommonExpressions",
+          "score": 78.0,
+          "rank": 56
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testEllipsisRepetitionWithResultsNames",
+          "score": 77.0,
+          "rank": 57
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testInfixNotationWithParseActions",
+          "score": 76.0,
+          "rank": 58
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testLineMethodSpecialCaseAtStart",
+          "score": 75.0,
+          "rank": 59
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testMatchFirstIteratesOverAllChoices",
+          "score": 74.0,
+          "rank": 60
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseActionNesting",
+          "score": 73.0,
+          "rank": 61
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseCommaSeparatedValues",
+          "score": 72.0,
+          "rank": 62
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseExpressionResults",
+          "score": 71.0,
+          "rank": 63
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseFile",
+          "score": 70.0,
+          "rank": 64
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseFourFn",
+          "score": 69.0,
+          "rank": 65
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseHTMLTags",
+          "score": 68.0,
+          "rank": 66
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseResultsWithNameMatchFirst",
+          "score": 67.0,
+          "rank": 67
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParserElementMulOperatorWithOtherTypes",
+          "score": 66.0,
+          "rank": 68
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParserElementMulOperatorWithTuples",
+          "score": 65.0,
+          "rank": 69
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testPrecededBy",
+          "score": 64.0,
+          "rank": 70
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRunTests",
+          "score": 63.0,
+          "rank": 71
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testSumParseResults",
+          "score": 62.0,
+          "rank": 72
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testWordBoundaryExpressions",
+          "score": 61.0,
+          "rank": 73
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testCloseMatch",
+          "score": 60.0,
+          "rank": 74
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testCloseMatchCaseless",
+          "score": 59.0,
+          "rank": 75
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testCommonExpressions",
+          "score": 58.0,
+          "rank": 76
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testEllipsisRepetitionWithResultsNames",
+          "score": 57.0,
+          "rank": 77
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testInfixNotationWithParseActions",
+          "score": 56.0,
+          "rank": 78
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testLineMethodSpecialCaseAtStart",
+          "score": 55.0,
+          "rank": 79
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testMatchFirstIteratesOverAllChoices",
+          "score": 54.0,
+          "rank": 80
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseActionNesting",
+          "score": 53.0,
+          "rank": 81
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseCommaSeparatedValues",
+          "score": 52.0,
+          "rank": 82
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseExpressionResults",
+          "score": 51.0,
+          "rank": 83
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseFile",
+          "score": 50.0,
+          "rank": 84
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseFourFn",
+          "score": 49.0,
+          "rank": 85
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseHTMLTags",
+          "score": 48.0,
+          "rank": 86
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseResultsWithNameMatchFirst",
+          "score": 47.0,
+          "rank": 87
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParserElementMulOperatorWithOtherTypes",
+          "score": 46.0,
+          "rank": 88
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParserElementMulOperatorWithTuples",
+          "score": 45.0,
+          "rank": 89
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testPrecededBy",
+          "score": 44.0,
+          "rank": 90
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRunTests",
+          "score": 43.0,
+          "rank": 91
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testSumParseResults",
+          "score": 42.0,
+          "rank": 92
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testWordBoundaryExpressions",
+          "score": 41.0,
+          "rank": 93
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testCloseMatch",
+          "score": 40.0,
+          "rank": 94
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testCloseMatchCaseless",
+          "score": 39.0,
+          "rank": 95
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testCommonExpressions",
+          "score": 38.0,
+          "rank": 96
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testEllipsisRepetitionWithResultsNames",
+          "score": 37.0,
+          "rank": 97
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testInfixNotationWithParseActions",
+          "score": 36.0,
+          "rank": 98
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testLineMethodSpecialCaseAtStart",
+          "score": 35.0,
+          "rank": 99
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testMatchFirstIteratesOverAllChoices",
+          "score": 34.0,
+          "rank": 100
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseActionNesting",
+          "score": 33.0,
+          "rank": 101
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseCommaSeparatedValues",
+          "score": 32.0,
+          "rank": 102
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseExpressionResults",
+          "score": 31.0,
+          "rank": 103
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseFile",
+          "score": 30.0,
+          "rank": 104
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseFourFn",
+          "score": 29.0,
+          "rank": 105
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseHTMLTags",
+          "score": 28.0,
+          "rank": 106
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseResultsWithNameMatchFirst",
+          "score": 27.0,
+          "rank": 107
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParserElementMulOperatorWithOtherTypes",
+          "score": 26.0,
+          "rank": 108
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParserElementMulOperatorWithTuples",
+          "score": 25.0,
+          "rank": 109
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testPrecededBy",
+          "score": 24.0,
+          "rank": 110
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRunTests",
+          "score": 23.0,
+          "rank": 111
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testSumParseResults",
+          "score": 22.0,
+          "rank": 112
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testWordBoundaryExpressions",
+          "score": 21.0,
+          "rank": 113
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCloseMatch",
+          "score": 20.0,
+          "rank": 114
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCloseMatchCaseless",
+          "score": 19.0,
+          "rank": 115
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCommonExpressions",
+          "score": 18.0,
+          "rank": 116
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testEllipsisRepetitionWithResultsNames",
+          "score": 17.0,
+          "rank": 117
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testInfixNotationWithParseActions",
+          "score": 16.0,
+          "rank": 118
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testLineMethodSpecialCaseAtStart",
+          "score": 15.0,
+          "rank": 119
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testMatchFirstIteratesOverAllChoices",
+          "score": 14.0,
+          "rank": 120
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseActionNesting",
+          "score": 13.0,
+          "rank": 121
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseCommaSeparatedValues",
+          "score": 12.0,
+          "rank": 122
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseExpressionResults",
+          "score": 11.0,
+          "rank": 123
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseFile",
+          "score": 10.0,
+          "rank": 124
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseFourFn",
+          "score": 9.0,
+          "rank": 125
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseHTMLTags",
+          "score": 8.0,
+          "rank": 126
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseResultsWithNameMatchFirst",
+          "score": 7.0,
+          "rank": 127
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParserElementMulOperatorWithOtherTypes",
+          "score": 6.0,
+          "rank": 128
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParserElementMulOperatorWithTuples",
+          "score": 5.0,
+          "rank": 129
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testPrecededBy",
+          "score": 4.0,
+          "rank": 130
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRunTests",
+          "score": 3.0,
+          "rank": 131
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testSumParseResults",
+          "score": 2.0,
+          "rank": 132
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testWordBoundaryExpressions",
+          "score": 1.0,
+          "rank": 133
+        }
+      ],
+      "latency_ms": 2.118,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "bf09c01e30c662cc3971ac635ff6ebf5c0733c37a490be31f1f8e5fd629e2486",
+      "pool_fingerprint": "d6571ca6e3571a869f361ed8aa2064e1c4bc2057848e06918c5eda5b7b019e6d",
+      "candidate_count": 134,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 14.51960229,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 14.37550533,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 14.37550533,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 14.37550533,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 14.23454466,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testEmptyDictReturnsDictWhenCallingAsDict",
+          "score": 13.96160508,
+          "rank": 5
+        },
+        {
+          "candidate_id": "pytest:tests/test_pre_pep8_deprecation_warnings.py::test_scan_string_maxMatches_kwarg_emits_DeprecationWarning",
+          "score": 8.85153256,
+          "rank": 6
+        },
+        {
+          "candidate_id": "pytest:tests/test_pre_pep8_deprecation_warnings.py::test_scanString_emits_DeprecationWarning",
+          "score": 5.20680678,
+          "rank": 7
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testWordBoundaryExpressions",
+          "score": 4.5351011,
+          "rank": 8
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testWordBoundaryExpressions",
+          "score": 4.47421293,
+          "rank": 9
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testWordBoundaryExpressions",
+          "score": 4.47421293,
+          "rank": 10
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testWordBoundaryExpressions",
+          "score": 4.47421293,
+          "rank": 11
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testWordBoundaryExpressions",
+          "score": 4.41494102,
+          "rank": 12
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testWordBoundaryExpressions",
+          "score": 4.30099465,
+          "rank": 13
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParserElementMulOperatorWithTuples",
+          "score": 3.38419066,
+          "rank": 14
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParserElementMulOperatorWithTuples",
+          "score": 3.34102835,
+          "rank": 15
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParserElementMulOperatorWithTuples",
+          "score": 3.34102835,
+          "rank": 16
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParserElementMulOperatorWithTuples",
+          "score": 3.34102835,
+          "rank": 17
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParserElementMulOperatorWithOtherTypes",
+          "score": 3.29895531,
+          "rank": 18
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParserElementMulOperatorWithTuples",
+          "score": 3.29895531,
+          "rank": 19
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParserElementMulOperatorWithOtherTypes",
+          "score": 3.25793071,
+          "rank": 20
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParserElementMulOperatorWithOtherTypes",
+          "score": 3.25793071,
+          "rank": 21
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParserElementMulOperatorWithOtherTypes",
+          "score": 3.25793071,
+          "rank": 22
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParserElementMulOperatorWithOtherTypes",
+          "score": 3.21791575,
+          "rank": 23
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParserElementMulOperatorWithTuples",
+          "score": 3.21791575,
+          "rank": 24
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParserElementMulOperatorWithOtherTypes",
+          "score": 3.1407689,
+          "rank": 25
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseResultsPickle",
+          "score": 1.29424231,
+          "rank": 26
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseResultsPickle",
+          "score": 1.27647219,
+          "rank": 27
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseResultsPickle",
+          "score": 1.27647219,
+          "rank": 28
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseResultsPickle",
+          "score": 1.27647219,
+          "rank": 29
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseFile",
+          "score": 1.27311859,
+          "rank": 30
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseExpressionResults",
+          "score": 1.27068996,
+          "rank": 31
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testSumParseResults",
+          "score": 1.27068996,
+          "rank": 32
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseResultsPickle",
+          "score": 1.25918343,
+          "rank": 33
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseFile",
+          "score": 1.25532223,
+          "rank": 34
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseFile",
+          "score": 1.25532223,
+          "rank": 35
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseFile",
+          "score": 1.25532223,
+          "rank": 36
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseExpressionResults",
+          "score": 1.25396428,
+          "rank": 37
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testSumParseResults",
+          "score": 1.25396428,
+          "rank": 38
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseExpressionResults",
+          "score": 1.25396428,
+          "rank": 39
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testSumParseResults",
+          "score": 1.25396428,
+          "rank": 40
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseExpressionResults",
+          "score": 1.25396428,
+          "rank": 41
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testSumParseResults",
+          "score": 1.25396428,
+          "rank": 42
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseActionNesting",
+          "score": 1.23801995,
+          "rank": 43
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseFourFn",
+          "score": 1.23801995,
+          "rank": 44
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseHTMLTags",
+          "score": 1.23801995,
+          "rank": 45
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseFile",
+          "score": 1.23801995,
+          "rank": 46
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseExpressionResults",
+          "score": 1.23767457,
+          "rank": 47
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testSumParseResults",
+          "score": 1.23767457,
+          "rank": 48
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseResultsPickle",
+          "score": 1.22597383,
+          "rank": 49
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseActionNesting",
+          "score": 1.22119125,
+          "rank": 50
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseFourFn",
+          "score": 1.22119125,
+          "rank": 51
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseHTMLTags",
+          "score": 1.22119125,
+          "rank": 52
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseActionNesting",
+          "score": 1.22119125,
+          "rank": 53
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseFourFn",
+          "score": 1.22119125,
+          "rank": 54
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseHTMLTags",
+          "score": 1.22119125,
+          "rank": 55
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseActionNesting",
+          "score": 1.22119125,
+          "rank": 56
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseFourFn",
+          "score": 1.22119125,
+          "rank": 57
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseHTMLTags",
+          "score": 1.22119125,
+          "rank": 58
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseResultsWithNameMatchFirst",
+          "score": 1.20633645,
+          "rank": 59
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseExpressionResults",
+          "score": 1.20633645,
+          "rank": 60
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testSumParseResults",
+          "score": 1.20633645,
+          "rank": 61
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testInfixNotationWithParseActions",
+          "score": 1.2048168,
+          "rank": 62
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseCommaSeparatedValues",
+          "score": 1.2048168,
+          "rank": 63
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseActionNesting",
+          "score": 1.2048168,
+          "rank": 64
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseFourFn",
+          "score": 1.2048168,
+          "rank": 65
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseHTMLTags",
+          "score": 1.2048168,
+          "rank": 66
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseFile",
+          "score": 1.2048168,
+          "rank": 67
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseResultsWithNameMatchFirst",
+          "score": 1.19125684,
+          "rank": 68
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseResultsWithNameMatchFirst",
+          "score": 1.19125684,
+          "rank": 69
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseResultsWithNameMatchFirst",
+          "score": 1.19125684,
+          "rank": 70
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testInfixNotationWithParseActions",
+          "score": 1.18887831,
+          "rank": 71
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseCommaSeparatedValues",
+          "score": 1.18887831,
+          "rank": 72
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testInfixNotationWithParseActions",
+          "score": 1.18887831,
+          "rank": 73
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseCommaSeparatedValues",
+          "score": 1.18887831,
+          "rank": 74
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testInfixNotationWithParseActions",
+          "score": 1.18887831,
+          "rank": 75
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseCommaSeparatedValues",
+          "score": 1.18887831,
+          "rank": 76
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseResultsWithNameMatchFirst",
+          "score": 1.17655067,
+          "rank": 77
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testInfixNotationWithParseActions",
+          "score": 1.17335844,
+          "rank": 78
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseCommaSeparatedValues",
+          "score": 1.17335844,
+          "rank": 79
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseActionNesting",
+          "score": 1.17335844,
+          "rank": 80
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseFourFn",
+          "score": 1.17335844,
+          "rank": 81
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseHTMLTags",
+          "score": 1.17335844,
+          "rank": 82
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseResultsWithNameMatchFirst",
+          "score": 1.14820443,
+          "rank": 83
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testInfixNotationWithParseActions",
+          "score": 1.14350986,
+          "rank": 84
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseCommaSeparatedValues",
+          "score": 1.14350986,
+          "rank": 85
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testEllipsisRepetitionWithResultsNames",
+          "score": 0.0827082,
+          "rank": 86
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testEllipsisRepetitionWithResultsNames",
+          "score": 0.08186986,
+          "rank": 87
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testEllipsisRepetitionWithResultsNames",
+          "score": 0.08186986,
+          "rank": 88
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testEllipsisRepetitionWithResultsNames",
+          "score": 0.08186986,
+          "rank": 89
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testEllipsisRepetitionWithResultsNames",
+          "score": 0.08104834,
+          "rank": 90
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testEllipsisRepetitionWithResultsNames",
+          "score": 0.07945379,
+          "rank": 91
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testPrecededBy",
+          "score": 0.05608067,
+          "rank": 92
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testPrecededBy",
+          "score": 0.05493636,
+          "rank": 93
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testPrecededBy",
+          "score": 0.05493636,
+          "rank": 94
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testPrecededBy",
+          "score": 0.05493636,
+          "rank": 95
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testCloseMatch",
+          "score": 0.05383781,
+          "rank": 96
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testCommonExpressions",
+          "score": 0.05383781,
+          "rank": 97
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRunTests",
+          "score": 0.05383781,
+          "rank": 98
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testPrecededBy",
+          "score": 0.05383781,
+          "rank": 99
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testCloseMatch",
+          "score": 0.05278234,
+          "rank": 100
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testCommonExpressions",
+          "score": 0.05278234,
+          "rank": 101
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRunTests",
+          "score": 0.05278234,
+          "rank": 102
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testCloseMatch",
+          "score": 0.05278234,
+          "rank": 103
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testCommonExpressions",
+          "score": 0.05278234,
+          "rank": 104
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRunTests",
+          "score": 0.05278234,
+          "rank": 105
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testCloseMatch",
+          "score": 0.05278234,
+          "rank": 106
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testCommonExpressions",
+          "score": 0.05278234,
+          "rank": 107
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRunTests",
+          "score": 0.05278234,
+          "rank": 108
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testCloseMatchCaseless",
+          "score": 0.05176746,
+          "rank": 109
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testCloseMatch",
+          "score": 0.05176746,
+          "rank": 110
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testCommonExpressions",
+          "score": 0.05176746,
+          "rank": 111
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRunTests",
+          "score": 0.05176746,
+          "rank": 112
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testPrecededBy",
+          "score": 0.05176746,
+          "rank": 113
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testCloseMatchCaseless",
+          "score": 0.05079087,
+          "rank": 114
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testCloseMatchCaseless",
+          "score": 0.05079087,
+          "rank": 115
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testCloseMatchCaseless",
+          "score": 0.05079087,
+          "rank": 116
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testCloseMatchCaseless",
+          "score": 0.04985044,
+          "rank": 117
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCloseMatch",
+          "score": 0.04985044,
+          "rank": 118
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCommonExpressions",
+          "score": 0.04985044,
+          "rank": 119
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRunTests",
+          "score": 0.04985044,
+          "rank": 120
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testLineMethodSpecialCaseAtStart",
+          "score": 0.04807033,
+          "rank": 121
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCloseMatchCaseless",
+          "score": 0.04807033,
+          "rank": 122
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testLineMethodSpecialCaseAtStart",
+          "score": 0.04722711,
+          "rank": 123
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testLineMethodSpecialCaseAtStart",
+          "score": 0.04722711,
+          "rank": 124
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testLineMethodSpecialCaseAtStart",
+          "score": 0.04722711,
+          "rank": 125
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testMatchFirstIteratesOverAllChoices",
+          "score": 0.04641297,
+          "rank": 126
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testLineMethodSpecialCaseAtStart",
+          "score": 0.04641297,
+          "rank": 127
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testMatchFirstIteratesOverAllChoices",
+          "score": 0.04562642,
+          "rank": 128
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testMatchFirstIteratesOverAllChoices",
+          "score": 0.04562642,
+          "rank": 129
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testMatchFirstIteratesOverAllChoices",
+          "score": 0.04562642,
+          "rank": 130
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testMatchFirstIteratesOverAllChoices",
+          "score": 0.04486608,
+          "rank": 131
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testLineMethodSpecialCaseAtStart",
+          "score": 0.04486608,
+          "rank": 132
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testMatchFirstIteratesOverAllChoices",
+          "score": 0.04341898,
+          "rank": 133
+        }
+      ],
+      "latency_ms": 13.655,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "classname": "tests.test_unit.Test04_WithPackrat",
+      "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+      "test_file": "tests/test_unit.py",
+      "test_file_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+      "overlays": [
+        {
+          "path": "tests/test_unit.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_unit.py\n+++ overlay/tests/test_unit.py\n@@ -3091,4 +3091,16 @@\n             )\n \n+            # check all internal attributes\n+            for attr in pp.ParseResults.__slots__:\n+                # can't pickle/unpickle parent reference\n+                if attr == \"_parent\":\n+                    continue\n+                self.assertEqual(\n+                    getattr(result, attr),\n+                    getattr(newresult, attr),\n+                    f\"Mismatch in ParseResults.{attr}\"\n+                )\n+\n+\n     def testParseResultsPickle2(self):\n         import pickle\n@@ -9500,4 +9512,18 @@\n         else:\n             self.fail(\"failed to raise exception when matching empty string\")\n+\n+    def testEmptyDictReturnsDictWhenCallingAsDict(self):\n+        parser1 = pp.Dict(pp.ZeroOrMore(pp.Group(pp.Word(pp.alphas) + pp.Word(pp.alphas))))\n+        parser2 = parser1.copy()('fubar')\n+\n+        p1_result = parser1.parse_string('foo bar').as_dict()  # {'foo': 'bar'}  ✓\n+        p2_result = parser2.parse_string('foo bar').as_dict()  # {'fubar': {'foo': 'bar'}}  ✓\n+        self.assertEqual({\"foo\": \"bar\"}, p1_result)\n+        self.assertEqual({\"fubar\": {\"foo\": \"bar\"}}, p2_result)\n+\n+        p1_result = parser1.parse_string('').as_dict()  # {}  ✓\n+        p2_result = parser2.parse_string('').as_dict()  # {'fubar': []}  ✗  should be {'fubar': {}}\n+        self.assertEqual({}, p1_result)\n+        self.assertEqual({\"fubar\": {}}, p2_result)\n \n     def testExplainException(self):\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 134 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 600,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "1",
+  "run_id": "markdown-1700-offline-bm25-20261212T101326Z-cefc9c",
+  "created_at": "2026-12-12T10:13:33.517+00:00",
+  "repository": "Python-Markdown/markdown",
+  "repository_url": "https://github.com/Python-Markdown/markdown",
+  "baseline": "86d1e46b40673a85b68b75bb88a96d553647d07c",
+  "candidate": "26e43de464fb2d682df917d4fcaf4d376f767564",
+  "claim": {
+    "repository": "Python-Markdown/markdown",
+    "source_url": "https://github.com/Python-Markdown/markdown/issues/1700",
+    "issue_title": "def_list extension: uncaught RecursionError (DoS) on flat term/definition pairs",
+    "reported_symptom": "The `def_list` extension raises an uncaught `RecursionError` on a flat document of term/definition pairs without blank lines between them:\n# RecursionError: maximum recursion depth exceeded",
+    "triggering_input": "markdown.markdown('term\\n: definition\\n' * 600, extensions=['def_list'])",
+    "expected_behavior": "Nesting stops short of the recursion limit, keeping the remaining markers as text, the same way blockquotes and lists behave.",
+    "affected_component": "markdown.extensions.def_list (DefListProcessor)",
+    "expected_failure": {
+      "observable": "exception_raised",
+      "exception_types": [
+        "RecursionError"
+      ],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported 600 flat term/definition pairs",
+          "any_of": [
+            "'term\\n: definition\\n' * 600"
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "markdown.markdown('term\\n: definition\\n' * 600, extensions=['def_list']) returns HTML instead of raising RecursionError",
+    "uncertainty": [],
+    "clarification_required": null,
+    "out_of_scope": [
+      "lists and blockquotes, which the report says are already guarded"
+    ],
+    "proof": null
+  },
+  "claim_fingerprint": "181a90a64c9b161886787b56812fe7fcd64d9d78e919d9bd7b97ef8c8023cba1",
+  "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+  "pool_fingerprint": "ac6705b6f8fd76c460c4e9fcee5c1aaaf1fabd0097a6132a0d46ab84401d4fc8",
+  "candidate_count": 3,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "ca00df78614feb7dfbfcb33bb16be984d4eac3bdc46d9c958f7336b43e548ae6",
+      "pool_fingerprint": "ac6705b6f8fd76c460c4e9fcee5c1aaaf1fabd0097a6132a0d46ab84401d4fc8",
+      "candidate_count": 3,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_nesting_stops_short_of_the_recursion_limit",
+          "score": 3.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_deeply_nested_definitions_do_not_raise",
+          "score": 2.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_shallow_definition_nesting_still_nests",
+          "score": 1.0,
+          "rank": 2
+        }
+      ],
+      "latency_ms": 0.158,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "ca00df78614feb7dfbfcb33bb16be984d4eac3bdc46d9c958f7336b43e548ae6",
+      "pool_fingerprint": "ac6705b6f8fd76c460c4e9fcee5c1aaaf1fabd0097a6132a0d46ab84401d4fc8",
+      "candidate_count": 3,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_nesting_stops_short_of_the_recursion_limit",
+          "score": 5.19972369,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_shallow_definition_nesting_still_nests",
+          "score": 2.28871696,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_deeply_nested_definitions_do_not_raise",
+          "score": 2.1510396,
+          "rank": 2
+        }
+      ],
+      "latency_ms": 1.635,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_nesting_stops_short_of_the_recursion_limit",
+      "selector": "tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_nesting_stops_short_of_the_recursion_limit",
+      "classname": "tests.test_syntax.extensions.test_def_list.TestDefListNestingLimit",
+      "name": "test_nesting_stops_short_of_the_recursion_limit",
+      "test_file": "tests/test_syntax/extensions/test_def_list.py",
+      "test_file_sha256": "0597d448563bf225f05343f4022051b79fc12320ba8d0d3f1553a1a720c0a621",
+      "overlays": [
+        {
+          "path": "tests/test_syntax/extensions/test_def_list.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "0597d448563bf225f05343f4022051b79fc12320ba8d0d3f1553a1a720c0a621",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_syntax/extensions/test_def_list.py\n+++ overlay/tests/test_syntax/extensions/test_def_list.py\n@@ -20,5 +20,6 @@\n \"\"\"\n \n-from markdown.test_tools import TestCase\n+import markdown\n+from markdown.test_tools import TestCase, recursionlimit\n \n \n@@ -322,2 +323,45 @@\n             extensions=['def_list', 'admonition']\n         )\n+\n+\n+class TestDefListNestingLimit(TestCase):\n+\n+    # A definition calls `parseBlocks` on its content, which can contain\n+    # further definitions, so the nesting has to stop short of the\n+    # interpreter's limit. The remaining markers are kept as text, the same\n+    # way a blockquote or a list keeps its markers.\n+\n+    def test_nesting_stops_short_of_the_recursion_limit(self):\n+        # Ten levels of definitions is more than the limit below allows to nest.\n+        with recursionlimit(120):\n+            result = markdown.markdown('term\\n: definition\\n' * 10, extensions=['def_list'])\n+\n+        self.assertLess(result.count('<dl>'), 10)\n+        self.assertIn('term', result)\n+\n+    def test_deeply_nested_definitions_do_not_raise(self):\n+        # Around 5 KB of input, which raised `RecursionError` before the limit was applied.\n+        result = markdown.markdown('term\\n: definition\\n' * 600, extensions=['def_list'])\n+\n+        self.assertIn('<dl>', result)\n+        self.assertIn('term', result)\n+\n+    def test_shallow_definition_nesting_still_nests(self):\n+        self.assertMarkdownRenders(\n+            'term\\n: definition\\nterm2\\n: definition2',\n+            self.dedent(\n+                \"\"\"\n+                <dl>\n+                <dt>term</dt>\n+                <dd>\n+                <dl>\n+                <dt>definition</dt>\n+                <dt>term2</dt>\n+                <dd>definition2</dd>\n+                </dl>\n+                </dd>\n+                </dl>\n+                \"\"\"\n+            ),\n+            extensions=['def_list']\n+        )\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 3 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 300,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

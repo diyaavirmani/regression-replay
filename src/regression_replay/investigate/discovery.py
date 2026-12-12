@@ -8,8 +8,15 @@ Ranking, in order of preference:
   SIE dense recall  Qwen3-Embedding-4B similarity between the PR and every candidate picks a shortlist.
   SIE rerank        Qwen3-Reranker-4B scores the shortlist against the PR; a score of at least 0.50 (the
                     cookbook's default threshold, not tuned on our cases) marks an issue as similar.
-  BM25 fallback     used, and labelled, when SIE is off or fails; only the top 3 are offered, as "needs review".
+  BM25 fallback     used, and labelled, when SIE is off or fails; only the top 3 with a positive score are offered,
+                    as "needs review" (a candidate sharing no term with the PR is never offered on BM25's account).
 Under the ``at_merge`` perspective nothing created after the cutoff is considered.
+
+Retrieval for the rerank shortlist (``rank(..., retrieval=...)``):
+  dense (default)   the dense top 15, as every recorded investigation used, so recorded requests stay identical.
+  hybrid (opt-in)   the top 15 of a reciprocal rank fusion of the dense ranking and a lexical BM25 ranking that keeps
+                    identifiers and error names whole (``regression_replay.retrieval``). Explicit references and
+                    keyword-search hits join the shortlist the same way in both.
 """
 from __future__ import annotations
 
@@ -18,6 +25,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 from ..ranking import bm25_scores
+from ..retrieval import FUSION_RULE, fuse, lexical_scores, lexical_text
 from .github import GitHub, GitHubError
 from .ingest import PullRecord, visible
 from .models import RelatedIssue
@@ -54,6 +62,18 @@ def pr_query_text(pr: PullRecord) -> str:
 
 def issue_text(item: dict) -> str:
     return f"#{item['number']} {item.get('title', '')}\n{(item.get('body') or '')[:1500]}"
+
+
+def lexical_issue_text(item: dict) -> str:
+    """The lexical arm's text: ``issue_text`` plus identifiers quoted after the 1,500-character excerpt."""
+    return f"#{item['number']} {item.get('title', '')}\n{lexical_text(item.get('body') or '', 1500)}"
+
+
+def lexical_pr_text(pr: PullRecord) -> str:
+    return f"{pr.title}\n{lexical_text(pr.body or '', 1500)}\nChanged code: {', '.join(pr.symbols)}"
+
+
+RETRIEVALS = ("dense", "hybrid")
 
 
 def _shift(ts: str, days: int) -> str:
@@ -122,9 +142,12 @@ def _require(sie: SieService, call, stage: str) -> None:
                                "and retry, or pass --allow-sie-fallback to continue with a labelled BM25 fallback.")
 
 
-def rank(d: Discovery, pr: PullRecord, sie: SieService) -> None:
+def rank(d: Discovery, pr: PullRecord, sie: SieService, retrieval: str = "dense") -> None:
     """Score every candidate with BM25, and with SIE when enabled (dense recall, then rerank). With SIE enabled, a
-    failed recall or rerank stops the investigation unless ``sie.allow_fallback`` is set."""
+    failed recall or rerank stops the investigation unless ``sie.allow_fallback`` is set. ``retrieval`` picks how the
+    rerank shortlist is filled: the dense top 15 (default) or the top 15 of the hybrid fusion."""
+    if retrieval not in RETRIEVALS:
+        raise ValueError(f"retrieval must be one of {', '.join(RETRIEVALS)}")
     query = pr_query_text(pr)
     docs = {str(c["number"]): issue_text(c) for c in d.candidates}
     if not docs:
@@ -152,9 +175,18 @@ def rank(d: Discovery, pr: PullRecord, sie: SieService) -> None:
             c = next(c for c in d.candidates if str(c["number"]) == cid)
             c["dense"], c["dense_rank"] = round(s, 4), i + 1
         top = [cid for cid, _ in sims[:SHORTLIST]]
+        if retrieval == "hybrid":
+            lexical = dict(lexical_scores(lexical_pr_text(pr), {str(c["number"]): lexical_issue_text(c) for c in d.candidates}))
+            fused = fuse({"lexical": lexical, "dense": dict(sims)})
+            for i, f in enumerate(fused):
+                c = next(c for c in d.candidates if str(c["number"]) == f.id)
+                c["hybrid"], c["hybrid_rank"] = round(f.score, 8), i + 1
+            top = [f.id for f in fused[:SHORTLIST]]
+            d.notes.append(f"hybrid retrieval: the rerank shortlist takes the top {SHORTLIST} of {FUSION_RULE}")
         added = [cid for cid in top if cid not in shortlist]
         shortlist |= set(top)
-        sie.note(doc_call, f"dense recall shortlisted {len(top)} issues; {len(added)} were not found by explicit links "
+        sie.note(doc_call, f"{'hybrid (BM25 + dense, fused by rank)' if retrieval == 'hybrid' else 'dense recall'} "
+                           f"shortlisted {len(top)} issues; {len(added)} were not found by explicit links "
                            f"or keyword search: " + ", ".join("#" + a for a in added[:8]))
         d.strategy = "sie"
     else:
@@ -184,12 +216,12 @@ def relate(d: Discovery, pr: PullRecord, max_related: int = 30) -> None:
         rel = list(pr.explicit.get(n, []))
         if d.strategy == "sie" and c.get("rerank") is not None and c["rerank"] >= RERANK_THRESHOLD and not rel:
             rel.append(f"semantically similar to the PR (SIE rerank {c['rerank']:.2f} >= {RERANK_THRESHOLD})")
-        elif d.strategy != "sie" and c.get("bm25_rank", 99) <= 3 and not rel:
+        elif d.strategy != "sie" and c.get("bm25_rank", 99) <= 3 and c.get("bm25", 0) > 0 and not rel:
             rel.append(f"textually similar to the PR (BM25 rank {c['bm25_rank']}); needs review")
         if not rel:
             continue
-        ranks = {k: c[f"{k}_rank"] for k in ("bm25", "dense", "rerank") if f"{k}_rank" in c}
-        scores = {k: c[k] for k in ("bm25", "dense", "rerank") if k in c}
+        ranks = {k: c[f"{k}_rank"] for k in ("bm25", "dense", "hybrid", "rerank") if f"{k}_rank" in c}
+        scores = {k: c[k] for k in ("bm25", "dense", "hybrid", "rerank") if k in c}
         out.append(RelatedIssue(number=n, title=c["title"], url=c["url"], state=c["state"], created_at=c["created_at"],
                                 closed_at=c.get("closed_at"), author=c["author"], relationships=rel,
                                 evidence=c["sources"][:4], explicit=n in pr.explicit,

@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_syntax/extensions/test_def_list.py F                          [100%]
+
+=================================== FAILURES ===================================
+___ TestDefListNestingLimit.test_nesting_stops_short_of_the_recursion_limit ____
+
+self = <tests.test_syntax.extensions.test_def_list.TestDefListNestingLimit testMethod=test_nesting_stops_short_of_the_recursion_limit>
+
+    def test_nesting_stops_short_of_the_recursion_limit(self):
+        # Ten levels of definitions is more than the limit below allows to nest.
+        with recursionlimit(120):
+            result = markdown.markdown('term\n: definition\n' * 10, extensions=['def_list'])
+    
+>       self.assertLess(result.count('<dl>'), 10)
+E       AssertionError: 10 not less than 10
+
+tests/test_syntax/extensions/test_def_list.py:339: AssertionError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_nesting_stops_short_of_the_recursion_limit
+============================== 1 failed in 0.20s ===============================

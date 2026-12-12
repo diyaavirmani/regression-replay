@@ -10,30 +10,45 @@ from __future__ import annotations
 
 import ast
 import re
+import shlex
 import textwrap
 from dataclasses import asdict, dataclass, field
 
 from .ingest import Document
+from .invocations import Invocation, matches_option, option_names
+from .invocations import parse as parse_invocations
 from .models import Fact, Scenario
+from .version_text import (BAD, NEGATOR, PHRASE_BREAK, TagIndex, blank, classify, environment_versions, index,
+                           merge_evidence, sentence_spans)
+from .version_text import versions_in as _versions_in
 
 FENCE = re.compile(r"```[ \t]*([\w+-]*)[^\n]*\n(.*?)```", re.S)
 INLINE = re.compile(r"`([^`\n]{1,200})`")
 SHA40 = re.compile(r"\b[0-9a-f]{40}\b")
-VERSION = re.compile(r"(?<![\w.])v?(\d+\.\d+(?:\.\d+)?(?:(?:a|b|rc|\.post|\.dev)\d+)?)(?![\w]|\.\d)")
 EXCEPTION_NAME = re.compile(r"\b([A-Z][A-Za-z]+(?:Error|Exception))\b")
 MAINTAINER = {"MEMBER", "OWNER", "COLLABORATOR"}
 
-DISPUTE = re.compile(r"(?i)\b(never (?:been )?(?:intended|supported|valid|meant)|not (?:a bug|supported|intended|meant to)|"
-                     r"works? as (?:intended|designed)|by design|(?:this|that) (?:behaviou?r )?is (?:now )?expected|"
-                     r"intended behaviou?r|won'?t fix)")
-FIXED_CLAIM = re.compile(r"(?i)\b(?:fixed|resolved|addressed|closed) (?:by|in|with|via) #(\d+)|#(\d+) (?:should|will) fix")
-DUPLICATE = re.compile(r"(?i)same (?:issue|problem|bug|root cause)(?: that causes| as)? #(\d+)|duplicate of #(\d+)")
+# Disputes: the maintainer says the reported usage is unsupported or the behaviour is intended. Phrases that assert
+# intent ("intended behaviour", "works as designed", "is expected") count only when no negation precedes them in
+# the same clause: "This is not intended behaviour" agrees that it is a bug.
+DISPUTE_FIXED = re.compile(r"(?i)\b(never (?:been )?(?:intended|supported|valid|meant)|not (?:a bug|supported|meant to|intended to)|"
+                           r"won'?t fix|unsupported usage)")
+DISPUTE_INTENT = re.compile(r"(?i)\b(works? as (?:intended|designed)|by design|(?:this|that) (?:behaviou?r )?is (?:now )?expected|"
+                            r"(?<!un)intended behaviou?r|expected behaviou?r now)")
+CONFIRM = re.compile(r"(?i)\b(thanks for the (?:clear )?report|we will (?:work on|fix|look into)|(?:is|this is|that'?s) (?:a|indeed a) bug|"
+                     r"(?:still|is) broken in|not intended behaviou?r|unintended|confirm(?:ed)? (?:the|this) (?:bug|issue|regression))")
+FIXED_CLAIM = re.compile(r"(?i)\b(?:fixed|resolved|addressed|closed) (?:by|in|with|via) #(\d+)|#(\d+) (?:should|will) fix|"
+                         r"\b(?:fixed|resolved|addressed|closed) (?:by|in|with|via) https://github\.com/[\w.-]+/[\w.-]+/pull/(\d+)")
+FIXED_UNSPECIFIED = re.compile(r"(?i)\b(?:pretty sure we fixed|we(?:'ve| have)? (?:already )?fixed|(?:has|have) been fixed|"
+                               r"(?:was|is|got) (?:already )?fixed|should be fixed|update to the latest version)")
+FIXED_IN_VERSION = re.compile(r"(?i)\bfixed (?:in|since|as of|with) (?:version |release )?v?(\d+\.\d+(?:\.\d+)?)")
+ISSUE_REF = r"(?:#(\d+)|https://github\.com/[\w.-]+/[\w.-]+/issues/(\d+))"
+DUPLICATE = re.compile(rf"(?i)(?:same (?:issue|problem|bug|root cause)(?: that causes| as)?|duplicate (?:of|to)|dupe of|"
+                       rf"duplicates|closing in favou?r of|tracked in|superseded by)\s+{ISSUE_REF}|"
+                       rf"{ISSUE_REF}[^.\n]{{0,40}}?\b(?:explains|describes|reports|is) the same")
 CONTRADICT = re.compile(r"(?i)\b(it is not|it'?s not fixed|not fixed|still (?:happens|occurs|broken|fails|reproduces)|"
+                        r"(?:does not|doesn'?t) contain (?:that|the|this) fix|"
                         r"(?:tried|tested) (?:it )?(?:on |against |with )?`?main)")
-BAD_CUE = re.compile(r"(?i)\b(bad|break|breaks|broke|broken|bug|regress\w*|no longer|since upgrading|upgrading|"
-                     r"now (?:produces|returns|gives|is)|is producing|fails?|failing|not fixed|still)\b")
-GOOD_CUE = re.compile(r"(?i)\b(good|works?|worked|working|fine|downgrad\w*|a release ago|previously|used to)\b")
-UPGRADE = re.compile(r"(?i)upgrad\w*\s+(?:\w+\s+)?to\s+(?:version\s+)?v?(\d[\w.]*\d)\s+from\s+(?:version\s+)?v?(\d[\w.]*\d)")
 NOT_GIVEN = re.compile(r"(?i)without (?:any )?(?:argument|arguments|the (?:flag|option))|not specified|is unset|"
                        r"not (?:given|passed|present|provided)|called without|when it is not")
 OUTPUT_LINE = re.compile(r"^\s*(?:[\w ]*?\b)?([A-Za-z_]\w*)\s*(?::|=(?!=))\s*(.+?)\s*(?:<class '(\w+)'>)?\s*$")
@@ -86,7 +101,6 @@ class Claim:
     subject: str
     value: object = None
     type_name: str | None = None
-    exception: str | None = None
     quote: str = ""
     source_url: str = ""
 
@@ -521,43 +535,16 @@ def _sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n{2,}|\n(?=[-*#])", text or "") if s.strip()]
 
 
-def versions_in(text: str, tags: set[str]) -> list[str]:
-    return list(dict.fromkeys(v for v in VERSION.findall(text or "") if v in tags))
+def versions_in(text: str, tags, own=()) -> list[str]:
+    """Repository tags a text names (``0.15.0`` finds the tag ``v0.15.0``); other products' versions are excluded."""
+    return _versions_in(text, tags, own)
 
 
-def classify_versions(text: str, tags: set[str], url: str) -> tuple[list[str], list[str], list[Fact]]:
-    """Which tagged versions the reporter calls bad and good. Explicit statements win; when a regression
-    report names exactly two versions without saying which is which, the later one is inferred to be bad."""
-    bad, good, facts = [], [], []
-    clean = _strip_quotes(re.sub(FENCE, " ", text or ""))
-    for m in UPGRADE.finditer(clean):
-        if m.group(1) in tags and m.group(2) in tags:
-            bad.append(m.group(1)), good.append(m.group(2))
-            facts.append(Fact(field="bad_version", value=m.group(1), basis="reported", source_url=url, quote=m.group(0)))
-            facts.append(Fact(field="good_version", value=m.group(2), basis="reported", source_url=url, quote=m.group(0)))
-    for sentence in _sentences(clean):
-        found = versions_in(sentence, tags)
-        if len(found) != 1:
-            continue
-        v, is_bad, is_good = found[0], bool(BAD_CUE.search(sentence)), bool(GOOD_CUE.search(sentence))
-        if is_bad != is_good and v not in bad + good:
-            (bad if is_bad else good).append(v)
-            facts.append(Fact(field="bad_version" if is_bad else "good_version", value=v, basis="reported",
-                              source_url=url, quote=sentence[:300]))
-    mentioned = versions_in(clean, tags)
-    if not (bad and good) and len(mentioned) == 2 and BAD_CUE.search(clean):
-        older, newer = sorted(mentioned, key=_vkey)
-        if newer not in good and older not in bad:
-            for v, side in ((newer, "bad_version"), (older, "good_version")):
-                if v not in bad + good:
-                    (bad if side == "bad_version" else good).append(v)
-                    facts.append(Fact(field=side, value=v, basis="inferred", source_url=url,
-                                      quote="rule: a regression report naming two versions; the later one is taken as bad"))
-    return list(dict.fromkeys(bad)), list(dict.fromkeys(good)), facts
-
-
-def _vkey(v: str) -> tuple:
-    return tuple(int(x) if x.isdigit() else 0 for x in re.split(r"[.]", re.sub(r"[a-z].*$", "", v)))
+def classify_versions(text: str, tags, url: str, own=(), role: str | None = None,
+                      created_at: str | None = None) -> tuple[list[str], list[str], list[Fact]]:
+    """Which tagged versions a text calls bad and good, each read in its own clause (see version_text.py)."""
+    bad, good, facts, _ = classify(text, tags, url, own, role, created_at)
+    return bad, good, facts
 
 
 def _typed(text: str, type_name: str | None):
@@ -571,14 +558,14 @@ def _typed(text: str, type_name: str | None):
     return value, type_name or type(value).__name__
 
 
-def claims(doc: Document, tags: set[str], subjects: set[str]) -> list[Claim]:
+def claims(doc: Document, tags, subjects: set[str], own=()) -> list[Claim]:
     """Values a report states for a subject on a version: ``name: value <class 'T'>`` lines in an output block
     introduced by a sentence naming the version, and inline ``name=value`` next to a version in one clause."""
     out: list[Claim] = []
     text = doc.text or ""
     for m in FENCE.finditer(text):
         before = [line for line in text[max(0, m.start() - 300):m.start()].splitlines() if line.strip()]
-        intro = versions_in(before[-1], tags) if before else []
+        intro = versions_in(before[-1], tags, own) if before else []
         if len(intro) != 1:
             continue
         for line in m.group(2).splitlines():
@@ -590,7 +577,7 @@ def claims(doc: Document, tags: set[str], subjects: set[str]) -> list[Claim]:
     clean = re.sub(FENCE, " ", text)
     for sentence in _sentences(clean):
         for clause in re.split(r",\s*but\s+|;\s*", sentence):
-            vs = versions_in(clause, tags)
+            vs = versions_in(clause, tags, own)
             if len(vs) != 1:
                 continue
             for code in INLINE.findall(clause):
@@ -602,21 +589,71 @@ def claims(doc: Document, tags: set[str], subjects: set[str]) -> list[Claim]:
     return out
 
 
-def stance(doc: Document) -> dict:
-    """What one comment says about the report. Only maintainers' disputes and fix claims carry weight."""
+def author_role(doc: Document, reporter: str = "", is_body: bool = False) -> str:
+    """reporter | maintainer | other_user | external (a linked file, not anyone's text in the thread)."""
+    if doc.source.kind == "commit":
+        return "external"
+    if is_body:
+        return "reporter"
+    if doc.source.author_association in MAINTAINER:
+        return "maintainer"
+    if reporter and doc.source.author == reporter:
+        return "reporter"
+    return "other_user"
+
+
+def _dispute(text: str) -> re.Match | None:
+    m = DISPUTE_FIXED.search(text)
+    if m:
+        return m
+    for m in DISPUTE_INTENT.finditer(text):
+        clause = max(text.rfind(c, 0, m.start()) for c in ".;!?\n") + 1
+        if not NEGATOR.search(" ".join(text[clause:m.start()].split()[-4:])):
+            return m
+    return None
+
+
+def _ref_number(groups) -> int | None:
+    found = next((g for g in groups if g), None)
+    return int(found) if found else None
+
+
+def stance(doc: Document, reporter: str = "") -> dict:
+    """What one comment says about the report, with who said it (``author_role``) and the exact quotes.
+    Only maintainers' disputes change a scenario's expectation; every other signal is kept as data."""
     text = _strip_quotes(doc.text or "")
-    fixed = [int(a or b) for a, b in FIXED_CLAIM.findall(text)]
-    dup = [int(a or b) for a, b in DUPLICATE.findall(text)]
+    fix_claims = []
+    for m in FIXED_CLAIM.finditer(text):
+        fix_claims.append({"pr": _ref_number(m.groups()), "version": None, "quote": m.group(0)[:200], "span": [m.start(), m.end()]})
+    for m in FIXED_IN_VERSION.finditer(text):
+        fix_claims.append({"pr": None, "version": m.group(1), "quote": m.group(0)[:200], "span": [m.start(), m.end()]})
+    if not fix_claims and (m := FIXED_UNSPECIFIED.search(text)) and not NEGATOR.search(" ".join(text[:m.start()].split()[-3:])):
+        fix_claims.append({"pr": None, "version": None, "quote": m.group(0)[:200], "span": [m.start(), m.end()]})
+    duplicates = []
+    for m in DUPLICATE.finditer(text):
+        n = _ref_number(m.groups())
+        if n is not None:
+            duplicates.append({"number": n, "quote": m.group(0)[:200], "span": [m.start(), m.end()]})
+    dispute, contra, confirm = _dispute(text), CONTRADICT.search(text), CONFIRM.search(text)
     return {"url": doc.source.url, "author": doc.source.author, "association": doc.source.author_association,
-            "maintainer": doc.source.author_association in MAINTAINER, "created_at": doc.source.created_at,
-            "disputes_expected": bool(DISPUTE.search(text)), "fixed_by": fixed, "duplicate_of": dup,
-            "contradicts_fix_claim": bool(CONTRADICT.search(text)), "quote": (DISPUTE.search(text) or
-                                                                            CONTRADICT.search(text) or re.search(r".{0,1}", text)).group(0)[:200],
+            "maintainer": doc.source.author_association in MAINTAINER, "author_role": author_role(doc, reporter),
+            "created_at": doc.source.created_at,
+            "disputes_expected": bool(dispute), "dispute_quote": dispute.group(0)[:200] if dispute else None,
+            "fixed_by": [c["pr"] for c in fix_claims if c["pr"]], "fix_claims": fix_claims,
+            "duplicate_of": list(dict.fromkeys(d["number"] for d in duplicates)), "duplicate_claims": duplicates,
+            "contradicts_fix_claim": bool(contra), "contradiction_quote": contra.group(0)[:200] if contra else None,
+            "confirms_bug": bool(confirm), "confirmation_quote": confirm.group(0)[:200] if confirm else None,
+            "quote": (dispute or contra or re.search(r".{0,1}", text)).group(0)[:200],
             "quotes_text": [line.lstrip("> ").strip() for line in (doc.text or "").splitlines()
                             if line.lstrip().startswith(">") and len(line.strip()) > 8][:20]}
 
 
 # ------------------------------------------------------------------ scenarios
+PROBE_TEXT = "Diya"   # the explicit value of the explicit-value control for text options; never taken from a report
+PROBE_INT, PROBE_FLOAT = 7, 2.5
+MAX_CONTROLS = 3
+
+
 def _grouped(options: list[OptionConfig]) -> list[OptionConfig]:
     """Options sharing one destination in a snippet form one (unsupported) configuration."""
     out: list[OptionConfig] = []
@@ -633,11 +670,29 @@ def _grouped(options: list[OptionConfig]) -> list[OptionConfig]:
     return out
 
 
-def _fact(field_name: str, value, basis: str, doc: Document, quote: str = "") -> Fact:
-    return Fact(field=field_name, value=value, basis=basis, source_url=doc.source.url, quote=quote or "")
+def _fact(field_name: str, value, basis: str, doc: Document, quote: str = "", **extra) -> Fact:
+    return Fact(field=field_name, value=value, basis=basis, source_url=doc.source.url, quote=quote or "",
+                created_at=doc.source.created_at or None, **extra)
 
 
-def _option_signature(o: OptionConfig, argv_given: bool) -> dict:
+def argv_shape(decls: list[str], argv: list[str]) -> str:
+    """absent | flag_only | value | empty_value | repeated | other: how a command line uses the option."""
+    names = option_names(decls)
+    hits = [i for i, a in enumerate(argv) if a.split("=", 1)[0] in names]
+    if not argv or not hits:
+        return "absent" if not argv else "other"
+    if len(hits) > 1:
+        return "repeated"
+    i = hits[0]
+    if "=" in argv[i]:
+        return "empty_value" if argv[i].endswith("=") else "value"
+    nxt = argv[i + 1] if i + 1 < len(argv) else None
+    if nxt is None or (nxt.startswith("-") and nxt != "-"):
+        return "flag_only"
+    return "empty_value" if nxt == "" else "value"
+
+
+def _option_signature(o: OptionConfig, shape: str = "absent") -> dict:
     kw = o.kwargs
     style = "secondary" if any("/" in d for d in o.decls) else "flag" if kw.get("is_flag") or "flag_value" in kw else "value"
     def norm(key):
@@ -647,30 +702,205 @@ def _option_signature(o: OptionConfig, argv_given: bool) -> dict:
         return repr(v) if v is None or isinstance(v, bool) else type(v).__name__
     return {"template": "click_option", "style": style, "flag_value": norm("flag_value"), "default": norm("default"),
             "type": kw.get("type", "omitted"), "multiple": bool(kw.get("multiple")), "count": bool(kw.get("count")),
-            "required": bool(kw.get("required")), "argv": "given" if argv_given else "absent"}
+            "required": bool(kw.get("required")), "argv": shape}
+
+
+def command_details(code: str, dest: str) -> dict:
+    """The decorated command in a snippet that declares the option: its name, whether it also declares positional
+    arguments, and, when its body is a single ``click.echo``/``print`` of an f-string around the option's value,
+    the literal text before and after the value (so the template can print what the report's command prints)."""
+    tree = parse_snippet(code)
+    out: dict = {}
+    if tree is None:
+        return out
+    for fn in [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name != "_rr_placeholder"]:
+        decorators = [_dotted(d.func) if isinstance(d, ast.Call) else _dotted(d) for d in fn.decorator_list]
+        if not any(d.endswith(("command", "group")) for d in decorators):
+            continue
+        out["function"] = fn.name
+        out["has_arguments"] = any(d.endswith("argument") for d in decorators)
+        body = [s for s in fn.body if not (isinstance(s, ast.Expr) and isinstance(s.value, ast.Constant))]
+        if len(body) == 1 and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Call):
+            call = body[0].value
+            if _dotted(call.func) in ("click.echo", "echo", "print") and len(call.args) == 1 and not call.keywords:
+                arg = call.args[0]
+                parts = arg.values if isinstance(arg, ast.JoinedStr) else []
+                vals = [v for v in parts if isinstance(v, ast.FormattedValue)]
+                if len(vals) == 1 and isinstance(vals[0].value, ast.Name) and vals[0].value.id == dest and \
+                        vals[0].conversion == -1 and vals[0].format_spec is None:
+                    i = parts.index(vals[0])
+                    lit = lambda xs: "".join(x.value for x in xs if isinstance(x, ast.Constant) and isinstance(x.value, str))  # noqa: E731
+                    if all(isinstance(x, ast.Constant) for x in parts[:i] + parts[i + 1:]):
+                        out["echo"] = {"prefix": lit(parts[:i]), "suffix": lit(parts[i + 1:])}
+        return out
+    return out
+
+
+def command_names(codes: list[str]) -> set[str]:
+    names = set()
+    for code in codes:
+        tree = parse_snippet(code)
+        for fn in [n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)] if tree else []:
+            decorators = [_dotted(d.func) if isinstance(d, ast.Call) else _dotted(d) for d in fn.decorator_list]
+            if any(d.endswith(("command", "group")) for d in decorators):
+                names.add(fn.name)
+                names.add(fn.name.replace("_", "-"))
+    return names
+
+
+def catted_sources(text: str) -> list[str]:
+    """Python files a shell transcript prints with ``cat file.py`` (their lines up to the next prompt)."""
+    out = []
+    for _, body in code_blocks(text):
+        grab = None
+        for line in body.splitlines():
+            if re.match(r"^\s*(?:\S*\s*)?(?:\$|%|❯|➜|»)\s+", line):
+                if grab is not None:
+                    out.append("\n".join(grab))
+                grab = [] if re.search(r"(?:\$|%|❯|➜|»)\s+cat\s+\S+\.py\s*$", line) else None
+                continue
+            if grab is not None:
+                grab.append(line)
+        if grab:
+            out.append("\n".join(grab))
+    return out
+
+
+def _probe(o: OptionConfig) -> str | None:
+    """An explicit value for the explicit-value control, of the option's type, different from its default and
+    flag value; None when the option takes no value."""
+    kw = o.kwargs
+    if kw.get("is_flag") or kw.get("count") or any("/" in d for d in o.decls) or kw.get("type") == "bool":
+        return None
+    kind = kw.get("type") or next((type(kw[k]).__name__ for k in ("flag_value", "default")
+                                   if k in kw and kw[k] is not None and not isinstance(kw[k], bool)), "str")
+    value = str(PROBE_INT) if kind == "int" else str(PROBE_FLOAT) if kind == "float" else PROBE_TEXT
+    taken = {str(kw.get("default")), str(kw.get("flag_value"))}
+    while value in taken:
+        value += "2"
+    return value
+
+
+def _long_decl(decls: list[str]) -> str:
+    longs = [d.split("/")[0] for d in decls if d.startswith("--")]
+    return longs[0] if longs else decls[0].split("/")[0]
+
+
+def _primary(invs: list[Invocation]) -> tuple[list[str], str] | None:
+    """The reported command line that shows the problem, and why it was chosen. Never a substitute: when no
+    reported command shows the problem and the report runs more than one distinct command, there is no primary."""
+    groups: dict[tuple, list[Invocation]] = {}
+    for inv in invs:
+        groups.setdefault(tuple(inv.argv), []).append(inv)
+    if not groups:
+        return None
+
+    def why(argv: tuple) -> tuple[int, str]:
+        items = groups[argv]
+        obs = [i for i in items if i.side == "observed"]
+        exp = [i for i in items if i.side == "expected"]
+        if obs and exp and {i.output for i in exp} - {i.output for i in obs}:
+            return 3, "the report shows what it observed and what it expected for this command, and they differ"
+        if len({i.output for i in obs if i.version}) > 1:
+            return 3, "the report shows this command printing different output on different versions"
+        if any(i.looks_failed for i in obs):
+            return 2, "the report shows this command failing"
+        return 0, ""
+    ranked = sorted(groups, key=lambda a: (-why(a)[0], -len(groups[a])))
+    best = ranked[0]
+    if why(best)[0]:
+        return list(best), why(best)[1]
+    if len(groups) == 1:
+        return list(best), "the only command line the report runs"
+    return None
 
 
 def _scenario_for_option(sid: str, title: str, perspective: str, docs: list[Document], subject_doc: Document,
                          o: OptionConfig, bad: list[str], good: list[str], version_facts: list[Fact],
-                         issue_claims: list[Claim], role: str, origin: str) -> Scenario:
-    not_given = any(NOT_GIVEN.search(d.text or "") for d in docs)
+                         issue_claims: list[Claim], role: str, origin: str, invocations: list[Invocation] = (),
+                         details: dict | None = None, version_evidence: dict | None = None,
+                         subject_role: str = "reporter") -> Scenario:
+    details = details or {}
     sc = Scenario(id=sid, title=title, perspective=perspective, sources=list(dict.fromkeys(d.source.url for d in docs)))
-    sc.component.append(_fact("api", "click.option", "derived", subject_doc, o.code[:200]))
-    sc.configuration.append(_fact("option", {"decls": o.decls, "kwargs": o.kwargs}, "reported", subject_doc, o.code[:300]))
-    sc.actions.append(_fact("argv", [], "reported" if not_given else "inferred", subject_doc,
-                            "the report describes running without the option" if not_given else
-                            "rule: a default-value report is tested by invoking without the option"))
+    sc.component.append(_fact("api", "click.option", "derived", subject_doc, o.code[:200], role=subject_role))
+    sc.configuration.append(_fact("option", {"decls": o.decls, "kwargs": o.kwargs}, "reported", subject_doc, o.code[:300],
+                                  role=subject_role, interpretation="the option declaration as written (literal arguments only)"))
+    usable, rejected = [], []
+    for inv in invocations:
+        ok, reasons = matches_option(inv, o.decls)
+        (usable.append(inv) if ok else rejected.append({"argv": inv.argv, "quote": inv.quote, "reasons": reasons}))
+    picked = _primary(usable)
+    controls: list[dict] = []
+    if picked is None:
+        not_given = any(NOT_GIVEN.search(d.text or "") for d in docs)
+        sc.actions.append(_fact("argv", [], "reported" if not_given else "inferred", subject_doc,
+                                "the report describes running without the option" if not_given else
+                                "rule: a default-value report is tested by invoking without the option",
+                                role=subject_role if not_given else "agent"))
+        primary = {"argv": [], "basis": "reported" if not_given else "inferred", "quote": sc.actions[-1].quote}
+        if rejected and not usable:
+            sc.missing.append("the reported command cannot be replayed with the single-option template: " +
+                              "; ".join(r for x in rejected for r in x["reasons"])[:300])
+    else:
+        argv, reason = picked
+        first = next(i for i in sorted(usable, key=lambda i: i.side != "observed") if i.argv == argv)
+        shown = " ".join([first.program, *(shlex.quote(a) for a in argv)])
+        sc.actions.append(Fact(field="argv", value=argv, basis="reported", source_url=first.source_url, quote=first.quote,
+                               role=first.role, created_at=first.created_at, span=first.span,
+                               interpretation=f"the command line the report runs ({shown}); the program name is dropped. "
+                                              f"Chosen as the primary reproduction because {reason}"))
+        primary = {"argv": argv, "basis": "reported", "quote": first.quote, "source_url": first.source_url,
+                   "command": shown, "why": reason}
+        for inv in usable:
+            if inv.argv != argv:
+                continue
+            target = sc.expected if inv.side == "expected" else sc.observed
+            label = "output" + (f" on {inv.version}" if inv.version else "")
+            target.append(Fact(field=label, value={"argv": inv.argv, "output": inv.output, "marker": inv.marker},
+                               basis="reported", source_url=inv.source_url, quote=inv.quote, role=inv.role,
+                               created_at=inv.created_at, span=inv.span, version=inv.version,
+                               interpretation=f"{inv.side} output of the command" + (f"; version: {inv.version_basis}"
+                                                                                       if inv.version_basis else "")))
+        seen = {tuple(argv)}
+        for inv in usable:  # the report's other command lines are its own controls
+            if tuple(inv.argv) in seen or len(controls) >= MAX_CONTROLS:
+                continue
+            seen.add(tuple(inv.argv))
+            controls.append({"argv": inv.argv, "origin": "reported", "shape": argv_shape(o.decls, inv.argv),
+                             "output": inv.output, "side": inv.side, "quote": inv.quote, "source_url": inv.source_url,
+                             "why": "another command line the report runs with the same configuration"})
+        shapes = {c["shape"] for c in controls} | {argv_shape(o.decls, argv)}
+        if "absent" not in shapes and len(controls) < MAX_CONTROLS:
+            controls.append({"argv": [], "origin": "generated", "shape": "absent",
+                             "why": "the option left out: the default must not change"})
+        probe = _probe(o)
+        if probe is not None and "value" not in shapes and len(controls) < MAX_CONTROLS:
+            controls.append({"argv": [_long_decl(o.decls), probe], "origin": "generated", "shape": "value",
+                             "why": "the option with an explicit value (a fixed probe value, not from the report): "
+                                    "an explicit value must still be used"})
     sc.reported_versions.extend(version_facts)
     mine = [c for c in issue_claims if c.subject == o.dest]
     for c in mine:
-        target = sc.observed if c.version in bad else sc.expected if c.version in good else sc.observed
-        target.append(Fact(field=f"value on {c.version}", value={"value": c.value, "type": c.type_name}, basis="reported",
-                           source_url=c.source_url, quote=c.quote))
+        where = "a version the report calls bad" if c.version in bad else \
+            "a version the report calls good" if c.version in good else "a version the report names"
+        sc.observed.append(Fact(field=f"value on {c.version}", value={"value": c.value, "type": c.type_name}, basis="reported",
+                                source_url=c.source_url, quote=c.quote, version=c.version, role=subject_role,
+                                interpretation=f"the value the report shows on {where}"))
+    command = {k: v for k, v in {"function": details.get("function"), "echo": details.get("echo")}.items() if v}
+    if picked is not None:
+        first = next(i for i in usable if i.argv == picked[0])
+        command["prog_name"] = _prog_name(first.program) or details.get("function")
     sc.extraction = {"template": "click_option", "option": asdict(o), "bad_versions": bad, "good_versions": good,
-                     "claims": [asdict(c) for c in mine], "role": role, "origin": origin}
-    sc.signature = _option_signature(o, argv_given=False)
+                     "claims": [asdict(c) for c in mine], "role": role, "origin": origin, "source_role": subject_role,
+                     "primary": primary, "controls": controls, "command": command,
+                     "invocations": [i.as_dict() for i in invocations][:12], "unusable_invocations": rejected[:6],
+                     "version_evidence": version_evidence or {"status": "none", "needs_clarification": False}}
+    sc.signature = _option_signature(o, argv_shape(o.decls, primary["argv"]))
     if o.dropped:
         sc.uncertainty.append("documentation-only arguments were dropped: " + ", ".join(o.dropped))
+    if details.get("has_arguments"):
+        sc.uncertainty.append("the report's command also declares positional arguments, which the single-option template "
+                              "leaves out")
     if o.unsupported:
         sc.missing.append("the configuration uses features the safe template cannot express: " + "; ".join(o.unsupported))
         sc.questions.append("A maintainer-written regression test is needed for this configuration (" +
@@ -680,25 +910,216 @@ def _scenario_for_option(sid: str, title: str, perspective: str, docs: list[Docu
         sc.questions.append("Which release shows the problem?")
     if not good:
         sc.uncertainty.append("no version that behaved as expected is stated")
+    if (version_evidence or {}).get("needs_clarification"):
+        why = ("the report calls the same version both bad and good" if version_evidence["status"] == "conflicting" else
+               "the report does not say which version is bad and which is good; the roles were inferred")
+        sc.uncertainty.append(f"versions need clarification: {why}")
+        sc.questions.append("Which version shows the problem, and which last worked?")
     return sc
 
 
-def extract_issue(number: int, title: str, docs: list[Document], linked: list[Document], perspective: str,
-                  package: str, tags: set[str], author: str) -> tuple[list[Scenario], list[dict]]:
-    """Scenarios from one issue: the report's own code (and source lines it links to), then distinct code in
-    other users' comments. Returns the scenarios and every comment's stance."""
+def _prog_name(program: str) -> str | None:
+    parts = program.split()
+    if not parts:
+        return None
+    if len(parts) >= 2 and parts[1] == "-m":
+        return program
+    return parts[-1].rsplit("/", 1)[-1]
+
+
+def _versions_for(docs: list[Document], tags, own, reporter: str, problem: bool) -> tuple[list[str], list[str], list[Fact], dict]:
+    """Bad and good versions from the report body and the reporter's own follow-up comments (which may add or
+    correct versions). When the text classifies none as bad, a problem report's environment section
+    (``- Click version: 8.3.1``) names the version it was seen on."""
     body = docs[0]
-    stances = [stance(d) for d in docs[1:]]
-    bad, good, vfacts = classify_versions(body.text, tags, body.source.url)
-    thread = [body] + [d for d in docs[1:] if d.source.author_association not in MAINTAINER]
-    subject_docs = [body] + [d for d in linked if any(d.source.url in (t.text or "") for t in thread)]
-    options: list[tuple[OptionConfig, Document]] = []
-    for d in subject_docs:
-        for _, code in code_blocks(d.text):
-            options += [(o, d) for o in _grouped(click_options(code))]
+    bad, good, facts, ev = classify(body.text, tags, body.source.url, own, "reporter", body.source.created_at or None)
+    parts = [ev]
+    for d in docs[1:]:
+        if d.source.author != reporter or not reporter:
+            continue
+        b2, g2, f2, e2 = classify(d.text, tags, d.source.url, own, "reporter", d.source.created_at or None)
+        for wrong, right in e2["corrections"].items():
+            bad = [right if v == wrong else v for v in bad]
+            good = [right if v == wrong else v for v in good]
+        bad += [v for v in b2 if v not in bad + good]
+        good += [v for v in g2 if v not in bad + good]
+        facts += f2
+        parts.append(e2)
+    for tag, quote, span in environment_versions(body.text, tags, own) if problem else []:
+        if tag in good or (tag in bad and any(f.version == tag and f.basis == "reported" for f in facts)):
+            continue
+        if bad and tag not in bad:
+            continue  # the text already says where the problem is; the environment line does not add a version
+        if tag in bad:  # an inferred role that the environment section states
+            facts[:] = [f for f in facts if not (f.version == tag and f.basis == "inferred")]
+        else:
+            bad.append(tag)
+        facts.append(Fact(field="bad_version", value=tag, basis="reported", source_url=body.source.url, quote=quote,
+                          role="reporter", created_at=body.source.created_at or None, span=span, version=tag,
+                          interpretation="the environment section of a problem report names the version it ran"))
+        parts.append({"status": "reported", "needs_clarification": False, "conflicts": [], "ranges": [],
+                      "corrections": {}, "foreign": []})
+    ev = merge_evidence(parts)
+    inferred = any(f.basis == "inferred" for f in facts if f.field in ("bad_version", "good_version"))
+    if ev["status"] in ("inferred_only", "partly_inferred") and not inferred:
+        ev = {**ev, "status": "reported", "needs_clarification": False}
+    elif ev["status"] == "inferred_only" and any(f.basis == "reported" for f in facts):
+        ev = {**ev, "status": "partly_inferred", "needs_clarification": False}
+    return list(dict.fromkeys(bad)), list(dict.fromkeys(good)), facts, ev
+
+
+def _transcript_versions(invs: list[Invocation], bad: list[str], good: list[str], facts: list[Fact], ev: dict) -> dict:
+    """Versions a transcript itself shows: the same command failing on one version and working on another (or failing
+    on the only version it names). Reported evidence; it replaces an inferred role for the same version and a
+    disagreement with the text is a conflict."""
+    groups: dict[tuple, list[Invocation]] = {}
+    for inv in invs:
+        if inv.side == "observed" and inv.version:
+            groups.setdefault(tuple(inv.argv), []).append(inv)
+    shown: dict[str, tuple[str, Invocation]] = {}
+    for items in groups.values():
+        failed = {i.version for i in items if i.looks_failed}
+        if not failed:
+            continue
+        for i in items:
+            side = "bad" if i.version in failed else "good"
+            if i.version not in shown and not (side == "good" and i.looks_failed):
+                shown[i.version] = (side, i)
+    conflicts = list(ev.get("conflicts", []))
+    for v, (side, inv) in shown.items():
+        other = good if side == "bad" else bad
+        mine = bad if side == "bad" else good
+        opposite = "good" if side == "bad" else "bad"
+        if v in other and any(f.version == v and f.basis == "reported" and f.field == f"{opposite}_version" for f in facts):
+            conflicts.append(v)
+            continue
+        if v in other:
+            other.remove(v)
+        facts[:] = [f for f in facts if not (f.version == v and f.basis == "inferred")]
+        if v not in mine:
+            mine.append(v)
+        facts.append(Fact(field=f"{side}_version", value=v, basis="reported", source_url=inv.source_url, quote=inv.quote,
+                          role=inv.role, created_at=inv.created_at, span=inv.span, version=v,
+                          interpretation=f"the transcript shows this command {'failing' if side == 'bad' else 'working'} on "
+                                         f"{v} ({inv.version_basis})"))
+    for v in conflicts:
+        for lst in (bad, good):
+            if v in lst:
+                lst.remove(v)
+    inferred = any(f.basis == "inferred" for f in facts if f.field in ("bad_version", "good_version"))
+    reported = any(f.basis == "reported" for f in facts if f.field in ("bad_version", "good_version"))
+    status = "conflicting" if conflicts else "partly_inferred" if inferred and reported else "inferred_only" if inferred \
+        else "reported" if reported else "none"
+    return {**ev, "status": status, "needs_clarification": status in ("conflicting", "inferred_only"),
+            "conflicts": sorted(set(conflicts))}
+
+
+# A comment scenario is unrelated to the report only on stated grounds: its own author (or a maintainer or the reporter
+# replying to that author) says plainly that it is a different issue, or the comment reports its case failing on a
+# version the report says works. Hedges, questions, negations and "same problem" remarks never count, and nothing is
+# ever inferred from what a comment does not say.
+# The statement must be about the comment's own case ("this", "my example", "your case" in a reply), never about some
+# other issue mentioned in passing, and nothing before it in its clause may negate or doubt it.
+_CASE = (r"(?:this|it|that(?: one)?|mine|(?:my|your|the above|this) (?:case|example|problem|issue|report|failure|"
+         r"repro(?:duction)?|snippet|code))")
+_SURE = r"(?:(?:definitely|clearly|certainly|obviously|really|actually|completely|totally|entirely)\s+)?"
+UNRELATED = re.compile(rf"(?i)\b{_CASE}\s+(?:is|was|'s|’s)\s+{_SURE}(?:"
+                       r"(?:a|an)\s+(?:different|separate|unrelated|distinct)\s+(?:issue|bug|problem|regression)"
+                       r"|unrelated(?:\s+to\s+(?:this|the)\s+(?:issue|report|bug|problem|one))?"
+                       r"|not\s+related\s+to\s+(?:this|the)\s+(?:issue|report|bug|problem|one))\b")
+DOUBT = re.compile(r"(?i)\b(?:doubt\w*|hard to believe|unlikely|nobody|no one|none)\b")
+HEDGE = re.compile(r"(?i)\b(?:maybe|might|may|perhaps|possibly|probably|not sure|unsure|wonder\w*|could|seems?|looks?|"
+                   r"if|whether|prefer|guess|think)\b")
+SAME = re.compile(r"(?i)\b(?:same (?:issue|problem|bug|thing|behaviou?r|error|here)|me too|also (?:seeing|having|getting|"
+                  r"affected|hit)|\+1)(?!\w)")
+
+
+def _statement(text: str) -> list[tuple[str, list[int]]]:
+    """Sentences of ``text`` (quotes, code and URLs blanked) that state plainly that a case is a different issue."""
+    clean = blank(text or "")  # keeps offsets; quoted lines, code and URLs become spaces
+    out = []
+    for a, b in sentence_spans(clean):
+        sentence = clean[a:b]
+        m = UNRELATED.search(sentence)
+        if not m or sentence.rstrip().endswith("?") or HEDGE.search(sentence) or SAME.search(sentence) \
+                or re.search(ISSUE_REF, sentence):
+            continue
+        before = sentence[:m.start()]
+        cut = max((x.end() for x in PHRASE_BREAK.finditer(before)), default=0)
+        if NEGATOR.search(before[cut:]) or DOUBT.search(sentence):
+            continue
+        out.append(((text or "")[a:b].strip(), [a, b]))
+    return out
+
+
+def _quotes_only(reply: Document, d: Document) -> bool:
+    quoted = [line.lstrip()[1:].strip() for line in (reply.text or "").splitlines() if line.lstrip().startswith(">")]
+    quoted = [q for q in quoted if q]
+    return bool(quoted) and any(len(q) >= 20 for q in quoted) and all(q in (d.text or "") for q in quoted)
+
+
+def unrelated_grounds(d: Document, later: list[Document], reporter: str, comment_facts: list[Fact],
+                      report_facts: list[Fact]) -> dict | None:
+    """Why the case in comment ``d`` is not the reported one, with the quote and its provenance; None without grounds."""
+    if SAME.search(blank(_strip_quotes(d.text or ""))):
+        return None
+    for quote, span in _statement(d.text):
+        return {"basis": "statement", "quote": quote[:300], "span": span, "source_url": d.source.url,
+                "author": d.source.author, "role": "other_user", "created_at": d.source.created_at or None,
+                "reason": f"its author says so: \"{quote[:160]}\""}
+    for reply in later:
+        by_reporter = bool(reporter) and reply.source.author == reporter
+        if not (by_reporter or reply.source.author_association in MAINTAINER):
+            continue
+        mention = re.compile(rf"(?i)(?<![\w@])@{re.escape(d.source.author)}(?![\w-])") if d.source.author else None
+        addressed = _quotes_only(reply, d)
+        for quote, span in _statement(reply.text):
+            if addressed or (mention and mention.search(quote)):
+                role = "reporter" if by_reporter else "maintainer"
+                return {"basis": "statement", "quote": quote[:300], "span": span, "source_url": reply.source.url,
+                        "author": reply.source.author, "role": role, "created_at": reply.source.created_at or None,
+                        "reason": f"the {role} says so in reply to {d.source.author}: \"{quote[:160]}\""}
+    good = {f.value: f for f in report_facts if f.field == "good_version" and f.basis == "reported"}
+    clash = [f for f in comment_facts if f.field == "bad_version" and f.basis == "reported" and f.value in good
+             and f.source_url == d.source.url]
+    if clash:
+        versions = list(dict.fromkeys(f.value for f in clash))
+        first, ref = clash[0], good[clash[0].value]
+        return {"basis": "version", "versions": versions, "quote": first.quote[:300], "span": first.span,
+                "source_url": d.source.url, "author": d.source.author, "role": "other_user",
+                "created_at": d.source.created_at or None, "report_quote": ref.quote[:300], "report_url": ref.source_url,
+                "reason": f"the comment reports its case failing on {', '.join(versions)}, which the report says works "
+                          f"(\"{first.quote[:100]}\" against \"{ref.quote[:100]}\")"}
+    return None
+
+
+def extract_issue(number: int, title: str, docs: list[Document], linked: list[Document], perspective: str,
+                  package: str, tags, author: str, own=()) -> tuple[list[Scenario], list[dict]]:
+    """Scenarios from one issue: the report's own code (and source lines it links to), then distinct code in
+    other users' comments (and the files they link to, as external examples). Returns the scenarios and every
+    comment's stance."""
+    idx: TagIndex = index(tags)
+    own = {o.lower() for o in (*own, package) if o}
+    body = docs[0]
+    stances = [stance(d, author) for d in docs[1:]]
+    reporter_docs = [body] + [d for d in docs[1:] if author and d.source.author == author]
+    report_linked = [d for d in linked if any(d.source.url in (t.text or "") for t in reporter_docs)]
+    report_codes = [code for d in [body] + report_linked for _, code in code_blocks(d.text)] + catted_sources(body.text)
+    programs = command_names(report_codes)
+    report_invs = [i for d in reporter_docs for i in parse_invocations(
+        d.text, idx, programs, package, own, d.source.url, d.source.author, author_role(d, author, d is body),
+        d.source.created_at or None)]
+    problem = bool(BAD.search(blank(body.text or ""))) or any(i.looks_failed for i in report_invs if i.side == "observed")
+    bad, good, vfacts, vev = _versions_for(docs, idx, own, author, problem)
+    vev = _transcript_versions(report_invs, bad, good, vfacts, vev)
+    options: list[tuple[OptionConfig, Document, str]] = []
+    for d in [body] + report_linked:
+        sources = [code for _, code in code_blocks(d.text)] + (catted_sources(d.text) if d is body else [])
+        for code in sources:
+            options += [(o, d, code) for o in _grouped(click_options(code))]
     seen, scenarios = set(), []
-    all_claims = [c for d in [body] for c in claims(d, tags, {o.dest for o, _ in options})]
-    for o, d in options:
+    all_claims = [c for d in [body] for c in claims(d, idx, {o.dest for o, _, _ in options}, own)]
+    for o, d, code in options:
         key = (tuple(o.decls), repr(sorted(o.kwargs.items())), tuple(o.unsupported))
         if key in seen:
             continue
@@ -710,23 +1131,39 @@ def extract_issue(number: int, title: str, docs: list[Document], linked: list[Do
         sid = f"i{number}_s{len(scenarios) + 1}"
         scenarios.append(_scenario_for_option(sid, f"#{number}: {title[:80]}" + (" (unchanged option in the report)" if unchanged else ""),
                                               perspective, [body, d] if d is not body else [body], d, o, bad, good, vfacts,
-                                              all_claims, role, "report"))
-    # distinct configurations posted by other users in comments
+                                              all_claims, role, "report", report_invs, command_details(code, o.dest), vev,
+                                              author_role(d, author, d is body)))
+    # distinct configurations posted by other users in comments, and files their comments link to
     for d in docs[1:]:
         if len(scenarios) >= MAX_SCENARIOS_PER_ISSUE or d.source.author == author or d.source.author_association in MAINTAINER:
             continue
-        for _, code in code_blocks(_strip_quotes(d.text)):
+        own_text = _strip_quotes(d.text)
+        sources = [(code, d) for _, code in code_blocks(own_text)] + \
+                  [(code, x) for x in linked if x not in report_linked and x.source.url in (d.text or "")
+                   for _, code in code_blocks(x.text)]
+        if not sources:
+            continue
+        cbad, cgood, cf, cev = classify(d.text, idx, d.source.url, own, "other_user", d.source.created_at or None)
+        cinvs = parse_invocations(own_text, idx, command_names([c for c, _ in sources]), package, own, d.source.url,
+                                  d.source.author, "other_user", d.source.created_at or None)
+        for code, src in sources:
             for o in _grouped(click_options(code)):
                 key = (tuple(o.decls), repr(sorted(o.kwargs.items())), tuple(o.unsupported))
                 if key in seen or len(scenarios) >= MAX_SCENARIOS_PER_ISSUE:
                     continue
                 seen.add(key)
-                cbad, cgood, cf = classify_versions(d.text, tags, d.source.url)
                 inherited = not cbad
                 sc = _scenario_for_option(f"i{number}_s{len(scenarios) + 1}", f"#{number} comment by {d.source.author}",
-                                          perspective, [d], d, o, cbad or bad, cgood or good, cf or vfacts, [], "scenario", "comment")
+                                          perspective, [d] if src is d else [d, src], src, o, cbad or bad, cgood or good,
+                                          cf or vfacts, [], "scenario", "comment", cinvs, command_details(code, o.dest),
+                                          cev if cbad else vev, "other_user" if src is d else "external")
                 if inherited:
                     sc.uncertainty.append("versions are inherited from the original report (inferred)")
+                    sc.extraction["versions_inherited_from"] = body.source.url
+                grounds = unrelated_grounds(d, docs[docs.index(d) + 1:], author, [] if inherited else cf, vfacts)
+                if grounds:
+                    sc.extraction["unrelated_reason"] = grounds.pop("reason")
+                    sc.extraction["unrelated_evidence"] = grounds
                 scenarios.append(sc)
     # python package calls: transcripts (>>> lines), scripts with "# result" comments, literal loops
     for d in [body]:
@@ -744,14 +1181,18 @@ def extract_issue(number: int, title: str, docs: list[Document], linked: list[Do
                 role = "control" if raising and cfg.observed and "exception" not in cfg.observed else "scenario"
                 if role == "control":
                     cfg.expected, cfg.observed = cfg.observed, None
-                scenarios.append(call_scenario(f"i{number}_s{len(scenarios) + 1}", f"#{number}: {title[:80]}"
-                                               + (" (behaviour the report shows working)" if role == "control" else ""),
-                                               perspective, d, cfg, bad, good, vfacts, "report", role=role))
+                sc = call_scenario(f"i{number}_s{len(scenarios) + 1}", f"#{number}: {title[:80]}"
+                                   + (" (behaviour the report shows working)" if role == "control" else ""),
+                                   perspective, d, cfg, bad, good, vfacts, "report", role=role)
+                sc.extraction["version_evidence"] = vev
+                scenarios.append(sc)
     texts = {d.source.url: d.text or "" for d in docs + linked}
     for sc in scenarios:
         _apply_stances(sc, stances, body, texts)
     if not scenarios:
         scenarios = record_scenarios(number, title, body, perspective, bad, good, vfacts)
+        for sc in scenarios:
+            sc.extraction["version_evidence"] = vev
     if not scenarios:
         missing = Scenario(id=f"i{number}_s1", title=f"#{number}: {title[:80]}", perspective=perspective,
                            sources=[body.source.url], reported_versions=vfacts)
@@ -759,8 +1200,9 @@ def extract_issue(number: int, title: str, docs: list[Document], linked: list[Do
         missing.questions.append("Please share a minimal reproducible example (the smallest code that shows the problem).")
         exc = EXCEPTION_NAME.findall(body.text or "")
         if exc:
-            missing.exception.append(_fact("exception", exc[0], "reported", body, exc[0]))
-        missing.extraction = {"template": None, "bad_versions": bad, "good_versions": good, "origin": "report"}
+            missing.exception.append(_fact("exception", exc[0], "reported", body, exc[0], role="reporter"))
+        missing.extraction = {"template": None, "bad_versions": bad, "good_versions": good, "origin": "report",
+                              "version_evidence": vev, "invocations": [i.as_dict() for i in report_invs][:12]}
         _apply_stances(missing, stances, body, {d.source.url: d.text or "" for d in docs})
         scenarios.append(missing)
     return scenarios, stances
@@ -811,8 +1253,9 @@ def record_scenarios(number: int, title: str, body: Document, perspective: str, 
 
 
 def _apply_stances(sc: Scenario, stances: list[dict], body: Document, texts: dict[str, str]) -> None:
-    """A maintainer comment applies to the scenario whose source text it quotes; otherwise to the report's
-    own scenarios. A dispute makes the expected behaviour unresolved (the scenario needs clarification)."""
+    """A comment applies to the scenario whose source text it quotes; otherwise to the report's own scenarios.
+    A maintainer's dispute makes the expected behaviour unresolved (the scenario needs clarification). Fix claims,
+    duplicate statements, persistence statements and confirmations are kept with who said them and when."""
     own = " ".join(texts.get(u, "") for u in sc.sources)
     body_text = texts.get(body.source.url, "")
     for st in stances:
@@ -825,18 +1268,28 @@ def _apply_stances(sc: Scenario, stances: list[dict], body: Document, texts: dic
             applies = sc.extraction.get("origin") == "report"
         if not applies:
             continue
+        who = {"by": st["author"], "author_role": st.get("author_role"), "url": st["url"], "created_at": st.get("created_at")}
         if st["maintainer"] and st["disputes_expected"]:
             sc.extraction["disputed"] = True
             sc.uncertainty.append(f"a maintainer ({st['author']}) disputes the expected behaviour: \"{st['quote']}\"")
             sc.questions.append("Maintainers indicated this configuration may not be supported as written. Is the "
                                 "reported behaviour a bug, or should the documentation state the supported usage?")
-        if st["maintainer"] and st["fixed_by"]:
-            sc.extraction.setdefault("fix_claims", []).append({"by": st["author"], "pr": st["fixed_by"], "url": st["url"]})
-        if st["maintainer"] and st["duplicate_of"]:
-            sc.extraction.setdefault("duplicate_of", []).extend(st["duplicate_of"])
-        if not st["maintainer"] and st["contradicts_fix_claim"] and sc.extraction.get("fix_claims"):
-            sc.extraction.setdefault("contradictions", []).append({"by": st["author"], "url": st["url"], "quote": st["quote"]})
-            sc.uncertainty.append(f"{st['author']} says the claimed fix does not resolve it: \"{st['quote']}\"")
+        for c in st.get("fix_claims", []):
+            sc.extraction.setdefault("fix_claims", []).append({**who, "pr": [c["pr"]] if c["pr"] else [], "version": c["version"],
+                                                               "quote": c["quote"]})
+        if st.get("duplicate_claims"):
+            if st["maintainer"] or st.get("author_role") == "reporter":
+                sc.extraction.setdefault("duplicate_of", []).extend(
+                    n for n in st["duplicate_of"] if n not in sc.extraction.get("duplicate_of", []))
+            sc.extraction.setdefault("duplicate_claims", []).extend({**who, **d} for d in st["duplicate_claims"])
+        if st.get("confirms_bug"):
+            sc.extraction.setdefault("confirmations", []).append({**who, "quote": st.get("confirmation_quote")})
+        if st["contradicts_fix_claim"]:
+            earlier = [c for c in sc.extraction.get("fix_claims", []) if (c.get("created_at") or "") <= (st.get("created_at") or "")]
+            sc.extraction.setdefault("contradictions", []).append({**who, "quote": st.get("contradiction_quote") or st["quote"],
+                                                                   "after_fix_claim": bool(earlier)})
+            if earlier and not st["maintainer"]:
+                sc.uncertainty.append(f"{st['author']} says the claimed fix does not resolve it: \"{st['quote']}\"")
     shas = SHA40.findall(re.sub(r"https?://\S+", " ", _strip_quotes(body.text or "")))
     if shas:
         sc.extraction["reported_shas"] = list(dict.fromkeys(shas))[:2]

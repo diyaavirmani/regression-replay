@@ -9,8 +9,14 @@ These are known and are stated here rather than left for a reviewer to discover.
 - **Test-only overlays.** The baseline receives the candidate's test file. A test that depends on new *production* API
   added by the fix will not compile on the baseline. That compile failure is a non-matching failure, so the result is
   `UNVERIFIED`, never `VERIFIED`.
-- **Two ecosystems.** Gradle with JUnit 5 and pytest. Profiles are written per repository, and the image, pins and services
-  are declared by hand.
+- **Two ecosystems.** Gradle with JUnit 5 and pytest. Profiles are written per repository. `rr profile init` drafts a
+  pytest profile from a clone's committed files and `rr profile check` validates it, but test dependencies, services
+  and pins beyond the build backend are still chosen by a person. No other language or build system is supported, and
+  a repository is supported only once a profile for it has prepared and replayed successfully.
+- **Investigations execute Python only.** Investigation experiments have templates for Click options and plain Python
+  calls. For the Kestra MongoDB plugin (Java) an investigation matches reports to the PR's tests but plans no
+  experiment (`kestra-231`: scope `not_planned`, #216 `not_executable`). Such a match is not an execution result; Java
+  tests are executed only by test replays (`rr run`).
 - **One test per attempt, at most two attempts.** A claim that needs several tests together is out of scope.
 
 ## Evidence
@@ -25,6 +31,10 @@ These are known and are stated here rather than left for a reviewer to discover.
   It understands string literals, `+` concatenation and the values a report printed (a JUnit message argument, pytest
   arguments). Values built by helper methods, data providers or loops without a message stay unresolved, and the
   result is UNVERIFIED with the missing evidence rather than a guess.
+- A reported call's result read through a local variable counts only when the local is assigned once, from exactly
+  that call, at the top level of the test, and is not used in between (other calls in between are allowed only for
+  immutable values). A walrus assignment inside the assertion, checks of an attribute or method of the result
+  (`result.output`, `got.strip() == x`) and Java locals still abstain.
 - Rules v2 were written after a review found the #231 cross-claim false positive, so after every recording. They are
   stricter: 4 of the 7 recorded VERIFIED verdicts now abstain. The revised #208, #354 and null-beside claims were also
   written after their runs; their matches are reported as retrospective and are not counted.

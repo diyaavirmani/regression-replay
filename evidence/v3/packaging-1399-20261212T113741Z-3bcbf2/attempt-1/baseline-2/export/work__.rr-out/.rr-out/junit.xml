@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.747" timestamp="2026-12-12T12:17:26.461218+00:00" hostname="0f7d6264ee60"><testcase classname="tests.test_markers.TestMarker" name="test_parses_invalid_quoted_string_with_backslash[sys_platform == &quot;linu\\\\x78&quot;]" time="0.001"><failure message="Failed: DID NOT RAISE InvalidMarker">self = &lt;tests.test_markers.TestMarker object at 0x7f8ce375d670&gt;
+marker_string = 'sys_platform == "linu\\\\x78"'
+
+    @pytest.mark.parametrize(
+        "marker_string",
+        [
+            r'sys_platform == "linu\x78"',
+            r'sys_platform == "linu\\x78"',
+            r"sys_platform == 'linu\x78'",
+            r"sys_platform == 'linu\\x78'",
+        ],
+    )
+    def test_parses_invalid_quoted_string_with_backslash(
+        self, marker_string: str
+    ) -&gt; None:
+&gt;       with pytest.raises(InvalidMarker):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE InvalidMarker
+
+marker_string = 'sys_platform == "linu\\\\x78"'
+self       = &lt;tests.test_markers.TestMarker object at 0x7f8ce375d670&gt;
+
+tests/test_markers.py:417: Failed</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,30 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "baseline": "073099d963e904ca45817e85d10bd81bf2b4373a",
+  "candidate": "791e25de46f443597d99314cfd1a68217bcaf970",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_split.py::test_split_multiple_case_in_begin",
+      "selector": "tests/test_split.py::test_split_multiple_case_in_begin",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_multiple_case_in_begin",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assert len(stmts) == 1"
+      ],
+      "context": "fixtures: load_file",
+      "symbols": [],
+      "source_sha256": "28d8917cc41d1755e78416e79c9ad6bd9e781938ed0ad09a12e41d771fab3d48"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: statement_splitter",
+    "changed test files: 1",
+    "collected 38 node IDs from 1 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+  ]
+}

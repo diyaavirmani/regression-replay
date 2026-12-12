@@ -1,0 +1,181 @@
+{
+  "schema_version": "1",
+  "run_id": "pyparsing-679-offline-bm25-20261212T102513Z-2e41a2",
+  "created_at": "2026-12-12T10:26:22.203+00:00",
+  "repository": "pyparsing/pyparsing",
+  "repository_url": "https://github.com/pyparsing/pyparsing",
+  "baseline": "d979037e1851d3535884989f00dd45f9ad6f28fd",
+  "candidate": "cd15b715182d2f8eb31ea1d511c3f755209ef35f",
+  "claim": {
+    "repository": "pyparsing/pyparsing",
+    "source_url": "https://github.com/pyparsing/pyparsing/issues/679",
+    "issue_title": "QuotedString: octal, \\x and \\u escape translation broken by f-string braces in unquote_scan_re",
+    "reported_symptom": "For octal, hex and `\\u` escapes it does not:\nq.parse_string(r'\"\\101\"')[0]    # '101',     expected 'A'",
+    "triggering_input": "q = QuotedString('\"', esc_char='\\\\')\nq.parse_string(r'\"\\101\"')[0]    # '101',     expected 'A'\nq.parse_string(r'\"\\x41\"')[0]    # 'x41',     expected 'A'",
+    "expected_behavior": "q.parse_string(r'\"\\101\"')[0]    # '101',     expected 'A'\nA regression test needs raw strings.",
+    "affected_component": "pyparsing.QuotedString escape translation (unquote_scan_re in core.py)",
+    "expected_failure": {
+      "observable": "assertion_mismatch",
+      "exception_types": [],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported raw octal escape",
+          "any_of": [
+            "r'\"\\101\"'"
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "QuotedString('\"', esc_char='\\\\').parse_string(r'\"\\101\"')[0] returns 'A'",
+    "uncertainty": [
+      "The report's \\u example line is garbled in the snapshot; it is not used."
+    ],
+    "clarification_required": null,
+    "out_of_scope": [
+      "the \\u and \\043 examples",
+      "escapes written in non-raw literals"
+    ],
+    "proof": null
+  },
+  "claim_fingerprint": "85cca50cc00d153505efeddd4153405793d413447a0d56c30a87a64a1564cc35",
+  "profile_fingerprint": "575578d8cf17bfd0fe1b3783d60c21e8a52b85f5fa19b09b37027636addb081b",
+  "pool_fingerprint": "da6aa9b3d95fe9b541c7cba6fe805467abd2efe8dce755c7d764d29c15ad84b1",
+  "candidate_count": 6,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "4f943f1b0e78afe5548cacb4fb40d3f51a97e66b0e791ce5bbab6958e63a33a8",
+      "pool_fingerprint": "da6aa9b3d95fe9b541c7cba6fe805467abd2efe8dce755c7d764d29c15ad84b1",
+      "candidate_count": 6,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringRawNumericEscapes",
+          "score": 6.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes",
+          "score": 5.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringRawNumericEscapes",
+          "score": 4.0,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringRawNumericEscapes",
+          "score": 3.0,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringRawNumericEscapes",
+          "score": 2.0,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringRawNumericEscapes",
+          "score": 1.0,
+          "rank": 5
+        }
+      ],
+      "latency_ms": 0.34,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "4f943f1b0e78afe5548cacb4fb40d3f51a97e66b0e791ce5bbab6958e63a33a8",
+      "pool_fingerprint": "da6aa9b3d95fe9b541c7cba6fe805467abd2efe8dce755c7d764d29c15ad84b1",
+      "candidate_count": 6,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes",
+          "score": 0.5756165,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringRawNumericEscapes",
+          "score": 0.56916064,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringRawNumericEscapes",
+          "score": 0.56916064,
+          "rank": 2
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringRawNumericEscapes",
+          "score": 0.56916064,
+          "rank": 3
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringRawNumericEscapes",
+          "score": 0.56285521,
+          "rank": 4
+        },
+        {
+          "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringRawNumericEscapes",
+          "score": 0.55067447,
+          "rank": 5
+        }
+      ],
+      "latency_ms": 2.173,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes",
+      "classname": "tests.test_unit.Test04_WithPackrat",
+      "name": "testQuotedStringRawNumericEscapes",
+      "test_file": "tests/test_unit.py",
+      "test_file_sha256": "f5c4535b940e2fa55c1014589741f53bb9707eb02289f8b7cd2419b7e572d443",
+      "overlays": [
+        {
+          "path": "tests/test_unit.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "f5c4535b940e2fa55c1014589741f53bb9707eb02289f8b7cd2419b7e572d443",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_unit.py\n+++ overlay/tests/test_unit.py\n@@ -6629,4 +6629,26 @@\n         )\n \n+    def testQuotedStringRawNumericEscapes(self):\n+        # Issue #679 - escape-sequence translation must see the raw\n+        # source text (the previous test expands the escapes in Python\n+        # before pyparsing does). The unquote regex is built from an\n+        # rf-string, so quantifiers must be written as {{n}}.\n+        quoted = pp.QuotedString('\"', esc_char=\"\\\\\")\n+        cases = [\n+            (r'\"\\101\"', \"A\"),\n+            (r'\"\\x41\"', \"A\"),\n+            (r'\"\\u0041\"', \"A\"),\n+            (r'\"\\043\"', \"#\"),\n+            (r'\"\\0\"', \"\\0\"),\n+        ]\n+        for src, expected in cases:\n+            with self.subTest(src=src):\n+                self.assertParseAndCheckList(\n+                    quoted,\n+                    src,\n+                    [expected],\n+                    f\"failed to translate raw numeric escape {src!r}\",\n+                )\n+\n     def testWordBoundaryExpressions(self):\n         ws = pp.WordStart()\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 6 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 600,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

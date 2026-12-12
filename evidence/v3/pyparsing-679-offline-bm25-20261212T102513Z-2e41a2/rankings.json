@@ -1,0 +1,88 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "4f943f1b0e78afe5548cacb4fb40d3f51a97e66b0e791ce5bbab6958e63a33a8",
+    "pool_fingerprint": "da6aa9b3d95fe9b541c7cba6fe805467abd2efe8dce755c7d764d29c15ad84b1",
+    "candidate_count": 6,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringRawNumericEscapes",
+        "score": 6.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes",
+        "score": 5.0,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringRawNumericEscapes",
+        "score": 4.0,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringRawNumericEscapes",
+        "score": 3.0,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringRawNumericEscapes",
+        "score": 2.0,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringRawNumericEscapes",
+        "score": 1.0,
+        "rank": 5
+      }
+    ],
+    "latency_ms": 0.34,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "4f943f1b0e78afe5548cacb4fb40d3f51a97e66b0e791ce5bbab6958e63a33a8",
+    "pool_fingerprint": "da6aa9b3d95fe9b541c7cba6fe805467abd2efe8dce755c7d764d29c15ad84b1",
+    "candidate_count": 6,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes",
+        "score": 0.5756165,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringRawNumericEscapes",
+        "score": 0.56916064,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringRawNumericEscapes",
+        "score": 0.56916064,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringRawNumericEscapes",
+        "score": 0.56916064,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringRawNumericEscapes",
+        "score": 0.56285521,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringRawNumericEscapes",
+        "score": 0.55067447,
+        "rank": 5
+      }
+    ],
+    "latency_ms": 2.173,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

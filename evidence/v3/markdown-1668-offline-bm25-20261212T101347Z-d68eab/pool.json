@@ -1,0 +1,44 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "baseline": "3d70cfccdc0b54c0783edd5e7d168c5d8bfc0b1e",
+  "candidate": "59f6dbc53bf4688c66ca832abb66c6a424f0626f",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_bigger_end",
+      "selector": "tests/test_syntax/inline/test_code.py::TestCode::test_bigger_end",
+      "framework": "pytest",
+      "path": "tests/test_syntax/inline/test_code.py",
+      "container": "tests.test_syntax.inline.test_code.TestCode",
+      "name": "test_bigger_end",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "316dc0e53b759159d758d6edbfaac65f195c915ddbde83adbe7691cca5142bf6"
+    },
+    {
+      "id": "pytest:tests/test_syntax/inline/test_code.py::TestCode::test_smaller_end",
+      "selector": "tests/test_syntax/inline/test_code.py::TestCode::test_smaller_end",
+      "framework": "pytest",
+      "path": "tests/test_syntax/inline/test_code.py",
+      "container": "tests.test_syntax.inline.test_code.TestCode",
+      "name": "test_smaller_end",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "316dc0e53b759159d758d6edbfaac65f195c915ddbde83adbe7691cca5142bf6"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: inlinepatterns, find_code_spans",
+    "changed test files: 1",
+    "static node IDs for 1 file(s): read from source; no repository code ran"
+  ]
+}

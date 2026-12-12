@@ -26,7 +26,7 @@ def site(tmp_path_factory):
     build = _build_module()
     out = tmp_path_factory.mktemp("site") / "_site"
     build.build(out)
-    data = json.loads((out / "assets" / "data.json").read_text())
+    data = json.loads((out / "assets" / "data.json").read_text(encoding="utf-8"))
     return build, out, data
 
 
@@ -52,7 +52,7 @@ def test_only_committed_files_are_published(site):
     if not (ROOT / ".git").exists():
         pytest.skip("not a Git checkout")
     tracked = set(subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, text=True,
-                                 check=True).stdout.split("\0"))
+                                 check=True, encoding="utf-8").stdout.split("\0"))
     generated = {"index.html", "assets/data.js", "assets/data.json"}
     for p in out.rglob("*"):
         rel = p.relative_to(out).as_posix()
@@ -64,17 +64,17 @@ def test_only_committed_files_are_published(site):
 def test_pages_use_relative_links_only(site):
     _, out, _ = site
     for name in ("index.html", "assets/app.js", "assets/site.css"):
-        text = (out / name).read_text()
+        text = (out / name).read_text(encoding="utf-8")
         assert 'href="/' not in text and "src=\"/" not in text and "url(/" not in text, name
 
 
 def test_recorded_runs_are_labelled_as_recordings(site):
     _, out, _ = site
-    page = (out / "index.html").read_text()
+    page = (out / "index.html").read_text(encoding="utf-8")
     assert "Interactive walkthrough of recorded runs" in page
     assert "The fix merged. Which issues can you close?" in page
     assert "Recorded, not live." in page
-    assert "Playback of a recorded run" in (out / "assets/app.js").read_text()
+    assert "Playback of a recorded run" in (out / "assets/app.js").read_text(encoding="utf-8")
 
 
 def test_models_and_defaults_match_the_code(site):
@@ -91,8 +91,8 @@ def test_models_and_defaults_match_the_code(site):
 def test_click_figures_come_from_the_evidence(site):
     _, _, data = site
     d = ROOT / "evidence/v2/click-3030/after_merge"
-    inv = json.loads((d / "investigation.json").read_text())
-    out = json.loads((d / "outcomes.json").read_text())
+    inv = json.loads((d / "investigation.json").read_text(encoding="utf-8"))
+    out = json.loads((d / "outcomes.json").read_text(encoding="utf-8"))
     c = data["v2"]["click"]
     assert c["counts"] == {"related": len(inv["related"]), "investigated": len(inv["selected"]),
                            "scenarios": len(inv["scenarios"]), "experiments": len(inv["experiments"]),
@@ -102,7 +102,7 @@ def test_click_figures_come_from_the_evidence(site):
     assert [(r["issue"], r["action"]) for r in c["recommendations"]] == \
         [(r.get("issue"), r["action"]) for r in out["recommendations"]]
     rerank = next(x for x in c["sie_calls"] if x["stage"] == "discovery.rerank")
-    recording = json.loads((ROOT / rerank["recording"]).read_text())
+    recording = json.loads((ROOT / rerank["recording"]).read_text(encoding="utf-8"))
     assert [s["score"] for s in rerank["output"]["items"]] == [s["score"] for s in recording["response"]["scores"]]
     assert rerank["request_id"] == recording["request_id"]
 
@@ -115,9 +115,9 @@ def test_contrast_results_match_the_engine(site):
     _, _, data = site
     for key, c in data["v2"].items():
         d = ROOT / "evidence" / "v2" / c["slug"] / c["perspective"]
-        inv = json.loads((d / "investigation.json").read_text())
+        inv = json.loads((d / "investigation.json").read_text(encoding="utf-8"))
         paths = sorted((d / "executions").glob("*/run-*/run.json"))
-        runs = [ExecutionRun.model_validate(json.loads(p.read_text())) for p in paths]
+        runs = [ExecutionRun.model_validate(json.loads(p.read_text(encoding="utf-8"))) for p in paths]
         versions = [VersionRef.model_validate(v) for v in inv["versions"]]
         specs = [ExperimentSpec.model_validate(e) for e in inv["experiments"] if e["role"] == "contrast"]
         assert [r["experiment_id"] for r in c["contrast_runs"]] == [s.id for s in specs], key
@@ -127,7 +127,7 @@ def test_contrast_results_match_the_engine(site):
                 [(w.version, w.sha, w.status, w.observed, w.executions) for w in want], spec.id
             for v in got["versions"]:
                 assert v["evidence"] == sorted(f"{p.parent.relative_to(ROOT).as_posix()}/" for p in paths
-                                               if json.loads(p.read_text())["version"] == v["version"])
+                                               if json.loads(p.read_text(encoding="utf-8"))["version"] == v["version"])
         assert c["experiments_per_run"] == sorted({len({o.experiment_id for o in r.observations}) for r in runs}), key
     click = data["v2"]["click"]
     for k in click["contrasts"]:
@@ -142,7 +142,7 @@ def test_v1_cases_come_from_the_evidence(site):
     _, _, data = site
     for key, run_id in (("kestra", "kestra-231-blind-sie-20261204T111441Z-096b44"),
                         ("humanize", "humanize-479-holdout-bm25-20261204T104059Z-869338")):
-        rep = json.loads((ROOT / "evidence" / run_id / "report.json").read_text())
+        rep = json.loads((ROOT / "evidence" / run_id / "report.json").read_text(encoding="utf-8"))
         r = data["v1"][key]
         assert r["verdict"] == rep["final_verdict"] and r["pool_size"] == rep["pool_size"]
         att, src = r["attempts"][0], rep["attempts"][0]
@@ -156,8 +156,8 @@ def test_v1_cases_come_from_the_evidence(site):
 
 def test_results_come_from_the_results_files(site):
     _, _, data = site
-    metrics = json.loads((ROOT / "benchmarks/results/metrics.json").read_text())
-    v2 = json.loads((ROOT / "benchmarks/v2/results.json").read_text())
+    metrics = json.loads((ROOT / "benchmarks/results/metrics.json").read_text(encoding="utf-8"))
+    v2 = json.loads((ROOT / "benchmarks/v2/results.json").read_text(encoding="utf-8"))
     r = data["results"]
     assert r["v1"]["top1_agreement"] == metrics["top1_agreement"]
     assert r["v1"]["verifier"]["attempt_level"] == metrics["verifier_comparison"]["attempt_level"]
@@ -171,7 +171,7 @@ def test_results_come_from_the_results_files(site):
 
 def test_blocked_actions_come_from_the_evidence(site):
     _, _, data = site
-    blocked = json.loads((ROOT / "evidence/blocked-push-20261204T104424Z-1e1696/blocked.json").read_text())
+    blocked = json.loads((ROOT / "evidence/blocked-push-20261204T104424Z-1e1696/blocked.json").read_text(encoding="utf-8"))
     assert data["safety"]["requests"] == blocked["requests"]
     assert data["safety"]["execution_launches"] == blocked["execution_launches"] == 0
 
@@ -179,13 +179,13 @@ def test_blocked_actions_come_from_the_evidence(site):
 def test_evidence_folders_get_listing_pages(site):
     _, out, data = site
     folder = data["v1"]["humanize"]["attempts"][0]["runs"][0]["dir"]
-    page = (out / folder / "index.html").read_text()
+    page = (out / folder / "index.html").read_text(encoding="utf-8")
     assert "Recorded evidence, published as committed." in page and "side.json" in page
 
 
 def _rendered(out: Path) -> dict:
     """The data the page actually loads: assets/data.js, not the JSON copy."""
-    text = (out / "assets" / "data.js").read_text()
+    text = (out / "assets" / "data.js").read_text(encoding="utf-8")
     return json.loads(text[text.index("{"):text.rindex("}") + 1])
 
 
@@ -231,7 +231,7 @@ def test_focus_report_comes_from_the_recorded_runs(site):
     assert focus["number"] == 3085
     assert [i["label"] for i in focus["invocations"]] == ["Original check", "Control"]
     base = ROOT / "evidence/v2/click-3030/after_merge"
-    runs = [json.loads(p.read_text()) for p in sorted((base / "executions").glob("*/run-*/run.json"))]
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((base / "executions").glob("*/run-*/run.json"))]
     for inv in focus["invocations"]:
         for res in inv["results"]:
             obs = [o for r in runs if r["version"] == res["version"] for o in r["observations"]
@@ -250,10 +250,10 @@ def test_test_replays_come_from_the_recorded_runs(site):
     assert list(items) == ["kestra-231", "kestra-208", "humanize-479"]
     for x in items.values():
         for run in x["runs"]:
-            rep = json.loads((ROOT / "evidence" / run["run_id"] / "report.json").read_text())
+            rep = json.loads((ROOT / "evidence" / run["run_id"] / "report.json").read_text(encoding="utf-8"))
             assert run["verdict"] == rep["final_verdict"], run["run_id"]
     sie = items["kestra-208"]["runs"][0]["attempts"][-1]
-    plan = json.loads((ROOT / "evidence" / items["kestra-208"]["runs"][0]["run_id"] / "plan.json").read_text())
+    plan = json.loads((ROOT / "evidence" / items["kestra-208"]["runs"][0]["run_id"] / "plan.json").read_text(encoding="utf-8"))
     assert sie["selection"]["strategy"] == "sie" and sie["selection"]["candidates"] == plan["candidate_count"]
     assert sie["rows"] == 7000 and sie["checked"]
     assert [r["role"] for r in items["kestra-208"]["runs"]] == ["blind", "guided"]
@@ -270,3 +270,220 @@ def test_optional_inputs_are_left_out_when_not_committed(site):
         assert (out / path).exists() == (data[key] is not None), key
         if data[key] is not None:
             assert data[key]["path"] == path
+
+
+# ------------------------------------------------------------------------- decision record, briefs and measurements
+def _rows(data: dict) -> dict:
+    return {r["id"]: r for r in data["measurements"]["rows"]}
+
+
+def test_measurements_come_from_the_results_files(site):
+    """One versioned source: the archived V1 figures from metrics.json, every re-check column from recheck.json."""
+    _, out, data = site
+    M, rows = data["measurements"], _rows(data)
+    assert len(rows) == len(M["rows"]) and M["schema"] == "regression-replay/measurements/1"
+    metrics = json.loads((ROOT / "benchmarks/results/metrics.json").read_text(encoding="utf-8"))
+    v1 = rows["v1-recorded"]["values"]
+    assert v1["verified"]["count"] == metrics["verified_executions"]["all"]
+    assert v1["distinct_fixes"]["count"] == len(metrics["distinct_fixes_verified"])
+    for r in M["rows"]:
+        assert r["basis"] and set(r["basis"]) <= set(M["basis"]), r["id"]
+        assert all((out / s).exists() for s in r["sources"]), r["id"]
+    for rid in ("retrospective", "synthetic"):
+        if rid in rows:
+            assert rows[rid]["counted"] is False and rows[rid]["family"] == "test_verification"
+    path = ROOT / "benchmarks/results/recheck.json"
+    if not path.exists():
+        assert "v2-recheck" not in rows
+        return
+    rc = json.loads(path.read_text(encoding="utf-8"))
+    assert v1["verdicts"] == rc["counts"]["recorded"]
+    assert rows["v2-recheck"]["values"]["verdicts"] == rc["counts"]["recomputed"]
+    assert rows["v2-recheck"]["rules"] == rc["rules"]["current"]
+    if rc["counts"].get("recomputed_v3"):
+        v3 = rows["v3-recheck"]
+        assert v3["values"]["verdicts"] == rc["counts"]["recomputed_v3"] and v3["rules"] == rc["rules"]["latest"]
+        assert v3["values"]["verified"]["count"] == sum(1 for a in rc["attempts"] if (a.get("v3") or {}).get("verdict") == "VERIFIED")
+    for rid in ("v1-recorded", "v2-recheck", "v3-recheck"):
+        if rid in rows:
+            v = rows[rid]["values"]
+            assert v["acceptable_verified"]["count"] + v["abstentions_on_acceptable"]["count"] == v["acceptable_verified"]["of"], rid
+
+
+def test_measurements_follow_recheck_json(tmp_path, monkeypatch):
+    """Change the rules v3 verdict of one attempt in memory (no committed file is touched): the v3 row changes."""
+    build = _build_module()
+    path = ROOT / build.RECHECK
+    if not path.exists():
+        pytest.skip("recheck.json is not committed")
+    before = path.read_bytes()
+    real_load = build.load
+
+    def modified(p):
+        value = real_load(p)
+        if Path(p) == path and (value["counts"] or {}).get("recomputed_v3"):
+            a = next(a for a in value["attempts"] if (a.get("v3") or {}).get("verdict") == "VERIFIED")
+            a["v3"]["verdict"] = "UNVERIFIED"
+            value["counts"]["recomputed_v3"]["VERIFIED"] -= 1
+            value["counts"]["recomputed_v3"]["UNVERIFIED"] = value["counts"]["recomputed_v3"].get("UNVERIFIED", 0) + 1
+        return value
+
+    plain = tmp_path / "plain"
+    build.build(plain)
+    monkeypatch.setattr(build, "load", modified)
+    changed = tmp_path / "changed"
+    build.build(changed)
+    a, b = _rows(_rendered(plain)), _rows(_rendered(changed))
+    if "v3-recheck" not in a:
+        pytest.skip("recheck.json has no rules v3 column")
+    assert b["v3-recheck"]["values"]["verified"]["count"] == a["v3-recheck"]["values"]["verified"]["count"] - 1
+    assert b["v2-recheck"] == a["v2-recheck"]
+    assert path.read_bytes() == before
+
+
+def test_decision_rows_and_tones_cover_the_record(site):
+    """Each investigation's decision measurement repeats decision.json; every status has exactly one tone."""
+    build, _, data = site
+    assert set(build.STATUS_TONE) == set(build.DECISION.STATUS)
+    assert set(build.STATUS_TONE.values()) <= {"ok", "warn", "bad", "muted", "info"}
+    rows = _rows(data)
+    for key, case in data["v2"].items():
+        dec = case["decision"]
+        assert dec["tones"] == build.STATUS_TONE and set(dec["status_labels"]) == set(build.STATUS_TONE), key
+        v = rows[f"decision-{key}"]["values"]
+        k = dec["counts"]
+        assert (v["selected"], v["closure_supported"], v["closure_withheld"], v["review_required"]) == \
+            (k["selected"], k["closure_supported"], k["closure_withheld"], k["review_required"]), key
+        assert v["scope_status"] == dec["scope_status"], key
+        for i in dec["issues"]:
+            ev = i["evidence"]
+            assert ev["settled_observations"] <= ev["planned_observations"], (key, i["number"])
+
+
+def test_issue_briefs_come_from_the_saved_snapshots(site):
+    """#3084's inputs keep their origin (report body versus a file linked from a comment); #3085's duplicate chain
+    and its primary check and control are read from the saved GitHub comments and the plan."""
+    _, out, data = site
+    click = data["v2"]["click"]
+    b84, b85 = click["briefs"]["3084"], click["briefs"]["3085"]
+    kinds = {s["kind"]: s for s in b84["sources"]}
+    assert set(kinds) == {"report", "linked_file"}
+    assert kinds["report"]["scenarios"] == ["i3084_s1"]
+    linked = kinds["linked_file"]
+    assert "mkdocs/__main__.py" in linked["label"] and "pawamoy" in linked["label"]
+    assert linked["via_url"].startswith("https://github.com/pallets/click/issues/3084#issuecomment-")
+    assert "i3084_s1" not in linked["scenarios"] and linked["scenarios"]
+    dup = b85["duplicate"]
+    comments = json.loads((out / dup["source"]).read_text(encoding="utf-8"))["data"]
+    said = next(c for c in comments if f"duplicate of #{dup['of']}" in c["body"])
+    assert (dup["of"], dup["by"], dup["at"]) == (3084, said["user"]["login"], said["created_at"])
+    assert dup["target"]["state"] == "closed" and dup["target"]["closed_at"]
+    assert b84["duplicates"] == [3085]
+    roles = {c["experiment_id"]: c["role"] for c in b85["checks"]}
+    assert b85["timeline"] == {"primary": "i3085_s1", "control": "i3085_s1_given"}
+    assert roles == {"i3085_s1": "scenario", "i3085_s1_given": "control"}
+    assert "hello --name" in b85["transcripts"]
+    # zero-planned issues carry no checks and no timeline, so the page shows no repeats or results for them
+    for i in click["decision"]["issues"]:
+        if not i["evidence"]["planned"]:
+            assert not click["briefs"][str(i["number"])]["checks"] and click["briefs"][str(i["number"])]["timeline"] is None
+
+
+def test_pages_carry_a_content_security_policy(site):
+    """No inline script or style attribute anywhere; the folder listings pin their one stylesheet by hash."""
+    _, out, data = site
+    index = (out / "index.html").read_text(encoding="utf-8")
+    policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', index).group(1)
+    assert "script-src 'self'" in policy and "style-src 'self'" in policy and "unsafe" not in policy
+    assert "object-src 'none'" in policy and "base-uri 'none'" in policy
+    assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", index), "inline script"
+    assert " style=" not in index
+    for name in ("app.js", "review.js", "shared.js"):
+        js = (ROOT / "site" / "assets" / name).read_text(encoding="utf-8")
+        assert 'style="' not in js, name
+    folder = data["v1"]["humanize"]["attempts"][0]["runs"][0]["dir"]
+    page = (out / folder / "index.html").read_text(encoding="utf-8")
+    css = re.search(r"<style>(.*?)</style>", page, re.S).group(1)
+    import base64
+    import hashlib
+    pinned = "'sha256-" + base64.b64encode(hashlib.sha256(css.encode()).digest()).decode() + "'"
+    assert f"default-src 'none'; style-src {pinned};" in page and "<script" not in page
+
+
+def test_data_json_is_compact_and_equals_the_page_data(site):
+    _, out, data = site
+    text = (out / "assets" / "data.json").read_text(encoding="utf-8")
+    assert "\n " not in text and text.endswith("\n")
+    assert _rendered(out) == data
+
+
+def test_workspace_has_no_hand_written_case_text():
+    """The workspace derives every case sentence from the data; no hand-written story or repeat wording remains."""
+    review = (ROOT / "site" / "assets" / "review.js").read_text(encoding="utf-8")
+    assert "timesWord(cnt.repeats)" not in review
+    assert not re.search(r"\bconst story\s*=", review)
+
+
+def test_screenshot_sizes_match_the_images():
+    """Lazy screenshots reserve their space with the image's own size, so nothing below them moves when they load."""
+    import struct
+    app = (ROOT / "site" / "assets" / "app.js").read_text(encoding="utf-8")
+    sizes = re.findall(r'src="(docs/img/[^"$]+\.png)" width="(\d+)" height="(\d+)"', app)
+    sizes += re.findall(r'"(docs/img/[^"]+\.png)": \[(\d+), (\d+)\]', app)
+    assert sizes
+    for path, w, h in sizes:
+        head = (ROOT / path).read_bytes()[:24]
+        assert struct.unpack(">II", head[16:24]) == (int(w), int(h)), path
+
+
+def test_shared_links_reject_script_urls():
+    """Both views build links through shared.js: only fragments, https: URLs and relative paths pass."""
+    shared = (ROOT / "site" / "assets" / "shared.js").read_text(encoding="utf-8")
+    assert "const safeHref" in shared and "esc(safeHref(href))" in shared
+    assert '!/^[a-z][a-z0-9+.-]*:/i.test(h)' in shared and 'return "#";' in shared
+    app = (ROOT / "site" / "assets" / "app.js").read_text(encoding="utf-8")
+    review = (ROOT / "site" / "assets" / "review.js").read_text(encoding="utf-8")
+    assert "const safeHref = RR.safeHref;" in app and "createReviewWorkspace(D, { esc, safeHref" in app
+    assert "{ esc, safeHref, theme }" in review and "esc(safeHref(url))" in review
+
+
+def test_readme_recheck_table_agrees_with_the_measurements(site):
+    """The README's re-check table (written by benchmarks/recheck.py) shows the same figures as the dashboard's one
+    measurement source. It has no rules v3 column yet; the dashboard shows v3 from recheck.json."""
+    _, _, data = site
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    if "| Measure | As recorded (rules v1) |" not in readme or "v2-recheck" not in _rows(data):
+        pytest.skip("no re-check table in the README")
+    block = readme[readme.index("| Measure | As recorded (rules v1) |"):readme.index("<!-- recheck-results:end -->")]
+    table = {}
+    for line in block.splitlines():
+        cells = [c.strip().strip("*").strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 4:
+            table[cells[0]] = cells[1:]
+    rows = _rows(data)
+    v1, v2, rg = (rows[k]["values"] for k in ("v1-recorded", "v2-recheck", "red-to-green"))
+    pair = lambda v: f"{v['count']} of {v['of']}"  # noqa: E731
+    verdicts = lambda v: " / ".join(str(v["verdicts"].get(k, 0)) for k in ("VERIFIED", "UNVERIFIED", "NOT_DEMONSTRATED"))  # noqa: E731
+    assert table["False verifications on control attempts"] == [pair(v1["false_on_control_attempts"]), pair(v2["false_on_control_attempts"]), pair(rg["false_on_control_attempts"])]
+    assert table["Distinct control tests accepted"] == [pair(v1["false_on_distinct_controls"]), pair(v2["false_on_distinct_controls"]), pair(rg["false_on_distinct_controls"])]
+    assert table["Distinct real fixes verified under the approved claim"][:2] == [pair(v1["distinct_fixes"]), pair(v2["distinct_fixes"])]
+    assert table["Attempts VERIFIED / UNVERIFIED / NOT_DEMONSTRATED"][:2] == [verdicts(v1), verdicts(v2)]
+
+
+def test_retrieval_rows_come_from_the_committed_ablation_and_recordings():
+    """The retrieval and recovery rows quote the committed results; the charged credits are summed from the
+    recordings and never typed in."""
+    build = _build_module()
+    rows = {r["id"]: r for r in build._retrieval_measurements()}
+    ab = json.loads((ROOT / "benchmarks/results/retrieval_ablation.json").read_text(encoding="utf-8"))
+    for name, arm in ab["v1"]["arms"].items():
+        hits = arm["top1_hits"]
+        assert f"{name} {hits['numerator']}/{hits['denominator']}" in rows["retrieval-v1"]["values"]["figures"]
+    recs = [json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "benchmarks/results/sie-ablation").glob("*.json")
+            if not p.name.startswith("budget-")]
+    charged = sum(float(r["credits"]) for r in recs)
+    assert f"{len(recs)} requests" in rows["retrieval-sie-cost"]["values"]["figures"]
+    assert f"{charged:.1f} credits charged" in rows["retrieval-sie-cost"]["values"]["figures"]
+    assert all(not r["counted"] for r in rows.values())
+    assert "same next test as BM25" in rows["recovery-sie"]["values"]["figures"]
+    assert all((ROOT / s).is_file() for r in rows.values() for s in r["sources"])

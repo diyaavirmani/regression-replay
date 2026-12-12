@@ -1,0 +1,60 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "baseline": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+  "candidate": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+      "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+      "framework": "pytest",
+      "path": "tests/test_syntax/blocks/test_html_blocks.py",
+      "container": "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks",
+      "name": "test_unterminated_endtag_in_code_span",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82"
+    },
+    {
+      "id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+      "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+      "framework": "pytest",
+      "path": "tests/test_syntax/blocks/test_html_blocks.py",
+      "container": "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks",
+      "name": "test_additional_tail_cases",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82"
+    },
+    {
+      "id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+      "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+      "framework": "pytest",
+      "path": "tests/test_syntax/blocks/test_html_blocks.py",
+      "container": "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks",
+      "name": "test_unterminated_endtag",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 2,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: htmlparser",
+    "changed test files: 1",
+    "static node IDs for 1 file(s): read from source; no repository code ran"
+  ]
+}

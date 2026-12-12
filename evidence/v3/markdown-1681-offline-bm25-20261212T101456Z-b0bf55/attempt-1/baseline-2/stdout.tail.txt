@@ -1,0 +1,60 @@
+tests/test_syntax/extensions/test_footnotes.py F                         [100%]
+
+=================================== FAILURES ===================================
+__ TestFootnotes.test_indented_footnote_definition_within_footnote_definition __
+
+self = <tests.test_syntax.extensions.test_footnotes.TestFootnotes testMethod=test_indented_footnote_definition_within_footnote_definition>
+
+    def test_indented_footnote_definition_within_footnote_definition(self):
+        """Test an indented footnote definition within a footnote definition.
+    
+        Footnote definitions are not recognized within a footnote definition
+        (matching PHP Markdown Extra): the nested definition remains as text
+        in the parent footnote rather than being dropped or extracted.
+        """
+    
+>       self.assertMarkdownRenders(
+            self.dedent(
+                """
+                Main[^1].
+    
+                [^1]: First
+    
+                    [^2]: Second
+                """
+            ),
+            '<p>Main<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>\n'
+            '<div class="footnote">\n'
+            '<hr />\n'
+            '<ol>\n'
+            '<li id="fn:1">\n'
+            '<p>First</p>\n'
+            '<p>[^2]: Second&#160;<a class="footnote-backref" href="#fnref:1" '
+            'title="Jump back to footnote 1 in the text">&#8617;</a></p>\n'
+            '</li>\n'
+            '</ol>\n'
+            '</div>'
+        )
+
+tests/test_syntax/extensions/test_footnotes.py:642: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:77: in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+E   AssertionError: '<p>M[133 chars]First&#160;<a class="footnote-backref" href="#[86 chars]div>' != '<p>M[133 chars]First</p>\n<p>[^2]: Second&#160;<a class="foot[107 chars]div>'
+E     <p>Main<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
+E     <div class="footnote">
+E     <hr />
+E     <ol>
+E     <li id="fn:1">
+E   + <p>First</p>
+E   - <p>First&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+E   ?    ^^^^^
+E   + <p>[^2]: Second&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+E   ?    ^^^^^^^^^^^^
+E     </li>
+E     </ol>
+E     </div>
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition
+============================== 1 failed in 0.26s ===============================

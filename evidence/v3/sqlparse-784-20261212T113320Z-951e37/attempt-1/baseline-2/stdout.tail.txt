@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_split.py F                                                    [100%]
+
+=================================== FAILURES ===================================
+______________________ test_split_multiple_case_in_begin _______________________
+
+load_file = <function load_file.<locals>.make_load_file at 0x7f933af632e0>
+
+    def test_split_multiple_case_in_begin(load_file):  # issue784
+>       stmts = sqlparse.split(load_file('multiple_case_in_begin.sql'))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_split.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+filename = 'multiple_case_in_begin.sql', encoding = 'utf-8'
+
+    def make_load_file(filename, encoding='utf-8'):
+        # https://stackoverflow.com/questions/18011902/py-test-pass-a-parameter-to-a-fixture-function
+        # Alternate solution is to use parametrization `indirect=True`
+        # https://stackoverflow.com/questions/18011902/py-test-pass-a-parameter-to-a-fixture-function/33879151#33879151
+        # Syntax is noisy and requires specific variable names
+        # And seems to be limited to only 1 argument.
+>       with open(filepath(filename), encoding=encoding) as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/work/tests/files/multiple_case_in_begin.sql'
+
+tests/conftest.py:36: FileNotFoundError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_split.py::test_split_multiple_case_in_begin - FileNotFoundE...
+============================== 1 failed in 0.24s ===============================

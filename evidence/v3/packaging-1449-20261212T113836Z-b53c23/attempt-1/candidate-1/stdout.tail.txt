@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+sysconfig platform: linux-x86_64
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_requirements.py .                                             [100%]
+
+==================================== PASSES ====================================
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested
+============================== 1 passed in 0.71s ===============================

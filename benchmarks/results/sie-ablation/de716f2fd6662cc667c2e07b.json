@@ -1,0 +1,653 @@
+{
+ "request_digest": "de716f2fd6662cc667c2e07bceab552c4bfeb76062d6775f6b7af61444bb5a77",
+ "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+ "model": "Qwen/Qwen3-Reranker-4B",
+ "stage": "discovery.ablation",
+ "recorded_at": "2026-12-12T11:21:13+00:00",
+ "request_id": "01a269fc-510b-7ee2-b1e2-5711cdab1b87",
+ "input_tokens": 43035,
+ "credits": 153.0,
+ "latency_ms": 2033.8,
+ "headers": {
+  "X-Inference-Time": "279.2",
+  "X-Queue-Publish-Time": "0.2",
+  "X-Queue-Time": "342.7",
+  "X-Queue-Wait-Time": "393.3",
+  "X-Sie-Credits-Debited": "153",
+  "X-Sie-Credits-Debited-Decimal": "153.000000",
+  "X-Sie-Request-Id": "01a269fc-510b-7ee2-b1e2-5711cdab1b87",
+  "X-Sie-Units-Content-Input-Tokens": "35778",
+  "X-Sie-Units-Input-Tokens": "43035",
+  "X-Sie-Units-Pairs": "123",
+  "X-Tokenization-Time": "0.2"
+ },
+ "response": {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "scores": [
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+    "score": 0.9984013438224792,
+    "rank": 0
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithExtendedJson",
+    "score": 0.9936165809631348,
+    "rank": 1
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+    "score": 0.992662787437439,
+    "rank": 2
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
+    "score": 0.9811235070228577,
+    "rank": 3
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperIsMalformed",
+    "score": 0.958063006401062,
+    "rank": 4
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithNestedIdWrittenLast",
+    "score": 0.9236592650413513,
+    "rank": 5
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.run",
+    "score": 0.9218358397483826,
+    "rank": 6
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.triggerWithExtendedJsonObjectIdsWrapsObjectIds",
+    "score": 0.8547642827033997,
+    "rank": 7
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldGenerateIdWhenIdKeyFieldIsNull",
+    "score": 0.8247551918029785,
+    "rank": 8
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.failedWriteReportsTheRecordAndWhatWasApplied",
+    "score": 0.7545156478881836,
+    "rank": 9
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.loadWritesTheExtendedJsonBackAsTheSameType",
+    "score": 0.6855223774909973,
+    "rank": 10
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldAcceptOidWrapperAsIdKey",
+    "score": 0.6712369918823242,
+    "rank": 11
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBsonTypesWhenFieldsAreExtendedJsonWrappers",
+    "score": 0.6296424865722656,
+    "rank": 12
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKey",
+    "score": 0.6213964223861694,
+    "rank": 13
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.findWithExtendedJsonObjectIdsWrapsObjectIds",
+    "score": 0.5756867527961731,
+    "rank": 14
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.extendedJsonObjectIdsWrapObjectIds",
+    "score": 0.5298697352409363,
+    "rank": 15
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyId",
+    "score": 0.5221136808395386,
+    "rank": 16
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.findStoreThenLoadKeepsObjectIds",
+    "score": 0.46662721037864685,
+    "rank": 17
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbServiceTest.otherTypesAreRelaxedExtendedJson",
+    "score": 0.45631611347198486,
+    "rank": 18
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithIdKeyIdNotRemoved",
+    "score": 0.4059656858444214,
+    "rank": 19
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOtherExtendedJsonWrappers",
+    "score": 0.3602191209793091,
+    "rank": 20
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldGenerateIdWhenExplicitUnderscoreIdIsNullWithoutIdKey",
+    "score": 0.26933199167251587,
+    "rank": 21
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldGenerateIdWhenIdKeyFieldIsMissing",
+    "score": 0.24600529670715332,
+    "rank": 22
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepOrdinaryAndNativeValuesWhenNotExtendedJson",
+    "score": 0.17712122201919556,
+    "rank": 23
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepDbRefAsDocument",
+    "score": 0.15349291265010834,
+    "rank": 24
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.aggregateReturnsTheSameValuesOnEveryPath",
+    "score": 0.1378166526556015,
+    "rank": 25
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithCustomStringNumericAndMissingIdKey",
+    "score": 0.1335633546113968,
+    "rank": 26
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.findReturnsTheSameValuesOnEveryPath",
+    "score": 0.12711264193058014,
+    "rank": 27
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.BsonTypesTest.triggerReturnsTheSameValues",
+    "score": 0.12055522948503494,
+    "rank": 28
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.idKeyMissingOnRecordsCarryingIdDoesNotWarn",
+    "score": 0.1021086722612381,
+    "rank": 29
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.idKeyMissingWarnsOnlyForRecordsWithoutId",
+    "score": 0.100779689848423,
+    "rank": 30
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectInvalidBigIntegerInSecondRecordWithNestedFieldPath",
+    "score": 0.0781136006116867,
+    "rank": 31
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadAcceptsAnExtendedJsonWrapperAtLevel101",
+    "score": 0.07242525368928909,
+    "rank": 32
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.runWithOffsetDateTimeAndBigIntegerInSecondRecord",
+    "score": 0.06951478123664856,
+    "rank": 33
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldAcceptNumericAsIdKey",
+    "score": 0.05849084258079529,
+    "rank": 34
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldAcceptCustomStringAsIdKey",
+    "score": 0.0443531833589077,
+    "rank": 35
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullInsideAnArrayStaysInTheDocument",
+    "score": 0.043639250099658966,
+    "rank": 36
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.retryWithoutIdKeyInsertsRecordsWithoutIdAgain",
+    "score": 0.03947116434574127,
+    "rank": 37
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRetainCustomIdWhenIdKeyIsUnderscoreId",
+    "score": 0.035368699580430984,
+    "rank": 38
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectBigIntegerRequiringPrecisionLossWithRecordAndField",
+    "score": 0.02011147327721119,
+    "rank": 39
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.retryWithExistingIdAndMissingIdKeyFailsWithDuplicateKey",
+    "score": 0.019382843747735023,
+    "rank": 40
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeInsideNestedMap",
+    "score": 0.01696295291185379,
+    "rank": 41
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectBigIntegerOutsideDecimal128RangeWithRecordAndField",
+    "score": 0.015011705458164215,
+    "rank": 42
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepBinarySubtypeWhenMappedDocumentIsReloaded",
+    "score": 0.01386011578142643,
+    "rank": 43
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.retryWithIdKeyFailsOnTheFirstRecordAlreadyWritten",
+    "score": 0.012864185497164726,
+    "rank": 44
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeEquivalentInstantsAsIdenticalBsonDates",
+    "score": 0.012433551251888275,
+    "rank": 45
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeInsideListOfNestedMaps",
+    "score": 0.009496384300291538,
+    "rank": 46
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.aggregateJsonStringKeepsANull",
+    "score": 0.008127015084028244,
+    "rank": 47
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeZonedDateTimeAsUtcBsonDate",
+    "score": 0.007994375191628933,
+    "rank": 48
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldRejectIntegerBeyondMaximumFiniteDecimal128InBothSigns",
+    "score": 0.007579800207167864,
+    "rank": 49
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeInsideNestedList",
+    "score": 0.007116307038813829,
+    "rank": 50
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeOffsetDateTimeAsUtcBsonDate",
+    "score": 0.007041033357381821,
+    "rank": 51
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeThirtyFourDigitBigIntegerAsDecimal128",
+    "score": 0.0068742623552680016,
+    "rank": 52
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullDocumentField",
+    "score": 0.00608126912266016,
+    "rank": 53
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadAcceptsExactlyTheLimit",
+    "score": 0.005401096772402525,
+    "rank": 54
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadAcceptsARecordNestedWithinTheLimit",
+    "score": 0.0052684335969388485,
+    "rank": 55
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.ChunkValidationTest.chunkOneSatisfiesMinConstraint",
+    "score": 0.004745627753436565,
+    "rank": 56
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.UnacknowledgedWriteTest.insertOneUnacknowledged",
+    "score": 0.004442977719008923,
+    "rank": 57
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeNegativeOffsetDateTimeAsUtcBsonDate",
+    "score": 0.003967957105487585,
+    "rank": 58
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullSetEntryStaysInTheDocument",
+    "score": 0.0035196857061237097,
+    "rank": 59
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.ChunkValidationTest.chunkNegativeRejectedOnWorkerWithClearMessage",
+    "score": 0.003400771412998438,
+    "rank": 60
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.parseDoesNotOverflowTheStackOnAnyExtendedJsonWrapper",
+    "score": 0.0033909569028764963,
+    "rank": 61
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeSmallPositiveBigIntegerAsDecimal128",
+    "score": 0.0024652250576764345,
+    "rank": 62
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeNegativeBigIntegerAsDecimal128",
+    "score": 0.002364852698519826,
+    "rank": 63
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.stringFormStillParsesANull",
+    "score": 0.0022114503663033247,
+    "rank": 64
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkAcceptsADocumentNestedWithinTheLimit",
+    "score": 0.0018689854769036174,
+    "rank": 65
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadTest.oversizedDocumentInMiddleOfChunkReportsAccurateAppliedCount",
+    "score": 0.0018339217640459538,
+    "rank": 66
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.ChunkValidationTest.chunkZeroRejectedOnWorkerWithClearMessage",
+    "score": 0.0016407787334173918,
+    "rank": 67
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerWithRemovableTrailingZerosAsDecimal128",
+    "score": 0.001589882536791265,
+    "rank": 68
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadRejectsOneLevelPastTheLimit",
+    "score": 0.0014094333164393902,
+    "rank": 69
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.insertOneAcceptsAShallowCodeScopeString",
+    "score": 0.0014092001365497708,
+    "rank": 70
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerInsideNestedMap",
+    "score": 0.0012275020126253366,
+    "rank": 71
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkUpdateOperatorLevelIsNotCounted",
+    "score": 0.0011826327536255121,
+    "rank": 72
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadRejectsARecordNestedPastTheLimit",
+    "score": 0.0011554756201803684,
+    "rank": 73
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithStore",
+    "score": 0.0010561953531578183,
+    "rank": 74
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkShorthandInsertOneIsMeasuredWithoutTheOperationLevel",
+    "score": 0.0010521848453208804,
+    "rank": 75
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.ChunkValidationTest.chunkNegativeViolatesMinConstraint",
+    "score": 0.0010162577964365482,
+    "rank": 76
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeMaximumFiniteDecimal128IntegerInBothSigns",
+    "score": 0.0009227317059412599,
+    "rank": 77
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkMeasuresACodeScopeBetweenOneHundredAndTheLineLimit",
+    "score": 0.0008830996230244637,
+    "rank": 78
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.abbreviatePathKeepsShortPathsAndShortensLongOnes",
+    "score": 0.0008331635617651045,
+    "rank": 79
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.UnacknowledgedWriteTest.loadUnacknowledged",
+    "score": 0.0008129550260491669,
+    "rank": 80
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.ChunkValidationTest.chunkZeroViolatesMinConstraint",
+    "score": 0.0008049234165810049,
+    "rank": 81
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.loadErrorShortensALongFieldPath",
+    "score": 0.0007900852942839265,
+    "rank": 82
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerAtMaximumAdjustedExponentAsDecimal128",
+    "score": 0.0007751551456749439,
+    "rank": 83
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerInsideListOfNestedMaps",
+    "score": 0.0007339773001149297,
+    "rank": 84
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldEncodeBigIntegerInsideNestedList",
+    "score": 0.0006976176518946886,
+    "rank": 85
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.parseCountsExactlyTheDocumentLevels",
+    "score": 0.0006475517293438315,
+    "rank": 86
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.nullFilterEntryStaysInTheDocument",
+    "score": 0.0006465931073762476,
+    "rank": 87
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.fetchOneReturnsASingleRow",
+    "score": 0.0006312838522717357,
+    "rank": 88
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkRejectsADeepFilter",
+    "score": 0.0005519120022654533,
+    "rank": 89
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkAcceptsExactlyTheLimitAndRejectsOneLevelPastIt",
+    "score": 0.0005473196506500244,
+    "rank": 90
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testComplexPipeline",
+    "score": 0.0005232202238403261,
+    "rank": 91
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbServiceTest.scalarIds",
+    "score": 0.0004935968318022788,
+    "rank": 92
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkIgnoresBracketsInsideStrings",
+    "score": 0.0004746236081700772,
+    "rank": 93
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkAcceptsAShallowCodeScope",
+    "score": 0.0004317869897931814,
+    "rank": 94
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.findRejectsADeepFilter",
+    "score": 0.0003576659073587507,
+    "rank": 95
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.UnacknowledgedWriteTest.bulkUnacknowledged",
+    "score": 0.00031230677268467844,
+    "rank": 96
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.UnacknowledgedWriteTest.deleteUnacknowledged",
+    "score": 0.00030999165028333664,
+    "rank": 97
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.UnacknowledgedWriteTest.updateUnacknowledged",
+    "score": 0.0003007538034580648,
+    "rank": 98
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.insertOneRejectsADeepDocument",
+    "score": 0.00030013747164048254,
+    "rank": 99
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInData",
+    "score": 0.0002970164059661329,
+    "rank": 100
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkRejectsALineNestedPastTheLimit",
+    "score": 0.00027237931499257684,
+    "rank": 101
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkCountsDepthAfterASingleQuotedStringHoldingClosers",
+    "score": 0.00026060035452246666,
+    "rank": 102
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.mapFormPipelineStillRenders",
+    "score": 0.00023364901426248252,
+    "rank": 103
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.queueSerializationKeepsANullFilter",
+    "score": 0.00022041023476049304,
+    "rank": 104
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.updateWithEmptySetFails",
+    "score": 0.00021388393361121416,
+    "rank": 105
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkCountsDepthAfterARegexLiteralHoldingClosers",
+    "score": 0.00020161001884844154,
+    "rank": 106
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.insertOneRejectsADeepCodeScopeString",
+    "score": 0.00018877783440984786,
+    "rank": 107
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.NestingDepthTest.bulkRejectsADeepCodeScope",
+    "score": 0.00018614910368341953,
+    "rank": 108
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbServiceTest.legacyUuidAndOtherBinariesStayRaw",
+    "score": 0.0001247608452104032,
+    "rank": 109
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.noneReturnsOnlyTheSize",
+    "score": 0.0001050173887051642,
+    "rank": 110
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbServiceTest.mapKeepsTheBinarySubtype",
+    "score": 0.00010280620335834101,
+    "rank": 111
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbNullValueTest.deleteManyWithEmptyMapFilterFails",
+    "score": 7.697002001805231e-05,
+    "rank": 112
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithLookup",
+    "score": 5.8936726418323815e-05,
+    "rank": 113
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.doesNotEvaluateExpressionsFoundInDataWithExpressionPipeline",
+    "score": 5.87245958740823e-05,
+    "rank": 114
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testProjection",
+    "score": 4.312799865147099e-05,
+    "rank": 115
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testEmptyPipeline",
+    "score": 3.228517743991688e-05,
+    "rank": 116
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testWithMaxTimeMs",
+    "score": 3.145598020637408e-05,
+    "rank": 117
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testSimpleAggregation",
+    "score": 2.5515892048133537e-05,
+    "rank": 118
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.MongoDbServiceTest.standardUuidIsItsCanonicalString",
+    "score": 1.5353274648077786e-05,
+    "rank": 119
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.testGroupByAuthor",
+    "score": 7.85109841672238e-06,
+    "rank": 120
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseTrueIsSentToTheServer",
+    "score": 7.345696758420672e-06,
+    "rank": 121
+   },
+   {
+    "item_id": "junit:io.kestra.plugin.mongodb.AggregateTest.allowDiskUseFalseIsSentToTheServer",
+    "score": 6.719993962178705e-06,
+    "rank": 122
+   }
+  ],
+  "usage": {
+   "input_tokens": 43035,
+   "input_tokens_details": {
+    "content_tokens": 35778
+   },
+   "credits_charged": 153,
+   "credits_charged_decimal": "153.000000",
+   "rate_book_version": "2026-12-03-production-bootstrap-v70"
+  }
+ }
+}

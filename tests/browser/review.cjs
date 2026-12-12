@@ -378,7 +378,7 @@ async function newPaths(page, data, check, go) {
 
 (async () => {
   const data = await (await fetch(base + "assets/data.json")).json();
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   try {
     for (const [width, scheme] of [
       [1440, "light"],

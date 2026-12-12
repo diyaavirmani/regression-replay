@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+sysconfig platform: linux-x86_64
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_ranges.py F                                                   [100%]
+
+=================================== FAILURES ===================================
+____________________ test_pickle_has_no_private_references _____________________
+
+    def test_pickle_has_no_private_references() -> None:
+        original = ~vr(">1.0a1,!=1.5,<2")
+>       data = pickle.dumps(original, pickle.HIGHEST_PROTOCOL)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: Can't get local object '_make_below_after_locals.<locals>.below'
+
+original   = <VersionRange '(-inf, 1.0a1[AFTER_POSTS]] | [1.5, 1.5[AFTER_LOCALS]] | [2.dev0, +inf)'>
+
+tests/test_ranges.py:3025: AttributeError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_ranges.py::test_pickle_has_no_private_references - Attribut...
+============================== 1 failed in 1.63s ===============================

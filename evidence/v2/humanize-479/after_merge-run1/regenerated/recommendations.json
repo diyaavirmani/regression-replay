@@ -8,10 +8,13 @@
     "i524_s3",
     "i524_s5"
    ],
-   "action": "Keep open for further investigation",
+   "action": "Run the planned experiments before deciding",
    "reasons": [
-    "i524_s3: INCONCLUSIVE (no version produced usable evidence)",
-    "i524_s5: INCONCLUSIVE (no version produced usable evidence)"
+    "required evidence incomplete: 0 of 60 planned observations have a valid result",
+    "the runs recorded observations for this report, but none of them is valid evidence",
+    "4.15.0 repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "4.15.0 repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "4.16.0 repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again"
    ],
    "draft_response": ""
   },

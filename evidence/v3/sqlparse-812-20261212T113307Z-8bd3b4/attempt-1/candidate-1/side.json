@@ -1,0 +1,68 @@
+{
+  "side": "candidate",
+  "repeat": 1,
+  "revision": "e92a032c81d51a6645b4f8c32470481894818ba0",
+  "selector": "tests/test_split.py::test_split_if_exists_in_begin_end",
+  "test_file": "tests/test_split.py",
+  "test_file_sha256": "abd93fe666af6da618a71af574d8a94a7fdcb46f57580b026d782dc4819c2ed9",
+  "overlay_digest": "abd93fe666af6da618a71af574d8a94a7fdcb46f57580b026d782dc4819c2ed9",
+  "started_at": "2026-12-12T12:10:53.910+00:00",
+  "finished_at": "2026-12-12T12:10:59.997+00:00",
+  "duration_s": 6.087,
+  "exit_code": 0,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "b9919635294cfa52aa4d7e5e3f3d73806f1a7f3ef7013624d68976cb0460706a"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_split",
+      "name": "test_split_if_exists_in_begin_end",
+      "status": "passed",
+      "duration_s": 0.015,
+      "failure_type": null,
+      "failure_message": null,
+      "failure_location": null,
+      "failing_line": null,
+      "production_frames": [],
+      "trace_excerpt": null,
+      "assertion": null
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/sqlparse/__init__.py",
+    "files": {
+      "__init__.py": "8ab8755eb2e7f0646353d7e783122fe484f9a36ebdbdb12cdc3f7cb82a5510b3",
+      "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+      "cli.py": "2ccfc0ca6cf3540b4b11e4c2691fa78f8fbcb93672c5a37bcf5832d4aaa574d7",
+      "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+      "engine/filter_stack.py": "a80d0c95a4d2377ac36b76944ec5be1b9c976d9b7ac67099944b0a4c630ef949",
+      "engine/grouping.py": "9c17390b878f9134c041ddb1951443b84d040ef51a6da1f4705ae27559d2d931",
+      "engine/statement_splitter.py": "881f8f732d3f3a6f5d1a74c53fb16fc0dcad95bd3bac60e114d1ceb45be7011b",
+      "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+      "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+      "filters/aligned_indent.py": "d47b131d7ecdb45a6a9e8c69c4cbca7403c9343daa6e5fb800e173964e2b0b75",
+      "filters/others.py": "dcbadf30eaf9ce2ac5eaaa29d8ae06fc003349ddf771e6c1aa1f5a3f080810af",
+      "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+      "filters/reindent.py": "a29a0d98a098e0c95e286f479c261507ca394ed6f20e09e8cf7ee9c0a3c202a5",
+      "filters/right_margin.py": "361a6455f80f7ddf53eb623ff4ce27b0663faed1660278799913256a4a342a80",
+      "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+      "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+      "keywords.py": "8d237ff61ae8e0a7f649e6651e3483dc36d43d744bd1026fb37a2a778131b77f",
+      "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+      "sql.py": "4d3d63e161308e998eee1922ad197212dd0a6e5011249aa7b38d6e51dd6bc3c9",
+      "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+      "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+    }
+  },
+  "problems": [],
+  "status": "passed",
+  "failure_match": null,
+  "failure_match_reason": null,
+  "artifacts": "./attempt-1/candidate-1",
+  "observations": []
+}

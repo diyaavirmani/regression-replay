@@ -6,11 +6,15 @@
 <title>Regression Replay · Which issues can you close?</title>
 <meta name="description" content="Recorded Regression Replay runs: replay a bug report before and after a fix, see what changed, and which decisions still need a maintainer.">
 <meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" href="assets/replay.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link id="viewer-style" rel="stylesheet" href="assets/site.css?v={{BUILD_COMMIT}}">
 <link id="review-style" rel="stylesheet" href="assets/review.css?v={{BUILD_COMMIT}}" media="not all">
+<link rel="stylesheet" href="assets/decision.css?v={{BUILD_COMMIT}}">
 <script defer src="assets/data.js?v={{BUILD_COMMIT}}"></script>
+<script defer src="assets/shared.js?v={{BUILD_COMMIT}}"></script>
 <script defer src="assets/review.js?v={{BUILD_COMMIT}}"></script>
 <script defer src="assets/app.js?v={{BUILD_COMMIT}}"></script>
 </head>
@@ -135,6 +139,7 @@
             resolves. Every number is generated from the committed results files. The samples are small, so they are reported
             as counts, not rates, and these recorded comparisons do not establish a general accuracy advantage.</p>
         </div>
+        <div class="card measurements" id="measurements" aria-labelledby="measurements-title"></div>
         <div class="findings" id="results-findings"></div>
         <div class="card" id="results-v1"></div>
         <div class="card" id="results-v2"></div>

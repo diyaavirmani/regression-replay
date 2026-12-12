@@ -1,0 +1,62 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "baseline": "4177c1b8f38541b40111f0258919e000d1a76a50",
+  "candidate": "2c96e36ba4750cf18583d62e2fcecff49e077419",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+      "selector": "tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_toc.py",
+      "container": "tests.test_syntax.extensions.test_toc.TestTOC",
+      "name": "testTOCReset",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "toc"
+      ],
+      "source_sha256": "21e81328d9a3fc226f2807dc7a77ace5af32c27dd515b7bb808dab4b676f0b9d"
+    },
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttribute",
+      "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttribute",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_toc.py",
+      "container": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+      "name": "testBareDataTocLabelAttribute",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "21e81328d9a3fc226f2807dc7a77ace5af32c27dd515b7bb808dab4b676f0b9d"
+    },
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttributeWithTOCMarker",
+      "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttributeWithTOCMarker",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_toc.py",
+      "container": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+      "name": "testBareDataTocLabelAttributeWithTOCMarker",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "21e81328d9a3fc226f2807dc7a77ace5af32c27dd515b7bb808dab4b676f0b9d"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: toc",
+    "changed test files: 1",
+    "static node IDs for 1 file(s): read from source; no repository code ran"
+  ]
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "d97f578e069aa1ba5f8329b71fa0622bd0d5c125c0274add6a8c0b9540208eaa",
+    "pool_fingerprint": "e4687c8e54049c73819204c3a99485d4dd48e09140fe885f79b49543650d5f08",
+    "candidate_count": 11,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsWithoutCodehilite",
+        "score": 11.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "score": 10.0,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsHtmlOutput",
+        "score": 9.0,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrWithoutCodehilite",
+        "score": 8.0,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAndStringAttrsMixed",
+        "score": 7.0,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsXhtmlOutput",
+        "score": 6.0,
+        "rank": 5
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrHtmlOutput",
+        "score": 5.0,
+        "rank": 6
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrHtmlOutput",
+        "score": 4.0,
+        "rank": 7
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAndStringAttrsMixedHtmlOutput",
+        "score": 3.0,
+        "rank": 8
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedLanguageAltPrefix",
+        "score": 2.0,
+        "rank": 9
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedLanguageNoPrefix",
+        "score": 1.0,
+        "rank": 10
+      }
+    ],
+    "latency_ms": 0.264,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "d97f578e069aa1ba5f8329b71fa0622bd0d5c125c0274add6a8c0b9540208eaa",
+    "pool_fingerprint": "e4687c8e54049c73819204c3a99485d4dd48e09140fe885f79b49543650d5f08",
+    "candidate_count": 11,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+        "score": 5.70364801,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrWithoutCodehilite",
+        "score": 5.14824117,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsWithoutCodehilite",
+        "score": 4.41427748,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrHtmlOutput",
+        "score": 2.23630901,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrHtmlOutput",
+        "score": 1.60750756,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAndStringAttrsMixed",
+        "score": 0.87354387,
+        "rank": 5
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsHtmlOutput",
+        "score": 0.87354387,
+        "rank": 6
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsXhtmlOutput",
+        "score": 0.87354387,
+        "rank": 7
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAndStringAttrsMixedHtmlOutput",
+        "score": 0.8396435,
+        "rank": 8
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedLanguageAltPrefix",
+        "score": 0.19796103,
+        "rank": 9
+      },
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedLanguageNoPrefix",
+        "score": 0.19796103,
+        "rank": 10
+      }
+    ],
+    "latency_ms": 2.699,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

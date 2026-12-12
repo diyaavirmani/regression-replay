@@ -1,0 +1,38 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "9a5d389896826f04a9fe9ed087957dfaf32d7c70aec43c32f26858d9ced557ae",
+    "pool_fingerprint": "8f826f960dfd504b1e909944cfce1bb44af92513d586aae676b7fcc451697f72",
+    "candidate_count": 1,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "score": 1.0,
+        "rank": 0
+      }
+    ],
+    "latency_ms": 0.143,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "9a5d389896826f04a9fe9ed087957dfaf32d7c70aec43c32f26858d9ced557ae",
+    "pool_fingerprint": "8f826f960dfd504b1e909944cfce1bb44af92513d586aae676b7fcc451697f72",
+    "candidate_count": 1,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+        "score": 1.63268916,
+        "rank": 0
+      }
+    ],
+    "latency_ms": 1.658,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

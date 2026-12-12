@@ -1,4 +1,5 @@
-"""Rules v2: assertion-scoped conditions, recomputed matches, approved-attempt checks and the offline re-check.
+"""Rules v2 (frozen in rules_v2.py): assertion-scoped conditions, recomputed matches, approved-attempt checks and the
+offline re-check. Each re-check here passes ``rules="2"``; rules v3 are covered by test_proof_*.py.
 
 Real recordings are re-evaluated from committed evidence (retrospective re-analysis, not new executions). Synthetic
 cases are labelled as such. A verifier that rejects everything would fail the positive cases here.
@@ -14,15 +15,16 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from regression_replay.evidence import assess_failure
 from regression_replay.models import Claim, ExpectedFailure, SideRun, digest
-from regression_replay.recheck import SourceStore, recheck_attempt
-from regression_replay.verify import ApprovedScope, decide
+from regression_replay.recheck import SourceStore
+from regression_replay.recheck import recheck_attempt as _recheck_attempt
+from regression_replay.rules_v2 import assess_failure, decide
+from regression_replay.verify import ApprovedScope
 from tests.conftest import SHOWS_CLAIM, SHOWS_OTHER, failed_outcome, make_claim, side
 
 ROOT = Path(__file__).resolve().parents[2]
 STORE = SourceStore(ROOT / "evidence" / "sources")
-SPEC = json.loads((ROOT / "benchmarks" / "diagnostics.json").read_text())
+SPEC = json.loads((ROOT / "benchmarks" / "diagnostics.json").read_text(encoding="utf-8"))
 INSIDE_RUN = ROOT / "evidence" / "kestra-231-guided-20261204T093818Z-b4ddbe"
 BESIDE_RUN = ROOT / "evidence" / "kestra-231-blind-sie-20261204T111441Z-096b44"
 spec = importlib.util.spec_from_file_location("synthetic", ROOT / "benchmarks" / "challenge" / "synthetic.py")
@@ -30,8 +32,13 @@ synthetic = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(synthetic)
 
 
+def recheck_attempt(*args, **kwargs):
+    """The re-check under the frozen rules v2, which these tests pin."""
+    return _recheck_attempt(*args, rules="2", **kwargs)
+
+
 def claim_file(path: str) -> Claim:
-    return Claim.model_validate(tomllib.loads((ROOT / path).read_text()))
+    return Claim.model_validate(tomllib.loads((ROOT / path).read_text(encoding="utf-8")))
 
 
 # ------------------------------------------------------------------------------------------- the #231 matrix
@@ -67,7 +74,7 @@ def test_frozen_sibling_claim_cannot_verify_anything_and_says_what_is_missing():
 def test_both_failing_lines_start_the_same_so_the_first_line_alone_cannot_decide():
     lines = set()
     for run in (INSIDE_RUN, BESIDE_RUN):
-        record = json.loads((run / "attempt-1" / "attempt.json").read_text())
+        record = json.loads((run / "attempt-1" / "attempt.json").read_text(encoding="utf-8"))
         lines.add(record["runs"][0]["outcomes"][0]["failing_line"])
     assert lines == {"var e = assertThrows("}
 
@@ -99,7 +106,7 @@ def test_synthetic_trap_a_method_wide_search_would_have_matched():
 # ------------------------------------------------------------------------------------------- negative cases
 def test_wrong_parameter_with_the_same_exception_does_not_match():
     """Same assertThrows, same exception, but the recorded parameter is $oid, not a wrapper the claim names."""
-    record = json.loads((INSIDE_RUN / "attempt-1" / "attempt.json").read_text())
+    record = json.loads((INSIDE_RUN / "attempt-1" / "attempt.json").read_text(encoding="utf-8"))
     outcome = SideRun.model_validate(record["runs"][0]).outcomes[0]
     source = STORE.get(record["runs"][0]["test_file_sha256"])[0]
     from regression_replay.assertion import assertion_evidence
@@ -125,14 +132,14 @@ def test_generic_words_alone_are_insufficient():
 
 
 def test_a_named_production_exception_needs_no_extra_condition():
-    """exception_raised is specific by itself; the Humanize holdout stays VERIFIED under the current rules."""
+    """exception_raised is specific by itself; the Humanize holdout stays VERIFIED under rules v2."""
     r = recheck_attempt(ROOT / "evidence" / "humanize-479-holdout-bm25-20261204T104059Z-869338", 1, STORE, profiles=ROOT / "profiles")
     assert r.verdict == r.recorded_verdict == "VERIFIED"
 
 
 def test_only_the_first_line_recorded_is_undetermined_not_a_match():
     beside = claim_file("examples/cases/kestra-231-sibling.claim.toml")
-    record = json.loads((BESIDE_RUN / "attempt-1" / "attempt.json").read_text())
+    record = json.loads((BESIDE_RUN / "attempt-1" / "attempt.json").read_text(encoding="utf-8"))
     outcome = SideRun.model_validate(record["runs"][0]).outcomes[0]  # saved outcome: first line only
     result = assess_failure(beside.expected_failure, outcome)
     assert result.matched is None and "first line" in result.missing[0]
@@ -159,7 +166,7 @@ def test_condition_fragments_must_be_quoted_from_the_report():
 
 def test_fingerprints_of_recorded_claims_are_unchanged():
     for plan_path in sorted((ROOT / "evidence").glob("*/plan.json")):
-        plan = json.loads(plan_path.read_text())
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
         assert Claim.model_validate(plan["claim"]).fingerprint() == plan["claim_fingerprint"], plan_path
 
 
@@ -226,19 +233,19 @@ def copy_run(src: Path, tmp_path: Path) -> Path:
 
 def test_swapped_claim_with_its_old_fingerprint_left_in_place_is_rejected(tmp_path):
     run = copy_run(INSIDE_RUN, tmp_path)
-    plan = json.loads((run / "plan.json").read_text())
+    plan = json.loads((run / "plan.json").read_text(encoding="utf-8"))
     sibling = claim_file("examples/cases/history/kestra-231-sibling.v1.claim.toml")
     plan["claim"] = sibling.model_dump(exclude={"expected_failure": {"conditions"}})  # claim_fingerprint left unchanged
-    (run / "plan.json").write_text(json.dumps(plan))
+    (run / "plan.json").write_text(json.dumps(plan), encoding="utf-8", newline="\n")
     r = recheck_attempt(run, 1, STORE, profiles=ROOT / "profiles")
     assert r.verdict == "UNVERIFIED" and any("claim changed after planning" in p for p in r.integrity)
 
 
 def test_changed_plan_is_rejected(tmp_path):
     run = copy_run(INSIDE_RUN, tmp_path)
-    plan = json.loads((run / "plan.json").read_text())
+    plan = json.loads((run / "plan.json").read_text(encoding="utf-8"))
     plan["repeats"] = 3
-    (run / "plan.json").write_text(json.dumps(plan))
+    (run / "plan.json").write_text(json.dumps(plan), encoding="utf-8", newline="\n")
     r = recheck_attempt(run, 1, STORE, profiles=ROOT / "profiles")
     assert r.verdict == "UNVERIFIED" and any("repeats" in p for p in r.integrity)
 
@@ -246,7 +253,7 @@ def test_changed_plan_is_rejected(tmp_path):
 def test_truncated_or_altered_xml_is_rejected(tmp_path):
     run = copy_run(INSIDE_RUN, tmp_path)
     xml = next((run / "attempt-1" / "baseline-1").rglob("*.xml"))
-    xml.write_text(xml.read_text()[:400])
+    xml.write_text(xml.read_text(encoding="utf-8")[:400], encoding="utf-8", newline="\n")
     r = recheck_attempt(run, 1, STORE, profiles=ROOT / "profiles")
     assert r.verdict == "UNVERIFIED" and any("recorded SHA-256" in p for p in r.integrity)
     xml.unlink()
@@ -257,9 +264,9 @@ def test_truncated_or_altered_xml_is_rejected(tmp_path):
 def test_dropping_a_repeat_from_saved_evidence_is_caught(tmp_path):
     run = copy_run(INSIDE_RUN, tmp_path)
     path = run / "attempt-1" / "attempt.json"
-    record = json.loads(path.read_text())
+    record = json.loads(path.read_text(encoding="utf-8"))
     record["runs"] = [r for r in record["runs"] if r["repeat"] == 1]
-    path.write_text(json.dumps(record))
+    path.write_text(json.dumps(record), encoding="utf-8", newline="\n")
     r = recheck_attempt(run, 1, STORE, profiles=ROOT / "profiles")
     assert r.verdict == "UNVERIFIED" and "missing [2]" in " ".join(r.decision.reasons)
 
@@ -268,7 +275,7 @@ def test_altered_test_source_is_not_used(tmp_path):
     store = tmp_path / "sources"
     shutil.copytree(ROOT / "evidence" / "sources", store)
     path = next(store.glob("a6a1f73a*"))
-    path.write_text(path.read_text().replace("$oid", "$date"))
+    path.write_text(path.read_text(encoding="utf-8").replace("$oid", "$date"), encoding="utf-8", newline="\n")
     r = recheck_attempt(INSIDE_RUN, 1, SourceStore(store), profiles=ROOT / "profiles")
     assert r.verdict == "UNVERIFIED" and any("does not hash to its name" in p for p in r.integrity)
 
@@ -289,17 +296,16 @@ def test_stored_sources_hash_to_their_names():
 
 # ------------------------------------------------------------------------------------------- the one command
 def _copy_tree(tmp_path: Path) -> Path:
-    """The files benchmarks/recheck.py reads, copied so a corruption never touches the repository."""
+    """The files benchmarks/recheck.py reads, copied so a corruption never touches the repository. That is all of
+    evidence/: the proof checks every recorded file against benchmarks/evidence.sha256."""
     dest = tmp_path / "repo"
-    for d in ("benchmarks", "examples", "profiles", "evidence/sources"):
+    for d in ("benchmarks", "examples", "profiles", "evidence"):
         shutil.copytree(ROOT / d, dest / d, ignore=shutil.ignore_patterns("__pycache__", "pools"))
-    for entry in json.loads((ROOT / "benchmarks" / "runs.json").read_text())["runs"]:
-        shutil.copytree(ROOT / "evidence" / entry["run_id"], dest / "evidence" / entry["run_id"])
     return dest
 
 
 def _run(root: Path) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, str(root / "benchmarks" / "recheck.py")], capture_output=True, text=True, timeout=300)
+    return subprocess.run([sys.executable, str(root / "benchmarks" / "recheck.py")], capture_output=True, text=True, timeout=300, encoding="utf-8")
 
 
 def test_offline_check_passes_on_committed_evidence_and_fails_on_each_corruption(tmp_path):
@@ -318,16 +324,16 @@ def test_offline_check_passes_on_committed_evidence_and_fails_on_each_corruption
     xml.write_bytes(original)
 
     attempt = run / "attempt-1" / "attempt.json"
-    saved = attempt.read_text()
+    saved = attempt.read_text(encoding="utf-8")
     record = json.loads(saved)
     record["decision"]["verdict"] = "NOT_DEMONSTRATED"
-    attempt.write_text(json.dumps(record))
+    attempt.write_text(json.dumps(record), encoding="utf-8", newline="\n")
     broken = _run(root)
     assert broken.returncode == 1 and "not reproduced by the rules it was recorded under" in broken.stderr
-    attempt.write_text(saved)
+    attempt.write_text(saved, encoding="utf-8", newline="\n")
 
     sibling = root / "examples" / "cases" / "kestra-231-sibling.claim.toml"
-    sibling.write_text((root / "examples" / "cases" / "history" / "kestra-231-sibling.v1.claim.toml").read_text())
+    sibling.write_text((root / "examples" / "cases" / "history" / "kestra-231-sibling.v1.claim.toml").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     broken = _run(root)
     assert broken.returncode == 1 and "#231 diagnostic beside/beside: UNVERIFIED, required VERIFIED" in broken.stderr
 
@@ -338,8 +344,8 @@ def test_committed_recheck_artifact_is_current():
     spec_.loader.exec_module(mod)
     data, failures = mod.compute()
     assert not failures
-    assert json.loads((ROOT / "benchmarks" / "results" / "recheck.json").read_text()) == json.loads(json.dumps(data))
+    assert json.loads((ROOT / "benchmarks" / "results" / "recheck.json").read_text(encoding="utf-8")) == json.loads(json.dumps(data))
     # the historical record is untouched: metrics.json still reports the recorded verdicts
-    metrics = json.loads((ROOT / "benchmarks" / "results" / "metrics.json").read_text())
+    metrics = json.loads((ROOT / "benchmarks" / "results" / "metrics.json").read_text(encoding="utf-8"))
     assert data["counts"]["recorded"] == {"NOT_DEMONSTRATED": 2, "UNVERIFIED": 2, "VERIFIED": 7}
     assert metrics["false_verification_on_controls"]["count"] == data["controls"]["attempt_level"]["regression_replay_recorded"]

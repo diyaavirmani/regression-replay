@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_syntax/inline/test_code.py F                                  [100%]
+
+=================================== FAILURES ===================================
+___________________________ TestCode.test_bigger_end ___________________________
+
+self = <tests.test_syntax.inline.test_code.TestCode testMethod=test_bigger_end>
+
+    def test_bigger_end(self):
+    
+        # https://github.com/Python-Markdown/markdown/issues/1668
+>       self.assertMarkdownRenders(
+            'a ``` b ````` c',
+            '<p>a ``` b ````` c</p>'
+        )
+
+tests/test_syntax/inline/test_code.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:77: in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+E   AssertionError: '<p>a <code></code> c</p>' != '<p>a ``` b ````` c</p>'
+E   - <p>a <code></code> c</p>
+E   + <p>a ``` b ````` c</p>
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_syntax/inline/test_code.py::TestCode::test_bigger_end - Ass...
+============================== 1 failed in 0.23s ===============================

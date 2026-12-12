@@ -11,24 +11,27 @@ from __future__ import annotations
 import dataclasses
 import json
 import re
+import shlex
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ..gitrepo import Repo
+from ..gitrepo import GitError, Repo
 from ..models import digest
 from ..policy import AuditLog, Policy
 from . import discovery as disc
 from .experiments import generate
-from .extract import extract_issue, extract_pr
-from .github import GitHub, parse_pr_url
+from .extract import PROBE_TEXT, extract_issue, extract_pr
+from .github import GitHub, GitHubError, parse_pr_url
 from .ingest import fetch_permalink, historical_view, ingest_issue, ingest_pr, permalinks
 from .models import RelatedIssue, Scenario, VersionRef
 from .plan import InvestigationPlan
 from .public_refs import PublicRefs
+from .relations import duplicate_chains, families, report_signals
 from .sie import SieService
 from .templates import TEST_FILE, render
-from .versions import commit_date, is_ancestor, resolve_ref
+from .version_text import TagIndex
+from .versions import commit_date, resolve_ref, version_window
 
 STANCE_CRITERIA = {
     "disputes": "says the reported behaviour is intended, unsupported, or not a bug",
@@ -55,8 +58,29 @@ def _now() -> str:
 
 
 def list_tags(repo: Repo) -> set[str]:
-    out = subprocess.run(["git", "-C", str(repo.path), "tag", "--list"], capture_output=True, text=True).stdout
+    out = subprocess.run(["git", "-C", str(repo.path), "tag", "--list"], capture_output=True, text=True, encoding="utf-8").stdout
     return {t.strip() for t in out.splitlines() if t.strip()}
+
+
+def tag_dates(repo: Repo) -> dict[str, str]:
+    """Tag -> creation date (the tagger date of an annotated tag, else the commit date), ISO 8601."""
+    out = subprocess.run(["git", "-C", str(repo.path), "for-each-ref", "--format=%(refname:short) %(creatordate:iso-strict)",
+                          "refs/tags"], capture_output=True, text=True, encoding="utf-8").stdout
+    return {parts[0]: parts[1] for line in out.splitlines() if len(parts := line.split()) == 2}
+
+
+def tags_as_of(repo: Repo, cutoff: str | None, diagnostics: list) -> TagIndex:
+    """The repository's tags for reading report text. Under at_merge, tags created after the cutoff did not exist
+    then, so a version number in the text can never resolve to them."""
+    tags = list_tags(repo)
+    if not cutoff:
+        return TagIndex(tags)
+    dates = tag_dates(repo)
+    later = sorted(t for t in tags if dates.get(t) and _utc(dates[t]) > _utc(cutoff))
+    if later:
+        diagnostics.append({"kind": "tags_after_cutoff", "count": len(later), "examples": later[:8],
+                            "message": f"{len(later)} tag(s) created after the cutoff are not used to read report text"})
+    return TagIndex(t for t in tags if t not in later)
 
 
 def reproduction_info(scenarios: list[Scenario]) -> str:
@@ -128,7 +152,7 @@ def _sie_fields(sie: SieService, issue_docs: dict[int, list], scenarios: list[Sc
 def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "after_merge", cutoff: str | None = None,
                 release_tags: list[str] = (), max_issues: int = 6, max_related: int = 30, sie: SieService | None = None,
                 offline: bool = False, snapshots: Path | None = None, profile=None, repeats: int = 2, max_repeats: int = 2,
-                time_budget_s: int = 900, v1_runs: list[Path] = (), log=print) -> dict:
+                time_budget_s: int = 900, v1_runs: list[Path] = (), log=print, retrieval: str = "dense") -> dict:
     owner, name, number = parse_pr_url(pr_url)
     leftovers = [n for n in RESULT_FILES if (out / n).exists()]
     if leftovers:
@@ -152,14 +176,17 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
     pr = ingest_pr(gh, owner, name, number, cutoff if perspective == "at_merge" else None, retrieved)
     log(f"PR #{number}: {pr.title} (merged {pr.merged_at}); {len(pr.explicit)} explicit references")
     d = disc.gather(gh, pr, cutoff if perspective == "at_merge" else None, 45, 30, retrieved)
-    disc.rank(d, pr, sie)
+    disc.rank(d, pr, sie, retrieval=retrieval)
     disc.relate(d, pr, max_related)
     log(f"discovery: {len(d.candidates)} candidates, {len(d.related)} related ({d.strategy})")
     repo = Repo(repo_path)
-    tags = list_tags(repo)
+    diagnostics: list[dict] = []
+    tags = tags_as_of(repo, cutoff if perspective == "at_merge" else None, diagnostics)
+    own_names = {name.lower(), _package(profile, name).lower()}
     issue_docs, events, scenarios, stances, linked_docs = {}, {}, [], {}, {}
     extraction_errors: dict[int, str] = {}
     history: dict[int, dict] = {}
+    authors: dict[int, str] = {}
     queue = list(d.related)
     seen: set[int] = set()
     while queue:
@@ -167,8 +194,13 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
         if rel.number in seen:
             continue
         seen.add(rel.number)
-        issue, docs, evs = ingest_issue(gh, owner, name, rel.number, cutoff if perspective == "at_merge" else None, retrieved)
-        issue_docs[rel.number], events[rel.number] = docs, evs
+        try:
+            issue, docs, evs = ingest_issue(gh, owner, name, rel.number, cutoff if perspective == "at_merge" else None,
+                                            retrieved, diagnostics=diagnostics)
+        except GitHubError as exc:
+            diagnostics.append({"kind": "issue_unreadable", "issue": rel.number, "message": f"#{rel.number}: {exc}"})
+            continue
+        issue_docs[rel.number], events[rel.number], authors[rel.number] = docs, evs, rel.author
         title = rel.title
         if perspective == "at_merge" and cutoff:
             history[rel.number] = historical_view(gh, owner, name, rel.number, issue, cutoff)
@@ -179,11 +211,13 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
         linked_docs[rel.number] = linked
         try:
             scs, st = extract_issue(rel.number, title, docs, linked, perspective, _package(profile, name),
-                                    tags, rel.author)
-        except (RecursionError, MemoryError, TypeError, ValueError) as exc:
+                                    tags, rel.author, own=own_names)
+        except Exception as exc:  # noqa: BLE001 - recorded below, never silent
             # hostile or malformed report text: this issue gets no scenarios, the investigation continues
             scs, st = [], []
             extraction_errors[rel.number] = f"{type(exc).__name__}: {str(exc)[:160]}"
+            diagnostics.append({"kind": "extraction_error", "issue": rel.number, "error": extraction_errors[rel.number],
+                                "message": f"#{rel.number}: the report could not be parsed; it has no scenarios"})
             log(f"  #{rel.number}: report text could not be parsed safely ({type(exc).__name__}); no scenarios")
         scenarios += scs
         stances[rel.number] = st
@@ -212,14 +246,26 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
     # PR-derived scenarios (the PR's own new test rows) when the PR changed tests
     pr_scen: list[Scenario] = []
     if pr.merge_sha and profile is not None:
-        tests = {f["filename"]: repo.show(pr.merge_sha, f["filename"]) or "" for f in pr.files
-                 if f["filename"].endswith(".py") and "test" in f["filename"].lower()}
-        pr_scen = extract_pr(pr, _package(profile, name), tests, None)
+        try:
+            tests = {f["filename"]: repo.show(pr.merge_sha, f["filename"]) or "" for f in pr.files
+                     if f["filename"].endswith(".py") and "test" in f["filename"].lower()}
+            pr_scen = extract_pr(pr, _package(profile, name), tests, None)
+        except GitError as exc:
+            diagnostics.append({"kind": "missing_commit", "ref": pr.merge_sha, "message": "the PR's own tests could not be "
+                                f"read from the merge commit ({str(exc)[:120]}); no PR-derived scenarios"})
     test_matches = _match_tests(sie, pr, sel_scen + pr_scen)
-    versions = _versions(repo, pr, release_tags, sel_scen)
+    signals = {n: report_signals(n, stances.get(n, []), events.get(n, []), authors.get(n, ""), pr.number, pr.merged_at,
+                                 f"{owner}/{name}", pr.explicit) for n in issue_docs}
+    chains = duplicate_chains(signals)
+    grouped = families(signals, chains, pr.explicit)
+    inherit_family_versions(sel_scen, grouped["families"], chains)
+    diagnostics += _search_limits(gh, d)
+    versions = _versions(repo, pr, release_tags, sel_scen, diagnostics=diagnostics, perspective=perspective,
+                         cutoff=cutoff, tag_index=tags)
     labels = {v.label for v in versions}
     gen = generate(sel_scen + pr_scen, labels, _package(profile, name))
     test_source = render(gen.specs, _package(profile, name)) if gen.specs else ""
+    preview = plan_preview(gen.specs, sel_scen + pr_scen)
     record = {
         "schema": "regression-replay/v2-investigation", "created_at": retrieved, "pr_url": pr_url,
         "repository": f"{owner}/{name}", "perspective": perspective, "cutoff": cutoff,
@@ -228,7 +274,7 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
                "files": [f["filename"] for f in pr.files], "symbols": pr.symbols, "explicit": pr.explicit},
         "discovery": {"strategy": d.strategy, "queries": d.queries, "candidates": d.candidates,
                       "excluded_after_cutoff": d.excluded_after_cutoff, "skipped_pull_requests": d.skipped_pull_requests,
-                      "notes": d.notes},
+                      "notes": d.notes, **({"retrieval": retrieval} if retrieval != "dense" else {})},
         "related": [r.model_dump() for r in related], "selected": selected,
         "scenarios": [s.model_dump() for s in sel_scen + pr_scen],
         "other_scenarios": [s.model_dump() for s in scenarios if s not in sel_scen],
@@ -240,6 +286,12 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
         "versions": [v.model_dump() for v in versions],
         "github_requests": len(gh.requests), "github_from_snapshot": sum(1 for r in gh.requests if r.get("from") == "snapshot"),
         "external_references": public.records, "extraction_errors": {str(k): v for k, v in extraction_errors.items()},
+        "report_signals": {str(k): v for k, v in signals.items()}, "duplicate_chains": chains,
+        "duplicate_families": grouped["families"],
+        "report_counts": {"reports": len(signals), "distinct_regressions": grouped["distinct"],
+                          "duplicate_mentions": grouped["duplicate_mentions"], "in_duplicate_cycles": grouped["in_cycles"]},
+        "plan_preview": preview, "diagnostics": diagnostics,
+        "context": _context(pr_url, perspective, cutoff, release_tags, versions, related, chains),
     }
     plan = None
     if gen.specs and profile is not None:
@@ -250,12 +302,13 @@ def investigate(pr_url: str, repo_path: Path, out: Path, perspective: str = "aft
                                  test_file_sha256=digest(test_source), image=profile.runtime.image,
                                  profile_fingerprint=profile.fingerprint(), cache_volume=profile.runtime.cache_volume, limits=dataclasses.asdict(pytest_adapter.limits(profile)),
                                  repeats=repeats, max_repeats=max_repeats, time_budget_s=time_budget_s,
-                                 notes=["every version is an immutable commit SHA", "network: none during execution"])
-        (out / "plan.json").write_text(plan.model_dump_json(indent=2))
-        (out / "test_rr_scenarios.py").write_text(test_source)
+                                 notes=["every version is an immutable commit SHA", "network: none during execution"]
+                                 + [f"{p['experiment']} ({p['role']}, {p['origin']}): {p['command']}" for p in preview][:40])
+        (out / "plan.json").write_text(plan.model_dump_json(indent=2), encoding="utf-8", newline="\n")
+        (out / "test_rr_scenarios.py").write_text(test_source, encoding="utf-8", newline="\n")
         record["plan"] = {"scope_digest": digest(plan.scope()), "executions_max": plan.max_executions}
     record["sie"] = {"summary": sie.summary(), "calls": [c.model_dump() for c in sie.calls]}
-    (out / "investigation.json").write_text(json.dumps(record, indent=1, default=str))
+    (out / "investigation.json").write_text(json.dumps(record, indent=1, default=str), encoding="utf-8", newline="\n")
     return record
 
 
@@ -348,7 +401,7 @@ def _v1_evidence(run_dirs) -> list[dict]:
         p = Path(d) / "report.json"
         if not p.exists():
             continue
-        r = json.loads(p.read_text())
+        r = json.loads(p.read_text(encoding="utf-8"))
         out.append({"run_id": r.get("run_id"), "state": r.get("state"), "verdict": r.get("final_verdict"),
                     "headline": r.get("headline", "")[:240], "dir": str(d), "label": "historical (V1 recorded run)"})
     return out
@@ -381,35 +434,116 @@ def _symptom(docs) -> str:
     return first[:240]
 
 
-def _versions(repo: Repo, pr, release_tags, scenarios: list[Scenario]) -> list[VersionRef]:
-    """Requested releases, versions the reports name as bad or good, the PR's pre-fix parent and its merge
-    commit, and up to two commit SHAs the reports cite. Everything is resolved to a commit SHA."""
-    fix = repo.resolve(pr.merge_sha)
-    parents = subprocess.run(["git", "-C", str(repo.path), "rev-parse", f"{fix}^1"], capture_output=True, text=True).stdout.strip()
-    pre = repo.resolve(parents or pr.base_sha)
-    tags = set(release_tags)
+def _versions(repo: Repo, pr, release_tags, scenarios: list[Scenario], diagnostics: list | None = None,
+              perspective: str = "after_merge", cutoff: str | None = None, tag_index=None) -> list[VersionRef]:
+    """The version window (see versions.version_window); problems go to ``diagnostics``, never silently dropped."""
+    return version_window(repo, pr, release_tags, scenarios, perspective, cutoff, diagnostics, tag_index)
+
+
+def inherit_family_versions(scenarios: list[Scenario], fams: list[dict], chains: list[dict]) -> None:
+    """Within a duplicate family, a report scenario that states no bad (or good) version takes it from another
+    report's scenario with the same option configuration and the same primary command, as a reported fact that
+    names the donor report and the duplicate chain. Reports never borrow from a different configuration."""
+    from .models import Fact
+    by_issue: dict[int, list[Scenario]] = {}
     for sc in scenarios:
-        tags |= {v for v in sc.extraction.get("bad_versions", []) + sc.extraction.get("good_versions", [])
-                 if re.match(r"^\d", v)}
-    refs: dict[str, VersionRef] = {}
-    for tag in sorted(tags):
-        try:
-            sha = resolve_ref(repo, tag)
-        except Exception:  # noqa: BLE001 - a version the local clone does not have is skipped and reported
+        if sc.extraction.get("template") == "click_option" and sc.extraction.get("origin") == "report":
+            by_issue.setdefault(int(sc.id[1:].split("_")[0]), []).append(sc)
+    path_of = {c["report"]: c["path"] for c in chains}
+
+    def key(sc: Scenario) -> str:
+        opt = sc.extraction.get("option") or {}
+        return json.dumps([opt.get("decls"), opt.get("kwargs"), (sc.extraction.get("primary") or {}).get("argv")],
+                          sort_keys=True, default=str)
+    for fam in fams:
+        if len(fam["members"]) < 2:
             continue
-        refs[tag] = VersionRef(label=tag, ref=f"refs/tags/{tag}", sha=sha, kind="release", date=commit_date(repo, sha),
-                               contains_fix=is_ancestor(repo, fix, sha))
-    refs["pre-fix"] = VersionRef(label="pre-fix", ref=pre, sha=pre, kind="pre_fix", date=commit_date(repo, pre), contains_fix=False)
-    refs["fix"] = VersionRef(label="fix", ref=fix, sha=fix, kind="fix", date=commit_date(repo, fix), contains_fix=True)
-    cited = []
-    for sc in scenarios:
-        cited += [s for s in sc.extraction.get("reported_shas", []) if s not in cited]
-    for sha in cited[:2]:
-        try:
-            full = repo.resolve(sha)
-        except Exception:  # noqa: BLE001
-            continue
-        label = f"reported-{full[:8]}"
-        refs[label] = VersionRef(label=label, ref=full, sha=full, kind="reported", date=commit_date(repo, full),
-                                 contains_fix=is_ancestor(repo, fix, full))
-    return sorted(refs.values(), key=lambda v: (v.date, v.label))
+        pool = [(n, sc) for n in [fam["canonical"], *fam["duplicates"]] for sc in by_issue.get(n, [])]
+        for n, sc in pool:
+            for side in ("bad", "good"):
+                if sc.extraction.get(f"{side}_versions"):
+                    continue
+                donors = [(m, o) for m, o in pool if m != n and key(o) == key(sc) and o.extraction.get(f"{side}_versions")]
+                donors.sort(key=lambda x: (x[1].extraction.get("version_evidence", {}).get("status") != "reported", x[0]))
+                if not donors:
+                    continue
+                m, donor = donors[0]
+                versions = list(donor.extraction[f"{side}_versions"])
+                sc.extraction[f"{side}_versions"] = versions
+                chain = path_of.get(n) or path_of.get(m) or [n, m]
+                for v in versions:
+                    quote = next((f.quote for f in donor.reported_versions if f.version == v or f.value == v), "")
+                    sc.reported_versions.append(Fact(
+                        field=f"{side}_version", value=v, basis="reported", source_url=donor.sources[0], quote=quote,
+                        role="reporter", version=v, interpretation=f"from duplicate report #{m}, which runs the same "
+                        f"configuration and command (duplicate chain {' -> '.join('#' + str(x) for x in chain)})"))
+                sc.extraction.setdefault("versions_from_family", []).append({"side": side, "versions": versions, "from": m,
+                                                                             "scenario": donor.id, "chain": chain})
+                gone = "no version where the problem occurs is stated" if side == "bad" else "no version that behaved as expected is stated"
+                sc.missing = [x for x in sc.missing if x != gone]
+                sc.uncertainty = [x for x in sc.uncertainty if x != gone]
+                if side == "bad":
+                    sc.questions = [q for q in sc.questions if q != "Which release shows the problem?"]
+                sc.uncertainty.append(f"the {side} version comes from duplicate report #{m} (same configuration and command)")
+
+
+def _search_limits(gh: GitHub, d) -> list[dict]:
+    """Searches whose result was cut by the read limit: GitHub reports more matches than were read. Reads only the
+    responses this run already saved (never a new request)."""
+    out = []
+    for q in d.queries:
+        for per_page in ("100", "30"):
+            snap = gh._snapshot(gh._key("search/issues", {"q": q, "per_page": per_page, "page": "1"}))
+            if snap is None or not snap.exists():
+                continue
+            data = json.loads(snap.read_text(encoding="utf-8")).get("data")
+            if isinstance(data, dict) and "total_count" in data:
+                read = len(data.get("items") or [])
+                if data["total_count"] > read or data.get("incomplete_results"):
+                    out.append({"kind": "search_truncated", "query": q, "total": data["total_count"], "read": read,
+                                "incomplete": bool(data.get("incomplete_results")),
+                                "message": f"search {q!r}: GitHub reports {data['total_count']} matches; {read} were read"})
+            break
+    return out
+
+
+def plan_preview(specs, scenarios: list[Scenario]) -> list[dict]:
+    """What each experiment runs, in the form a reviewer reads before approving: the command line for click_option
+    experiments, the call for python_call ones, and whether it is the report's own command or a generated control."""
+    by_id = {s.id: s for s in scenarios}
+    rows = []
+    for e in specs:
+        sc = by_id.get(e.scenario_id)
+        ex = sc.extraction if sc else {}
+        if e.template == "click_option":
+            argv = list(e.params.get("argv") or [])
+            command = " ".join([e.params.get("prog_name") or (ex.get("command") or {}).get("function") or "cmd",
+                                *(shlex.quote(a) for a in argv)])
+            primary = (ex.get("primary") or {})
+            if e.role == "scenario":
+                origin = "reported" if primary.get("basis") == "reported" else primary.get("basis") or "inferred"
+            elif e.role == "control":
+                ctl = next((c for c in ex.get("controls") or [] if c["argv"] == argv), None)
+                origin = ctl["origin"] if ctl else "generated" if e.derived_from else "reported"
+            else:
+                origin = "generated"
+        else:
+            call = e.params
+            argv = None
+            command = f"{call.get('module')}.{call.get('function')}(...)"
+            origin = ex.get("origin", "report")
+        rows.append({"experiment": e.id, "scenario": e.scenario_id, "role": e.role, "origin": origin, "command": command,
+                     "argv": argv, "source": (sc.sources[0] if sc and sc.sources else None),
+                     "symptom": e.symptom.describe() if e.symptom else None,
+                     "expected": e.expected.describe() if e.expected else None})
+    return rows
+
+
+def _context(pr_url: str, perspective: str, cutoff: str | None, release_tags, versions: list[VersionRef], related,
+             chains: list[dict]) -> dict:
+    """What the operator supplied and what the investigation found on its own."""
+    return {"supplied": {"pr_url": pr_url, "perspective": perspective, "cutoff": cutoff,
+                         "versions": list(release_tags), "explicit_value_probe": PROBE_TEXT},
+            "discovered": {"related_reports": [r.number for r in related],
+                           "duplicate_chains": [c["path"] for c in chains],
+                           "versions": {v.label: v.basis or v.kind for v in versions}}}

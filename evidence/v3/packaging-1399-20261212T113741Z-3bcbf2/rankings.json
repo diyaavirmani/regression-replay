@@ -1,0 +1,118 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "b7e2c1ce655b4e7becc0beaf50c70c348f9bcf8e6b651acb9f3f91d9c4f003ca",
+    "pool_fingerprint": "d0dab0838d7a6e4307b7bbbc0c7da3666b32e1ff7e24f12aa1eb3da9c8a4442b",
+    "candidate_count": 9,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+        "score": 9.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "score": 8.0,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+        "score": 7.0,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+        "score": 6.0,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_metadata.py::TestMetadataWriting::test_write_metadata_rejects_marker_value_with_backslash",
+        "score": 5.0,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\nb\"]",
+        "score": 4.0,
+        "rank": 5
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\rb\"]",
+        "score": 3.0,
+        "rank": 6
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\tb\"]",
+        "score": 2.0,
+        "rank": 7
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\x00b\"]",
+        "score": 1.0,
+        "rank": 8
+      }
+    ],
+    "latency_ms": 0.307,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "b7e2c1ce655b4e7becc0beaf50c70c348f9bcf8e6b651acb9f3f91d9c4f003ca",
+    "pool_fingerprint": "d0dab0838d7a6e4307b7bbbc0c7da3666b32e1ff7e24f12aa1eb3da9c8a4442b",
+    "candidate_count": 9,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "score": 8.42525988,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+        "score": 8.42525988,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+        "score": 8.42525988,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+        "score": 8.42525988,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\nb\"]",
+        "score": 3.53641059,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\rb\"]",
+        "score": 3.53641059,
+        "rank": 5
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\tb\"]",
+        "score": 3.53641059,
+        "rank": 6
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\x00b\"]",
+        "score": 3.53641059,
+        "rank": 7
+      },
+      {
+        "candidate_id": "pytest:tests/test_metadata.py::TestMetadataWriting::test_write_metadata_rejects_marker_value_with_backslash",
+        "score": 2.72674358,
+        "rank": 8
+      }
+    ],
+    "latency_ms": 2.933,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

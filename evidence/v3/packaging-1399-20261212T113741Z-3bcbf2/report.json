@@ -1,0 +1,1152 @@
+{
+  "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+  "state": "UNVERIFIED",
+  "final_verdict": "UNVERIFIED",
+  "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+    "created_at": "2026-12-12T11:38:13.410+00:00",
+    "repository": "pypa/packaging",
+    "repository_url": "https://github.com/pypa/packaging",
+    "baseline": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+    "candidate": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+    "claim": {
+      "repository": "pypa/packaging",
+      "source_url": "https://github.com/pypa/packaging/issues/1399",
+      "issue_title": "`Value.serialize()` does not escape backslashes, so `str(Marker(x))` can re-parse to a marker that evaluates differently",
+      "reported_symptom": "str(m)                        # sys_platform == \"linu\\x78\"   <- one backslash\nMarker(str(m)).evaluate(env)  # True",
+      "triggering_input": "m = Marker(r'sys_platform == \"linu\\\\x78\"')   # two literal backslashes on the wire\nenv = {\"sys_platform\": \"linux\"}\nm.evaluate(env)               # False\nMarker(str(m)).evaluate(env)  # True",
+      "expected_behavior": "Not stated in the report: the reporter's title implies that str(Marker(x)) re-parses to a marker that evaluates like x, so Marker(str(m)).evaluate(env) is False like m.evaluate(env).",
+      "affected_component": "packaging.markers.Marker serialisation (Value.serialize in packaging._parser)",
+      "expected_failure": {
+        "observable": "assertion_mismatch",
+        "exception_types": [],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported marker with two literal backslashes",
+            "any_of": [
+              "sys_platform == \"linu\\\\x78\""
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "for m = Marker(r'sys_platform == \"linu\\\\x78\"'), Marker(str(m)).evaluate({\"sys_platform\": \"linux\"}) equals m.evaluate(...) (False)",
+      "uncertainty": [
+        "A maintainer answered that backslashes are not in the marker grammar and such markers should raise an error rather than round-trip; the reporter's follow-up agreed."
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "Metadata.as_rfc822 output",
+        "values holding both quote characters"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "d7a7b0288f64845238ffdb41da71ed8a159ecc15fd721cc0c336014a14107a0c",
+    "profile_fingerprint": "49b4d77df4a88549a2a147353b5fdf2b1f6c216114e790179ab0e789bf15180e",
+    "pool_fingerprint": "d0dab0838d7a6e4307b7bbbc0c7da3666b32e1ff7e24f12aa1eb3da9c8a4442b",
+    "candidate_count": 9,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "b7e2c1ce655b4e7becc0beaf50c70c348f9bcf8e6b651acb9f3f91d9c4f003ca",
+        "pool_fingerprint": "d0dab0838d7a6e4307b7bbbc0c7da3666b32e1ff7e24f12aa1eb3da9c8a4442b",
+        "candidate_count": 9,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+            "score": 9.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+            "score": 8.0,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+            "score": 7.0,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+            "score": 6.0,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_metadata.py::TestMetadataWriting::test_write_metadata_rejects_marker_value_with_backslash",
+            "score": 5.0,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\nb\"]",
+            "score": 4.0,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\rb\"]",
+            "score": 3.0,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\tb\"]",
+            "score": 2.0,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\x00b\"]",
+            "score": 1.0,
+            "rank": 8
+          }
+        ],
+        "latency_ms": 0.307,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "b7e2c1ce655b4e7becc0beaf50c70c348f9bcf8e6b651acb9f3f91d9c4f003ca",
+        "pool_fingerprint": "d0dab0838d7a6e4307b7bbbc0c7da3666b32e1ff7e24f12aa1eb3da9c8a4442b",
+        "candidate_count": 9,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+            "score": 8.42525988,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+            "score": 8.42525988,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+            "score": 8.42525988,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+            "score": 8.42525988,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\nb\"]",
+            "score": 3.53641059,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\rb\"]",
+            "score": 3.53641059,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\tb\"]",
+            "score": 3.53641059,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\x00b\"]",
+            "score": 3.53641059,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_metadata.py::TestMetadataWriting::test_write_metadata_rejects_marker_value_with_backslash",
+            "score": 2.72674358,
+            "rank": 8
+          }
+        ],
+        "latency_ms": 2.933,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "classname": "tests.test_markers.TestMarker",
+        "name": "test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "test_file": "tests/test_markers.py",
+        "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+        "overlays": [
+          {
+            "path": "tests/test_markers.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_markers.py\n+++ overlay/tests/test_markers.py\n@@ -141,6 +141,4 @@\n         \"python_str\",\n         [\n-            r'\"a\\\\b\"',\n-            r'\"C:\\\\Program Files\\\\Python\"',\n             '\"a\\tb\"',\n             '\"a\\nb\"',\n@@ -404,4 +402,19 @@\n         assert err.args == (message,)\n         assert err.message == str(err) == \"invalid marker\"\n+\n+    @pytest.mark.parametrize(\n+        \"marker_string\",\n+        [\n+            r'sys_platform == \"linu\\x78\"',\n+            r'sys_platform == \"linu\\\\x78\"',\n+            r\"sys_platform == 'linu\\x78'\",\n+            r\"sys_platform == 'linu\\\\x78'\",\n+        ],\n+    )\n+    def test_parses_invalid_quoted_string_with_backslash(\n+        self, marker_string: str\n+    ) -> None:\n+        with pytest.raises(InvalidMarker):\n+            Marker(marker_string)\n \n     @pytest.mark.parametrize(\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 9 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 600,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "classname": "tests.test_markers.TestMarker",
+        "name": "test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "test_file": "tests/test_markers.py",
+        "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+        "overlays": [
+          {
+            "path": "tests/test_markers.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_markers.py\n+++ overlay/tests/test_markers.py\n@@ -141,6 +141,4 @@\n         \"python_str\",\n         [\n-            r'\"a\\\\b\"',\n-            r'\"C:\\\\Program Files\\\\Python\"',\n             '\"a\\tb\"',\n             '\"a\\nb\"',\n@@ -404,4 +402,19 @@\n         assert err.args == (message,)\n         assert err.message == str(err) == \"invalid marker\"\n+\n+    @pytest.mark.parametrize(\n+        \"marker_string\",\n+        [\n+            r'sys_platform == \"linu\\x78\"',\n+            r'sys_platform == \"linu\\\\x78\"',\n+            r\"sys_platform == 'linu\\x78'\",\n+            r\"sys_platform == 'linu\\\\x78'\",\n+        ],\n+    )\n+    def test_parses_invalid_quoted_string_with_backslash(\n+        self, marker_string: str\n+    ) -> None:\n+        with pytest.raises(InvalidMarker):\n+            Marker(marker_string)\n \n     @pytest.mark.parametrize(\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 9 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "UNVERIFIED",
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "for m = Marker(r'sys_platform == \"linu\\\\x78\"'), Marker(str(m)).evaluate({\"sys_platform\": \"linux\"}) equals m.evaluate(...) (False)",
+          "Metadata.as_rfc822 output",
+          "values holding both quote characters"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report",
+          "the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "d7a7b0288f64845238ffdb41da71ed8a159ecc15fd721cc0c336014a14107a0c"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "some",
+        "present": [
+          "sys_platform == \"linu\\\\x78\"",
+          "sys_platform"
+        ],
+        "missing": [
+          "linux"
+        ],
+        "detail": "the selected test's source mentions sys_platform == \"linu\\\\x78\", sys_platform but not linux"
+      },
+      "observed": {
+        "status": "different condition",
+        "detail": "every baseline run failed at test_markers.py:417, but expected an assertion failure, observed Failed; the failing assertion and its message mention none of the reported input values"
+      },
+      "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "failed",
+          "revision": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+          "exit_code": 1,
+          "duration_s": 7.644,
+          "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+          "started_at": "2026-12-12T12:17:01.305+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "expected an assertion failure, observed Failed",
+          "imported_module": {
+            "file": "/tmp/rr-site/packaging/__init__.py",
+            "files": {
+              "__init__.py": "7105402e2c2f4ad251a04385bf0f025d4d965c806f8866429b4812b218a0a991",
+              "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+              "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+              "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+              "_parser.py": "8f86bec4c6d5926f6f073387fab3f17b0786428f129eac2b1d12f92646a06e5b",
+              "_ranges.py": "a59fd878d3513944b60b666f51104dfd9876a07efbc0b7f8005de487561d7f6c",
+              "_structures.py": "d667e8762ff00f28fe14e54690532041bdd98bd35fb12489adcd5b17957e3d4f",
+              "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+              "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+              "direct_url.py": "b1b0ad1a257afda1fad1fc6e7d965cd43ac1b5e4aded46134ba0f294e01b38ac",
+              "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+              "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+              "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+              "markers.py": "920c8f5e43283d12b43541e1dd70b4ddc4f5a1b3931b1709bac4857fc2bfb001",
+              "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+              "pylock.py": "5973120664ee86063b0f6108f0388c701097e10e3a8f4d4e9511fb60b0905e9b",
+              "ranges.py": "9877e225c8fb5a5f0abd28a2d9c49145ec4afe0d3fb86e47c4b9abb57ea6e76e",
+              "requirements.py": "b1e2bf677652017106042dab243ce3ce4d88dbad3e9ceebb9abb20245ed49c01",
+              "specifiers.py": "b47ebf492252df10f90527bb77561c97cedc0a087415a5bccd02c0347a206a2d",
+              "tags.py": "fd10aeb10311d9cdaddd40c1041ed9ad13cdf022142e5fe0f2993b92dddf2fed",
+              "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+              "version.py": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_markers.TestMarker",
+            "name": "test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+            "status": "failed",
+            "duration_s": 0.002,
+            "failure_type": "Failed",
+            "failure_message": "Failed: DID NOT RAISE InvalidMarker",
+            "failure_location": "test_markers.py:417",
+            "failing_line": "with pytest.raises(InvalidMarker):",
+            "production_frames": [],
+            "trace_excerpt": "self = <tests.test_markers.TestMarker object at 0x7f68ac6c9340>\nmarker_string = 'sys_platform == \"linu\\\\\\\\x78\"'\n\n    @pytest.mark.parametrize(\n        \"marker_string\",\n        [\n            r'sys_platform == \"linu\\x78\"',\n            r'sys_platform == \"linu\\\\x78\"',\n            r\"sys_platform == 'linu\\x78'\",\n            r\"sys_platform == 'linu\\\\x78'\",\n        ],\n    )\n    def test_parses_invalid_quoted_string_with_backslash(\n        self, marker_string: str\n    ) -> None:\n>       with pytest.raises(InvalidMarker):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE InvalidMarker\n\nmarker_string = 'sys_platform == \"linu\\\\\\\\x78\"'\nself       = <tests.test_markers.TestMarker object at 0x7f68ac6c9340>\n\ntests/test_markers.py:417: Failed",
+            "assertion": {
+              "location": "test_markers.py:417",
+              "source_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+              "statement": "with pytest.raises(InvalidMarker):",
+              "message": "DID NOT RAISE InvalidMarker",
+              "bindings": {
+                "self": "<tests.test_markers.TestMarker object at 0x7f68ac6c9340>",
+                "marker_string": "'sys_platform == \"linu\\\\\\\\x78\"'"
+              },
+              "parameter": "sys_platform == \"linu\\\\\\\\x78\"",
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "dfab7fa4558690b4e602ba5b0fb1c886b48eefbd387b42e767d04314d11a822b"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+          "exit_code": 0,
+          "duration_s": 6.943,
+          "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+          "started_at": "2026-12-12T12:17:11.630+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/packaging/__init__.py",
+            "files": {
+              "__init__.py": "7105402e2c2f4ad251a04385bf0f025d4d965c806f8866429b4812b218a0a991",
+              "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+              "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+              "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+              "_parser.py": "44314f60696f58a3e91c4277d090b1c32e26ecb30cdda4d0cf5501cf2d4cd15f",
+              "_ranges.py": "a59fd878d3513944b60b666f51104dfd9876a07efbc0b7f8005de487561d7f6c",
+              "_structures.py": "d667e8762ff00f28fe14e54690532041bdd98bd35fb12489adcd5b17957e3d4f",
+              "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+              "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+              "direct_url.py": "b1b0ad1a257afda1fad1fc6e7d965cd43ac1b5e4aded46134ba0f294e01b38ac",
+              "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+              "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+              "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+              "markers.py": "920c8f5e43283d12b43541e1dd70b4ddc4f5a1b3931b1709bac4857fc2bfb001",
+              "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+              "pylock.py": "5973120664ee86063b0f6108f0388c701097e10e3a8f4d4e9511fb60b0905e9b",
+              "ranges.py": "9877e225c8fb5a5f0abd28a2d9c49145ec4afe0d3fb86e47c4b9abb57ea6e76e",
+              "requirements.py": "b1e2bf677652017106042dab243ce3ce4d88dbad3e9ceebb9abb20245ed49c01",
+              "specifiers.py": "b47ebf492252df10f90527bb77561c97cedc0a087415a5bccd02c0347a206a2d",
+              "tags.py": "fd10aeb10311d9cdaddd40c1041ed9ad13cdf022142e5fe0f2993b92dddf2fed",
+              "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+              "version.py": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_markers.TestMarker",
+            "name": "test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+            "status": "passed",
+            "duration_s": 0.001,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "56a9aa02f4eb266d4119dd7159898d79f09e9fff5de51462318b4035b2ccaf0c"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "failed",
+          "revision": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+          "exit_code": 1,
+          "duration_s": 6.386,
+          "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+          "started_at": "2026-12-12T12:17:20.933+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "expected an assertion failure, observed Failed",
+          "imported_module": {
+            "file": "/tmp/rr-site/packaging/__init__.py",
+            "files": {
+              "__init__.py": "7105402e2c2f4ad251a04385bf0f025d4d965c806f8866429b4812b218a0a991",
+              "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+              "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+              "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+              "_parser.py": "8f86bec4c6d5926f6f073387fab3f17b0786428f129eac2b1d12f92646a06e5b",
+              "_ranges.py": "a59fd878d3513944b60b666f51104dfd9876a07efbc0b7f8005de487561d7f6c",
+              "_structures.py": "d667e8762ff00f28fe14e54690532041bdd98bd35fb12489adcd5b17957e3d4f",
+              "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+              "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+              "direct_url.py": "b1b0ad1a257afda1fad1fc6e7d965cd43ac1b5e4aded46134ba0f294e01b38ac",
+              "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+              "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+              "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+              "markers.py": "920c8f5e43283d12b43541e1dd70b4ddc4f5a1b3931b1709bac4857fc2bfb001",
+              "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+              "pylock.py": "5973120664ee86063b0f6108f0388c701097e10e3a8f4d4e9511fb60b0905e9b",
+              "ranges.py": "9877e225c8fb5a5f0abd28a2d9c49145ec4afe0d3fb86e47c4b9abb57ea6e76e",
+              "requirements.py": "b1e2bf677652017106042dab243ce3ce4d88dbad3e9ceebb9abb20245ed49c01",
+              "specifiers.py": "b47ebf492252df10f90527bb77561c97cedc0a087415a5bccd02c0347a206a2d",
+              "tags.py": "fd10aeb10311d9cdaddd40c1041ed9ad13cdf022142e5fe0f2993b92dddf2fed",
+              "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+              "version.py": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_markers.TestMarker",
+            "name": "test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+            "status": "failed",
+            "duration_s": 0.001,
+            "failure_type": "Failed",
+            "failure_message": "Failed: DID NOT RAISE InvalidMarker",
+            "failure_location": "test_markers.py:417",
+            "failing_line": "with pytest.raises(InvalidMarker):",
+            "production_frames": [],
+            "trace_excerpt": "self = <tests.test_markers.TestMarker object at 0x7f8ce375d670>\nmarker_string = 'sys_platform == \"linu\\\\\\\\x78\"'\n\n    @pytest.mark.parametrize(\n        \"marker_string\",\n        [\n            r'sys_platform == \"linu\\x78\"',\n            r'sys_platform == \"linu\\\\x78\"',\n            r\"sys_platform == 'linu\\x78'\",\n            r\"sys_platform == 'linu\\\\x78'\",\n        ],\n    )\n    def test_parses_invalid_quoted_string_with_backslash(\n        self, marker_string: str\n    ) -> None:\n>       with pytest.raises(InvalidMarker):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE InvalidMarker\n\nmarker_string = 'sys_platform == \"linu\\\\\\\\x78\"'\nself       = <tests.test_markers.TestMarker object at 0x7f8ce375d670>\n\ntests/test_markers.py:417: Failed",
+            "assertion": {
+              "location": "test_markers.py:417",
+              "source_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+              "statement": "with pytest.raises(InvalidMarker):",
+              "message": "DID NOT RAISE InvalidMarker",
+              "bindings": {
+                "self": "<tests.test_markers.TestMarker object at 0x7f8ce375d670>",
+                "marker_string": "'sys_platform == \"linu\\\\\\\\x78\"'"
+              },
+              "parameter": "sys_platform == \"linu\\\\\\\\x78\"",
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "a5796fb3d71dc5d62f133c717a5bbcc7dd4f33c28a61a7d40441e0c9c1fc9194"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+          "exit_code": 0,
+          "duration_s": 6.431,
+          "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a",
+          "started_at": "2026-12-12T12:17:29.700+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/packaging/__init__.py",
+            "files": {
+              "__init__.py": "7105402e2c2f4ad251a04385bf0f025d4d965c806f8866429b4812b218a0a991",
+              "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+              "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+              "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+              "_parser.py": "44314f60696f58a3e91c4277d090b1c32e26ecb30cdda4d0cf5501cf2d4cd15f",
+              "_ranges.py": "a59fd878d3513944b60b666f51104dfd9876a07efbc0b7f8005de487561d7f6c",
+              "_structures.py": "d667e8762ff00f28fe14e54690532041bdd98bd35fb12489adcd5b17957e3d4f",
+              "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+              "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+              "direct_url.py": "b1b0ad1a257afda1fad1fc6e7d965cd43ac1b5e4aded46134ba0f294e01b38ac",
+              "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+              "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+              "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+              "markers.py": "920c8f5e43283d12b43541e1dd70b4ddc4f5a1b3931b1709bac4857fc2bfb001",
+              "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+              "pylock.py": "5973120664ee86063b0f6108f0388c701097e10e3a8f4d4e9511fb60b0905e9b",
+              "ranges.py": "9877e225c8fb5a5f0abd28a2d9c49145ec4afe0d3fb86e47c4b9abb57ea6e76e",
+              "requirements.py": "b1e2bf677652017106042dab243ce3ce4d88dbad3e9ceebb9abb20245ed49c01",
+              "specifiers.py": "b47ebf492252df10f90527bb77561c97cedc0a087415a5bccd02c0347a206a2d",
+              "tags.py": "fd10aeb10311d9cdaddd40c1041ed9ad13cdf022142e5fe0f2993b92dddf2fed",
+              "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+              "version.py": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_markers.TestMarker",
+            "name": "test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+            "status": "passed",
+            "duration_s": 0.002,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "f3b9acfb22e27d8a9ea61b6d8aaebb8c5514958bd93ca065ac6c2f2c025abef2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "f4ed4ea184078c0d44f54f90d69c8a3bb0b5dbf3b528ff8b122645972de350e6",
+      "plan_run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T11:38:05.382+00:00",
+      "channel": "cli --allow-collection",
+      "note": ""
+    },
+    {
+      "scope_digest": "b1f0ba94d828b93b629f53d0db5b2ff1fd116ecffdebd417bfd900995a7a5978",
+      "plan_run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:16:59.776+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/pypa/packaging/issues/1399",
+      "detail": "report, profile and revisions received",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T11:37:41.900+00:00"
+    },
+    {
+      "baseline": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+      "baseline_commit": {
+        "author": "Damian Shaw",
+        "date": "2026-12-02T09:28:54-05:00",
+        "sha": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+        "subject": "ci: update the build downstream fixture (#1576)"
+      },
+      "candidate": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+      "candidate_commit": {
+        "author": "Aria_ovo",
+        "date": "2026-12-02T22:30:41+08:00",
+        "sha": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+        "subject": "Reject backslashes in marker values (#1403)"
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T11:37:42.180+00:00"
+    },
+    {
+      "claim_fingerprint": "d7a7b0288f64845238ffdb41da71ed8a159ecc15fd721cc0c336014a14107a0c",
+      "detail": "structured claim frozen before execution",
+      "observable": "assertion_mismatch",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T11:37:42.181+00:00"
+    },
+    {
+      "candidate_count": 9,
+      "detail": "9 candidate tests",
+      "notes": [
+        "changed production symbols: process_env_var",
+        "changed test files: 2",
+        "collected 2858 node IDs from 2 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+      ],
+      "pool_fingerprint": "d0dab0838d7a6e4307b7bbbc0c7da3666b32e1ff7e24f12aa1eb3da9c8a4442b",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T11:38:13.143+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "b7e2c1ce655b4e7becc0beaf50c70c348f9bcf8e6b651acb9f3f91d9c4f003ca",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+          "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\nb\"]"
+        ],
+        "changed_first": [
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+          "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+          "pytest:tests/test_metadata.py::TestMetadataWriting::test_write_metadata_rejects_marker_value_with_backslash"
+        ]
+      },
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T11:38:13.149+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+      "overlays": [
+        "tests/test_markers.py"
+      ],
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "selected_by": "bm25",
+      "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T11:38:13.412+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "scope": {
+        "baseline": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+        "candidate": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "claim": "d7a7b0288f64845238ffdb41da71ed8a159ecc15fd721cc0c336014a14107a0c",
+        "classname": "tests.test_markers.TestMarker",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 600
+        },
+        "name": "test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_markers.py",
+            "test",
+            "baseline",
+            "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+          ]
+        ],
+        "plan_run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+        "profile_fingerprint": "49b4d77df4a88549a2a147353b5fdf2b1f6c216114e790179ab0e789bf15180e",
+        "repeats": 2,
+        "repository": "pypa/packaging",
+        "scope_version": 2,
+        "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "services": [],
+        "test_file": "tests/test_markers.py",
+        "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T11:38:13.413+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "scope_digest": "b1f0ba94d828b93b629f53d0db5b2ff1fd116ecffdebd417bfd900995a7a5978",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:17:00.261+00:00"
+    },
+    {
+      "detail": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:17:00.262+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:17:37.734+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 37.5,
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:failed",
+        "candidate:passed",
+        "baseline:failed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:17:37.734+00:00"
+    },
+    {
+      "detail": "UNVERIFIED",
+      "reasons": [
+        "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+      ],
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:17:37.735+00:00"
+    },
+    {
+      "detail": "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:17:37.735+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "pypa/packaging"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:37:41.900+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+        "candidate": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:37:41.901+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+        "candidate": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:37:42.181+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:37:42.181+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "f4ed4ea184078c0d44f54f90d69c8a3bb0b5dbf3b528ff8b122645972de350e6"
+      },
+      "reason": "collection approved by diyaavirmani via --allow-collection",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:38:05.383+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "f4ed4ea184078c0d44f54f90d69c8a3bb0b5dbf3b528ff8b122645972de350e6"
+      },
+      "reason": "import the selected test modules with pytest --collect-only in a disposable, network-less container (this runs repository code: conftest.py files and module imports)",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:38:05.384+00:00",
+      "tool": "collect_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 9,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:38:13.144+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 9,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:38:13.145+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 9,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:38:13.148+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:38:13.148+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:38:13.149+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T11:38:13.412+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "b1f0ba94d828b93b629f53d0db5b2ff1fd116ecffdebd417bfd900995a7a5978"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T12:16:59.778+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T12:17:00.260+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T12:17:00.262+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T12:17:00.263+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+        "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+      },
+      "reason": "baseline repeat 1",
+      "result": "failed",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T12:17:10.582+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+        "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T12:17:20.023+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+        "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+      },
+      "reason": "baseline repeat 2",
+      "result": "failed",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T12:17:28.816+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+        "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+        "test_file_sha256": "5cfc14303fc53f9d3a8200f3959c0d0a62d85fbc739ef6cb127238713353131a"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T12:17:37.683+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "UNVERIFIED",
+      "run_id": "packaging-1399-20261212T113741Z-3bcbf2",
+      "timestamp": "2026-12-12T12:17:37.732+00:00",
+      "tool": "compare_evidence"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 9,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 0.307,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+          "score": 9.0,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+          "score": 8.0,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+          "score": 7.0,
+          "change": "added"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+          "score": 6.0,
+          "change": "added"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_metadata.py::TestMetadataWriting::test_write_metadata_rejects_marker_value_with_backslash",
+          "score": 5.0,
+          "change": "added"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 2.933,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\\\\\x78\"]",
+          "score": 8.42525988,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+          "score": 8.42525988,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\\\\\x78']",
+          "score": 8.42525988,
+          "change": "added"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == 'linu\\\\x78']",
+          "score": 8.42525988,
+          "change": "added"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\nb\"]",
+          "score": 3.53641059,
+          "change": "unchanged"
+        }
+      ]
+    }
+  ]
+}

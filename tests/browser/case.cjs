@@ -13,6 +13,18 @@ const check = (ok, what) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if
 const hashOf = (page) => decodeURIComponent(new URL(page.url()).hash);
 const times = (n) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
 
+// The open sections of an issue's detail panel, in order, derived from decision.json and the generated brief:
+// missing evidence first, the three lead cards, then the brief's parts that have data, the draft and the local command.
+function leadSections(c, n) {
+  const d = c.decision.issues.find((x) => x.number === n), b = c.briefs[String(n)];
+  return ["missing", "What changed", "What remains uncertain", "Next action",
+    ...(b && b.sources.length ? ["reported"] : []), "checks",
+    ...(d.evidence.planned && d.evidence.planned_observations ? ["repeats"] : []),
+    ...(b && b.timeline ? ["timeline"] : []),
+    ...(b && (b.duplicate || (b.duplicates || []).length) ? ["duplicates"] : []),
+    "Draft reply", "post"];
+}
+
 // wait until the page stops scrolling (tour steps scroll smoothly)
 async function settle(page) {
   let last = -1, same = 0;
@@ -39,7 +51,7 @@ function track(page) {
   const click = data.v2.click, cov = click.coverage, k = cov.counts, issues = cov.issues;
   const draftIssue = (issues.find((i) => i.group === "closure_supported" && i.coverage === "complete") || issues[0]).number;
   const draft = click.regenerated.drafts[draftIssue];
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 
   // ---------------------------------------------------------------- tours: every stop, keyboard only, two window sizes
   for (const [width, height] of [[1363, 936], [682, 468]]) {
@@ -177,7 +189,11 @@ function track(page) {
 
     // the decisions table: the reviewed reports by default, lead columns first, text similarity after the decision, frozen header
     const heads = await page.$$eval(".audit-table thead th", (ths) => ths.map((t) => t.textContent.trim()));
-    check(JSON.stringify(heads.slice(0, 3)) === JSON.stringify(["Issue", "Recommendation", "Evidence"]), `${L} reviewed table leads with Issue / Recommendation / Evidence`);
+    check(JSON.stringify(heads.slice(0, 4)) === JSON.stringify(["Issue", "Decision", "Recommendation", "Evidence"]), `${L} reviewed table leads with Issue / Decision / Recommendation / Evidence`);
+    // the Decision column shows the decision record's status and closure on every reviewed row
+    const decCells = await page.$$eval(".audit-table tbody tr[data-issue-row]", (rs) => rs.map((r) => [Number(r.dataset.issueRow), r.dataset.status, r.dataset.closure]));
+    check(JSON.stringify(decCells.sort((x, y) => x[0] - y[0])) === JSON.stringify(click.decision.issues.map((i) => [i.number, i.status, i.closure]).sort((x, y) => x[0] - y[0])),
+      `${L} the Decision column matches decision.json on all ${decCells.length} rows`);
     check(heads.includes("Text similarity") && heads.indexOf("Text similarity") > heads.indexOf("Recommendation") && !heads.some((h) => /^score$/i.test(h)),
       `${L} "Text similarity" comes after the decision (${heads.join(" / ")})`);
     check(await page.isVisible("text=cannot tell whether a fix worked"), `${L} text similarity is explained`);
@@ -243,9 +259,10 @@ function track(page) {
       const st = i.recorded_state, line = await page.textContent("#audit-detail .state-line");
       check(line.includes(`${st.state === "closed" ? "Closed" : "Open"} at recording`) && line.includes(st.retrieved_at ? "GitHub snapshot" : ""), `${L} #${i.number}: "${line.trim()}"`);
       const secs = await page.$$eval("#audit-detail [data-sec]", (els) => els.map((e) => [e.dataset.sec, e.tagName, e.hasAttribute("open")]));
-      check(JSON.stringify(secs.slice(0, 4).map((s) => s[0])) === JSON.stringify(["What changed", "What remains uncertain", "Next action", "Draft reply"]),
-        `${L} #${i.number}: leads with What changed / What remains uncertain / Next action, then the draft`);
-      check(secs.slice(4).length > 0 && secs.slice(4).every(([, tag, o]) => tag === "DETAILS" && !o), `${L} #${i.number}: the other ${secs.length - 4} sections are closed disclosures`);
+      const lead = leadSections(click, i.number);
+      check(JSON.stringify(secs.slice(0, lead.length).map((s) => s[0])) === JSON.stringify(lead),
+        `${L} #${i.number}: missing evidence first, then what changed / uncertain / next action, the generated brief, the draft and the local command (${secs.slice(0, lead.length).map((s) => s[0]).join(" / ")})`);
+      check(secs.slice(lead.length).length > 0 && secs.slice(lead.length).every(([, tag, o]) => tag === "DETAILS" && !o), `${L} #${i.number}: the other ${secs.length - lead.length} sections are closed disclosures`);
       const next = await page.innerText('#audit-detail [data-sec="Next action"]');
       const closedNote = i.reasons.find((x) => /already closed/i.test(x));
       if (closedNote) check(next.toLowerCase().includes(closedNote.toLowerCase().replace(/\.$/, "")), `${L} #${i.number}: Next action carries the saved "already closed" explanation`);

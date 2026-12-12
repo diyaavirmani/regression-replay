@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+sysconfig platform: linux-x86_64
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_markers.py .                                                  [100%]
+
+==================================== PASSES ====================================
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == "linu\\\\x78"]
+============================== 1 passed in 0.69s ===============================

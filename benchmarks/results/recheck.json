@@ -59,14 +59,31 @@
           "baseline failed for the claimed reason: AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279); observable condition '$date' found in 'var e = assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\\\"_id\\\\\": 1, \\\\\"name\\\\\": \\\\\"valid\\\\\"}\", \"{\\\\\"_id\\\\...'",
           "candidate passed the identical test"
         ],
-        "verdict": "VERIFIED"
+        "reasons_v3": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "verdict": "VERIFIED",
+        "verdict_v3": "UNVERIFIED"
       },
       "retry": false,
       "role": "main",
       "run_id": "kestra-231-guided-20261204T093818Z-b4ddbe",
       "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
       "selection": "reviewer (guided)",
-      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java",
+      "v3": {
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests)",
+          "the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "proof": [],
+        "proves": [],
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "verdict": "UNVERIFIED"
+      }
     },
     {
       "acceptable_test": false,
@@ -103,14 +120,28 @@
         "reasons": [
           "the test passed on both revisions, so it cannot detect the reported bug"
         ],
-        "verdict": "NOT_DEMONSTRATED"
+        "reasons_v3": [
+          "the test passed on both revisions, so it cannot detect the reported bug"
+        ],
+        "verdict": "NOT_DEMONSTRATED",
+        "verdict_v3": "NOT_DEMONSTRATED"
       },
       "retry": false,
       "role": "main",
       "run_id": "kestra-231-guided-20261204T093822Z-cba8af",
       "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldKeepNullWhenDriverReadsWrapperKeyAsDocument",
       "selection": "reviewer (guided)",
-      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java",
+      "v3": {
+        "missing_evidence": [],
+        "next_action": "try one distinct candidate that covers the missing condition",
+        "proof": [],
+        "proves": [],
+        "reasons": [
+          "the test passed on both revisions, so it cannot detect the reported bug"
+        ],
+        "verdict": "NOT_DEMONSTRATED"
+      }
     },
     {
       "acceptable_test": true,
@@ -148,7 +179,20 @@
       "run_id": "kestra-231-blind-changed_first-20261204T101742Z-21b075",
       "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
       "selection": "changed_first",
-      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java",
+      "v3": {
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests)",
+          "the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "proof": [],
+        "proves": [],
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "verdict": "UNVERIFIED"
+      }
     },
     {
       "acceptable_test": false,
@@ -185,7 +229,20 @@
       "run_id": "kestra-231-blind-bm25-20261204T101745Z-807013",
       "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
       "selection": "bm25",
-      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java",
+      "v3": {
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests)",
+          "the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "proof": [],
+        "proves": [],
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "verdict": "UNVERIFIED"
+      }
     },
     {
       "acceptable_test": false,
@@ -222,14 +279,28 @@
         "reasons": [
           "the test passed on both revisions, so it cannot detect the reported bug"
         ],
-        "verdict": "NOT_DEMONSTRATED"
+        "reasons_v3": [
+          "the test passed on both revisions, so it cannot detect the reported bug"
+        ],
+        "verdict": "NOT_DEMONSTRATED",
+        "verdict_v3": "NOT_DEMONSTRATED"
       },
       "retry": false,
       "role": "main",
       "run_id": "kestra-208-guided-20261204T095727Z-efef6a",
       "selected_test": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheRowsKeptInTheOutputsPassOneMiB",
       "selection": "reviewer (guided)",
-      "test_source": "evidence/sources/6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97.java"
+      "test_source": "evidence/sources/6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97.java",
+      "v3": {
+        "missing_evidence": [],
+        "next_action": "try one distinct candidate that covers the missing condition",
+        "proof": [],
+        "proves": [],
+        "reasons": [
+          "the test passed on both revisions, so it cannot detect the reported bug"
+        ],
+        "verdict": "NOT_DEMONSTRATED"
+      }
     },
     {
       "acceptable_test": true,
@@ -272,14 +343,31 @@
           "baseline failed for the claimed reason: AssertionError at OutputsSizeWarningTest.java:78; observable condition 'store: true' found in 'assertThat(warnings, contains(allOf(containsString(\"7000 rows\"), containsString(\"store: true\"))));'",
           "candidate passed the identical test"
         ],
-        "verdict": "VERIFIED"
+        "reasons_v3": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "verdict": "VERIFIED",
+        "verdict_v3": "UNVERIFIED"
       },
       "retry": true,
       "role": "main",
       "run_id": "kestra-208-guided-20261204T095727Z-efef6a",
       "selected_test": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
       "selection": "bm25 (retry)",
-      "test_source": "evidence/sources/6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97.java"
+      "test_source": "evidence/sources/6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97.java",
+      "v3": {
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests)",
+          "the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "proof": [],
+        "proves": [],
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "verdict": "UNVERIFIED"
+      }
     },
     {
       "acceptable_test": true,
@@ -322,14 +410,30 @@
           "baseline failed for the claimed reason: AssertionError at test_number.py:198; input condition '2.9999999' found in \"assert humanize.fractional(2.9999999) == '3'\"",
           "candidate passed the identical test"
         ],
-        "verdict": "VERIFIED"
+        "reasons_v3": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "verdict": "VERIFIED",
+        "verdict_v3": "UNVERIFIED"
       },
       "retry": false,
       "role": "development",
       "run_id": "humanize-354-20261204T094750Z-4c84ae",
       "selected_test": "tests/test_number.py::test_fractional[2.9999999-3]",
       "selection": "bm25",
-      "test_source": "evidence/sources/c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211.py"
+      "test_source": "evidence/sources/c0c824cd81c93edd0dc17d94f30c34edb4e9c9d2b08d14cae3f5d68a61e5b211.py",
+      "v3": {
+        "missing_evidence": [
+          "the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "proof": [],
+        "proves": [],
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "verdict": "UNVERIFIED"
+      }
     },
     {
       "acceptable_test": true,
@@ -367,7 +471,87 @@
       "run_id": "humanize-479-holdout-bm25-20261204T104059Z-869338",
       "selected_test": "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
       "selection": "bm25",
-      "test_source": "evidence/sources/1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b.py"
+      "test_source": "evidence/sources/1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b.py",
+      "v3": {
+        "missing_evidence": [],
+        "next_action": "the typed claim is demonstrated for this call; review what it does not prove",
+        "proof": [
+          {
+            "comparison": "typed equality of the actual arguments",
+            "evidence": "baseline run 1: test_time.py:213, statement `assert humanize.naturaltime(test_input) == expected`",
+            "expected": "naturaltime(datetime(9999, 12, 31))",
+            "missing": "",
+            "next_action": "",
+            "observed": "humanize.naturaltime(test_input)",
+            "reason": "the failing statement calls humanize.naturaltime(test_input) at line 213 with argument 0 = datetime datetime.datetime(9999, 12, 31, 0, 0) (values from parametrize case 29 at line 199 for [test_input29-7,995 years from now])",
+            "status": "established",
+            "step": "input"
+          },
+          {
+            "comparison": "typed predicate on the call's result",
+            "evidence": "baseline run 1: test_time.py:213 (assert statement), pytest failure report; raised from /tmp/rr-site/humanize/time.py:298 in naturaltime",
+            "expected": "raises OverflowError",
+            "missing": "",
+            "next_action": "",
+            "observed": "raised OverflowError",
+            "reason": "the call raised OverflowError, so raises OverflowError holds",
+            "status": "established",
+            "step": "failure"
+          },
+          {
+            "comparison": "typed equality of the actual arguments",
+            "evidence": "candidate run 1: passed; statement at line 213 `assert humanize.naturaltime(test_input) == expected`",
+            "expected": "naturaltime(datetime(9999, 12, 31))",
+            "missing": "",
+            "next_action": "",
+            "observed": "humanize.naturaltime(test_input)",
+            "reason": "the statement calls humanize.naturaltime(test_input) at line 213 with argument 0 = datetime datetime.datetime(9999, 12, 31, 0, 0) (values from parametrize case 29 at line 199 for [test_input29-7,995 years from now])",
+            "status": "established",
+            "step": "input"
+          },
+          {
+            "comparison": "entailment by the executed statement or observation",
+            "evidence": "candidate run 1: passed; statement at line 213 `assert humanize.naturaltime(test_input) == expected`",
+            "expected": "does not raise OverflowError",
+            "missing": "",
+            "next_action": "",
+            "observed": "returned (== '7,995 years from now')",
+            "reason": "the call returned (== '7,995 years from now'), so does not raise OverflowError holds",
+            "status": "established",
+            "step": "outcome"
+          },
+          {
+            "comparison": "",
+            "evidence": "2 baseline and 2 candidate repeats against the approved attempt",
+            "expected": null,
+            "missing": "",
+            "next_action": "",
+            "observed": null,
+            "reason": "approved revisions, selector, test file hash, overlay, image and repeat count match, and every repeat agrees",
+            "status": "established",
+            "step": "completeness"
+          },
+          {
+            "comparison": "",
+            "evidence": "claim",
+            "expected": null,
+            "missing": "",
+            "next_action": "",
+            "observed": null,
+            "reason": "typed conditions derived from the claim's triggering_input and expected_failure.exception_types",
+            "status": "established",
+            "step": "completeness"
+          }
+        ],
+        "proves": [
+          "naturaltime(datetime(9999, 12, 31)): at baseline d16e6352c978 the call raised OverflowError; at candidate 318888db38ac the call returned (== '7,995 years from now'), so does not raise OverflowError holds (tests/test_time.py::test_naturaltime[test_input29-7,995 years from now], line 213, 2 repeats per side)"
+        ],
+        "reasons": [
+          "baseline: the call raised OverflowError, so raises OverflowError holds",
+          "candidate: the call returned (== '7,995 years from now'), so does not raise OverflowError holds"
+        ],
+        "verdict": "VERIFIED"
+      }
     },
     {
       "acceptable_test": false,
@@ -404,7 +588,20 @@
       "run_id": "kestra-231-blind-sie-20261204T111441Z-096b44",
       "selected_test": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
       "selection": "sie",
-      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java"
+      "test_source": "evidence/sources/a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51.java",
+      "v3": {
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests)",
+          "the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "proof": [],
+        "proves": [],
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "verdict": "UNVERIFIED"
+      }
     },
     {
       "acceptable_test": true,
@@ -447,14 +644,31 @@
           "baseline failed for the claimed reason: AssertionError at OutputsSizeWarningTest.java:78; observable condition 'store: true' found in 'assertThat(warnings, contains(allOf(containsString(\"7000 rows\"), containsString(\"store: true\"))));'",
           "candidate passed the identical test"
         ],
-        "verdict": "VERIFIED"
+        "reasons_v3": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "verdict": "VERIFIED",
+        "verdict_v3": "UNVERIFIED"
       },
       "retry": false,
       "role": "main",
       "run_id": "kestra-208-blind-sie-20261204T111447Z-483061",
       "selected_test": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
       "selection": "sie",
-      "test_source": "evidence/sources/6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97.java"
+      "test_source": "evidence/sources/6c8355994ecc962e9047bf8b1e6677b8b252c66e7753287b8dedfefa869f9d97.java",
+      "v3": {
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests)",
+          "the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "proof": [],
+        "proves": [],
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "verdict": "UNVERIFIED"
+      }
     },
     {
       "acceptable_test": true,
@@ -492,7 +706,87 @@
       "run_id": "humanize-479-postfreeze-sie-20261204T111453Z-2b17f1",
       "selected_test": "tests/test_time.py::test_naturaltime[test_input29-7,995 years from now]",
       "selection": "sie",
-      "test_source": "evidence/sources/1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b.py"
+      "test_source": "evidence/sources/1b9cdf76249080e9238050a29e04cf36979e9b5b7f65d56e4c85d62785d2fa2b.py",
+      "v3": {
+        "missing_evidence": [],
+        "next_action": "the typed claim is demonstrated for this call; review what it does not prove",
+        "proof": [
+          {
+            "comparison": "typed equality of the actual arguments",
+            "evidence": "baseline run 1: test_time.py:213, statement `assert humanize.naturaltime(test_input) == expected`",
+            "expected": "naturaltime(datetime(9999, 12, 31))",
+            "missing": "",
+            "next_action": "",
+            "observed": "humanize.naturaltime(test_input)",
+            "reason": "the failing statement calls humanize.naturaltime(test_input) at line 213 with argument 0 = datetime datetime.datetime(9999, 12, 31, 0, 0) (values from parametrize case 29 at line 199 for [test_input29-7,995 years from now])",
+            "status": "established",
+            "step": "input"
+          },
+          {
+            "comparison": "typed predicate on the call's result",
+            "evidence": "baseline run 1: test_time.py:213 (assert statement), pytest failure report; raised from /tmp/rr-site/humanize/time.py:298 in naturaltime",
+            "expected": "raises OverflowError",
+            "missing": "",
+            "next_action": "",
+            "observed": "raised OverflowError",
+            "reason": "the call raised OverflowError, so raises OverflowError holds",
+            "status": "established",
+            "step": "failure"
+          },
+          {
+            "comparison": "typed equality of the actual arguments",
+            "evidence": "candidate run 1: passed; statement at line 213 `assert humanize.naturaltime(test_input) == expected`",
+            "expected": "naturaltime(datetime(9999, 12, 31))",
+            "missing": "",
+            "next_action": "",
+            "observed": "humanize.naturaltime(test_input)",
+            "reason": "the statement calls humanize.naturaltime(test_input) at line 213 with argument 0 = datetime datetime.datetime(9999, 12, 31, 0, 0) (values from parametrize case 29 at line 199 for [test_input29-7,995 years from now])",
+            "status": "established",
+            "step": "input"
+          },
+          {
+            "comparison": "entailment by the executed statement or observation",
+            "evidence": "candidate run 1: passed; statement at line 213 `assert humanize.naturaltime(test_input) == expected`",
+            "expected": "does not raise OverflowError",
+            "missing": "",
+            "next_action": "",
+            "observed": "returned (== '7,995 years from now')",
+            "reason": "the call returned (== '7,995 years from now'), so does not raise OverflowError holds",
+            "status": "established",
+            "step": "outcome"
+          },
+          {
+            "comparison": "",
+            "evidence": "2 baseline and 2 candidate repeats against the approved attempt",
+            "expected": null,
+            "missing": "",
+            "next_action": "",
+            "observed": null,
+            "reason": "approved revisions, selector, test file hash, overlay, image and repeat count match, and every repeat agrees",
+            "status": "established",
+            "step": "completeness"
+          },
+          {
+            "comparison": "",
+            "evidence": "claim",
+            "expected": null,
+            "missing": "",
+            "next_action": "",
+            "observed": null,
+            "reason": "typed conditions derived from the claim's triggering_input and expected_failure.exception_types",
+            "status": "established",
+            "step": "completeness"
+          }
+        ],
+        "proves": [
+          "naturaltime(datetime(9999, 12, 31)): at baseline d16e6352c978 the call raised OverflowError; at candidate 318888db38ac the call returned (== '7,995 years from now'), so does not raise OverflowError holds (tests/test_time.py::test_naturaltime[test_input29-7,995 years from now], line 213, 2 repeats per side)"
+        ],
+        "reasons": [
+          "baseline: the call raised OverflowError, so raises OverflowError holds",
+          "candidate: the call returned (== '7,995 years from now'), so does not raise OverflowError holds"
+        ],
+        "verdict": "VERIFIED"
+      }
     }
   ],
   "changed": [
@@ -551,6 +845,11 @@
       "UNVERIFIED": 6,
       "VERIFIED": 3
     },
+    "recomputed_v3": {
+      "NOT_DEMONSTRATED": 2,
+      "UNVERIFIED": 7,
+      "VERIFIED": 2
+    },
     "recorded": {
       "NOT_DEMONSTRATED": 2,
       "UNVERIFIED": 2,
@@ -566,6 +865,44 @@
     }
   },
   "diagnostics": {
+    "humanize-479": {
+      "cells": [
+        {
+          "analysis_id": "945944d9e731a6fa",
+          "approved_claim": true,
+          "claim": "date",
+          "claim_path": "examples/cases/humanize-479.claim.toml",
+          "kind": "re-check of the approved claim",
+          "proves": [
+            "naturaltime(datetime(9999, 12, 31)): at baseline d16e6352c978 the call raised OverflowError; at candidate 318888db38ac the call returned (== '7,995 years from now'), so does not raise OverflowError holds (tests/test_time.py::test_naturaltime[test_input29-7,995 years from now], line 213, 2 repeats per side)"
+          ],
+          "reasons": [
+            "baseline: the call raised OverflowError, so raises OverflowError holds",
+            "candidate: the call returned (== '7,995 years from now'), so does not raise OverflowError holds"
+          ],
+          "recording": "date",
+          "required": "VERIFIED",
+          "verdict": "VERIFIED"
+        },
+        {
+          "analysis_id": "af62d47978d7416a",
+          "approved_claim": false,
+          "claim": "infinity",
+          "claim_path": "examples/cases/humanize-524.claim.toml",
+          "kind": "retrospective re-analysis under an unapproved claim (never an approved run)",
+          "proves": [],
+          "reasons": [
+            "the baseline failure does not show the claim: the failing statement exercised another input: argument 0 of humanize.naturaltime(test_input) is datetime datetime.datetime(9999, 12, 31, 0, 0), not float inf",
+            "candidate passed"
+          ],
+          "recording": "date",
+          "required": "UNVERIFIED",
+          "verdict": "UNVERIFIED"
+        }
+      ],
+      "kind": "rules v3 on saved evidence; the infinity claim is a retrospective re-analysis, never an approved run",
+      "title": "Humanize #479 (far-future date) and #524 (infinity) on the saved #479 holdout run"
+    },
     "kestra-231": {
       "before_fix_source": "reviewer's diagnostic on commit 1352802 (saved parsed outcomes, match flags recomputed per claim); reproduced in tests/unit/test_cross_claim.py before the fix",
       "cells": [
@@ -626,6 +963,72 @@
           "recording": "beside",
           "required": "VERIFIED",
           "verdict": "VERIFIED"
+        }
+      ],
+      "cells_v3": [
+        {
+          "analysis_id": "8bacc481fc502207",
+          "approved_claim": false,
+          "claim": "inside",
+          "kind": "retrospective re-analysis under an unapproved claim (never an approved run)",
+          "missing_evidence": [
+            "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests)",
+            "the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+          ],
+          "reasons": [
+            "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+          ],
+          "recording": "inside",
+          "required": "UNVERIFIED",
+          "verdict": "UNVERIFIED"
+        },
+        {
+          "analysis_id": "d9e1f869dc4a06e4",
+          "approved_claim": true,
+          "claim": "inside",
+          "kind": "re-check of the approved claim",
+          "missing_evidence": [
+            "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests)",
+            "the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+          ],
+          "reasons": [
+            "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+          ],
+          "recording": "beside",
+          "required": "UNVERIFIED",
+          "verdict": "UNVERIFIED"
+        },
+        {
+          "analysis_id": "c4695c2ccd5316e9",
+          "approved_claim": false,
+          "claim": "beside",
+          "kind": "retrospective re-analysis under an unapproved claim (never an approved run)",
+          "missing_evidence": [
+            "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests)",
+            "the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+          ],
+          "reasons": [
+            "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+          ],
+          "recording": "inside",
+          "required": "UNVERIFIED",
+          "verdict": "UNVERIFIED"
+        },
+        {
+          "analysis_id": "06f24ec28f99b2c7",
+          "approved_claim": false,
+          "claim": "beside",
+          "kind": "retrospective re-analysis under an unapproved claim (never an approved run)",
+          "missing_evidence": [
+            "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests)",
+            "the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+          ],
+          "reasons": [
+            "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report (legacy claims are not converted for java tests); the claim states no typed outcome: a legacy missing_exception claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+          ],
+          "recording": "beside",
+          "required": "UNVERIFIED",
+          "verdict": "UNVERIFIED"
         }
       ],
       "claims": {
@@ -880,6 +1283,49 @@
           "verdict": "VERIFIED"
         }
       ],
+      "cells_v3": [
+        {
+          "claim": "negative",
+          "reasons": [
+            "baseline: the call completed without raising DateTimeException (the expected-exception check saw none), so the reported symptom holds",
+            "candidate: the call raised DateTimeException, so raises DateTimeException holds"
+          ],
+          "recording": "negative",
+          "required": "VERIFIED",
+          "verdict": "VERIFIED"
+        },
+        {
+          "claim": "negative",
+          "reasons": [
+            "the baseline failure does not show the claim: the asserted call exercised another input: argument 0 of Durations.parse(\"timeout: 30\") is str 'timeout: 30', not str 'timeout: -5s'",
+            "candidate passed"
+          ],
+          "recording": "unitless",
+          "required": "UNVERIFIED",
+          "verdict": "UNVERIFIED"
+        },
+        {
+          "claim": "unitless",
+          "reasons": [
+            "the baseline failure does not show the claim: the asserted call exercised another input: argument 0 of Durations.parse(\"timeout: \" + text) is str 'timeout: -5s', not str 'timeout: 30'",
+            "candidate passed"
+          ],
+          "recording": "negative",
+          "required": "UNVERIFIED",
+          "verdict": "UNVERIFIED"
+        },
+        {
+          "claim": "unitless",
+          "reasons": [
+            "baseline: the call completed without raising DateTimeException (the expected-exception check saw none), so the reported symptom holds",
+            "candidate: the call raised DateTimeException, so raises DateTimeException holds"
+          ],
+          "recording": "unitless",
+          "required": "VERIFIED",
+          "verdict": "VERIFIED"
+        }
+      ],
+      "claims_v3": "synthetic.typed_claims(): the same report text with typed conditions",
       "kind": "synthetic fixture (no real execution)",
       "title": "Synthetic duration parser (unrelated names and inputs, built by benchmarks/challenge/synthetic.py)"
     }
@@ -904,11 +1350,13 @@
     ]
   },
   "rechecked": [
+    "every recorded evidence file and benchmarks/runs.json checked byte for byte against benchmarks/evidence.sha256 (the bytes of the original submission; new evidence only adds lines)",
     "each attempt's JUnit XML re-parsed after checking its recorded SHA-256 (saved parsed outcomes are only compared)",
     "the failing statement read from the approved test source, stored by SHA-256 in evidence/sources/",
     "claim fingerprints recomputed; approved scopes matched to recorded approval digests and to the plan",
     "recorded verdicts reproduced with the rules they were recorded under (rules v1)",
-    "verdicts recomputed with the current rules (v2) against the approved attempt"
+    "verdicts recomputed with rules v2 against the approved attempt (the recomputed_verdict column)",
+    "verdicts recomputed with rules v3 (typed proof chain) against the approved attempt (the v3 column)"
   ],
   "rules": {
     "changes": [
@@ -919,7 +1367,15 @@
       "runs are checked against the approved attempt: revisions, selector, test file and hash, overlay digest, image and the plan's repeat count; mixed present and missing overlay digests and duplicate or unexpected repeat ids are rejected",
       "the claim fingerprint is recomputed from the claim and bound into the approval scope"
     ],
+    "changes_v3": [
+      "a positive verdict needs a typed proof chain at one invocation and parameter instance: the reported callable with the reported argument (position or keyword) and typed value, the baseline symptom at that call, and the candidate outcome from an observation or an executed assertion that entails the claim's typed predicate",
+      "values are compared by type and content, never as whitespace-squashed text; a value in a message, test or parameter name, expected operand or adjacent call never establishes the input",
+      "a claim without typed conditions abstains unless its triggering_input is one call with literal arguments and its observable names one exception type",
+      "every repeat must agree on the observed result; the approved test source must hash to the approved digest"
+    ],
     "current": "2",
+    "latest": "3",
+    "note": "recomputed_verdict and the diagnostics' cells use rules v2 (current for this column); the v3 fields use the latest rules",
     "recorded_under": "1"
   },
   "schema": "regression-replay/recheck/1",

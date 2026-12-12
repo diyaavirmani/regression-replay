@@ -1,0 +1,60 @@
+        # escape attribute value
+        try:
+>           if "&" in text:
+               ^^^^^^^^^^^
+E           TypeError: argument of type 'bool' is not iterable
+
+markdown/serializers.py:126: TypeError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.test_syntax.extensions.test_fenced_code.TestFencedCode testMethod=testFencedCodeFalseBooleanAttrWithoutCodehilite>
+
+    def testFencedCodeFalseBooleanAttrWithoutCodehilite(self):
+>       self.assertMarkdownRenders(
+            self.dedent(
+                '''
+                ```{.py linenums=false}
+                # Some python code
+                ```
+                '''
+            ),
+            self.dedent(
+                '''
+                <pre><code class="language-py"># Some python code
+                </code></pre>
+                '''
+            ),
+            extensions=['fenced_code', 'attr_list']
+        )
+
+tests/test_syntax/extensions/test_fenced_code.py:478: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:76: in assertMarkdownRenders
+    output = md.convert(source)
+             ^^^^^^^^^^^^^^^^^^
+markdown/core.py:373: in convert
+    self.lines = prep.run(self.lines)
+                 ^^^^^^^^^^^^^^^^^^^^
+markdown/extensions/fenced_code.py:162: in run
+    kv_pairs = ''.join(
+markdown/extensions/fenced_code.py:163: in <genexpr>
+    f' {sanitize_name(k)}="{_escape_attrib_html(v)}"'
+                            ^^^^^^^^^^^^^^^^^^^^^^
+markdown/serializers.py:137: in _escape_attrib_html
+    _raise_serialization_error(text)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = False
+
+    def _raise_serialization_error(text: str) -> NoReturn:  # pragma: no cover
+>       raise TypeError(
+            "cannot serialize {!r} (type {})".format(text, type(text).__name__)
+            )
+E       TypeError: cannot serialize False (type bool)
+
+markdown/serializers.py:81: TypeError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite
+============================== 1 failed in 0.26s ===============================

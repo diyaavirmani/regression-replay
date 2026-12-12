@@ -25,7 +25,7 @@ class RepositorySection(Strict):
     @field_validator("url")
     @classmethod
     def _public(cls, url: str) -> str:
-        if not re.match(r"^https://github\.com/[\w.-]+/[\w.-]+(\.git)?$", url):
+        if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+(\.git)?", url):
             raise ValueError("only public https://github.com repositories are supported")
         return url
 
@@ -47,11 +47,26 @@ class AdapterSection(Strict):
         return roots
 
 
+# An approval binds the image reference; only a digest makes that reference immutable (a tag can be re-pointed
+# between approval and execution).
+IMAGE_BY_DIGEST = re.compile(r"[a-z0-9][a-z0-9._/:-]{0,200}@sha256:[0-9a-f]{64}")
+
+
+def pinned_image(image: str) -> str:
+    if not IMAGE_BY_DIGEST.fullmatch(image):
+        raise ValueError(f"image {image[:120]!r} must be pinned by digest as name@sha256:<64 hex digits>; a tag can "
+                         "move between approval and execution. Look the digest up once with `docker buildx imagetools "
+                         "inspect <image:tag>` and review it like any other pinned dependency")
+    return image
+
+
 class RuntimeSection(Strict):
     image: str
     cache_volume: str
     python_requirements: list[str] = Field(default_factory=list)
     build_env: dict[str, str] = Field(default_factory=dict)
+
+    _image = field_validator("image")(classmethod(lambda cls, v: pinned_image(v)))
 
 
 class LimitsSection(Strict):
@@ -76,11 +91,13 @@ class ServiceSection(Strict):
     user: str | None = None
     cap_add: list[str] = Field(default_factory=list)
 
+    _image = field_validator("image")(classmethod(lambda cls, v: pinned_image(v)))
+
     @field_validator("user")
     @classmethod
     def _user(cls, user: str | None) -> str | None:
         from .sandbox import SERVICE_USER
-        if user is not None and not SERVICE_USER.match(user):
+        if user is not None and not SERVICE_USER.fullmatch(user):
             raise ValueError("service user must be a numeric, non-root uid[:gid]")
         return user
 

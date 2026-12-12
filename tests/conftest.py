@@ -94,7 +94,7 @@ JAVA_HEAD_TEST = textwrap.dedent("""\
 
 
 def _git(cwd: Path, *args: str) -> str:
-    return subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True, text=True, encoding="utf-8").stdout.strip()
 
 
 @pytest.fixture
@@ -106,14 +106,14 @@ def java_repo(tmp_path):
     _git(tmp_path, "init", "-q", "-b", "main", str(repo))
     _git(repo, "config", "user.email", "fixture@example.invalid")
     _git(repo, "config", "user.name", "Fixture")
-    (repo / "src/main/java/pkg/Parser.java").write_text("package pkg;\nclass Parser { static int parse(String s) { return 1; } }\n")
-    (repo / "src/test/java/pkg/ParserTest.java").write_text(JAVA_BASE_TEST)
+    (repo / "src/main/java/pkg/Parser.java").write_text("package pkg;\nclass Parser { static int parse(String s) { return 1; } }\n", encoding="utf-8", newline="\n")
+    (repo / "src/test/java/pkg/ParserTest.java").write_text(JAVA_BASE_TEST, encoding="utf-8", newline="\n")
     _git(repo, "add", "-A")
     _git(repo, "commit", "-q", "-m", "base")
     base = _git(repo, "rev-parse", "HEAD")
     (repo / "src/main/java/pkg/Parser.java").write_text(
-        "package pkg;\nclass Parser { static int parse(String s) { if (s.contains(\"null\")) throw new IllegalArgumentException(); return 1; } }\n")
-    (repo / "src/test/java/pkg/ParserTest.java").write_text(JAVA_HEAD_TEST)
+        "package pkg;\nclass Parser { static int parse(String s) { if (s.contains(\"null\")) throw new IllegalArgumentException(); return 1; } }\n", encoding="utf-8", newline="\n")
+    (repo / "src/test/java/pkg/ParserTest.java").write_text(JAVA_HEAD_TEST, encoding="utf-8", newline="\n")
     _git(repo, "add", "-A")
     _git(repo, "commit", "-q", "-m", "fix")
     head = _git(repo, "rev-parse", "HEAD")
@@ -129,7 +129,7 @@ def java_repo(tmp_path):
         test_roots = ["src/test/java"]
         production_markers = ["pkg."]
         [runtime]
-        image = "eclipse-temurin:21-jdk"
+        image = "eclipse-temurin@sha256:1111111111111111111111111111111111111111111111111111111111111111"
         cache_volume = "rr-gradle-widget"
-        """))
+        """), encoding="utf-8", newline="\n")
     return repo, base, head, profile

@@ -1,0 +1,33 @@
+{
+"data": [
+{
+"additions": 5,
+"changes": 5,
+"deletions": 0,
+"filename": "CHANGES.rst",
+"patch": "@@ -1,5 +1,10 @@\n .. currentmodule:: click\n \n+Unreleased\n+\n+-   Fix handling of ``flag_value`` when ``is_flag=False`` to allow such options to be\n+    used without an explicit value. :issue:`3084`\n+\n Version 8.3.1\n --------------\n ",
+"sha": "774d596749dc1d0819cb215ab6298dc111cd802a",
+"status": "modified"
+},
+{
+"additions": 6,
+"changes": 9,
+"deletions": 3,
+"filename": "src/click/core.py",
+"patch": "@@ -2777,10 +2777,13 @@ def __init__(\n             # Implicitly a flag because secondary options names were given.\n             elif self.secondary_opts:\n                 is_flag = True\n-        # The option is explicitly not a flag. But we do not know yet if it needs a\n-        # value or not. So we look at the default value to determine it.\n+\n+        # The option is explicitly not a flag, but to determine whether or not it needs\n+        # value, we need to check if `flag_value` or `default` was set. Either one is\n+        # sufficient.\n+        # Ref: https://github.com/pallets/click/issues/3084\n         elif is_flag is False and not self._flag_needs_value:\n-            self._flag_needs_value = self.default is UNSET\n+            self._flag_needs_value = flag_value is not UNSET or self.default is UNSET\n \n         if is_flag:\n             # Set missing default for flags if not explicitly required or prompted.",
+"sha": "6adc65ccd6a5f0d67f0be307c9449189581deadc",
+"status": "modified"
+},
+{
+"additions": 44,
+"changes": 44,
+"deletions": 0,
+"filename": "tests/test_options.py",
+"patch": "@@ -15,6 +15,7 @@\n from click import Option\n from click import UNPROCESSED\n from click._utils import UNSET\n+from click.testing import CliRunner\n \n \n def test_prefixes(runner):\n@@ -2275,3 +2276,46 @@ def rcli(scm_ignore_files):\n     result = runner.invoke(rcli, [\"--without-scm-ignore-files\"])\n     assert result.stdout == \"frozenset()\"\n     assert result.exit_code == 0\n+\n+\n+@pytest.mark.parametrize(\n+    (\"flag_type\", \"args\", \"expect_output\"),\n+    [\n+        (str, [], \"Default\\n\"),\n+        (str, [\"--theflag\"], \"FlagValue\\n\"),\n+        (str, [\"--theflag\", \"value\"], \"value\\n\"),\n+        (int, [], \"0\\n\"),\n+        (int, [\"--theflag\"], \"1\\n\"),\n+        (int, [\"--theflag\", \"2\"], \"2\\n\"),\n+    ],\n+)\n+def test_flag_value_on_option_with_zero_or_one_args(flag_type, args, expect_output):\n+    \"\"\"An option with flag_value and is_flag=False can be\n+    omitted or used with 0 or 1 args.\n+\n+    Regression test for https://github.com/pallets/click/issues/3084\n+    \"\"\"\n+    if flag_type is str:\n+        flagopt = click.option(\n+            \"--theflag\",\n+            type=str,\n+            is_flag=False,\n+            flag_value=\"FlagValue\",\n+            default=\"Default\",\n+        )\n+    elif flag_type is int:\n+        flagopt = click.option(\n+            \"--theflag\", type=int, is_flag=False, flag_value=1, default=0\n+        )\n+    else:\n+        raise NotImplementedError(flag_type)\n+\n+    @click.command()\n+    @flagopt\n+    def cmd(theflag):\n+        click.echo(theflag)\n+\n+    runner = CliRunner()\n+    result = runner.invoke(cmd, args)\n+    assert result.exit_code == 0\n+    assert result.output == expect_output",
+"sha": "f198d10183f5a1424aead9db4baa544db4174156",
+"status": "modified"
+}
+],
+"retrieved_at": "2026-12-12T07:34:49+00:00",
+"url": "https://api.github.com/repos/pallets/click/pulls/3152/files?page=1&per_page=100"
+}

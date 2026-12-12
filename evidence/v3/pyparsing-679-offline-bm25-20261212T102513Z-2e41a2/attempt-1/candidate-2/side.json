@@ -1,0 +1,64 @@
+{
+  "side": "candidate",
+  "repeat": 2,
+  "revision": "cd15b715182d2f8eb31ea1d511c3f755209ef35f",
+  "selector": "tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes",
+  "test_file": "tests/test_unit.py",
+  "test_file_sha256": "f5c4535b940e2fa55c1014589741f53bb9707eb02289f8b7cd2419b7e572d443",
+  "overlay_digest": "f5c4535b940e2fa55c1014589741f53bb9707eb02289f8b7cd2419b7e572d443",
+  "started_at": "2026-12-12T12:15:30.423+00:00",
+  "finished_at": "2026-12-12T12:15:40.172+00:00",
+  "duration_s": 9.749,
+  "exit_code": 0,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "2c6a22f7ac7d4304c5ca3c27090772c0b522d9db1aab2fa4cbe4bf9e55e104a2"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_unit.Test04_WithPackrat",
+      "name": "testQuotedStringRawNumericEscapes",
+      "status": "passed",
+      "duration_s": 0.031,
+      "failure_type": null,
+      "failure_message": null,
+      "failure_location": null,
+      "failing_line": null,
+      "production_frames": [],
+      "trace_excerpt": null,
+      "assertion": null
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/pyparsing/__init__.py",
+    "files": {
+      "__init__.py": "03399cc4dc706c4d40bc062abe70819edef1d80154423bf99779707c3f8d5447",
+      "actions.py": "a435badd59168794ea47a00a38cc830a86c8d0917e42e05ce39008fa82240fcc",
+      "ai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ai/show_best_practices/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ai/show_best_practices/__main__.py": "c465da0aa0534d66716dd2cdcf91bdcba70c2b53e99bb6dc8156200f501c2a61",
+      "common.py": "9cf338ee2e5dec6daa8d2d79a07e4500d03d04bad6a7c6dc2dbf0a72d95723fb",
+      "core.py": "6a8ce531bcb3f14a3c3cd4463b8397151fbe42f9620e438b084b9f31871920e6",
+      "diagram/__init__.py": "340b69d195a8937ec92754d5444bd9683e02ab3bc84094541ce0051e5fdaba80",
+      "exceptions.py": "da91ea43e983721cbdf1ec080b6b3c79e5fb220dfb736ec5dfb69a52dc204521",
+      "helpers.py": "54aba77a96890388eaaa2e5c4434901b052397b36b38ab930f6ef039df573892",
+      "results.py": "695ca78ba744413e0899dadf159815418495a6de1ca932927542c31aa4be8e6e",
+      "testing.py": "91cabab0b3f2036de1af00f3074345e57eb5286cf42110e39e139b0badbf98e9",
+      "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tools/cvt_pyparsing_pep8_names.py": "1fc0281dd62ceeb53c6b4451178ce3bab8c6ff167ca4e2d5061022d3e16054e6",
+      "unicode.py": "8e6b33a519dfca10905a5d9187ff78753fe5c5033a7782a249ff62bd8f5bfe6e",
+      "util.py": "3553f813efe96cfe95a5c0c20678318d77456050dace9ea02e822ca36b31b461",
+      "warnings.py": "c1058d33b29a975d0e4011c7706f5281dc1a05e15b51eddf0c41777dc1c11c21"
+    }
+  },
+  "problems": [],
+  "status": "passed",
+  "failure_match": null,
+  "failure_match_reason": null,
+  "artifacts": "./attempt-1/candidate-2",
+  "observations": []
+}

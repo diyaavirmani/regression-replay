@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_validate.py F                                                 [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_oneof_options ______________________________
+
+    def test_oneof_options():
+        oneof = validate.OneOf([1, 2, 3], ["one", "two", "three"])
+        expected = [("1", "one"), ("2", "two"), ("3", "three")]
+        assert list(oneof.options()) == expected
+    
+        oneof = validate.OneOf([1, 2, 3], ["one", "two"])
+        expected = [("1", "one"), ("2", "two"), ("3", "")]
+        assert list(oneof.options()) == expected
+    
+        oneof = validate.OneOf([1, 2], ["one", "two", "three"])
+        expected = [("1", "one"), ("2", "two")]
+>       assert list(oneof.options()) == expected
+E       AssertionError: assert [('1', 'one')...('', 'three')] == [('1', 'one'), ('2', 'two')]
+E         
+E         Left contains one more item: ('', 'three')
+E         Use -v to get more diff
+
+tests/test_validate.py:730: AssertionError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_validate.py::test_oneof_options - AssertionError: assert [(...
+============================== 1 failed in 0.63s ===============================

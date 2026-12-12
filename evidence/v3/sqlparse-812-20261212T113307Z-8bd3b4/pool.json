@@ -1,0 +1,52 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "baseline": "149bebf06c788e93a9b0dbee0e5abbc8e347b8e6",
+  "candidate": "e92a032c81d51a6645b4f8c32470481894818ba0",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_split.py::test_split_if_exists_in_begin_end",
+      "selector": "tests/test_split.py::test_split_if_exists_in_begin_end",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_if_exists_in_begin_end",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assert len(stmts) == 2",
+        "assert 'CREATE TASK' in stmts[0]",
+        "assert 'EXECUTE TASK' in stmts[1]"
+      ],
+      "context": "",
+      "symbols": [],
+      "source_sha256": "abd93fe666af6da618a71af574d8a94a7fdcb46f57580b026d782dc4819c2ed9"
+    },
+    {
+      "id": "pytest:tests/test_parse.py::test_configurable_regex",
+      "selector": "tests/test_parse.py::test_configurable_regex",
+      "framework": "pytest",
+      "path": "tests/test_parse.py",
+      "container": "tests.test_parse",
+      "name": "test_configurable_regex",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert list(((t.ttype, t.value) for t in tokens if t.ttype not in sqlparse.tokens.Whitespace))[4] == (sqlparse.tokens.Keyword, 'zorder by')"
+      ],
+      "context": "",
+      "symbols": [
+        "keywords"
+      ],
+      "source_sha256": "b6f179803a1a8844f384d06aba6d2b53cc3ede4cb27ad8bd6583d3f8e3c03b3c"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: keywords",
+    "changed test files: 1",
+    "collected 126 node IDs from 2 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+  ]
+}

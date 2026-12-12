@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_syntax/extensions/test_toc.py F                               [100%]
+
+=================================== FAILURES ===================================
+______________ TestTOCWithAttrList.testBareDataTocLabelAttribute _______________
+
+self = <tests.test_syntax.extensions.test_toc.TestTOCWithAttrList testMethod=testBareDataTocLabelAttribute>
+
+    def testBareDataTocLabelAttribute(self):
+        # A valueless `data-toc-label` is treated like a missing one: the
+        # heading text is used as the TOC name and the attribute is removed.
+>       self.assertMarkdownRenders(
+            '# Hello {: data-toc-label }',
+            '<h1 id="hello">Hello</h1>',
+            expected_attrs={
+                'toc_tokens': [{
+                    'level': 1,
+                    'id': 'hello',
+                    'name': 'Hello',
+                    'html': 'Hello',
+                    'data-toc-label': '',
+                    'children': []
+                }]
+            }
+        )
+
+tests/test_syntax/extensions/test_toc.py:1618: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:76: in assertMarkdownRenders
+    output = md.convert(source)
+             ^^^^^^^^^^^^^^^^^^
+markdown/core.py:374: in convert
+    newRoot = treeprocessor.run(root)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+markdown/extensions/toc.py:411: in run
+    data_toc_label = run_postprocessors(unescape(el.attrib['data-toc-label']), self.md)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+markdown/extensions/toc.py:124: in unescape
+    return c.unescape(text)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <markdown.treeprocessors.UnescapeTreeprocessor object at 0x7fbd25078170>
+text = None
+
+    def unescape(self, text: str) -> str:
+>       return self.RE.sub(self._unescape, text)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: expected string or bytes-like object, got 'NoneType'
+
+markdown/treeprocessors.py:470: TypeError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttribute
+============================== 1 failed in 0.35s ===============================

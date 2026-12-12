@@ -1,0 +1,55 @@
+{
+"data": {
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "This PR:\r\n- Corrects Option.__init__ logic to ensure options using `flag_value` and `is_flag=False` work as documented, accepting just the flag and using the `flag_value` as the option's value.\r\n- Adds comprehensive tests in `tests/test_optional_value_bug.py` that fail before and pass after this fix, demonstrating the bug and its resolution.\r\n- Updates code documentation with a new .. versionchanged:: note, and adds a changelog entry summarizing the change.\r\n\r\nThis restores the intended and documented API behavior, aligning Click\u2019s implementation with user expectations and preventing regressions in downstream projects\r\n",
+"closed_at": "2026-02-18T14:25:38Z",
+"closed_by": {
+"html_url": "https://github.com/kdeldycke",
+"id": 159718,
+"login": "kdeldycke",
+"url": "https://api.github.com/users/kdeldycke"
+},
+"comments": 6,
+"created_at": "2025-10-07T15:47:05Z",
+"draft": false,
+"html_url": "https://github.com/pallets/click/pull/3104",
+"id": 3492043038,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "cfd3d7",
+"default": true,
+"description": "Spam, junk, off-topic, users learning Git in public",
+"id": 4720881127,
+"name": "invalid",
+"url": "https://api.github.com/repos/pallets/click/labels/invalid"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3104,
+"pull_request": {
+"html_url": "https://github.com/pallets/click/pull/3104",
+"merged_at": null,
+"url": "https://api.github.com/repos/pallets/click/pulls/3104"
+},
+"state": "closed",
+"state_reason": null,
+"title": "Fixes #3084 \u2014 Restore optional value behavior for options with flag_value",
+"updated_at": "2026-03-15T05:24:33Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3104",
+"user": {
+"html_url": "https://github.com/trippinganymess",
+"id": 135956311,
+"login": "trippinganymess",
+"url": "https://api.github.com/users/trippinganymess"
+}
+},
+"retrieved_at": "2026-12-12T07:34:54+00:00",
+"url": "https://api.github.com/repos/pallets/click/issues/3104"
+}

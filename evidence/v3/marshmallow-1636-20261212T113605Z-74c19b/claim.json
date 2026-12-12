@@ -1,0 +1,32 @@
+{
+  "repository": "marshmallow-code/marshmallow",
+  "source_url": "https://github.com/marshmallow-code/marshmallow/issues/1636",
+  "issue_title": "Field.error_messages should allow dict and list values",
+  "reported_symptom": "According to typing, passing `error_messages` to `Field` should only accept `Dict[str, str]`:\na `dict` and `list` value is used along with `str`.",
+  "triggering_input": "error_messages: typing.Dict[str, str] = None,",
+  "expected_behavior": "Ah, it does appear that the typing is incorrect. It should allow dicts and lists.",
+  "affected_component": "marshmallow.fields.Field error_messages type annotation",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported annotation of error_messages",
+        "any_of": [
+          "error_messages: typing.Dict[str, str]"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "Field's error_messages parameter is annotated to accept dict and list values, not only str",
+  "uncertainty": [
+    "A type-annotation report: nothing fails at run time."
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "Url and Email fields, which pass the message to validators that expect a string"
+  ],
+  "proof": null
+}

@@ -1,0 +1,2404 @@
+{
+  "repository": "pyparsing/pyparsing",
+  "baseline": "6f2fbcbd359fcf0e66038fa7f57470a30d597c59",
+  "candidate": "a6ae98ba59b993d0b6d0475e7cb3b0a33c853f22",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseFourFn",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testParseFourFn",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testParseFourFn",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseCommaSeparatedValues",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testParseCommaSeparatedValues",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testParseCommaSeparatedValues",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseExpressionResults",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testParseExpressionResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testParseExpressionResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testEllipsisRepetitionWithResultsNames",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testEllipsisRepetitionWithResultsNames",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testEllipsisRepetitionWithResultsNames",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testInfixNotationWithParseActions",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testInfixNotationWithParseActions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testInfixNotationWithParseActions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseResultsPickle",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testParseResultsPickle",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testParseResultsPickle",
+      "parameter": null,
+      "change": "modified",
+      "exists_in_baseline": true,
+      "diff_order": 0,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParserElementMulOperatorWithTuples",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testParserElementMulOperatorWithTuples",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testParserElementMulOperatorWithTuples",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParserElementMulOperatorWithOtherTypes",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testParserElementMulOperatorWithOtherTypes",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testParserElementMulOperatorWithOtherTypes",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseHTMLTags",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testParseHTMLTags",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testParseHTMLTags",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testPrecededBy",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testPrecededBy",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testPrecededBy",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testWordBoundaryExpressions",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testWordBoundaryExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testWordBoundaryExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testSumParseResults",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testSumParseResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testSumParseResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRunTests",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testRunTests",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testRunTests",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testCommonExpressions",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testCommonExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testCommonExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseFile",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testParseFile",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testParseFile",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testCloseMatch",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testCloseMatch",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testCloseMatch",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testCloseMatchCaseless",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testCloseMatchCaseless",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testCloseMatchCaseless",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseActionNesting",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testParseActionNesting",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testParseActionNesting",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testParseResultsWithNameMatchFirst",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testParseResultsWithNameMatchFirst",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testParseResultsWithNameMatchFirst",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testMatchFirstIteratesOverAllChoices",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testMatchFirstIteratesOverAllChoices",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testMatchFirstIteratesOverAllChoices",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testLineMethodSpecialCaseAtStart",
+      "selector": "tests/test_unit.py::Test02_WithoutPackrat::testLineMethodSpecialCaseAtStart",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testLineMethodSpecialCaseAtStart",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseFourFn",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testParseFourFn",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testParseFourFn",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseCommaSeparatedValues",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testParseCommaSeparatedValues",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testParseCommaSeparatedValues",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseExpressionResults",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testParseExpressionResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testParseExpressionResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testEllipsisRepetitionWithResultsNames",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testEllipsisRepetitionWithResultsNames",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testEllipsisRepetitionWithResultsNames",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testInfixNotationWithParseActions",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testInfixNotationWithParseActions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testInfixNotationWithParseActions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseResultsPickle",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testParseResultsPickle",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testParseResultsPickle",
+      "parameter": null,
+      "change": "modified",
+      "exists_in_baseline": true,
+      "diff_order": 2,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParserElementMulOperatorWithTuples",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testParserElementMulOperatorWithTuples",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testParserElementMulOperatorWithTuples",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParserElementMulOperatorWithOtherTypes",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testParserElementMulOperatorWithOtherTypes",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testParserElementMulOperatorWithOtherTypes",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseHTMLTags",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testParseHTMLTags",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testParseHTMLTags",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testPrecededBy",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testPrecededBy",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testPrecededBy",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testWordBoundaryExpressions",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testWordBoundaryExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testWordBoundaryExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testSumParseResults",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testSumParseResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testSumParseResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRunTests",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testRunTests",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testRunTests",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testCommonExpressions",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testCommonExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testCommonExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseFile",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testParseFile",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testParseFile",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testCloseMatch",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testCloseMatch",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testCloseMatch",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testCloseMatchCaseless",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testCloseMatchCaseless",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testCloseMatchCaseless",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseActionNesting",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testParseActionNesting",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testParseActionNesting",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testParseResultsWithNameMatchFirst",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testParseResultsWithNameMatchFirst",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testParseResultsWithNameMatchFirst",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 3,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testMatchFirstIteratesOverAllChoices",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testMatchFirstIteratesOverAllChoices",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testMatchFirstIteratesOverAllChoices",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testLineMethodSpecialCaseAtStart",
+      "selector": "tests/test_unit.py::Test04_WithPackrat::testLineMethodSpecialCaseAtStart",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test04_WithPackrat",
+      "name": "testLineMethodSpecialCaseAtStart",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseFourFn",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testParseFourFn",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testParseFourFn",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseCommaSeparatedValues",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testParseCommaSeparatedValues",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testParseCommaSeparatedValues",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseExpressionResults",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testParseExpressionResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testParseExpressionResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testEllipsisRepetitionWithResultsNames",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testEllipsisRepetitionWithResultsNames",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testEllipsisRepetitionWithResultsNames",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testInfixNotationWithParseActions",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testInfixNotationWithParseActions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testInfixNotationWithParseActions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseResultsPickle",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testParseResultsPickle",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testParseResultsPickle",
+      "parameter": null,
+      "change": "modified",
+      "exists_in_baseline": true,
+      "diff_order": 4,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParserElementMulOperatorWithTuples",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testParserElementMulOperatorWithTuples",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testParserElementMulOperatorWithTuples",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParserElementMulOperatorWithOtherTypes",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testParserElementMulOperatorWithOtherTypes",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testParserElementMulOperatorWithOtherTypes",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseHTMLTags",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testParseHTMLTags",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testParseHTMLTags",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testPrecededBy",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testPrecededBy",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testPrecededBy",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testWordBoundaryExpressions",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testWordBoundaryExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testWordBoundaryExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testSumParseResults",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testSumParseResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testSumParseResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRunTests",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testRunTests",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testRunTests",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testCommonExpressions",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testCommonExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testCommonExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseFile",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testParseFile",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testParseFile",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testCloseMatch",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testCloseMatch",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testCloseMatch",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testCloseMatchCaseless",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testCloseMatchCaseless",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testCloseMatchCaseless",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseActionNesting",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testParseActionNesting",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testParseActionNesting",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testParseResultsWithNameMatchFirst",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testParseResultsWithNameMatchFirst",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testParseResultsWithNameMatchFirst",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 5,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testMatchFirstIteratesOverAllChoices",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testMatchFirstIteratesOverAllChoices",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testMatchFirstIteratesOverAllChoices",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testLineMethodSpecialCaseAtStart",
+      "selector": "tests/test_unit.py::Test06_WithBoundedPackrat::testLineMethodSpecialCaseAtStart",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test06_WithBoundedPackrat",
+      "name": "testLineMethodSpecialCaseAtStart",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseFourFn",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testParseFourFn",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testParseFourFn",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseCommaSeparatedValues",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testParseCommaSeparatedValues",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testParseCommaSeparatedValues",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseExpressionResults",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testParseExpressionResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testParseExpressionResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testEllipsisRepetitionWithResultsNames",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testEllipsisRepetitionWithResultsNames",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testEllipsisRepetitionWithResultsNames",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testInfixNotationWithParseActions",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testInfixNotationWithParseActions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testInfixNotationWithParseActions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseResultsPickle",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testParseResultsPickle",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testParseResultsPickle",
+      "parameter": null,
+      "change": "modified",
+      "exists_in_baseline": true,
+      "diff_order": 6,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParserElementMulOperatorWithTuples",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testParserElementMulOperatorWithTuples",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testParserElementMulOperatorWithTuples",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParserElementMulOperatorWithOtherTypes",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testParserElementMulOperatorWithOtherTypes",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testParserElementMulOperatorWithOtherTypes",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseHTMLTags",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testParseHTMLTags",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testParseHTMLTags",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testPrecededBy",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testPrecededBy",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testPrecededBy",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testWordBoundaryExpressions",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testWordBoundaryExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testWordBoundaryExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testSumParseResults",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testSumParseResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testSumParseResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRunTests",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testRunTests",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testRunTests",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testCommonExpressions",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testCommonExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testCommonExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseFile",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testParseFile",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testParseFile",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testCloseMatch",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testCloseMatch",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testCloseMatch",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testCloseMatchCaseless",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testCloseMatchCaseless",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testCloseMatchCaseless",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseActionNesting",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testParseActionNesting",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testParseActionNesting",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testParseResultsWithNameMatchFirst",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testParseResultsWithNameMatchFirst",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testParseResultsWithNameMatchFirst",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 7,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testMatchFirstIteratesOverAllChoices",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testMatchFirstIteratesOverAllChoices",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testMatchFirstIteratesOverAllChoices",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testLineMethodSpecialCaseAtStart",
+      "selector": "tests/test_unit.py::Test08_WithUnboundedPackrat::testLineMethodSpecialCaseAtStart",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test08_WithUnboundedPackrat",
+      "name": "testLineMethodSpecialCaseAtStart",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseFourFn",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseFourFn",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testParseFourFn",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseCommaSeparatedValues",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseCommaSeparatedValues",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testParseCommaSeparatedValues",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseExpressionResults",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseExpressionResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testParseExpressionResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testEllipsisRepetitionWithResultsNames",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testEllipsisRepetitionWithResultsNames",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testEllipsisRepetitionWithResultsNames",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testInfixNotationWithParseActions",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testInfixNotationWithParseActions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testInfixNotationWithParseActions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseResultsPickle",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseResultsPickle",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testParseResultsPickle",
+      "parameter": null,
+      "change": "modified",
+      "exists_in_baseline": true,
+      "diff_order": 8,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParserElementMulOperatorWithTuples",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testParserElementMulOperatorWithTuples",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testParserElementMulOperatorWithTuples",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParserElementMulOperatorWithOtherTypes",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testParserElementMulOperatorWithOtherTypes",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testParserElementMulOperatorWithOtherTypes",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseHTMLTags",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseHTMLTags",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testParseHTMLTags",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testPrecededBy",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testPrecededBy",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testPrecededBy",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testWordBoundaryExpressions",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testWordBoundaryExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testWordBoundaryExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testSumParseResults",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testSumParseResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testSumParseResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRunTests",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testRunTests",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testRunTests",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testCommonExpressions",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testCommonExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testCommonExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseFile",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseFile",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testParseFile",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testCloseMatch",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testCloseMatch",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testCloseMatch",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testCloseMatchCaseless",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testCloseMatchCaseless",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testCloseMatchCaseless",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseActionNesting",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseActionNesting",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testParseActionNesting",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseResultsWithNameMatchFirst",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testParseResultsWithNameMatchFirst",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testParseResultsWithNameMatchFirst",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testEmptyDictReturnsDictWhenCallingAsDict",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testEmptyDictReturnsDictWhenCallingAsDict",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 9,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testMatchFirstIteratesOverAllChoices",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testMatchFirstIteratesOverAllChoices",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testMatchFirstIteratesOverAllChoices",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testLineMethodSpecialCaseAtStart",
+      "selector": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testLineMethodSpecialCaseAtStart",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test09_WithLeftRecursionParsing",
+      "name": "testLineMethodSpecialCaseAtStart",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseFourFn",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseFourFn",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testParseFourFn",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseCommaSeparatedValues",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseCommaSeparatedValues",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testParseCommaSeparatedValues",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseExpressionResults",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseExpressionResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testParseExpressionResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testEllipsisRepetitionWithResultsNames",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testEllipsisRepetitionWithResultsNames",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testEllipsisRepetitionWithResultsNames",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testInfixNotationWithParseActions",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testInfixNotationWithParseActions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testInfixNotationWithParseActions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseResultsPickle",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseResultsPickle",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testParseResultsPickle",
+      "parameter": null,
+      "change": "modified",
+      "exists_in_baseline": true,
+      "diff_order": 10,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParserElementMulOperatorWithTuples",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParserElementMulOperatorWithTuples",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testParserElementMulOperatorWithTuples",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParserElementMulOperatorWithOtherTypes",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParserElementMulOperatorWithOtherTypes",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testParserElementMulOperatorWithOtherTypes",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseHTMLTags",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseHTMLTags",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testParseHTMLTags",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testPrecededBy",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testPrecededBy",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testPrecededBy",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testWordBoundaryExpressions",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testWordBoundaryExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testWordBoundaryExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testSumParseResults",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testSumParseResults",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testSumParseResults",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRunTests",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRunTests",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testRunTests",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCommonExpressions",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCommonExpressions",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testCommonExpressions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseFile",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseFile",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testParseFile",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCloseMatch",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCloseMatch",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testCloseMatch",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCloseMatchCaseless",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testCloseMatchCaseless",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testCloseMatchCaseless",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseActionNesting",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseActionNesting",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testParseActionNesting",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseResultsWithNameMatchFirst",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testParseResultsWithNameMatchFirst",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testParseResultsWithNameMatchFirst",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testEmptyDictReturnsDictWhenCallingAsDict",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testEmptyDictReturnsDictWhenCallingAsDict",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testEmptyDictReturnsDictWhenCallingAsDict",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 11,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testMatchFirstIteratesOverAllChoices",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testMatchFirstIteratesOverAllChoices",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testMatchFirstIteratesOverAllChoices",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testLineMethodSpecialCaseAtStart",
+      "selector": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testLineMethodSpecialCaseAtStart",
+      "framework": "pytest",
+      "path": "tests/test_unit.py",
+      "container": "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo",
+      "name": "testLineMethodSpecialCaseAtStart",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "4532d92890106c98f45c15cc5e576911fc1c4fca10eae80c887ab10f5d97e15c"
+    },
+    {
+      "id": "pytest:tests/test_pre_pep8_deprecation_warnings.py::test_scanString_emits_DeprecationWarning",
+      "selector": "tests/test_pre_pep8_deprecation_warnings.py::test_scanString_emits_DeprecationWarning",
+      "framework": "pytest",
+      "path": "tests/test_pre_pep8_deprecation_warnings.py",
+      "container": "tests.test_pre_pep8_deprecation_warnings",
+      "name": "test_scanString_emits_DeprecationWarning",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert results and all((str(t[0][0]).isdigit() for t in results))"
+      ],
+      "context": "",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "68e9a3d1b6b3bd0c0a9e0f3969e0b204e29c7bc80eed690af0b76cedc1c20a85"
+    },
+    {
+      "id": "pytest:tests/test_pre_pep8_deprecation_warnings.py::test_scan_string_maxMatches_kwarg_emits_DeprecationWarning",
+      "selector": "tests/test_pre_pep8_deprecation_warnings.py::test_scan_string_maxMatches_kwarg_emits_DeprecationWarning",
+      "framework": "pytest",
+      "path": "tests/test_pre_pep8_deprecation_warnings.py",
+      "container": "tests.test_pre_pep8_deprecation_warnings",
+      "name": "test_scan_string_maxMatches_kwarg_emits_DeprecationWarning",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(results) == 2"
+      ],
+      "context": "",
+      "symbols": [
+        "results"
+      ],
+      "source_sha256": "68e9a3d1b6b3bd0c0a9e0f3969e0b204e29c7bc80eed690af0b76cedc1c20a85"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: core, results",
+    "changed test files: 1",
+    "static node IDs for 2 file(s): read from source; no repository code ran"
+  ]
+}

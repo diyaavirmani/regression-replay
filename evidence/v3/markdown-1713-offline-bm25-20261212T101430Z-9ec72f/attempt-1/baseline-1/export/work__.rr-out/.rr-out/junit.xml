@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.276" timestamp="2026-12-12T12:13:30.944448+00:00" hostname="68143bacb250"><testcase classname="tests.test_syntax.extensions.test_fenced_code.TestFencedCode" name="testFencedCodeFalseBooleanAttrWithoutCodehilite" time="0.024"><failure message="TypeError: cannot serialize False (type bool)">text = False
+
+    def _escape_attrib_html(text: str) -&gt; str:
+        # escape attribute value
+        try:
+&gt;           if "&amp;" in text:
+               ^^^^^^^^^^^
+E           TypeError: argument of type 'bool' is not iterable
+
+markdown/serializers.py:126: TypeError
+
+During handling of the above exception, another exception occurred:
+
+self = &lt;tests.test_syntax.extensions.test_fenced_code.TestFencedCode testMethod=testFencedCodeFalseBooleanAttrWithoutCodehilite&gt;
+
+    def testFencedCodeFalseBooleanAttrWithoutCodehilite(self):
+&gt;       self.assertMarkdownRenders(
+            self.dedent(
+                '''
+                ```{.py linenums=false}
+                # Some python code
+                ```
+                '''
+            ),
+            self.dedent(
+                '''
+                &lt;pre&gt;&lt;code class="language-py"&gt;# Some python code
+                &lt;/code&gt;&lt;/pre&gt;
+                '''
+            ),
+            extensions=['fenced_code', 'attr_list']
+        )
+
+tests/test_syntax/extensions/test_fenced_code.py:478: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:76: in assertMarkdownRenders
+    output = md.convert(source)
+             ^^^^^^^^^^^^^^^^^^
+markdown/core.py:373: in convert
+    self.lines = prep.run(self.lines)
+                 ^^^^^^^^^^^^^^^^^^^^
+markdown/extensions/fenced_code.py:162: in run
+    kv_pairs = ''.join(
+markdown/extensions/fenced_code.py:163: in &lt;genexpr&gt;
+    f' {sanitize_name(k)}="{_escape_attrib_html(v)}"'
+                            ^^^^^^^^^^^^^^^^^^^^^^
+markdown/serializers.py:137: in _escape_attrib_html
+    _raise_serialization_error(text)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = False
+
+    def _raise_serialization_error(text: str) -&gt; NoReturn:  # pragma: no cover
+&gt;       raise TypeError(
+            "cannot serialize {!r} (type {})".format(text, type(text).__name__)
+            )
+E       TypeError: cannot serialize False (type bool)
+
+markdown/serializers.py:81: TypeError</failure></testcase></testsuite></testsuites>

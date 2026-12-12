@@ -1,0 +1,56 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "baseline": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+  "candidate": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_split.py::test_split_begin_transaction",
+      "selector": "tests/test_split.py::test_split_begin_transaction",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_begin_transaction",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assert len(stmts) == 4",
+        "assert stmts[0] == 'BEGIN TRANSACTION;'",
+        "assert stmts[1].startswith('DELETE')",
+        "assert stmts[2].startswith('INSERT')",
+        "assert stmts[3] == 'END TRANSACTION;'"
+      ],
+      "context": "",
+      "symbols": [],
+      "source_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+      "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_begin_transaction_formatted",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [
+        "assert len(stmts) == 4",
+        "assert stmts[0] == 'BEGIN\\nTRANSACTION;'",
+        "assert stmts[1].startswith('DELETE')",
+        "assert stmts[2].startswith('INSERT')",
+        "assert stmts[3] == 'END\\nTRANSACTION;'"
+      ],
+      "context": "",
+      "symbols": [],
+      "source_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: statement_splitter",
+    "changed test files: 1",
+    "collected 43 node IDs from 1 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+  ]
+}

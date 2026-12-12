@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.281" timestamp="2026-12-12T12:14:06.199157+00:00" hostname="836d31077d62"><testcase classname="tests.test_syntax.extensions.test_footnotes.TestFootnotes" name="test_indented_footnote_definition_within_footnote_definition" time="0.017"><failure message="AssertionError: '&lt;p&gt;M[133 chars]First&amp;#160;&lt;a class=&quot;footnote-backref&quot; href=&quot;#[86 chars]div&gt;' != '&lt;p&gt;M[133 chars]First&lt;/p&gt;\n&lt;p&gt;[^2]: Second&amp;#160;&lt;a class=&quot;foot[107 chars]div&gt;'&#10;  &lt;p&gt;Main&lt;sup id=&quot;fnref:1&quot;&gt;&lt;a class=&quot;footnote-ref&quot; href=&quot;#fn:1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;.&lt;/p&gt;&#10;  &lt;div class=&quot;footnote&quot;&gt;&#10;  &lt;hr /&gt;&#10;  &lt;ol&gt;&#10;  &lt;li id=&quot;fn:1&quot;&gt;&#10;+ &lt;p&gt;First&lt;/p&gt;&#10;- &lt;p&gt;First&amp;#160;&lt;a class=&quot;footnote-backref&quot; href=&quot;#fnref:1&quot; title=&quot;Jump back to footnote 1 in the text&quot;&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;&#10;?    ^^^^^&#10;[+5 more lines; full report in element text]">self = &lt;tests.test_syntax.extensions.test_footnotes.TestFootnotes testMethod=test_indented_footnote_definition_within_footnote_definition&gt;
+
+    def test_indented_footnote_definition_within_footnote_definition(self):
+        """Test an indented footnote definition within a footnote definition.
+    
+        Footnote definitions are not recognized within a footnote definition
+        (matching PHP Markdown Extra): the nested definition remains as text
+        in the parent footnote rather than being dropped or extracted.
+        """
+    
+&gt;       self.assertMarkdownRenders(
+            self.dedent(
+                """
+                Main[^1].
+    
+                [^1]: First
+    
+                    [^2]: Second
+                """
+            ),
+            '&lt;p&gt;Main&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt;.&lt;/p&gt;\n'
+            '&lt;div class="footnote"&gt;\n'
+            '&lt;hr /&gt;\n'
+            '&lt;ol&gt;\n'
+            '&lt;li id="fn:1"&gt;\n'
+            '&lt;p&gt;First&lt;/p&gt;\n'
+            '&lt;p&gt;[^2]: Second&amp;#160;&lt;a class="footnote-backref" href="#fnref:1" '
+            'title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;\n'
+            '&lt;/li&gt;\n'
+            '&lt;/ol&gt;\n'
+            '&lt;/div&gt;'
+        )
+
+tests/test_syntax/extensions/test_footnotes.py:642: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:77: in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+E   AssertionError: '&lt;p&gt;M[133 chars]First&amp;#160;&lt;a class="footnote-backref" href="#[86 chars]div&gt;' != '&lt;p&gt;M[133 chars]First&lt;/p&gt;\n&lt;p&gt;[^2]: Second&amp;#160;&lt;a class="foot[107 chars]div&gt;'
+E     &lt;p&gt;Main&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt;.&lt;/p&gt;
+E     &lt;div class="footnote"&gt;
+E     &lt;hr /&gt;
+E     &lt;ol&gt;
+E     &lt;li id="fn:1"&gt;
+E   + &lt;p&gt;First&lt;/p&gt;
+E   - &lt;p&gt;First&amp;#160;&lt;a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+E   ?    ^^^^^
+E   + &lt;p&gt;[^2]: Second&amp;#160;&lt;a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+E   ?    ^^^^^^^^^^^^
+E     &lt;/li&gt;
+E     &lt;/ol&gt;
+E     &lt;/div&gt;</failure></testcase></testsuite></testsuites>

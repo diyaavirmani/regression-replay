@@ -1,0 +1,106 @@
+{
+  "side": "baseline",
+  "repeat": 2,
+  "revision": "27c014198021f71442301319981a3ed366ae2ad1",
+  "selector": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition",
+  "test_file": "tests/test_syntax/extensions/test_footnotes.py",
+  "test_file_sha256": "f77f0057bae09d3f8953b6368edcfc0523bdbe430bb325ca11da190f6c7e77f5",
+  "overlay_digest": "f77f0057bae09d3f8953b6368edcfc0523bdbe430bb325ca11da190f6c7e77f5",
+  "started_at": "2026-12-12T12:13:58.192+00:00",
+  "finished_at": "2026-12-12T12:14:06.717+00:00",
+  "duration_s": 8.525,
+  "exit_code": 1,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "fba2928763ff5931ea3771098433a4c55d3d85c8e8c49e87efdadc66685e13cb"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_syntax.extensions.test_footnotes.TestFootnotes",
+      "name": "test_indented_footnote_definition_within_footnote_definition",
+      "status": "failed",
+      "duration_s": 0.017,
+      "failure_type": "AssertionError",
+      "failure_message": "AssertionError: '<p>M[133 chars]First&#160;<a class=\"footnote-backref\" href=\"#[86 chars]div>' != '<p>M[133 chars]First</p>\\n<p>[^2]: Second&#160;<a class=\"foot[107 chars]div>'\n  <p>Main<sup id=\"fnref:1\"><a class=\"footnote-ref\" href=\"#fn:1\">1</a></sup>.</p>\n  <div class=\"footnote\">\n  <hr />\n  <ol>\n  <li id=\"fn:1\">\n+ <p>First</p>\n- <p>First&#160;<a class=\"footnote-backref\" href=\"#fnref:1\" title=\"Jump back to footnote 1 in the text\">&#8617;</a></p>\n?    ^^^^^\n[+5 more lines; full report in element text]",
+      "failure_location": "test_footnotes.py:642",
+      "failing_line": "self.assertMarkdownRenders(",
+      "production_frames": [
+        "markdown/test_tools.py:77"
+      ],
+      "trace_excerpt": "self = <tests.test_syntax.extensions.test_footnotes.TestFootnotes testMethod=test_indented_footnote_definition_within_footnote_definition>\n\n    def test_indented_footnote_definition_within_footnote_definition(self):\n        \"\"\"Test an indented footnote definition within a footnote definition.\n    \n        Footnote definitions are not recognized within a footnote definition\n        (matching PHP Markdown Extra): the nested definition remains as text\n        in the parent footnote rather than being dropped or extracted.\n        \"\"\"\n    \n>       self.assertMarkdownRenders(\n            self.dedent(\n                \"\"\"\n                Main[^1].\n    \n                [^1]: First\n    \n                    [^2]: Second\n                \"\"\"\n            ),\n            '<p>Main<sup id=\"fnref:1\"><a class=\"footnote-ref\" href=\"#fn:1\">1</a></sup>.</p>\\n'\n            '<div class=\"footnote\">\\n'\n            '<hr />\\n'\n            '<ol>\\n'\n            '<li id=\"fn:1\">\\n'\n            '<p>First</p>\\n'\n            '<p>[^2]: Second&#160;<a class=\"footnote-backref\" href=\"#fnref:1\" '\n            'title=\"Jump back to footnote 1 in the text\">&#8617;</a></p>\\n'\n            '</li>\\n'\n            '</ol>\\n'\n            '</div>'\n        )\n\ntests/test_syntax/extensions/test_footnotes.py:642: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nmarkdown/test_tools.py:77: in assertMarkdownRenders\n    self.assertMultiLineEqual(output, expected)\nE   AssertionError: '<p>M[133 chars]First&#160;<a class=\"footnote-backref\" href=\"#[86 chars]div>' != '<p>M[133 chars]First</p>\\n<p>[^2]: Second&#160;<a class=\"foot[107 chars]div>'\nE     <p>Main<sup id=\"fnref:1\"><a class=\"footnote-ref\" href=\"#fn:1\">1</a></sup>.</p>\nE     <div class=\"footnote\">\nE     <hr />\nE     <ol>\nE     <li id=\"fn:1\">\nE   + <p>First</p>\nE   - <p>First&#160;<a class=\"footnote-backref\" href=\"#fnref:1\" title=\"Jump back to footnote 1 in the text\">&#8617;</a></p>\nE   ?    ^^^^^\nE   + <p>[^2]: Second&#160;<a class=\"footnote-backref\" href=\"#fnref:1\" title=\"Jump back to footnote 1 in the text\">&#8617;</a></p>\nE   ?    ^^^^^^^^^^^^\nE     </li>\nE     </ol>\nE     </div>",
+      "assertion": {
+        "location": "test_footnotes.py:642",
+        "source_sha256": "f77f0057bae09d3f8953b6368edcfc0523bdbe430bb325ca11da190f6c7e77f5",
+        "statement": "self.assertMarkdownRenders( self.dedent( \"\"\" Main[^1]. [^1]: First [^2]: Second \"\"\" ), '<p>Main<sup id=\"fnref:1\"><a class=\"footnote-ref\" href=\"#fn:1\">1</a></sup>.</p>\\n' '<div class=\"footnote\">\\n' '<hr />\\n' '<ol>\\n' '<li id=\"fn:1\">\\n' '<p>First</p>\\n' '<p>[^2]: Second&#160;<a class=\"footnote-backref\" href=\"#fnref:1\" ' 'title=\"Jump back to footnote 1 in the text\">&#8617;</a></p>\\n' '</li>\\n' '</ol>\\n' '</div>' )",
+        "message": "'<p>M[133 chars]First&#160;<a class=\"footnote-backref\" href=\"#[86 chars]div>' != '<p>M[133 chars]First</p>\\n<p>[^2]: Second&#160;<a class=\"foot[107 chars]div>'\n  <p>Main<sup id=\"fnref:1\"><a class=\"footnote-ref\" href=\"#fn:1\">1</a></sup>.</p>\n  <div class=\"footnote\">\n  <hr />\n  <ol>\n  <li id=\"fn:1\">\n+ <p>First</p>\n- <p>First&#160;<a class=\"footnote-backref\" href=\"#fnref:1\" title=\"Jump back to footnote 1 in the text\">&#8617;</a></p>\n?    ^^^^^\n[+5 more lines; full report in element text]",
+        "bindings": {
+          "self": "<tests.test_syntax.extensions.test_footnotes.TestFootnotes testMethod=test_indented_footnote_definition_within_footnote_definition>"
+        },
+        "parameter": null,
+        "inputs": [
+          " Main[^1]. [^1]: First [^2]: Second ",
+          "<p>Main<sup id=\"fnref:1\"><a class=\"footnote-ref\" href=\"#fn:1\">1</a></sup>.</p>\n",
+          "<div class=\"footnote\">\n",
+          "<hr />\n",
+          "<ol>\n",
+          "<li id=\"fn:1\">\n",
+          "<p>First</p>\n",
+          "<p>[^2]: Second&#160;<a class=\"footnote-backref\" href=\"#fnref:1\" ",
+          "title=\"Jump back to footnote 1 in the text\">&#8617;</a></p>\n",
+          "</li>\n",
+          "</ol>\n",
+          "</div>"
+        ],
+        "unresolved": []
+      }
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/markdown/__init__.py",
+    "files": {
+      "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+      "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+      "__meta__.py": "7903e1056f76b6f8ed6f25e5731b9d99bfd6f50c0db78acded423aace87604b0",
+      "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+      "blockprocessors.py": "fd83297f3585459007a1fbdaa9919ba3f1b9b3b3ab030b150a421aed8b582546",
+      "core.py": "1b256fbab6cea2aa7f13dad2c0d55707dafc6aac7440f18c17b33ac14b7fadb8",
+      "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+      "extensions/abbr.py": "04639f2907e148ef3ea6ff988f2d5623a622d05b0272b908c5c375ed95819149",
+      "extensions/admonition.py": "5455426915e2ece7cea2bae330902eb7ff48015d60466eb7496ad531e2d88c87",
+      "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+      "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+      "extensions/def_list.py": "e792c5c74f1dfa700d59bbee731ceb1f15620e5f64211930739f131b2a63ad8d",
+      "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+      "extensions/fenced_code.py": "4e5a5bba750eb7c6401c0410c156d331e7669008e9f27eb2b3d1840bdfa9cf18",
+      "extensions/footnotes.py": "0f86fa78a5c603f53b19330d053c1d09c679c79cb275ea4ea0ac25dd674de7b0",
+      "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+      "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+      "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+      "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+      "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+      "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+      "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+      "extensions/tables.py": "cd7810f183a4384739f681dcfdd036f6974265fb5898a985025946d7ea025ce0",
+      "extensions/toc.py": "c7eca7748d92e2aff0fefa8a9a1e559c8d1ed60c55acf910ee515abac5235519",
+      "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+      "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+      "inlinepatterns.py": "dc82a643997508f0dc7ea2c43144894b04a2d3fcf04cbd3cfae8135878370798",
+      "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+      "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+      "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+      "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+      "treeprocessors.py": "54058f87a1b8c6fc85079b1bd81ea8f2ad02a178a53a10d3ac6e45e533327475",
+      "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+    }
+  },
+  "problems": [],
+  "status": "failed",
+  "failure_match": false,
+  "failure_match_reason": "the failing assertion does not show the claimed observable (<li id=\"fn:2\">); it exercised: Main[^1]. [^1]: First [^2]: Second; <p>Main<sup id=\"fnref:1\"><a class=\"footnote-ref\" href=\"#fn:1\">1</a></sup>.</p>",
+  "artifacts": "./attempt-1/baseline-2",
+  "observations": []
+}

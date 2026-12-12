@@ -1,0 +1,36 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "source_url": "https://github.com/Python-Markdown/markdown/issues/1713",
+  "issue_title": "fenced_code + attr_list: boolean options like linenums crash with \"cannot serialize\" when codehilite is not enabled",
+  "reported_symptom": "With `fenced_code` and `attr_list` enabled but `codehilite` not enabled, any of the boolean options on a fenced block crashes:\n| `linenums=true` | `cannot serialize True (type bool)` |",
+  "triggering_input": "markdown.markdown(src, extensions=[\"fenced_code\", \"attr_list\"])\n| `linenums=true` | `cannot serialize True (type bool)` |",
+  "expected_behavior": "but it probably shouldn't raise.\n- `value == True` => `key=\"key\"`",
+  "affected_component": "markdown.extensions.fenced_code (attributes written without codehilite)",
+  "expected_failure": {
+    "observable": "exception_raised",
+    "exception_types": [
+      "TypeError"
+    ],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported boolean option written as linenums=true",
+        "any_of": [
+          "linenums=true"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "a fenced block with {.lang linenums=true}, rendered with fenced_code and attr_list but not codehilite, does not raise TypeError",
+  "uncertainty": [
+    "The report's first example is a bare `linenums`; this claim is the `linenums=true` row of its table.",
+    "The reporter did not say which output is right; a maintainer comment says True should be written as key=\"key\"."
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "bare linenums, guess_lang and noclasses",
+    "output with codehilite enabled"
+  ],
+  "proof": null
+}

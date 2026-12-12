@@ -1,0 +1,386 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Regression Replay · pypa/packaging</title><style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#16181d;--muted:#5b616e;--line:#dfe1e6;--accent:#2f5bd3;
+--ok:#1d7a46;--okbg:#e8f5ee;--bad:#b3261e;--badbg:#fbeceb;--warn:#8a5a00;--warnbg:#fff4dc;--code:#f1f2f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121317;--panel:#1a1c21;--ink:#e8e9ec;--muted:#a2a7b3;
+--line:#2c2f36;--accent:#8aa8ff;--ok:#6fd39b;--okbg:#15291f;--bad:#ff8a80;--badbg:#2e1a19;--warn:#f0c060;--warnbg:#2b2414;--code:#23262c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 64px}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 10px}
+h3{font-size:14px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:10px 12px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;max-height:320px;overflow:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0}
+.verdict{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.badge{display:inline-block;font-weight:700;padding:4px 10px;border-radius:6px;font-size:14px;white-space:nowrap}
+.VERIFIED,.passed{color:var(--ok);background:var(--okbg)}.NOT_DEMONSTRATED,.UNVERIFIED,.invalid{color:var(--warn);background:var(--warnbg)}
+.STILL_FAILING,.POSSIBLE_REGRESSION,.BLOCKED,.failed{color:var(--bad);background:var(--badbg)}
+.meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0}.meta dt{color:var(--muted)}.meta dd{margin:0;overflow-wrap:anywhere}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.sides{grid-template-columns:1fr}.meta{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.two{grid-template-columns:1fr}}
+summary,p,li,h1,h2,h3{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--muted);font-weight:600}.muted{color:var(--muted)}ul{margin:6px 0 0 18px;padding:0}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}a{color:var(--accent)}
+.attempt{border-left:3px solid var(--line);padding-left:14px;margin-top:22px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chip.neutral{background:var(--code);color:var(--muted)}
+.step{display:grid;grid-template-columns:150px 170px 1fr;gap:6px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}.step-name{font-weight:600}
+@media (max-width:760px){.step{grid-template-columns:1fr}}
+.sie{border-left:3px solid var(--accent)}tr.selected td{font-weight:700}
+</style></head><body><main><p class='muted mono'>run packaging-1503-20261212T113645Z-71658b</p><h1>copy, deepcopy and pickle.loads(pickle.dumps(...)) of SpecifierSet(&quot;&gt;=1,&lt;2&quot;).to_range() do not raise TypeError</h1><div class='panel verdict'><span class='badge UNVERIFIED'>UNVERIFIED</span><div><p>The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.</p><p class='muted'>Repository <a href='https://github.com/pypa/packaging'>pypa/packaging</a> · source <a href='https://github.com/pypa/packaging/issues/1503'>https://github.com/pypa/packaging/issues/1503</a></p></div></div><div class='panel'><dl class='meta'><dt>Reported symptom</dt><dd>`VersionRange` cannot currently be copied or pickled.
+TypeError: cannot create &#x27;VersionRange&#x27; instances directly; use SpecifierSet.to_range(), VersionRange.full(), VersionRange.empty(), VersionRange.singleton(), or VersionRange.from_bounds() instead</dd><dt>Expected behaviour</dt><dd>Not stated in the report: copy, deepcopy and a pickle round trip of SpecifierSet(&quot;&gt;=1,&lt;2&quot;).to_range() return an equal VersionRange instead of raising TypeError.</dd><dt>Accepted failure</dt><dd>an exception raised from production code, type TypeError</dd><dt>Baseline</dt><dd class='mono'>ecf963ad0dccf246d1e774c7ede599241e9205b0</dd><dt>Candidate</dt><dd class='mono'>46167dcdb1c8ae42c2dd72d3fdb91564be65a0db</dd><dt>Candidate pool</dt><dd>368 discovered tests · fingerprint <code>085a56f6883a49f4</code></dd><dt>Environment</dt><dd class='mono'>python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2</dd></dl></div><section class='attempt'><h2>Attempt 1 · <span class='badge UNVERIFIED'>UNVERIFIED</span></h2><p>Test <code>tests/test_ranges.py::test_pickle_has_no_private_references</code></p><p class='muted'>Chosen by the agent: rank 1 of 368 by bm25 (bm25(k1=1.5,b=0.75)) · test sha256 <code>996deecf5d747c1d</code> on both sides</p><div class='panel chain'><h3>Evidence chain</h3><div class='step'><div class='step-name'>Text overlap</div><div><span class='chip neutral'>none</span></div><div class='step-detail'>the selected test&#x27;s source mentions none of the reported input values (&gt;=1,&lt;2); a result would concern a related input, not the reported one. Text in a test does not show that its failing assertion exercised this input.</div></div><div class='step'><div class='step-name'>Observed failure</div><div><span class='chip UNVERIFIED'>different condition</span></div><div class='step-detail'>every baseline run failed at test_ranges.py:3025, but expected [&#x27;TypeError&#x27;], observed AttributeError; the failing assertion and its message mention none of the reported input values</div></div><div class='step'><div class='step-name'>Verdict</div><div><span class='chip UNVERIFIED'>UNVERIFIED</span></div><div class='step-detail'>The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.</div></div></div><div class='sides'><div class="panel"><h3>Before · baseline <code>ecf963ad0d</code></h3><p><span class="badge failed">✗ FAILED</span> <span class="muted">run 1 · exit 1 · 7.634 s · <a href="attempt-1/baseline-1/side.json">side.json</a> · <a href="attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml">JUnit XML</a> · <a href="attempt-1/baseline-1/stdout.tail.txt">stdout</a></span></p><p><span class="badge failed">✗ FAILED</span> <span class="muted">run 2 · exit 1 · 7.949 s · <a href="attempt-1/baseline-2/side.json">side.json</a> · <a href="attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml">JUnit XML</a> · <a href="attempt-1/baseline-2/stdout.tail.txt">stdout</a></span></p><dl class="meta"><dt>Test</dt><dd class="mono">tests.test_ranges.test_pickle_has_no_private_references</dd><dt>Executed</dt><dd>2 run(s), 1 test case each</dd><dt>Failure</dt><dd class="mono">AttributeError</dd><dt>Location</dt><dd class="mono">test_ranges.py:3025</dd><dt>Matches claim</dt><dd>no: expected [&#x27;TypeError&#x27;], observed AttributeError</dd></dl><pre>data = pickle.dumps(original, pickle.HIGHEST_PROTOCOL)</pre><details><summary>Failure message</summary><pre>AttributeError: Can&#x27;t get local object &#x27;_make_below_after_locals.&lt;locals&gt;.below&#x27;</pre></details><details><summary>Imported package <code>/tmp/rr-site/packaging/__init__.py</code>: 22 module files, every file tracked in Git equals this revision's blob (SHA-256); generated files such as _version.py are listed but have no blob to compare</summary><table><thead><tr><th>File</th><th>SHA-256</th></tr></thead><tbody><tr><td class='mono'>__init__.py</td><td class='mono'>bd88511068f82d7a</td></tr><tr><td class='mono'>_elffile.py</td><td class='mono'>01fad840bc2d8329</td></tr><tr><td class='mono'>_manylinux.py</td><td class='mono'>f82a68151c0f950e</td></tr><tr><td class='mono'>_musllinux.py</td><td class='mono'>e4bf2603703b17e2</td></tr><tr><td class='mono'>_parser.py</td><td class='mono'>8f86bec4c6d5926f</td></tr><tr><td class='mono'>_ranges.py</td><td class='mono'>1e6d00bce3150555</td></tr><tr><td class='mono'>_structures.py</td><td class='mono'>eb48d16c5efca7cc</td></tr><tr><td class='mono'>_tokenizer.py</td><td class='mono'>e5a9d4b3cada2e8a</td></tr><tr><td class='mono'>dependency_groups.py</td><td class='mono'>2e93125f81e523ed</td></tr><tr><td class='mono'>direct_url.py</td><td class='mono'>157ef6c93b2b7a5d</td></tr><tr><td class='mono'>errors.py</td><td class='mono'>7ed0edac73bb994d</td></tr><tr><td class='mono'>licenses/__init__.py</td><td class='mono'>e0184dcd384af004</td></tr><tr><td class='mono'>licenses/_spdx.py</td><td class='mono'>3535b48e8ea739da</td></tr><tr><td class='mono'>markers.py</td><td class='mono'>90f555c6cac15926</td></tr><tr><td class='mono'>metadata.py</td><td class='mono'>4b6f9d57e9a0cdd3</td></tr><tr><td class='mono'>pylock.py</td><td class='mono'>f191adeb910c3cdd</td></tr><tr><td class='mono'>ranges.py</td><td class='mono'>708c33d49120bb41</td></tr><tr><td class='mono'>requirements.py</td><td class='mono'>b1746da2ded0b813</td></tr><tr><td class='mono'>specifiers.py</td><td class='mono'>759230370282f3fc</td></tr><tr><td class='mono'>tags.py</td><td class='mono'>7c1832ec00bd2d71</td></tr><tr><td class='mono'>utils.py</td><td class='mono'>8773e7b9e7a9edb1</td></tr><tr><td class='mono'>version.py</td><td class='mono'>d3cd6d9d4b20aa3e</td></tr></tbody></table></details></div><div class="panel"><h3>After · candidate <code>46167dcdb1</code></h3><p><span class="badge passed">✓ PASSED</span> <span class="muted">run 1 · exit 0 · 7.347 s · <a href="attempt-1/candidate-1/side.json">side.json</a> · <a href="attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml">JUnit XML</a> · <a href="attempt-1/candidate-1/stdout.tail.txt">stdout</a></span></p><p><span class="badge passed">✓ PASSED</span> <span class="muted">run 2 · exit 0 · 7.69 s · <a href="attempt-1/candidate-2/side.json">side.json</a> · <a href="attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml">JUnit XML</a> · <a href="attempt-1/candidate-2/stdout.tail.txt">stdout</a></span></p><dl class="meta"><dt>Test</dt><dd class="mono">tests.test_ranges.test_pickle_has_no_private_references</dd><dt>Executed</dt><dd>2 run(s), 1 test case each</dd></dl><details><summary>Imported package <code>/tmp/rr-site/packaging/__init__.py</code>: 22 module files, every file tracked in Git equals this revision's blob (SHA-256); generated files such as _version.py are listed but have no blob to compare</summary><table><thead><tr><th>File</th><th>SHA-256</th></tr></thead><tbody><tr><td class='mono'>__init__.py</td><td class='mono'>bd88511068f82d7a</td></tr><tr><td class='mono'>_elffile.py</td><td class='mono'>01fad840bc2d8329</td></tr><tr><td class='mono'>_manylinux.py</td><td class='mono'>f82a68151c0f950e</td></tr><tr><td class='mono'>_musllinux.py</td><td class='mono'>e4bf2603703b17e2</td></tr><tr><td class='mono'>_parser.py</td><td class='mono'>8f86bec4c6d5926f</td></tr><tr><td class='mono'>_ranges.py</td><td class='mono'>1e6d00bce3150555</td></tr><tr><td class='mono'>_structures.py</td><td class='mono'>eb48d16c5efca7cc</td></tr><tr><td class='mono'>_tokenizer.py</td><td class='mono'>e5a9d4b3cada2e8a</td></tr><tr><td class='mono'>dependency_groups.py</td><td class='mono'>2e93125f81e523ed</td></tr><tr><td class='mono'>direct_url.py</td><td class='mono'>157ef6c93b2b7a5d</td></tr><tr><td class='mono'>errors.py</td><td class='mono'>7ed0edac73bb994d</td></tr><tr><td class='mono'>licenses/__init__.py</td><td class='mono'>e0184dcd384af004</td></tr><tr><td class='mono'>licenses/_spdx.py</td><td class='mono'>3535b48e8ea739da</td></tr><tr><td class='mono'>markers.py</td><td class='mono'>90f555c6cac15926</td></tr><tr><td class='mono'>metadata.py</td><td class='mono'>4b6f9d57e9a0cdd3</td></tr><tr><td class='mono'>pylock.py</td><td class='mono'>f191adeb910c3cdd</td></tr><tr><td class='mono'>ranges.py</td><td class='mono'>ae1901a81803e660</td></tr><tr><td class='mono'>requirements.py</td><td class='mono'>b1746da2ded0b813</td></tr><tr><td class='mono'>specifiers.py</td><td class='mono'>759230370282f3fc</td></tr><tr><td class='mono'>tags.py</td><td class='mono'>7c1832ec00bd2d71</td></tr><tr><td class='mono'>utils.py</td><td class='mono'>8773e7b9e7a9edb1</td></tr><tr><td class='mono'>version.py</td><td class='mono'>d3cd6d9d4b20aa3e</td></tr></tbody></table></details></div></div><div class='two'><div class='panel'><h3>What this proves</h3><p class='muted'>Nothing about the claim.</p></div><div class='panel'><h3>What remains unverified</h3><ul><li>copy, deepcopy and pickle.loads(pickle.dumps(...)) of SpecifierSet(&quot;&gt;=1,&lt;2&quot;).to_range() do not raise TypeError</li><li>subclasses and complemented ranges</li><li>other specifier sets than &gt;=1,&lt;2</li></ul></div></div><div class='panel'><h3>Why this verdict</h3><ul><li>the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report</li></ul><p><strong>Recommended reviewer action:</strong> write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence</p></div><details class='panel'><summary>test overlay · tests/test_ranges.py → baseline · sha256 996deecf5d747c1d</summary><p class='muted'>give the baseline the candidate&#x27;s test source so the identical test runs on both revisions</p><pre>--- baseline/tests/test_ranges.py
++++ overlay/tests/test_ranges.py
+@@ -6,4 +6,6 @@
+ 
+ import operator
++import pickle
++from copy import copy, deepcopy
+ from typing import TYPE_CHECKING
+ 
+@@ -25,4 +27,6 @@
+ if TYPE_CHECKING:
+     from collections.abc import Callable, Sequence
++
++    from typing_extensions import Self
+ 
+     from packaging._ranges import Interval
+@@ -2954,2 +2958,338 @@
+             admit_arbitrary=False
+         )
++
++
++@pytest.mark.parametrize(
++    &quot;roundtrip&quot;,
++    [
++        copy,
++        deepcopy,
++        *[
++            lambda r, protocol=protocol: pickle.loads(pickle.dumps(r, protocol))
++            for protocol in range(pickle.HIGHEST_PROTOCOL + 1)
++        ],
++    ],
++)
++@pytest.mark.parametrize(&quot;prereleases&quot;, [None, False, True])
++@pytest.mark.parametrize(
++    &quot;spec&quot;, [&quot;&quot;, &quot;&gt;=2,&lt;1&quot;, &quot;&gt;=1,&lt;2&quot;, &quot;===wat&quot;, &quot;===1.0a1&quot;, &quot;&gt;=2.0b1,&lt;3&quot;]
++)
++@pytest.mark.parametrize(&quot;complement&quot;, [False, True])
++def test_copy_and_pickle_preserve_state(
++    roundtrip: Callable[[VersionRange], VersionRange],
++    prereleases: bool | None,
++    spec: str,
++    complement: bool,
++) -&gt; None:
++    original = vr(spec, prereleases)
++    if complement:
++        original = ~original
++    clone = roundtrip(original)
++    assert clone is not original
++    assert clone == original
++    assert hash(clone) == hash(original)
++    candidates = [&quot;wat&quot;, &quot;1.0a1&quot;, &quot;1.0&quot;, &quot;1.5b1&quot;, &quot;1.5&quot;, &quot;2.0b1&quot;, &quot;2.5&quot;, &quot;3.0&quot;]
++    assert [clone.contains(v) for v in candidates] == [
++        original.contains(v) for v in candidates
++    ]
++    assert list(clone.filter(candidates)) == list(original.filter(candidates))
++    assert (clone | original) == (original | original)
++    assert (clone &amp; original) == (original &amp; original)
++    assert ~clone == ~original
++
++
++class DerivedRange(VersionRange):
++    extra: list[int]
++    owner: VersionRange
++
++
++def test_copy_and_pickle_subclass_state() -&gt; None:
++    original = DerivedRange.from_bounds(&quot;1&quot;, &quot;2&quot;)
++    assert isinstance(original, DerivedRange)
++    original.extra = [1]
++    original.owner = original
++    shallow = copy(original)
++    assert type(shallow) is DerivedRange
++    assert shallow.extra is original.extra
++    assert shallow.owner is original
++    for clone in [deepcopy(original), pickle.loads(pickle.dumps(original))]:
++        assert isinstance(clone, DerivedRange)
++        assert clone == original
++        assert clone.extra == original.extra
++        assert clone.extra is not original.extra
++        assert clone.owner is clone
++
++
++def test_pickle_has_no_private_references() -&gt; None:
++    original = ~vr(&quot;&gt;1.0a1,!=1.5,&lt;2&quot;)
++    data = pickle.dumps(original, pickle.HIGHEST_PROTOCOL)
++    assert pickle.loads(data) == original
++    assert b&quot;_ranges&quot; not in data
++    assert b&quot;BoundaryVersion&quot; not in data
++    assert b&quot;packaging.version&quot; not in data
++
++
++class SlottedRange(VersionRange):
++    __slots__ = (&quot;__label&quot;, &quot;optional&quot;, &quot;owner&quot;)
++    owner: VersionRange
++
++    def set_label(self, value: list[str]) -&gt; None:
++        self.__label = value
++
++    def get_label(self) -&gt; list[str]:
++        return self.__label
++
++
++class InheritedSlottedRange(SlottedRange):
++    __slots__ = (&quot;tag&quot;,)
++    tag: str
++
++
++class MixedSlottedRange(SlottedRange):
++    tag: str
++
++
++class StateHookRange(VersionRange):
++    label: list[str]
++    owner: VersionRange
++
++    def __getstate__(self) -&gt; tuple[list[str], VersionRange]:
++        return self.label, self.owner
++
++    def __setstate__(self, state: tuple[list[str], VersionRange]) -&gt; None:
++        self.label, self.owner = state
++
++
++@pytest.mark.parametrize(
++    &quot;cls&quot;, [SlottedRange, InheritedSlottedRange, MixedSlottedRange]
++)
++@pytest.mark.parametrize(
++    &quot;roundtrip&quot;,
++    [
++        copy,
++        deepcopy,
++        *[
++            lambda r, protocol=protocol: pickle.loads(pickle.dumps(r, protocol))
++            for protocol in range(2, pickle.HIGHEST_PROTOCOL + 1)
++        ],
++    ],
++)
++def test_copy_and_pickle_extra_slots(
++    cls: type[SlottedRange], roundtrip: Callable[[VersionRange], VersionRange]
++) -&gt; None:
++    original = cls.from_bounds(&quot;1&quot;, &quot;2&quot;)
++    assert isinstance(original, SlottedRange)
++    original.set_label([&quot;constraint&quot;])
++    original.owner = original
++    if isinstance(original, (InheritedSlottedRange, MixedSlottedRange)):
++        original.tag = &quot;extra&quot;
++    clone = roundtrip(original)
++    assert isinstance(clone, SlottedRange)
++    assert type(clone) is cls
++    assert clone == original
++    assert clone.get_label() == [&quot;constraint&quot;]
++    assert not hasattr(clone, &quot;optional&quot;)
++    if isinstance(clone, (InheritedSlottedRange, MixedSlottedRange)):
++        assert clone.tag == &quot;extra&quot;
++    if roundtrip is copy:
++        assert clone.get_label() is original.get_label()
++        assert clone.owner is original
++    else:
++        assert clone.get_label() is not original.get_label()
++        assert clone.owner is clone
++
++
++@pytest.mark.parametrize(
++    &quot;roundtrip&quot;,
++    [
++        copy,
++        deepcopy,
++        *[
++            lambda r, protocol=protocol: pickle.loads(pickle.dumps(r, protocol))
++            for protocol in range(2, pickle.HIGHEST_PROTOCOL + 1)
++        ],
++    ],
++)
++def test_copy_and_pickle_state_hooks(
++    roundtrip: Callable[[VersionRange], VersionRange],
++) -&gt; None:
++    original = StateHookRange.from_bounds(&quot;1&quot;, &quot;2&quot;)
++    assert isinstance(original, StateHookRange)
++    original.label = [&quot;constraint&quot;]
++    original.owner = original
++    clone = roundtrip(original)
++    assert isinstance(clone, StateHookRange)
++    assert clone == original
++    assert clone.label == [&quot;constraint&quot;]
++    if roundtrip is copy:
++        assert clone.label is original.label
++        assert clone.owner is original
++    else:
++        assert clone.label is not original.label
++        assert clone.owner is clone
++
++
++@pytest.fixture(params=[&quot;copy&quot;, &quot;deepcopy&quot;, *range(2, pickle.HIGHEST_PROTOCOL + 1)])
++def roundtrip_range(
++    request: pytest.FixtureRequest,
++) -&gt; Callable[[VersionRange], VersionRange]:
++    operation: object = request.param
++
++    def roundtrip(value: VersionRange) -&gt; VersionRange:
++        if operation == &quot;copy&quot;:
++            return copy(value)
++        if operation == &quot;deepcopy&quot;:
++            return deepcopy(value)
++        assert isinstance(operation, int)
++
++        result = pickle.loads(pickle.dumps(value, operation))
++        assert isinstance(result, VersionRange)
++        return result
++
++    return roundtrip
++
++
++class CachedRange(VersionRange):
++    &quot;&quot;&quot;Recreate a transient cache in __new__.&quot;&quot;&quot;
++
++    label: str
++    cache: dict[str, str]
++
++    def __new__(cls, label: str = &quot;default&quot;) -&gt; Self:
++        instance = cls.full()
++        assert isinstance(instance, cls)
++        instance.label = label
++        instance.cache = {&quot;label&quot;: label}
++        return instance
++
++    def __getstate__(self) -&gt; str:
++        return self.label
++
++    def __setstate__(self, state: str) -&gt; None:
++        self.label = state
++
++
++class PositionalCachedRange(CachedRange):
++    def __getnewargs__(self) -&gt; tuple[str]:
++        return (self.label,)
++
++
++class KeywordCachedRange(CachedRange):
++    def __new__(cls, *, label: str) -&gt; Self:
++        return super().__new__(cls, label)
++
++    def __getnewargs_ex__(self) -&gt; tuple[tuple[()], dict[str, str]]:
++        return (), {&quot;label&quot;: self.label}
++
++
++@pytest.mark.parametrize(
++    (&quot;cls&quot;, &quot;args&quot;, &quot;kwargs&quot;),
++    [
++        (CachedRange, (), {}),
++        (PositionalCachedRange, (&quot;positional&quot;,), {}),
++        (KeywordCachedRange, (), {&quot;label&quot;: &quot;keyword&quot;}),
++    ],
++)
++def test_copy_and_pickle_recreate_transient_state(
++    roundtrip_range: Callable[[VersionRange], VersionRange],
++    cls: type[CachedRange],
++    args: tuple[str, ...],
++    kwargs: dict[str, str],
++) -&gt; None:
++    original = cls(*args, **kwargs)
++    original.cache[&quot;stale&quot;] = &quot;discard&quot;
++
++    clone = roundtrip_range(original)
++
++    assert isinstance(clone, CachedRange)
++    assert type(clone) is cls
++    assert clone == original
++    assert clone.label == original.label
++    assert clone.cache == {&quot;label&quot;: original.label}
++
++
++class SetstateRange(VersionRange):
++    &quot;&quot;&quot;Restore the default dictionary and slots, then initialize a cache.&quot;&quot;&quot;
++
++    label: str
++    cache: dict[str, bool]
++
++    def __setstate__(
++        self, state: tuple[dict[str, object] | None, dict[str, object]]
++    ) -&gt; None:
++        attributes, slots = state
++        if attributes is not None:
++            self.__dict__.update(attributes)
++        for name, value in slots.items():
++            setattr(self, name, value)
++        self.cache = {}
++
++
++@pytest.mark.parametrize(&quot;with_label&quot;, [False, True])
++def test_copy_and_pickle_preserve_default_setstate(
++    roundtrip_range: Callable[[VersionRange], VersionRange], with_label: bool
++) -&gt; None:
++    original = SetstateRange.from_bounds(&quot;1&quot;, &quot;2&quot;)
++    assert isinstance(original, SetstateRange)
++    if with_label:
++        original.label = &quot;constraint&quot;
++
++    clone = roundtrip_range(original)
++
++    assert isinstance(clone, SetstateRange)
++    assert clone == original
++    assert clone.cache == {}
++    if with_label:
++        assert clone.label == &quot;constraint&quot;
++
++
++class StaticStateRange(VersionRange):
++    label: str
++
++    @staticmethod
++    def __getstate__() -&gt; dict[str, str]:
++        return {&quot;label&quot;: &quot;constraint&quot;}
++
++
++class ClassStateRange(VersionRange):
++    label: str
++
++    @classmethod
++    def __getstate__(cls) -&gt; dict[str, str]:
++        return {&quot;label&quot;: cls.__name__}
++
++
++@pytest.mark.parametrize(
++    (&quot;cls&quot;, &quot;label&quot;),
++    [(StaticStateRange, &quot;constraint&quot;), (ClassStateRange, &quot;ClassStateRange&quot;)],
++)
++def test_copy_and_pickle_bind_getstate(
++    roundtrip_range: Callable[[VersionRange], VersionRange],
++    cls: type[StaticStateRange | ClassStateRange],
++    label: str,
++) -&gt; None:
++    original = cls.from_bounds(&quot;1&quot;, &quot;2&quot;)
++
++    clone = roundtrip_range(original)
++
++    assert isinstance(clone, (StaticStateRange, ClassStateRange))
++    assert type(clone) is cls
++    assert clone == original
++    assert clone.label == label
++
++
++class ReducedRange(VersionRange):
++    def __reduce__(self) -&gt; str | tuple[Callable[[], VersionRange], tuple[()]]:
++        if self.is_empty:
++            return &quot;REDUCED_EMPTY_RANGE&quot;
++        return type(self).empty, ()
++
++
++REDUCED_EMPTY_RANGE = ReducedRange.empty()
++
++
++def test_copy_and_pickle_preserve_custom_reduction(
++    roundtrip_range: Callable[[VersionRange], VersionRange],
++) -&gt; None:
++    assert roundtrip_range(ReducedRange.full()).is_empty
++    assert roundtrip_range(REDUCED_EMPTY_RANGE) is REDUCED_EMPTY_RANGE
+</pre></details></section><h2>Why this test: rankings over the identical pool</h2><div class='panel'><h3>changed_first · diff-order · 7.502 ms</h3><table><tr><th>#</th><th>Test</th><th>Change</th><th>Score</th></tr><tr><td>1</td><td class='mono'>pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-copy]</td><td>added</td><td class='mono'>368.0</td></tr><tr><td>2</td><td class='mono'>pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-deepcopy]</td><td>added</td><td class='mono'>367.0</td></tr><tr><td>3</td><td class='mono'>pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-&lt;lambda&gt;0]</td><td>added</td><td class='mono'>366.0</td></tr><tr><td>4</td><td class='mono'>pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-&lt;lambda&gt;1]</td><td>added</td><td class='mono'>365.0</td></tr><tr><td>5</td><td class='mono'>pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_state[False--None-&lt;lambda&gt;2]</td><td>added</td><td class='mono'>364.0</td></tr></table><h3>bm25 · bm25(k1=1.5,b=0.75) · 93.662 ms</h3><table><tr><th>#</th><th>Test</th><th>Change</th><th>Score</th></tr><tr><td>1</td><td class='mono'>pytest:tests/test_ranges.py::test_pickle_has_no_private_references</td><td>added</td><td class='mono'>22.13974689</td></tr><tr><td>2</td><td class='mono'>pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[deepcopy]</td><td>added</td><td class='mono'>17.7397978</td></tr><tr><td>3</td><td class='mono'>pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[2]</td><td>added</td><td class='mono'>16.04797014</td></tr><tr><td>4</td><td class='mono'>pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[copy]</td><td>added</td><td class='mono'>14.4751529</td></tr><tr><td>5</td><td class='mono'>pytest:tests/test_ranges.py::test_copy_and_pickle_preserve_custom_reduction[3]</td><td>added</td><td class='mono'>14.46800623</td></tr></table><p class='muted'>sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced</p></div><h2>Approvals</h2><div class='panel'><table><tr><th>Scope digest</th><th>Approved by</th><th>When</th><th>Channel</th></tr><tr><td class='mono'>8fb805f5362e405d</td><td>diyaavirmani</td><td class='mono'>2026-12-12T11:37:08.061+00:00</td><td>cli --allow-collection</td></tr><tr><td class='mono'>fd9da24cd1641db0</td><td>diyaavirmani</td><td class='mono'>2026-12-12T12:16:33.566+00:00</td><td>Claude Code message (17:39 IST)</td></tr></table></div><h2>Audit trail</h2><div class='panel'><table><tr><th>Time</th><th>Tool</th><th>Decision</th><th>Approval</th><th>Reason / result</th></tr><tr><td class='mono'>11:36:45.315</td><td class='mono'>inspect_repository</td><td>permitted</td><td>not required</td><td>read public Git history</td></tr><tr><td class='mono'>11:36:45.316</td><td class='mono'>resolve_revisions</td><td>permitted</td><td>not required</td><td>read public Git history</td></tr><tr><td class='mono'>11:36:45.579</td><td class='mono'>inspect_diff</td><td>permitted</td><td>not required</td><td>read public Git history</td></tr><tr><td class='mono'>11:36:45.579</td><td class='mono'>discover_tests</td><td>permitted</td><td>not required</td><td>read test sources from Git (static parsing; no repository code runs)</td></tr><tr><td class='mono'>11:37:08.062</td><td class='mono'>request_approval</td><td>permitted</td><td>approved</td><td>collection approved by diyaavirmani via --allow-collection</td></tr><tr><td class='mono'>11:37:08.063</td><td class='mono'>collect_tests</td><td>permitted</td><td>approved</td><td>import the selected test modules with pytest --collect-only in a disposable, network-less container (this runs repository code: conftest.py files and module imports)</td></tr><tr><td class='mono'>11:37:16.477</td><td class='mono'>rank_tests</td><td>permitted</td><td>not required</td><td>send approved public test text to a ranker</td></tr><tr><td class='mono'>11:37:16.485</td><td class='mono'>rank_tests</td><td>permitted</td><td>not required</td><td>send approved public test text to a ranker</td></tr><tr><td class='mono'>11:37:16.579</td><td class='mono'>rank_tests</td><td>permitted</td><td>not required</td><td>send approved public test text to a ranker</td></tr><tr><td class='mono'>11:37:16.584</td><td class='mono'>rank_tests</td><td>permitted</td><td>not required</td><td>sie ranking failed → SIE_API_KEY is not set in the local environment; no SIE ranking was produced</td></tr><tr><td class='mono'>11:37:16.591</td><td class='mono'>create_replay_plan</td><td>permitted</td><td>not required</td><td>write a local plan</td></tr><tr><td class='mono'>11:37:16.904</td><td class='mono'>validate_action</td><td>permitted</td><td>not required</td><td>evaluate policy</td></tr><tr><td class='mono'>12:16:33.568</td><td class='mono'>request_approval</td><td>permitted</td><td>approved</td><td>approved by diyaavirmani via Claude Code message (17:39 IST)</td></tr><tr><td class='mono'>12:16:34.152</td><td class='mono'>validate_action</td><td>permitted</td><td>not required</td><td>evaluate policy</td></tr><tr><td class='mono'>12:16:34.154</td><td class='mono'>prepare_workspace</td><td>permitted</td><td>approved</td><td>export revisions into a disposable workspace and apply approved overlays</td></tr><tr><td class='mono'>12:16:34.155</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>run one validated test in an isolated container</td></tr><tr><td class='mono'>12:16:44.806</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>baseline repeat 1 → failed</td></tr><tr><td class='mono'>12:16:54.839</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>candidate repeat 1 → passed</td></tr><tr><td class='mono'>12:17:05.493</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>baseline repeat 2 → failed</td></tr><tr><td class='mono'>12:17:16.068</td><td class='mono'>execute_test</td><td>permitted</td><td>approved</td><td>candidate repeat 2 → passed</td></tr><tr><td class='mono'>12:17:16.142</td><td class='mono'>compare_evidence</td><td>permitted</td><td>not required</td><td>deterministic verdict → UNVERIFIED</td></tr></table></div><details class='panel'><summary>State transitions</summary><table><tr><td class='mono'>11:36:45.315</td><td class='mono'>RECEIVED</td><td>report, profile and revisions received</td></tr><tr><td class='mono'>11:36:45.578</td><td class='mono'>REPOSITORY_RESOLVED</td><td>full commit SHAs resolved</td></tr><tr><td class='mono'>11:36:45.579</td><td class='mono'>CLAIM_EXTRACTED</td><td>structured claim frozen before execution</td></tr><tr><td class='mono'>11:37:16.476</td><td class='mono'>TESTS_DISCOVERED</td><td>368 candidate tests</td></tr><tr><td class='mono'>11:37:16.591</td><td class='mono'>CANDIDATES_RANKED</td><td>rankings over the identical pool and query</td></tr><tr><td class='mono'>11:37:16.904</td><td class='mono'>PLAN_CREATED</td><td>attempt 1: tests/test_ranges.py::test_pickle_has_no_private_references</td></tr><tr><td class='mono'>11:37:16.904</td><td class='mono'>AWAITING_APPROVAL</td><td>human approval required for the overlay and execution scope</td></tr><tr><td class='mono'>12:16:34.153</td><td class='mono'>APPROVED</td><td>attempt 1 approved</td></tr><tr><td class='mono'>12:16:34.154</td><td class='mono'>BASELINE_RUNNING</td><td>tests/test_ranges.py::test_pickle_has_no_private_references</td></tr><tr><td class='mono'>12:17:16.145</td><td class='mono'>CANDIDATE_RUNNING</td><td>candidate runs finished</td></tr><tr><td class='mono'>12:17:16.145</td><td class='mono'>EVIDENCE_COLLECTED</td><td>4 side runs</td></tr><tr><td class='mono'>12:17:16.146</td><td class='mono'>VERIFYING</td><td>UNVERIFIED</td></tr><tr><td class='mono'>12:17:16.146</td><td class='mono'>UNVERIFIED</td><td>the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report</td></tr></table></details></main></body></html>

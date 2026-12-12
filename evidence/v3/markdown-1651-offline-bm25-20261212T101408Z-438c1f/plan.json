@@ -1,0 +1,150 @@
+{
+  "schema_version": "1",
+  "run_id": "markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+  "created_at": "2026-12-12T10:14:15.047+00:00",
+  "repository": "Python-Markdown/markdown",
+  "repository_url": "https://github.com/Python-Markdown/markdown",
+  "baseline": "7a29324e03725fe279790c2f59d13ebda0eecbe1",
+  "candidate": "7c265bc79d8946ac42bb61a39f9052c8e261340f",
+  "claim": {
+    "repository": "Python-Markdown/markdown",
+    "source_url": "https://github.com/Python-Markdown/markdown/issues/1651",
+    "issue_title": "Text after an unclosed end tag such as `</dev/null` is dropped on Python 3.13.6+",
+    "reported_symptom": "On recent Python releases, a `</` followed by a letter with no closing `>` drops the rest of the document from the output.\n<p>Run `cmd 2</p>",
+    "triggering_input": "markdown.markdown(\"Run `cmd 2</dev/null` here.\\n\\nThis paragraph disappears.\")",
+    "expected_behavior": "Python 3.13.5 and earlier:\n<p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n<p>This paragraph disappears.</p>",
+    "affected_component": "markdown raw HTML handling (markdown.htmlparser) of an unterminated end tag",
+    "expected_failure": {
+      "observable": "assertion_mismatch",
+      "exception_types": [],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported code span holding an unterminated end tag",
+          "any_of": [
+            "Run `cmd 2</dev/null` here."
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "the reported text renders the code span and keeps the following paragraph",
+    "uncertainty": [
+      "The report says the trigger is the Python version: text is lost on Python 3.12.14 and 3.13.6+, kept on 3.13.5 and earlier. The pinned image runs CPython 3.12.15."
+    ],
+    "clarification_required": null,
+    "out_of_scope": [
+      "other unterminated tags than the reported `</dev/null` inside a code span"
+    ],
+    "proof": null
+  },
+  "claim_fingerprint": "4235b5565222da769b95dae7fd15b50cd6cd8a33076f44593f3d22f0c9667f6e",
+  "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+  "pool_fingerprint": "05c009fd930af8b7f0e17f8c94d528544115eba838c86b91f1537a7c889e464d",
+  "candidate_count": 3,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "307011c5bdd03ee88496508190df45dc3815cdd693a1847339ee5c5e5904953c",
+      "pool_fingerprint": "05c009fd930af8b7f0e17f8c94d528544115eba838c86b91f1537a7c889e464d",
+      "candidate_count": 3,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+          "score": 3.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+          "score": 2.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+          "score": 1.0,
+          "rank": 2
+        }
+      ],
+      "latency_ms": 0.157,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "307011c5bdd03ee88496508190df45dc3815cdd693a1847339ee5c5e5904953c",
+      "pool_fingerprint": "05c009fd930af8b7f0e17f8c94d528544115eba838c86b91f1537a7c889e464d",
+      "candidate_count": 3,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+          "score": 2.2043329,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+          "score": 0.88592297,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+          "score": 0.19075913,
+          "rank": 2
+        }
+      ],
+      "latency_ms": 1.608,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+      "selector": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+      "classname": "tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks",
+      "name": "test_unterminated_endtag_in_code_span",
+      "test_file": "tests/test_syntax/blocks/test_html_blocks.py",
+      "test_file_sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+      "overlays": [
+        {
+          "path": "tests/test_syntax/blocks/test_html_blocks.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "d780289300af3bcafbba6ac1f828db7cd4660943fbecd586c5c24d6b79343c82",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_syntax/blocks/test_html_blocks.py\n+++ overlay/tests/test_syntax/blocks/test_html_blocks.py\n@@ -1788,2 +1788,59 @@\n             )\n         )\n+\n+    def test_unterminated_endtag_in_code_span(self):\n+        \"\"\"Ensure an unterminated end tag does not swallow the remaining content.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            'Run `cmd 2</dev/null` here.\\n\\nThis paragraph should not disappear.',\n+            self.dedent(\n+                '''\n+                <p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n+                <p>This paragraph should not disappear.</p>\n+                '''\n+            )\n+        )\n+\n+    def test_additional_tail_cases(self):\n+        \"\"\"Ensure various tail cases survive.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                \"\"\"\n+                `</dev` z > q\n+\n+                `</ab c` z\n+\n+                `</dev/` > q\n+\n+                `</dev/null` z > q\n+\n+                `</ab c>` z\n+                \"\"\"\n+            ),\n+            self.dedent(\n+                \"\"\"\n+                <p><code>&lt;/dev</code> z &gt; q</p>\n+                <p><code>&lt;/ab c</code> z</p>\n+                <p><code>&lt;/dev/</code> &gt; q</p>\n+                <p><code>&lt;/dev/null</code> z &gt; q</p>\n+                <p><code>&lt;/ab c&gt;</code> z</p>\n+                \"\"\"\n+            )\n+        )\n+\n+    def test_unterminated_endtag(self):\n+        \"\"\"Ensure an unterminated end tag is treated as text.\"\"\"\n+\n+        # https://github.com/Python-Markdown/markdown/issues/1651\n+        self.assertMarkdownRenders(\n+            'foo </bar\\n\\nbaz',\n+            self.dedent(\n+                '''\n+                <p>foo &lt;/bar</p>\n+                <p>baz</p>\n+                '''\n+            )\n+        )\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 3 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 300,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

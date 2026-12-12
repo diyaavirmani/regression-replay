@@ -1,0 +1,33 @@
+{
+  "repository": "pyparsing/pyparsing",
+  "source_url": "https://github.com/pyparsing/pyparsing/issues/679",
+  "issue_title": "QuotedString: octal, \\x and \\u escape translation broken by f-string braces in unquote_scan_re",
+  "reported_symptom": "For octal, hex and `\\u` escapes it does not:\nq.parse_string(r'\"\\101\"')[0]    # '101',     expected 'A'",
+  "triggering_input": "q = QuotedString('\"', esc_char='\\\\')\nq.parse_string(r'\"\\101\"')[0]    # '101',     expected 'A'\nq.parse_string(r'\"\\x41\"')[0]    # 'x41',     expected 'A'",
+  "expected_behavior": "q.parse_string(r'\"\\101\"')[0]    # '101',     expected 'A'\nA regression test needs raw strings.",
+  "affected_component": "pyparsing.QuotedString escape translation (unquote_scan_re in core.py)",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported raw octal escape",
+        "any_of": [
+          "r'\"\\101\"'"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "QuotedString('\"', esc_char='\\\\').parse_string(r'\"\\101\"')[0] returns 'A'",
+  "uncertainty": [
+    "The report's \\u example line is garbled in the snapshot; it is not used."
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "the \\u and \\043 examples",
+    "escapes written in non-raw literals"
+  ],
+  "proof": null
+}

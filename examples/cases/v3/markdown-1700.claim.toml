@@ -1,0 +1,30 @@
+# Evaluation v3 claim markdown-1700 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/markdown/1700.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "Python-Markdown/markdown"
+source_url = "https://github.com/Python-Markdown/markdown/issues/1700"
+issue_title = "def_list extension: uncaught RecursionError (DoS) on flat term/definition pairs"
+reported_symptom = '''
+The `def_list` extension raises an uncaught `RecursionError` on a flat document of term/definition pairs without blank lines between them:
+# RecursionError: maximum recursion depth exceeded'''
+triggering_input = "markdown.markdown('term\\n: definition\\n' * 600, extensions=['def_list'])"
+expected_behavior = "Nesting stops short of the recursion limit, keeping the remaining markers as text, the same way blockquotes and lists behave."
+affected_component = "markdown.extensions.def_list (DefListProcessor)"
+observable_assertion = "markdown.markdown('term\\n: definition\\n' * 600, extensions=['def_list']) returns HTML instead of raising RecursionError"
+uncertainty = []
+out_of_scope = [
+  "lists and blockquotes, which the report says are already guarded",
+]
+
+[expected_failure]
+observable = "exception_raised"
+exception_types = ["RecursionError"]
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported 600 flat term/definition pairs"
+any_of = [
+  "'term\\n: definition\\n' * 600",
+]

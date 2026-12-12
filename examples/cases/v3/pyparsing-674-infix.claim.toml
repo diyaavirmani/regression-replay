@@ -1,0 +1,32 @@
+# Evaluation v3 claim pyparsing-674-infix (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/pyparsing/674.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+# Family pyparsing-674: one report, several separable claims.
+repository = "pyparsing/pyparsing"
+source_url = "https://github.com/pyparsing/pyparsing/issues/674"
+issue_title = "3.3.3 vs 3.3.2 examples/ diff: expr[0, 1](\"name\") now returns a list (stackish.py crashes; from #652, also on master) and infix_notation nests tokens differently (oc.py, lox_parser.py, mongodb_query_expression.py)"
+reported_symptom = "### 2. `infix_notation` nests tokens differently (3.3.3_work only)"
+triggering_input = '''
+W, A, L, R = pp.Word(pp.nums), pp.Word(pp.alphas), pp.OpAssoc.LEFT, pp.OpAssoc.RIGHT
+pp.infix_notation(W + A, [('+', 2, L)]).parse_string("1 a").as_list()             # ['1', 'a']                  -> [['1', 'a']]'''
+expected_behavior = "Working on a 3.3.4rc1 release now, that puts infix_notation back the way it was for 3.3.2."
+affected_component = "pyparsing.infix_notation (token nesting)"
+observable_assertion = "pp.infix_notation(W + A, [('+', 2, L)]).parse_string(\"1 a\").as_list() returns ['1', 'a'] as in 3.3.2"
+uncertainty = [
+  "The report marks this part '3.3.3_work only'; it may not be present on the branch the fix commit was made on.",
+]
+out_of_scope = [
+  "part 1 of the report (expr[0, 1] results names)",
+]
+
+[expected_failure]
+observable = "assertion_mismatch"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported infix_notation over W + A parsing \"1 a\""
+any_of = [
+  "pp.infix_notation(W + A, [('+', 2, L)]).parse_string(\"1 a\")",
+]

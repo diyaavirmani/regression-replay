@@ -1,0 +1,215 @@
+{
+ "schema": "regression-replay/v3-runs",
+ "runs": [
+  {
+   "case": "sqlparse-826",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/sqlparse-826-20261212T113248Z-06a739",
+   "note": "attempt 1 executed (32 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "sqlparse-812",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/sqlparse-812-20261212T113307Z-8bd3b4",
+   "note": "attempt 1 executed (32 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "sqlparse-784",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/sqlparse-784-20261212T113320Z-951e37",
+   "note": "attempt 1 executed (31 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "sqlparse-672",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/sqlparse-672-20261212T113333Z-9172ac",
+   "note": "attempt 1 executed (30 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "sqlparse-532",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/sqlparse-532-20261212T113346Z-ce3e36",
+   "note": "attempt 1 executed (28 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "sqlparse-742",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/sqlparse-742-20261212T113400Z-4cbf17",
+   "note": "attempt 1 executed (31 s for 2 baseline and 2 candidate container runs); state AWAITING_APPROVAL; a second attempt was proposed and not approved"
+  },
+  {
+   "case": "sqlparse-782",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/sqlparse-782-20261212T113414Z-75dad0",
+   "note": "attempt 1 executed (34 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "markdown-1705",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+   "note": "attempt 1 executed (49 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "markdown-1712",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/markdown-1712-offline-bm25-20261212T101305Z-d77934",
+   "note": "attempt 1 executed (49 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "markdown-1700",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/markdown-1700-offline-bm25-20261212T101326Z-cefc9c",
+   "note": "attempt 1 executed (58 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "markdown-1668",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/markdown-1668-offline-bm25-20261212T101347Z-d68eab",
+   "note": "attempt 1 executed (55 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "markdown-1651",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/markdown-1651-offline-bm25-20261212T101408Z-438c1f",
+   "note": "attempt 1 executed (55 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "markdown-1713",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/markdown-1713-offline-bm25-20261212T101430Z-9ec72f",
+   "note": "attempt 1 executed (45 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "markdown-1681",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/markdown-1681-offline-bm25-20261212T101456Z-b0bf55",
+   "note": "attempt 1 executed (44 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "markdown-1690-attrlist",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/markdown-1690-attrlist-20261212T113429Z-7e1616",
+   "note": "attempt 1 executed (44 s for 2 baseline and 2 candidate container runs); state AWAITING_APPROVAL; a second attempt was proposed and not approved"
+  },
+  {
+   "case": "markdown-1619",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": null,
+   "note": "no candidate test was found offline (no plan), so nothing was executed"
+  },
+  {
+   "case": "markdown-1561",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/markdown-1561-offline-bm25-20261212T101558Z-6d4c1f",
+   "note": "attempt 1 executed (43 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "pyparsing-674-optional",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/pyparsing-674-optional-offline-bm25-20261212T101825Z-7985a2",
+   "note": "attempt 1 executed (45 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "pyparsing-674-infix",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/pyparsing-674-infix-offline-bm25-20261212T102159Z-2e2767",
+   "note": "attempt 1 executed (44 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "pyparsing-679",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/pyparsing-679-offline-bm25-20261212T102513Z-2e41a2",
+   "note": "attempt 1 executed (50 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "pyparsing-633",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+   "note": "attempt 1 executed (43 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "pyparsing-632",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/pyparsing-632-offline-bm25-20261212T105959Z-eae4b0",
+   "note": "attempt 1 executed (48 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "pyparsing-444",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/pyparsing-444-offline-bm25-20261212T110156Z-1ae7c9",
+   "note": "attempt 1 executed (39 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "marshmallow-2868",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/marshmallow-2868-20261212T113451Z-6f988a",
+   "note": "attempt 1 executed (41 s for 2 baseline and 2 candidate container runs); state AWAITING_APPROVAL; a second attempt was proposed and not approved"
+  },
+  {
+   "case": "marshmallow-2900",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/marshmallow-2900-20261212T113517Z-292370",
+   "note": "attempt 1 executed (37 s for 2 baseline and 2 candidate container runs); state AWAITING_APPROVAL; a second attempt was proposed and not approved"
+  },
+  {
+   "case": "marshmallow-2869",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/marshmallow-2869-20261212T113541Z-aeb304",
+   "note": "attempt 1 executed (37 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "marshmallow-1636",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/marshmallow-1636-20261212T113605Z-74c19b",
+   "note": "attempt 1 executed (40 s for 2 baseline and 2 candidate container runs); state AWAITING_APPROVAL; a second attempt was proposed and not approved"
+  },
+  {
+   "case": "packaging-1503",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/packaging-1503-20261212T113645Z-71658b",
+   "note": "attempt 1 executed (43 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "packaging-1399",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/packaging-1399-20261212T113741Z-3bcbf2",
+   "note": "attempt 1 executed (38 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  },
+  {
+   "case": "packaging-1449",
+   "condition": "executed-bm25",
+   "strategy": "bm25",
+   "run_dir": "evidence/v3/packaging-1449-20261212T113836Z-b53c23",
+   "note": "attempt 1 executed (34 s for 2 baseline and 2 candidate container runs); state UNVERIFIED"
+  }
+ ]
+}

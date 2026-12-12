@@ -1,0 +1,78 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "b52e07471d89bc7b1b59630f83dc55c11e67c7e92b1a0fbc43ede1e6026bf155",
+    "pool_fingerprint": "67295d70420c869905dc5079f5a000576cfac648aea88ae05a8208eba54aafe8",
+    "candidate_count": 5,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+        "score": 5.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+        "score": 4.0,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+        "score": 3.0,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+        "score": 2.0,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "score": 1.0,
+        "rank": 4
+      }
+    ],
+    "latency_ms": 0.26,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "b52e07471d89bc7b1b59630f83dc55c11e67c7e92b1a0fbc43ede1e6026bf155",
+    "pool_fingerprint": "67295d70420c869905dc5079f5a000576cfac648aea88ae05a8208eba54aafe8",
+    "candidate_count": 5,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+        "score": 7.74205033,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+        "score": 5.11573004,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+        "score": 3.67010843,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+        "score": 3.59360455,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+        "score": 0.45767864,
+        "rank": 4
+      }
+    ],
+    "latency_ms": 2.577,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

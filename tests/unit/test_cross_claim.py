@@ -1,7 +1,8 @@
 """Kestra MongoDB #216 / PR #231 has two symptoms: a null inside a wrapper and a null beside one.
 
 Each recorded test supports only its own claim. These tests re-evaluate the two recorded attempts under each
-claim (a retrospective diagnostic on saved observations, not four new executions).
+claim (a retrospective diagnostic on saved observations, not four new executions) with the frozen rules v2 that fixed
+it; rules v3 are checked on the same recordings in test_proof_upstream.py.
 """
 import json
 import tomllib
@@ -9,9 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from regression_replay.evidence import match_failure
 from regression_replay.models import Claim, SideRun
-from regression_replay.verify import decide
+from regression_replay.rules_v2 import decide, match_failure
 
 ROOT = Path(__file__).resolve().parents[2]
 CLAIMS = {"inside": "kestra-231", "beside": "kestra-231-sibling"}
@@ -20,12 +20,12 @@ RECORDINGS = {"inside": "kestra-231-guided-20261204T093818Z-b4ddbe",
 
 
 def _claim(symptom: str) -> Claim:
-    return Claim.model_validate(tomllib.loads((ROOT / "examples/cases" / f"{CLAIMS[symptom]}.claim.toml").read_text()))
+    return Claim.model_validate(tomllib.loads((ROOT / "examples/cases" / f"{CLAIMS[symptom]}.claim.toml").read_text(encoding="utf-8")))
 
 
 def _saved_runs(exercised: str) -> list[SideRun]:
     path = ROOT / "evidence" / RECORDINGS[exercised] / "attempt-1" / "attempt.json"
-    return [SideRun.model_validate(x) for x in json.loads(path.read_text())["runs"]]
+    return [SideRun.model_validate(x) for x in json.loads(path.read_text(encoding="utf-8"))["runs"]]
 
 
 def _diagnostic(symptom: str, exercised: str) -> str:

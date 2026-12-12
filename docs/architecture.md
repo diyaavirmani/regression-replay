@@ -69,6 +69,39 @@ Git worktrees are not a sandbox, so repository code runs only inside disposable 
   host's files.
 - Environment variable names that look like credentials are refused by `ContainerSpec.validate`. The audit log scrubs
   secret-like values.
+- Test and collection stages of pytest profiles mount the dependency cache read-only, so code under test cannot change
+  what the next run installs. The Gradle test stage still mounts its cache read-write (Gradle writes lock files there).
+- Each output stream is capped (64 MB by default) and ends with a marker saying how many bytes were dropped; an exported
+  report larger than its cap (256 MB) is listed as missing with the reason instead of being copied.
+
+## Approvals
+
+Every stage that runs repository code or reaches the network first shows its exact scope and a SHA-256 scope digest,
+and runs only after a person approves that digest. The approval, its approver name and channel, and every permitted
+or denied tool call go to the run's `audit.jsonl`.
+
+| Stage | What runs | Network | How it is approved |
+| --- | --- | --- | --- |
+| Static discovery (`rr discover`, `rr plan`) | Test sources are read from Git and parsed; no repository code runs | none | Not needed |
+| Dynamic collection | `pytest --collect-only` imports `conftest.py` and the test modules, for parametrized or generated tests | none | `--allow-collection <digest> --by <name>` |
+| Dependency preparation (`rr prepare`) | Pinned tools are installed (pytest profiles) or the repository's own Gradle build runs | outbound, or none with `--wheels` | Typed `approve`, or `--confirm <digest> --by <name>` |
+| Test replay (`rr run`) | The approved test at both revisions | none | `rr approve RUN --by <name>` |
+| Investigation experiments (`rr investigation-run`) | The approved experiments on each version | none | `rr investigation-approve RUN --by <name>` |
+
+A replay scope binds the image digest, both commit SHAs, the test path and the SHA-256 of its bytes as committed
+(CRLF included), class, name and selector, parameters, helper overlays, the profile fingerprint, experiment versions,
+limits, repeats and the allowed operations. An approval counts only for the run it was given for. If the test file at
+run time does not hash to the approved value, the run stops before any service or container starts.
+
+### What an automated test approval can and cannot establish
+
+The test suite and the fixture cases record approvals labelled `test harness (automated ...)`. Such an approval shows
+that the gate works: nothing runs without a recorded approval whose digest matches the scope, a changed scope is
+refused, and the decision is in the audit log. It cannot show that a person reviewed the scope, judged the test
+suitable or agreed that the claim matches the report. `--confirm <digest prefix>` proves only that whoever ran the
+command had the digest in front of them; the tool cannot tell who that was, which is why the approver's name and
+channel are recorded with every approval. Results produced under automated approvals are labelled that way and are
+never counted as human-approved.
 
 ## State and audit
 

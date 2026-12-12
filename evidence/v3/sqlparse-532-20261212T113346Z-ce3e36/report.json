@@ -1,0 +1,1149 @@
+{
+  "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+  "state": "UNVERIFIED",
+  "final_verdict": "UNVERIFIED",
+  "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+    "created_at": "2026-12-12T11:33:56.023+00:00",
+    "repository": "andialbrecht/sqlparse",
+    "repository_url": "https://github.com/andialbrecht/sqlparse",
+    "baseline": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+    "candidate": "b126ba5b2004474e9ad899456c077f976b761319",
+    "claim": {
+      "repository": "andialbrecht/sqlparse",
+      "source_url": "https://github.com/andialbrecht/sqlparse/issues/532#issuecomment-2183010744",
+      "issue_title": "Weird parsing for `NULLS LAST`",
+      "reported_symptom": "Related to this issue, formatting indentation is also broken:\nORDER BY [name] ASC NULLS LAST,\n                    [number] DESC NULLS FIRST",
+      "triggering_input": "query = \"SELECT *, NULL as null_col FROM mytable ORDER BY [name] ASC NULLS LAST, [number] DESC NULLS FIRST\"\nprint(sqlparse.format(query, reindent=True))",
+      "expected_behavior": "Expected output:\nORDER BY [name] ASC NULLS LAST,\n         [number] DESC NULLS FIRST",
+      "affected_component": "sqlparse.format with reindent=True (ORDER BY ... NULLS LAST/FIRST)",
+      "expected_failure": {
+        "observable": "assertion_mismatch",
+        "exception_types": [],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported query formatted with reindent=True",
+            "any_of": [
+              "sqlparse.format(query, reindent=True)"
+            ]
+          },
+          {
+            "kind": "observable",
+            "describe": "the reported mis-indented second ORDER BY item",
+            "any_of": [
+              "[number] DESC NULLS FIRST"
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "sqlparse.format(query, reindent=True) aligns '[number] DESC NULLS FIRST' under '[name]' after ORDER BY",
+      "uncertainty": [
+        "The claim comes from a commenter on the issue (2024-06-21), not from the original reporter, who was unsure what the right parse is.",
+        "The commenter thanked the maintainer for 'implementing the fix', so the reindent output may be fixed at the candidate even if no test shows it."
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "the token grouping printed in the original report",
+        "formatting options other than reindent=True"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "ab245d33a9164f1930e5ac13a5bce5439b703ee4363ee55bafca6a8c8b68dc54",
+    "profile_fingerprint": "1cd46a639148d7d817a0b34fda209ae5ce0bad2ca06cfa5229dfb14219f299c4",
+    "pool_fingerprint": "36b5411bb86a5c0851bcdd769ec87bdb5b434cf654a6e63b0566cdf39571675a",
+    "candidate_count": 9,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "81148d5845463f88c544826f010c7a9a86b8f06d30a18309644a772556c1b6f0",
+        "pool_fingerprint": "36b5411bb86a5c0851bcdd769ec87bdb5b434cf654a6e63b0566cdf39571675a",
+        "candidate_count": 9,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC]",
+            "score": 9.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC]",
+            "score": 8.0,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS FIRST]",
+            "score": 7.0,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS LAST]",
+            "score": 6.0,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+            "score": 5.0,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS LAST]",
+            "score": 4.0,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS FIRST]",
+            "score": 3.0,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS LAST]",
+            "score": 2.0,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_configurable_regex",
+            "score": 1.0,
+            "rank": 8
+          }
+        ],
+        "latency_ms": 0.24,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "81148d5845463f88c544826f010c7a9a86b8f06d30a18309644a772556c1b6f0",
+        "pool_fingerprint": "36b5411bb86a5c0851bcdd769ec87bdb5b434cf654a6e63b0566cdf39571675a",
+        "candidate_count": 9,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+            "score": 4.44846428,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS LAST]",
+            "score": 4.44846428,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS FIRST]",
+            "score": 4.44846428,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS LAST]",
+            "score": 4.44846428,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_configurable_regex",
+            "score": 2.87639471,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS FIRST]",
+            "score": 2.79443648,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS LAST]",
+            "score": 2.79443648,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC]",
+            "score": 2.12283981,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC]",
+            "score": 2.12283981,
+            "rank": 8
+          }
+        ],
+        "latency_ms": 2.513,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+        "selector": "tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+        "classname": "tests.test_tokenize",
+        "name": "test_parse_order[ASC NULLS FIRST]",
+        "test_file": "tests/test_tokenize.py",
+        "test_file_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3",
+        "overlays": [
+          {
+            "path": "tests/test_tokenize.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_tokenize.py\n+++ overlay/tests/test_tokenize.py\n@@ -170,9 +170,14 @@\n \n \n-@pytest.mark.parametrize('s', ['NULLS FIRST', 'NULLS LAST'])\n-def test_parse_nulls(s):  # issue487\n-    p = sqlparse.parse(s)[0]\n-    assert len(p.tokens) == 1\n-    assert p.tokens[0].ttype is T.Keyword\n+@pytest.mark.parametrize('s', [\n+    'ASC', 'DESC',\n+    'NULLS FIRST', 'NULLS LAST',\n+    'ASC NULLS FIRST', 'ASC NULLS LAST',\n+    'DESC NULLS FIRST', 'DESC NULLS LAST',\n+])\n+def test_parse_order(s):  # issue487\n+    p = sqlparse.parse(s)[0]\n+    assert len(p.tokens) == 1\n+    assert p.tokens[0].ttype is T.Keyword.Order\n \n \n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 9 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 300,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+        "selector": "tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+        "classname": "tests.test_tokenize",
+        "name": "test_parse_order[ASC NULLS FIRST]",
+        "test_file": "tests/test_tokenize.py",
+        "test_file_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3",
+        "overlays": [
+          {
+            "path": "tests/test_tokenize.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_tokenize.py\n+++ overlay/tests/test_tokenize.py\n@@ -170,9 +170,14 @@\n \n \n-@pytest.mark.parametrize('s', ['NULLS FIRST', 'NULLS LAST'])\n-def test_parse_nulls(s):  # issue487\n-    p = sqlparse.parse(s)[0]\n-    assert len(p.tokens) == 1\n-    assert p.tokens[0].ttype is T.Keyword\n+@pytest.mark.parametrize('s', [\n+    'ASC', 'DESC',\n+    'NULLS FIRST', 'NULLS LAST',\n+    'ASC NULLS FIRST', 'ASC NULLS LAST',\n+    'DESC NULLS FIRST', 'DESC NULLS LAST',\n+])\n+def test_parse_order(s):  # issue487\n+    p = sqlparse.parse(s)[0]\n+    assert len(p.tokens) == 1\n+    assert p.tokens[0].ttype is T.Keyword.Order\n \n \n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 9 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "UNVERIFIED",
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "sqlparse.format(query, reindent=True) aligns '[number] DESC NULLS FIRST' under '[name]' after ORDER BY",
+          "the token grouping printed in the original report",
+          "formatting options other than reindent=True"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report",
+          "the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "ab245d33a9164f1930e5ac13a5bce5439b703ee4363ee55bafca6a8c8b68dc54"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "not assessed",
+        "present": [],
+        "missing": [],
+        "detail": "the claim names no literal input values to compare"
+      },
+      "observed": {
+        "status": "different condition",
+        "detail": "every baseline run failed at test_tokenize.py:180, but the failing assertion does not show the claimed input (sqlparse.format(query, reindent=True)); it exercised: assert len(p.tokens) == 1"
+      },
+      "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "failed",
+          "revision": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+          "exit_code": 1,
+          "duration_s": 4.983,
+          "test_file_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3",
+          "started_at": "2026-12-12T12:11:18.037+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "the failing assertion does not show the claimed input (sqlparse.format(query, reindent=True)); it exercised: assert len(p.tokens) == 1",
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "b4d2eba93438a447ce63ba7cc69b90a67966e8f515f0e6ca11e6d5bf3c5d161b",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "0f6114197afd90cceb34e23ec95167c0f9ce79f79dffd377854d87809dd3ec29",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+              "engine/grouping.py": "079f164517efd1711c6575dd091c5a5720a7248e8a1b5717cb47bc45be4c0f08",
+              "engine/statement_splitter.py": "881f8f732d3f3a6f5d1a74c53fb16fc0dcad95bd3bac60e114d1ceb45be7011b",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "97297681ba300c45f437aa659731cce652c585790cc41ffa8255f66d5f678e6c",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "7208933927d6d362e5daf974a47a52b5b62da73b26a5306b785ac50c88d7c538",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+              "keywords.py": "b3fdb6f72e35fb764f1d7a3af09805d0fa705df00cb36d969febcbf0cc26fd8f",
+              "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+              "sql.py": "007c9abe8cbc02f34fa09565e90cafb46aff236550240a9a771b781d4fde8f7d",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_tokenize",
+            "name": "test_parse_order[ASC NULLS FIRST]",
+            "status": "failed",
+            "duration_s": 0.01,
+            "failure_type": "AssertionError",
+            "failure_message": "AssertionError: assert 3 == 1\n +  where 3 = len([<Order 'ASC' at 0x7F2EAFD92380>, <Whitespace ' ' at 0x7F2EAFD530A0>, <Keyword 'NULLS ...' at 0x7F2EAFD52FE0>])\n +    where [<Order 'ASC' at 0x7F2EAFD92380>, <Whitespace ' ' at 0x7F2EAFD530A0>, <Keyword 'NULLS ...' at 0x7F2EAFD52FE0>] = <Statement 'ASC NU...' at 0x7F2EAFADC0D0>.tokens",
+            "failure_location": "test_tokenize.py:180",
+            "failing_line": "assert len(p.tokens) == 1",
+            "production_frames": [],
+            "trace_excerpt": "s = 'ASC NULLS FIRST'\n\n    @pytest.mark.parametrize('s', [\n        'ASC', 'DESC',\n        'NULLS FIRST', 'NULLS LAST',\n        'ASC NULLS FIRST', 'ASC NULLS LAST',\n        'DESC NULLS FIRST', 'DESC NULLS LAST',\n    ])\n    def test_parse_order(s):  # issue487\n        p = sqlparse.parse(s)[0]\n>       assert len(p.tokens) == 1\nE       AssertionError: assert 3 == 1\nE        +  where 3 = len([<Order 'ASC' at 0x7F2EAFD92380>, <Whitespace ' ' at 0x7F2EAFD530A0>, <Keyword 'NULLS ...' at 0x7F2EAFD52FE0>])\nE        +    where [<Order 'ASC' at 0x7F2EAFD92380>, <Whitespace ' ' at 0x7F2EAFD530A0>, <Keyword 'NULLS ...' at 0x7F2EAFD52FE0>] = <Statement 'ASC NU...' at 0x7F2EAFADC0D0>.tokens\n\ntests/test_tokenize.py:180: AssertionError",
+            "assertion": {
+              "location": "test_tokenize.py:180",
+              "source_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3",
+              "statement": "assert len(p.tokens) == 1",
+              "message": "assert 3 == 1\n +  where 3 = len([<Order 'ASC' at 0x7F2EAFD92380>, <Whitespace ' ' at 0x7F2EAFD530A0>, <Keyword 'NULLS ...' at 0x7F2EAFD52FE0>])\n +    where [<Order 'ASC' at 0x7F2EAFD92380>, <Whitespace ' ' at 0x7F2EAFD530A0>, <Keyword 'NULLS ...' at 0x7F2EAFD52FE0>] = <Statement 'ASC NU...' at 0x7F2EAFADC0D0>.tokens",
+              "bindings": {
+                "s": "'ASC NULLS FIRST'"
+              },
+              "parameter": "ASC NULLS FIRST",
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "38dcf285aa076d993151a1a552057576c2d57b4df94c2ed3e43334f9379cfbd9"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "b126ba5b2004474e9ad899456c077f976b761319",
+          "exit_code": 0,
+          "duration_s": 5.477,
+          "test_file_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3",
+          "started_at": "2026-12-12T12:11:24.378+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "b4d2eba93438a447ce63ba7cc69b90a67966e8f515f0e6ca11e6d5bf3c5d161b",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "0f6114197afd90cceb34e23ec95167c0f9ce79f79dffd377854d87809dd3ec29",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+              "engine/grouping.py": "079f164517efd1711c6575dd091c5a5720a7248e8a1b5717cb47bc45be4c0f08",
+              "engine/statement_splitter.py": "881f8f732d3f3a6f5d1a74c53fb16fc0dcad95bd3bac60e114d1ceb45be7011b",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "97297681ba300c45f437aa659731cce652c585790cc41ffa8255f66d5f678e6c",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "7208933927d6d362e5daf974a47a52b5b62da73b26a5306b785ac50c88d7c538",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+              "keywords.py": "942301511767cb20baaf985f0e11fe3d4888ef03b817c36b4380dc1941aecd7c",
+              "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+              "sql.py": "007c9abe8cbc02f34fa09565e90cafb46aff236550240a9a771b781d4fde8f7d",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_tokenize",
+            "name": "test_parse_order[ASC NULLS FIRST]",
+            "status": "passed",
+            "duration_s": 0.01,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "75b669befb746db842a9281649427566a21dd36cabc2ff47499b9dc6ff7db1ca"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "failed",
+          "revision": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+          "exit_code": 1,
+          "duration_s": 5.911,
+          "test_file_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3",
+          "started_at": "2026-12-12T12:11:31.126+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "the failing assertion does not show the claimed input (sqlparse.format(query, reindent=True)); it exercised: assert len(p.tokens) == 1",
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "b4d2eba93438a447ce63ba7cc69b90a67966e8f515f0e6ca11e6d5bf3c5d161b",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "0f6114197afd90cceb34e23ec95167c0f9ce79f79dffd377854d87809dd3ec29",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+              "engine/grouping.py": "079f164517efd1711c6575dd091c5a5720a7248e8a1b5717cb47bc45be4c0f08",
+              "engine/statement_splitter.py": "881f8f732d3f3a6f5d1a74c53fb16fc0dcad95bd3bac60e114d1ceb45be7011b",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "97297681ba300c45f437aa659731cce652c585790cc41ffa8255f66d5f678e6c",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "7208933927d6d362e5daf974a47a52b5b62da73b26a5306b785ac50c88d7c538",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+              "keywords.py": "b3fdb6f72e35fb764f1d7a3af09805d0fa705df00cb36d969febcbf0cc26fd8f",
+              "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+              "sql.py": "007c9abe8cbc02f34fa09565e90cafb46aff236550240a9a771b781d4fde8f7d",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_tokenize",
+            "name": "test_parse_order[ASC NULLS FIRST]",
+            "status": "failed",
+            "duration_s": 0.01,
+            "failure_type": "AssertionError",
+            "failure_message": "AssertionError: assert 3 == 1\n +  where 3 = len([<Order 'ASC' at 0x7F1D0ED52380>, <Whitespace ' ' at 0x7F1D0EC9B0A0>, <Keyword 'NULLS ...' at 0x7F1D0EC9AFE0>])\n +    where [<Order 'ASC' at 0x7F1D0ED52380>, <Whitespace ' ' at 0x7F1D0EC9B0A0>, <Keyword 'NULLS ...' at 0x7F1D0EC9AFE0>] = <Statement 'ASC NU...' at 0x7F1D0EAB00D0>.tokens",
+            "failure_location": "test_tokenize.py:180",
+            "failing_line": "assert len(p.tokens) == 1",
+            "production_frames": [],
+            "trace_excerpt": "s = 'ASC NULLS FIRST'\n\n    @pytest.mark.parametrize('s', [\n        'ASC', 'DESC',\n        'NULLS FIRST', 'NULLS LAST',\n        'ASC NULLS FIRST', 'ASC NULLS LAST',\n        'DESC NULLS FIRST', 'DESC NULLS LAST',\n    ])\n    def test_parse_order(s):  # issue487\n        p = sqlparse.parse(s)[0]\n>       assert len(p.tokens) == 1\nE       AssertionError: assert 3 == 1\nE        +  where 3 = len([<Order 'ASC' at 0x7F1D0ED52380>, <Whitespace ' ' at 0x7F1D0EC9B0A0>, <Keyword 'NULLS ...' at 0x7F1D0EC9AFE0>])\nE        +    where [<Order 'ASC' at 0x7F1D0ED52380>, <Whitespace ' ' at 0x7F1D0EC9B0A0>, <Keyword 'NULLS ...' at 0x7F1D0EC9AFE0>] = <Statement 'ASC NU...' at 0x7F1D0EAB00D0>.tokens\n\ntests/test_tokenize.py:180: AssertionError",
+            "assertion": {
+              "location": "test_tokenize.py:180",
+              "source_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3",
+              "statement": "assert len(p.tokens) == 1",
+              "message": "assert 3 == 1\n +  where 3 = len([<Order 'ASC' at 0x7F1D0ED52380>, <Whitespace ' ' at 0x7F1D0EC9B0A0>, <Keyword 'NULLS ...' at 0x7F1D0EC9AFE0>])\n +    where [<Order 'ASC' at 0x7F1D0ED52380>, <Whitespace ' ' at 0x7F1D0EC9B0A0>, <Keyword 'NULLS ...' at 0x7F1D0EC9AFE0>] = <Statement 'ASC NU...' at 0x7F1D0EAB00D0>.tokens",
+              "bindings": {
+                "s": "'ASC NULLS FIRST'"
+              },
+              "parameter": "ASC NULLS FIRST",
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "df03fb3646bcc18ee7ad1fcb85fd040b293a86ff520bec22e65936f223fe02d9"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "b126ba5b2004474e9ad899456c077f976b761319",
+          "exit_code": 0,
+          "duration_s": 6.005,
+          "test_file_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3",
+          "started_at": "2026-12-12T12:11:38.245+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "b4d2eba93438a447ce63ba7cc69b90a67966e8f515f0e6ca11e6d5bf3c5d161b",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "0f6114197afd90cceb34e23ec95167c0f9ce79f79dffd377854d87809dd3ec29",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+              "engine/grouping.py": "079f164517efd1711c6575dd091c5a5720a7248e8a1b5717cb47bc45be4c0f08",
+              "engine/statement_splitter.py": "881f8f732d3f3a6f5d1a74c53fb16fc0dcad95bd3bac60e114d1ceb45be7011b",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "97297681ba300c45f437aa659731cce652c585790cc41ffa8255f66d5f678e6c",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "7208933927d6d362e5daf974a47a52b5b62da73b26a5306b785ac50c88d7c538",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+              "keywords.py": "942301511767cb20baaf985f0e11fe3d4888ef03b817c36b4380dc1941aecd7c",
+              "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+              "sql.py": "007c9abe8cbc02f34fa09565e90cafb46aff236550240a9a771b781d4fde8f7d",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_tokenize",
+            "name": "test_parse_order[ASC NULLS FIRST]",
+            "status": "passed",
+            "duration_s": 0.011,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "c22bbac5157749706b216c9f2c6d6e3ae41df5e94d79c5f4ec3c3f8b98b15378"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "d28c30979f936fa3e726843919b4084f53a518fcef06206751b6be3180a458bb",
+      "plan_run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T11:33:49.224+00:00",
+      "channel": "cli --allow-collection",
+      "note": ""
+    },
+    {
+      "scope_digest": "c164cadbc72446db3ea8ce1c643325248faeb338489664d88729d63c7a5a4ee4",
+      "plan_run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:11:16.656+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/andialbrecht/sqlparse/issues/532#issuecomment-2183010744",
+      "detail": "report, profile and revisions received",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T11:33:46.808+00:00"
+    },
+    {
+      "baseline": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+      "baseline_commit": {
+        "author": "Andi Albrecht",
+        "date": "2024-07-15T11:32:49+02:00",
+        "sha": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+        "subject": "Descend into subgroups when removing whitespace (fixes #782)."
+      },
+      "candidate": "b126ba5b2004474e9ad899456c077f976b761319",
+      "candidate_commit": {
+        "author": "Andi Albrecht",
+        "date": "2024-07-15T11:54:34+02:00",
+        "sha": "b126ba5b2004474e9ad899456c077f976b761319",
+        "subject": "Fix tokenization of order keywords (fixes #532)."
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T11:33:47.081+00:00"
+    },
+    {
+      "claim_fingerprint": "ab245d33a9164f1930e5ac13a5bce5439b703ee4363ee55bafca6a8c8b68dc54",
+      "detail": "structured claim frozen before execution",
+      "observable": "assertion_mismatch",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T11:33:47.082+00:00"
+    },
+    {
+      "candidate_count": 9,
+      "detail": "9 candidate tests",
+      "notes": [
+        "changed production symbols: keywords",
+        "changed test files: 1",
+        "collected 146 node IDs from 2 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+      ],
+      "pool_fingerprint": "36b5411bb86a5c0851bcdd769ec87bdb5b434cf654a6e63b0566cdf39571675a",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T11:33:55.784+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "81148d5845463f88c544826f010c7a9a86b8f06d30a18309644a772556c1b6f0",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+          "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS LAST]",
+          "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS FIRST]",
+          "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS LAST]",
+          "pytest:tests/test_parse.py::test_configurable_regex"
+        ],
+        "changed_first": [
+          "pytest:tests/test_tokenize.py::test_parse_order[ASC]",
+          "pytest:tests/test_tokenize.py::test_parse_order[DESC]",
+          "pytest:tests/test_tokenize.py::test_parse_order[NULLS FIRST]",
+          "pytest:tests/test_tokenize.py::test_parse_order[NULLS LAST]",
+          "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]"
+        ]
+      },
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T11:33:55.789+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+      "overlays": [
+        "tests/test_tokenize.py"
+      ],
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "selected_by": "bm25",
+      "selector": "tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T11:33:56.025+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "scope": {
+        "baseline": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+        "candidate": "b126ba5b2004474e9ad899456c077f976b761319",
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+        "claim": "ab245d33a9164f1930e5ac13a5bce5439b703ee4363ee55bafca6a8c8b68dc54",
+        "classname": "tests.test_tokenize",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "test_parse_order[ASC NULLS FIRST]",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_tokenize.py",
+            "test",
+            "baseline",
+            "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+          ]
+        ],
+        "plan_run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+        "profile_fingerprint": "1cd46a639148d7d817a0b34fda209ae5ce0bad2ca06cfa5229dfb14219f299c4",
+        "repeats": 2,
+        "repository": "andialbrecht/sqlparse",
+        "scope_version": 2,
+        "selector": "tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+        "services": [],
+        "test_file": "tests/test_tokenize.py",
+        "test_file_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T11:33:56.026+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "scope_digest": "c164cadbc72446db3ea8ce1c643325248faeb338489664d88729d63c7a5a4ee4",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:11:17.100+00:00"
+    },
+    {
+      "detail": "tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:11:17.100+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:11:44.721+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 27.6,
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:failed",
+        "candidate:passed",
+        "baseline:failed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:11:44.721+00:00"
+    },
+    {
+      "detail": "UNVERIFIED",
+      "reasons": [
+        "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+      ],
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:11:44.722+00:00"
+    },
+    {
+      "detail": "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:11:44.722+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "andialbrecht/sqlparse"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:46.809+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+        "candidate": "b126ba5b2004474e9ad899456c077f976b761319"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:46.809+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+        "candidate": "b126ba5b2004474e9ad899456c077f976b761319"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:47.083+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:47.083+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "d28c30979f936fa3e726843919b4084f53a518fcef06206751b6be3180a458bb"
+      },
+      "reason": "collection approved by diyaavirmani via --allow-collection",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:49.225+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "d28c30979f936fa3e726843919b4084f53a518fcef06206751b6be3180a458bb"
+      },
+      "reason": "import the selected test modules with pytest --collect-only in a disposable, network-less container (this runs repository code: conftest.py files and module imports)",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:49.226+00:00",
+      "tool": "collect_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 9,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:55.785+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 9,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:55.785+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 9,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:55.788+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:55.789+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "[redacted]"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:55.790+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T11:33:56.025+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "c164cadbc72446db3ea8ce1c643325248faeb338489664d88729d63c7a5a4ee4"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T12:11:16.658+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T12:11:17.099+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "[redacted]"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T12:11:17.101+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "[redacted]"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T12:11:17.101+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+        "selector": "[redacted]",
+        "test_file_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+      },
+      "reason": "baseline repeat 1",
+      "result": "failed",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T12:11:23.451+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "b126ba5b2004474e9ad899456c077f976b761319",
+        "selector": "[redacted]",
+        "test_file_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T12:11:30.285+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+        "selector": "[redacted]",
+        "test_file_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+      },
+      "reason": "baseline repeat 2",
+      "result": "failed",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T12:11:37.485+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "b126ba5b2004474e9ad899456c077f976b761319",
+        "selector": "[redacted]",
+        "test_file_sha256": "a26ee60a83832e0dee1420ef2f7df84de3d19ce8a92e69fc4f2cc39c91fa8db3"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T12:11:44.665+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "UNVERIFIED",
+      "run_id": "sqlparse-532-20261212T113346Z-ce3e36",
+      "timestamp": "2026-12-12T12:11:44.719+00:00",
+      "tool": "compare_evidence"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 9,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 0.24,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_tokenize.py::test_parse_order[ASC]",
+          "score": 9.0,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_tokenize.py::test_parse_order[DESC]",
+          "score": 8.0,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS FIRST]",
+          "score": 7.0,
+          "change": "added"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS LAST]",
+          "score": 6.0,
+          "change": "added"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+          "score": 5.0,
+          "change": "added"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 2.513,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+          "score": 4.44846428,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS LAST]",
+          "score": 4.44846428,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS FIRST]",
+          "score": 4.44846428,
+          "change": "added"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS LAST]",
+          "score": 4.44846428,
+          "change": "added"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_parse.py::test_configurable_regex",
+          "score": 2.87639471,
+          "change": "unchanged"
+        }
+      ]
+    }
+  ]
+}

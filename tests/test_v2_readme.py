@@ -5,7 +5,7 @@ from pathlib import Path
 from regression_replay.investigate.sie import MODELS
 from regression_replay.ranking import DEFAULT_MODEL
 
-README = (Path(__file__).resolve().parents[1] / "README.md").read_text()
+README = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
 
 
 def sie_table_models() -> set[str]:

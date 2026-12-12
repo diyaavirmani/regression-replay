@@ -1,0 +1,103 @@
+{
+  "repository": "pypa/packaging",
+  "baseline": "7f97c257563e57a85627bb7e2d6b165ccee67fbf",
+  "candidate": "4d7875f85e64aa9d56fe69af5eb017e796659fd1",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+      "selector": "tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers.TestMarker",
+      "name": "test_parses_nesting_at_limit",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assert marker == Marker('python_version >= \"3\"')"
+      ],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "73665bfe2d121ae4d72416fcacb92609afa5c35df57a487b96fcebd099d81a47"
+    },
+    {
+      "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+      "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers.TestMarker",
+      "name": "test_parses_invalid_too_deeply_nested",
+      "parameter": "201",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [
+        "pytest.raises(InvalidMarker, match='nested more than')"
+      ],
+      "context": "case values: _MAX_MARKER_NESTING + 1 fixtures: self, depth",
+      "symbols": [],
+      "source_sha256": "73665bfe2d121ae4d72416fcacb92609afa5c35df57a487b96fcebd099d81a47"
+    },
+    {
+      "id": "pytest:tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+      "selector": "tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers.TestMarker",
+      "name": "test_parses_invalid_too_deeply_nested",
+      "parameter": "10000",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 2,
+      "assertions": [
+        "pytest.raises(InvalidMarker, match='nested more than')"
+      ],
+      "context": "case values: 10_000 fixtures: self, depth",
+      "symbols": [],
+      "source_sha256": "73665bfe2d121ae4d72416fcacb92609afa5c35df57a487b96fcebd099d81a47"
+    },
+    {
+      "id": "pytest:tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+      "selector": "tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+      "framework": "pytest",
+      "path": "tests/test_markers.py",
+      "container": "tests.test_markers",
+      "name": "test_pickle_combined_marker_roundtrip_at_nesting_limit",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 3,
+      "assertions": [
+        "assert Marker(str(m)) == m",
+        "assert pickle.loads(pickle.dumps(m)) == m"
+      ],
+      "context": "",
+      "symbols": [],
+      "source_sha256": "73665bfe2d121ae4d72416fcacb92609afa5c35df57a487b96fcebd099d81a47"
+    },
+    {
+      "id": "pytest:tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+      "selector": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+      "framework": "pytest",
+      "path": "tests/test_requirements.py",
+      "container": "tests.test_requirements.TestRequirementParsing",
+      "name": "test_error_when_marker_too_deeply_nested",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 4,
+      "assertions": [
+        "pytest.raises(InvalidRequirement, match='nested more than')"
+      ],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "17eca3c6fc7204a1dc8ba156e3e7a3aea169fca19815f9fc02125e66e13b42a9"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: parse_marker",
+    "changed test files: 2",
+    "collected 7911 node IDs from 2 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+  ]
+}

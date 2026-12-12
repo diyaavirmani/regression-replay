@@ -1,0 +1,1167 @@
+{
+  "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+  "state": "UNVERIFIED",
+  "final_verdict": "UNVERIFIED",
+  "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+    "created_at": "2026-12-12T10:12:47.536+00:00",
+    "repository": "Python-Markdown/markdown",
+    "repository_url": "https://github.com/Python-Markdown/markdown",
+    "baseline": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+    "candidate": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+    "claim": {
+      "repository": "Python-Markdown/markdown",
+      "source_url": "https://github.com/Python-Markdown/markdown/issues/1705",
+      "issue_title": "toc + attr_list: bare {id} attribute crashes toc with TypeError (unescape(None))",
+      "reported_symptom": "Enabling the `toc` extension together with `attr_list` raises an unhandled `TypeError` for any heading that carries a bare (valueless) attribute \u2014 the simplest case being `{id}`:\nTypeError: expected string or bytes-like object, got 'NoneType'",
+      "triggering_input": "markdown.markdown(\n    \"#d {id}\",\n    extensions=[attr_list.AttrListExtension(), toc.TocExtension()],\n)",
+      "expected_behavior": "A valueless `id` should be treated like a missing id: the toc extension should generate a slug id (and an anchor) for the heading instead of crashing. `#d {id}` should render like any other heading with no explicit id.",
+      "affected_component": "markdown.extensions.toc (TocTreeprocessor.run) with attr_list",
+      "expected_failure": {
+        "observable": "exception_raised",
+        "exception_types": [
+          "TypeError"
+        ],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported heading with a bare id attribute",
+            "any_of": [
+              "#d {id}"
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "markdown.markdown(\"#d {id}\") with the toc and attr_list extensions renders the heading with a generated id instead of raising TypeError",
+      "uncertainty": [],
+      "clarification_required": null,
+      "out_of_scope": [
+        "other valueless attributes than id (see #1712 for data-toc-label)"
+      ],
+      "proof": {
+        "input": {
+          "callable": "markdown",
+          "arguments": [
+            {
+              "position": 0,
+              "keyword": null,
+              "value": "\"#d {id}\"",
+              "match": "equals"
+            }
+          ],
+          "exact": false,
+          "quote": "    \"#d {id}\",",
+          "language": "python"
+        },
+        "expected": {
+          "kind": "does_not_raise",
+          "value": null,
+          "type": "TypeError",
+          "scope": "call"
+        },
+        "symptom": {
+          "kind": "raises",
+          "value": null,
+          "type": "TypeError",
+          "scope": "call"
+        }
+      }
+    },
+    "claim_fingerprint": "3c5c580cca53695cf1f97ce9e023bcc621754d0db70cc26247fc4188c11af012",
+    "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+    "pool_fingerprint": "0dcef994640cbb530525a428f814b23216cbaa18cd7eb9441645ca20a102fc57",
+    "candidate_count": 3,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "a9298df65669b11125755ba92da9575c228097837f026fd3b85c6b213a409a94",
+        "pool_fingerprint": "0dcef994640cbb530525a428f814b23216cbaa18cd7eb9441645ca20a102fc57",
+        "candidate_count": 3,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+            "score": 3.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+            "score": 2.0,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+            "score": 1.0,
+            "rank": 2
+          }
+        ],
+        "latency_ms": 0.176,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "a9298df65669b11125755ba92da9575c228097837f026fd3b85c6b213a409a94",
+        "pool_fingerprint": "0dcef994640cbb530525a428f814b23216cbaa18cd7eb9441645ca20a102fc57",
+        "candidate_count": 3,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+            "score": 3.31114015,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+            "score": 3.1787019,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+            "score": 0.40204728,
+            "rank": 2
+          }
+        ],
+        "latency_ms": 1.72,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+        "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+        "classname": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+        "name": "testBareIdAttribute",
+        "test_file": "tests/test_syntax/extensions/test_toc.py",
+        "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+        "overlays": [
+          {
+            "path": "tests/test_syntax/extensions/test_toc.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_syntax/extensions/test_toc.py\n+++ overlay/tests/test_syntax/extensions/test_toc.py\n@@ -23,4 +23,5 @@\n from markdown import Markdown\n from markdown.extensions.toc import TocExtension, strip_tags, unique\n+from markdown.extensions.attr_list import AttrListExtension\n from markdown.extensions.nl2br import Nl2BrExtension\n \n@@ -1575,2 +1576,38 @@\n             'foo &lt; &amp; &lt; bar'\n         )\n+\n+\n+class TestTOCWithAttrList(TestCase):\n+    \"\"\"The `toc` extension together with `attr_list` (#1705).\"\"\"\n+\n+    maxDiff = None\n+    default_kwargs = {\n+        'extensions': [TocExtension(), AttrListExtension()]\n+    }\n+\n+    def testBareIdAttribute(self):\n+        # The `attr_list` extension writes bare attributes with a value of\n+        # None. A valueless `id` is no id at all, so `toc` generates a slug\n+        # for it like for any other id-less heading instead of raising a\n+        # `TypeError`.\n+        self.assertMarkdownRenders(\n+            '#d {id}',\n+            '<h1 id=\"d\">d</h1>'\n+        )\n+\n+    def testBareIdAttributeWithTOCMarker(self):\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                [TOC]\n+\n+                # Heading One {id}\n+                '''\n+            ),\n+            '<div class=\"toc\">\\n'\n+              '<ul>\\n'                                                 # noqa\n+                '<li><a href=\"#heading-one\">Heading One</a></li>\\n'   # noqa\n+              '</ul>\\n'                                                # noqa\n+            '</div>\\n'\n+            '<h1 id=\"heading-one\">Heading One</h1>'\n+        )\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 3 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 300,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+        "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+        "classname": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+        "name": "testBareIdAttribute",
+        "test_file": "tests/test_syntax/extensions/test_toc.py",
+        "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+        "overlays": [
+          {
+            "path": "tests/test_syntax/extensions/test_toc.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_syntax/extensions/test_toc.py\n+++ overlay/tests/test_syntax/extensions/test_toc.py\n@@ -23,4 +23,5 @@\n from markdown import Markdown\n from markdown.extensions.toc import TocExtension, strip_tags, unique\n+from markdown.extensions.attr_list import AttrListExtension\n from markdown.extensions.nl2br import Nl2BrExtension\n \n@@ -1575,2 +1576,38 @@\n             'foo &lt; &amp; &lt; bar'\n         )\n+\n+\n+class TestTOCWithAttrList(TestCase):\n+    \"\"\"The `toc` extension together with `attr_list` (#1705).\"\"\"\n+\n+    maxDiff = None\n+    default_kwargs = {\n+        'extensions': [TocExtension(), AttrListExtension()]\n+    }\n+\n+    def testBareIdAttribute(self):\n+        # The `attr_list` extension writes bare attributes with a value of\n+        # None. A valueless `id` is no id at all, so `toc` generates a slug\n+        # for it like for any other id-less heading instead of raising a\n+        # `TypeError`.\n+        self.assertMarkdownRenders(\n+            '#d {id}',\n+            '<h1 id=\"d\">d</h1>'\n+        )\n+\n+    def testBareIdAttributeWithTOCMarker(self):\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                [TOC]\n+\n+                # Heading One {id}\n+                '''\n+            ),\n+            '<div class=\"toc\">\\n'\n+              '<ul>\\n'                                                 # noqa\n+                '<li><a href=\"#heading-one\">Heading One</a></li>\\n'   # noqa\n+              '</ul>\\n'                                                # noqa\n+            '</div>\\n'\n+            '<h1 id=\"heading-one\">Heading One</h1>'\n+        )\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 3 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "UNVERIFIED",
+        "reasons": [
+          "the baseline failure does not show the claim: the failing statement does not call markdown",
+          "candidate passed"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "markdown.markdown(\"#d {id}\") with the toc and attr_list extensions renders the heading with a generated id instead of raising TypeError",
+          "other valueless attributes than id (see #1712 for data-toc-label)"
+        ],
+        "next_action": "choose a test whose failing assertion exercises the reported input and outcome",
+        "missing_evidence": [],
+        "rules": "3",
+        "proof": [
+          {
+            "step": "input",
+            "status": "contradicted",
+            "evidence": "baseline run 1: test_toc.py:1593, statement `self.assertMarkdownRenders( '#d {id}', '<h1 id=\"d\">d</h1>' )`",
+            "reason": "the failing statement does not call markdown",
+            "observed": null,
+            "expected": "markdown(\"#d {id}\", ...)",
+            "comparison": "callable name at the failing statement",
+            "missing": "",
+            "next_action": ""
+          },
+          {
+            "step": "failure",
+            "status": "contradicted",
+            "evidence": "baseline run 1: test_toc.py:1593, statement `self.assertMarkdownRenders( '#d {id}', '<h1 id=\"d\">d</h1>' )`",
+            "reason": "the failure is not tied to the reported invocation",
+            "observed": null,
+            "expected": null,
+            "comparison": "",
+            "missing": "",
+            "next_action": ""
+          },
+          {
+            "step": "input",
+            "status": "undetermined",
+            "evidence": "candidate run 1: approved test source",
+            "reason": "no statement calls markdown(\"#d {id}\", ...)",
+            "observed": null,
+            "expected": "markdown(\"#d {id}\", ...)",
+            "comparison": "",
+            "missing": "",
+            "next_action": ""
+          },
+          {
+            "step": "outcome",
+            "status": "undetermined",
+            "evidence": "candidate run 1",
+            "reason": "input not exercised",
+            "observed": null,
+            "expected": null,
+            "comparison": "",
+            "missing": "",
+            "next_action": ""
+          },
+          {
+            "step": "completeness",
+            "status": "established",
+            "evidence": "2 baseline and 2 candidate repeats against the approved attempt",
+            "reason": "approved revisions, selector, test file hash, overlay, image and repeat count match, and every repeat agrees",
+            "observed": null,
+            "expected": null,
+            "comparison": "",
+            "missing": "",
+            "next_action": ""
+          }
+        ],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "3c5c580cca53695cf1f97ce9e023bcc621754d0db70cc26247fc4188c11af012"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "none",
+        "present": [],
+        "missing": [
+          "#d {id}"
+        ],
+        "detail": "the selected test's source mentions none of the reported input values (#d {id}); a result would concern a related input, not the reported one"
+      },
+      "observed": {
+        "status": "matches claim",
+        "detail": "every baseline run failed at test_toc.py:1593 for the claimed reason: TypeError raised from markdown/treeprocessors.py:470 via test_toc.py:1593; input condition '#d {id}' found in \"<tests.test_syntax.extensions.test_toc.TestTOCWithAttrList testMethod=testBareIdAttribute>.assertMarkdownRenders( '#d...\""
+      },
+      "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "failed",
+          "revision": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+          "exit_code": 1,
+          "duration_s": 8.719,
+          "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+          "started_at": "2026-12-12T12:11:49.956+00:00",
+          "problems": [],
+          "failure_match": true,
+          "failure_match_reason": "TypeError raised from markdown/treeprocessors.py:470 via test_toc.py:1593; input condition '#d {id}' found in \"<tests.test_syntax.extensions.test_toc.TestTOCWithAttrList testMethod=testBareIdAttribute>.assertMarkdownRenders( '#d...\"",
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "3224e26d498bac37c42cd1d508b37e4b2242c0b073f5874c309319e6aea722f6",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "630776f32093cef8241bd430b936028c1eb14ec68511930b09fd1e693df1d378",
+              "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+              "extensions/admonition.py": "5455426915e2ece7cea2bae330902eb7ff48015d60466eb7496ad531e2d88c87",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "e792c5c74f1dfa700d59bbee731ceb1f15620e5f64211930739f131b2a63ad8d",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "4e5a5bba750eb7c6401c0410c156d331e7669008e9f27eb2b3d1840bdfa9cf18",
+              "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "cd7810f183a4384739f681dcfdd036f6974265fb5898a985025946d7ea025ce0",
+              "extensions/toc.py": "180266be023aa581d3e9a44033e2696507903f0a51159da4e9d86eed79fbb93c",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "fcf64bf23a8acb5db84264465c36d54da8df3554442ee696423791433c54b761",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+            "name": "testBareIdAttribute",
+            "status": "failed",
+            "duration_s": 0.016,
+            "failure_type": "TypeError",
+            "failure_message": "TypeError: expected string or bytes-like object, got 'NoneType'",
+            "failure_location": "test_toc.py:1593",
+            "failing_line": "self.assertMarkdownRenders(",
+            "production_frames": [
+              "markdown/test_tools.py:76",
+              "markdown/core.py:374",
+              "markdown/extensions/toc.py:417",
+              "markdown/extensions/toc.py:124",
+              "markdown/treeprocessors.py:470"
+            ],
+            "trace_excerpt": "self = <tests.test_syntax.extensions.test_toc.TestTOCWithAttrList testMethod=testBareIdAttribute>\n\n    def testBareIdAttribute(self):\n        # The `attr_list` extension writes bare attributes with a value of\n        # None. A valueless `id` is no id at all, so `toc` generates a slug\n        # for it like for any other id-less heading instead of raising a\n        # `TypeError`.\n>       self.assertMarkdownRenders(\n            '#d {id}',\n            '<h1 id=\"d\">d</h1>'\n        )\n\ntests/test_syntax/extensions/test_toc.py:1593: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nmarkdown/test_tools.py:76: in assertMarkdownRenders\n    output = md.convert(source)\n             ^^^^^^^^^^^^^^^^^^\nmarkdown/core.py:374: in convert\n    newRoot = treeprocessor.run(root)\n              ^^^^^^^^^^^^^^^^^^^^^^^\nmarkdown/extensions/toc.py:417: in run\n    'id': unescape(el.attrib[\"id\"]),\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\nmarkdown/extensions/toc.py:124: in unescape\n    return c.unescape(text)\n           ^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <markdown.treeprocessors.UnescapeTreeprocessor object at 0x7f3ecd91fc50>\ntext = None\n\n    def unescape(self, text: str) -> str:\n>       return self.RE.sub(self._unescape, text)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: expected string or bytes-like object, got 'NoneType'\n\nmarkdown/treeprocessors.py:470: TypeError",
+            "assertion": {
+              "location": "test_toc.py:1593",
+              "source_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+              "statement": "self.assertMarkdownRenders( '#d {id}', '<h1 id=\"d\">d</h1>' )",
+              "message": "expected string or bytes-like object, got 'NoneType'",
+              "bindings": {
+                "self": "<tests.test_syntax.extensions.test_toc.TestTOCWithAttrList testMethod=testBareIdAttribute>"
+              },
+              "parameter": null,
+              "inputs": [
+                "#d {id}",
+                "<h1 id=\"d\">d</h1>"
+              ],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "9048e4290a2f046e941f6299be2d1399fd8901d8c739d09289eef6880490f9e1"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+          "exit_code": 0,
+          "duration_s": 9.738,
+          "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+          "started_at": "2026-12-12T12:12:01.158+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "3224e26d498bac37c42cd1d508b37e4b2242c0b073f5874c309319e6aea722f6",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "630776f32093cef8241bd430b936028c1eb14ec68511930b09fd1e693df1d378",
+              "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+              "extensions/admonition.py": "5455426915e2ece7cea2bae330902eb7ff48015d60466eb7496ad531e2d88c87",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "e792c5c74f1dfa700d59bbee731ceb1f15620e5f64211930739f131b2a63ad8d",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "4e5a5bba750eb7c6401c0410c156d331e7669008e9f27eb2b3d1840bdfa9cf18",
+              "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "cd7810f183a4384739f681dcfdd036f6974265fb5898a985025946d7ea025ce0",
+              "extensions/toc.py": "2336d6d18c54d65553aa4237b718496989314ebfbcf998a511a0935cb4998a3b",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "fcf64bf23a8acb5db84264465c36d54da8df3554442ee696423791433c54b761",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+            "name": "testBareIdAttribute",
+            "status": "passed",
+            "duration_s": 0.01,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "e2d74d29b9c6c282c9d679dd23948a6a1e0b21d60cb6f66a751005ac761f624d"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "failed",
+          "revision": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+          "exit_code": 1,
+          "duration_s": 9.243,
+          "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+          "started_at": "2026-12-12T12:12:13.575+00:00",
+          "problems": [],
+          "failure_match": true,
+          "failure_match_reason": "TypeError raised from markdown/treeprocessors.py:470 via test_toc.py:1593; input condition '#d {id}' found in \"<tests.test_syntax.extensions.test_toc.TestTOCWithAttrList testMethod=testBareIdAttribute>.assertMarkdownRenders( '#d...\"",
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "3224e26d498bac37c42cd1d508b37e4b2242c0b073f5874c309319e6aea722f6",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "630776f32093cef8241bd430b936028c1eb14ec68511930b09fd1e693df1d378",
+              "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+              "extensions/admonition.py": "5455426915e2ece7cea2bae330902eb7ff48015d60466eb7496ad531e2d88c87",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "e792c5c74f1dfa700d59bbee731ceb1f15620e5f64211930739f131b2a63ad8d",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "4e5a5bba750eb7c6401c0410c156d331e7669008e9f27eb2b3d1840bdfa9cf18",
+              "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "cd7810f183a4384739f681dcfdd036f6974265fb5898a985025946d7ea025ce0",
+              "extensions/toc.py": "180266be023aa581d3e9a44033e2696507903f0a51159da4e9d86eed79fbb93c",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "fcf64bf23a8acb5db84264465c36d54da8df3554442ee696423791433c54b761",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+            "name": "testBareIdAttribute",
+            "status": "failed",
+            "duration_s": 0.01,
+            "failure_type": "TypeError",
+            "failure_message": "TypeError: expected string or bytes-like object, got 'NoneType'",
+            "failure_location": "test_toc.py:1593",
+            "failing_line": "self.assertMarkdownRenders(",
+            "production_frames": [
+              "markdown/test_tools.py:76",
+              "markdown/core.py:374",
+              "markdown/extensions/toc.py:417",
+              "markdown/extensions/toc.py:124",
+              "markdown/treeprocessors.py:470"
+            ],
+            "trace_excerpt": "self = <tests.test_syntax.extensions.test_toc.TestTOCWithAttrList testMethod=testBareIdAttribute>\n\n    def testBareIdAttribute(self):\n        # The `attr_list` extension writes bare attributes with a value of\n        # None. A valueless `id` is no id at all, so `toc` generates a slug\n        # for it like for any other id-less heading instead of raising a\n        # `TypeError`.\n>       self.assertMarkdownRenders(\n            '#d {id}',\n            '<h1 id=\"d\">d</h1>'\n        )\n\ntests/test_syntax/extensions/test_toc.py:1593: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nmarkdown/test_tools.py:76: in assertMarkdownRenders\n    output = md.convert(source)\n             ^^^^^^^^^^^^^^^^^^\nmarkdown/core.py:374: in convert\n    newRoot = treeprocessor.run(root)\n              ^^^^^^^^^^^^^^^^^^^^^^^\nmarkdown/extensions/toc.py:417: in run\n    'id': unescape(el.attrib[\"id\"]),\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\nmarkdown/extensions/toc.py:124: in unescape\n    return c.unescape(text)\n           ^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <markdown.treeprocessors.UnescapeTreeprocessor object at 0x7fe5c3a02bd0>\ntext = None\n\n    def unescape(self, text: str) -> str:\n>       return self.RE.sub(self._unescape, text)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: expected string or bytes-like object, got 'NoneType'\n\nmarkdown/treeprocessors.py:470: TypeError",
+            "assertion": {
+              "location": "test_toc.py:1593",
+              "source_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+              "statement": "self.assertMarkdownRenders( '#d {id}', '<h1 id=\"d\">d</h1>' )",
+              "message": "expected string or bytes-like object, got 'NoneType'",
+              "bindings": {
+                "self": "<tests.test_syntax.extensions.test_toc.TestTOCWithAttrList testMethod=testBareIdAttribute>"
+              },
+              "parameter": null,
+              "inputs": [
+                "#d {id}",
+                "<h1 id=\"d\">d</h1>"
+              ],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "3fabe37731df527773caf6b72a83b0f8912cad9904eceaead683ec1788fb7f23"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+          "exit_code": 0,
+          "duration_s": 9.68,
+          "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+          "started_at": "2026-12-12T12:12:25.964+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/markdown/__init__.py",
+            "files": {
+              "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+              "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+              "__meta__.py": "3224e26d498bac37c42cd1d508b37e4b2242c0b073f5874c309319e6aea722f6",
+              "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+              "blockprocessors.py": "630776f32093cef8241bd430b936028c1eb14ec68511930b09fd1e693df1d378",
+              "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+              "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+              "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+              "extensions/admonition.py": "5455426915e2ece7cea2bae330902eb7ff48015d60466eb7496ad531e2d88c87",
+              "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+              "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+              "extensions/def_list.py": "e792c5c74f1dfa700d59bbee731ceb1f15620e5f64211930739f131b2a63ad8d",
+              "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+              "extensions/fenced_code.py": "4e5a5bba750eb7c6401c0410c156d331e7669008e9f27eb2b3d1840bdfa9cf18",
+              "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+              "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+              "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+              "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+              "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+              "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+              "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+              "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+              "extensions/tables.py": "cd7810f183a4384739f681dcfdd036f6974265fb5898a985025946d7ea025ce0",
+              "extensions/toc.py": "2336d6d18c54d65553aa4237b718496989314ebfbcf998a511a0935cb4998a3b",
+              "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+              "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+              "inlinepatterns.py": "fcf64bf23a8acb5db84264465c36d54da8df3554442ee696423791433c54b761",
+              "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+              "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+              "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+              "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+              "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+              "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+            "name": "testBareIdAttribute",
+            "status": "passed",
+            "duration_s": 0.018,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "60df34e255984c8fe293b24856df339f8402176876623e5b16b87c053bb450e7"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "bf763bf5b91f1266465535bfc64df795e9b8ea59339f15df8fd4d499017861a3",
+      "plan_run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:11:47.853+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/Python-Markdown/markdown/issues/1705",
+      "detail": "report, profile and revisions received",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T10:12:40.961+00:00"
+    },
+    {
+      "baseline": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+      "baseline_commit": {
+        "author": "Afonso Ribeiro",
+        "date": "2026-11-12T20:04:18Z",
+        "sha": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+        "subject": "Fix quadratic processing time in the tables extension for long blocks"
+      },
+      "candidate": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+      "candidate_commit": {
+        "author": "Rahul",
+        "date": "2026-11-15T03:01:51+05:30",
+        "sha": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+        "subject": "Fix toc crash on a heading with a valueless id attribute"
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T10:12:41.287+00:00"
+    },
+    {
+      "claim_fingerprint": "3c5c580cca53695cf1f97ce9e023bcc621754d0db70cc26247fc4188c11af012",
+      "detail": "structured claim frozen before execution",
+      "observable": "exception_raised",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T10:12:41.288+00:00"
+    },
+    {
+      "candidate_count": 3,
+      "detail": "3 candidate tests",
+      "notes": [
+        "changed production symbols: toc",
+        "changed test files: 1",
+        "static node IDs for 1 file(s): read from source; no repository code ran"
+      ],
+      "pool_fingerprint": "0dcef994640cbb530525a428f814b23216cbaa18cd7eb9441645ca20a102fc57",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T10:12:47.245+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "a9298df65669b11125755ba92da9575c228097837f026fd3b85c6b213a409a94",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+          "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+          "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset"
+        ],
+        "changed_first": [
+          "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+          "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+          "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset"
+        ]
+      },
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T10:12:47.249+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+      "overlays": [
+        "tests/test_syntax/extensions/test_toc.py"
+      ],
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "selected_by": "bm25",
+      "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T10:12:47.539+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "scope": {
+        "baseline": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+        "candidate": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+        "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+        "claim": "3c5c580cca53695cf1f97ce9e023bcc621754d0db70cc26247fc4188c11af012",
+        "classname": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "testBareIdAttribute",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_syntax/extensions/test_toc.py",
+            "test",
+            "baseline",
+            "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae"
+          ]
+        ],
+        "plan_run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+        "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+        "repeats": 2,
+        "repository": "Python-Markdown/markdown",
+        "scope_version": 2,
+        "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+        "services": [],
+        "test_file": "tests/test_syntax/extensions/test_toc.py",
+        "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T10:12:47.540+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "scope_digest": "bf763bf5b91f1266465535bfc64df795e9b8ea59339f15df8fd4d499017861a3",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:11:48.360+00:00"
+    },
+    {
+      "detail": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:11:48.360+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:12:36.759+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 48.4,
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:failed",
+        "candidate:passed",
+        "baseline:failed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:12:36.760+00:00"
+    },
+    {
+      "detail": "UNVERIFIED",
+      "reasons": [
+        "the baseline failure does not show the claim: the failing statement does not call markdown",
+        "candidate passed"
+      ],
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:12:36.761+00:00"
+    },
+    {
+      "detail": "the baseline failure does not show the claim: the failing statement does not call markdown; candidate passed",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:12:36.761+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "Python-Markdown/markdown"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T10:12:40.961+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+        "candidate": "dc26ab5c5926bcce53bddf715c590511c8a55dce"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T10:12:40.961+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+        "candidate": "dc26ab5c5926bcce53bddf715c590511c8a55dce"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T10:12:41.289+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T10:12:41.289+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 3,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T10:12:47.245+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 3,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T10:12:47.246+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 3,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T10:12:47.248+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T10:12:47.248+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T10:12:47.249+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T10:12:47.539+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "bf763bf5b91f1266465535bfc64df795e9b8ea59339f15df8fd4d499017861a3"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T12:11:47.854+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T12:11:48.359+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T12:11:48.361+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T12:11:48.361+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+        "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+        "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae"
+      },
+      "reason": "baseline repeat 1",
+      "result": "failed",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T12:11:59.296+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+        "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+        "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T12:12:11.539+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+        "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+        "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae"
+      },
+      "reason": "baseline repeat 2",
+      "result": "failed",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T12:12:23.593+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+        "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+        "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T12:12:36.473+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "UNVERIFIED",
+      "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+      "timestamp": "2026-12-12T12:12:36.757+00:00",
+      "tool": "compare_evidence"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 3,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 0.176,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+          "score": 3.0,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+          "score": 2.0,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+          "score": 1.0,
+          "change": "unchanged"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 1.72,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+          "score": 3.31114015,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+          "score": 3.1787019,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+          "score": 0.40204728,
+          "change": "unchanged"
+        }
+      ]
+    }
+  ]
+}

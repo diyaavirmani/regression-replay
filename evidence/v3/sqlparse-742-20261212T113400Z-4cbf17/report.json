@@ -1,0 +1,2854 @@
+{
+  "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+  "state": "AWAITING_APPROVAL",
+  "final_verdict": "NOT_DEMONSTRATED",
+  "headline": "The test passes on both revisions, so it cannot show that the fix changed anything.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+    "created_at": "2026-12-12T11:34:10.870+00:00",
+    "repository": "andialbrecht/sqlparse",
+    "repository_url": "https://github.com/andialbrecht/sqlparse",
+    "baseline": "6eca7aeb407235d7053508a49e2262a395d56b67",
+    "candidate": "115e208bd340f175b23964524670418fe6f72c31",
+    "claim": {
+      "repository": "andialbrecht/sqlparse",
+      "source_url": "https://github.com/andialbrecht/sqlparse/issues/742",
+      "issue_title": "Split trailing semicolon",
+      "reported_symptom": "sqlparse leaves the semi-colon after splitting. This means that the strings in result list of `sqlparse.raw(raw)` are not valid SQL for all execution engines.",
+      "triggering_input": "`sqlparse.split(raw)`",
+      "expected_behavior": "Semicolon at the end of statements should be omitted by default (it seems like a safe choice).",
+      "affected_component": "sqlparse.split default output (trailing semicolons)",
+      "expected_failure": {
+        "observable": "assertion_mismatch",
+        "exception_types": [],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "sqlparse.split called on raw SQL with no options",
+            "any_of": [
+              "sqlparse.split(raw)"
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "sqlparse.split(raw), called with no options, returns statements without the trailing semicolon",
+      "uncertainty": [
+        "The report also offers an alternative: 'Alternatively it could be done with a configuration option.' This claim is the default-behaviour request only."
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "an opt-in option that strips semicolons (the report's alternative)"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "5523141884616d55e506650b7aea13e5b1a2128db64e88c539ea4e6517205988",
+    "profile_fingerprint": "1cd46a639148d7d817a0b34fda209ae5ce0bad2ca06cfa5229dfb14219f299c4",
+    "pool_fingerprint": "eedbc7caa7179be2e87f2a2d6b2474e36da3c525551493298812450d7a385864",
+    "candidate_count": 113,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "c9d21e7eb474200164e6b9bac43a1824192c3d79dd2c588ada9e2e93c31bfcb4",
+        "pool_fingerprint": "eedbc7caa7179be2e87f2a2d6b2474e36da3c525551493298812450d7a385864",
+        "candidate_count": 113,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo;-expected0]",
+            "score": 113.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo-expected1]",
+            "score": 112.0,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo; select * from bar;-expected2]",
+            "score": 111.0,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[  select * from foo;\\n\\nselect * from bar;\\n\\n\\n\\n-expected3]",
+            "score": 110.0,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo\\n\\n;  bar-expected4]",
+            "score": 109.0,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon_procedure",
+            "score": 108.0,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_cli.py::test_script",
+            "score": 107.0,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_identifiercase",
+            "score": 106.0,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_identifiercase_invalid_option",
+            "score": 105.0,
+            "rank": 8
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_identifiercase_quotes",
+            "score": 104.0,
+            "rank": 9
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_keywordcase",
+            "score": 103.0,
+            "rank": 10
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_keywordcase_invalid_option",
+            "score": 102.0,
+            "rank": 11
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_notransform_of_quoted_crlf",
+            "score": 101.0,
+            "rank": 12
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_preserve_ws",
+            "score": 100.0,
+            "rank": 13
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_invalid_option",
+            "score": 99.0,
+            "rank": 14
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_multi",
+            "score": 98.0,
+            "rank": 15
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_preserves_linebreak",
+            "score": 97.0,
+            "rank": 16
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_single",
+            "score": 96.0,
+            "rank": 17
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_ws",
+            "score": 95.0,
+            "rank": 18
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_ws_invalid_option",
+            "score": 94.0,
+            "rank": 19
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_case",
+            "score": 93.0,
+            "rank": 20
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_case2",
+            "score": 92.0,
+            "rank": 21
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_duplicate_linebreaks",
+            "score": 91.0,
+            "rank": 22
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_and_functions",
+            "score": 90.0,
+            "rank": 23
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list",
+            "score": 89.0,
+            "rank": 24
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_comment_first",
+            "score": 88.0,
+            "rank": 25
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_with_functions",
+            "score": 87.0,
+            "rank": 26
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_with_wrap_after",
+            "score": 86.0,
+            "rank": 27
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_insert_values",
+            "score": 85.0,
+            "rank": 28
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_join",
+            "score": 84.0,
+            "rank": 29
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_keywordfunctions",
+            "score": 83.0,
+            "rank": 30
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_keywords",
+            "score": 82.0,
+            "rank": 31
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_keywords_between",
+            "score": 81.0,
+            "rank": 32
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_long_identifier_list_with_functions",
+            "score": 80.0,
+            "rank": 33
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_nested_identifier_list",
+            "score": 79.0,
+            "rank": 34
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_option",
+            "score": 78.0,
+            "rank": 35
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_parenthesis",
+            "score": 77.0,
+            "rank": 36
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_stmts",
+            "score": 76.0,
+            "rank": 37
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_where",
+            "score": 75.0,
+            "rank": 38
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_invalid_option",
+            "score": 74.0,
+            "rank": 39
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_php",
+            "score": 73.0,
+            "rank": 40
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_python",
+            "score": 72.0,
+            "rank": 41
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_python_multiple_statements",
+            "score": 71.0,
+            "rank": 42
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_python_multiple_statements_with_formatting",
+            "score": 70.0,
+            "rank": 43
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_sql",
+            "score": 69.0,
+            "rank": 44
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_column_ordering",
+            "score": 68.0,
+            "rank": 45
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_right_margin",
+            "score": 67.0,
+            "rank": 46
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_right_margin_invalid_option[2]",
+            "score": 66.0,
+            "rank": 47
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_right_margin_invalid_option[ten]",
+            "score": 65.0,
+            "rank": 48
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_having_produces_newline",
+            "score": 64.0,
+            "rank": 49
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings",
+            "score": 63.0,
+            "rank": 50
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_doesnt_truncate_identifiers[select \"verrrylongcolumn\" from \"foo\"]",
+            "score": 62.0,
+            "rank": 51
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_doesnt_truncate_identifiers[select verrrylongcolumn from foo]",
+            "score": 61.0,
+            "rank": 52
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[-1]",
+            "score": 60.0,
+            "rank": 53
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[0]",
+            "score": 59.0,
+            "rank": 54
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[bar]",
+            "score": 58.0,
+            "rank": 55
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!=]",
+            "score": 57.0,
+            "rank": 56
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!~~]",
+            "score": 56.0,
+            "rank": 57
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<=]",
+            "score": 55.0,
+            "rank": 58
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<]",
+            "score": 54.0,
+            "rank": 59
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[=]",
+            "score": 53.0,
+            "rank": 60
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>=]",
+            "score": 52.0,
+            "rank": 61
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>]",
+            "score": 51.0,
+            "rank": 62
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[ILIKE]",
+            "score": 50.0,
+            "rank": 63
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[LIKE]",
+            "score": 49.0,
+            "rank": 64
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT ILIKE]",
+            "score": 48.0,
+            "rank": 65
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+            "score": 47.0,
+            "rank": 66
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~]",
+            "score": 46.0,
+            "rank": 67
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~~]",
+            "score": 45.0,
+            "rank": 68
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_forloops[FOREACH]",
+            "score": 44.0,
+            "rank": 69
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_forloops[FOR]",
+            "score": 43.0,
+            "rank": 70
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_psql_quotation_marks",
+            "score": 42.0,
+            "rank": 71
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_as_in_parentheses_indents",
+            "score": 41.0,
+            "rank": 72
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_comment_encoding_when_reindent",
+            "score": 40.0,
+            "rank": 73
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_except_formatting",
+            "score": 39.0,
+            "rank": 74
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_format_accepts_encoding",
+            "score": 38.0,
+            "rank": 75
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_format_invalid_where_clause",
+            "score": 37.0,
+            "rank": 76
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue193_splitting_function",
+            "score": 36.0,
+            "rank": 77
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue194_splitting_function",
+            "score": 35.0,
+            "rank": 78
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue207_runaway_format",
+            "score": 34.0,
+            "rank": 79
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue213_leadingws",
+            "score": 33.0,
+            "rank": 80
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue315_utf8_by_default",
+            "score": 32.0,
+            "rank": 81
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue35",
+            "score": 31.0,
+            "rank": 82
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue359_index_error_assignments[SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop;]",
+            "score": 30.0,
+            "rank": 83
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue359_index_error_assignments[SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop]",
+            "score": 29.0,
+            "rank": 84
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue38",
+            "score": 28.0,
+            "rank": 85
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue40",
+            "score": 27.0,
+            "rank": 86
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue469_copy_as_psql_command",
+            "score": 26.0,
+            "rank": 87
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue484_comments_and_newlines",
+            "score": 25.0,
+            "rank": 88
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue485_split_multi",
+            "score": 24.0,
+            "rank": 89
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue562_tzcasts",
+            "score": 23.0,
+            "rank": 90
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue83",
+            "score": 22.0,
+            "rank": 91
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue90",
+            "score": 21.0,
+            "rank": 92
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_null_with_as",
+            "score": 20.0,
+            "rank": 93
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_parse_sql_with_binary",
+            "score": 19.0,
+            "rank": 94
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_splitting_at_and_backticks_issue588",
+            "score": 18.0,
+            "rank": 95
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_casewhen",
+            "score": 17.0,
+            "rank": 96
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_casewhen_procedure",
+            "score": 16.0,
+            "rank": 97
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_cursor_declare",
+            "score": 15.0,
+            "rank": 98
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_if_function",
+            "score": 14.0,
+            "rank": 99
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_ignores_empty_newlines",
+            "score": 13.0,
+            "rank": 100
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_mysql_handler_for",
+            "score": 12.0,
+            "rank": 101
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_quotes_with_new_line",
+            "score": 11.0,
+            "rank": 102
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_simple",
+            "score": 10.0,
+            "rank": 103
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[CROSS JOIN]",
+            "score": 9.0,
+            "rank": 104
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[FULL OUTER JOIN]",
+            "score": 8.0,
+            "rank": 105
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[INNER JOIN]",
+            "score": 7.0,
+            "rank": 106
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[JOIN]",
+            "score": 6.0,
+            "rank": 107
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT INNER JOIN]",
+            "score": 5.0,
+            "rank": 108
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT JOIN]",
+            "score": 4.0,
+            "rank": 109
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT OUTER JOIN]",
+            "score": 3.0,
+            "rank": 110
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[NATURAL JOIN]",
+            "score": 2.0,
+            "rank": 111
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[STRAIGHT JOIN]",
+            "score": 1.0,
+            "rank": 112
+          }
+        ],
+        "latency_ms": 1.886,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "c9d21e7eb474200164e6b9bac43a1824192c3d79dd2c588ada9e2e93c31bfcb4",
+        "pool_fingerprint": "eedbc7caa7179be2e87f2a2d6b2474e36da3c525551493298812450d7a385864",
+        "candidate_count": 113,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+            "score": 13.42950874,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon_procedure",
+            "score": 11.86778961,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue193_splitting_function",
+            "score": 11.3544671,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue194_splitting_function",
+            "score": 11.3544671,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_with_wrap_after",
+            "score": 9.77201415,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_python_multiple_statements",
+            "score": 9.0733734,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_python_multiple_statements_with_formatting",
+            "score": 8.89255414,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue485_split_multi",
+            "score": 8.63451784,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[LIKE]",
+            "score": 8.38669431,
+            "rank": 8
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT ILIKE]",
+            "score": 8.20198665,
+            "rank": 9
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo-expected1]",
+            "score": 7.40255295,
+            "rank": 10
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo;-expected0]",
+            "score": 7.40255295,
+            "rank": 11
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo\\n\\n;  bar-expected4]",
+            "score": 7.18263851,
+            "rank": 12
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[  select * from foo;\\n\\nselect * from bar;\\n\\n\\n\\n-expected3]",
+            "score": 6.97609909,
+            "rank": 13
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo; select * from bar;-expected2]",
+            "score": 6.97609909,
+            "rank": 14
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_splitting_at_and_backticks_issue588",
+            "score": 6.90278958,
+            "rank": 15
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue315_utf8_by_default",
+            "score": 6.86565247,
+            "rank": 16
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_notransform_of_quoted_crlf",
+            "score": 5.53820608,
+            "rank": 17
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue213_leadingws",
+            "score": 5.33886254,
+            "rank": 18
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_sql",
+            "score": 5.04691479,
+            "rank": 19
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue484_comments_and_newlines",
+            "score": 4.82700538,
+            "rank": 20
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_php",
+            "score": 4.80666856,
+            "rank": 21
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_python",
+            "score": 4.76622675,
+            "rank": 22
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue40",
+            "score": 4.60578867,
+            "rank": 23
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_invalid_option",
+            "score": 4.26226476,
+            "rank": 24
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_nested_identifier_list",
+            "score": 3.87548008,
+            "rank": 25
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_comment_first",
+            "score": 3.80513126,
+            "rank": 26
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list",
+            "score": 3.77090597,
+            "rank": 27
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_long_identifier_list_with_functions",
+            "score": 3.73729088,
+            "rank": 28
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_with_functions",
+            "score": 3.70426981,
+            "rank": 29
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_doesnt_truncate_identifiers[select \"verrrylongcolumn\" from \"foo\"]",
+            "score": 3.68644216,
+            "rank": 30
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_doesnt_truncate_identifiers[select verrrylongcolumn from foo]",
+            "score": 3.68644216,
+            "rank": 31
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_case",
+            "score": 3.65738783,
+            "rank": 32
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_case2",
+            "score": 3.65738783,
+            "rank": 33
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[-1]",
+            "score": 3.42920082,
+            "rank": 34
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[0]",
+            "score": 3.42920082,
+            "rank": 35
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[bar]",
+            "score": 3.42920082,
+            "rank": 36
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_casewhen",
+            "score": 3.34187931,
+            "rank": 37
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_if_function",
+            "score": 3.34187931,
+            "rank": 38
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_cursor_declare",
+            "score": 3.29898063,
+            "rank": 39
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_casewhen_procedure",
+            "score": 3.21640462,
+            "rank": 40
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_mysql_handler_for",
+            "score": 3.21640462,
+            "rank": 41
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!=]",
+            "score": 3.14076081,
+            "rank": 42
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!~~]",
+            "score": 3.14076081,
+            "rank": 43
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<=]",
+            "score": 3.14076081,
+            "rank": 44
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<]",
+            "score": 3.14076081,
+            "rank": 45
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[=]",
+            "score": 3.14076081,
+            "rank": 46
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>=]",
+            "score": 3.14076081,
+            "rank": 47
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>]",
+            "score": 3.14076081,
+            "rank": 48
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~]",
+            "score": 3.14076081,
+            "rank": 49
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~~]",
+            "score": 3.14076081,
+            "rank": 50
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_simple",
+            "score": 3.13786154,
+            "rank": 51
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_ignores_empty_newlines",
+            "score": 3.06306299,
+            "rank": 52
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[ILIKE]",
+            "score": 3.05530808,
+            "rank": 53
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_quotes_with_new_line",
+            "score": 2.94040263,
+            "rank": 54
+          },
+          {
+            "candidate_id": "pytest:tests/test_cli.py::test_script",
+            "score": 2.75809165,
+            "rank": 55
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings",
+            "score": 2.63656842,
+            "rank": 56
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue83",
+            "score": 2.12862247,
+            "rank": 57
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_psql_quotation_marks",
+            "score": 1.96580101,
+            "rank": 58
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_option",
+            "score": 1.72966834,
+            "rank": 59
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_parse_sql_with_binary",
+            "score": 1.51861386,
+            "rank": 60
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue38",
+            "score": 1.5024891,
+            "rank": 61
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_comment_encoding_when_reindent",
+            "score": 1.13444121,
+            "rank": 62
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue35",
+            "score": 1.05024233,
+            "rank": 63
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_identifiercase_invalid_option",
+            "score": 1.01996148,
+            "rank": 64
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_keywordcase_invalid_option",
+            "score": 1.01996148,
+            "rank": 65
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_forloops[FOR]",
+            "score": 1.00546655,
+            "rank": 66
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_invalid_option",
+            "score": 0.99137783,
+            "rank": 67
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_ws_invalid_option",
+            "score": 0.99137783,
+            "rank": 68
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_forloops[FOREACH]",
+            "score": 0.96435257,
+            "rank": 69
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_right_margin_invalid_option[2]",
+            "score": 0.90282441,
+            "rank": 70
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_right_margin_invalid_option[ten]",
+            "score": 0.90282441,
+            "rank": 71
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_identifiercase",
+            "score": 0.0,
+            "rank": 72
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_identifiercase_quotes",
+            "score": 0.0,
+            "rank": 73
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_keywordcase",
+            "score": 0.0,
+            "rank": 74
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_preserve_ws",
+            "score": 0.0,
+            "rank": 75
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_multi",
+            "score": 0.0,
+            "rank": 76
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_preserves_linebreak",
+            "score": 0.0,
+            "rank": 77
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_single",
+            "score": 0.0,
+            "rank": 78
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_ws",
+            "score": 0.0,
+            "rank": 79
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_duplicate_linebreaks",
+            "score": 0.0,
+            "rank": 80
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_and_functions",
+            "score": 0.0,
+            "rank": 81
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_insert_values",
+            "score": 0.0,
+            "rank": 82
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_join",
+            "score": 0.0,
+            "rank": 83
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_keywordfunctions",
+            "score": 0.0,
+            "rank": 84
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_keywords",
+            "score": 0.0,
+            "rank": 85
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_keywords_between",
+            "score": 0.0,
+            "rank": 86
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_parenthesis",
+            "score": 0.0,
+            "rank": 87
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_stmts",
+            "score": 0.0,
+            "rank": 88
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_where",
+            "score": 0.0,
+            "rank": 89
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_column_ordering",
+            "score": 0.0,
+            "rank": 90
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_right_margin",
+            "score": 0.0,
+            "rank": 91
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_having_produces_newline",
+            "score": 0.0,
+            "rank": 92
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_as_in_parentheses_indents",
+            "score": 0.0,
+            "rank": 93
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_except_formatting",
+            "score": 0.0,
+            "rank": 94
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_format_accepts_encoding",
+            "score": 0.0,
+            "rank": 95
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_format_invalid_where_clause",
+            "score": 0.0,
+            "rank": 96
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue207_runaway_format",
+            "score": 0.0,
+            "rank": 97
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue359_index_error_assignments[SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop;]",
+            "score": 0.0,
+            "rank": 98
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue359_index_error_assignments[SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop]",
+            "score": 0.0,
+            "rank": 99
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue469_copy_as_psql_command",
+            "score": 0.0,
+            "rank": 100
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue562_tzcasts",
+            "score": 0.0,
+            "rank": 101
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue90",
+            "score": 0.0,
+            "rank": 102
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_null_with_as",
+            "score": 0.0,
+            "rank": 103
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[CROSS JOIN]",
+            "score": 0.0,
+            "rank": 104
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[FULL OUTER JOIN]",
+            "score": 0.0,
+            "rank": 105
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[INNER JOIN]",
+            "score": 0.0,
+            "rank": 106
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[JOIN]",
+            "score": 0.0,
+            "rank": 107
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT INNER JOIN]",
+            "score": 0.0,
+            "rank": 108
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT JOIN]",
+            "score": 0.0,
+            "rank": 109
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT OUTER JOIN]",
+            "score": 0.0,
+            "rank": 110
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[NATURAL JOIN]",
+            "score": 0.0,
+            "rank": 111
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[STRAIGHT JOIN]",
+            "score": 0.0,
+            "rank": 112
+          }
+        ],
+        "latency_ms": 19.306,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "a540c643fcff697d6c661ba626e8387a129ce87d0914dcfcaaef6cd3e82531b4",
+        "pool_fingerprint": "eedbc7caa7179be2e87f2a2d6b2474e36da3c525551493298812450d7a385864",
+        "candidate_count": 112,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon_procedure",
+            "score": 11.82098264,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue193_splitting_function",
+            "score": 11.31495079,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue194_splitting_function",
+            "score": 11.31495079,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_with_wrap_after",
+            "score": 9.74278325,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_python_multiple_statements",
+            "score": 9.07041169,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[LIKE]",
+            "score": 8.95098315,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_python_multiple_statements_with_formatting",
+            "score": 8.88945558,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT ILIKE]",
+            "score": 8.75443788,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue485_split_multi",
+            "score": 8.62138293,
+            "rank": 8
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo-expected1]",
+            "score": 7.38527852,
+            "rank": 9
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo;-expected0]",
+            "score": 7.38527852,
+            "rank": 10
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo\\n\\n;  bar-expected4]",
+            "score": 7.16516962,
+            "rank": 11
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[  select * from foo;\\n\\nselect * from bar;\\n\\n\\n\\n-expected3]",
+            "score": 6.95849005,
+            "rank": 12
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo; select * from bar;-expected2]",
+            "score": 6.95849005,
+            "rank": 13
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_splitting_at_and_backticks_issue588",
+            "score": 6.87977339,
+            "rank": 14
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue315_utf8_by_default",
+            "score": 6.85357952,
+            "rank": 15
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_notransform_of_quoted_crlf",
+            "score": 6.05943454,
+            "rank": 16
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue213_leadingws",
+            "score": 5.34449141,
+            "rank": 17
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue484_comments_and_newlines",
+            "score": 5.28179835,
+            "rank": 18
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_sql",
+            "score": 5.06408387,
+            "rank": 19
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_php",
+            "score": 4.82621685,
+            "rank": 20
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_python",
+            "score": 4.78440471,
+            "rank": 21
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue40",
+            "score": 4.61449032,
+            "rank": 22
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestOutputFormat::test_invalid_option",
+            "score": 4.26993197,
+            "rank": 23
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_nested_identifier_list",
+            "score": 3.86649018,
+            "rank": 24
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_comment_first",
+            "score": 3.79619051,
+            "rank": 25
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_doesnt_truncate_identifiers[select \"verrrylongcolumn\" from \"foo\"]",
+            "score": 3.76773107,
+            "rank": 26
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_doesnt_truncate_identifiers[select verrrylongcolumn from foo]",
+            "score": 3.76773107,
+            "rank": 27
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list",
+            "score": 3.76199109,
+            "rank": 28
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_long_identifier_list_with_functions",
+            "score": 3.72840265,
+            "rank": 29
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_with_functions",
+            "score": 3.69540894,
+            "rank": 30
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_case",
+            "score": 3.65071565,
+            "rank": 31
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_case2",
+            "score": 3.65071565,
+            "rank": 32
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[-1]",
+            "score": 3.50805517,
+            "rank": 33
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[0]",
+            "score": 3.50805517,
+            "rank": 34
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[bar]",
+            "score": 3.50805517,
+            "rank": 35
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_casewhen",
+            "score": 3.33148039,
+            "rank": 36
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_if_function",
+            "score": 3.33148039,
+            "rank": 37
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_cursor_declare",
+            "score": 3.28856853,
+            "rank": 38
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!=]",
+            "score": 3.21277367,
+            "rank": 39
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!~~]",
+            "score": 3.21277367,
+            "rank": 40
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<=]",
+            "score": 3.21277367,
+            "rank": 41
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<]",
+            "score": 3.21277367,
+            "rank": 42
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[=]",
+            "score": 3.21277367,
+            "rank": 43
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>=]",
+            "score": 3.21277367,
+            "rank": 44
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>]",
+            "score": 3.21277367,
+            "rank": 45
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~]",
+            "score": 3.21277367,
+            "rank": 46
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~~]",
+            "score": 3.21277367,
+            "rank": 47
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_casewhen_procedure",
+            "score": 3.20597793,
+            "rank": 48
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_mysql_handler_for",
+            "score": 3.20597793,
+            "rank": 49
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_simple",
+            "score": 3.12743413,
+            "rank": 50
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[ILIKE]",
+            "score": 3.12530376,
+            "rank": 51
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_ignores_empty_newlines",
+            "score": 3.05264681,
+            "rank": 52
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_quotes_with_new_line",
+            "score": 2.93003004,
+            "rank": 53
+          },
+          {
+            "candidate_id": "pytest:tests/test_cli.py::test_script",
+            "score": 2.75001296,
+            "rank": 54
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_truncate_strings",
+            "score": 2.70719045,
+            "rank": 55
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue83",
+            "score": 2.12381681,
+            "rank": 56
+          },
+          {
+            "candidate_id": "pytest:tests/test_parse.py::test_psql_quotation_marks",
+            "score": 1.96134721,
+            "rank": 57
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_option",
+            "score": 1.76148915,
+            "rank": 58
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_parse_sql_with_binary",
+            "score": 1.5483016,
+            "rank": 59
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue38",
+            "score": 1.53184813,
+            "rank": 60
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_comment_encoding_when_reindent",
+            "score": 1.15836741,
+            "rank": 61
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue35",
+            "score": 1.07255806,
+            "rank": 62
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_identifiercase_invalid_option",
+            "score": 1.04212325,
+            "rank": 63
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_keywordcase_invalid_option",
+            "score": 1.04212325,
+            "rank": 64
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_forloops[FOR]",
+            "score": 1.02692906,
+            "rank": 65
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_invalid_option",
+            "score": 1.01300744,
+            "rank": 66
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_ws_invalid_option",
+            "score": 1.01300744,
+            "rank": 67
+          },
+          {
+            "candidate_id": "pytest:tests/test_grouping.py::test_forloops[FOREACH]",
+            "score": 0.98503296,
+            "rank": 68
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_right_margin_invalid_option[2]",
+            "score": 0.92233555,
+            "rank": 69
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_right_margin_invalid_option[ten]",
+            "score": 0.92233555,
+            "rank": 70
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_right_margin",
+            "score": 0.00905697,
+            "rank": 71
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_null_with_as",
+            "score": 0.00905697,
+            "rank": 72
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_preserve_ws",
+            "score": 0.00900316,
+            "rank": 73
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_identifiercase_quotes",
+            "score": 0.00895576,
+            "rank": 74
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_keywordfunctions",
+            "score": 0.00895576,
+            "rank": 75
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_as_in_parentheses_indents",
+            "score": 0.00893801,
+            "rank": 76
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_except_formatting",
+            "score": 0.00893801,
+            "rank": 77
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue90",
+            "score": 0.00893801,
+            "rank": 78
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_stmts",
+            "score": 0.00892842,
+            "rank": 79
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_keywords",
+            "score": 0.00890887,
+            "rank": 80
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_format_column_ordering",
+            "score": 0.00882214,
+            "rank": 81
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_and_functions",
+            "score": 0.00877107,
+            "rank": 82
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_keywords_between",
+            "score": 0.00877107,
+            "rank": 83
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::test_having_produces_newline",
+            "score": 0.00876532,
+            "rank": 84
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_ws",
+            "score": 0.00868155,
+            "rank": 85
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_format_invalid_where_clause",
+            "score": 0.00865385,
+            "rank": 86
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_format_accepts_encoding",
+            "score": 0.00859918,
+            "rank": 87
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue469_copy_as_psql_command",
+            "score": 0.00849187,
+            "rank": 88
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_identifiercase",
+            "score": 0.00846555,
+            "rank": 89
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_keywordcase",
+            "score": 0.00846555,
+            "rank": 90
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue562_tzcasts",
+            "score": 0.00843921,
+            "rank": 91
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_multi",
+            "score": 0.00826004,
+            "rank": 92
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_where",
+            "score": 0.00826004,
+            "rank": 93
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue207_runaway_format",
+            "score": 0.00823496,
+            "rank": 94
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[JOIN]",
+            "score": 0.0081365,
+            "rank": 95
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[CROSS JOIN]",
+            "score": 0.00799314,
+            "rank": 96
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[INNER JOIN]",
+            "score": 0.00799314,
+            "rank": 97
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT JOIN]",
+            "score": 0.00799314,
+            "rank": 98
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[NATURAL JOIN]",
+            "score": 0.00799314,
+            "rank": 99
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[STRAIGHT JOIN]",
+            "score": 0.00799314,
+            "rank": 100
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_preserves_linebreak",
+            "score": 0.0079512,
+            "rank": 101
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_duplicate_linebreaks",
+            "score": 0.00791421,
+            "rank": 102
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_parenthesis",
+            "score": 0.00791421,
+            "rank": 103
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[FULL OUTER JOIN]",
+            "score": 0.00785475,
+            "rank": 104
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT INNER JOIN]",
+            "score": 0.00785475,
+            "rank": 105
+          },
+          {
+            "candidate_id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT OUTER JOIN]",
+            "score": 0.00785475,
+            "rank": 106
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_single",
+            "score": 0.00784125,
+            "rank": 107
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_join",
+            "score": 0.00773431,
+            "rank": 108
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue359_index_error_assignments[SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop;]",
+            "score": 0.00719075,
+            "rank": 109
+          },
+          {
+            "candidate_id": "pytest:tests/test_regressions.py::test_issue359_index_error_assignments[SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop]",
+            "score": 0.00719075,
+            "rank": 110
+          },
+          {
+            "candidate_id": "pytest:tests/test_format.py::TestFormatReindent::test_insert_values",
+            "score": 0.00697344,
+            "rank": 111
+          }
+        ],
+        "latency_ms": 30.907,
+        "usage": {},
+        "request_id": null,
+        "excluded": [
+          "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]"
+        ]
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+        "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+        "classname": "tests.test_grouping",
+        "name": "test_comparison_with_strings[NOT LIKE]",
+        "test_file": "tests/test_grouping.py",
+        "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782",
+        "overlays": [],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 113 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      {
+        "attempt": 2,
+        "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon_procedure",
+        "selector": "tests/test_split.py::test_split_strip_semicolon_procedure",
+        "classname": "tests.test_split",
+        "name": "test_split_strip_semicolon_procedure",
+        "test_file": "tests/test_split.py",
+        "test_file_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce",
+        "overlays": [
+          {
+            "path": "tests/test_split.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_split.py\n+++ overlay/tests/test_split.py\n@@ -167,2 +167,30 @@\n     stmts = sqlparse.split(load_file('mysql_handler.sql'))\n     assert len(stmts) == 2\n+\n+\n+@pytest.mark.parametrize('sql, expected', [\n+    ('select * from foo;', ['select * from foo']),\n+    ('select * from foo', ['select * from foo']),\n+    ('select * from foo; select * from bar;', [\n+        'select * from foo',\n+        'select * from bar',\n+    ]),\n+    ('  select * from foo;\\n\\nselect * from bar;\\n\\n\\n\\n', [\n+        'select * from foo',\n+        'select * from bar',\n+    ]),\n+    ('select * from foo\\n\\n;  bar', ['select * from foo', 'bar']),\n+])\n+def test_split_strip_semicolon(sql, expected):\n+    stmts = sqlparse.split(sql, strip_semicolon=True)\n+    assert len(stmts) == len(expected)\n+    for idx, expectation in enumerate(expected):\n+        assert stmts[idx] == expectation\n+\n+\n+def test_split_strip_semicolon_procedure(load_file):\n+    stmts = sqlparse.split(load_file('mysql_handler.sql'),\n+                           strip_semicolon=True)\n+    assert len(stmts) == 2\n+    assert stmts[0].endswith('end')\n+    assert stmts[1].endswith('end')\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25 (retry)",
+        "selection_reason": "rank 1 of 112 remaining by bm25 (bm25(k1=1.5,b=0.75)) after the first test passed on both revisions; missing condition: after, default, sqlparse, splitting, end, statements, semicolon, list",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 300,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+        "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+        "classname": "tests.test_grouping",
+        "name": "test_comparison_with_strings[NOT LIKE]",
+        "test_file": "tests/test_grouping.py",
+        "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782",
+        "overlays": [],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 113 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "NOT_DEMONSTRATED",
+        "reasons": [
+          "the test passed on both revisions, so it cannot detect the reported bug"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "sqlparse.split(raw), called with no options, returns statements without the trailing semicolon",
+          "an opt-in option that strips semicolons (the report's alternative)"
+        ],
+        "next_action": "try one distinct candidate that covers the missing condition",
+        "missing_evidence": [],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "5523141884616d55e506650b7aea13e5b1a2128db64e88c539ea4e6517205988"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "not assessed",
+        "present": [],
+        "missing": [],
+        "detail": "the claim names no literal input values to compare"
+      },
+      "observed": {
+        "status": "no failure",
+        "detail": "the test passed on the baseline, so there is no failure to compare with the claim"
+      },
+      "headline": "The test passes on both revisions, so it cannot show that the fix changed anything.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "6eca7aeb407235d7053508a49e2262a395d56b67",
+          "exit_code": 0,
+          "duration_s": 5.902,
+          "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782",
+          "started_at": "2026-12-12T12:11:18.144+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "3835288a70c3348e48d6e0fef21572beaa2fc6f600c77311b889db04ae8c0a04",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "70877dbe7cf42a9b618379637675f621debebf3d33a4a1e8315fc5a84604b185",
+              "engine/grouping.py": "8a447508b75422d9943ffb965f4ebec9237ee755da091c5f3f4ea7a9cdfa23db",
+              "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "3dc4bb0a494dfaaa667d8848778a064f251bedabb5034683fb6d513ff6ec7d06",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "c39316fc8107cb4ed387236b38177a4208cceee65cf25b3e68667dd21a4f2e65",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+              "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+              "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+              "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_grouping",
+            "name": "test_comparison_with_strings[NOT LIKE]",
+            "status": "passed",
+            "duration_s": 0.015,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "3b16c7c4f3fc2a77eea472e9f5acd5e83df5b1f3cfb3d44ea889564a54c7fecc"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "115e208bd340f175b23964524670418fe6f72c31",
+          "exit_code": 0,
+          "duration_s": 6.211,
+          "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782",
+          "started_at": "2026-12-12T12:11:25.569+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "9a95d8e515593e7fd194d922a03af735d9dfc8a7688a6138e1e93a19dde9378e",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+              "engine/grouping.py": "8a447508b75422d9943ffb965f4ebec9237ee755da091c5f3f4ea7a9cdfa23db",
+              "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "3ff7865433c8eecc79ebd8397db5258a31cabf552e5aa730d0228e91cb0b5f94",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+              "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+              "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+              "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_grouping",
+            "name": "test_comparison_with_strings[NOT LIKE]",
+            "status": "passed",
+            "duration_s": 0.033,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "df27a5f0e9379947dd24b058059fa4743d3ee7ccbcf1ec5eccd898a7de54b17a"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "6eca7aeb407235d7053508a49e2262a395d56b67",
+          "exit_code": 0,
+          "duration_s": 6.412,
+          "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782",
+          "started_at": "2026-12-12T12:11:33.086+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "3835288a70c3348e48d6e0fef21572beaa2fc6f600c77311b889db04ae8c0a04",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "70877dbe7cf42a9b618379637675f621debebf3d33a4a1e8315fc5a84604b185",
+              "engine/grouping.py": "8a447508b75422d9943ffb965f4ebec9237ee755da091c5f3f4ea7a9cdfa23db",
+              "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "3dc4bb0a494dfaaa667d8848778a064f251bedabb5034683fb6d513ff6ec7d06",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "c39316fc8107cb4ed387236b38177a4208cceee65cf25b3e68667dd21a4f2e65",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+              "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+              "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+              "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_grouping",
+            "name": "test_comparison_with_strings[NOT LIKE]",
+            "status": "passed",
+            "duration_s": 0.013,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "1f7a8925e47a338e76523e852ab13b7f331df1aef3deee8ed7bfe2479d27e4ac"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "115e208bd340f175b23964524670418fe6f72c31",
+          "exit_code": 0,
+          "duration_s": 6.014,
+          "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782",
+          "started_at": "2026-12-12T12:11:40.886+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "9a95d8e515593e7fd194d922a03af735d9dfc8a7688a6138e1e93a19dde9378e",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "f37807816d264d05c96eff88b6900465aabbfb696f5a28f49a0d9c5661baeca0",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+              "engine/grouping.py": "8a447508b75422d9943ffb965f4ebec9237ee755da091c5f3f4ea7a9cdfa23db",
+              "engine/statement_splitter.py": "fa29e31644c250a42d8762372b53e0b8590490f0a2025c64cd957ae3f08c9740",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+              "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+              "filters/others.py": "3ff7865433c8eecc79ebd8397db5258a31cabf552e5aa730d0228e91cb0b5f94",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "cb4f74b13ecc738e01c3d2272aa275bbf07351373cd56d0bd4df8154b569abca",
+              "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "8960cf4210f826a6e20388d9a4ad90059cc4a95002c376d1c1d2e03c899ae251",
+              "keywords.py": "e8e0c3bf23ef469b7d433b72377f7a47ddb959dbe8be29052e1b360ea467d50a",
+              "lexer.py": "1aa79bbfae96bbc190950605fcd90ba086580ee7e189b0636091f344d1327df8",
+              "sql.py": "5131228f4ef58888edb989edb31a9681b2860985b7005301db2241b81a0f8e4c",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "54eda2712d2de2faa0f66a5925452b98fd11a9f22b0be4115a8460a047b2f6bf"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_grouping",
+            "name": "test_comparison_with_strings[NOT LIKE]",
+            "status": "passed",
+            "duration_s": 0.009,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "b36cdf9e81cc94dc99c0217577ec215ed1e85df784a2141f2eef518c1d1c3a34"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "ffd7931287eb030d436ee13c513bba0a8b20e786f474056f31f141a08105d590",
+      "plan_run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T11:34:03.079+00:00",
+      "channel": "cli --allow-collection",
+      "note": ""
+    },
+    {
+      "scope_digest": "72998a00594a71442b72cdec7ca02d10462cb76a5ca6fea0bda632d85c051653",
+      "plan_run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:11:16.768+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/andialbrecht/sqlparse/issues/742",
+      "detail": "report, profile and revisions received",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T11:34:00.039+00:00"
+    },
+    {
+      "baseline": "6eca7aeb407235d7053508a49e2262a395d56b67",
+      "baseline_commit": {
+        "author": "Andi Albrecht",
+        "date": "2023-09-25T21:23:42+02:00",
+        "sha": "6eca7aeb407235d7053508a49e2262a395d56b67",
+        "subject": "Cleanup .gitignore."
+      },
+      "candidate": "115e208bd340f175b23964524670418fe6f72c31",
+      "candidate_commit": {
+        "author": "Andi Albrecht",
+        "date": "2023-10-12T21:11:50+02:00",
+        "sha": "115e208bd340f175b23964524670418fe6f72c31",
+        "subject": "Add option to remove trailing semicolon when splitting (fixes #742)."
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T11:34:00.325+00:00"
+    },
+    {
+      "claim_fingerprint": "5523141884616d55e506650b7aea13e5b1a2128db64e88c539ea4e6517205988",
+      "detail": "structured claim frozen before execution",
+      "observable": "assertion_mismatch",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T11:34:00.326+00:00"
+    },
+    {
+      "candidate_count": 113,
+      "detail": "113 candidate tests",
+      "notes": [
+        "changed production symbols: format, split, filter_stack, others, process",
+        "changed test files: 1",
+        "collected 427 node IDs from 7 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+      ],
+      "pool_fingerprint": "eedbc7caa7179be2e87f2a2d6b2474e36da3c525551493298812450d7a385864",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T11:34:10.591+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "c9d21e7eb474200164e6b9bac43a1824192c3d79dd2c588ada9e2e93c31bfcb4",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+          "pytest:tests/test_split.py::test_split_strip_semicolon_procedure",
+          "pytest:tests/test_regressions.py::test_issue193_splitting_function",
+          "pytest:tests/test_regressions.py::test_issue194_splitting_function",
+          "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_with_wrap_after"
+        ],
+        "changed_first": [
+          "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo;-expected0]",
+          "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo-expected1]",
+          "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo; select * from bar;-expected2]",
+          "pytest:tests/test_split.py::test_split_strip_semicolon[  select * from foo;\\n\\nselect * from bar;\\n\\n\\n\\n-expected3]",
+          "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo\\n\\n;  bar-expected4]"
+        ]
+      },
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T11:34:10.617+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+      "overlays": [],
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "selected_by": "bm25",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T11:34:10.874+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "scope": {
+        "baseline": "6eca7aeb407235d7053508a49e2262a395d56b67",
+        "candidate": "115e208bd340f175b23964524670418fe6f72c31",
+        "candidate_id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+        "claim": "5523141884616d55e506650b7aea13e5b1a2128db64e88c539ea4e6517205988",
+        "classname": "tests.test_grouping",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "test_comparison_with_strings[NOT LIKE]",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [],
+        "plan_run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+        "profile_fingerprint": "1cd46a639148d7d817a0b34fda209ae5ce0bad2ca06cfa5229dfb14219f299c4",
+        "repeats": 2,
+        "repository": "andialbrecht/sqlparse",
+        "scope_version": 2,
+        "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+        "services": [],
+        "test_file": "tests/test_grouping.py",
+        "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T11:34:10.874+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "scope_digest": "72998a00594a71442b72cdec7ca02d10462cb76a5ca6fea0bda632d85c051653",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:11:17.240+00:00"
+    },
+    {
+      "detail": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:11:17.241+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:11:47.575+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 30.3,
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:passed",
+        "candidate:passed",
+        "baseline:passed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:11:47.575+00:00"
+    },
+    {
+      "detail": "NOT_DEMONSTRATED",
+      "reasons": [
+        "the test passed on both revisions, so it cannot detect the reported bug"
+      ],
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:11:47.576+00:00"
+    },
+    {
+      "detail": "the test passed on both revisions; choosing one distinct alternative",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "state": "ALTERNATIVE_REQUIRED",
+      "timestamp": "2026-12-12T12:11:47.576+00:00"
+    },
+    {
+      "detail": "attempt 2: tests/test_split.py::test_split_strip_semicolon_procedure",
+      "reason": "rank 1 of 112 remaining by bm25 (bm25(k1=1.5,b=0.75)) after the first test passed on both revisions; missing condition: after, default, sqlparse, splitting, end, statements, semicolon, list",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "selected_by": "bm25 (retry)",
+      "selector": "tests/test_split.py::test_split_strip_semicolon_procedure",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T12:11:47.962+00:00"
+    },
+    {
+      "detail": "attempt 2 needs approval",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "scope": {
+        "baseline": "6eca7aeb407235d7053508a49e2262a395d56b67",
+        "candidate": "115e208bd340f175b23964524670418fe6f72c31",
+        "candidate_id": "pytest:tests/test_split.py::test_split_strip_semicolon_procedure",
+        "claim": "5523141884616d55e506650b7aea13e5b1a2128db64e88c539ea4e6517205988",
+        "classname": "tests.test_split",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "test_split_strip_semicolon_procedure",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_split.py",
+            "test",
+            "baseline",
+            "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+          ]
+        ],
+        "plan_run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+        "profile_fingerprint": "1cd46a639148d7d817a0b34fda209ae5ce0bad2ca06cfa5229dfb14219f299c4",
+        "repeats": 2,
+        "repository": "andialbrecht/sqlparse",
+        "scope_version": 2,
+        "selector": "tests/test_split.py::test_split_strip_semicolon_procedure",
+        "services": [],
+        "test_file": "tests/test_split.py",
+        "test_file_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T12:11:47.964+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "andialbrecht/sqlparse"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:00.039+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "6eca7aeb407235d7053508a49e2262a395d56b67",
+        "candidate": "115e208bd340f175b23964524670418fe6f72c31"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:00.039+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "6eca7aeb407235d7053508a49e2262a395d56b67",
+        "candidate": "115e208bd340f175b23964524670418fe6f72c31"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:00.326+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:00.326+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "ffd7931287eb030d436ee13c513bba0a8b20e786f474056f31f141a08105d590"
+      },
+      "reason": "collection approved by diyaavirmani via --allow-collection",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:03.080+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "ffd7931287eb030d436ee13c513bba0a8b20e786f474056f31f141a08105d590"
+      },
+      "reason": "import the selected test modules with pytest --collect-only in a disposable, network-less container (this runs repository code: conftest.py files and module imports)",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:03.080+00:00",
+      "tool": "collect_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 113,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:10.592+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 113,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:10.594+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 113,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:10.614+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:10.615+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:10.618+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T11:34:10.874+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "72998a00594a71442b72cdec7ca02d10462cb76a5ca6fea0bda632d85c051653"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T12:11:16.770+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T12:11:17.240+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T12:11:17.242+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T12:11:17.242+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "6eca7aeb407235d7053508a49e2262a395d56b67",
+        "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+        "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+      },
+      "reason": "baseline repeat 1",
+      "result": "passed",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T12:11:24.655+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "115e208bd340f175b23964524670418fe6f72c31",
+        "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+        "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T12:11:32.211+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "6eca7aeb407235d7053508a49e2262a395d56b67",
+        "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+        "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+      },
+      "reason": "baseline repeat 2",
+      "result": "passed",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T12:11:40.075+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "115e208bd340f175b23964524670418fe6f72c31",
+        "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+        "test_file_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T12:11:47.511+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "NOT_DEMONSTRATED",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T12:11:47.573+00:00",
+      "tool": "compare_evidence"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "excluded": [
+          "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]"
+        ],
+        "missing": [
+          "after",
+          "default",
+          "sqlparse",
+          "splitting",
+          "end",
+          "statements",
+          "semicolon",
+          "list"
+        ]
+      },
+      "reason": "choose one distinct candidate",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T12:11:47.596+00:00",
+      "tool": "select_alternative"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 2
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "sqlparse-742-20261212T113400Z-4cbf17",
+      "timestamp": "2026-12-12T12:11:47.964+00:00",
+      "tool": "validate_action"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 113,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 1.886,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo;-expected0]",
+          "score": 113.0,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo-expected1]",
+          "score": 112.0,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo; select * from bar;-expected2]",
+          "score": 111.0,
+          "change": "added"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_split.py::test_split_strip_semicolon[  select * from foo;\\n\\nselect * from bar;\\n\\n\\n\\n-expected3]",
+          "score": 110.0,
+          "change": "added"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo\\n\\n;  bar-expected4]",
+          "score": 109.0,
+          "change": "added"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 19.306,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+          "score": 13.42950874,
+          "change": "unchanged"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_split.py::test_split_strip_semicolon_procedure",
+          "score": 11.86778961,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_regressions.py::test_issue193_splitting_function",
+          "score": 11.3544671,
+          "change": "unchanged"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_regressions.py::test_issue194_splitting_function",
+          "score": 11.3544671,
+          "change": "unchanged"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_with_wrap_after",
+          "score": 9.77201415,
+          "change": "unchanged"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 30.907,
+      "excluded": [
+        "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]"
+      ],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_split.py::test_split_strip_semicolon_procedure",
+          "score": 11.82098264,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_regressions.py::test_issue193_splitting_function",
+          "score": 11.31495079,
+          "change": "unchanged"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_regressions.py::test_issue194_splitting_function",
+          "score": 11.31495079,
+          "change": "unchanged"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_with_wrap_after",
+          "score": 9.74278325,
+          "change": "unchanged"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_format.py::TestOutputFormat::test_python_multiple_statements",
+          "score": 9.07041169,
+          "change": "unchanged"
+        }
+      ]
+    }
+  ]
+}

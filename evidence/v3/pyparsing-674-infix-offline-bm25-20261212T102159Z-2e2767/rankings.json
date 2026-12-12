@@ -1,0 +1,88 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "caee62703bf4bab2f5d79ef96903be3464e5a01b5a5b90264f5ee15032571779",
+    "pool_fingerprint": "600cdfb603eb1e22f5d515b5fdca7030a38e984ab1b34399d696a713a5845bda",
+    "candidate_count": 6,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 6.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 5.0,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 4.0,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 3.0,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 2.0,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 1.0,
+        "rank": 5
+      }
+    ],
+    "latency_ms": 0.308,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "caee62703bf4bab2f5d79ef96903be3464e5a01b5a5b90264f5ee15032571779",
+    "pool_fingerprint": "600cdfb603eb1e22f5d515b5fdca7030a38e984ab1b34399d696a713a5845bda",
+    "candidate_count": 6,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 1.14481796,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 1.11274743,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 0.12510359,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 0.12403888,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 0.12403888,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+        "score": 0.12403888,
+        "rank": 5
+      }
+    ],
+    "latency_ms": 2.259,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

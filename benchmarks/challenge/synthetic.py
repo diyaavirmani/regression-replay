@@ -18,6 +18,11 @@ from regression_replay.plan import AttemptPlan, Overlay, ReplayPlan
 from regression_replay.policy import scope_digest
 from regression_replay.verify import decide
 
+def _utf8(text: str) -> bytes:
+    """Exact UTF-8 bytes with LF line endings on every platform (these files are hashed or compared)."""
+    return text.encode("utf-8")
+
+
 TEST_PATH = "src/test/java/org/example/time/DurationParserTest.java"
 CLASS = "org.example.time.DurationParserTest"
 SOURCE = """package org.example.time;
@@ -94,7 +99,7 @@ def build(dest: Path) -> dict:
     sources = dest / "sources"
     sources.mkdir(parents=True, exist_ok=True)
     sha = digest(SOURCE)
-    (sources / f"{sha}.java").write_text(SOURCE)
+    (sources / f"{sha}.java").write_bytes(_utf8(SOURCE))
     tested = {"negative": "rejectsNegativeDurations", "unitless": "rejectsUnitlessNumbers"}
     runs = {}
     for key, method in tested.items():
@@ -113,11 +118,11 @@ def build(dest: Path) -> dict:
                           image="example/jdk@sha256:" + "0" * 64, limits={"cpus": 2}, repeats=2)
         scope = plan.scope(attempt)
         run_dir.mkdir(parents=True, exist_ok=True)
-        (run_dir / "plan.json").write_text(plan.model_dump_json(indent=2))
-        (run_dir / "approvals.json").write_text(json.dumps([{"scope_digest": scope_digest(scope), "plan_run_id": run_id,
+        (run_dir / "plan.json").write_bytes(_utf8(plan.model_dump_json(indent=2)))
+        (run_dir / "approvals.json").write_bytes(_utf8(json.dumps([{"scope_digest": scope_digest(scope), "plan_run_id": run_id,
                                                              "approved_by": "synthetic", "approved_at": "2026-12-07T00:00:01+00:00",
-                                                             "channel": "fixture"}]))
-        (run_dir / "events.jsonl").write_text(json.dumps({"state": "AWAITING_APPROVAL", "scope": scope}) + "\n")
+                                                             "channel": "fixture"}])))
+        (run_dir / "events.jsonl").write_bytes(_utf8(json.dumps({"state": "AWAITING_APPROVAL", "scope": scope}) + "\n"))
         records = []
         for repeat in (1, 2):
             for side in ("baseline", "candidate"):
@@ -126,7 +131,7 @@ def build(dest: Path) -> dict:
                 side_dir.mkdir(parents=True, exist_ok=True)
                 xml = _xml(method, failed, "2026-12-07T00:00:30Z")
                 name = f"TEST-{CLASS}.xml"
-                (side_dir / name).write_text(xml)
+                (side_dir / name).write_bytes(_utf8(xml))
                 outcome = {"classname": CLASS, "name": method, "status": "failed" if failed else "passed"}
                 if failed:
                     outcome |= {"failure_type": "org.opentest4j.AssertionFailedError",
@@ -142,7 +147,20 @@ def build(dest: Path) -> dict:
                                 "xml_files": [{"name": name, "sha256": digest(xml.encode())}], "outcomes": [outcome],
                                 "status": "failed" if failed else "passed"})
         decision = decide(claim, [SideRun.model_validate(r) for r in records])
-        (run_dir / "attempt-1" / "attempt.json").write_text(json.dumps(
-            {"attempt": attempt.model_dump(), "decision": decision.to_dict(), "runs": records}, indent=2))
+        (run_dir / "attempt-1" / "attempt.json").write_bytes(_utf8(json.dumps(
+            {"attempt": attempt.model_dump(), "decision": decision.to_dict(), "runs": records}, indent=2)))
         runs[key] = run_dir
     return {"runs": runs, "sources": sources}
+
+
+def typed_claims() -> dict[str, Claim]:
+    """The same two claims with typed proof conditions (rules v3), quoted from the same report text. Written after
+    rules v3 existed; on these recordings they are retrospective re-analyses."""
+    out = {}
+    for key, claim in claims().items():
+        value = claim.triggering_input
+        out[key] = Claim.model_validate(claim.model_dump() | {"proof": {
+            "input": {"callable": "Durations.parse", "language": "java", "quote": value, "exact": True,
+                      "arguments": [{"position": 0, "value": '"' + value + '"'}]},
+            "expected": {"kind": "raises", "type": "DateTimeException"}}})
+    return out

@@ -1,0 +1,1225 @@
+{
+  "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+  "state": "UNVERIFIED",
+  "final_verdict": "UNVERIFIED",
+  "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+    "created_at": "2026-12-12T10:58:01.460+00:00",
+    "repository": "pyparsing/pyparsing",
+    "repository_url": "https://github.com/pyparsing/pyparsing",
+    "baseline": "77c50a89cd0b91005b570a1c926900f484ca4421",
+    "candidate": "d0673488e389b36989f495d5006b78f0b9ff9527",
+    "claim": {
+      "repository": "pyparsing/pyparsing",
+      "source_url": "https://github.com/pyparsing/pyparsing/issues/633",
+      "issue_title": "Unexpected Behavior of Recursive `leave_whitespace` with `match_previous_expr`",
+      "reported_symptom": "However, when `leave_whitespace(recursive=True)` is used, the matcher incorrectly matches both `1:1` AND `1:2`, which deviates from the expected result.",
+      "triggering_input": "first = pp.Char(pp.nums)\nsecond = pp.match_previous_expr(first)\nmatch_expr = first + \":\" + second\nmatch_expr.leave_whitespace(recursive)\ntests = [\"1:1\", \"1:2\", \"1:a\"]",
+      "expected_behavior": "As I understand from the documentation, the matcher `match_expr = first + \":\" + second` should only match `1:1`, and not `1:2` or `1:a`.",
+      "affected_component": "pyparsing.match_previous_expr with ParserElement.leave_whitespace(recursive=True)",
+      "expected_failure": {
+        "observable": "assertion_mismatch",
+        "exception_types": [],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported second input, which must not match",
+            "any_of": [
+              "\"1:2\""
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "after leave_whitespace(recursive=True), scan_string(\"1:2\") finds no match",
+      "uncertainty": [
+        "The issue was still open in the snapshot although a maintainer wrote 'Fix will be in the next release.'"
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "leave_whitespace without recursion, which the report says already works"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "9ff0ac37f7c143644838c286125a1df587a8a27e1aea0a0e019b76170058ac8e",
+    "profile_fingerprint": "575578d8cf17bfd0fe1b3783d60c21e8a52b85f5fa19b09b37027636addb081b",
+    "pool_fingerprint": "d6c313eb39529256f98adc8e3e4e8e09be54ef68ee5c0088863c017b8be41fda",
+    "candidate_count": 22,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "c33f0774990a7aea7105006e3517e5a0f144401a0b421515316bf8d9f233b1b1",
+        "pool_fingerprint": "d6c313eb39529256f98adc8e3e4e8e09be54ef68ee5c0088863c017b8be41fda",
+        "candidate_count": 22,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+            "score": 22.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_issue_633.py::test_issue_633_control_case",
+            "score": 21.0,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_false_still_works",
+            "score": 20.0,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_pre_pep8_deprecation_warnings.py::test_common_stripHTMLTags_emits_DeprecationWarning",
+            "score": 19.0,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater",
+            "score": 18.0,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater4",
+            "score": 17.0,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater5",
+            "score": 16.0,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRepeater",
+            "score": 15.0,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRepeater4",
+            "score": 14.0,
+            "rank": 8
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRepeater5",
+            "score": 13.0,
+            "rank": 9
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater",
+            "score": 12.0,
+            "rank": 10
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater4",
+            "score": 11.0,
+            "rank": 11
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater5",
+            "score": 10.0,
+            "rank": 12
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater",
+            "score": 9.0,
+            "rank": 13
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater4",
+            "score": 8.0,
+            "rank": 14
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater5",
+            "score": 7.0,
+            "rank": 15
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater",
+            "score": 6.0,
+            "rank": 16
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater4",
+            "score": 5.0,
+            "rank": 17
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater5",
+            "score": 4.0,
+            "rank": 18
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater",
+            "score": 3.0,
+            "rank": 19
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater4",
+            "score": 2.0,
+            "rank": 20
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater5",
+            "score": 1.0,
+            "rank": 21
+          }
+        ],
+        "latency_ms": 0.695,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "c33f0774990a7aea7105006e3517e5a0f144401a0b421515316bf8d9f233b1b1",
+        "pool_fingerprint": "d6c313eb39529256f98adc8e3e4e8e09be54ef68ee5c0088863c017b8be41fda",
+        "candidate_count": 22,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+            "score": 12.37547944,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_false_still_works",
+            "score": 8.60846443,
+            "rank": 1
+          },
+          {
+            "candidate_id": "pytest:tests/test_issue_633.py::test_issue_633_control_case",
+            "score": 6.22009889,
+            "rank": 2
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRepeater",
+            "score": 0.24978621,
+            "rank": 3
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater",
+            "score": 0.24503843,
+            "rank": 4
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater",
+            "score": 0.24503843,
+            "rank": 5
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater",
+            "score": 0.24503843,
+            "rank": 6
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRepeater4",
+            "score": 0.24046776,
+            "rank": 7
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRepeater5",
+            "score": 0.24046776,
+            "rank": 8
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater",
+            "score": 0.24046776,
+            "rank": 9
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater4",
+            "score": 0.23606449,
+            "rank": 10
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater5",
+            "score": 0.23606449,
+            "rank": 11
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater4",
+            "score": 0.23606449,
+            "rank": 12
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testRepeater5",
+            "score": 0.23606449,
+            "rank": 13
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater4",
+            "score": 0.23606449,
+            "rank": 14
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testRepeater5",
+            "score": 0.23606449,
+            "rank": 15
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater4",
+            "score": 0.23181957,
+            "rank": 16
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testRepeater5",
+            "score": 0.23181957,
+            "rank": 17
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater",
+            "score": 0.23181957,
+            "rank": 18
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater4",
+            "score": 0.22377183,
+            "rank": 19
+          },
+          {
+            "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testRepeater5",
+            "score": 0.22377183,
+            "rank": 20
+          },
+          {
+            "candidate_id": "pytest:tests/test_pre_pep8_deprecation_warnings.py::test_common_stripHTMLTags_emits_DeprecationWarning",
+            "score": 0.01925333,
+            "rank": 21
+          }
+        ],
+        "latency_ms": 6.207,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+        "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+        "classname": "tests.test_issue_633",
+        "name": "test_issue_633_recursive_whitespace_bug",
+        "test_file": "tests/test_issue_633.py",
+        "test_file_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c",
+        "overlays": [
+          {
+            "path": "tests/test_issue_633.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_issue_633.py\n+++ overlay/tests/test_issue_633.py\n@@ -0,0 +1,27 @@\n+import pyparsing as pp\n+# Regression tests for issue #633\n+def test_issue_633_recursive_whitespace_bug():\n+    first = pp.Char(pp.nums)\n+    second = pp.match_previous_expr(first)\n+    expr = first + \":\" + second\n+    expr.leave_whitespace(recursive=True)\n+    assert list(expr.scan_string(\"1:1\"))\n+    assert not list(expr.scan_string(\"1:2\"))\n+    assert not list(expr.scan_string(\"1:a\"))\n+\n+def test_issue_633_control_case():\n+    first = pp.Char(pp.nums)\n+    second = pp.match_previous_expr(first)\n+    expr = first + \":\" + second\n+\n+    assert list(expr.scan_string(\"1:1\"))\n+    assert not list(expr.scan_string(\"1:2\"))\n+\n+def test_issue_633_recursive_false_still_works():\n+    first = pp.Char(pp.nums)\n+    second = pp.match_previous_expr(first)\n+    expr = first + \":\" + second\n+    expr.leave_whitespace(recursive=False)\n+\n+    assert list(expr.scan_string(\"1:1\"))\n+    assert not list(expr.scan_string(\"1:2\"))"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 22 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 600,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+        "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+        "classname": "tests.test_issue_633",
+        "name": "test_issue_633_recursive_whitespace_bug",
+        "test_file": "tests/test_issue_633.py",
+        "test_file_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c",
+        "overlays": [
+          {
+            "path": "tests/test_issue_633.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_issue_633.py\n+++ overlay/tests/test_issue_633.py\n@@ -0,0 +1,27 @@\n+import pyparsing as pp\n+# Regression tests for issue #633\n+def test_issue_633_recursive_whitespace_bug():\n+    first = pp.Char(pp.nums)\n+    second = pp.match_previous_expr(first)\n+    expr = first + \":\" + second\n+    expr.leave_whitespace(recursive=True)\n+    assert list(expr.scan_string(\"1:1\"))\n+    assert not list(expr.scan_string(\"1:2\"))\n+    assert not list(expr.scan_string(\"1:a\"))\n+\n+def test_issue_633_control_case():\n+    first = pp.Char(pp.nums)\n+    second = pp.match_previous_expr(first)\n+    expr = first + \":\" + second\n+\n+    assert list(expr.scan_string(\"1:1\"))\n+    assert not list(expr.scan_string(\"1:2\"))\n+\n+def test_issue_633_recursive_false_still_works():\n+    first = pp.Char(pp.nums)\n+    second = pp.match_previous_expr(first)\n+    expr = first + \":\" + second\n+    expr.leave_whitespace(recursive=False)\n+\n+    assert list(expr.scan_string(\"1:1\"))\n+    assert not list(expr.scan_string(\"1:2\"))"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 22 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "UNVERIFIED",
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "after leave_whitespace(recursive=True), scan_string(\"1:2\") finds no match",
+          "leave_whitespace without recursion, which the report says already works"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report",
+          "the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "9ff0ac37f7c143644838c286125a1df587a8a27e1aea0a0e019b76170058ac8e"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "some",
+        "present": [
+          "1:1",
+          "1:2",
+          "1:a"
+        ],
+        "missing": [
+          ":"
+        ],
+        "detail": "the selected test's source mentions 1:1, 1:2, 1:a but not :"
+      },
+      "observed": {
+        "status": "matches claim",
+        "detail": "every baseline run failed at test_issue_633.py:9 for the claimed reason: AssertionError at test_issue_633.py:9; input condition '\"1:2\"' found in 'assert not list(expr.scan_string(\"1:2\"))'"
+      },
+      "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "failed",
+          "revision": "77c50a89cd0b91005b570a1c926900f484ca4421",
+          "exit_code": 1,
+          "duration_s": 7.405,
+          "test_file_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c",
+          "started_at": "2026-12-12T12:15:08.639+00:00",
+          "problems": [],
+          "failure_match": true,
+          "failure_match_reason": "AssertionError at test_issue_633.py:9; input condition '\"1:2\"' found in 'assert not list(expr.scan_string(\"1:2\"))'",
+          "imported_module": {
+            "file": "/tmp/rr-site/pyparsing/__init__.py",
+            "files": {
+              "__init__.py": "b972435961fdce055148aed5a86baedd71eb92727e7efabb2a082fcc3a270f32",
+              "actions.py": "a435badd59168794ea47a00a38cc830a86c8d0917e42e05ce39008fa82240fcc",
+              "ai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ai/show_best_practices/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ai/show_best_practices/__main__.py": "c465da0aa0534d66716dd2cdcf91bdcba70c2b53e99bb6dc8156200f501c2a61",
+              "common.py": "968900729a4983416c871f5489f1fee41d8248f009a87777c02c46b14957006c",
+              "core.py": "bf85898e2fb78559a54cd1d4d2284f463d689afbb74db97bcb4266bb39cf5446",
+              "diagram/__init__.py": "340b69d195a8937ec92754d5444bd9683e02ab3bc84094541ce0051e5fdaba80",
+              "exceptions.py": "66df7ebeb038b9357c2752252550b48254206a4c1104e61c0ec3774dfc2a41ea",
+              "helpers.py": "4d6bd4a3c9a7910cf8fe48e32544e5905fc2c2c853c74bd90e43f3776c855bd2",
+              "results.py": "357f60a9a651c866a1f694c13d095e6767a627a9adbe1f0115cb87496e23a67c",
+              "testing.py": "91cabab0b3f2036de1af00f3074345e57eb5286cf42110e39e139b0badbf98e9",
+              "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tools/cvt_pyparsing_pep8_names.py": "1fc0281dd62ceeb53c6b4451178ce3bab8c6ff167ca4e2d5061022d3e16054e6",
+              "unicode.py": "8e6b33a519dfca10905a5d9187ff78753fe5c5033a7782a249ff62bd8f5bfe6e",
+              "util.py": "54b22b72a221e70ea7f7eb760b3c11008b3f8f4750eff0166e7d9e688c851f15",
+              "warnings.py": "c1058d33b29a975d0e4011c7706f5281dc1a05e15b51eddf0c41777dc1c11c21"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_issue_633",
+            "name": "test_issue_633_recursive_whitespace_bug",
+            "status": "failed",
+            "duration_s": 0.005,
+            "failure_type": "AssertionError",
+            "failure_message": "AssertionError: assert not [(ParseResults(['1', ':', '2'], {}), 0, 3)]\n +  where [(ParseResults(['1', ':', '2'], {}), 0, 3)] = list(<generator object ParserElement.scan_string at 0x7f1ccbe74770>)\n +    where <generator object ParserElement.scan_string at 0x7f1ccbe74770> = scan_string('1:2')\n +      where scan_string = {(0-9) ':' (prev) (0-9)}.scan_string",
+            "failure_location": "test_issue_633.py:9",
+            "failing_line": "assert not list(expr.scan_string(\"1:2\"))",
+            "production_frames": [],
+            "trace_excerpt": "def test_issue_633_recursive_whitespace_bug():\n        first = pp.Char(pp.nums)\n        second = pp.match_previous_expr(first)\n        expr = first + \":\" + second\n        expr.leave_whitespace(recursive=True)\n        assert list(expr.scan_string(\"1:1\"))\n>       assert not list(expr.scan_string(\"1:2\"))\nE       AssertionError: assert not [(ParseResults(['1', ':', '2'], {}), 0, 3)]\nE        +  where [(ParseResults(['1', ':', '2'], {}), 0, 3)] = list(<generator object ParserElement.scan_string at 0x7f1ccbe74770>)\nE        +    where <generator object ParserElement.scan_string at 0x7f1ccbe74770> = scan_string('1:2')\nE        +      where scan_string = {(0-9) ':' (prev) (0-9)}.scan_string\n\ntests/test_issue_633.py:9: AssertionError",
+            "assertion": {
+              "location": "test_issue_633.py:9",
+              "source_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c",
+              "statement": "assert not list(expr.scan_string(\"1:2\"))",
+              "message": "assert not [(ParseResults(['1', ':', '2'], {}), 0, 3)]\n +  where [(ParseResults(['1', ':', '2'], {}), 0, 3)] = list(<generator object ParserElement.scan_string at 0x7f1ccbe74770>)\n +    where <generator object ParserElement.scan_string at 0x7f1ccbe74770> = scan_string('1:2')\n +      where scan_string = {(0-9) ':' (prev) (0-9)}.scan_string",
+              "bindings": {},
+              "parameter": null,
+              "inputs": [
+                "1:2"
+              ],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "a3a972646f176bd9c215dbcfb03256652f6cfbcb591a3fcf52d0b60e7bff77ab"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "d0673488e389b36989f495d5006b78f0b9ff9527",
+          "exit_code": 0,
+          "duration_s": 7.378,
+          "test_file_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c",
+          "started_at": "2026-12-12T12:15:18.690+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/pyparsing/__init__.py",
+            "files": {
+              "__init__.py": "b972435961fdce055148aed5a86baedd71eb92727e7efabb2a082fcc3a270f32",
+              "actions.py": "a435badd59168794ea47a00a38cc830a86c8d0917e42e05ce39008fa82240fcc",
+              "ai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ai/show_best_practices/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ai/show_best_practices/__main__.py": "c465da0aa0534d66716dd2cdcf91bdcba70c2b53e99bb6dc8156200f501c2a61",
+              "common.py": "968900729a4983416c871f5489f1fee41d8248f009a87777c02c46b14957006c",
+              "core.py": "bf85898e2fb78559a54cd1d4d2284f463d689afbb74db97bcb4266bb39cf5446",
+              "diagram/__init__.py": "340b69d195a8937ec92754d5444bd9683e02ab3bc84094541ce0051e5fdaba80",
+              "exceptions.py": "66df7ebeb038b9357c2752252550b48254206a4c1104e61c0ec3774dfc2a41ea",
+              "helpers.py": "a64491d2a65cb0b9606e60c493ad3ef1e7b3bc74b90510502248dcc4204d7176",
+              "results.py": "357f60a9a651c866a1f694c13d095e6767a627a9adbe1f0115cb87496e23a67c",
+              "testing.py": "91cabab0b3f2036de1af00f3074345e57eb5286cf42110e39e139b0badbf98e9",
+              "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tools/cvt_pyparsing_pep8_names.py": "1fc0281dd62ceeb53c6b4451178ce3bab8c6ff167ca4e2d5061022d3e16054e6",
+              "unicode.py": "8e6b33a519dfca10905a5d9187ff78753fe5c5033a7782a249ff62bd8f5bfe6e",
+              "util.py": "54b22b72a221e70ea7f7eb760b3c11008b3f8f4750eff0166e7d9e688c851f15",
+              "warnings.py": "c1058d33b29a975d0e4011c7706f5281dc1a05e15b51eddf0c41777dc1c11c21"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_issue_633",
+            "name": "test_issue_633_recursive_whitespace_bug",
+            "status": "passed",
+            "duration_s": 0.003,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "753fb8d684e4d9c868dbbb0c70078fc6b887019b4676e3107669600834cbbdc2"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "failed",
+          "revision": "77c50a89cd0b91005b570a1c926900f484ca4421",
+          "exit_code": 1,
+          "duration_s": 9.159,
+          "test_file_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c",
+          "started_at": "2026-12-12T12:15:28.355+00:00",
+          "problems": [],
+          "failure_match": true,
+          "failure_match_reason": "AssertionError at test_issue_633.py:9; input condition '\"1:2\"' found in 'assert not list(expr.scan_string(\"1:2\"))'",
+          "imported_module": {
+            "file": "/tmp/rr-site/pyparsing/__init__.py",
+            "files": {
+              "__init__.py": "b972435961fdce055148aed5a86baedd71eb92727e7efabb2a082fcc3a270f32",
+              "actions.py": "a435badd59168794ea47a00a38cc830a86c8d0917e42e05ce39008fa82240fcc",
+              "ai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ai/show_best_practices/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ai/show_best_practices/__main__.py": "c465da0aa0534d66716dd2cdcf91bdcba70c2b53e99bb6dc8156200f501c2a61",
+              "common.py": "968900729a4983416c871f5489f1fee41d8248f009a87777c02c46b14957006c",
+              "core.py": "bf85898e2fb78559a54cd1d4d2284f463d689afbb74db97bcb4266bb39cf5446",
+              "diagram/__init__.py": "340b69d195a8937ec92754d5444bd9683e02ab3bc84094541ce0051e5fdaba80",
+              "exceptions.py": "66df7ebeb038b9357c2752252550b48254206a4c1104e61c0ec3774dfc2a41ea",
+              "helpers.py": "4d6bd4a3c9a7910cf8fe48e32544e5905fc2c2c853c74bd90e43f3776c855bd2",
+              "results.py": "357f60a9a651c866a1f694c13d095e6767a627a9adbe1f0115cb87496e23a67c",
+              "testing.py": "91cabab0b3f2036de1af00f3074345e57eb5286cf42110e39e139b0badbf98e9",
+              "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tools/cvt_pyparsing_pep8_names.py": "1fc0281dd62ceeb53c6b4451178ce3bab8c6ff167ca4e2d5061022d3e16054e6",
+              "unicode.py": "8e6b33a519dfca10905a5d9187ff78753fe5c5033a7782a249ff62bd8f5bfe6e",
+              "util.py": "54b22b72a221e70ea7f7eb760b3c11008b3f8f4750eff0166e7d9e688c851f15",
+              "warnings.py": "c1058d33b29a975d0e4011c7706f5281dc1a05e15b51eddf0c41777dc1c11c21"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_issue_633",
+            "name": "test_issue_633_recursive_whitespace_bug",
+            "status": "failed",
+            "duration_s": 0.003,
+            "failure_type": "AssertionError",
+            "failure_message": "AssertionError: assert not [(ParseResults(['1', ':', '2'], {}), 0, 3)]\n +  where [(ParseResults(['1', ':', '2'], {}), 0, 3)] = list(<generator object ParserElement.scan_string at 0x7f180d65c770>)\n +    where <generator object ParserElement.scan_string at 0x7f180d65c770> = scan_string('1:2')\n +      where scan_string = {(0-9) ':' (prev) (0-9)}.scan_string",
+            "failure_location": "test_issue_633.py:9",
+            "failing_line": "assert not list(expr.scan_string(\"1:2\"))",
+            "production_frames": [],
+            "trace_excerpt": "def test_issue_633_recursive_whitespace_bug():\n        first = pp.Char(pp.nums)\n        second = pp.match_previous_expr(first)\n        expr = first + \":\" + second\n        expr.leave_whitespace(recursive=True)\n        assert list(expr.scan_string(\"1:1\"))\n>       assert not list(expr.scan_string(\"1:2\"))\nE       AssertionError: assert not [(ParseResults(['1', ':', '2'], {}), 0, 3)]\nE        +  where [(ParseResults(['1', ':', '2'], {}), 0, 3)] = list(<generator object ParserElement.scan_string at 0x7f180d65c770>)\nE        +    where <generator object ParserElement.scan_string at 0x7f180d65c770> = scan_string('1:2')\nE        +      where scan_string = {(0-9) ':' (prev) (0-9)}.scan_string\n\ntests/test_issue_633.py:9: AssertionError",
+            "assertion": {
+              "location": "test_issue_633.py:9",
+              "source_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c",
+              "statement": "assert not list(expr.scan_string(\"1:2\"))",
+              "message": "assert not [(ParseResults(['1', ':', '2'], {}), 0, 3)]\n +  where [(ParseResults(['1', ':', '2'], {}), 0, 3)] = list(<generator object ParserElement.scan_string at 0x7f180d65c770>)\n +    where <generator object ParserElement.scan_string at 0x7f180d65c770> = scan_string('1:2')\n +      where scan_string = {(0-9) ':' (prev) (0-9)}.scan_string",
+              "bindings": {},
+              "parameter": null,
+              "inputs": [
+                "1:2"
+              ],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "c2564f6c84092a104c0cdfb750c77e99f0657f9a4867345f03258946e59c415a"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "d0673488e389b36989f495d5006b78f0b9ff9527",
+          "exit_code": 0,
+          "duration_s": 8.082,
+          "test_file_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c",
+          "started_at": "2026-12-12T12:15:40.014+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/pyparsing/__init__.py",
+            "files": {
+              "__init__.py": "b972435961fdce055148aed5a86baedd71eb92727e7efabb2a082fcc3a270f32",
+              "actions.py": "a435badd59168794ea47a00a38cc830a86c8d0917e42e05ce39008fa82240fcc",
+              "ai/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ai/show_best_practices/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "ai/show_best_practices/__main__.py": "c465da0aa0534d66716dd2cdcf91bdcba70c2b53e99bb6dc8156200f501c2a61",
+              "common.py": "968900729a4983416c871f5489f1fee41d8248f009a87777c02c46b14957006c",
+              "core.py": "bf85898e2fb78559a54cd1d4d2284f463d689afbb74db97bcb4266bb39cf5446",
+              "diagram/__init__.py": "340b69d195a8937ec92754d5444bd9683e02ab3bc84094541ce0051e5fdaba80",
+              "exceptions.py": "66df7ebeb038b9357c2752252550b48254206a4c1104e61c0ec3774dfc2a41ea",
+              "helpers.py": "a64491d2a65cb0b9606e60c493ad3ef1e7b3bc74b90510502248dcc4204d7176",
+              "results.py": "357f60a9a651c866a1f694c13d095e6767a627a9adbe1f0115cb87496e23a67c",
+              "testing.py": "91cabab0b3f2036de1af00f3074345e57eb5286cf42110e39e139b0badbf98e9",
+              "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "tools/cvt_pyparsing_pep8_names.py": "1fc0281dd62ceeb53c6b4451178ce3bab8c6ff167ca4e2d5061022d3e16054e6",
+              "unicode.py": "8e6b33a519dfca10905a5d9187ff78753fe5c5033a7782a249ff62bd8f5bfe6e",
+              "util.py": "54b22b72a221e70ea7f7eb760b3c11008b3f8f4750eff0166e7d9e688c851f15",
+              "warnings.py": "c1058d33b29a975d0e4011c7706f5281dc1a05e15b51eddf0c41777dc1c11c21"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_issue_633",
+            "name": "test_issue_633_recursive_whitespace_bug",
+            "status": "passed",
+            "duration_s": 0.005,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "051f3ec5858076290af93f9569f5156fcb591fe8245a6b9d461ab84ffedf1853"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "6cea31563dff34a55c32b59265381f23963fc2ce6207fb2007bc2922f7f7b41d",
+      "plan_run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:15:06.335+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/pyparsing/pyparsing/issues/633",
+      "detail": "report, profile and revisions received",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T10:56:47.631+00:00"
+    },
+    {
+      "baseline": "77c50a89cd0b91005b570a1c926900f484ca4421",
+      "baseline_commit": {
+        "author": "ptmcg",
+        "date": "2026-04-08T08:59:30-05:00",
+        "sha": "77c50a89cd0b91005b570a1c926900f484ca4421",
+        "subject": "Remove # type: ignore[misc] comments, mypy no longer expects type annotations on lambdas"
+      },
+      "candidate": "d0673488e389b36989f495d5006b78f0b9ff9527",
+      "candidate_commit": {
+        "author": "Fernando Cardoso Jr",
+        "date": "2026-04-07T20:32:40-04:00",
+        "sha": "d0673488e389b36989f495d5006b78f0b9ff9527",
+        "subject": "fix issue #633"
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T10:56:48.404+00:00"
+    },
+    {
+      "claim_fingerprint": "9ff0ac37f7c143644838c286125a1df587a8a27e1aea0a0e019b76170058ac8e",
+      "detail": "structured claim frozen before execution",
+      "observable": "assertion_mismatch",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T10:56:48.405+00:00"
+    },
+    {
+      "candidate_count": 22,
+      "detail": "22 candidate tests",
+      "notes": [
+        "changed production symbols: helpers, match_previous_expr",
+        "changed test files: 1",
+        "static node IDs for 3 file(s): read from source; no repository code ran"
+      ],
+      "pool_fingerprint": "d6c313eb39529256f98adc8e3e4e8e09be54ef68ee5c0088863c017b8be41fda",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T10:58:01.011+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "c33f0774990a7aea7105006e3517e5a0f144401a0b421515316bf8d9f233b1b1",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+          "pytest:tests/test_issue_633.py::test_issue_633_recursive_false_still_works",
+          "pytest:tests/test_issue_633.py::test_issue_633_control_case",
+          "pytest:tests/test_unit.py::Test04_WithPackrat::testRepeater",
+          "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater"
+        ],
+        "changed_first": [
+          "pytest:tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+          "pytest:tests/test_issue_633.py::test_issue_633_control_case",
+          "pytest:tests/test_issue_633.py::test_issue_633_recursive_false_still_works",
+          "pytest:tests/test_pre_pep8_deprecation_warnings.py::test_common_stripHTMLTags_emits_DeprecationWarning",
+          "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater"
+        ]
+      },
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T10:58:01.024+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+      "overlays": [
+        "tests/test_issue_633.py"
+      ],
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "selected_by": "bm25",
+      "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T10:58:01.465+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "scope": {
+        "baseline": "77c50a89cd0b91005b570a1c926900f484ca4421",
+        "candidate": "d0673488e389b36989f495d5006b78f0b9ff9527",
+        "candidate_id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+        "claim": "9ff0ac37f7c143644838c286125a1df587a8a27e1aea0a0e019b76170058ac8e",
+        "classname": "tests.test_issue_633",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 600
+        },
+        "name": "test_issue_633_recursive_whitespace_bug",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_issue_633.py",
+            "test",
+            "baseline",
+            "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c"
+          ]
+        ],
+        "plan_run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+        "profile_fingerprint": "575578d8cf17bfd0fe1b3783d60c21e8a52b85f5fa19b09b37027636addb081b",
+        "repeats": 2,
+        "repository": "pyparsing/pyparsing",
+        "scope_version": 2,
+        "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+        "services": [],
+        "test_file": "tests/test_issue_633.py",
+        "test_file_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T10:58:01.466+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "scope_digest": "6cea31563dff34a55c32b59265381f23963fc2ce6207fb2007bc2922f7f7b41d",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:15:06.827+00:00"
+    },
+    {
+      "detail": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:15:06.828+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:15:48.953+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 42.1,
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:failed",
+        "candidate:passed",
+        "baseline:failed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:15:48.954+00:00"
+    },
+    {
+      "detail": "UNVERIFIED",
+      "reasons": [
+        "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+      ],
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:15:48.954+00:00"
+    },
+    {
+      "detail": "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:15:48.954+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "pyparsing/pyparsing"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T10:56:47.632+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "77c50a89cd0b91005b570a1c926900f484ca4421",
+        "candidate": "d0673488e389b36989f495d5006b78f0b9ff9527"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T10:56:47.632+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "77c50a89cd0b91005b570a1c926900f484ca4421",
+        "candidate": "d0673488e389b36989f495d5006b78f0b9ff9527"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T10:56:48.405+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T10:56:48.406+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 22,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T10:58:01.012+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 22,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T10:58:01.014+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 22,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T10:58:01.021+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T10:58:01.023+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T10:58:01.025+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T10:58:01.466+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "6cea31563dff34a55c32b59265381f23963fc2ce6207fb2007bc2922f7f7b41d"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T12:15:06.336+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T12:15:06.826+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T12:15:06.828+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T12:15:06.829+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "77c50a89cd0b91005b570a1c926900f484ca4421",
+        "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+        "test_file_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c"
+      },
+      "reason": "baseline repeat 1",
+      "result": "failed",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T12:15:16.749+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "d0673488e389b36989f495d5006b78f0b9ff9527",
+        "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+        "test_file_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T12:15:26.571+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "77c50a89cd0b91005b570a1c926900f484ca4421",
+        "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+        "test_file_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c"
+      },
+      "reason": "baseline repeat 2",
+      "result": "failed",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T12:15:38.057+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "d0673488e389b36989f495d5006b78f0b9ff9527",
+        "selector": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+        "test_file_sha256": "011776e169bd3850721c60768b18c31186b0bacc88ebee0ef897253e90f64b0c"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T12:15:48.868+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "UNVERIFIED",
+      "run_id": "pyparsing-633-offline-bm25-20261212T105647Z-23bd74",
+      "timestamp": "2026-12-12T12:15:48.951+00:00",
+      "tool": "compare_evidence"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 22,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 0.695,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+          "score": 22.0,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_issue_633.py::test_issue_633_control_case",
+          "score": 21.0,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_false_still_works",
+          "score": 20.0,
+          "change": "added"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_pre_pep8_deprecation_warnings.py::test_common_stripHTMLTags_emits_DeprecationWarning",
+          "score": 19.0,
+          "change": "unchanged"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater",
+          "score": 18.0,
+          "change": "unchanged"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 6.207,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+          "score": 12.37547944,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_issue_633.py::test_issue_633_recursive_false_still_works",
+          "score": 8.60846443,
+          "change": "added"
+        },
+        {
+          "rank": 3,
+          "id": "pytest:tests/test_issue_633.py::test_issue_633_control_case",
+          "score": 6.22009889,
+          "change": "added"
+        },
+        {
+          "rank": 4,
+          "id": "pytest:tests/test_unit.py::Test04_WithPackrat::testRepeater",
+          "score": 0.24978621,
+          "change": "unchanged"
+        },
+        {
+          "rank": 5,
+          "id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testRepeater",
+          "score": 0.24503843,
+          "change": "unchanged"
+        }
+      ]
+    }
+  ]
+}

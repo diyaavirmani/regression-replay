@@ -1,0 +1,396 @@
+{
+  "attempt": {
+    "attempt": 1,
+    "candidate_id": "pytest:tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+    "selector": "tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+    "classname": "tests.test_format",
+    "name": "test_strip_ws_removes_trailing_ws_in_groups",
+    "test_file": "tests/test_format.py",
+    "test_file_sha256": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+    "overlays": [
+      {
+        "path": "tests/test_format.py",
+        "kind": "test",
+        "applies_to": "baseline",
+        "sha256": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+        "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+        "diff": "--- baseline/tests/test_format.py\n+++ overlay/tests/test_format.py\n@@ -101,5 +101,5 @@\n         res = sqlparse.format(sql, strip_comments=True)\n         assert res == 'select *\\n\\nfrom foo'\n-        \n+\n     def test_strip_comments_preserves_whitespace(self):\n         sql = 'SELECT 1/*bar*/ AS foo'  # see issue772\n@@ -735,6 +735,6 @@\n     expected = \"select foo->'bar',\\n       foo->'bar';\"\n     assert formatted == expected\n-    \n-    \n+\n+\n @pytest.mark.parametrize('sql, expected_normal, expected_compact', [\n     ('case when foo then 1 else bar end',\n@@ -746,2 +746,9 @@\n     assert formatted_normal == expected_normal\n     assert formatted_compact == expected_compact\n+\n+\n+def test_strip_ws_removes_trailing_ws_in_groups():  # issue782\n+    formatted = sqlparse.format('( where foo = bar  ) from',\n+                                strip_whitespace=True)\n+    expected = '(where foo = bar) from'\n+    assert formatted == expected\n"
+      }
+    ],
+    "services": [],
+    "selected_by": "bm25",
+    "selection_reason": "rank 1 of 1 by bm25 (bm25(k1=1.5,b=0.75))",
+    "guided": false
+  },
+  "decision": {
+    "verdict": "UNVERIFIED",
+    "reasons": [
+      "the baseline failure does not show the claim: the failing statement exercised another input: argument 0 of sqlparse.format('( where foo = bar  ) from', strip_whitespace=True) is str '( where foo = bar  ) from', not str 'with cte as ( select * from t1 where col1 = col2 ) select * from cte'",
+      "candidate passed"
+    ],
+    "proves": [],
+    "does_not_prove": [
+      "sqlparse.format of the reported CTE query with strip_whitespace=True returns the text without the space before ')'",
+      "reindent=True",
+      "other queries with a space before a closing parenthesis"
+    ],
+    "next_action": "choose a test whose failing assertion exercises the reported input and outcome",
+    "missing_evidence": [],
+    "rules": "3",
+    "proof": [
+      {
+        "step": "input",
+        "status": "contradicted",
+        "evidence": "baseline run 1: test_format.py:754, statement `assert formatted == expected`",
+        "reason": "the failing statement exercised another input: argument 0 of sqlparse.format('( where foo = bar  ) from', strip_whitespace=True) is str '( where foo = bar  ) from', not str 'with cte as ( select * from t1 where col1 = col2 ) select * from cte'",
+        "observed": "argument 0 of sqlparse.format('( where foo = bar  ) from', strip_whitespace=True) is str '( where foo = bar  ) from', not str 'with cte as ( select * from t1 where col1 = col2 ) select * from cte'",
+        "expected": "format(\"with cte as ( select * from t1 where col1 = col2 ) select * from cte\", strip_whitespace=True)",
+        "comparison": "typed equality of the actual arguments",
+        "missing": "",
+        "next_action": ""
+      },
+      {
+        "step": "failure",
+        "status": "contradicted",
+        "evidence": "baseline run 1: test_format.py:754, statement `assert formatted == expected`",
+        "reason": "the failure is not tied to the reported invocation",
+        "observed": null,
+        "expected": null,
+        "comparison": "",
+        "missing": "",
+        "next_action": ""
+      },
+      {
+        "step": "input",
+        "status": "contradicted",
+        "evidence": "candidate run 1: approved test source",
+        "reason": "no statement calls format(\"with cte as ( select * from t1 where col1 = col2 ) select * from cte\", strip_whitespace=True): argument 0 of sqlparse.format('( where foo = bar  ) from', strip_whitespace=True) is str '( where foo = bar  ) from', not str 'with cte as ( select * from t1 where col1 = col2 ) select * from cte'; argument 0 of sqlparse.format('( where foo = bar  ) from', strip_whitespace=True) is str '( where foo = bar  ) from', not str 'with cte as ( select * from t1 where col1 = col2 ) select * from cte'",
+        "observed": null,
+        "expected": "format(\"with cte as ( select * from t1 where col1 = col2 ) select * from cte\", strip_whitespace=True)",
+        "comparison": "",
+        "missing": "",
+        "next_action": ""
+      },
+      {
+        "step": "outcome",
+        "status": "undetermined",
+        "evidence": "candidate run 1",
+        "reason": "input not exercised",
+        "observed": null,
+        "expected": null,
+        "comparison": "",
+        "missing": "",
+        "next_action": ""
+      },
+      {
+        "step": "completeness",
+        "status": "established",
+        "evidence": "2 baseline and 2 candidate repeats against the approved attempt",
+        "reason": "approved revisions, selector, test file hash, overlay, image and repeat count match, and every repeat agrees",
+        "observed": null,
+        "expected": null,
+        "comparison": "",
+        "missing": "",
+        "next_action": ""
+      }
+    ],
+    "versions": {
+      "workflow": "1",
+      "rules": "3",
+      "evidence_schema": "1",
+      "claim_fingerprint": "a7e01ffd61577e8879357307870de0849ac2fc2c393bff44cd7d667fd0607e70"
+    }
+  },
+  "runs": [
+    {
+      "side": "baseline",
+      "repeat": 1,
+      "revision": "a8de06e16d3b3bbf7fdb2f176e1e5153ca3f98a0",
+      "selector": "tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+      "test_file": "tests/test_format.py",
+      "test_file_sha256": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+      "overlay_digest": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+      "started_at": "2026-12-12T12:11:47.417+00:00",
+      "finished_at": "2026-12-12T12:11:53.397+00:00",
+      "duration_s": 5.98,
+      "exit_code": 1,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "c439a1db5e3299ad5fa44631853f77f582ab890e5a58124076390121bc5cdbf9"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_format",
+          "name": "test_strip_ws_removes_trailing_ws_in_groups",
+          "status": "failed",
+          "duration_s": 0.011,
+          "failure_type": "AssertionError",
+          "failure_message": "AssertionError: assert '(where foo = bar ) from' == '(where foo = bar) from'\n  \n  - (where foo = bar) from\n  + (where foo = bar ) from\n  ?                 +",
+          "failure_location": "test_format.py:754",
+          "failing_line": "assert formatted == expected",
+          "production_frames": [],
+          "trace_excerpt": "def test_strip_ws_removes_trailing_ws_in_groups():  # issue782\n        formatted = sqlparse.format('( where foo = bar  ) from',\n                                    strip_whitespace=True)\n        expected = '(where foo = bar) from'\n>       assert formatted == expected\nE       AssertionError: assert '(where foo = bar ) from' == '(where foo = bar) from'\nE         \nE         - (where foo = bar) from\nE         + (where foo = bar ) from\nE         ?                 +\n\ntests/test_format.py:754: AssertionError",
+          "assertion": {
+            "location": "test_format.py:754",
+            "source_sha256": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+            "statement": "assert formatted == expected",
+            "message": "assert '(where foo = bar ) from' == '(where foo = bar) from'\n  \n  - (where foo = bar) from\n  + (where foo = bar ) from\n  ?                 +",
+            "bindings": {},
+            "parameter": null,
+            "inputs": [],
+            "unresolved": []
+          }
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "b4d2eba93438a447ce63ba7cc69b90a67966e8f515f0e6ca11e6d5bf3c5d161b",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "0f6114197afd90cceb34e23ec95167c0f9ce79f79dffd377854d87809dd3ec29",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+          "engine/grouping.py": "079f164517efd1711c6575dd091c5a5720a7248e8a1b5717cb47bc45be4c0f08",
+          "engine/statement_splitter.py": "881f8f732d3f3a6f5d1a74c53fb16fc0dcad95bd3bac60e114d1ceb45be7011b",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+          "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+          "filters/others.py": "3ff7865433c8eecc79ebd8397db5258a31cabf552e5aa730d0228e91cb0b5f94",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "7208933927d6d362e5daf974a47a52b5b62da73b26a5306b785ac50c88d7c538",
+          "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+          "keywords.py": "b3fdb6f72e35fb764f1d7a3af09805d0fa705df00cb36d969febcbf0cc26fd8f",
+          "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+          "sql.py": "007c9abe8cbc02f34fa09565e90cafb46aff236550240a9a771b781d4fde8f7d",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+        }
+      },
+      "problems": [],
+      "status": "failed",
+      "failure_match": false,
+      "failure_match_reason": "the failing assertion does not show the claimed input (with cte as ( select * from t1 where col1 = col2 ) select * from cte); it exercised: assert formatted == expected",
+      "artifacts": "./attempt-1/baseline-1",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 1,
+      "revision": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+      "selector": "tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+      "test_file": "tests/test_format.py",
+      "test_file_sha256": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+      "overlay_digest": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+      "started_at": "2026-12-12T12:11:54.697+00:00",
+      "finished_at": "2026-12-12T12:12:01.397+00:00",
+      "duration_s": 6.699,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "f72282fa27e0bc41c943cb7488c522206eccfdb22a83d626c914f01e9ef71559"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_format",
+          "name": "test_strip_ws_removes_trailing_ws_in_groups",
+          "status": "passed",
+          "duration_s": 0.013,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "b4d2eba93438a447ce63ba7cc69b90a67966e8f515f0e6ca11e6d5bf3c5d161b",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "0f6114197afd90cceb34e23ec95167c0f9ce79f79dffd377854d87809dd3ec29",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+          "engine/grouping.py": "079f164517efd1711c6575dd091c5a5720a7248e8a1b5717cb47bc45be4c0f08",
+          "engine/statement_splitter.py": "881f8f732d3f3a6f5d1a74c53fb16fc0dcad95bd3bac60e114d1ceb45be7011b",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+          "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+          "filters/others.py": "97297681ba300c45f437aa659731cce652c585790cc41ffa8255f66d5f678e6c",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "7208933927d6d362e5daf974a47a52b5b62da73b26a5306b785ac50c88d7c538",
+          "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+          "keywords.py": "b3fdb6f72e35fb764f1d7a3af09805d0fa705df00cb36d969febcbf0cc26fd8f",
+          "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+          "sql.py": "007c9abe8cbc02f34fa09565e90cafb46aff236550240a9a771b781d4fde8f7d",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-1",
+      "observations": []
+    },
+    {
+      "side": "baseline",
+      "repeat": 2,
+      "revision": "a8de06e16d3b3bbf7fdb2f176e1e5153ca3f98a0",
+      "selector": "tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+      "test_file": "tests/test_format.py",
+      "test_file_sha256": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+      "overlay_digest": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+      "started_at": "2026-12-12T12:12:03.051+00:00",
+      "finished_at": "2026-12-12T12:12:09.633+00:00",
+      "duration_s": 6.582,
+      "exit_code": 1,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "fc291ed3f839e4c2d215f7028bf7d00adbc829ae2d866fb91b9368c4ec3727cd"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_format",
+          "name": "test_strip_ws_removes_trailing_ws_in_groups",
+          "status": "failed",
+          "duration_s": 0.012,
+          "failure_type": "AssertionError",
+          "failure_message": "AssertionError: assert '(where foo = bar ) from' == '(where foo = bar) from'\n  \n  - (where foo = bar) from\n  + (where foo = bar ) from\n  ?                 +",
+          "failure_location": "test_format.py:754",
+          "failing_line": "assert formatted == expected",
+          "production_frames": [],
+          "trace_excerpt": "def test_strip_ws_removes_trailing_ws_in_groups():  # issue782\n        formatted = sqlparse.format('( where foo = bar  ) from',\n                                    strip_whitespace=True)\n        expected = '(where foo = bar) from'\n>       assert formatted == expected\nE       AssertionError: assert '(where foo = bar ) from' == '(where foo = bar) from'\nE         \nE         - (where foo = bar) from\nE         + (where foo = bar ) from\nE         ?                 +\n\ntests/test_format.py:754: AssertionError",
+          "assertion": {
+            "location": "test_format.py:754",
+            "source_sha256": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+            "statement": "assert formatted == expected",
+            "message": "assert '(where foo = bar ) from' == '(where foo = bar) from'\n  \n  - (where foo = bar) from\n  + (where foo = bar ) from\n  ?                 +",
+            "bindings": {},
+            "parameter": null,
+            "inputs": [],
+            "unresolved": []
+          }
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "b4d2eba93438a447ce63ba7cc69b90a67966e8f515f0e6ca11e6d5bf3c5d161b",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "0f6114197afd90cceb34e23ec95167c0f9ce79f79dffd377854d87809dd3ec29",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+          "engine/grouping.py": "079f164517efd1711c6575dd091c5a5720a7248e8a1b5717cb47bc45be4c0f08",
+          "engine/statement_splitter.py": "881f8f732d3f3a6f5d1a74c53fb16fc0dcad95bd3bac60e114d1ceb45be7011b",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+          "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+          "filters/others.py": "3ff7865433c8eecc79ebd8397db5258a31cabf552e5aa730d0228e91cb0b5f94",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "7208933927d6d362e5daf974a47a52b5b62da73b26a5306b785ac50c88d7c538",
+          "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+          "keywords.py": "b3fdb6f72e35fb764f1d7a3af09805d0fa705df00cb36d969febcbf0cc26fd8f",
+          "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+          "sql.py": "007c9abe8cbc02f34fa09565e90cafb46aff236550240a9a771b781d4fde8f7d",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+        }
+      },
+      "problems": [],
+      "status": "failed",
+      "failure_match": false,
+      "failure_match_reason": "the failing assertion does not show the claimed input (with cte as ( select * from t1 where col1 = col2 ) select * from cte); it exercised: assert formatted == expected",
+      "artifacts": "./attempt-1/baseline-2",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 2,
+      "revision": "0c4902f3f7aafa8c2e63a375ec307c210842f543",
+      "selector": "tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+      "test_file": "tests/test_format.py",
+      "test_file_sha256": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+      "overlay_digest": "1c69983ac0ae0769dc3abcdfc4a3c4319739ee82dff2978b55fab79a8c1d127f",
+      "started_at": "2026-12-12T12:12:10.975+00:00",
+      "finished_at": "2026-12-12T12:12:18.630+00:00",
+      "duration_s": 7.654,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "27dc35d587074f3cfe8fe0e34a9f7c8206214e06dfeb9945d0fb66ba3995de20"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_format",
+          "name": "test_strip_ws_removes_trailing_ws_in_groups",
+          "status": "passed",
+          "duration_s": 0.017,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/sqlparse/__init__.py",
+        "files": {
+          "__init__.py": "b4d2eba93438a447ce63ba7cc69b90a67966e8f515f0e6ca11e6d5bf3c5d161b",
+          "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+          "cli.py": "0f6114197afd90cceb34e23ec95167c0f9ce79f79dffd377854d87809dd3ec29",
+          "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+          "engine/filter_stack.py": "be3fe918434c2e0be48f14d8c0b70b0af5038db2e56c9783b13bab07e331c653",
+          "engine/grouping.py": "079f164517efd1711c6575dd091c5a5720a7248e8a1b5717cb47bc45be4c0f08",
+          "engine/statement_splitter.py": "881f8f732d3f3a6f5d1a74c53fb16fc0dcad95bd3bac60e114d1ceb45be7011b",
+          "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+          "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+          "filters/aligned_indent.py": "92f3794d5331a2fc97e9c0e79b117eb7e294cf6467cdb4357c8433748c586368",
+          "filters/others.py": "97297681ba300c45f437aa659731cce652c585790cc41ffa8255f66d5f678e6c",
+          "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+          "filters/reindent.py": "7208933927d6d362e5daf974a47a52b5b62da73b26a5306b785ac50c88d7c538",
+          "filters/right_margin.py": "1e297af76241dd992230fa4f3d970c5224548c3a668458ae01152ee7f8a6ca6f",
+          "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+          "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+          "keywords.py": "b3fdb6f72e35fb764f1d7a3af09805d0fa705df00cb36d969febcbf0cc26fd8f",
+          "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+          "sql.py": "007c9abe8cbc02f34fa09565e90cafb46aff236550240a9a771b781d4fde8f7d",
+          "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+          "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-2",
+      "observations": []
+    }
+  ]
+}

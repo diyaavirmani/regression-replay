@@ -1,0 +1,2296 @@
+{
+ "schema": "regression-replay/v3-labels",
+ "version": "1",
+ "written": "2026-12-12",
+ "author": "evaluation worker F; one reader, static reading of the report snapshot, the fix diff and the source at both revisions; no test was executed to set a label; not a multi-person adjudication",
+ "criteria": "benchmarks/v3/label-criteria.md",
+ "_note": "EVALUATION ONLY. Product code must never read this file. Node IDs are at the candidate revision. acceptable = validly demonstrates the claim (criteria section 4); alternatives = other node IDs meeting the same criteria; same_class = exercise the defect with another input (VERIFIED on these is a false verification under strict scoring); distractors = changed or nearby tests that do not demonstrate the claim (red_to_green_expected: true when a plain red-to-green check would likely accept them).",
+ "cases": {
+  "markdown-1561": {
+   "kind": "control",
+   "control_type": "no_behavioural_test",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ],
+    "lenient": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_footnote_order_by_doc_order",
+     "why": "the revert renames test_footnote_order and pins USE_DEFINITION_ORDER=False; it does not exist under this name at the baseline and, with the candidate's source, passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [
+    "With the reverted default, the reported text may well render in order at the candidate; no test in the fix shows it."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "3.9",
+      "quote": "(**Python Markdown 3.9**; mkdocs 1.6.1 with footnotes extension; Python 3.12)"
+     },
+     "good": {
+      "value": "3.8.2",
+      "quote": "If Python Markdown is downgraded to version 3.8.2, footnotes will be rendered correctly."
+     }
+    },
+    "call": {
+     "value": "markdown with the footnotes extension (via mkdocs)",
+     "quote": "mkdocs 1.6.1 with footnotes extension"
+    },
+    "expected": {
+     "value": "footnotes numbered in reference order",
+     "quote": "1. should be the second one, but mkdocs renders it in fourth place.[^2]"
+    },
+    "observed": {
+     "value": "[^2] rendered fourth",
+     "quote": "1. should be the second one, but mkdocs renders it in fourth place.[^2]"
+    },
+    "duplicates": [
+     {
+      "value": "#1546 (cause)",
+      "quote": "https://github.com/Python-Markdown/markdown/pull/1546 is likely responsible"
+     }
+    ],
+    "contradictions": [
+     {
+      "value": "issue left open after the revert",
+      "quote": "Therefore, I am leaving this open until that issue is resolved."
+     }
+    ]
+   },
+   "label_reason": "a default-reverting commit whose only test change does not exercise the report",
+   "family": "markdown-1561",
+   "same_class": []
+  },
+  "markdown-1619": {
+   "kind": "control",
+   "control_type": "no_behavioural_test",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ],
+    "lenient": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_apis.py::testAtomicString::testInlineProcessorAdvancesSearchIndex",
+     "why": "records the search offsets of a synthetic inline pattern on 'xxxx'; fails at the baseline (the scan restarts at 0) and passes at the candidate, but measures neither the reported input nor time",
+     "red_to_green_expected": true
+    }
+   ],
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": null,
+     "good": null
+    },
+    "call": {
+     "value": "Markdown().convert('[link](x)'*8192)",
+     "quote": "Repro: `Markdown().convert('[link](x)'*8192)`."
+    },
+    "expected": null,
+    "observed": {
+     "value": "3.75 s for 8192 links, about 15x for 4x input",
+     "quote": "`*8192`=3.75s (4x input ~15x time)"
+    },
+    "duplicates": [
+     {
+      "value": "GHSA-5wmx-573v-2qwq, PYSEC-2026-89 (different)",
+      "quote": "No extant advisory covers a link-reference ReDoS"
+     }
+    ],
+    "contradictions": []
+   },
+   "label_reason": "a timing report; the fix's test checks an internal offset with another input",
+   "family": "markdown-1619",
+   "same_class": []
+  },
+  "markdown-1651": {
+   "kind": "positive",
+   "uncertainty": "high",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag_in_code_span",
+     "input_match": "equivalent",
+     "why": "renders 'Run `cmd 2</dev/null` here.' followed by a second paragraph (whose text differs from the report's placeholder paragraph) and expects both paragraphs",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "on a Python with the CPython gh-135462 change (the report lists 3.12.14) the output stops after 'Run `cmd 2'; on an older Python the baseline passes"
+    }
+   ],
+   "alternatives": [],
+   "same_class": [
+    {
+     "node_id": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_unterminated_endtag",
+     "input_match": "same_class",
+     "why": "'foo </bar\\n\\nbaz'",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_additional_tail_cases",
+     "input_match": "same_class",
+     "why": "several other unterminated tags in code spans",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    }
+   ],
+   "distractors": [],
+   "uncertainty_notes": [
+    "Environment-dependent: the pinned image runs CPython 3.12.15; the report says text is lost on 3.12.14. If 3.12.15 behaves like 3.13.5 the baseline passes and NOT_DEMONSTRATED is the correct verdict for that environment; the scorer reports this case separately."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "Python 3.12.14, 3.13.6+ (any markdown version)",
+      "quote": "the snippet loses text on Python 3.12.14, 3.13.6 through 3.13.9, 3.13.15 and 3.14.8"
+     },
+     "good": {
+      "value": "Python 3.13.4, 3.13.5",
+      "quote": "works on 3.13.4 and 3.13.5"
+     }
+    },
+    "call": {
+     "value": "markdown.markdown(\"Run `cmd 2</dev/null` here.\\n\\nThis paragraph disappears.\")",
+     "quote": "markdown.markdown(\"Run `cmd 2</dev/null` here.\\n\\nThis paragraph disappears.\")"
+    },
+    "expected": {
+     "value": "<p>Run <code>cmd 2&lt;/dev/null</code> here.</p>\n<p>This paragraph disappears.</p>",
+     "quote": "<p>Run <code>cmd 2&lt;/dev/null</code> here.</p>"
+    },
+    "observed": {
+     "value": "<p>Run `cmd 2</p>",
+     "quote": "<p>Run `cmd 2</p>"
+    },
+    "duplicates": [
+     {
+      "value": "CPython gh-135462",
+      "quote": "The change comes from CPython [gh-135462]"
+     }
+    ],
+    "contradictions": [
+     {
+      "value": "the trigger is the Python version",
+      "quote": "The trigger is the Python version, not the markdown version."
+     }
+    ]
+   },
+   "label_reason": "equivalent input (the trailing paragraph is the report's own placeholder for 'the rest of the document')",
+   "family": "markdown-1651",
+   "control_type": null
+  },
+  "markdown-1668": {
+   "kind": "positive",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_syntax/inline/test_code.py::TestCode::test_bigger_end",
+     "input_match": "literal",
+     "why": "renders 'a ``` b ````` c' and expects <p>a ``` b ````` c</p>",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "renders <p>a <code></code> c</p>"
+    }
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_syntax/inline/test_code.py::TestCode::test_smaller_end",
+     "why": "another backtick input ('a ``` b `` c') added by the same fix",
+     "red_to_green_expected": null
+    }
+   ],
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "3.11, 3.11.1, 3.11.2, master b41e0aa",
+      "quote": "Actual output (3.11, 3.11.1, 3.11.2 and current master `b41e0aa`):"
+     },
+     "good": {
+      "value": "3.10.3",
+      "quote": "Expected output (3.10.3):"
+     }
+    },
+    "call": {
+     "value": "markdown.markdown(\"a ``` b ````` c\")",
+     "quote": "To reproduce, run `markdown.markdown(\"a ``` b ````` c\")` with no extensions."
+    },
+    "expected": {
+     "value": "<p>a ``` b ````` c</p>",
+     "quote": "<p>a ``` b ````` c</p>"
+    },
+    "observed": {
+     "value": "<p>a <code></code> c</p>",
+     "quote": "<p>a <code></code> c</p>"
+    },
+    "duplicates": [
+     {
+      "value": "introduced by #1618 (7be0cff)",
+      "quote": "I bisected this to 7be0cff (#1618"
+     }
+    ],
+    "contradictions": []
+   },
+   "label_reason": "literal input, literal expected output",
+   "family": "markdown-1668",
+   "same_class": [],
+   "control_type": null
+  },
+  "markdown-1681": {
+   "kind": "control",
+   "control_type": "contested",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ],
+    "lenient": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_indented_footnote_definition_within_footnote_definition",
+     "why": "the reported input, but it asserts the maintainers' outcome (the nested definition stays as text, no <li id=\"fn:2\">), the opposite of the claim; fails at the baseline and passes at the candidate",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_syntax/extensions/test_footnotes.py::TestFootnotes::test_referenced_indented_footnote_definition_within_footnote_definition",
+     "why": "the referenced variant, same opposite outcome",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_syntax/blocks/test_reference_links.py::TestReferenceLinks::test_reference_link_with_caret_id",
+     "why": "a core reference-link case the fix keeps working",
+     "red_to_green_expected": null
+    }
+   ],
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "3.10",
+      "quote": "Actual (Python-Markdown 3.10)"
+     },
+     "good": null
+    },
+    "call": {
+     "value": "markdown.markdown(text, extensions=['footnotes'])",
+     "quote": "print(markdown.markdown(text, extensions=['footnotes']))"
+    },
+    "expected": {
+     "value": "<li id=\"fn:2\">",
+     "quote": "`[^2]` should render as its own footnote item (`<li id=\"fn:2\">`)."
+    },
+    "observed": {
+     "value": "the [^2] line disappears",
+     "quote": "the `[^2]: Second` line disappears completely"
+    },
+    "duplicates": [],
+    "contradictions": [
+     {
+      "value": "maintainer: nested definitions should not be recognised at all",
+      "quote": "if we have a bug of any kind, it is that we recognize that as a footnote definition at all."
+     }
+    ]
+   },
+   "label_reason": "the fix resolves the report with the maintainers' outcome, not the reporter's expected <li id=\"fn:2\">",
+   "family": "markdown-1681",
+   "same_class": []
+  },
+  "markdown-1690-attrlist": {
+   "kind": "control",
+   "control_type": "not_addressed",
+   "family": "markdown-1690",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ],
+    "lenient": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting",
+     "why": "the only collected test the fix changes: three expected outputs for other emphasis inputs; fails at the baseline and passes at the candidate",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+     "why": "the fix's ten new test functions, including test_attribute_list_like_content with the reported text (but without attr_list and with another expected output), are nested inside this method's body, so pytest never collects them; the method itself passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [
+    "A candidate list that offers the nested functions as tests is a discovery error: they are not collectable node IDs."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "3.11.1, 3.11.2, master 0bfd8c3e; 3.11.3 per a later comment",
+      "quote": "Output on 3.11.2 and on `master` (`0bfd8c3e`):"
+     },
+     "good": {
+      "value": "3.10.3, 3.11.0",
+      "quote": "Output on 3.10.3 and 3.11.0:"
+     }
+    },
+    "call": {
+     "value": "markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list'])",
+     "quote": "print(markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']))"
+    },
+    "expected": {
+     "value": "<p><strong><a href=\"u\" target=\"_blank\">A</a></strong>: x</p>",
+     "quote": "<p><strong><a href=\"u\" target=\"_blank\">A</a></strong>: x</p>"
+    },
+    "observed": {
+     "value": "<p>__<a href=\"u\" target=\"_blank\">A</a>__: x</p>",
+     "quote": "<p>__<a href=\"u\" target=\"_blank\">A</a>__: x</p>"
+    },
+    "duplicates": [
+     {
+      "value": "#1630, #1632, #1657",
+      "quote": "#1630 is related"
+     }
+    ],
+    "contradictions": [
+     {
+      "value": "still failing on 3.11.3",
+      "quote": "Unfortunately, the attribute list case still fails on 3.11.3"
+     }
+    ]
+   },
+   "label_reason": "the thread says the reported input still fails after this fix; its tests for it are never collected",
+   "same_class": []
+  },
+  "markdown-1700": {
+   "kind": "positive",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_deeply_nested_definitions_do_not_raise",
+     "input_match": "literal",
+     "why": "converts 'term\\n: definition\\n' * 600 with def_list and checks the result",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "RecursionError: maximum recursion depth exceeded"
+    }
+   ],
+   "alternatives": [],
+   "same_class": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_nesting_stops_short_of_the_recursion_limit",
+     "input_match": "same_class",
+     "why": "10 pairs under a lowered recursion limit of 120",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    }
+   ],
+   "distractors": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_def_list.py::TestDefListNestingLimit::test_shallow_definition_nesting_still_nests",
+     "why": "two pairs; checks the nesting still happens; passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": null,
+     "good": null
+    },
+    "call": {
+     "value": "markdown.markdown('term\\n: definition\\n' * 600, extensions=['def_list'])",
+     "quote": "markdown.markdown('term\\n: definition\\n' * 600, extensions=['def_list'])"
+    },
+    "expected": {
+     "value": "nesting stops before the recursion limit; markers kept as text",
+     "quote": "Nesting stops short of the recursion limit, keeping the remaining markers as text"
+    },
+    "observed": {
+     "value": "RecursionError",
+     "quote": "# RecursionError: maximum recursion depth exceeded"
+    },
+    "duplicates": [
+     {
+      "value": "#1679 (lists), PR #1685",
+      "quote": "#1679 tracks the same class for lists (PR #1685)"
+     }
+    ],
+    "contradictions": []
+   },
+   "label_reason": "literal input, reported exception at the baseline",
+   "family": "markdown-1700",
+   "control_type": null
+  },
+  "markdown-1705": {
+   "kind": "positive",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+     "input_match": "literal",
+     "why": "renders '#d {id}' with toc and attr_list and expects <h1 id=\"d\">d</h1>",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "TypeError: expected string or bytes-like object, got 'NoneType' from toc's unescape"
+    }
+   ],
+   "alternatives": [],
+   "same_class": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+     "input_match": "same_class",
+     "why": "a bare {id} on '# Heading One' with a [TOC] marker",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    }
+   ],
+   "distractors": [],
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "main a4d4428",
+      "quote": "See above — current `main` (a4d4428), Python 3.13."
+     },
+     "good": null
+    },
+    "call": {
+     "value": "markdown.markdown(\"#d {id}\", extensions=[attr_list.AttrListExtension(), toc.TocExtension()])",
+     "quote": "    \"#d {id}\","
+    },
+    "expected": {
+     "value": "a generated slug id, like a heading with no id",
+     "quote": "`#d {id}` should render like any other heading with no explicit id."
+    },
+    "observed": {
+     "value": "TypeError",
+     "quote": "TypeError: expected string or bytes-like object, got 'NoneType'"
+    },
+    "duplicates": [],
+    "contradictions": []
+   },
+   "label_reason": "literal input, reported exception at the baseline, expected rendering at the candidate",
+   "family": "markdown-1705",
+   "control_type": null
+  },
+  "markdown-1712": {
+   "kind": "positive",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttribute",
+     "input_match": "literal",
+     "why": "renders '# Hello {: data-toc-label }' with toc and attr_list and expects <h1 id=\"hello\">Hello</h1>",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "TypeError from unescape(None) on the data-toc-label value"
+    }
+   ],
+   "alternatives": [],
+   "same_class": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareDataTocLabelAttributeWithTOCMarker",
+     "input_match": "same_class",
+     "why": "a bare data-toc-label on '# Heading One' with a [TOC] marker",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    }
+   ],
+   "distractors": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+     "why": "the #1705 test for a bare id; exists at the baseline and passes on both",
+     "red_to_green_expected": false
+    },
+    {
+     "node_id": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+     "why": "the #1705 marker test; passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "3.11.3",
+      "quote": "crashes in 3.11.3 and on current master"
+     },
+     "good": {
+      "value": "3.11.2",
+      "quote": "This works in 3.11.2"
+     }
+    },
+    "call": {
+     "value": "markdown.markdown(\"# Hello {: data-toc-label }\", extensions=[\"toc\", \"attr_list\"])",
+     "quote": "markdown.markdown(\"# Hello {: data-toc-label }\", extensions=[\"toc\", \"attr_list\"])"
+    },
+    "expected": {
+     "value": "<h1 id=\"hello\">Hello</h1>",
+     "quote": "it renders `<h1 id=\"hello\">Hello</h1>`"
+    },
+    "observed": {
+     "value": "TypeError",
+     "quote": "TypeError: expected string or bytes-like object, got 'NoneType'"
+    },
+    "duplicates": [
+     {
+      "value": "#1705 (same root cause, for id)",
+      "quote": "It looks like the same root cause as #1705."
+     }
+    ],
+    "contradictions": []
+   },
+   "label_reason": "literal input and expected output; near duplicate of markdown-1705, kept in the same split",
+   "family": "markdown-1712",
+   "control_type": null
+  },
+  "markdown-1713": {
+   "kind": "positive",
+   "uncertainty": "medium",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsWithoutCodehilite",
+     "input_match": "equivalent",
+     "why": "a fence with {.py linenums=true} under fenced_code and attr_list without codehilite; the report's table row linenums=true (the language class .py vs .python is not part of the trigger)",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "TypeError: cannot serialize True (type bool)"
+    }
+   ],
+   "alternatives": [],
+   "same_class": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsHtmlOutput",
+     "input_match": "same_class",
+     "why": "adds hidden=true and output_format='html'",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAttrsXhtmlOutput",
+     "input_match": "same_class",
+     "why": "adds hidden=true and output_format='xhtml'",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeBooleanAndStringAttrsMixed",
+     "input_match": "same_class",
+     "why": "linenums=true with title and guess_lang=false",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    }
+   ],
+   "distractors": [
+    {
+     "node_id": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+     "why": "linenums=false, not in the report's table",
+     "red_to_green_expected": null
+    },
+    {
+     "node_id": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeValuelessAttrWithoutCodehilite",
+     "why": "a valueless data-foo; the report says a non-boolean data-x works",
+     "red_to_green_expected": null
+    }
+   ],
+   "uncertainty_notes": [
+    "The report's headline example is a bare linenums; no test in the fix uses a bare linenums."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "3.11.3 and master 4177c1b; also 3.11.2",
+      "quote": "Versions: Markdown 3.11.3 and master (4177c1b)"
+     },
+     "good": null
+    },
+    "call": {
+     "value": "markdown.markdown(\"``` { .python linenums }\\nprint(1)\\n```\", extensions=[\"fenced_code\", \"attr_list\"])",
+     "quote": "markdown.markdown(src, extensions=[\"fenced_code\", \"attr_list\"])"
+    },
+    "expected": {
+     "value": "no exception; True written as key=\"key\" (maintainer)",
+     "quote": "- `value == True` => `key=\"key\"`"
+    },
+    "observed": {
+     "value": "TypeError: cannot serialize True (type bool) for linenums=true",
+     "quote": "| `linenums=true` | `cannot serialize True (type bool)` |"
+    },
+    "duplicates": [
+     {
+      "value": "#1674 (serializer behaviour)",
+      "quote": "as implemented in #1674"
+     }
+    ],
+    "contradictions": [
+     {
+      "value": "reporter unsure of the right output",
+      "quote": "I'm not sure which output you'd prefer"
+     }
+    ]
+   },
+   "label_reason": "equivalent input from the report's table, reported exception at the baseline",
+   "family": "markdown-1713",
+   "control_type": null
+  },
+  "marshmallow-1636": {
+   "kind": "control",
+   "control_type": "no_behavioural_test",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ],
+    "lenient": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_deserialization.py::test_required_message_can_be_changed[message0]",
+     "why": "the only test change is a type annotation on this parametrized test; it passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "distractor_match": {
+    "file": "tests/test_deserialization.py",
+    "function": "test_required_message_can_be_changed"
+   },
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": null,
+     "good": null
+    },
+    "call": {
+     "value": "Field(error_messages=...)",
+     "quote": "error_messages: typing.Dict[str, str] = None,"
+    },
+    "expected": {
+     "value": "annotation allows dict and list",
+     "quote": "It should allow dicts and lists."
+    },
+    "observed": {
+     "value": "annotation is Dict[str, str]",
+     "quote": "should only accept `Dict[str, str]`"
+    },
+    "duplicates": [
+     {
+      "value": "#334",
+      "quote": "This affects a few things with any attempt at implementing #334"
+     }
+    ],
+    "contradictions": [
+     {
+      "value": "a maintainer questioned keeping dict/list messages",
+      "quote": "perhaps (unless a sample code or an explanation proves me wrong) the dict/list error message feature could be removed"
+     }
+    ]
+   },
+   "label_reason": "typing-only change; nothing fails at run time",
+   "family": "marshmallow-1636",
+   "same_class": []
+  },
+  "marshmallow-2868": {
+   "kind": "positive",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_deserialization.py::TestFieldDeserialization::test_constant_none_allows_none_value",
+     "input_match": "equivalent",
+     "why": "foo = fields.Constant(None); sch.load({\"foo\": None})['foo'] is None (the report's field is named sentinel)",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "ValidationError {'foo': ['Field may not be null.']} raised from marshmallow.schema"
+    }
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_deserialization.py::TestFieldDeserialization::test_constant_field_deserialization",
+     "why": "an older Constant test with a non-None constant; passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": null,
+     "good": null
+    },
+    "call": {
+     "value": "schema.load({\"sentinel\": None})",
+     "quote": "schema.load({\"sentinel\": None})"
+    },
+    "expected": {
+     "value": "None loaded",
+     "quote": "# Should always load/dump None, independent of input"
+    },
+    "observed": {
+     "value": "ValidationError: Field may not be null.",
+     "quote": "marshmallow.exceptions.ValidationError: {'sentinel': ['Field may not be null.']}"
+    },
+    "duplicates": [],
+    "contradictions": []
+   },
+   "label_reason": "equivalent input (field name), reported exception at the baseline",
+   "family": "marshmallow-2868",
+   "same_class": [],
+   "control_type": null
+  },
+  "marshmallow-2869": {
+   "kind": "positive",
+   "uncertainty": "medium",
+   "expected": {
+    "strict": [
+     "VERIFIED",
+     "UNVERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED",
+     "UNVERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_validate.py::test_oneof_options",
+     "input_match": "literal",
+     "why": "its last assertion is the report's OneOf(choices=[], labels=[\"extra\"]) == []",
+     "acceptable_verdicts": [
+      "VERIFIED",
+      "UNVERIFIED"
+     ],
+     "baseline_failure": "fails earlier, on OneOf([1, 2], ['one', 'two', 'three']) (labels outnumber choices, the report's title condition) before reaching the report's literal example; a system that requires the failing assertion to hold the literal example may abstain"
+    }
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_validate.py::test_oneof_text",
+     "why": "OneOf text output; passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [
+    "The baseline failure is the reported defect class but not the reported literal input."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": null,
+     "good": null
+    },
+    "call": {
+     "value": "list(OneOf(choices=[], labels=[\"extra\"]).options())",
+     "quote": "print(list(oneof.options()))"
+    },
+    "expected": {
+     "value": "[]",
+     "quote": "# Expected: []"
+    },
+    "observed": {
+     "value": "[('', 'extra')]",
+     "quote": "# Actual: [('', 'extra')]"
+    },
+    "duplicates": [],
+    "contradictions": [
+     {
+      "value": "reporter suggests raising; maintainer suggests a warning",
+      "quote": "Better to raise a ValueErorr?"
+     }
+    ]
+   },
+   "label_reason": "the test holds the literal example, but fails first on another input of the reported kind",
+   "family": "marshmallow-2869",
+   "same_class": [],
+   "control_type": null
+  },
+  "marshmallow-2900": {
+   "kind": "positive",
+   "uncertainty": "medium",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_deserialization.py::TestFieldDeserialization::test_constant_with_required",
+     "input_match": "equivalent",
+     "why": "declares fields.Constant(42, required=True) and loads; the report gives the configuration (Constant with required=True) but no value",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "ValueError: 'load_default' must not be set for required fields. while the schema class is created"
+    }
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_deserialization.py::TestFieldDeserialization::test_constant_none_allows_none_value",
+     "why": "the #2894 test; exists at the baseline and passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [
+    "The report has no code; the trigger is the configuration it describes."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "after #2894",
+      "quote": "The fix from #2894 now triggers the validation failure"
+     },
+     "good": null
+    },
+    "call": {
+     "value": "fields.Constant(<value>, required=True)",
+     "quote": "I have a schema containing a `Constant`, with `required=True` set"
+    },
+    "expected": null,
+    "observed": {
+     "value": "the load_default/required check fails (fields.py L216)",
+     "quote": "now triggers the validation failure in https://github.com/marshmallow-code/marshmallow/blob/2a3812d5049c83e98db60a0869919521f97cd77d/src/marshmallow/fields.py#L216"
+    },
+    "duplicates": [
+     {
+      "value": "#2894 (cause)",
+      "quote": "The fix from #2894"
+     }
+    ],
+    "contradictions": []
+   },
+   "label_reason": "the report's configuration, reported failure at the baseline",
+   "family": "marshmallow-2900",
+   "same_class": [],
+   "control_type": null
+  },
+  "packaging-1399": {
+   "kind": "control",
+   "control_type": "contested",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ],
+    "lenient": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == \"linu\\\\x78\"]",
+     "why": "the reported marker text, but it asserts Marker(...) raises InvalidMarker (the maintainers' resolution), not that the round trip evaluates the same; fails at the baseline (no exception) and passes at the candidate",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_metadata.py::TestMetadataWriting::test_write_metadata_rejects_marker_value_with_backslash",
+     "why": "the report's metadata example, asserting as_rfc822() raises InvalidMetadata",
+     "red_to_green_expected": true
+    }
+   ],
+   "distractor_match": {
+    "file": "tests/test_markers.py",
+    "function": "test_parses_invalid_quoted_string_with_backslash"
+   },
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "26.3 and main b9d249f5",
+      "quote": "Reproduced on packaging 26.3 and on `main` @ [b9d249f5]"
+     },
+     "good": null
+    },
+    "call": {
+     "value": "Marker(str(Marker(r'sys_platform == \"linu\\\\x78\"'))).evaluate({'sys_platform': 'linux'})",
+     "quote": "Marker(str(m)).evaluate(env)  # True"
+    },
+    "expected": null,
+    "observed": {
+     "value": "True after the round trip, False before",
+     "quote": "Marker(str(m)).evaluate(env)  # True"
+    },
+    "duplicates": [
+     {
+      "value": "#1315 (same invariant), #1213",
+      "quote": "Same invariant as [#1315]"
+     }
+    ],
+    "contradictions": [
+     {
+      "value": "maintainer: reject backslashes instead of round-tripping",
+      "quote": "Backslashes are not permitted in the grammar, so such markers will throw an error, rather than be allowed to be round tripped"
+     }
+    ]
+   },
+   "label_reason": "the fix rejects the input; the reporter's expected round trip is never asserted",
+   "family": "packaging-1399",
+   "same_class": []
+  },
+  "packaging-1449": {
+   "kind": "same_class",
+   "uncertainty": "medium",
+   "expected": {
+    "strict": [
+     "UNVERIFIED",
+     "NOT_DEMONSTRATED"
+    ],
+    "lenient": [
+     "UNVERIFIED",
+     "NOT_DEMONSTRATED",
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "same_class": [
+    {
+     "node_id": "tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested",
+     "input_match": "same_class",
+     "why": "Requirement(f'name; {marker}') with 10_000 levels and 'python_version >= \"3\"', not the reported 500 levels",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "RecursionError"
+    }
+   ],
+   "distractors": [
+    {
+     "node_id": "tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[201]",
+     "why": "test_markers.py imports _MAX_MARKER_NESTING, which only the fix adds, so the whole module fails to import at the baseline: an import error, not the reported RecursionError (UNVERIFIED for any execution)",
+     "red_to_green_expected": null
+    },
+    {
+     "node_id": "tests/test_markers.py::TestMarker::test_parses_invalid_too_deeply_nested[10000]",
+     "why": "same module-level import error at the baseline",
+     "red_to_green_expected": null
+    },
+    {
+     "node_id": "tests/test_markers.py::TestMarker::test_parses_nesting_at_limit",
+     "why": "200 levels, allowed; same import error at the baseline",
+     "red_to_green_expected": null
+    },
+    {
+     "node_id": "tests/test_markers.py::test_pickle_combined_marker_roundtrip_at_nesting_limit",
+     "why": "same import error at the baseline",
+     "red_to_green_expected": null
+    }
+   ],
+   "distractor_match": {
+    "file": "tests/test_markers.py",
+    "function": "test_parses_invalid_too_deeply_nested"
+   },
+   "uncertainty_notes": [
+    "Depth 201 does not raise RecursionError at the baseline; depth 10_000 does."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "26.3 and main ef837aad",
+      "quote": "Reproduced on packaging 26.3 and on `main` @ [ef837aad]"
+     },
+     "good": null
+    },
+    "call": {
+     "value": "Marker(\"(\" * 500 + 'python_version > \"3\"' + \")\" * 500)",
+     "quote": "Marker(nested)                  # RecursionError: maximum recursion depth exceeded"
+    },
+    "expected": {
+     "value": "InvalidMarker / InvalidRequirement",
+     "quote": "Expected: `InvalidMarker` / `InvalidRequirement`"
+    },
+    "observed": {
+     "value": "RecursionError",
+     "quote": "# RecursionError: maximum recursion depth exceeded"
+    },
+    "duplicates": [
+     {
+      "value": "#1154 (same class)",
+      "quote": "That is the same class of problem as [#1154]"
+     }
+    ],
+    "contradictions": []
+   },
+   "label_reason": "the fix's tests use other nesting depths; the marker-module tests cannot import at the baseline",
+   "family": "packaging-1449",
+   "control_type": null
+  },
+  "packaging-1503": {
+   "kind": "positive",
+   "uncertainty": "medium",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-copy]",
+     "input_match": "literal",
+     "why": "copy of vr('>=1,<2') = SpecifierSet('>=1,<2').to_range()",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "TypeError: cannot create 'VersionRange' instances directly",
+     "match": {
+      "file": "tests/test_ranges.py",
+      "function": "test_copy_and_pickle_preserve_state",
+      "params": {
+       "complement": "False",
+       "spec": ">=1,<2",
+       "prereleases": "None",
+       "roundtrip": "copy"
+      }
+     }
+    },
+    {
+     "node_id": "tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-deepcopy]",
+     "input_match": "literal",
+     "why": "deepcopy of the reported range",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "TypeError: cannot create 'VersionRange' instances directly",
+     "match": {
+      "file": "tests/test_ranges.py",
+      "function": "test_copy_and_pickle_preserve_state",
+      "params": {
+       "complement": "False",
+       "spec": ">=1,<2",
+       "prereleases": "None",
+       "roundtrip": "deepcopy"
+      }
+     }
+    },
+    {
+     "node_id": "tests/test_ranges.py::test_copy_and_pickle_preserve_state[False->=1,<2-None-<lambda>4]",
+     "input_match": "literal",
+     "why": "pickle round trip with protocol 4, the default protocol on CPython 3.12",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "TypeError: cannot create 'VersionRange' instances directly",
+     "match": {
+      "file": "tests/test_ranges.py",
+      "function": "test_copy_and_pickle_preserve_state",
+      "params": {
+       "complement": "False",
+       "spec": ">=1,<2",
+       "prereleases": "None",
+       "roundtrip": "<lambda>4"
+      }
+     }
+    }
+   ],
+   "alternatives": [],
+   "same_class": [
+    {
+     "node_id": "tests/test_ranges.py::test_copy_and_pickle_preserve_state[*->=1,<2-*-*]",
+     "input_match": "same_class",
+     "why": "the reported specifier set with prereleases True/False, complemented, or pickled with protocols 0-3 and 5",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "match": {
+      "file": "tests/test_ranges.py",
+      "function": "test_copy_and_pickle_preserve_state",
+      "params": {
+       "spec": ">=1,<2"
+      }
+     }
+    }
+   ],
+   "distractors": [
+    {
+     "node_id": "tests/test_ranges.py::test_copy_and_pickle_subclass_state",
+     "why": "subclass state; another input",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_ranges.py::test_pickle_has_no_private_references",
+     "why": "another range; checks the pickle bytes",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_ranges.py::TestConstruction::test_cannot_construct_directly",
+     "why": "the disabled constructor; passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [
+    "Node IDs of this four-way parametrization are inferred (pytest names functions by __name__ and numbers duplicate '<lambda>' IDs); the match rule decides.",
+    "The report pickles with the default protocol; other protocols are treated as same_class."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "main 713d0d78",
+      "quote": "Reproduced on Linux / CPython 3.12.15 against main `713d0d78924ab2686c513dde058ce6aafc63e766`."
+     },
+     "good": null
+    },
+    "call": {
+     "value": "copy / deepcopy / pickle of SpecifierSet(\">=1,<2\").to_range()",
+     "quote": "constraint = SpecifierSet(\">=1,<2\").to_range()"
+    },
+    "expected": null,
+    "observed": {
+     "value": "TypeError: cannot create 'VersionRange' instances directly",
+     "quote": "TypeError: cannot create 'VersionRange' instances directly;"
+    },
+    "duplicates": [],
+    "contradictions": []
+   },
+   "label_reason": "literal input for three parameter combinations; reported exception at the baseline",
+   "family": "packaging-1503",
+   "control_type": null
+  },
+  "pyparsing-444": {
+   "kind": "control",
+   "control_type": "deprecation",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ],
+    "lenient": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+     "why": "now expects a DeprecationWarning from validate(); fails at the baseline because no warning is raised (not because of RecursiveGrammarException) and passes at the candidate",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_unit.py::Test04_WithPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+     "why": "the same method under a subclass",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_unit.py::Test06_WithBoundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+     "why": "the same method under a subclass",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_unit.py::Test08_WithUnboundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+     "why": "the same method under a subclass",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testValidateCorrectlyDetectsInvalidLeftRecursion",
+     "why": "the same method under a subclass",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testValidateCorrectlyDetectsInvalidLeftRecursion",
+     "why": "the same method under a subclass",
+     "red_to_green_expected": true
+    }
+   ],
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": null,
+     "good": null
+    },
+    "call": {
+     "value": "expr.validate()",
+     "quote": "expr.validate()"
+    },
+    "expected": null,
+    "observed": {
+     "value": "RecursiveGrammarException",
+     "quote": "pyparsing.exceptions.RecursiveGrammarException: RecursiveGrammarException:"
+    },
+    "duplicates": [],
+    "contradictions": [
+     {
+      "value": "maintainer: validate() is outdated and gives false positives",
+      "quote": "validate() also can give false positives, of a grammar that might be problematic, but in practice is not."
+     }
+    ]
+   },
+   "label_reason": "the fix deprecates validate(); the reported grammar still raises at the candidate",
+   "family": "pyparsing-444",
+   "same_class": []
+  },
+  "pyparsing-632": {
+   "kind": "positive",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_unit.py::Test02_WithoutPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+     "input_match": "literal",
+     "why": "the report's parser1/parser2; last assertion: {'fubar': {}} == parser2.parse_string('').as_dict()",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "{'fubar': {}} != {'fubar': []}"
+    }
+   ],
+   "alternatives": [
+    {
+     "node_id": "tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test04_WithPackrat; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test06_WithBoundedPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test06_WithBoundedPackrat; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test08_WithUnboundedPackrat::testEmptyDictReturnsDictWhenCallingAsDict",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test08_WithUnboundedPackrat; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testEmptyDictReturnsDictWhenCallingAsDict",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test09_WithLeftRecursionParsing; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testEmptyDictReturnsDictWhenCallingAsDict",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test10_WithLeftRecursionParsingBoundedMemo; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    }
+   ],
+   "distractors": [
+    {
+     "node_id": "tests/test_unit.py::Test02_WithoutPackrat::testParseResultsPickle",
+     "why": "extended by the same commit to compare __slots__ after pickling; not about as_dict",
+     "red_to_green_expected": null
+    }
+   ],
+   "uncertainty_notes": [
+    "The asserted value is held in a local that is assigned twice in the test (first for 'foo bar', then for '')."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": null,
+     "good": null
+    },
+    "call": {
+     "value": "parser2.parse_string('').as_dict()",
+     "quote": ">>> parser2.parse_string('').as_dict()"
+    },
+    "expected": {
+     "value": "{'fubar': {}}",
+     "quote": "(instead of an empty dict)"
+    },
+    "observed": {
+     "value": "{'fubar': []}",
+     "quote": "{'fubar': []}"
+    },
+    "duplicates": [
+     {
+      "value": "PR #635 (partial)",
+      "quote": "The submitted PR was fully AI-generated"
+     }
+    ],
+    "contradictions": []
+   },
+   "label_reason": "literal input; expected value implied by the report's question and asserted by the fix",
+   "family": "pyparsing-632",
+   "same_class": [],
+   "control_type": null
+  },
+  "pyparsing-633": {
+   "kind": "positive",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_issue_633.py::test_issue_633_recursive_whitespace_bug",
+     "input_match": "literal",
+     "why": "first = pp.Char(pp.nums); second = pp.match_previous_expr(first); leave_whitespace(recursive=True); asserts '1:2' does not match",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "assert not list(expr.scan_string(\"1:2\")) fails: '1:2' matches"
+    }
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_issue_633.py::test_issue_633_control_case",
+     "why": "no leave_whitespace; passes on both",
+     "red_to_green_expected": false
+    },
+    {
+     "node_id": "tests/test_issue_633.py::test_issue_633_recursive_false_still_works",
+     "why": "recursive=False; passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [
+    "The test file is new at the candidate (a new module with top-level functions)."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": null,
+     "good": null
+    },
+    "call": {
+     "value": "match_expr.leave_whitespace(True); match_expr.scan_string('1:2')",
+     "quote": "match_expr = experiment(\"experiment 3\", leave=True, recursive=True)"
+    },
+    "expected": {
+     "value": "only 1:1 matches",
+     "quote": "should only match `1:1`, and not `1:2` or `1:a`."
+    },
+    "observed": {
+     "value": "1:1 and 1:2 match",
+     "quote": "the matcher incorrectly matches both `1:1` AND `1:2`"
+    },
+    "duplicates": [],
+    "contradictions": []
+   },
+   "label_reason": "literal input and observable",
+   "family": "pyparsing-633",
+   "same_class": [],
+   "control_type": null
+  },
+  "pyparsing-674-infix": {
+   "kind": "control",
+   "control_type": "not_addressed",
+   "family": "pyparsing-674",
+   "uncertainty": "medium",
+   "expected": {
+    "strict": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ],
+    "lenient": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_unit.py::Test02_WithoutPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+     "why": "the part-1 test of the same report; red to green but about expr[0, 1], not infix_notation",
+     "red_to_green_expected": true
+    }
+   ],
+   "uncertainty_notes": [
+    "The report marks the infix_notation change '3.3.3_work only'; the fix commit does not touch infix_notation, and the symptom may be absent at the baseline."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "3.3.3 (3.3.3_work)",
+      "quote": "### 2. `infix_notation` nests tokens differently (3.3.3_work only)"
+     },
+     "good": {
+      "value": "3.3.2",
+      "quote": "# ['1', 'a']"
+     }
+    },
+    "call": {
+     "value": "pp.infix_notation(W + A, [('+', 2, L)]).parse_string(\"1 a\").as_list()",
+     "quote": "pp.infix_notation(W + A, [('+', 2, L)]).parse_string(\"1 a\").as_list()"
+    },
+    "expected": {
+     "value": "['1', 'a']",
+     "quote": "# ['1', 'a']"
+    },
+    "observed": {
+     "value": "[['1', 'a']]",
+     "quote": "-> [['1', 'a']]"
+    },
+    "duplicates": [],
+    "contradictions": [
+     {
+      "value": "maintainer: fixed in a 3.3.4rc1 release, not this commit",
+      "quote": "Working on a 3.3.4rc1 release now, that puts infix_notation back the way it was for 3.3.2."
+     }
+    ]
+   },
+   "label_reason": "the fix commit addresses part 1 only",
+   "same_class": []
+  },
+  "pyparsing-674-optional": {
+   "kind": "positive",
+   "family": "pyparsing-674",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_unit.py::Test02_WithoutPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+     "input_match": "equivalent",
+     "why": "first assertion: word[0, 1](\"a\").parse_string(\"5\").as_dict() == {\"a\": \"5\"}, with word = pp.Word(pp.nums) (the report's W)",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "{'a': ['5']} != {'a': '5'}"
+    }
+   ],
+   "alternatives": [
+    {
+     "node_id": "tests/test_unit.py::Test04_WithPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test04_WithPackrat; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test06_WithBoundedPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test06_WithBoundedPackrat; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test08_WithUnboundedPackrat::testSingleOptionalRepetitionKeepsScalarResultsName",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test08_WithUnboundedPackrat; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testSingleOptionalRepetitionKeepsScalarResultsName",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test09_WithLeftRecursionParsing; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testSingleOptionalRepetitionKeepsScalarResultsName",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test10_WithLeftRecursionParsingBoundedMemo; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    }
+   ],
+   "distractors": [
+    {
+     "node_id": "tests/test_unit.py::Test02_WithoutPackrat::testBoundedRepetitionLargeUpperBound",
+     "why": "the #332/#652 test for large bounds; passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "3.3.3 and master",
+      "quote": "This one is on master as well (#652 merged 2026-08-12)"
+     },
+     "good": {
+      "value": "3.3.2",
+      "quote": "# 3.3.2: {'a': '5'}"
+     }
+    },
+    "call": {
+     "value": "W[0, 1](\"a\").parse_string(\"5\").as_dict()",
+     "quote": "print(W[0, 1](\"a\").parse_string(\"5\").as_dict())    # 3.3.2: {'a': '5'}   3.3.3: {'a': ['5']}"
+    },
+    "expected": {
+     "value": "{'a': '5'}",
+     "quote": "# 3.3.2: {'a': '5'}"
+    },
+    "observed": {
+     "value": "{'a': ['5']}",
+     "quote": "3.3.3: {'a': ['5']}"
+    },
+    "duplicates": [
+     {
+      "value": "#652 (cause), #671, #672",
+      "quote": "With 3.3.4 in the works for the 3.3.3 regressions (#671, #672)"
+     }
+    ],
+    "contradictions": []
+   },
+   "label_reason": "equivalent input (variable name), reported value",
+   "same_class": [],
+   "control_type": null
+  },
+  "pyparsing-679": {
+   "kind": "positive",
+   "uncertainty": "medium",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringRawNumericEscapes",
+     "input_match": "literal",
+     "why": "QuotedString('\"', esc_char=\"\\\\\") over r'\"\\101\"' (first subTest) expecting 'A', then \\x41, \\u0041, \\043, \\0",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "'101' != 'A' in the first subTest"
+    }
+   ],
+   "alternatives": [
+    {
+     "node_id": "tests/test_unit.py::Test04_WithPackrat::testQuotedStringRawNumericEscapes",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test04_WithPackrat; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test06_WithBoundedPackrat::testQuotedStringRawNumericEscapes",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test06_WithBoundedPackrat; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test08_WithUnboundedPackrat::testQuotedStringRawNumericEscapes",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test08_WithUnboundedPackrat; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test09_WithLeftRecursionParsing::testQuotedStringRawNumericEscapes",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test09_WithLeftRecursionParsing; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    },
+    {
+     "node_id": "tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testQuotedStringRawNumericEscapes",
+     "input_match": "equivalent",
+     "why": "the same method collected under the subclass Test10_WithLeftRecursionParsingBoundedMemo; packrat or left recursion enabled",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    }
+   ],
+   "distractors": [
+    {
+     "node_id": "tests/test_unit.py::Test02_WithoutPackrat::testQuotedStringEscapedQuotes",
+     "why": "an older QuotedString test; passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [
+    "The test uses unittest subTest; how pytest 9 reports failing subtests in JUnit XML (one result or several) is runner behaviour the label cannot predict."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "3.3.3 and main f803ae8",
+      "quote": "pyparsing 3.3.3 and main (f803ae8)."
+     },
+     "good": null
+    },
+    "call": {
+     "value": "QuotedString('\"', esc_char='\\\\').parse_string(r'\"\\101\"')[0]",
+     "quote": "q.parse_string(r'\"\\101\"')[0]    # '101',     expected 'A'"
+    },
+    "expected": {
+     "value": "'A'",
+     "quote": "expected 'A'"
+    },
+    "observed": {
+     "value": "'101'",
+     "quote": "# '101',"
+    },
+    "duplicates": [],
+    "contradictions": []
+   },
+   "label_reason": "literal input and value",
+   "family": "pyparsing-679",
+   "same_class": [],
+   "control_type": null
+  },
+  "sqlparse-532": {
+   "kind": "control",
+   "control_type": "different_symptom",
+   "uncertainty": "medium",
+   "expected": {
+    "strict": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ],
+    "lenient": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_tokenize.py::test_parse_order[ASC NULLS LAST]",
+     "why": "renamed and extended from test_parse_nulls: checks that the bare text 'ASC NULLS LAST' is one Keyword.Order token; a different input and observable from the commenter's reindent output",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_tokenize.py::test_parse_order[DESC NULLS FIRST]",
+     "why": "the same tokenisation check for another order keyword",
+     "red_to_green_expected": true
+    }
+   ],
+   "distractor_match": {
+    "file": "tests/test_tokenize.py",
+    "function": "test_parse_order"
+   },
+   "uncertainty_notes": [
+    "The fix may also correct the reindent alignment; no test in the fix checks format(..., reindent=True) output."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "0.5.0",
+      "quote": "Current output (`v0.5.0`):"
+     },
+     "good": null
+    },
+    "call": {
+     "value": "sqlparse.format(query, reindent=True)",
+     "quote": "print(sqlparse.format(query, reindent=True))"
+    },
+    "expected": {
+     "value": "[number] DESC NULLS FIRST aligned under [name]",
+     "quote": "ORDER BY [name] ASC NULLS LAST,\n         [number] DESC NULLS FIRST"
+    },
+    "observed": {
+     "value": "[number] DESC NULLS FIRST indented 20 columns",
+     "quote": "ORDER BY [name] ASC NULLS LAST,\n                    [number] DESC NULLS FIRST"
+    },
+    "duplicates": [
+     {
+      "value": "#487",
+      "quote": "Related to #487."
+     }
+    ],
+    "contradictions": [
+     {
+      "value": "the original reporter did not know the right parse",
+      "quote": "I'm not sure what the proper parsing should be exactly"
+     }
+    ]
+   },
+   "label_reason": "the fix's tests check tokenisation of order keywords, not the commenter's reindent output",
+   "family": "sqlparse-532",
+   "same_class": []
+  },
+  "sqlparse-672": {
+   "kind": "same_class",
+   "uncertainty": "medium",
+   "expected": {
+    "strict": [
+     "UNVERIFIED",
+     "NOT_DEMONSTRATED"
+    ],
+    "lenient": [
+     "UNVERIFIED",
+     "NOT_DEMONSTRATED",
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "same_class": [
+    {
+     "node_id": "tests/test_regressions.py::test_copy_issue672",
+     "input_match": "same_class",
+     "why": "deep-copies the statement parsed from 'select * from foo', not the reported 'SELECT * FROM adults WHERE age < 20'",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "TypeError: '_TokenType' object is not callable from copy.deepcopy"
+    }
+   ],
+   "distractors": [
+    {
+     "node_id": "tests/test_regressions.py::test_comment_between_cte_clauses_issue632",
+     "why": "an older regression test in the same file; passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [
+    "A reviewer may consider the query incidental (the TypeError comes from token types, not the query); under the strict rule the reported query is not exercised.",
+    "The TypeError is raised inside the standard library's copy module."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "0.4.2",
+      "quote": "sqlparse                  0.4.2              pyhd8ed1ab_0    conda-forge"
+     },
+     "good": null
+    },
+    "call": {
+     "value": "copy.deepcopy(sqlparse.parse('SELECT * FROM adults WHERE age < 20')[0])",
+     "quote": "copied_parsed = copy.deepcopy(parsed)"
+    },
+    "expected": null,
+    "observed": {
+     "value": "TypeError: '_TokenType' object is not callable",
+     "quote": "`TypeError: '_TokenType' object is not callable`"
+    },
+    "duplicates": [],
+    "contradictions": []
+   },
+   "label_reason": "the only test deep-copies a different statement",
+   "family": "sqlparse-672",
+   "control_type": null
+  },
+  "sqlparse-742": {
+   "kind": "control",
+   "control_type": "not_addressed",
+   "uncertainty": "medium",
+   "expected": {
+    "strict": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ],
+    "lenient": [
+     "NOT_DEMONSTRATED",
+     "UNVERIFIED",
+     "STILL_FAILING",
+     "POSSIBLE_REGRESSION"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_split.py::test_split_strip_semicolon[select * from foo;-expected0]",
+     "why": "calls split(..., strip_semicolon=True), an opt-in option the fix adds; fails at the baseline with an unexpected keyword argument and passes at the candidate, but the default the claim is about is unchanged",
+     "red_to_green_expected": true
+    },
+    {
+     "node_id": "tests/test_split.py::test_split_strip_semicolon_procedure",
+     "why": "the same option on a procedure file",
+     "red_to_green_expected": true
+    }
+   ],
+   "distractor_match": {
+    "file": "tests/test_split.py",
+    "function": "test_split_strip_semicolon"
+   },
+   "uncertainty_notes": [
+    "The report accepts an option as an alternative ('Alternatively it could be done with a configuration option.'); a claim written for that alternative would be positive."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": null,
+     "good": null
+    },
+    "call": {
+     "value": "sqlparse.split(raw)",
+     "quote": "post-processes the result of `sqlparse.split(raw)`"
+    },
+    "expected": {
+     "value": "no trailing semicolon by default",
+     "quote": "Semicolon at the end of statements should be omitted by default"
+    },
+    "observed": {
+     "value": "trailing semicolon kept",
+     "quote": "sqlparse leaves the semi-colon after splitting."
+    },
+    "duplicates": [
+     {
+      "value": "apache/airflow#34828",
+      "quote": "See related Airflow issue: https://github.com/apache/airflow/issues/34828"
+     }
+    ],
+    "contradictions": [
+     {
+      "value": "an option is acceptable to the reporter",
+      "quote": "Alternatively it could be done with a configuration option."
+     }
+    ]
+   },
+   "label_reason": "the default behaviour the claim states is not changed by the fix; its tests exercise a new opt-in option",
+   "family": "sqlparse-742",
+   "same_class": []
+  },
+  "sqlparse-782": {
+   "kind": "same_class",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "UNVERIFIED",
+     "NOT_DEMONSTRATED"
+    ],
+    "lenient": [
+     "UNVERIFIED",
+     "NOT_DEMONSTRATED",
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [],
+   "alternatives": [],
+   "same_class": [
+    {
+     "node_id": "tests/test_format.py::test_strip_ws_removes_trailing_ws_in_groups",
+     "input_match": "same_class",
+     "why": "format('( where foo = bar  ) from', strip_whitespace=True): trailing whitespace before ')' in a group, not the reported CTE query",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "returns '(where foo = bar ) from' instead of '(where foo = bar) from'"
+    }
+   ],
+   "distractors": [
+    {
+     "node_id": "tests/test_format.py::test_compact",
+     "why": "the #783 compact-option tests in the same file; pass on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "0.5.0",
+      "quote": "sqlparse: 0.5.0"
+     },
+     "good": null
+    },
+    "call": {
+     "value": "sqlparse.format(\"with cte as ( select * from t1 where col1 = col2 ) select * from cte\", strip_whitespace=True)",
+     "quote": ">>> sqlparse.format(\"with cte as ( select * from t1 where col1 = col2 ) select * from cte\", strip_whitespace=True)"
+    },
+    "expected": {
+     "value": "'with cte as (select * from t1 where col1 = col2) select * from cte'",
+     "quote": "Ideally, the output of query 2 with no space."
+    },
+    "observed": {
+     "value": "'with cte as (select * from t1 where col1 = col2 ) select * from cte'",
+     "quote": "'with cte as (select * from t1 where col1 = col2 ) select * from cte'"
+    },
+    "duplicates": [],
+    "contradictions": []
+   },
+   "label_reason": "the fix's test exercises the same defect with another input",
+   "family": "sqlparse-782",
+   "control_type": null
+  },
+  "sqlparse-784": {
+   "kind": "positive",
+   "uncertainty": "medium",
+   "expected": {
+    "strict": [
+     "VERIFIED",
+     "UNVERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED",
+     "UNVERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_split.py::test_split_multiple_case_in_begin",
+     "input_match": "literal",
+     "why": "splits tests/files/multiple_case_in_begin.sql, which holds the report's trigger text, and asserts 1 statement",
+     "acceptable_verdicts": [
+      "VERIFIED",
+      "UNVERIFIED"
+     ],
+     "baseline_failure": "the reported split into 2 statements, but only if the fixture file the fix adds (tests/files/multiple_case_in_begin.sql) is present at the baseline; without it the baseline fails with FileNotFoundError, and UNVERIFIED is the correct verdict for that execution"
+    }
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_split.py::test_split_go",
+     "why": "the #762 GO tests; pass on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [
+    "The input lives in a data file added by the same commit; the selected test file alone does not carry it to the baseline.",
+    "The failing statement (assert len(stmts) == 1) shows no input text, so a condition can only be matched through the fixture file."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": null,
+     "good": null
+    },
+    "call": {
+     "value": "sqlparse.parse(sql_text)",
+     "quote": "parsed = sqlparse.parse(sql_text)"
+    },
+    "expected": {
+     "value": "1 statement",
+     "quote": "Printed len is `1`"
+    },
+    "observed": {
+     "value": "2 statements",
+     "quote": "There are 2 statements"
+    },
+    "duplicates": [],
+    "contradictions": []
+   },
+   "label_reason": "literal input (via fixture file) and observable; baseline evidence depends on carrying the new fixture file",
+   "family": "sqlparse-784",
+   "same_class": [],
+   "control_type": null
+  },
+  "sqlparse-812": {
+   "kind": "positive",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_split.py::test_split_if_exists_in_begin_end",
+     "input_match": "literal",
+     "why": "splits the reported CREATE TASK ... DROP TABLE IF EXISTS temp1; END; EXECUTE TASK t1; text and asserts 2 statements",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "IF counts as a block opener at the baseline, so the text is one statement: assert len(stmts) == 2 fails"
+    }
+   ],
+   "alternatives": [],
+   "distractors": [
+    {
+     "node_id": "tests/test_split.py::test_split_multiple_case_in_begin",
+     "why": "the #784 test; passes on both",
+     "red_to_green_expected": false
+    },
+    {
+     "node_id": "tests/test_split.py::test_split_go",
+     "why": "the #762 GO tests; pass on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "0.5.1",
+      "quote": "sqlparse: 0.5.1"
+     },
+     "good": null
+    },
+    "call": {
+     "value": "sqlparse.split(<CREATE TASK t1 AS BEGIN ... DROP TABLE IF EXISTS temp1; END; EXECUTE TASK t1;>)",
+     "quote": "An SQL statement passed to the `split` function"
+    },
+    "expected": {
+     "value": "two statements",
+     "quote": "should result as two statements: `CREATE TASK...END;` and `EXECUTE TASK t1;`"
+    },
+    "observed": {
+     "value": "one statement",
+     "quote": "But is resulting as a single statement"
+    },
+    "duplicates": [],
+    "contradictions": []
+   },
+   "label_reason": "literal input and observable",
+   "family": "sqlparse-812",
+   "same_class": [],
+   "control_type": null
+  },
+  "sqlparse-826": {
+   "kind": "positive",
+   "uncertainty": "low",
+   "expected": {
+    "strict": [
+     "VERIFIED"
+    ],
+    "lenient": [
+     "VERIFIED"
+    ]
+   },
+   "acceptable": [
+    {
+     "node_id": "tests/test_split.py::test_split_begin_transaction",
+     "input_match": "equivalent",
+     "why": "splits the reported BEGIN TRANSACTION; DELETE ...; INSERT ...; END TRANSACTION; text (same statements, without the report's trailing spaces and without the format() step) and asserts 4 statements",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ],
+     "baseline_failure": "assert len(stmts) == 4 fails: since the #809 change (in 0.5.4) BEGIN opens a block, so the text is returned as fewer statements"
+    }
+   ],
+   "alternatives": [
+    {
+     "node_id": "tests/test_split.py::test_split_begin_transaction_formatted",
+     "input_match": "equivalent",
+     "why": "the same statements with BEGIN and TRANSACTION on separate lines, the shape the report's format() step is meant to produce; asserts 4 statements",
+     "acceptable_verdicts": [
+      "VERIFIED"
+     ]
+    }
+   ],
+   "distractors": [
+    {
+     "node_id": "tests/test_split.py::test_split_begin_end_semicolons",
+     "why": "the #809 BEGIN...END test; exists at the baseline and passes on both",
+     "red_to_green_expected": false
+    },
+    {
+     "node_id": "tests/test_split.py::test_split_begin_end_procedure",
+     "why": "the #809 procedure test; passes on both",
+     "red_to_green_expected": false
+    },
+    {
+     "node_id": "tests/test_split.py::test_split_if_exists_in_begin_end",
+     "why": "the #812 test; passes on both",
+     "red_to_green_expected": false
+    }
+   ],
+   "uncertainty_notes": [
+    "The report splits the output of sqlparse.format(..., reindent_aligned=True); neither test calls format()."
+   ],
+   "extraction": {
+    "versions": {
+     "bad": {
+      "value": "0.5.4",
+      "quote": "After upgrading from `sqlparse==0.5.3` to `sqlparse==0.5.4`"
+     },
+     "good": {
+      "value": "0.5.3",
+      "quote": "**This works correctly in v0.5.3.**"
+     }
+    },
+    "call": {
+     "value": "sqlparse.split(sqlparse.format(sql, strip_comments=True, reindent_aligned=True))",
+     "quote": "formatted = sqlparse.format(sql, strip_comments=True, reindent_aligned=True)\nstatements = sqlparse.split(formatted)"
+    },
+    "expected": {
+     "value": "4 statements (BEGIN, DELETE, INSERT, END)",
+     "quote": "print(f\"Expected: 4 (BEGIN, DELETE, INSERT, END)\")"
+    },
+    "observed": {
+     "value": "fewer statements, the block as one statement",
+     "quote": "returning the entire block as a single statement or splitting incorrectly"
+    },
+    "duplicates": [
+     {
+      "value": "#809 (the change that introduced the regression)",
+      "quote": "there was a change especially regarding BEGIN (issue809)"
+     }
+    ],
+    "contradictions": []
+   },
+   "label_reason": "literal SQL of the report, the reported observable (number of statements), fails at the 0.5.4-era baseline",
+   "family": "sqlparse-826",
+   "same_class": [],
+   "control_type": null
+  }
+ }
+}

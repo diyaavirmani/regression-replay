@@ -1,8 +1,15 @@
-"""Three ranking strategies over one frozen pool and one query.
+"""Ranking strategies over one frozen pool and one query.
+
+Local (no request leaves the machine, no credentials needed):
 
 * ``changed_first``  tests the diff added or modified, in diff order, then the rest by ID.
 * ``bm25``           keyword ranking over the shared candidate text.
-* ``sie``            Superlinked Inference Engine ``/v1/score`` with a reranker model.
+
+Remote (one Superlinked Inference Engine request each):
+
+* ``sie``            SIE ``/v1/score`` with a reranker model.
+* ``hybrid``         reciprocal rank fusion of BM25 (identifiers kept whole) and the ``sie`` ranking (retrieval.py);
+                     it reuses an ``sie`` ranking already made for the same query, pool and exclusions.
 
 Every strategy receives exactly the same ``Candidate.rank_text()`` and the same query text.
 """
@@ -15,13 +22,25 @@ import socket
 import time
 from collections import Counter
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
-from urllib.request import Request, urlopen
+from urllib.parse import quote, urlparse
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .models import Candidate, CandidatePool, RankedEntry, Ranking, digest
 from .text import words
 
 SIE_BASE_URL = "https://api.superlinked.com"
+LOOPBACK = {"127.0.0.1", "localhost", "::1"}
+
+
+class _RefuseRedirect(HTTPRedirectHandler):
+    """urllib follows 301/302/303 and keeps the Authorization header on the new request; a redirect from the SIE
+    endpoint is answered as the error it is, so the key never reaches another address."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise HTTPError(req.full_url, code, f"refused to follow a redirect to {newurl[:200]}", headers, fp)
+
+
+_NO_REDIRECTS = build_opener(_RefuseRedirect)
 DEFAULT_MODEL = "Qwen/Qwen3-Reranker-4B"
 SIE_INSTRUCTION = ("Given a bug report about a code change, judge whether this existing automated test "
                    "exercises the reported behaviour and would fail on the buggy code.")
@@ -78,11 +97,12 @@ def changed_first(query: str, pool: CandidatePool, exclude: set[str] = frozenset
                    latency_ms=round((time.perf_counter() - start) * 1000, 3), excluded=sorted(exclude))
 
 
-def bm25_scores(query: str, docs: dict[str, str], k1: float = 1.5, b: float = 0.75) -> list[tuple[str, float]]:
-    terms = set(words(query))
+def bm25_scores(query: str, docs: dict[str, str], k1: float = 1.5, b: float = 0.75,
+                tokenize=words) -> list[tuple[str, float]]:
+    terms = set(tokenize(query))
     if not terms or not docs:
         raise RankingError("provide a query and a non-empty pool")
-    counts = {key: Counter(words(text)) for key, text in docs.items()}
+    counts = {key: Counter(tokenize(text)) for key, text in docs.items()}
     size = len(docs)
     average = sum(sum(c.values()) for c in counts.values()) / size or 1.0
     df = Counter(term for c in counts.values() for term in c)
@@ -142,16 +162,20 @@ class SieClient:
     """
 
     def __init__(self, api_key: str | None = None, base_url: str | None = None, timeout_s: float = SIE_TIMEOUT_S,
-                 opener=urlopen, *, max_wait_s: float = SIE_MAX_WAIT_S, max_rps: float = SIE_MAX_RPS,
+                 opener=None, *, max_wait_s: float = SIE_MAX_WAIT_S, max_rps: float = SIE_MAX_RPS,
                  sleep=time.sleep, clock=time.monotonic, on_state=None):
         self.api_key = api_key if api_key is not None else os.environ.get("SIE_API_KEY")
         self.base_url = (base_url or os.environ.get("SIE_BASE_URL") or SIE_BASE_URL).rstrip("/")
+        endpoint = urlparse(self.base_url)
+        if endpoint.scheme != "https" and not (endpoint.scheme == "http" and endpoint.hostname in LOOPBACK):
+            raise ValueError("the SIE endpoint must use https (plain http is accepted only on this machine's loopback "
+                             "address, for local test servers); the API key is sent with every request")
         if max_rps <= 0:
             raise ValueError("max_rps must be positive")
         self.timeout_s = timeout_s
         self.max_wait_s = max_wait_s
         self.max_rps = max_rps
-        self._open = opener
+        self._open = opener or _NO_REDIRECTS.open
         self._sleep = sleep
         self._clock = clock
         self._on_state = on_state
@@ -324,14 +348,47 @@ def sie(query: str, pool: CandidatePool, client: SieClient, model: str = DEFAULT
                    request_id=_header(headers, "x-sie-request-id") or _header(headers, "x-trace-id"), excluded=sorted(exclude))
 
 
+def hybrid(query: str, pool: CandidatePool, client: SieClient | None = None, model: str = DEFAULT_MODEL,
+           exclude: set[str] = frozenset(), sie_ranking: Ranking | None = None) -> Ranking:
+    """Reciprocal rank fusion of BM25 (identifiers kept whole) and the SIE reranker (``retrieval.fuse``). The SIE
+    ranking is reused when it was made for the same query, pool and exclusions; otherwise one request is sent. A
+    failed SIE request raises: a hybrid ranking is never BM25 alone."""
+    from .retrieval import FUSION_K, LEXICAL_MODEL, fuse, lexical_scores
+    start = time.perf_counter()
+    cands = _eligible(pool, set(exclude))
+    reuse = (sie_ranking is not None and sie_ranking.strategy == "sie" and sie_ranking.query_fingerprint == digest(query)
+             and sie_ranking.pool_fingerprint == pool.fingerprint() and sorted(sie_ranking.excluded) == sorted(exclude))
+    semantic = sie_ranking if reuse else sie(query, pool, client or SieClient(), model, exclude)
+    lexical = dict(lexical_scores(query, {c.id: c.rank_text() for c in cands}))
+    fused = fuse({"lexical": lexical, "rerank": {e.candidate_id: e.score for e in semantic.entries}})
+    entries = [RankedEntry(candidate_id=f.id, score=round(f.score, 8), rank=i) for i, f in enumerate(fused)]
+    return Ranking(strategy="hybrid", model=f"rrf(k={FUSION_K}; {LEXICAL_MODEL}; {semantic.model})",
+                   query_fingerprint=digest(query), pool_fingerprint=pool.fingerprint(), candidate_count=len(cands),
+                   entries=entries, latency_ms=round((time.perf_counter() - start) * 1000, 3),
+                   usage={"reused_sie_ranking": reuse, **({} if reuse else {"sie": semantic.usage})},
+                   request_id=None if reuse else semantic.request_id, excluded=sorted(exclude))
+
+
+LOCAL_STRATEGIES = ("changed_first", "bm25")
+REMOTE_STRATEGIES = ("sie", "hybrid")
+STRATEGIES = LOCAL_STRATEGIES + REMOTE_STRATEGIES
+
+
+def is_local(strategy: str) -> bool:
+    """True when the strategy runs on this machine only: no SIE request, no credentials, no credits."""
+    return strategy in LOCAL_STRATEGIES
+
+
 def rank(strategy: str, query: str, pool: CandidatePool, client: SieClient | None = None,
-         model: str = DEFAULT_MODEL, exclude: set[str] = frozenset()) -> Ranking:
+         model: str = DEFAULT_MODEL, exclude: set[str] = frozenset(), sie_ranking: Ranking | None = None) -> Ranking:
     if strategy == "changed_first":
         return changed_first(query, pool, exclude)
     if strategy == "bm25":
         return bm25(query, pool, exclude)
     if strategy == "sie":
         return sie(query, pool, client or SieClient(), model, exclude)
+    if strategy == "hybrid":
+        return hybrid(query, pool, client, model, exclude, sie_ranking=sie_ranking)
     raise RankingError(f"unknown strategy {strategy}")
 
 

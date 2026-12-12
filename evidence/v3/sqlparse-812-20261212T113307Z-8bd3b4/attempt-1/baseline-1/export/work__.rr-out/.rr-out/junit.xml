@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.237" timestamp="2026-12-12T12:10:51.730331+00:00" hostname="e1d583a2ec83"><testcase classname="tests.test_split" name="test_split_if_exists_in_begin_end" time="0.012"><failure message="AssertionError: assert 1 == 2&#10; +  where 1 = len(['CREATE TASK t1 AS\nBEGIN\n    CREATE OR REPLACE TABLE temp1;\n    DROP TABLE IF EXISTS temp1;\nEND;\nEXECUTE TASK t1;'])">def test_split_if_exists_in_begin_end():  # issue812
+        # IF EXISTS should not be confused with control flow IF
+        sql = """CREATE TASK t1 AS
+    BEGIN
+        CREATE OR REPLACE TABLE temp1;
+        DROP TABLE IF EXISTS temp1;
+    END;
+    EXECUTE TASK t1;"""
+        stmts = sqlparse.split(sql)
+&gt;       assert len(stmts) == 2
+E       AssertionError: assert 1 == 2
+E        +  where 1 = len(['CREATE TASK t1 AS\nBEGIN\n    CREATE OR REPLACE TABLE temp1;\n    DROP TABLE IF EXISTS temp1;\nEND;\nEXECUTE TASK t1;'])
+
+tests/test_split.py:222: AssertionError</failure></testcase></testsuite></testsuites>

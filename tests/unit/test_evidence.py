@@ -31,7 +31,7 @@ E   OverflowError: date value out of range</failure></testcase></testsuite></tes
 
 def write(tmp_path: Path, text: str, name="TEST-pkg.FooTest.xml") -> Path:
     path = tmp_path / name
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8", newline="\n")
     return path
 
 

@@ -1,0 +1,345 @@
+{
+  "attempt": {
+    "attempt": 1,
+    "candidate_id": "pytest:tests/test_ranges.py::test_pickle_has_no_private_references",
+    "selector": "tests/test_ranges.py::test_pickle_has_no_private_references",
+    "classname": "tests.test_ranges",
+    "name": "test_pickle_has_no_private_references",
+    "test_file": "tests/test_ranges.py",
+    "test_file_sha256": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+    "overlays": [
+      {
+        "path": "tests/test_ranges.py",
+        "kind": "test",
+        "applies_to": "baseline",
+        "sha256": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+        "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+        "diff": "--- baseline/tests/test_ranges.py\n+++ overlay/tests/test_ranges.py\n@@ -6,4 +6,6 @@\n \n import operator\n+import pickle\n+from copy import copy, deepcopy\n from typing import TYPE_CHECKING\n \n@@ -25,4 +27,6 @@\n if TYPE_CHECKING:\n     from collections.abc import Callable, Sequence\n+\n+    from typing_extensions import Self\n \n     from packaging._ranges import Interval\n@@ -2954,2 +2958,338 @@\n             admit_arbitrary=False\n         )\n+\n+\n+@pytest.mark.parametrize(\n+    \"roundtrip\",\n+    [\n+        copy,\n+        deepcopy,\n+        *[\n+            lambda r, protocol=protocol: pickle.loads(pickle.dumps(r, protocol))\n+            for protocol in range(pickle.HIGHEST_PROTOCOL + 1)\n+        ],\n+    ],\n+)\n+@pytest.mark.parametrize(\"prereleases\", [None, False, True])\n+@pytest.mark.parametrize(\n+    \"spec\", [\"\", \">=2,<1\", \">=1,<2\", \"===wat\", \"===1.0a1\", \">=2.0b1,<3\"]\n+)\n+@pytest.mark.parametrize(\"complement\", [False, True])\n+def test_copy_and_pickle_preserve_state(\n+    roundtrip: Callable[[VersionRange], VersionRange],\n+    prereleases: bool | None,\n+    spec: str,\n+    complement: bool,\n+) -> None:\n+    original = vr(spec, prereleases)\n+    if complement:\n+        original = ~original\n+    clone = roundtrip(original)\n+    assert clone is not original\n+    assert clone == original\n+    assert hash(clone) == hash(original)\n+    candidates = [\"wat\", \"1.0a1\", \"1.0\", \"1.5b1\", \"1.5\", \"2.0b1\", \"2.5\", \"3.0\"]\n+    assert [clone.contains(v) for v in candidates] == [\n+        original.contains(v) for v in candidates\n+    ]\n+    assert list(clone.filter(candidates)) == list(original.filter(candidates))\n+    assert (clone | original) == (original | original)\n+    assert (clone & original) == (original & original)\n+    assert ~clone == ~original\n+\n+\n+class DerivedRange(VersionRange):\n+    extra: list[int]\n+    owner: VersionRange\n+\n+\n+def test_copy_and_pickle_subclass_state() -> None:\n+    original = DerivedRange.from_bounds(\"1\", \"2\")\n+    assert isinstance(original, DerivedRange)\n+    original.extra = [1]\n+    original.owner = original\n+    shallow = copy(original)\n+    assert type(shallow) is DerivedRange\n+    assert shallow.extra is original.extra\n+    assert shallow.owner is original\n+    for clone in [deepcopy(original), pickle.loads(pickle.dumps(original))]:\n+        assert isinstance(clone, DerivedRange)\n+        assert clone == original\n+        assert clone.extra == original.extra\n+        assert clone.extra is not original.extra\n+        assert clone.owner is clone\n+\n+\n+def test_pickle_has_no_private_references() -> None:\n+    original = ~vr(\">1.0a1,!=1.5,<2\")\n+    data = pickle.dumps(original, pickle.HIGHEST_PROTOCOL)\n+    assert pickle.loads(data) == original\n+    assert b\"_ranges\" not in data\n+    assert b\"BoundaryVersion\" not in data\n+    assert b\"packaging.version\" not in data\n+\n+\n+class SlottedRange(VersionRange):\n+    __slots__ = (\"__label\", \"optional\", \"owner\")\n+    owner: VersionRange\n+\n+    def set_label(self, value: list[str]) -> None:\n+        self.__label = value\n+\n+    def get_label(self) -> list[str]:\n+        return self.__label\n+\n+\n+class InheritedSlottedRange(SlottedRange):\n+    __slots__ = (\"tag\",)\n+    tag: str\n+\n+\n+class MixedSlottedRange(SlottedRange):\n+    tag: str\n+\n+\n+class StateHookRange(VersionRange):\n+    label: list[str]\n+    owner: VersionRange\n+\n+    def __getstate__(self) -> tuple[list[str], VersionRange]:\n+        return self.label, self.owner\n+\n+    def __setstate__(self, state: tuple[list[str], VersionRange]) -> None:\n+        self.label, self.owner = state\n+\n+\n+@pytest.mark.parametrize(\n+    \"cls\", [SlottedRange, InheritedSlottedRange, MixedSlottedRange]\n+)\n+@pytest.mark.parametrize(\n+    \"roundtrip\",\n+    [\n+        copy,\n+        deepcopy,\n+        *[\n+            lambda r, protocol=protocol: pickle.loads(pickle.dumps(r, protocol))\n+            for protocol in range(2, pickle.HIGHEST_PROTOCOL + 1)\n+        ],\n+    ],\n+)\n+def test_copy_and_pickle_extra_slots(\n+    cls: type[SlottedRange], roundtrip: Callable[[VersionRange], VersionRange]\n+) -> None:\n+    original = cls.from_bounds(\"1\", \"2\")\n+    assert isinstance(original, SlottedRange)\n+    original.set_label([\"constraint\"])\n+    original.owner = original\n+    if isinstance(original, (InheritedSlottedRange, MixedSlottedRange)):\n+        original.tag = \"extra\"\n+    clone = roundtrip(original)\n+    assert isinstance(clone, SlottedRange)\n+    assert type(clone) is cls\n+    assert clone == original\n+    assert clone.get_label() == [\"constraint\"]\n+    assert not hasattr(clone, \"optional\")\n+    if isinstance(clone, (InheritedSlottedRange, MixedSlottedRange)):\n+        assert clone.tag == \"extra\"\n+    if roundtrip is copy:\n+        assert clone.get_label() is original.get_label()\n+        assert clone.owner is original\n+    else:\n+        assert clone.get_label() is not original.get_label()\n+        assert clone.owner is clone\n+\n+\n+@pytest.mark.parametrize(\n+    \"roundtrip\",\n+    [\n+        copy,\n+        deepcopy,\n+        *[\n+            lambda r, protocol=protocol: pickle.loads(pickle.dumps(r, protocol))\n+            for protocol in range(2, pickle.HIGHEST_PROTOCOL + 1)\n+        ],\n+    ],\n+)\n+def test_copy_and_pickle_state_hooks(\n+    roundtrip: Callable[[VersionRange], VersionRange],\n+) -> None:\n+    original = StateHookRange.from_bounds(\"1\", \"2\")\n+    assert isinstance(original, StateHookRange)\n+    original.label = [\"constraint\"]\n+    original.owner = original\n+    clone = roundtrip(original)\n+    assert isinstance(clone, StateHookRange)\n+    assert clone == original\n+    assert clone.label == [\"constraint\"]\n+    if roundtrip is copy:\n+        assert clone.label is original.label\n+        assert clone.owner is original\n+    else:\n+        assert clone.label is not original.label\n+        assert clone.owner is clone\n+\n+\n+@pytest.fixture(params=[\"copy\", \"deepcopy\", *range(2, pickle.HIGHEST_PROTOCOL + 1)])\n+def roundtrip_range(\n+    request: pytest.FixtureRequest,\n+) -> Callable[[VersionRange], VersionRange]:\n+    operation: object = request.param\n+\n+    def roundtrip(value: VersionRange) -> VersionRange:\n+        if operation == \"copy\":\n+            return copy(value)\n+        if operation == \"deepcopy\":\n+            return deepcopy(value)\n+        assert isinstance(operation, int)\n+\n+        result = pickle.loads(pickle.dumps(value, operation))\n+        assert isinstance(result, VersionRange)\n+        return result\n+\n+    return roundtrip\n+\n+\n+class CachedRange(VersionRange):\n+    \"\"\"Recreate a transient cache in __new__.\"\"\"\n+\n+    label: str\n+    cache: dict[str, str]\n+\n+    def __new__(cls, label: str = \"default\") -> Self:\n+        instance = cls.full()\n+        assert isinstance(instance, cls)\n+        instance.label = label\n+        instance.cache = {\"label\": label}\n+        return instance\n+\n+    def __getstate__(self) -> str:\n+        return self.label\n+\n+    def __setstate__(self, state: str) -> None:\n+        self.label = state\n+\n+\n+class PositionalCachedRange(CachedRange):\n+    def __getnewargs__(self) -> tuple[str]:\n+        return (self.label,)\n+\n+\n+class KeywordCachedRange(CachedRange):\n+    def __new__(cls, *, label: str) -> Self:\n+        return super().__new__(cls, label)\n+\n+    def __getnewargs_ex__(self) -> tuple[tuple[()], dict[str, str]]:\n+        return (), {\"label\": self.label}\n+\n+\n+@pytest.mark.parametrize(\n+    (\"cls\", \"args\", \"kwargs\"),\n+    [\n+        (CachedRange, (), {}),\n+        (PositionalCachedRange, (\"positional\",), {}),\n+        (KeywordCachedRange, (), {\"label\": \"keyword\"}),\n+    ],\n+)\n+def test_copy_and_pickle_recreate_transient_state(\n+    roundtrip_range: Callable[[VersionRange], VersionRange],\n+    cls: type[CachedRange],\n+    args: tuple[str, ...],\n+    kwargs: dict[str, str],\n+) -> None:\n+    original = cls(*args, **kwargs)\n+    original.cache[\"stale\"] = \"discard\"\n+\n+    clone = roundtrip_range(original)\n+\n+    assert isinstance(clone, CachedRange)\n+    assert type(clone) is cls\n+    assert clone == original\n+    assert clone.label == original.label\n+    assert clone.cache == {\"label\": original.label}\n+\n+\n+class SetstateRange(VersionRange):\n+    \"\"\"Restore the default dictionary and slots, then initialize a cache.\"\"\"\n+\n+    label: str\n+    cache: dict[str, bool]\n+\n+    def __setstate__(\n+        self, state: tuple[dict[str, object] | None, dict[str, object]]\n+    ) -> None:\n+        attributes, slots = state\n+        if attributes is not None:\n+            self.__dict__.update(attributes)\n+        for name, value in slots.items():\n+            setattr(self, name, value)\n+        self.cache = {}\n+\n+\n+@pytest.mark.parametrize(\"with_label\", [False, True])\n+def test_copy_and_pickle_preserve_default_setstate(\n+    roundtrip_range: Callable[[VersionRange], VersionRange], with_label: bool\n+) -> None:\n+    original = SetstateRange.from_bounds(\"1\", \"2\")\n+    assert isinstance(original, SetstateRange)\n+    if with_label:\n+        original.label = \"constraint\"\n+\n+    clone = roundtrip_range(original)\n+\n+    assert isinstance(clone, SetstateRange)\n+    assert clone == original\n+    assert clone.cache == {}\n+    if with_label:\n+        assert clone.label == \"constraint\"\n+\n+\n+class StaticStateRange(VersionRange):\n+    label: str\n+\n+    @staticmethod\n+    def __getstate__() -> dict[str, str]:\n+        return {\"label\": \"constraint\"}\n+\n+\n+class ClassStateRange(VersionRange):\n+    label: str\n+\n+    @classmethod\n+    def __getstate__(cls) -> dict[str, str]:\n+        return {\"label\": cls.__name__}\n+\n+\n+@pytest.mark.parametrize(\n+    (\"cls\", \"label\"),\n+    [(StaticStateRange, \"constraint\"), (ClassStateRange, \"ClassStateRange\")],\n+)\n+def test_copy_and_pickle_bind_getstate(\n+    roundtrip_range: Callable[[VersionRange], VersionRange],\n+    cls: type[StaticStateRange | ClassStateRange],\n+    label: str,\n+) -> None:\n+    original = cls.from_bounds(\"1\", \"2\")\n+\n+    clone = roundtrip_range(original)\n+\n+    assert isinstance(clone, (StaticStateRange, ClassStateRange))\n+    assert type(clone) is cls\n+    assert clone == original\n+    assert clone.label == label\n+\n+\n+class ReducedRange(VersionRange):\n+    def __reduce__(self) -> str | tuple[Callable[[], VersionRange], tuple[()]]:\n+        if self.is_empty:\n+            return \"REDUCED_EMPTY_RANGE\"\n+        return type(self).empty, ()\n+\n+\n+REDUCED_EMPTY_RANGE = ReducedRange.empty()\n+\n+\n+def test_copy_and_pickle_preserve_custom_reduction(\n+    roundtrip_range: Callable[[VersionRange], VersionRange],\n+) -> None:\n+    assert roundtrip_range(ReducedRange.full()).is_empty\n+    assert roundtrip_range(REDUCED_EMPTY_RANGE) is REDUCED_EMPTY_RANGE\n"
+      }
+    ],
+    "services": [],
+    "selected_by": "bm25",
+    "selection_reason": "rank 1 of 368 by bm25 (bm25(k1=1.5,b=0.75))",
+    "guided": false
+  },
+  "decision": {
+    "verdict": "UNVERIFIED",
+    "reasons": [
+      "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+    ],
+    "proves": [],
+    "does_not_prove": [
+      "copy, deepcopy and pickle.loads(pickle.dumps(...)) of SpecifierSet(\">=1,<2\").to_range() do not raise TypeError",
+      "subclasses and complemented ranges",
+      "other specifier sets than >=1,<2"
+    ],
+    "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+    "missing_evidence": [
+      "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report"
+    ],
+    "rules": "3",
+    "proof": [],
+    "versions": {
+      "workflow": "1",
+      "rules": "3",
+      "evidence_schema": "1",
+      "claim_fingerprint": "c55d9cc265d0b13ebb107897cd6771bfcd3f9c7c23e9014100b2248bf189598c"
+    }
+  },
+  "runs": [
+    {
+      "side": "baseline",
+      "repeat": 1,
+      "revision": "ecf963ad0dccf246d1e774c7ede599241e9205b0",
+      "selector": "tests/test_ranges.py::test_pickle_has_no_private_references",
+      "test_file": "tests/test_ranges.py",
+      "test_file_sha256": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+      "overlay_digest": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+      "started_at": "2026-12-12T12:16:35.317+00:00",
+      "finished_at": "2026-12-12T12:16:42.951+00:00",
+      "duration_s": 7.634,
+      "exit_code": 1,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "b7ed1344a0833a5c85cf0bf7a1e70a07e7e6778637b695a4ebb14f714e989b9c"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_ranges",
+          "name": "test_pickle_has_no_private_references",
+          "status": "failed",
+          "duration_s": 0.002,
+          "failure_type": "AttributeError",
+          "failure_message": "AttributeError: Can't get local object '_make_below_after_locals.<locals>.below'",
+          "failure_location": "test_ranges.py:3025",
+          "failing_line": "data = pickle.dumps(original, pickle.HIGHEST_PROTOCOL)",
+          "production_frames": [],
+          "trace_excerpt": "def test_pickle_has_no_private_references() -> None:\n        original = ~vr(\">1.0a1,!=1.5,<2\")\n>       data = pickle.dumps(original, pickle.HIGHEST_PROTOCOL)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: Can't get local object '_make_below_after_locals.<locals>.below'\n\noriginal   = <VersionRange '(-inf, 1.0a1[AFTER_POSTS]] | [1.5, 1.5[AFTER_LOCALS]] | [2.dev0, +inf)'>\n\ntests/test_ranges.py:3025: AttributeError",
+          "assertion": {
+            "location": "test_ranges.py:3025",
+            "source_sha256": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+            "statement": "data = pickle.dumps(original, pickle.HIGHEST_PROTOCOL)",
+            "message": "Can't get local object '_make_below_after_locals.<locals>.below'",
+            "bindings": {},
+            "parameter": null,
+            "inputs": [],
+            "unresolved": []
+          }
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/packaging/__init__.py",
+        "files": {
+          "__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+          "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+          "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+          "_parser.py": "8f86bec4c6d5926f6f073387fab3f17b0786428f129eac2b1d12f92646a06e5b",
+          "_ranges.py": "1e6d00bce31505552a855ae70e16a8a4ccc820e867aa80b0a19fe0c79c2dd42f",
+          "_structures.py": "eb48d16c5efca7ccf930a9cd77a700a6b80e69d0891d5d03966526441a8565cb",
+          "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+          "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+          "direct_url.py": "157ef6c93b2b7a5d7d7407727b254b2e6c3ae6dd0a0005982034117a6503c664",
+          "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+          "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+          "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+          "markers.py": "90f555c6cac159265ada11560175799a4b829ff0aae5d4e2576086332a69c7d7",
+          "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+          "pylock.py": "f191adeb910c3cddd5a00eb03334d36e571f236d53a9eef227b508320f29314c",
+          "ranges.py": "708c33d49120bb4166b76f8055b928fb4cb09654c944c4e2551bcd91bc573543",
+          "requirements.py": "b1746da2ded0b813f36003af597e64a687444a3e1e9f8cae37b71e0aacb36cea",
+          "specifiers.py": "759230370282f3fcb33587f085e50bd06c84fe5c09dfd79e944d64f13f2e3457",
+          "tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+          "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+          "version.py": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+        }
+      },
+      "problems": [],
+      "status": "failed",
+      "failure_match": false,
+      "failure_match_reason": "expected ['TypeError'], observed AttributeError",
+      "artifacts": "./attempt-1/baseline-1",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 1,
+      "revision": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+      "selector": "tests/test_ranges.py::test_pickle_has_no_private_references",
+      "test_file": "tests/test_ranges.py",
+      "test_file_sha256": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+      "overlay_digest": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+      "started_at": "2026-12-12T12:16:45.708+00:00",
+      "finished_at": "2026-12-12T12:16:53.056+00:00",
+      "duration_s": 7.347,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "8bf73771901bc342192f169929bb7db160c3009173e39220e1af147fe9c5a582"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_ranges",
+          "name": "test_pickle_has_no_private_references",
+          "status": "passed",
+          "duration_s": 0.001,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/packaging/__init__.py",
+        "files": {
+          "__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+          "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+          "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+          "_parser.py": "8f86bec4c6d5926f6f073387fab3f17b0786428f129eac2b1d12f92646a06e5b",
+          "_ranges.py": "1e6d00bce31505552a855ae70e16a8a4ccc820e867aa80b0a19fe0c79c2dd42f",
+          "_structures.py": "eb48d16c5efca7ccf930a9cd77a700a6b80e69d0891d5d03966526441a8565cb",
+          "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+          "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+          "direct_url.py": "157ef6c93b2b7a5d7d7407727b254b2e6c3ae6dd0a0005982034117a6503c664",
+          "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+          "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+          "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+          "markers.py": "90f555c6cac159265ada11560175799a4b829ff0aae5d4e2576086332a69c7d7",
+          "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+          "pylock.py": "f191adeb910c3cddd5a00eb03334d36e571f236d53a9eef227b508320f29314c",
+          "ranges.py": "ae1901a81803e66071aac64b76e907f7ca947b200562bdd69b98d3fc0fb4250c",
+          "requirements.py": "b1746da2ded0b813f36003af597e64a687444a3e1e9f8cae37b71e0aacb36cea",
+          "specifiers.py": "759230370282f3fcb33587f085e50bd06c84fe5c09dfd79e944d64f13f2e3457",
+          "tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+          "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+          "version.py": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-1",
+      "observations": []
+    },
+    {
+      "side": "baseline",
+      "repeat": 2,
+      "revision": "ecf963ad0dccf246d1e774c7ede599241e9205b0",
+      "selector": "tests/test_ranges.py::test_pickle_has_no_private_references",
+      "test_file": "tests/test_ranges.py",
+      "test_file_sha256": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+      "overlay_digest": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+      "started_at": "2026-12-12T12:16:55.852+00:00",
+      "finished_at": "2026-12-12T12:17:03.801+00:00",
+      "duration_s": 7.949,
+      "exit_code": 1,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "5f896f4605c96e624785b1f46225b1fdba1b630ec6a4fbcdfb42bbf497f291ab"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_ranges",
+          "name": "test_pickle_has_no_private_references",
+          "status": "failed",
+          "duration_s": 0.001,
+          "failure_type": "AttributeError",
+          "failure_message": "AttributeError: Can't get local object '_make_below_after_locals.<locals>.below'",
+          "failure_location": "test_ranges.py:3025",
+          "failing_line": "data = pickle.dumps(original, pickle.HIGHEST_PROTOCOL)",
+          "production_frames": [],
+          "trace_excerpt": "def test_pickle_has_no_private_references() -> None:\n        original = ~vr(\">1.0a1,!=1.5,<2\")\n>       data = pickle.dumps(original, pickle.HIGHEST_PROTOCOL)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: Can't get local object '_make_below_after_locals.<locals>.below'\n\noriginal   = <VersionRange '(-inf, 1.0a1[AFTER_POSTS]] | [1.5, 1.5[AFTER_LOCALS]] | [2.dev0, +inf)'>\n\ntests/test_ranges.py:3025: AttributeError",
+          "assertion": {
+            "location": "test_ranges.py:3025",
+            "source_sha256": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+            "statement": "data = pickle.dumps(original, pickle.HIGHEST_PROTOCOL)",
+            "message": "Can't get local object '_make_below_after_locals.<locals>.below'",
+            "bindings": {},
+            "parameter": null,
+            "inputs": [],
+            "unresolved": []
+          }
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/packaging/__init__.py",
+        "files": {
+          "__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+          "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+          "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+          "_parser.py": "8f86bec4c6d5926f6f073387fab3f17b0786428f129eac2b1d12f92646a06e5b",
+          "_ranges.py": "1e6d00bce31505552a855ae70e16a8a4ccc820e867aa80b0a19fe0c79c2dd42f",
+          "_structures.py": "eb48d16c5efca7ccf930a9cd77a700a6b80e69d0891d5d03966526441a8565cb",
+          "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+          "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+          "direct_url.py": "157ef6c93b2b7a5d7d7407727b254b2e6c3ae6dd0a0005982034117a6503c664",
+          "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+          "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+          "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+          "markers.py": "90f555c6cac159265ada11560175799a4b829ff0aae5d4e2576086332a69c7d7",
+          "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+          "pylock.py": "f191adeb910c3cddd5a00eb03334d36e571f236d53a9eef227b508320f29314c",
+          "ranges.py": "708c33d49120bb4166b76f8055b928fb4cb09654c944c4e2551bcd91bc573543",
+          "requirements.py": "b1746da2ded0b813f36003af597e64a687444a3e1e9f8cae37b71e0aacb36cea",
+          "specifiers.py": "759230370282f3fcb33587f085e50bd06c84fe5c09dfd79e944d64f13f2e3457",
+          "tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+          "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+          "version.py": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+        }
+      },
+      "problems": [],
+      "status": "failed",
+      "failure_match": false,
+      "failure_match_reason": "expected ['TypeError'], observed AttributeError",
+      "artifacts": "./attempt-1/baseline-2",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 2,
+      "revision": "46167dcdb1c8ae42c2dd72d3fdb91564be65a0db",
+      "selector": "tests/test_ranges.py::test_pickle_has_no_private_references",
+      "test_file": "tests/test_ranges.py",
+      "test_file_sha256": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+      "overlay_digest": "996deecf5d747c1de8cb76690595b8f49878f3b1b4b91b463801ff77c1492d55",
+      "started_at": "2026-12-12T12:17:06.481+00:00",
+      "finished_at": "2026-12-12T12:17:14.171+00:00",
+      "duration_s": 7.69,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "60115fd846e436c1ed0979a2a3a67215ff8f706c4a370734c43f9a2c293b5c58"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_ranges",
+          "name": "test_pickle_has_no_private_references",
+          "status": "passed",
+          "duration_s": 0.002,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/packaging/__init__.py",
+        "files": {
+          "__init__.py": "bd88511068f82d7a5ecc0cc6f9cf4d519b6e3cc2828ac6e88d51acfda806e65e",
+          "_elffile.py": "01fad840bc2d83297b1f2cb3be54c1314aa76b13c3b3a60b4b738e8a7de5d0e7",
+          "_manylinux.py": "f82a68151c0f950ef235e04045f4a476a0909fb32385fb75f570930f69110486",
+          "_musllinux.py": "e4bf2603703b17e280f7fae10a5017586d362d015cef2d632b99d64b8337b3f3",
+          "_parser.py": "8f86bec4c6d5926f6f073387fab3f17b0786428f129eac2b1d12f92646a06e5b",
+          "_ranges.py": "1e6d00bce31505552a855ae70e16a8a4ccc820e867aa80b0a19fe0c79c2dd42f",
+          "_structures.py": "eb48d16c5efca7ccf930a9cd77a700a6b80e69d0891d5d03966526441a8565cb",
+          "_tokenizer.py": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+          "dependency_groups.py": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b",
+          "direct_url.py": "157ef6c93b2b7a5d7d7407727b254b2e6c3ae6dd0a0005982034117a6503c664",
+          "errors.py": "7ed0edac73bb994d36983b3ff7d4a8fecc7f0122a629ba86bbe1f9cb399546c6",
+          "licenses/__init__.py": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0",
+          "licenses/_spdx.py": "3535b48e8ea739daed1fed42f5a1814f5e6537516f749fb04846c75766a32c68",
+          "markers.py": "90f555c6cac159265ada11560175799a4b829ff0aae5d4e2576086332a69c7d7",
+          "metadata.py": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d",
+          "pylock.py": "f191adeb910c3cddd5a00eb03334d36e571f236d53a9eef227b508320f29314c",
+          "ranges.py": "ae1901a81803e66071aac64b76e907f7ca947b200562bdd69b98d3fc0fb4250c",
+          "requirements.py": "b1746da2ded0b813f36003af597e64a687444a3e1e9f8cae37b71e0aacb36cea",
+          "specifiers.py": "759230370282f3fcb33587f085e50bd06c84fe5c09dfd79e944d64f13f2e3457",
+          "tags.py": "7c1832ec00bd2d71a72ba8f11e58d6b8b76bf39f26c2c6fcab188523e1bcbc54",
+          "utils.py": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+          "version.py": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-2",
+      "observations": []
+    }
+  ]
+}

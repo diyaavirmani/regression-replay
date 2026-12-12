@@ -43,7 +43,7 @@ EVAL_COLUMNS = ["case_id", "query_id", "repository", "source_url", "baseline_sha
 
 
 def load_json(path: Path):
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def labels() -> dict:
@@ -59,12 +59,12 @@ def pool_for(case: dict, work: Path, cache: Path) -> CandidatePool:
     cache.mkdir(parents=True, exist_ok=True)
     cached = cache / f"{case['id']}.json"
     if cached.exists():
-        return CandidatePool.model_validate_json(cached.read_text())
+        return CandidatePool.model_validate_json(cached.read_text(encoding="utf-8"))
     profile = load_profile(ROOT / case["profile"])
     repo = Repo(work / case["repo"])
     pool = discover(repo, profile, repo.resolve(case["baseline"]), repo.resolve(case["candidate"]), None,
                     Path(tempfile.mkdtemp(prefix="rr-eval-")))
-    cached.write_text(pool.model_dump_json(indent=2))
+    cached.write_text(pool.model_dump_json(indent=2), encoding="utf-8", newline="\n")
     return pool
 
 
@@ -103,8 +103,8 @@ def cmd_rank(args) -> int:
     out = RESULTS / "ranking.json"
     previous = load_json(out) if out.exists() and args.append else {"runs": []}
     previous["runs"].append({"measured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rows": rows})
-    out.write_text(json.dumps(previous, indent=2))
-    with (RESULTS / "ranking.csv").open("w", newline="") as fh:
+    out.write_text(json.dumps(previous, indent=2), encoding="utf-8", newline="\n")
+    with (RESULTS / "ranking.csv").open("w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh)
         writer.writerow(["query_id", "role", "strategy", "status", "model", "pool", "top1", "top1_hit", "label_rank", "latency_ms"])
         for r in rows:
@@ -249,7 +249,7 @@ def evidence_rows(entry: dict) -> list[dict]:
             "infrastructure_failure": infra, "red_to_green_verdict": red_to_green(side_runs),
             "test_file_sha256": att["test_file_sha256"], "evidence_path": f"evidence/{entry['run_id']}/attempt-{att['attempt']}",
             "run_id": entry["run_id"]})
-    events = [json.loads(x) for x in (run_dir / "events.jsonl").read_text().splitlines()]
+    events = [json.loads(x) for x in (run_dir / "events.jsonl").read_text(encoding="utf-8").splitlines()]
     approved = [e for e in events if e["state"] == "APPROVED"]
     verified = [e for e in events if e["state"] == "VERIFYING" and e.get("detail") == "VERIFIED"]
     if approved and verified and rows and rows[-1]["verdict"] == "VERIFIED":
@@ -393,14 +393,14 @@ def cmd_metrics(args) -> int:
     comparison = compare_verifiers(rows)
     metrics["verifier_comparison"] = {k: v for k, v in comparison.items() if k != "distinct_level"} | {
         "distinct_level": {k: v for k, v in comparison["distinct_level"].items() if k != "examples_detail"}}
-    (RESULTS / "verifier_comparison.json").write_text(json.dumps(comparison, indent=2))
-    (RESULTS / "verifier_comparison.md").write_text(verifier_markdown(comparison) + "\n")
-    with (RESULTS / "evaluation.csv").open("w", newline="") as fh:
+    (RESULTS / "verifier_comparison.json").write_text(json.dumps(comparison, indent=2), encoding="utf-8", newline="\n")
+    (RESULTS / "verifier_comparison.md").write_text(verifier_markdown(comparison) + "\n", encoding="utf-8", newline="\n")
+    with (RESULTS / "evaluation.csv").open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=EVAL_COLUMNS, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
-    (RESULTS / "evaluation.json").write_text(json.dumps(rows, indent=2))
-    (RESULTS / "metrics.json").write_text(json.dumps(metrics, indent=2))
+    (RESULTS / "evaluation.json").write_text(json.dumps(rows, indent=2), encoding="utf-8", newline="\n")
+    (RESULTS / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8", newline="\n")
     print(json.dumps(metrics, indent=2))
     return 0
 
@@ -477,12 +477,12 @@ def cmd_readme(args) -> int:
     rows = load_json(RESULTS / "evaluation.json")
     block = results_markdown(metrics, rows)
     readme = ROOT / "README.md"
-    text = readme.read_text()
+    text = readme.read_text(encoding="utf-8")
     if START not in text or END not in text:
         print(block)
         return 0
     head, rest = text.split(START, 1)
-    readme.write_text(head + block + rest.split(END, 1)[1])
+    readme.write_text(head + block + rest.split(END, 1)[1], encoding="utf-8", newline="\n")
     print("README results block updated")
     return 0
 
@@ -504,7 +504,7 @@ def cmd_index(args) -> int:
     sys.path.insert(0, str(ROOT / "benchmarks"))
     from evidence_index import build
     out = ROOT / "evidence" / "index.html"
-    out.write_text(build(ROOT))
+    out.write_text(build(ROOT), encoding="utf-8", newline="\n")
     print(f"wrote {out.relative_to(ROOT)}")
     return 0
 

@@ -1,0 +1,38 @@
+# Evaluation v3 claim markdown-1713 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/markdown/1713.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "Python-Markdown/markdown"
+source_url = "https://github.com/Python-Markdown/markdown/issues/1713"
+issue_title = "fenced_code + attr_list: boolean options like linenums crash with \"cannot serialize\" when codehilite is not enabled"
+reported_symptom = '''
+With `fenced_code` and `attr_list` enabled but `codehilite` not enabled, any of the boolean options on a fenced block crashes:
+| `linenums=true` | `cannot serialize True (type bool)` |'''
+triggering_input = '''
+markdown.markdown(src, extensions=["fenced_code", "attr_list"])
+| `linenums=true` | `cannot serialize True (type bool)` |'''
+expected_behavior = '''
+but it probably shouldn't raise.
+- `value == True` => `key="key"`'''
+affected_component = "markdown.extensions.fenced_code (attributes written without codehilite)"
+observable_assertion = "a fenced block with {.lang linenums=true}, rendered with fenced_code and attr_list but not codehilite, does not raise TypeError"
+uncertainty = [
+  "The report's first example is a bare `linenums`; this claim is the `linenums=true` row of its table.",
+  "The reporter did not say which output is right; a maintainer comment says True should be written as key=\"key\".",
+]
+out_of_scope = [
+  "bare linenums, guess_lang and noclasses",
+  "output with codehilite enabled",
+]
+
+[expected_failure]
+observable = "exception_raised"
+exception_types = ["TypeError"]
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported boolean option written as linenums=true"
+any_of = [
+  "linenums=true",
+]

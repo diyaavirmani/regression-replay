@@ -1,0 +1,60 @@
+self = <tests.test_requirements.TestRequirementParsing object at 0x7f03ee2cd1f0>
+
+    def test_error_when_marker_too_deeply_nested(self) -> None:
+        # Deep nesting must be reported as InvalidRequirement, not RecursionError.
+        marker = "(" * 10_000 + 'python_version >= "3"' + ")" * 10_000
+        with pytest.raises(InvalidRequirement, match="nested more than"):
+>           Requirement(f"name; {marker}")
+
+marker     = '(((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((...))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))'
+self       = <tests.test_requirements.TestRequirementParsing object at 0x7f03ee2cd1f0>
+
+tests/test_requirements.py:317: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/rr-site/packaging/requirements.py:115: in __init__
+    parsed = _parse_requirement(requirement_string)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        requirement_string = 'name; (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((...))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))'
+        self       = <[AttributeError("'Requirement' object has no attribute 'name'") raised in repr()] Requirement object at 0x7f03ef28aca0>
+/tmp/rr-site/packaging/_parser.py:113: in parse_requirement
+    return _parse_requirement(Tokenizer(source, rules=DEFAULT_RULES))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        source     = 'name; (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((...))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))'
+/tmp/rr-site/packaging/_parser.py:131: in _parse_requirement
+    url, specifier, marker = _parse_requirement_details(tokenizer)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        extras     = []
+        name       = 'name'
+        name_token = Token(name='IDENTIFIER', text='name', position=0)
+        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>
+/tmp/rr-site/packaging/_parser.py:177: in _parse_requirement_details
+    marker = _parse_requirement_marker(
+        marker     = None
+        specifier  = ''
+        specifier_start = 4
+        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>
+        url        = ''
+/tmp/rr-site/packaging/_parser.py:205: in _parse_requirement_marker
+    marker = _parse_marker(tokenizer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+        expected   = 'semicolon (after name with no version specifier)'
+        span_start = 4
+        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>
+/tmp/rr-site/packaging/_parser.py:373: in _parse_marker
+    expression: MarkerList = [_parse_marker_atom(tokenizer)]
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>
+/tmp/rr-site/packaging/_parser.py:396: in _parse_marker_atom
+    marker: MarkerAtom = _parse_marker(tokenizer)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>
+/tmp/rr-site/packaging/_parser.py:373: in _parse_marker
+    expression: MarkerList = [_parse_marker_atom(tokenizer)]
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RecursionError: maximum recursion depth exceeded
+        tokenizer  = <packaging._tokenizer.Tokenizer object at 0x7f03eec82680>
+!!! Recursion detected (same locals & position)
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_requirements.py::TestRequirementParsing::test_error_when_marker_too_deeply_nested
+============================== 1 failed in 0.60s ===============================

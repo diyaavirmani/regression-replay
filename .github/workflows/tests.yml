@@ -1,8 +1,10 @@
 name: offline tests
 
+# Runs on every branch push (topic branches included) and on pull requests. Nothing here deploys: the Pages
+# deployment lives in pages.yml and only runs from main. Actions are pinned to commit SHAs (tag in the comment).
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
 
 permissions:
@@ -14,15 +16,167 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       matrix:
-        python: ["3.11", "3.12", "3.13"]
+        python: ["3.11", "3.12", "3.13", "3.14"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: git config --global user.email ci@example.invalid && git config --global user.name ci
       - run: python -m pytest -q
-      # Independent re-check of every recorded replay from committed evidence (no keys, Docker or clones).
+      # Deterministic offline recompute of every recorded replay from committed evidence, with integrity checks
+      # (no keys, Docker or clones).
       - run: python benchmarks/recheck.py
+      - run: python site/build.py --out _site --check
+
+  package:
+    # The wheel and sdist build, and the installed wheel works outside the source tree with its bundled drivers.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build
+      - run: python -m build --outdir "$RUNNER_TEMP/dist" .
+      - name: Install the wheel into a clean environment and run it from outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m venv clean
+          clean/bin/python -m pip install dist/*.whl
+          clean/bin/rr --version
+          clean/bin/python -I -c "import regression_replay, pathlib; p = pathlib.Path(regression_replay.__file__).parent; assert 'site-packages' in str(p), p; [print(f, (p / f).stat().st_size) for f in ('adapters/assets/pytest_driver.py', 'adapters/assets/resolve-dependencies.gradle', 'investigate/assets/scenario_driver.py')]"
+          clean/bin/rr demo-blocked --runs-dir runs > demo-blocked.json && tail -4 demo-blocked.json
+
+  container:
+    # Real Docker containers on FIXTURE code only (tests/fixtures/cli_a15.py), with labelled test-harness approvals:
+    # rr prepare (networked, PyPI, into a scratch cache volume), plan, approve, run, recheck. No upstream repository,
+    # no SIE key, nothing deployed.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: git config --global user.email ci@example.invalid && git config --global user.name ci
+      - run: docker version
+      - run: python -m pytest -q -rA tests/container
+        env:
+          RR_CONTAINER_TESTS: "1"
+
+  browser:
+    # Every browser suite in tests/browser, in headless Chromium (Playwright 1.64.1), against the dashboard built from
+    # this commit and served on 127.0.0.1. Every expected figure is read from the built data. Nothing is deployed.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          fetch-depth: 0  # the site shows the commit that first added each run's evidence, as in pages.yml
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python site/build.py --out "$RUNNER_TEMP/site"
+      - name: Install Playwright 1.64.1 and its Chromium
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm install --no-save --no-package-lock playwright@1.64.1
+          npx playwright install --with-deps chromium
+      - name: Run every browser suite
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site" > /dev/null 2>&1 &
+          sleep 2
+          status=0
+          for f in tests/browser/*.cjs; do
+            echo "== $f"
+            if PLAYWRIGHT="$RUNNER_TEMP/node_modules/playwright" node "$f" http://127.0.0.1:8765/ > out.txt 2>&1; then rc=0; else rc=$?; fi
+            grep -v '^ok ' out.txt || true
+            echo "$(grep -c '^ok ' out.txt) lines marked ok, exit $rc"
+            if [ "$rc" -ne 0 ]; then status=1; fi
+          done
+          exit $status
+
+  windows:
+    # The offline proof must also work on an ordinary Windows machine. GitHub's Windows runners check files out with
+    # core.autocrlf=true and use the cp1252 default text encoding, as many Windows machines do. "default" keeps the
+    # runner's own Git settings; "crlf" sets CRLF conversion explicitly before any file is checked out. The checkout
+    # path contains spaces. Integrity checks stay strict: the same recorded SHA-256 digests are verified.
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        checkout: ["default", "crlf"]
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: "rr proof"
+    steps:
+      - name: Force CRLF conversion before checkout
+        if: matrix.checkout == 'crlf'
+        working-directory: ${{ github.workspace }}
+        run: |
+          git config --global core.autocrlf true
+          git config --global core.eol crlf
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          path: "rr proof"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Show the checkout settings this job tests
+        run: |
+          "core.autocrlf=$(git config --get core.autocrlf) core.eol=$(git config --get core.eol)"
+          python -c "import locale, sys; print('text encoding', locale.getpreferredencoding(False), 'utf8 mode', sys.flags.utf8_mode)"
+          (Get-Location).Path
+      - name: Recorded evidence was checked out byte for byte
+        run: |
+          $rows = git ls-files --eol -- evidence benchmarks/results
+          $converted = $rows | Where-Object { ($_ -split '\s+')[0].Substring(2) -ne ($_ -split '\s+')[1].Substring(2) }
+          "$($rows.Count) evidence and result files, $(@($converted).Count) converted"
+          if (@($converted).Count -ne 0) { $converted | Select-Object -First 10; exit 1 }
+      - name: Recorded evidence matches benchmarks/evidence.sha256, checked without Python (docs/reproduce.md)
+        run: |
+          $bad = Get-Content benchmarks\evidence.sha256 | ForEach-Object { $h, $p = $_ -split '  ', 2
+            if ((Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLower() -ne $h) { "MISMATCH $p" } }
+          "$((Get-Content benchmarks\evidence.sha256).Count) recorded files listed, $(@($bad).Count) mismatched"
+          if (@($bad).Count -ne 0) { $bad | Select-Object -First 10; exit 1 }
+      - run: pip install -e ".[dev]"
+      - name: Offline recompute of every recorded replay (the documented one-command proof)
+        run: |
+          python benchmarks/recheck.py | Tee-Object -FilePath "$env:RUNNER_TEMP\recheck.txt"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Select-String -Path "$env:RUNNER_TEMP\recheck.txt" -SimpleMatch "Attempts 11:")) { exit 1 }
+      - name: Regenerating the results changed nothing that is committed
+        run: |
+          $drift = git status --porcelain
+          if ($drift) { $drift; git diff --stat; exit 1 }
+      - name: Negative control, one changed byte in a disposable copy must fail the proof
+        run: |
+          $copy = Join-Path $env:RUNNER_TEMP "negative control\rr proof"
+          New-Item -ItemType Directory -Force -Path (Split-Path $copy) | Out-Null
+          Copy-Item -Recurse -Path . -Destination $copy
+          $xml = Join-Path $copy "evidence\humanize-354-20261204T094750Z-4c84ae\attempt-1\candidate-1\export\work__.rr-out\.rr-out\junit.xml"
+          $bytes = [System.IO.File]::ReadAllBytes($xml)
+          $at = [System.Text.Encoding]::ASCII.GetString($bytes).IndexOf("testcase")
+          $bytes[$at] = [byte][char]'T'
+          [System.IO.File]::WriteAllBytes($xml, $bytes)
+          # the proof is expected to fail here: keep going after its nonzero exit and read stdout and stderr
+          $PSNativeCommandUseErrorActionPreference = $false
+          Push-Location $copy
+          $out = (& python benchmarks/recheck.py 2>&1 | Out-String)
+          $code = $LASTEXITCODE
+          Pop-Location
+          $out
+          if ($code -eq 0) { "the altered copy passed"; exit 1 }
+          if (-not $out.Contains("junit.xml does not match its recorded SHA-256")) { "no SHA-256 mismatch reported"; exit 1 }
+          "altered copy rejected with exit code $code"
+          exit 0
+      - run: |
+          git config --global user.email ci@example.invalid
+          git config --global user.name ci
+        if: success() || failure()
+      - run: python -m pytest -q
+        if: success() || failure()

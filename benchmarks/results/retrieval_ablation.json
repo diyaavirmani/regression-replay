@@ -1,0 +1,1269 @@
+{
+ "schema": "rr.retrieval-ablation/1",
+ "note": "development data only; local arms computed, SIE arms read from recordings made for exactly the same request; nothing unmeasured is filled in. Raw scores are not probabilities.",
+ "fusion_rule": "reciprocal rank fusion: sum of 1/(60 + rank) over the arms that rank a candidate; lexical arm ranks only positive BM25 scores; ties: more arms, then best single rank, then id",
+ "lexical_model": "bm25(k1=1.5,b=0.75)+identifiers",
+ "v1": {
+  "queries": [
+   {
+    "query_id": "kestra-231/null-wrapper",
+    "role": "main",
+    "query_digest": "cd775b1bc22469cb",
+    "pool": {
+     "size": 123,
+     "fingerprint": "6e3a99b64adbf55b"
+    },
+    "accepted": [
+     "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull"
+    ],
+    "arms": {
+     "changed_first": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "local computation"
+     },
+     "bm25": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": false,
+      "label_rank": 2,
+      "ranked": 123,
+      "source": "local computation",
+      "top1_score": 48.33690716
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": false,
+      "label_rank": 2,
+      "ranked": 122,
+      "source": "local computation"
+     },
+     "dense": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": false,
+      "label_rank": 2,
+      "ranked": 123,
+      "source": "recording:b2f7f83b3f3d4ff50356c6ac.json + 52c410b0ad385b112d361323.json"
+     },
+     "rerank": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": false,
+      "label_rank": 3,
+      "ranked": 123,
+      "source": "evidence/kestra-231-blind-sie-20261204T111441Z-096b44/rankings.json",
+      "top1_score": 0.99636829,
+      "full_scores": true
+     },
+     "hybrid": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": false,
+      "label_rank": 2,
+      "ranked": 123,
+      "source": "local fusion of bm25_ids and evidence/kestra-231-blind-sie-20261204T111441Z-096b44/rankings.json",
+      "model": "rrf(k=60; bm25(k1=1.5,b=0.75)+identifiers; Qwen/Qwen3-Reranker-4B)"
+     }
+    }
+   },
+   {
+    "query_id": "kestra-231/null-sibling",
+    "role": "main",
+    "query_digest": "2830b1beb87abf74",
+    "pool": {
+     "size": 123,
+     "fingerprint": "6e3a99b64adbf55b"
+    },
+    "accepted": [
+     "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper"
+    ],
+    "arms": {
+     "changed_first": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+      "top1_hit": false,
+      "label_rank": 2,
+      "ranked": 123,
+      "source": "local computation"
+     },
+     "bm25": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "local computation",
+      "top1_score": 61.6919914
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "local computation"
+     },
+     "dense": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "recording:0dbeb515830b3714a156724e.json + 52c410b0ad385b112d361323.json"
+     },
+     "rerank": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "recording:de716f2fd6662cc667c2e07b.json",
+      "top1_score": 0.99840134,
+      "full_scores": true
+     },
+     "hybrid": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "local fusion of bm25_ids and recording:de716f2fd6662cc667c2e07b.json",
+      "model": "rrf(k=60; bm25(k1=1.5,b=0.75)+identifiers; Qwen/Qwen3-Reranker-4B)"
+     }
+    }
+   },
+   {
+    "query_id": "kestra-208/json-size",
+    "role": "main",
+    "query_digest": "ac68ea49d62bb173",
+    "pool": {
+     "size": 94,
+     "fingerprint": "be4fbdcbcfb19948"
+    },
+    "accepted": [
+     "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB"
+    ],
+    "arms": {
+     "changed_first": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "local computation"
+     },
+     "bm25": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "local computation",
+      "top1_score": 45.84393002
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "local computation"
+     },
+     "dense": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "recording:42c3e65092327633da897193.json + 2c8ab79b7a16908d57946c8e.json"
+     },
+     "rerank": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "evidence/kestra-208-blind-sie-20261204T111447Z-483061/rankings.json",
+      "top1_score": 0.99992263,
+      "full_scores": true
+     },
+     "hybrid": {
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "local fusion of bm25_ids and evidence/kestra-208-blind-sie-20261204T111447Z-483061/rankings.json",
+      "model": "rrf(k=60; bm25(k1=1.5,b=0.75)+identifiers; Qwen/Qwen3-Reranker-4B)"
+     }
+    }
+   },
+   {
+    "query_id": "humanize-354/fractional",
+    "role": "development",
+    "query_digest": "1ec0aa84102a9e2d",
+    "pool": {
+     "size": 82,
+     "fingerprint": "afbf27948c135f8b"
+    },
+    "accepted": [
+     "tests/test_number.py::test_fractional[2.9999999-3]"
+    ],
+    "arms": {
+     "changed_first": {
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[0-0]",
+      "top1_hit": false,
+      "label_rank": 3,
+      "ranked": 82,
+      "source": "local computation"
+     },
+     "bm25": {
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[2.9999999-3]",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 82,
+      "source": "local computation",
+      "top1_score": 15.15906783
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[2.9999999-3]",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 82,
+      "source": "local computation"
+     },
+     "dense": {
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[0.9999999-1]",
+      "top1_hit": false,
+      "label_rank": 3,
+      "ranked": 82,
+      "source": "recording:8044a182292c4ca8edddb30e.json + 01731a784e27255f9b64c51e.json"
+     },
+     "rerank": {
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[2.9999999-3]",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 82,
+      "source": "recording:317cb94d8af7690a04dee16c.json",
+      "top1_score": 0.99965489,
+      "full_scores": true
+     },
+     "hybrid": {
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[2.9999999-3]",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 82,
+      "source": "local fusion of bm25_ids and recording:317cb94d8af7690a04dee16c.json",
+      "model": "rrf(k=60; bm25(k1=1.5,b=0.75)+identifiers; Qwen/Qwen3-Reranker-4B)"
+     }
+    }
+   }
+  ],
+  "excluded": [
+   {
+    "query_id": "humanize-479/far-future",
+    "role": "holdout",
+    "why": "holdout (spent): not development data"
+   }
+  ],
+  "arms": {
+   "changed_first": {
+    "status": "measured",
+    "queries_measured": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 2,
+     "denominator": 4
+    },
+    "label_in_top3": {
+     "numerator": 4,
+     "denominator": 4
+    }
+   },
+   "bm25": {
+    "status": "measured",
+    "queries_measured": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 3,
+     "denominator": 4
+    },
+    "label_in_top3": {
+     "numerator": 4,
+     "denominator": 4
+    }
+   },
+   "bm25_ids": {
+    "status": "measured",
+    "queries_measured": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 3,
+     "denominator": 4
+    },
+    "label_in_top3": {
+     "numerator": 4,
+     "denominator": 4
+    }
+   },
+   "dense": {
+    "status": "measured",
+    "queries_measured": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 2,
+     "denominator": 4
+    },
+    "label_in_top3": {
+     "numerator": 4,
+     "denominator": 4
+    }
+   },
+   "rerank": {
+    "status": "measured",
+    "queries_measured": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 3,
+     "denominator": 4
+    },
+    "label_in_top3": {
+     "numerator": 4,
+     "denominator": 4
+    }
+   },
+   "hybrid": {
+    "status": "measured",
+    "queries_measured": {
+     "numerator": 4,
+     "denominator": 4
+    },
+    "top1_hits": {
+     "numerator": 3,
+     "denominator": 4
+    },
+    "label_in_top3": {
+     "numerator": 4,
+     "denominator": 4
+    }
+   }
+  }
+ },
+ "v2": {
+  "cases": {
+   "click-3030": {
+    "pr": "https://github.com/pallets/click/pull/3030",
+    "candidates": 61,
+    "targets": [
+     3024,
+     3025,
+     3050,
+     3054
+    ],
+    "unlinked_targets": [
+     3025
+    ],
+    "dense_shortlist": 18,
+    "hybrid_shortlist": 20,
+    "shortlist_only_dense": [
+     3071
+    ],
+    "shortlist_only_hybrid": [
+     3000,
+     3045,
+     3065
+    ],
+    "arms": {
+     "bm25": {
+      "status": "measured",
+      "source": "local computation (matches the recorded ranks)",
+      "ranked": 61,
+      "target_ranks": {
+       "3024": 51,
+       "3025": 52,
+       "3050": 13,
+       "3054": 14
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      }
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "source": "local computation",
+      "ranked": 60,
+      "target_ranks": {
+       "3024": 42,
+       "3025": 55,
+       "3050": 18,
+       "3054": 19
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      }
+     },
+     "dense": {
+      "status": "measured",
+      "source": "recording:ce22e7f4a91d33b84b3606dc.json + recording:4353bb5fc0d98cfeba61f081.json",
+      "ranked": 61,
+      "target_ranks": {
+       "3024": 38,
+       "3025": 40,
+       "3050": 9,
+       "3054": 5
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      }
+     },
+     "dense_rerank": {
+      "status": "measured",
+      "source": "recording:3dfd1e620b3c8a9b5a86c65d.json",
+      "ranked": 18,
+      "target_ranks": {
+       "3024": 14,
+       "3025": null,
+       "3050": 10,
+       "3054": 7
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 3,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 0,
+       "denominator": 1
+      }
+     },
+     "hybrid": {
+      "status": "measured",
+      "source": "local fusion of bm25_ids and the recorded dense ranking",
+      "ranked": 61,
+      "target_ranks": {
+       "3024": 44,
+       "3025": 49,
+       "3050": 11,
+       "3054": 6
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      }
+     },
+     "hybrid_rerank": {
+      "status": "measured",
+      "source": "recording:d7a2e30031d8ecfac763b19a.json (benchmarks/results/sie-ablation)",
+      "ranked": 20,
+      "target_ranks": {
+       "3024": 14,
+       "3025": null,
+       "3050": 10,
+       "3054": 7
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 3,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 0,
+       "denominator": 1
+      }
+     }
+    }
+   },
+   "humanize-479": {
+    "pr": "https://github.com/python-humanize/humanize/pull/479",
+    "candidates": 23,
+    "targets": [
+     524,
+     534
+    ],
+    "unlinked_targets": [
+     524,
+     534
+    ],
+    "dense_shortlist": 15,
+    "hybrid_shortlist": 15,
+    "shortlist_only_dense": [
+     400
+    ],
+    "shortlist_only_hybrid": [
+     512
+    ],
+    "arms": {
+     "bm25": {
+      "status": "measured",
+      "source": "local computation (matches the recorded ranks)",
+      "ranked": 23,
+      "target_ranks": {
+       "524": 1,
+       "534": 3
+      },
+      "hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      }
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "source": "local computation",
+      "ranked": 18,
+      "target_ranks": {
+       "524": 1,
+       "534": 4
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      }
+     },
+     "dense": {
+      "status": "measured",
+      "source": "recording:06b7dcae3915b5960a0d552a.json + recording:3eb78b2442a9827dd3370854.json",
+      "ranked": 23,
+      "target_ranks": {
+       "524": 1,
+       "534": 3
+      },
+      "hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      }
+     },
+     "dense_rerank": {
+      "status": "measured",
+      "source": "recording:68256e80ebba030bf1d61f79.json",
+      "ranked": 15,
+      "target_ranks": {
+       "524": 1,
+       "534": 4
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 1,
+       "denominator": 2
+      }
+     },
+     "hybrid": {
+      "status": "measured",
+      "source": "local fusion of bm25_ids and the recorded dense ranking",
+      "ranked": 23,
+      "target_ranks": {
+       "524": 1,
+       "534": 3
+      },
+      "hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      }
+     },
+     "hybrid_rerank": {
+      "status": "measured",
+      "source": "recording:45fc508712f7f4421f7aca3e.json (benchmarks/results/sie-ablation)",
+      "ranked": 15,
+      "target_ranks": {
+       "524": 1,
+       "534": 4
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 1,
+       "denominator": 2
+      }
+     }
+    }
+   },
+   "kestra-231": {
+    "pr": "https://github.com/kestra-io/plugin-mongodb/pull/231",
+    "candidates": 43,
+    "targets": [
+     216
+    ],
+    "unlinked_targets": [],
+    "dense_shortlist": 15,
+    "hybrid_shortlist": 15,
+    "shortlist_only_dense": [
+     160
+    ],
+    "shortlist_only_hybrid": [
+     207
+    ],
+    "arms": {
+     "bm25": {
+      "status": "measured",
+      "source": "local computation (matches the recorded ranks)",
+      "ranked": 43,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      }
+     },
+     "bm25_ids": {
+      "status": "measured",
+      "source": "local computation",
+      "ranked": 43,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      }
+     },
+     "dense": {
+      "status": "measured",
+      "source": "recording:8ddb664ab5fbfd2f096df9a5.json + recording:392eb2d3c7feb9ca17a5fb01.json",
+      "ranked": 43,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      }
+     },
+     "dense_rerank": {
+      "status": "measured",
+      "source": "recording:708cba579237a0f4457dbac3.json",
+      "ranked": 15,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 0,
+       "denominator": 0
+      }
+     },
+     "hybrid": {
+      "status": "measured",
+      "source": "local fusion of bm25_ids and the recorded dense ranking",
+      "ranked": 43,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      }
+     },
+     "hybrid_rerank": {
+      "status": "measured",
+      "source": "recording:273143e74aeb05e497710e85.json (benchmarks/results/sie-ablation)",
+      "ranked": 15,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 0,
+       "denominator": 0
+      }
+     }
+    }
+   }
+  },
+  "arms": {
+   "bm25": {
+    "status": "measured",
+    "cases_measured": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_8": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_15": {
+     "numerator": 5,
+     "denominator": 7
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 2,
+     "denominator": 3
+    }
+   },
+   "bm25_ids": {
+    "status": "measured",
+    "cases_measured": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 2,
+     "denominator": 7
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 1,
+     "denominator": 3
+    },
+    "hits_at_8": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_15": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 2,
+     "denominator": 3
+    }
+   },
+   "dense": {
+    "status": "measured",
+    "cases_measured": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_8": {
+     "numerator": 4,
+     "denominator": 7
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_15": {
+     "numerator": 5,
+     "denominator": 7
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 2,
+     "denominator": 3
+    }
+   },
+   "dense_rerank": {
+    "status": "measured",
+    "cases_measured": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 2,
+     "denominator": 7
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 1,
+     "denominator": 3
+    },
+    "hits_at_8": {
+     "numerator": 4,
+     "denominator": 7
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_15": {
+     "numerator": 6,
+     "denominator": 7
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 2,
+     "denominator": 3
+    }
+   },
+   "hybrid": {
+    "status": "measured",
+    "cases_measured": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 3,
+     "denominator": 7
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_8": {
+     "numerator": 4,
+     "denominator": 7
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_15": {
+     "numerator": 5,
+     "denominator": 7
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 2,
+     "denominator": 3
+    }
+   },
+   "hybrid_rerank": {
+    "status": "measured",
+    "cases_measured": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "hits_at_3": {
+     "numerator": 2,
+     "denominator": 7
+    },
+    "unlinked_hits_at_3": {
+     "numerator": 1,
+     "denominator": 3
+    },
+    "hits_at_8": {
+     "numerator": 4,
+     "denominator": 7
+    },
+    "unlinked_hits_at_8": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "hits_at_15": {
+     "numerator": 6,
+     "denominator": 7
+    },
+    "unlinked_hits_at_15": {
+     "numerator": 2,
+     "denominator": 3
+    }
+   }
+  },
+  "recordings": [
+   "06b7dcae3915b5960a0d552a.json",
+   "273143e74aeb05e497710e85.json",
+   "392eb2d3c7feb9ca17a5fb01.json",
+   "3dfd1e620b3c8a9b5a86c65d.json",
+   "3eb78b2442a9827dd3370854.json",
+   "4353bb5fc0d98cfeba61f081.json",
+   "45fc508712f7f4421f7aca3e.json",
+   "68256e80ebba030bf1d61f79.json",
+   "708cba579237a0f4457dbac3.json",
+   "8ddb664ab5fbfd2f096df9a5.json",
+   "ce22e7f4a91d33b84b3606dc.json",
+   "d7a2e30031d8ecfac763b19a.json"
+  ]
+ },
+ "sie_requests_sent": 0
+}

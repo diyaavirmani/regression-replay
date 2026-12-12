@@ -1,0 +1,177 @@
+{
+  "schema_version": "1",
+  "run_id": "markdown-1705-offline-bm25-20261212T101240Z-7e5fd9",
+  "created_at": "2026-12-12T10:12:47.536+00:00",
+  "repository": "Python-Markdown/markdown",
+  "repository_url": "https://github.com/Python-Markdown/markdown",
+  "baseline": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+  "candidate": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+  "claim": {
+    "repository": "Python-Markdown/markdown",
+    "source_url": "https://github.com/Python-Markdown/markdown/issues/1705",
+    "issue_title": "toc + attr_list: bare {id} attribute crashes toc with TypeError (unescape(None))",
+    "reported_symptom": "Enabling the `toc` extension together with `attr_list` raises an unhandled `TypeError` for any heading that carries a bare (valueless) attribute — the simplest case being `{id}`:\nTypeError: expected string or bytes-like object, got 'NoneType'",
+    "triggering_input": "markdown.markdown(\n    \"#d {id}\",\n    extensions=[attr_list.AttrListExtension(), toc.TocExtension()],\n)",
+    "expected_behavior": "A valueless `id` should be treated like a missing id: the toc extension should generate a slug id (and an anchor) for the heading instead of crashing. `#d {id}` should render like any other heading with no explicit id.",
+    "affected_component": "markdown.extensions.toc (TocTreeprocessor.run) with attr_list",
+    "expected_failure": {
+      "observable": "exception_raised",
+      "exception_types": [
+        "TypeError"
+      ],
+      "assertion_terms": [],
+      "conditions": [
+        {
+          "kind": "input",
+          "describe": "the reported heading with a bare id attribute",
+          "any_of": [
+            "#d {id}"
+          ]
+        }
+      ]
+    },
+    "observable_assertion": "markdown.markdown(\"#d {id}\") with the toc and attr_list extensions renders the heading with a generated id instead of raising TypeError",
+    "uncertainty": [],
+    "clarification_required": null,
+    "out_of_scope": [
+      "other valueless attributes than id (see #1712 for data-toc-label)"
+    ],
+    "proof": {
+      "input": {
+        "callable": "markdown",
+        "arguments": [
+          {
+            "position": 0,
+            "keyword": null,
+            "value": "\"#d {id}\"",
+            "match": "equals"
+          }
+        ],
+        "exact": false,
+        "quote": "    \"#d {id}\",",
+        "language": "python"
+      },
+      "expected": {
+        "kind": "does_not_raise",
+        "value": null,
+        "type": "TypeError",
+        "scope": "call"
+      },
+      "symptom": {
+        "kind": "raises",
+        "value": null,
+        "type": "TypeError",
+        "scope": "call"
+      }
+    }
+  },
+  "claim_fingerprint": "3c5c580cca53695cf1f97ce9e023bcc621754d0db70cc26247fc4188c11af012",
+  "profile_fingerprint": "dc7638547db28d7bd17283c85c58fcc6512a1ecb827d9e4760d4177e95500e7e",
+  "pool_fingerprint": "0dcef994640cbb530525a428f814b23216cbaa18cd7eb9441645ca20a102fc57",
+  "candidate_count": 3,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "query_fingerprint": "a9298df65669b11125755ba92da9575c228097837f026fd3b85c6b213a409a94",
+      "pool_fingerprint": "0dcef994640cbb530525a428f814b23216cbaa18cd7eb9441645ca20a102fc57",
+      "candidate_count": 3,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+          "score": 3.0,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+          "score": 2.0,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+          "score": 1.0,
+          "rank": 2
+        }
+      ],
+      "latency_ms": 0.176,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "query_fingerprint": "a9298df65669b11125755ba92da9575c228097837f026fd3b85c6b213a409a94",
+      "pool_fingerprint": "0dcef994640cbb530525a428f814b23216cbaa18cd7eb9441645ca20a102fc57",
+      "candidate_count": 3,
+      "entries": [
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+          "score": 3.31114015,
+          "rank": 0
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+          "score": 3.1787019,
+          "rank": 1
+        },
+        {
+          "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+          "score": 0.40204728,
+          "rank": 2
+        }
+      ],
+      "latency_ms": 1.72,
+      "usage": {},
+      "request_id": null,
+      "excluded": []
+    }
+  ],
+  "primary_strategy": "bm25",
+  "attempts": [
+    {
+      "attempt": 1,
+      "candidate_id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+      "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+      "classname": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+      "name": "testBareIdAttribute",
+      "test_file": "tests/test_syntax/extensions/test_toc.py",
+      "test_file_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+      "overlays": [
+        {
+          "path": "tests/test_syntax/extensions/test_toc.py",
+          "kind": "test",
+          "applies_to": "baseline",
+          "sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae",
+          "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+          "diff": "--- baseline/tests/test_syntax/extensions/test_toc.py\n+++ overlay/tests/test_syntax/extensions/test_toc.py\n@@ -23,4 +23,5 @@\n from markdown import Markdown\n from markdown.extensions.toc import TocExtension, strip_tags, unique\n+from markdown.extensions.attr_list import AttrListExtension\n from markdown.extensions.nl2br import Nl2BrExtension\n \n@@ -1575,2 +1576,38 @@\n             'foo &lt; &amp; &lt; bar'\n         )\n+\n+\n+class TestTOCWithAttrList(TestCase):\n+    \"\"\"The `toc` extension together with `attr_list` (#1705).\"\"\"\n+\n+    maxDiff = None\n+    default_kwargs = {\n+        'extensions': [TocExtension(), AttrListExtension()]\n+    }\n+\n+    def testBareIdAttribute(self):\n+        # The `attr_list` extension writes bare attributes with a value of\n+        # None. A valueless `id` is no id at all, so `toc` generates a slug\n+        # for it like for any other id-less heading instead of raising a\n+        # `TypeError`.\n+        self.assertMarkdownRenders(\n+            '#d {id}',\n+            '<h1 id=\"d\">d</h1>'\n+        )\n+\n+    def testBareIdAttributeWithTOCMarker(self):\n+        self.assertMarkdownRenders(\n+            self.dedent(\n+                '''\n+                [TOC]\n+\n+                # Heading One {id}\n+                '''\n+            ),\n+            '<div class=\"toc\">\\n'\n+              '<ul>\\n'                                                 # noqa\n+                '<li><a href=\"#heading-one\">Heading One</a></li>\\n'   # noqa\n+              '</ul>\\n'                                                # noqa\n+            '</div>\\n'\n+            '<h1 id=\"heading-one\">Heading One</h1>'\n+        )\n"
+        }
+      ],
+      "services": [],
+      "selected_by": "bm25",
+      "selection_reason": "rank 1 of 3 by bm25 (bm25(k1=1.5,b=0.75))",
+      "guided": false
+    }
+  ],
+  "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "limits": {
+    "cpus": 2.0,
+    "memory_mb": 2048,
+    "pids": 1024,
+    "timeout_s": 300,
+    "prepare_timeout_s": 900
+  },
+  "repeats": 2,
+  "max_attempts": 2,
+  "permitted_operations": [
+    "read public Git history",
+    "rank public test text",
+    "run the selected test in disposable, network-less containers",
+    "apply the listed test-only overlay to the baseline snapshot",
+    "write local reports"
+  ],
+  "notes": [
+    "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+  ],
+  "scope_version": 2
+}

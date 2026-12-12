@@ -1,0 +1,118 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "81148d5845463f88c544826f010c7a9a86b8f06d30a18309644a772556c1b6f0",
+    "pool_fingerprint": "36b5411bb86a5c0851bcdd769ec87bdb5b434cf654a6e63b0566cdf39571675a",
+    "candidate_count": 9,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC]",
+        "score": 9.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC]",
+        "score": 8.0,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS FIRST]",
+        "score": 7.0,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS LAST]",
+        "score": 6.0,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+        "score": 5.0,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS LAST]",
+        "score": 4.0,
+        "rank": 5
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS FIRST]",
+        "score": 3.0,
+        "rank": 6
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS LAST]",
+        "score": 2.0,
+        "rank": 7
+      },
+      {
+        "candidate_id": "pytest:tests/test_parse.py::test_configurable_regex",
+        "score": 1.0,
+        "rank": 8
+      }
+    ],
+    "latency_ms": 0.24,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "81148d5845463f88c544826f010c7a9a86b8f06d30a18309644a772556c1b6f0",
+    "pool_fingerprint": "36b5411bb86a5c0851bcdd769ec87bdb5b434cf654a6e63b0566cdf39571675a",
+    "candidate_count": 9,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS FIRST]",
+        "score": 4.44846428,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC NULLS LAST]",
+        "score": 4.44846428,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS FIRST]",
+        "score": 4.44846428,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC NULLS LAST]",
+        "score": 4.44846428,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_parse.py::test_configurable_regex",
+        "score": 2.87639471,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS FIRST]",
+        "score": 2.79443648,
+        "rank": 5
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[NULLS LAST]",
+        "score": 2.79443648,
+        "rank": 6
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[ASC]",
+        "score": 2.12283981,
+        "rank": 7
+      },
+      {
+        "candidate_id": "pytest:tests/test_tokenize.py::test_parse_order[DESC]",
+        "score": 2.12283981,
+        "rank": 8
+      }
+    ],
+    "latency_ms": 2.513,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

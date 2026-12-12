@@ -1,0 +1,50 @@
+{
+"data": {
+"active_lock_reason": "resolved",
+"assignee": null,
+"assignees": [],
+"author_association": "NONE",
+"body": "Version 8.3.0 breaks the documented behavior for [Optional Values](https://click.palletsprojects.com/en/stable/options/#optional-value). Running the documented example on 8.2.0 and 8.3.0 gives an error on the latter version:\n\n```bash\n~ \u276f cat optional_value.py\nimport click\n\n@click.command()\n@click.option(\"--name\", is_flag=False, flag_value=\"Flag\", default=\"Default\")\ndef hello(name):\n    click.echo(f\"Hello, {name}!\")\n\nif __name__ == '__main__':\n    hello()\n~ \u276f pip install click==8.2\nCollecting click==8.2\n  Using cached click-8.2.0-py3-none-any.whl.metadata (2.5 kB)\nUsing cached click-8.2.0-py3-none-any.whl (102 kB)\nInstalling collected packages: click\n  Attempting uninstall: click\n    Found existing installation: click 8.3.0\n    Uninstalling click-8.3.0:\n      Successfully uninstalled click-8.3.0\nSuccessfully installed click-8.2.0\n~ \u276f python optional_value.py --name\nHello, Flag!\n~ \u276f pip install click==8.3\nCollecting click==8.3\n  Using cached click-8.3.0-py3-none-any.whl.metadata (2.6 kB)\nUsing cached click-8.3.0-py3-none-any.whl (107 kB)\nInstalling collected packages: click\n  Attempting uninstall: click\n    Found existing installation: click 8.2.0\n    Uninstalling click-8.2.0:\n      Successfully uninstalled click-8.2.0\nSuccessfully installed click-8.3.0\n~ \u276f python optional_value.py --name\nError: Option '--name' requires an argument.\n```\n\nEnvironment:\n\n- Python version: 3.13.7\n- Click version: 8.3.0\n",
+"closed_at": "2025-11-30T18:49:57Z",
+"closed_by": {
+"html_url": "https://github.com/mont-40",
+"id": 4014599,
+"login": "mont-40",
+"url": "https://api.github.com/users/mont-40"
+},
+"comments": 3,
+"created_at": "2025-11-30T18:39:39Z",
+"html_url": "https://github.com/pallets/click/issues/3163",
+"id": 3678203908,
+"issue_field_values": [],
+"labels": [
+{
+"archived_at": null,
+"archived_by": null,
+"color": "e8a44a",
+"default": false,
+"description": "Parsing, parameters, commands, chaining, context",
+"id": 3864047481,
+"name": "parsing",
+"url": "https://api.github.com/repos/pallets/click/labels/parsing"
+}
+],
+"locked": true,
+"milestone": null,
+"number": 3163,
+"state": "closed",
+"state_reason": "completed",
+"status": null,
+"title": "Version 8.3 breaks documented example for optional values",
+"updated_at": "2026-08-08T13:05:27Z",
+"url": "https://api.github.com/repos/pallets/click/issues/3163",
+"user": {
+"html_url": "https://github.com/mont-40",
+"id": 4014599,
+"login": "mont-40",
+"url": "https://api.github.com/users/mont-40"
+}
+},
+"retrieved_at": "2026-12-12T07:35:03+00:00",
+"url": "https://api.github.com/repos/pallets/click/issues/3163"
+}

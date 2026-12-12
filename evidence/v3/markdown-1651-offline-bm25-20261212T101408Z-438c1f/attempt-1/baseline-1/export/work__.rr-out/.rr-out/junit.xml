@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.545" timestamp="2026-12-12T12:12:49.864355+00:00" hostname="100708df55fa"><testcase classname="tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks" name="test_unterminated_endtag_in_code_span" time="0.012"><failure message="AssertionError: '&lt;p&gt;Run `cmd 2&lt;/p&gt;' != '&lt;p&gt;Run &lt;code&gt;cmd 2&amp;lt;/dev/null&lt;/code&gt; here.&lt;/p&gt;[41 chars]&lt;/p&gt;'&#10;- &lt;p&gt;Run `cmd 2&lt;/p&gt;&#10;+ &lt;p&gt;Run &lt;code&gt;cmd 2&amp;lt;/dev/null&lt;/code&gt; here.&lt;/p&gt;&#10;+ &lt;p&gt;This paragraph should not disappear.&lt;/p&gt;">self = &lt;tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks testMethod=test_unterminated_endtag_in_code_span&gt;
+
+    def test_unterminated_endtag_in_code_span(self):
+        """Ensure an unterminated end tag does not swallow the remaining content."""
+    
+        # https://github.com/Python-Markdown/markdown/issues/1651
+&gt;       self.assertMarkdownRenders(
+            'Run `cmd 2&lt;/dev/null` here.\n\nThis paragraph should not disappear.',
+            self.dedent(
+                '''
+                &lt;p&gt;Run &lt;code&gt;cmd 2&amp;lt;/dev/null&lt;/code&gt; here.&lt;/p&gt;
+                &lt;p&gt;This paragraph should not disappear.&lt;/p&gt;
+                '''
+            )
+        )
+
+tests/test_syntax/blocks/test_html_blocks.py:1795: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:77: in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+E   AssertionError: '&lt;p&gt;Run `cmd 2&lt;/p&gt;' != '&lt;p&gt;Run &lt;code&gt;cmd 2&amp;lt;/dev/null&lt;/code&gt; here.&lt;/p&gt;[41 chars]&lt;/p&gt;'
+E   - &lt;p&gt;Run `cmd 2&lt;/p&gt;
+E   + &lt;p&gt;Run &lt;code&gt;cmd 2&amp;lt;/dev/null&lt;/code&gt; here.&lt;/p&gt;
+E   + &lt;p&gt;This paragraph should not disappear.&lt;/p&gt;</failure></testcase></testsuite></testsuites>

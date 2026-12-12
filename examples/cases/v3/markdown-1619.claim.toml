@@ -1,0 +1,31 @@
+# Evaluation v3 claim markdown-1619 (unseen split). Written on 2026-12-12 by evaluation worker F from the
+# public report and its thread only, as snapshotted by the lead: private/proof-1212/eval/github/markdown/1619.json
+# (its SHA-256 is in benchmarks/v3/manifest.json). issue_title, reported_symptom, triggering_input and
+# expected_behavior are verbatim spans of that snapshot, one per line, unless expected_behavior starts
+# with "Not stated in the report:". No wording comes from the fix's tests. Never approved, never executed.
+repository = "Python-Markdown/markdown"
+source_url = "https://github.com/Python-Markdown/markdown/issues/1619"
+issue_title = "Super-linear (quadratic) rendering on many inline links: '[link](x)' * N"
+reported_symptom = '''
+python-Markdown renders repeated inline links super-linearly (quadratic).
+measure: `'[link](x)'*512`=0.02s, `*2048`=0.25s, `*8192`=3.75s (4x input ~15x time).'''
+triggering_input = "Repro: `Markdown().convert('[link](x)'*8192)`."
+expected_behavior = "Not stated in the report: rendering time grows about linearly with the number of inline links, so Markdown().convert('[link](x)'*8192) takes about four times as long as '*2048'."
+affected_component = "markdown inline pattern processing (markdown.treeprocessors.InlineProcessor) for many inline links"
+observable_assertion = "Markdown().convert('[link](x)'*8192) is not quadratic in the number of links"
+uncertainty = [
+  "A performance report: it states timings, not a wrong output.",
+]
+out_of_scope = [
+  "output correctness of the rendered links",
+]
+
+[expected_failure]
+observable = "assertion_mismatch"
+
+[[expected_failure.conditions]]
+kind = "input"
+describe = "the reported 8192 inline links"
+any_of = [
+  "'[link](x)'*8192",
+]

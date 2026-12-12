@@ -1,0 +1,39 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "source_url": "https://github.com/Python-Markdown/markdown/issues/1681",
+  "issue_title": "Footnotes: indented nested footnote definition is silently dropped and produces a dead #fn: anchor",
+  "reported_symptom": "An indented (i.e. within the multi-line content of another footnote) footnote definition is silently dropped from the output.\nthe `[^2]: Second` line disappears completely — neither footnote content nor a `fn:2` anchor is emitted:",
+  "triggering_input": "Main[^1].\n[^1]: First\n    [^2]: Second\nprint(markdown.markdown(text, extensions=['footnotes']))",
+  "expected_behavior": "`[^2]` should render as its own footnote item (`<li id=\"fn:2\">`).",
+  "affected_component": "markdown.extensions.footnotes (FootnoteBlockProcessor)",
+  "expected_failure": {
+    "observable": "assertion_mismatch",
+    "exception_types": [],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported indented definition inside footnote 1",
+        "any_of": [
+          "[^2]: Second"
+        ]
+      },
+      {
+        "kind": "observable",
+        "describe": "the footnote item the reporter expects",
+        "any_of": [
+          "<li id=\"fn:2\">"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "the reported text renders [^2] as its own footnote item <li id=\"fn:2\">",
+  "uncertainty": [
+    "A maintainer replied that PHP Markdown Extra does not recognise footnote definitions inside a footnote: 'if we have a bug of any kind, it is that we recognize that as a footnote definition at all.'"
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "the referenced variant ([^1]: First [^2])"
+  ],
+  "proof": null
+}

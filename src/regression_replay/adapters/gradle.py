@@ -14,7 +14,7 @@ RESULTS = "/work/build/test-results/test"
 
 
 def validate_selector(selector: str) -> str:
-    if not SELECTOR.match(selector) or len(selector) > 300:
+    if not SELECTOR.fullmatch(selector) or len(selector) > 300:
         raise ValueError(f"not a qualified JUnit method selector: {selector!r}")
     return selector
 

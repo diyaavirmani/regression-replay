@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+JIT compiler: Not Supported by Python Binary
+GIL status:   Active (Standard)
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_unit.py .                                                     [100%]
+
+==================================== PASSES ====================================
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED tests/test_unit.py::Test04_WithPackrat::testEmptyDictReturnsDictWhenCallingAsDict
+============================== 1 passed in 0.96s ===============================

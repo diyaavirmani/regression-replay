@@ -16,7 +16,7 @@ const check = (ok, what) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if
 const SCOPES = { overview: "#workspace", walkthrough: ".topbar, #overview", how: "#how", results: "#results", run: "#run", "all-runs": "#all-runs" };
 const KEY_CLASSES = [".muted", ".card-sub", ".kpi span", "th", ".tag", ".lede", ".page-sub", ".menu a", ".dec-meta", ".dec-note",
   ".dec-counts", ".tour-note", ".small", ".kicker", ".cond", ".verdict", ".next", ".status-pill", ".filter-label", ".rid", ".record dt",
-  ".credit", ".mk-who", ".chip", ".cfg-name code"];
+  ".credit", ".mk-who", ".chip", ".cfg-name code", ".dbasis", ".dlegend dt", ".dsmall", ".dmeasure th"];
 
 // Runs in the page: contrast of every visible text element in the scope against the opaque background behind it,
 // and its font size. Colours are composited through translucent ancestors.
@@ -67,7 +67,7 @@ function audit({ scope, keys }) {
 (async () => {
   const data = await (await fetch(base + "assets/data.json")).json();
   const click = data.v2.click, cov = click.coverage, R = data.results;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   const minContrast = {};
 
   for (const [width, height, scheme] of [[1280, 720, "light"], [1280, 720, "dark"], [1440, 900, "light"], [390, 844, "light"], [390, 844, "dark"]]) {

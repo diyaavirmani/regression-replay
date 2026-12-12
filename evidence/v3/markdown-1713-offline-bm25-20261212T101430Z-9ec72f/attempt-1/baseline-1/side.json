@@ -1,0 +1,104 @@
+{
+  "side": "baseline",
+  "repeat": 1,
+  "revision": "b818f419a14b871efc93f18249790456375646c6",
+  "selector": "tests/test_syntax/extensions/test_fenced_code.py::TestFencedCode::testFencedCodeFalseBooleanAttrWithoutCodehilite",
+  "test_file": "tests/test_syntax/extensions/test_fenced_code.py",
+  "test_file_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+  "overlay_digest": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+  "started_at": "2026-12-12T12:13:22.522+00:00",
+  "finished_at": "2026-12-12T12:13:31.435+00:00",
+  "duration_s": 8.913,
+  "exit_code": 1,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "0a706b274359507bacf96969a8c41eab3353532c76888ac66255b5953ded6522"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_syntax.extensions.test_fenced_code.TestFencedCode",
+      "name": "testFencedCodeFalseBooleanAttrWithoutCodehilite",
+      "status": "failed",
+      "duration_s": 0.024,
+      "failure_type": "TypeError",
+      "failure_message": "TypeError: cannot serialize False (type bool)",
+      "failure_location": "test_fenced_code.py:478",
+      "failing_line": "self.assertMarkdownRenders(",
+      "production_frames": [
+        "markdown/serializers.py:126",
+        "markdown/test_tools.py:76",
+        "markdown/core.py:373",
+        "markdown/extensions/fenced_code.py:162",
+        "markdown/extensions/fenced_code.py:163",
+        "markdown/serializers.py:137",
+        "markdown/serializers.py:81"
+      ],
+      "trace_excerpt": "text = False\n\n    def _escape_attrib_html(text: str) -> str:\n        # escape attribute value\n        try:\n>           if \"&\" in text:\n               ^^^^^^^^^^^\nE           TypeError: argument of type 'bool' is not iterable\n\nmarkdown/serializers.py:126: TypeError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <tests.test_syntax.extensions.test_fenced_code.TestFencedCode testMethod=testFencedCodeFalseBooleanAttrWithoutCodehilite>\n\n    def testFencedCodeFalseBooleanAttrWithoutCodehilite(self):\n>       self.assertMarkdownRenders(\n            self.dedent(\n                '''\n                ```{.py linenums=false}\n                # Some python code\n                ```\n                '''\n            ),\n            self.dedent(\n                '''\n                <pre><code class=\"language-py\"># Some python code\n                </code></pre>\n                '''\n            ),\n            extensions=['fenced_code', 'attr_list']\n        )\n\ntests/test_syntax/extensions/test_fenced_code.py:478: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nmarkdown/test_tools.py:76: in assertMarkdownRenders\n    output = md.convert(source)\n             ^^^^^^^^^^^^^^^^^^\nmarkdown/core.py:373: in convert\n    self.lines = prep.run(self.lines)\n                 ^^^^^^^^^^^^^^^^^^^^\nmarkdown/extensions/fenced_code.py:162: in run\n    kv_pairs = ''.join(\nmarkdown/extensions/fenced_code.py:163: in <genexpr>\n    f' {sanitize_name(k)}=\"{_escape_attrib_html(v)}\"'\n                            ^^^^^^^^^^^^^^^^^^^^^^\nmarkdown/serializers.py:137: in _escape_attrib_html\n    _raise_serialization_error(text)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ntext = False\n\n    def _raise_serialization_error(text: str) -> NoReturn:  # pragma: no cover\n>       raise TypeError(\n            \"cannot serialize {!r} (type {})\".format(text, type(text).__name__)\n            )\nE       TypeError: cannot serialize False (type bool)\n\nmarkdown/serializers.py:81: TypeError",
+      "assertion": {
+        "location": "test_fenced_code.py:478",
+        "source_sha256": "529393019ebc1d23f15f2bd9125efda5b099dfdfc54134a199abc7cd6715bf49",
+        "statement": "self.assertMarkdownRenders( self.dedent( ''' ```{.py linenums=false} # Some python code ``` ''' ), self.dedent( ''' <pre><code class=\"language-py\"># Some python code </code></pre> ''' ), extensions=['fenced_code', 'attr_list'] )",
+        "message": "cannot serialize False (type bool)",
+        "bindings": {
+          "text": "False"
+        },
+        "parameter": null,
+        "inputs": [
+          " ```{.py linenums=false} # Some python code ``` ",
+          " <pre><code class=\"language-py\"># Some python code </code></pre> ",
+          "fenced_code",
+          "attr_list"
+        ],
+        "unresolved": []
+      }
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/markdown/__init__.py",
+    "files": {
+      "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+      "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+      "__meta__.py": "7903e1056f76b6f8ed6f25e5731b9d99bfd6f50c0db78acded423aace87604b0",
+      "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+      "blockprocessors.py": "fd83297f3585459007a1fbdaa9919ba3f1b9b3b3ab030b150a421aed8b582546",
+      "core.py": "1b256fbab6cea2aa7f13dad2c0d55707dafc6aac7440f18c17b33ac14b7fadb8",
+      "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+      "extensions/abbr.py": "04639f2907e148ef3ea6ff988f2d5623a622d05b0272b908c5c375ed95819149",
+      "extensions/admonition.py": "5455426915e2ece7cea2bae330902eb7ff48015d60466eb7496ad531e2d88c87",
+      "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+      "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+      "extensions/def_list.py": "e792c5c74f1dfa700d59bbee731ceb1f15620e5f64211930739f131b2a63ad8d",
+      "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+      "extensions/fenced_code.py": "4e5a5bba750eb7c6401c0410c156d331e7669008e9f27eb2b3d1840bdfa9cf18",
+      "extensions/footnotes.py": "85da0b597807b565c3e09c019391f45c1ec6861e2dcf7186fbffd8b309791d5e",
+      "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+      "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+      "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+      "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+      "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+      "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+      "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+      "extensions/tables.py": "cd7810f183a4384739f681dcfdd036f6974265fb5898a985025946d7ea025ce0",
+      "extensions/toc.py": "c7eca7748d92e2aff0fefa8a9a1e559c8d1ed60c55acf910ee515abac5235519",
+      "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+      "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+      "inlinepatterns.py": "dc82a643997508f0dc7ea2c43144894b04a2d3fcf04cbd3cfae8135878370798",
+      "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+      "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+      "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+      "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+      "treeprocessors.py": "54058f87a1b8c6fc85079b1bd81ea8f2ad02a178a53a10d3ac6e45e533327475",
+      "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+    }
+  },
+  "problems": [],
+  "status": "failed",
+  "failure_match": false,
+  "failure_match_reason": "the failing assertion does not show the claimed input (linenums=true); it exercised: ```{.py linenums=false} # Some python code ```; <pre><code class=\"language-py\"># Some python code </code></pre>",
+  "artifacts": "./attempt-1/baseline-1",
+  "observations": []
+}

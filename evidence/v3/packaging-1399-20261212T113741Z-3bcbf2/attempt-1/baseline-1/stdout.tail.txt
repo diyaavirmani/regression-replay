@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+sysconfig platform: linux-x86_64
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_markers.py F                                                  [100%]
+
+=================================== FAILURES ===================================
+_ TestMarker.test_parses_invalid_quoted_string_with_backslash[sys_platform == "linu\\\\x78"] _
+
+self = <tests.test_markers.TestMarker object at 0x7f68ac6c9340>
+marker_string = 'sys_platform == "linu\\\\x78"'
+
+    @pytest.mark.parametrize(
+        "marker_string",
+        [
+            r'sys_platform == "linu\x78"',
+            r'sys_platform == "linu\\x78"',
+            r"sys_platform == 'linu\x78'",
+            r"sys_platform == 'linu\\x78'",
+        ],
+    )
+    def test_parses_invalid_quoted_string_with_backslash(
+        self, marker_string: str
+    ) -> None:
+>       with pytest.raises(InvalidMarker):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE InvalidMarker
+
+marker_string = 'sys_platform == "linu\\\\x78"'
+self       = <tests.test_markers.TestMarker object at 0x7f68ac6c9340>
+
+tests/test_markers.py:417: Failed
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_markers.py::TestMarker::test_parses_invalid_quoted_string_with_backslash[sys_platform == "linu\\\\x78"]
+============================== 1 failed in 0.83s ===============================

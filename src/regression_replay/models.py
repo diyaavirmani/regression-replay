@@ -11,6 +11,12 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 Verdict = Literal["VERIFIED", "NOT_DEMONSTRATED", "STILL_FAILING", "POSSIBLE_REGRESSION", "UNVERIFIED", "BLOCKED"]
 Observable = Literal["missing_exception", "assertion_mismatch", "exception_raised"]
 SCHEMA_VERSION = "1"
+# Versions that are recorded separately and never inferred from one another:
+#   WORKFLOW_VERSION  the plan -> approve -> execute -> decide workflow and its approval scope;
+#   EVIDENCE_SCHEMA   the side records a run writes ("1": no direct observations; "2": ``SideRun.observations``);
+#   verify.RULES      the verifier rules that turned evidence into a verdict ("1", "2" frozen; "3" current).
+WORKFLOW_VERSION = "1"
+EVIDENCE_SCHEMA = "2"
 # Observables that any failing assertion of the right kind would show. On their own they cannot tell one reported
 # input from another input in the same test, so a claim that uses them must also name a specific condition.
 GENERIC_OBSERVABLES = frozenset({"missing_exception", "assertion_mismatch"})
@@ -106,6 +112,85 @@ class ExpectedFailure(Strict):
         return legacy + list(self.conditions)
 
 
+class ArgumentCondition(Strict):
+    """One argument of the reported invocation: where it is (``position`` from 0, or ``keyword``) and its typed value,
+    written as a literal in the test's language (``'"iced tea"'``, ``'None'``, ``'0'``, ``'datetime(9999, 12, 31)'``,
+    ``'float("inf")'``; Java: ``'"{\\"$date\\": null}"'``).
+
+    ``match = "equals"``         the argument equals the value, type included;
+    ``match = "json_contains"``  the argument is a JSON text, and the value, a JSON pattern (``...`` = any one value),
+                                 occurs inside it as a whole value or as members of one object."""
+
+    position: int | None = Field(default=None, ge=0)
+    keyword: str | None = None
+    value: str
+    match: Literal["equals", "json_contains"] = "equals"
+
+    @model_validator(mode="after")
+    def _one_place(self) -> ArgumentCondition:
+        if (self.position is None) == (self.keyword is None):
+            raise ValueError("an argument condition names exactly one of position or keyword")
+        return self
+
+
+class InputCondition(Strict):
+    """The reported trigger: the callable and the arguments it must receive at the asserted invocation.
+
+    ``callable`` is the called function or method name (``drink``, ``naturaltime``); a qualified call such as
+    ``cafe.drink`` matches on its last part. ``exact`` means the invocation has no other arguments than those listed
+    (``callable = "calculate_total"``, ``exact = true`` and no arguments is the call ``calculate_total()``).
+    ``quote`` is the exact text of the report that states this input; it must occur in the report verbatim, whitespace
+    and quotes included, and every argument value must occur in it; the callable must be named in the report."""
+
+    callable: str = Field(pattern=r"^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$")
+    arguments: list[ArgumentCondition] = Field(default_factory=list)
+    exact: bool = False
+    quote: str
+    language: Literal["python", "java"] = "python"
+
+    @property
+    def name(self) -> str:
+        return self.callable.rsplit(".", 1)[-1]
+
+
+class OutcomePredicate(Strict):
+    """A typed statement about the reported invocation itself (``scope = "call"``: its return value or exception).
+
+    ``equals``          returns a value equal to ``value`` (a literal in the claim's language), type included;
+    ``raises``          raises an exception of type ``type`` (simple or qualified name);
+    ``does_not_raise``  completes without raising ``type``;
+    ``returns_type``    returns an instance of ``type``."""
+
+    kind: Literal["equals", "raises", "does_not_raise", "returns_type"]
+    value: str | None = None
+    type: str | None = Field(default=None, pattern=r"^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$")
+    scope: Literal["call"] = "call"
+
+    @model_validator(mode="after")
+    def _operand(self) -> OutcomePredicate:
+        if self.kind == "equals" and (self.value is None or self.type is not None):
+            raise ValueError("an equals predicate takes a value and no type")
+        if self.kind != "equals" and (self.type is None or self.value is not None):
+            raise ValueError(f"a {self.kind} predicate takes a type and no value")
+        return self
+
+    def describe(self) -> str:
+        return {"equals": f"returns {self.value}", "raises": f"raises {self.type}",
+                "does_not_raise": f"does not raise {self.type}", "returns_type": f"returns a {self.type}"}[self.kind]
+
+
+class ProofSpec(Strict):
+    """What a positive verdict must establish, in typed form (rules v3).
+
+    ``input``     the reported invocation the failing and the passing check must both exercise;
+    ``expected``  what the candidate must show for that invocation;
+    ``symptom``   what the baseline shows for it, as reported (optional: by default, ``expected`` does not hold)."""
+
+    input: InputCondition
+    expected: OutcomePredicate
+    symptom: OutcomePredicate | None = None
+
+
 class Claim(Strict):
     """A structured, human-confirmed statement of what the fix should change."""
 
@@ -121,18 +206,58 @@ class Claim(Strict):
     uncertainty: list[str] = Field(default_factory=list)
     clarification_required: str | None = None
     out_of_scope: list[str] = Field(default_factory=list)
+    proof: ProofSpec | None = None
+
+    def report_text(self) -> str:
+        return "\n".join(x for x in (self.issue_title, self.reported_symptom, self.triggering_input or "",
+                                     self.expected_behavior, self.observable_assertion) if x)
 
     @model_validator(mode="after")
     def _conditions_come_from_the_report(self) -> Claim:
         """Every condition fragment must be quoted from the report text, so it cannot be copied from a test."""
-        report = squash("\n".join(x for x in (self.issue_title, self.reported_symptom, self.triggering_input or "",
-                                              self.expected_behavior, self.observable_assertion) if x))
+        report = squash(self.report_text())
         for cond in self.expected_failure.conditions:
             for fragment in cond.any_of:
                 missing = [p for p in fragment_pieces(fragment) if p not in report]
                 if missing:
                     raise ValueError(f"condition fragment {fragment!r} is not quoted from the report text")
+        if self.proof is not None:
+            self._proof_is_quoted(self.proof)
         return self
+
+    def _proof_is_quoted(self, proof: ProofSpec) -> None:
+        """Typed conditions are grounded in the report verbatim (no whitespace squashing): the quote occurs in the
+        report, each argument value occurs in the quote, and the callable and each predicate operand in the report."""
+        from .values import Unresolved, literal_value, parse_json_pattern
+
+        report = self.report_text()
+        quote = proof.input.quote
+        if not quote.strip() or quote not in report:
+            raise ValueError(f"input quote {quote!r} is not quoted verbatim from the report text")
+        if not re.search(rf"(?<![\w$]){re.escape(proof.input.name)}(?![\w$])", report):
+            raise ValueError(f"the callable {proof.input.callable!r} is not named in the report text")
+        lang = proof.input.language
+
+        def grounded(literal: str, text: str, what: str, json_pattern: bool = False) -> None:
+            try:
+                value = literal_value(literal, lang)
+                if json_pattern:
+                    parse_json_pattern(value if isinstance(value, str) else "")
+            except Unresolved as exc:
+                raise ValueError(f"{what} {literal!r} is not a typed literal: {exc}") from None
+            if literal in text or (isinstance(value, str) and value and value in text):
+                return
+            raise ValueError(f"{what} {literal!r} is not quoted verbatim from the report text")
+
+        for arg in proof.input.arguments:
+            grounded(arg.value, quote, "argument value", arg.match == "json_contains")
+        for pred in (proof.expected, proof.symptom):
+            if pred is None:
+                continue
+            if pred.kind == "equals":
+                grounded(pred.value or "", report, "expected value")
+            elif not re.search(rf"(?<![\w$]){re.escape(pred.type.rsplit('.', 1)[-1])}(?![\w$])", report):
+                raise ValueError(f"type {pred.type!r} is not named in the report text")
 
     def query_text(self) -> str:
         """The text sent to rankers. It contains only the public report, never test names or answers."""
@@ -149,6 +274,8 @@ class Claim(Strict):
         data = self.model_dump()
         if not data["expected_failure"]["conditions"]:
             del data["expected_failure"]["conditions"]
+        if data["proof"] is None:  # claims without typed proof conditions keep their recorded fingerprints
+            del data["proof"]
         return digest(data)
 
 
@@ -204,7 +331,7 @@ class RankedEntry(Strict):
 
 
 class Ranking(Strict):
-    strategy: Literal["changed_first", "bm25", "sie"]
+    strategy: Literal["changed_first", "bm25", "sie", "hybrid"]
     model: str
     query_fingerprint: str
     pool_fingerprint: str
@@ -255,6 +382,22 @@ class TestOutcome(Strict):
     assertion: AssertionEvidence | None = None
 
 
+class Observation(Strict):
+    """A direct observation of one invocation on one revision, recorded by the runner (evidence schema 2).
+
+    Values are Python reprs (or Java literals) of the actual arguments and result, so they keep their types.
+    ``source`` says how it was obtained, e.g. "direct probe in the run's container"."""
+
+    callable: str
+    arguments: list[str] = Field(default_factory=list)
+    keywords: dict[str, str] = Field(default_factory=dict)
+    outcome: Literal["returned", "raised"]
+    value: str | None = None
+    exception: str | None = None
+    language: Literal["python", "java"] = "python"
+    source: str
+
+
 class SideRun(Strict):
     """One execution of the selected test on one revision, from one fresh container."""
 
@@ -279,3 +422,4 @@ class SideRun(Strict):
     failure_match: bool | None = None
     failure_match_reason: str | None = None
     artifacts: str = ""
+    observations: list[Observation] = Field(default_factory=list)

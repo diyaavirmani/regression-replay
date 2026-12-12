@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_unit.py .                                                     [100%]
+
+==================================== PASSES ====================================
+____ Test02_WithoutPackrat.testValidateCorrectlyDetectsInvalidLeftRecursion ____
+----------------------------- Captured stdout call -----------------------------
+verify behavior of validate()
+Raised expected warning: DeprecationWarning: ParserElement.validate() is deprecated, and should not be used to check for left recursion
+Forward: Group:({'A' | : ...})
+RecursiveGrammarException: [Forward: Group:({'A' | : ...}), Group:({'A' | : ...}), {'A' | Forward: Group:({'A' | : ...})}, Forward: Group:({'A' | : ...})]
+Forward: {['A'] : ...}
+RecursiveGrammarException: [Forward: {['A'] : ...}, {['A'] Forward: {['A'] : ...}}, Forward: {['A'] : ...}]
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+PASSED tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion
+============================== 1 passed in 0.42s ===============================

@@ -54,7 +54,8 @@ class SieCall(Strict):
     model: str
     endpoint: str
     mode: Literal["live", "recorded", "plan", "off", "historical"]
-    status: Literal["ok", "error", "missing_recording", "budget_exceeded", "not_approved", "planned", "skipped", "invalid_response"]
+    status: Literal["ok", "error", "missing_recording", "budget_exceeded", "not_approved", "planned", "skipped", "invalid_response",
+                    "corrupt_recording", "ledger_corrupt"]
     request_digest: str
     input_items: int
     input_chars: int
@@ -116,12 +117,38 @@ class SieService:
         self._approved: bool | None = None
         self.ledger = ledger  # spend across every run under one approved budget (JSON lines, no credentials)
         self._sent_calls, self._sent_chars, self._sent_credits = 0, 0, 0.0
+        self.ledger_error: str | None = None  # set when the ledger cannot be read: no new spending, replays still work
         if ledger is not None and ledger.exists():
-            for line in ledger.read_text().splitlines():
+            self._read_ledger(ledger)
+
+    def _read_ledger(self, ledger: Path) -> None:
+        """Previous spending under this budget. A row that is not a JSON object with a non-negative number of
+        characters and estimated credits makes the whole ledger untrusted: spending so far is unknown, so nothing new
+        is sent. The file is never rewritten."""
+        try:
+            lines = ledger.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError) as exc:
+            self.ledger_error = f"cannot be read ({type(exc).__name__})"
+            return
+        for n, line in enumerate(lines, 1):
+            if not line.strip():
+                continue
+            try:
                 row = json.loads(line)
-                self._sent_calls += 1
-                self._sent_chars += row["chars"]
-                self._sent_credits += row["estimated_credits"]
+            except ValueError:
+                self.ledger_error = f"line {n} is not JSON"
+                return
+            if not isinstance(row, dict):
+                self.ledger_error = f"line {n} is not a JSON object"
+                return
+            values = [row.get("chars"), row.get("estimated_credits")]
+            if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v >= 0
+                       for v in values):
+                self.ledger_error = f"line {n} has no valid non-negative chars and estimated_credits"
+                return
+            self._sent_calls += 1
+            self._sent_chars += values[0]
+            self._sent_credits += values[1]
 
     # ------------------------------------------------------------------ core
     def enabled(self) -> bool:
@@ -161,12 +188,19 @@ class SieService:
         if self.mode == "plan":
             return finish(None, status="planned")
         if rec is not None and rec.exists():
-            stored = json.loads(rec.read_text())
+            stored, why = _load_recording(rec, rdigest)
+            if stored is None:
+                return finish(None, status="corrupt_recording",
+                              error=f"recording {rec.name} {why}; not replayed and nothing sent (delete or replace it)")
             return finish(stored["response"], mode="recorded", status="ok", recorded_at=stored.get("recorded_at"),
                           recording=rec.name, request_id=stored.get("request_id"), input_tokens=stored.get("input_tokens"),
                           credits=stored.get("credits"), latency_ms=stored.get("latency_ms"))
         if self.mode == "recorded":
             return finish(None, status="missing_recording", error="no recording for this exact request")
+        if self.ledger_error is not None:
+            return finish(None, status="ledger_corrupt",
+                          error=f"the spend ledger {self.ledger.name if self.ledger else ''} {self.ledger_error}; spending so "
+                                "far is unknown, so no new spending until a person repairs or replaces it (nothing sent)")
         ok, why = self._authorised()
         if not ok:
             return finish(None, status="not_approved", error=why)
@@ -178,7 +212,7 @@ class SieService:
         self._sent_chars += chars
         self._sent_credits += credits
         if self.ledger is not None:
-            with self.ledger.open("a", encoding="utf-8") as fh:
+            with self.ledger.open("a", encoding="utf-8", newline="\n") as fh:
                 fh.write(json.dumps({"at": _now(), "stage": stage, "model": model, "chars": chars,
                                      "estimated_credits": credits, "request_digest": rdigest[:24]}) + "\n")
         start = self._clock()
@@ -205,7 +239,7 @@ class SieService:
             rec.write_text(json.dumps({"request_digest": rdigest, "endpoint": endpoint, "model": model, "stage": stage,
                                        "recorded_at": recorded_at, "request_id": request_id, "input_tokens": tokens,
                                        "credits": float(credits_charged) if credits_charged is not None else None,
-                                       "latency_ms": latency, "headers": safe_headers, "response": payload}, indent=1))
+                                       "latency_ms": latency, "headers": safe_headers, "response": payload}, indent=1), encoding="utf-8", newline="\n")
         return finish(payload, mode="live", status="ok", latency_ms=latency, request_id=request_id, input_tokens=tokens,
                       credits=float(credits_charged) if credits_charged is not None else None, recorded_at=recorded_at,
                       recording=rec.name if rec else None, **tries())
@@ -276,6 +310,9 @@ class SieService:
         if not isinstance(rows, list) or len(rows) != len(items):
             self._invalid(call, "encode returned a different number of items")
             return None, call
+        if any(isinstance(row, dict) and "id" in row and str(row["id"]) != iid for (iid, _), row in zip(items, rows, strict=False)):
+            self._invalid(call, "encode returned items in a different order (or with other ids) than requested")
+            return None, call
         vectors, dims = {}, None
         for (iid, _), row in zip(items, rows, strict=False):
             values = ((row or {}).get("dense") or {}).get("values")
@@ -338,6 +375,21 @@ class SieService:
                 "estimated_tokens": sum(c.estimated_tokens for c in self.calls),
                 "estimated_credits": round(sum(c.estimated_credits for c in self.calls), 2),
                 "models": sorted({c.model for c in self.calls})}
+
+
+def _load_recording(rec: Path, rdigest: str) -> tuple[dict | None, str]:
+    """A stored response, or None and why it cannot be trusted (unreadable, for another request, no response)."""
+    try:
+        stored = json.loads(rec.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError):
+        return None, "is not readable JSON"
+    if not isinstance(stored, dict):
+        return None, "is not a JSON object"
+    if stored.get("request_digest") not in (None, rdigest):
+        return None, "was recorded for a different request (request digest differs)"
+    if "response" not in stored:
+        return None, "holds no response"
+    return stored, ""
 
 
 def cosine(a: list[float], b: list[float]) -> float:

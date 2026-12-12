@@ -1,0 +1,88 @@
+[
+  {
+    "strategy": "changed_first",
+    "model": "diff-order",
+    "query_fingerprint": "118dc0a50ab7095425b5f71a337cac18e18a9fe3d2cc2beb04f8dd53efca27f2",
+    "pool_fingerprint": "69de7f59ddf1166bda6bc8b5d8c043409f713cff30e51fdbe676890ffc077d52",
+    "candidate_count": 6,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 6.0,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 5.0,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 4.0,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 3.0,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 2.0,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 1.0,
+        "rank": 5
+      }
+    ],
+    "latency_ms": 0.215,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  },
+  {
+    "strategy": "bm25",
+    "model": "bm25(k1=1.5,b=0.75)",
+    "query_fingerprint": "118dc0a50ab7095425b5f71a337cac18e18a9fe3d2cc2beb04f8dd53efca27f2",
+    "pool_fingerprint": "69de7f59ddf1166bda6bc8b5d8c043409f713cff30e51fdbe676890ffc077d52",
+    "candidate_count": 6,
+    "entries": [
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 1.65964353,
+        "rank": 0
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test04_WithPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 0.10775779,
+        "rank": 1
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test06_WithBoundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 0.10649088,
+        "rank": 2
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test08_WithUnboundedPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 0.10649088,
+        "rank": 3
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test09_WithLeftRecursionParsing::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 0.10525341,
+        "rank": 4
+      },
+      {
+        "candidate_id": "pytest:tests/test_unit.py::Test10_WithLeftRecursionParsingBoundedMemo::testValidateCorrectlyDetectsInvalidLeftRecursion",
+        "score": 0.1028628,
+        "rank": 5
+      }
+    ],
+    "latency_ms": 1.883,
+    "usage": {},
+    "request_id": null,
+    "excluded": []
+  }
+]

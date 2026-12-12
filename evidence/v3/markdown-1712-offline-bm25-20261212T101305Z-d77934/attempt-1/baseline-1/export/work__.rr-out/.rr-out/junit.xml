@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.384" timestamp="2026-12-12T12:11:59.044932+00:00" hostname="dd3655c773e9"><testcase classname="tests.test_syntax.extensions.test_toc.TestTOCWithAttrList" name="testBareDataTocLabelAttribute" time="0.008"><failure message="TypeError: expected string or bytes-like object, got 'NoneType'">self = &lt;tests.test_syntax.extensions.test_toc.TestTOCWithAttrList testMethod=testBareDataTocLabelAttribute&gt;
+
+    def testBareDataTocLabelAttribute(self):
+        # A valueless `data-toc-label` is treated like a missing one: the
+        # heading text is used as the TOC name and the attribute is removed.
+&gt;       self.assertMarkdownRenders(
+            '# Hello {: data-toc-label }',
+            '&lt;h1 id="hello"&gt;Hello&lt;/h1&gt;',
+            expected_attrs={
+                'toc_tokens': [{
+                    'level': 1,
+                    'id': 'hello',
+                    'name': 'Hello',
+                    'html': 'Hello',
+                    'data-toc-label': '',
+                    'children': []
+                }]
+            }
+        )
+
+tests/test_syntax/extensions/test_toc.py:1618: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:76: in assertMarkdownRenders
+    output = md.convert(source)
+             ^^^^^^^^^^^^^^^^^^
+markdown/core.py:374: in convert
+    newRoot = treeprocessor.run(root)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+markdown/extensions/toc.py:411: in run
+    data_toc_label = run_postprocessors(unescape(el.attrib['data-toc-label']), self.md)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+markdown/extensions/toc.py:124: in unescape
+    return c.unescape(text)
+           ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;markdown.treeprocessors.UnescapeTreeprocessor object at 0x7fbd25078170&gt;
+text = None
+
+    def unescape(self, text: str) -&gt; str:
+&gt;       return self.RE.sub(self._unescape, text)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: expected string or bytes-like object, got 'NoneType'
+
+markdown/treeprocessors.py:470: TypeError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,62 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "baseline": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+  "candidate": "dc26ab5c5926bcce53bddf715c590511c8a55dce",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+      "selector": "tests/test_syntax/extensions/test_toc.py::TestTOC::testTOCReset",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_toc.py",
+      "container": "tests.test_syntax.extensions.test_toc.TestTOC",
+      "name": "testTOCReset",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [
+        "toc"
+      ],
+      "source_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae"
+    },
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+      "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttribute",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_toc.py",
+      "container": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+      "name": "testBareIdAttribute",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae"
+    },
+    {
+      "id": "pytest:tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+      "selector": "tests/test_syntax/extensions/test_toc.py::TestTOCWithAttrList::testBareIdAttributeWithTOCMarker",
+      "framework": "pytest",
+      "path": "tests/test_syntax/extensions/test_toc.py",
+      "container": "tests.test_syntax.extensions.test_toc.TestTOCWithAttrList",
+      "name": "testBareIdAttributeWithTOCMarker",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [],
+      "context": "fixtures: self",
+      "symbols": [],
+      "source_sha256": "898f977e20ade77254b9d70db61f8e137e33bcb080c98eab598f00e0b44545ae"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: toc",
+    "changed test files: 1",
+    "static node IDs for 1 file(s): read from source; no repository code ran"
+  ]
+}

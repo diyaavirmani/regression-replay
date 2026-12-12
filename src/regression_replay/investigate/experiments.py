@@ -79,7 +79,13 @@ def generate(scenarios: list[Scenario], labels: set[str], package: str | None) -
         disputed = bool(ex.get("disputed"))
         if template == "click_option":
             opt = ex["option"]
-            params = {"decls": opt["decls"], "kwargs": opt["kwargs"], "argv": []}
+            primary = ex.get("primary") or {}
+            reported = primary.get("basis") == "reported" and bool(primary.get("command"))
+            params = {"decls": opt["decls"], "kwargs": opt["kwargs"], "argv": list(primary.get("argv") or [])}
+            command = ex.get("command") or {}
+            if reported:  # replay the reported command as the report's program would run it
+                params.update({k: command[k] for k in ("prog_name", "echo") if command.get(k)})
+            shown = primary.get("command") or "invoked without the option"
             if ex.get("role") == "control":
                 add(ExperimentSpec(id=_eid(sc.id), scenario_id=sc.id, template="click_option", params=params,
                                    expected=_rel(good or bad), role="control",
@@ -88,12 +94,27 @@ def generate(scenarios: list[Scenario], labels: set[str], package: str | None) -
             if not bad:
                 out.not_executed[sc.id] = "no version where the problem occurs is among the investigated versions"
                 continue
+            why = (f"primary reproduction: the reported command `{shown}` ({primary.get('why')})" if reported else
+                   "reported configuration, invoked without the option")
             ok = add(ExperimentSpec(id=_eid(sc.id), scenario_id=sc.id, template="click_option", params=params,
                                     symptom=_rel(bad), expected=None if disputed else _rel(good),
-                                    rationale=("expected behaviour disputed by a maintainer; recorded without an expectation"
-                                               if disputed else "reported configuration, invoked without the option")), sc.id)
+                                    rationale=("expected behaviour disputed by a maintainer; recorded without an expectation; "
+                                               if disputed else "") + why), sc.id)
+            if not ok:  # a control never stands in for a primary reproduction that cannot run
+                continue
+            if reported:
+                for n, ctl in enumerate(ex.get("controls") or []):
+                    suffix = {"absent": "absent", "value": "value"}.get(ctl["shape"], f"ctl{n + 1}")
+                    if any(sp.id == _eid(f"{sc.id}_{suffix}") for sp in out.specs):
+                        suffix = f"ctl{n + 1}"
+                    cmd = " ".join([str(command.get("prog_name") or "cmd"), *ctl["argv"]])
+                    add(ExperimentSpec(id=_eid(f"{sc.id}_{suffix}"), scenario_id=sc.id, template="click_option",
+                                       params={**params, "argv": list(ctl["argv"])}, expected=_rel(good or bad), role="control",
+                                       derived_from=_eid(sc.id), varies="argv",
+                                       rationale=f"control ({ctl['origin']}): `{cmd}`; {ctl['why']}"), sc.id)
+                continue
             given = _flag_argv(opt["decls"])
-            if ok and given and good and (opt["kwargs"].get("is_flag") or "flag_value" in opt["kwargs"] or "/" in opt["decls"][0]):
+            if given and good and (opt["kwargs"].get("is_flag") or "flag_value" in opt["kwargs"] or "/" in opt["decls"][0]):
                 add(ExperimentSpec(id=_eid(sc.id + "_given"), scenario_id=sc.id, template="click_option",
                                    params={**params, "argv": given}, expected=_rel(good), role="control",
                                    derived_from=_eid(sc.id), varies="argv",
@@ -138,17 +159,16 @@ def _call_contrasts(scenarios: list[Scenario], out: Generated) -> None:
         return (controls, 0 if (controls == 1) == same else 1)
     pairs.sort(key=order)
     for a, b in pairs:
-        if True:
-            sa, sb = a.signature, b.signature
-            if sa["function"] != sb["function"] or sa["kwargs"] != sb["kwargs"] or len(sa["args"]) != len(sb["args"]):
-                continue
-            diff = [k for k, (x, y) in enumerate(zip(sa["args"], sb["args"], strict=False)) if x != y]
-            if len(diff) != 1 or len(out.contrast_pairs) >= MAX_CONTRASTS or \
-                    sum(1 for c in out.contrast_pairs if c["left"] == a.id) >= 2:
-                continue
-            k = diff[0]
-            out.contrast_pairs.append({"left": a.id, "right": b.id, "field": f"argument {k + 1}", "left_value": sa["args"][k],
-                                       "right_value": sb["args"][k], "experiments": [by_sid[a.id].id, by_sid[b.id].id]})
+        sa, sb = a.signature, b.signature
+        if sa["function"] != sb["function"] or sa["kwargs"] != sb["kwargs"] or len(sa["args"]) != len(sb["args"]):
+            continue
+        diff = [k for k, (x, y) in enumerate(zip(sa["args"], sb["args"], strict=False)) if x != y]
+        if len(diff) != 1 or len(out.contrast_pairs) >= MAX_CONTRASTS or \
+                sum(1 for c in out.contrast_pairs if c["left"] == a.id) >= 2:
+            continue
+        k = diff[0]
+        out.contrast_pairs.append({"left": a.id, "right": b.id, "field": f"argument {k + 1}", "left_value": sa["args"][k],
+                                   "right_value": sb["args"][k], "experiments": [by_sid[a.id].id, by_sid[b.id].id]})
 
 
 def _contrasts(scenarios: list[Scenario], out: Generated, package: str | None) -> None:

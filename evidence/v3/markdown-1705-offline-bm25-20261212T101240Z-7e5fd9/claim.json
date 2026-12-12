@@ -1,0 +1,59 @@
+{
+  "repository": "Python-Markdown/markdown",
+  "source_url": "https://github.com/Python-Markdown/markdown/issues/1705",
+  "issue_title": "toc + attr_list: bare {id} attribute crashes toc with TypeError (unescape(None))",
+  "reported_symptom": "Enabling the `toc` extension together with `attr_list` raises an unhandled `TypeError` for any heading that carries a bare (valueless) attribute — the simplest case being `{id}`:\nTypeError: expected string or bytes-like object, got 'NoneType'",
+  "triggering_input": "markdown.markdown(\n    \"#d {id}\",\n    extensions=[attr_list.AttrListExtension(), toc.TocExtension()],\n)",
+  "expected_behavior": "A valueless `id` should be treated like a missing id: the toc extension should generate a slug id (and an anchor) for the heading instead of crashing. `#d {id}` should render like any other heading with no explicit id.",
+  "affected_component": "markdown.extensions.toc (TocTreeprocessor.run) with attr_list",
+  "expected_failure": {
+    "observable": "exception_raised",
+    "exception_types": [
+      "TypeError"
+    ],
+    "assertion_terms": [],
+    "conditions": [
+      {
+        "kind": "input",
+        "describe": "the reported heading with a bare id attribute",
+        "any_of": [
+          "#d {id}"
+        ]
+      }
+    ]
+  },
+  "observable_assertion": "markdown.markdown(\"#d {id}\") with the toc and attr_list extensions renders the heading with a generated id instead of raising TypeError",
+  "uncertainty": [],
+  "clarification_required": null,
+  "out_of_scope": [
+    "other valueless attributes than id (see #1712 for data-toc-label)"
+  ],
+  "proof": {
+    "input": {
+      "callable": "markdown",
+      "arguments": [
+        {
+          "position": 0,
+          "keyword": null,
+          "value": "\"#d {id}\"",
+          "match": "equals"
+        }
+      ],
+      "exact": false,
+      "quote": "    \"#d {id}\",",
+      "language": "python"
+    },
+    "expected": {
+      "kind": "does_not_raise",
+      "value": null,
+      "type": "TypeError",
+      "scope": "call"
+    },
+    "symptom": {
+      "kind": "raises",
+      "value": null,
+      "type": "TypeError",
+      "scope": "call"
+    }
+  }
+}

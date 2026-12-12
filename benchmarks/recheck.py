@@ -33,9 +33,10 @@ sys.path.insert(0, str(ROOT / "benchmarks"))
 sys.path.insert(0, str(ROOT / "benchmarks" / "challenge"))
 
 import evaluate  # noqa: E402
+import evidence_manifest  # noqa: E402
 import synthetic  # noqa: E402
 
-from regression_replay import rules_v1  # noqa: E402
+from regression_replay import rules_v1, rules_v2  # noqa: E402
 from regression_replay.models import Claim, SideRun  # noqa: E402
 from regression_replay.recheck import SourceStore, recheck_attempt  # noqa: E402
 from regression_replay.verify import RULES  # noqa: E402
@@ -54,17 +55,30 @@ RULE_CHANGES = [
     "are rejected",
     "the claim fingerprint is recomputed from the claim and bound into the approval scope",
 ]
+RULE_CHANGES_V3 = [
+    "a positive verdict needs a typed proof chain at one invocation and parameter instance: the reported callable "
+    "with the reported argument (position or keyword) and typed value, the baseline symptom at that call, and the "
+    "candidate outcome from an observation or an executed assertion that entails the claim's typed predicate",
+    "values are compared by type and content, never as whitespace-squashed text; a value in a message, test or "
+    "parameter name, expected operand or adjacent call never establishes the input",
+    "a claim without typed conditions abstains unless its triggering_input is one call with literal arguments and its "
+    "observable names one exception type",
+    "every repeat must agree on the observed result; the approved test source must hash to the approved digest",
+]
 RECHECKED = [
+    "every recorded evidence file and benchmarks/runs.json checked byte for byte against benchmarks/evidence.sha256 "
+    "(the bytes of the original submission; new evidence only adds lines)",
     "each attempt's JUnit XML re-parsed after checking its recorded SHA-256 (saved parsed outcomes are only compared)",
     "the failing statement read from the approved test source, stored by SHA-256 in evidence/sources/",
     "claim fingerprints recomputed; approved scopes matched to recorded approval digests and to the plan",
     "recorded verdicts reproduced with the rules they were recorded under (rules v1)",
-    "verdicts recomputed with the current rules (v2) against the approved attempt",
+    "verdicts recomputed with rules v2 against the approved attempt (the recomputed_verdict column)",
+    "verdicts recomputed with rules v3 (typed proof chain) against the approved attempt (the v3 column)",
 ]
 
 
 def load_claim(path: Path) -> Claim:
-    return Claim.model_validate(tomllib.loads(path.read_text()))
+    return Claim.model_validate(tomllib.loads(path.read_text(encoding="utf-8")))
 
 
 def query_claims() -> dict[str, Path]:
@@ -75,33 +89,39 @@ def recheck_registry(store: SourceStore) -> tuple[list[dict], list[str]]:
     failures: list[str] = []
     rows = []
     claims = query_claims()
-    for entry in json.loads((ROOT / "benchmarks" / "runs.json").read_text())["runs"]:
+    for entry in json.loads((ROOT / "benchmarks" / "runs.json").read_text(encoding="utf-8"))["runs"]:
         run_dir = ROOT / "evidence" / entry["run_id"]
         try:
             meta = {r["attempt_number"]: r for r in evaluate.evidence_rows(entry)}
         except (ValueError, KeyError, OSError) as exc:  # evidence_rows reproduces each recorded verdict with rules v1
             failures.append(f"{entry['run_id']}: {exc}")
             meta = {}
-        plan = json.loads((run_dir / "plan.json").read_text())
+        plan = json.loads((run_dir / "plan.json").read_text(encoding="utf-8"))
         current = claims.get(entry["query_id"])
-        for path in sorted(run_dir.glob("attempt-*/attempt.json")):
+        recorded_verdicts = []
+        for path in sorted(run_dir.glob("attempt-*/attempt.json"), key=lambda p: int(p.parent.name.split("-")[1])):
             number = int(path.parent.name.split("-")[1])
-            record = json.loads(path.read_text())
+            record = json.loads(path.read_text(encoding="utf-8"))
             stored_runs = [SideRun.model_validate(r) for r in record["runs"]]
+            recorded_verdicts.append(record["decision"]["verdict"])
             reproduced = rules_v1.decide(Claim.model_validate(plan["claim"]), stored_runs).verdict
             if reproduced != record["decision"]["verdict"]:
                 failures.append(f"{entry['run_id']} attempt {number}: recorded {record['decision']['verdict']} is not "
                                 f"reproduced by the rules it was recorded under ({reproduced})")
-            r = recheck_attempt(run_dir, number, store, profiles=ROOT / "profiles")
+            r = recheck_attempt(run_dir, number, store, profiles=ROOT / "profiles", rules=rules_v2.RULES)
+            r3 = recheck_attempt(run_dir, number, store, profiles=ROOT / "profiles")
             failures += [f"{entry['run_id']} attempt {number}: {p}" for p in r.integrity]
             m = meta.get(number, {})
             retro = None
             if current is not None and current.exists():
                 claim = load_claim(current)
                 if claim.fingerprint() != plan["claim_fingerprint"]:
-                    x = recheck_attempt(run_dir, number, store, claim=claim, profiles=ROOT / "profiles")
+                    x = recheck_attempt(run_dir, number, store, claim=claim, profiles=ROOT / "profiles",
+                                        rules=rules_v2.RULES)
+                    x3 = recheck_attempt(run_dir, number, store, claim=claim, profiles=ROOT / "profiles")
                     retro = {"claim": current.relative_to(ROOT).as_posix(), "claim_fingerprint": claim.fingerprint(),
-                             "verdict": x.verdict, "reasons": x.decision.reasons}
+                             "verdict": x.verdict, "reasons": x.decision.reasons, "verdict_v3": x3.verdict,
+                             "reasons_v3": x3.decision.reasons}
             rows.append({
                 "run_id": entry["run_id"], "attempt": number, "query_id": entry["query_id"],
                 "selection": "reviewer (guided)" if m.get("ranking_strategy") == "reviewer" else m.get("ranking_strategy"),
@@ -116,8 +136,29 @@ def recheck_registry(store: SourceStore) -> tuple[list[dict], list[str]]:
                 "next_action": r.decision.next_action, "provenance": r.provenance, "integrity": r.integrity,
                 "test_source": f"evidence/sources/{r.source}" if r.source else None,
                 "distinct_key": list(evaluate.distinct_key(m)) if m else None,
-                "retrospective_under_current_claim": retro})
+                "retrospective_under_current_claim": retro,
+                "v3": {"verdict": r3.verdict, "reasons": r3.decision.reasons,
+                       "missing_evidence": r3.decision.missing_evidence, "next_action": r3.decision.next_action,
+                       "proves": r3.decision.proves, "proof": r3.decision.proof}})
+        failures += report_agrees(run_dir, entry["run_id"], recorded_verdicts)
     return rows, failures
+
+
+def report_agrees(run_dir: Path, run_id: str, recorded: list[str]) -> list[str]:
+    """report.json feeds the evidence index and the dashboard's run verdicts, so its verdicts must be the ones the
+    attempt records hold (the byte manifest catches any other change to it)."""
+    path = run_dir / "report.json"
+    if not path.exists():
+        return []
+    rep = json.loads(path.read_text(encoding="utf-8"))
+    shown = [(a.get("decision") or {}).get("verdict") for a in rep.get("attempts", [])]
+    problems = []
+    if shown != recorded:
+        problems.append(f"{run_id}: report.json shows attempt verdicts {shown}, the attempt records hold {recorded}")
+    if recorded and rep.get("final_verdict") != recorded[-1]:
+        problems.append(f"{run_id}: report.json final_verdict {rep.get('final_verdict')} is not the last recorded "
+                        f"attempt verdict {recorded[-1]}")
+    return problems
 
 
 def acceptance(rows: list[dict], key: str) -> dict:
@@ -176,17 +217,25 @@ def kestra_diagnostic(spec: dict, store: SourceStore) -> tuple[dict, list[str]]:
     for k, rec in spec["recordings"].items():
         r = recheck_attempt(ROOT / "evidence" / rec["run_id"], rec["attempt"], store, profiles=ROOT / "profiles")
         recordings[k] = {**rec, "selected_test": json.loads((ROOT / "evidence" / rec["run_id"] / f"attempt-{rec['attempt']}" /
-                                                              "attempt.json").read_text())["attempt"]["selector"],
+                                                              "attempt.json").read_text(encoding="utf-8"))["attempt"]["selector"],
                          "evidence_path": f"evidence/{rec['run_id']}/attempt-{rec['attempt']}",
                          "test_source": f"evidence/sources/{r.source}" if r.source else None,
                          "assertion": r.assertion, "runs": [{k2: x[k2] for k2 in ("side", "repeat", "status")} for x in r.runs],
                          "provenance": r.provenance}
-    cells, frozen_cells = [], []
+    cells, frozen_cells, cells_v3 = [], [], []
     for ck, claim in claims.items():
         for rk, rec in spec["recordings"].items():
             key = f"{ck}/{rk}"
-            r = recheck_attempt(ROOT / "evidence" / rec["run_id"], rec["attempt"], store, claim=claim, profiles=ROOT / "profiles")
-            f = recheck_attempt(ROOT / "evidence" / rec["run_id"], rec["attempt"], store, claim=frozen[ck], profiles=ROOT / "profiles")
+            r = recheck_attempt(ROOT / "evidence" / rec["run_id"], rec["attempt"], store, claim=claim, profiles=ROOT / "profiles",
+                                rules=rules_v2.RULES)
+            f = recheck_attempt(ROOT / "evidence" / rec["run_id"], rec["attempt"], store, claim=frozen[ck], profiles=ROOT / "profiles",
+                                rules=rules_v2.RULES)
+            r3 = recheck_attempt(ROOT / "evidence" / rec["run_id"], rec["attempt"], store, claim=claim, profiles=ROOT / "profiles")
+            cells_v3.append({"claim": ck, "recording": rk, "verdict": r3.verdict, "required": spec["required_v3"][key],
+                             "approved_claim": r3.approved_claim, "kind": r3.kind, "analysis_id": r3.analysis_id,
+                             "reasons": r3.decision.reasons, "missing_evidence": r3.decision.missing_evidence})
+            if r3.verdict != spec["required_v3"][key]:
+                failures.append(f"#231 diagnostic (rules v3) {key}: {r3.verdict}, required {spec['required_v3'][key]}")
             cells.append({"claim": ck, "recording": rk, "verdict": r.verdict, "required": spec["required"][key],
                           "before_fix": spec["before_fix"][key], "reasons": r.decision.reasons,
                           "missing_evidence": r.decision.missing_evidence, "next_action": r.decision.next_action,
@@ -201,35 +250,69 @@ def kestra_diagnostic(spec: dict, store: SourceStore) -> tuple[dict, list[str]]:
             "claims": {k: {**{x: spec["claims"][k][x] for x in ("label", "example", "path")}, **_claim_view(c),
                            "frozen_path": spec["claims"][k]["frozen_path"], "frozen": _claim_view(frozen[k])}
                        for k, c in claims.items()},
-            "recordings": recordings, "cells": cells, "frozen_claim_cells": frozen_cells}, failures
+            "recordings": recordings, "cells": cells, "frozen_claim_cells": frozen_cells, "cells_v3": cells_v3}, failures
+
+
+def humanize_diagnostic(spec: dict, store: SourceStore) -> tuple[dict, list[str]]:
+    """Rules v3 on the saved #479 date run under the approved date claim and an alternative infinity claim."""
+    failures, cells = [], []
+    for ck, path in spec["claims"].items():
+        claim = load_claim(ROOT / path)
+        for rk, rec in spec["recordings"].items():
+            key = f"{ck}/{rk}"
+            r = recheck_attempt(ROOT / "evidence" / rec["run_id"], rec["attempt"], store, claim=claim,
+                                profiles=ROOT / "profiles")
+            cells.append({"claim": ck, "claim_path": path, "recording": rk, "verdict": r.verdict,
+                          "required": spec["required_v3"][key], "approved_claim": r.approved_claim, "kind": r.kind,
+                          "analysis_id": r.analysis_id, "reasons": r.decision.reasons, "proves": r.decision.proves})
+            if r.verdict != spec["required_v3"][key] or r.approved_claim != spec["approved"][key]:
+                failures.append(f"humanize diagnostic {key}: {r.verdict} (approved {r.approved_claim}), required "
+                                f"{spec['required_v3'][key]} (approved {spec['approved'][key]})")
+    return {"title": spec["title"], "kind": "rules v3 on saved evidence; the infinity claim is a retrospective "
+                                            "re-analysis, never an approved run", "cells": cells}, failures
 
 
 def synthetic_diagnostic(spec: dict) -> tuple[dict, list[str]]:
-    failures, cells = [], []
+    failures, cells, cells_v3 = [], [], []
     with tempfile.TemporaryDirectory(prefix="rr-synthetic-") as tmp:
         built = synthetic.build(Path(tmp))
         store = SourceStore(built["sources"])
         for ck, claim in synthetic.claims().items():
             for rk, run_dir in built["runs"].items():
-                r = recheck_attempt(run_dir, 1, store, claim=claim)
+                r = recheck_attempt(run_dir, 1, store, claim=claim, rules=rules_v2.RULES)
                 key = f"{ck}/{rk}"
                 cells.append({"claim": ck, "recording": rk, "verdict": r.verdict, "required": spec["required"][key],
                               "reasons": r.decision.reasons})
                 if r.verdict != spec["required"][key] or r.integrity:
                     failures.append(f"synthetic {key}: {r.verdict}, required {spec['required'][key]} {r.integrity}")
-    return {"title": spec["title"], "kind": "synthetic fixture (no real execution)", "cells": cells}, failures
+        for ck, claim in synthetic.typed_claims().items():
+            for rk, run_dir in built["runs"].items():
+                r = recheck_attempt(run_dir, 1, store, claim=claim)
+                key = f"{ck}/{rk}"
+                cells_v3.append({"claim": ck, "recording": rk, "verdict": r.verdict, "required": spec["required_v3"][key],
+                                 "reasons": r.decision.reasons})
+                if r.verdict != spec["required_v3"][key] or r.integrity:
+                    failures.append(f"synthetic (rules v3) {key}: {r.verdict}, required {spec['required_v3'][key]}")
+    return {"title": spec["title"], "kind": "synthetic fixture (no real execution)", "cells": cells,
+            "cells_v3": cells_v3, "claims_v3": "synthetic.typed_claims(): the same report text with typed conditions"}, failures
 
 
 def compute() -> tuple[dict, list[str]]:
     store = SourceStore(ROOT / "evidence" / "sources")
-    rows, failures = recheck_registry(store)
-    spec = json.loads((ROOT / "benchmarks" / "diagnostics.json").read_text())
+    failures = evidence_manifest.check(ROOT)
+    rows, registry_failures = recheck_registry(store)
+    failures += registry_failures
+    spec = json.loads((ROOT / "benchmarks" / "diagnostics.json").read_text(encoding="utf-8"))
     kestra, f1 = kestra_diagnostic(spec["kestra-231"], store)
     synth, f2 = synthetic_diagnostic(spec["synthetic"])
-    failures += f1 + f2
+    humanize, f3 = humanize_diagnostic(spec["humanize-479"], store)
+    failures += f1 + f2 + f3
     retro = [r for r in rows if r["retrospective_under_current_claim"]]
     data = {
-        "schema": SCHEMA, "rules": {"current": RULES, "recorded_under": rules_v1.RULES, "changes": RULE_CHANGES},
+        "schema": SCHEMA, "rules": {"current": rules_v2.RULES, "recorded_under": rules_v1.RULES, "changes": RULE_CHANGES,
+                                    "latest": RULES, "changes_v3": RULE_CHANGES_V3,
+                                    "note": "recomputed_verdict and the diagnostics' cells use rules v2 (current for "
+                                            "this column); the v3 fields use the latest rules"},
         "rechecked": RECHECKED,
         "scope": "test-level replay verdicts (V1). PR-level issue outcomes (V2 investigations) are reported separately "
                  "in benchmarks/v2/results.json and are not re-decided here.",
@@ -237,6 +320,7 @@ def compute() -> tuple[dict, list[str]]:
         "counts": {"attempts": len(rows),
                    "recorded": dict(sorted(Counter(r["recorded_verdict"] for r in rows).items())),
                    "recomputed": dict(sorted(Counter(r["recomputed_verdict"] for r in rows).items())),
+                   "recomputed_v3": dict(sorted(Counter(r["v3"]["verdict"] for r in rows).items())),
                    "retrospective_under_current_claims": {
                        "attempts": len(retro), "note": "claims revised after the recordings; not approved executions",
                        "verdicts": dict(sorted(Counter(r["retrospective_under_current_claim"]["verdict"] for r in retro).items()))}},
@@ -245,7 +329,7 @@ def compute() -> tuple[dict, list[str]]:
         "distinct_fixes": distinct_fixes(rows),
         "changed": [{"run_id": r["run_id"], "attempt": r["attempt"], "old": r["recorded_verdict"], "new": r["recomputed_verdict"],
                      "reason": r["reasons"][0], "evidence_path": r["evidence_path"]} for r in rows if r["changed"]],
-        "diagnostics": {"kestra-231": kestra, "synthetic": synth},
+        "diagnostics": {"kestra-231": kestra, "synthetic": synth, "humanize-479": humanize},
     }
     return data, failures
 
@@ -270,6 +354,16 @@ def report(data: dict) -> str:
     lines += ["", f"Attempts {c['attempts']}: recorded {c['recorded']} -> recomputed {c['recomputed']}"]
     for ch in data["changed"]:
         lines.append(f"  changed {ch['run_id']} attempt {ch['attempt']}: {ch['old']} -> {ch['new']} ({ch['evidence_path']})")
+    lines += ["", f"Rules v3: attempts {c['recomputed_v3']}"]
+    lines += [f"  {r['run_id']} attempt {r['attempt']}: v1 {r['recorded_verdict']}, v2 {r['recomputed_verdict']}, "
+              f"v3 {r['v3']['verdict']}" for r in data["attempts"]]
+    lines += ["#231 diagnostic under rules v3: " + ", ".join(f"{x['claim']}/{x['recording']}={x['verdict']}"
+                                                             for x in k["cells_v3"]),
+              "Synthetic challenge under rules v3 (typed claims): " +
+              ", ".join(f"{x['claim']}/{x['recording']}={x['verdict']}" for x in data["diagnostics"]["synthetic"]["cells_v3"]),
+              "Humanize #479 saved run under rules v3: " +
+              ", ".join(f"{x['claim']}/{x['recording']}={x['verdict']} ({'approved' if x['approved_claim'] else 'unapproved'})"
+                        for x in data["diagnostics"]["humanize-479"]["cells"])]
     return "\n".join(lines)
 
 
@@ -329,6 +423,11 @@ def _replace(text: str, markers: tuple[str, str], body: str) -> str:
     return before + start + "\n" + body + "\n" + end + rest.split(end, 1)[1]
 
 
+def results_match(path: Path, text: str) -> bool:
+    """The committed results equal a fresh computation byte for byte: a changed line ending is a change."""
+    return path.exists() and path.read_bytes() == text.encode("utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--write", action="store_true", help="regenerate benchmarks/results/recheck.json")
@@ -338,14 +437,14 @@ def main() -> int:
     print(report(data))
     if args.readme:
         readme = ROOT / "README.md"
-        text = _replace(_replace(readme.read_text(), README_MATRIX, readme_matrix(data)), README_RESULTS, readme_results(data))
-        readme.write_text(text)
+        text = _replace(_replace(readme.read_text(encoding="utf-8"), README_MATRIX, readme_matrix(data)), README_RESULTS, readme_results(data))
+        readme.write_text(text, encoding="utf-8", newline="\n")
     text = json.dumps(data, indent=2, sort_keys=True) + "\n"
     if args.write:
-        OUT.write_text(text)
-        print(f"\nwrote {OUT.relative_to(ROOT)}")
-    elif not OUT.exists() or OUT.read_text() != text:
-        failures.append(f"{OUT.relative_to(ROOT)} is missing or differs from a fresh recomputation "
+        OUT.write_text(text, encoding="utf-8", newline="\n")
+        print(f"\nwrote {OUT.relative_to(ROOT).as_posix()}")
+    elif not results_match(OUT, text):
+        failures.append(f"{OUT.relative_to(ROOT).as_posix()} is missing or differs from a fresh recomputation "
                         "(run: python benchmarks/recheck.py --write, and review the diff)")
     if failures:
         print("\nMISMATCH:\n  " + "\n  ".join(failures), file=sys.stderr)

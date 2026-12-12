@@ -12,8 +12,13 @@
   }
 
   // ------------------------------------------------------------------------------------------- formatting helpers
-  const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
+  // escaping, safe links, hash reading and the decision record live in shared.js, used by both views
+  const RR = window.RR;
+  const DEC = RR.decision;
+  const esc = RR.esc;
+  // every href goes through safeHref (shared.js): only #fragments, https: URLs and relative paths pass; anything
+  // else, such as javascript: or data:, becomes "#"
+  const safeHref = RR.safeHref;
   const NR = '<span class="muted">not recorded</span>';
   const has = (v) => v !== null && v !== undefined && v !== "";
   const num = (n, d = 0) => (has(n) ? Number(n).toLocaleString("en-US", { maximumFractionDigits: d }) : NR);
@@ -25,14 +30,6 @@
     return esc(d.toISOString().replace("T", " ").slice(0, 16) + " UTC");
   };
   const day = (iso) => (iso ? esc(String(iso).slice(0, 10)) : NR);
-  // Only in-page anchors, relative paths and https links are rendered as links; anything else (javascript:, data:)
-  // becomes an inert "#". Every href in the data passes through here.
-  const safeHref = (href) => {
-    const h = String(href ?? "").trim();
-    if (/^#[\w\-/.:]*$/.test(h) || /^https:\/\/[\w.-]+(:\d+)?(\/[^\s"'<>`]*)?$/.test(h)) return h;
-    if (h && !/^[a-z][a-z0-9+.-]*:/i.test(h) && !h.startsWith("//") && !/[\s"'<>`]/.test(h)) return h;
-    return "#";
-  };
   const a = (href, text, attrs = "") => `<a href="${esc(safeHref(href))}"${attrs}>${text}</a>`;
   const code = (s) => `<code>${esc(s)}</code>`;
   // verdict codes such as RESOLVED_FOR_SCENARIO read as words; the code itself is kept in the title
@@ -103,7 +100,7 @@
     const text = b.getAttribute("data-copy");
     try { await navigator.clipboard.writeText(text); toast("Copied"); }
     catch {
-      const pre = b.closest(".cmd, .field")?.querySelector("pre");
+      const pre = b.closest(".cmd, .field, .dcmd")?.querySelector("pre");
       if (!pre) return;
       const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected: press Ctrl+C or Cmd+C");
     }
@@ -260,11 +257,11 @@
     const vers = c.versions, n = vers.length, fixIdx = vers.findIndex((v) => v.contains_fix);
     const pfx = opts.id || `pl${++tipSeq}`, reps = repeatsOf(c), bv = beforeVer(c), fv = afterVer(c);
     const col = (i) => i + 2;
-    const merge = fixIdx >= 0 ? `<i class="pmerge" style="--c:${col(fixIdx)}" aria-hidden="true"></i>` : "";
+    const merge = fixIdx >= 0 ? `<i class="pmerge" data-css="--c:${col(fixIdx)}" aria-hidden="true"></i>` : "";
     const edgeHead = (v, side) => (v ? `<div class="pbah ${side}"><span class="k">${side === "before" ? "Before" : "After"}</span>` +
       `<span class="v">${esc(shortVer(v))}</span><span class="d">${esc(KIND_LABEL[v.kind] || v.kind)} · ${esc(monthYear(v.date))}</span></div>` : "");
     const head = `<div class="prow phead" aria-hidden="true"><div class="plabel">${esc(opts.labelHead || "Experiment")}</div>` +
-      vers.map((v, i) => `<div class="pcol${i === fixIdx ? " fixcol" : ""}" style="--c:${col(i)}" title="${esc(`${kindName(c, v)} · ${String(v.date || "").slice(0, 10)}${v.sha ? " · " + v.sha.slice(0, 7) : ""}`)}">` +
+      vers.map((v, i) => `<div class="pcol${i === fixIdx ? " fixcol" : ""}" data-css="--c:${col(i)}" title="${esc(`${kindName(c, v)} · ${String(v.date || "").slice(0, 10)}${v.sha ? " · " + v.sha.slice(0, 7) : ""}`)}">` +
         `<span class="k">${esc(KIND_LABEL[v.kind] || v.kind)}</span><span class="v">${esc(shortVer(v))}</span><span class="d">${esc(monthYear(v.date))}</span></div>`).join("") +
       edgeHead(bv, "before") + edgeHead(fv, "after") +
       `<div class="pend"><span class="full-only">Outcome</span><span class="compact-only">Decision</span></div>${merge}</div>`;
@@ -293,7 +290,7 @@
       const bar = (g, cls, style, label) => `<button type="button" class="${cls} ${stClass(g.status)}"${style} data-tip="${g.id}" data-pin="${g.id}"` +
         ` aria-expanded="false" aria-controls="${esc(pid)}" aria-label="${esc(label)}"><span class="ico">${icon(OUT_ICON[stClass(g.status)])}</span>` +
         `<span class="txt">${esc(g.short)}</span></button>`;
-      const spans = groups.map((g) => bar(g, `pspan${g.start === g.end ? " one" : ""}`, ` style="--c:${col(g.start)};--e:${col(g.end) + 1}"`, said(g, g.range))).join("");
+      const spans = groups.map((g) => bar(g, `pspan${g.start === g.end ? " one" : ""}`, ` data-css="--c:${col(g.start)};--e:${col(g.end) + 1}"`, said(g, g.range))).join("");
       const edge = (v, side) => {
         if (!v) return "";
         const i = vers.indexOf(v), g = groups.find((x) => i >= x.start && i <= x.end);
@@ -309,7 +306,7 @@
       const label = opts.expandable
         ? `<div class="plabel"><button class="expander" type="button" aria-expanded="false" aria-controls="${esc(did)}" title="Show configuration, provenance and raw runs">${inner}<span class="chev">${icon("chev")}</span></button></div>`
         : `<div class="plabel">${num_ && c.key && auditIssue(c, num_) ? a(`#audit/${c.key}/${num_}`, inner, ` class="plink" title="${esc(`#${num_}${r?.title ? " " + r.title : ""}: open in the Closure Audit`)}"`) : inner}</div>`;
-      const cells = vers.map((v, i) => `<i class="pcell${ran(atVersion(o, v.label)) ? "" : " none"}" style="--c:${col(i)}" aria-hidden="true"></i>`).join("");
+      const cells = vers.map((v, i) => `<i class="pcell${ran(atVersion(o, v.label)) ? "" : " none"}" data-css="--c:${col(i)}" aria-hidden="true"></i>`).join("");
       return `<div class="prow" id="row-${esc(o.experiment_id)}">${label}${cells}${spans}${edge(bv, "before")}${edge(fv, "after")}${end}${merge}</div>` +
         (opts.expandable ? `<div class="pdetail" id="${esc(did)}" hidden>${experimentDetail(c, o)}</div>` : "") +
         `<div class="pbar" id="${esc(pid)}" role="region" aria-label="${esc(`Selected result for ${name}`)}" hidden></div>`;
@@ -319,7 +316,7 @@
       `<button type="button" class="chip" data-pmode="all" aria-pressed="${all}">All ${esc(n)} versions</button></div>` +
       `<p class="pscroll-hint">${icon("arrow")}Scroll sideways inside the grid for all ${esc(n)} versions. The experiment names stay on the left.</p>`;
     return `<div class="pwrap" data-mode="${all ? "all" : "compact"}"${opts.id ? ` id="${esc(opts.id)}"` : ""}>${modes}` +
-      `<div class="planner-scroll" tabindex="0" role="region" aria-label="${esc(opts.aria || "Results by version")}"><div class="planner" style="--cols:${n}">${head}${rows}</div></div></div>`;
+      `<div class="planner-scroll" tabindex="0" role="region" aria-label="${esc(opts.aria || "Results by version")}"><div class="planner" data-css="--cols:${n}">${head}${rows}</div></div></div>`;
   }
 
   // the pinned panel for one bar: every version it spans with commit, date, exact output and run logs, plus its neighbours
@@ -383,6 +380,7 @@
     const html = tips.get(el.dataset.tip), t = tipEl();
     if (!html || !t || el === pinned) return;
     t.innerHTML = html; t.hidden = false;
+    RR.flushCss();
     const r = el.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
     let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
     let y = r.top - h - 10;
@@ -719,7 +717,7 @@
     const c = V2[key];
     const intro = key === "click" ? "" : `<h3 class="sec-title" id="audit-title">Related reports: closure audit</h3>` + v2Note(key);
     return (key === "click" ? "" : V1VIEWS[key].decisions()) + intro +
-      (c?.coverage ? `<p class="sr-only" id="audit-status" role="status" aria-live="polite"></p><div class="card-in" id="audit-table-card"></div>` +
+      (c?.coverage ? `<p class="sr-only" id="audit-status" role="status" aria-live="polite"></p><div class="card-in" id="audit-decision"></div><div class="card-in" id="audit-table-card"></div>` +
         `<div class="audit-detail" id="audit-detail" tabindex="-1" hidden></div><div class="card-in" id="audit-summary"></div>` : `<p class="muted">No V2 investigation is recorded for this pull request.</p>`);
   }
   function v2Note(key) {
@@ -935,6 +933,7 @@
       const b = $("#contrast-toggle");
       if (!b) return;
       if (b.getAttribute("aria-expanded") !== "true") b.click();
+      RR.flushCss();
       $("#contrast-rows")?.scrollIntoView({ block: "start" });
       b.focus({ preventScroll: true });
     }
@@ -998,7 +997,7 @@
           `<td><b>${esc(x.stage)}</b><br>${code(x.model)}<br>${provenance(x)}${x.status !== "ok" ? " " + tag(x.status, "warn") : ""}</td>` +
           `<td class="num">${num(x.input_items)} → ${num(x.output_items)}</td><td class="num">${num(x.input_tokens)}</td><td class="num">${num(x.credits)}</td>` +
           `<td class="num">${ms(x.latency_ms)}</td><td class="small break">${x.request_id ? code(x.request_id) : NR}</td><td class="small">${esc(x.influence || x.purpose || "")}</td></tr>` +
-          `<tr class="${more.trim()}" data-stage="${esc(x.stage)}"><td colspan="8" style="padding:0;border:0"><div class="detail" id="${id}" hidden><p class="small"><b>Purpose:</b> ${esc(x.purpose)}${x.recording ? ` · ${a(x.recording, "raw recording")}` : ""}` +
+          `<tr class="${more.trim()}" data-stage="${esc(x.stage)}"><td colspan="8" data-css="padding:0;border:0"><div class="detail" id="${id}" hidden><p class="small"><b>Purpose:</b> ${esc(x.purpose)}${x.recording ? ` · ${a(x.recording, "raw recording")}` : ""}` +
           `${Object.keys(x.server_timing || {}).length ? ` · server timing ${esc(Object.entries(x.server_timing).map(([k, v]) => `${k.replace("X-", "")} ${v} ms`).join(", "))}` : ""}</p>${callOutput(c, x)}</div></td></tr>`;
       }).join("") + `</tbody></table></div>` +
       (calls.length > 8 ? `<p><button class="btn show-all" type="button" aria-expanded="false">Show all ${calls.length} calls</button></p>` : "");
@@ -1025,7 +1024,7 @@
     return `<p>This investigation made ${esc(s.calls)} SIE calls: ${esc(s.live_requests)} live requests during the run and
       ${esc(s.recorded_reused)} replayed from recordings made earlier the same day. The calls carry ${num(s.input_tokens_reported)} input tokens as
       SIE reported them, and the live requests cost ${num(s.credits_reported)} credits; replayed calls cost nothing in this run.</p>` +
-      (rr ? `<div class="panel" id="click-rerank"><h4 style="margin-top:0">What the reranker changed</h4><p>${esc(rr.influence)}.</p>
+      (rr ? `<div class="panel" id="click-rerank"><h4 data-css="margin-top:0">What the reranker changed</h4><p>${esc(rr.influence)}.</p>
         <p>${similar.map((r) => `${a(r.url, "#" + esc(r.number))} (${num(r.scores.rerank, 2)})`).join(", ")} were added because the
         reranker scored them as similar, though nothing links them to the PR. Expand ${code(rr.call_id)} below for every raw score.</p>
         <p class="small muted">The reranker also missed things: it scored linked issue #3024 at ${num(relatedBy(c, 3024)?.scores?.rerank, 2)}. #3024 was investigated only because the PR links it.</p></div>` : "") +
@@ -1043,13 +1042,13 @@
       [L.tests, "test_rr_scenarios.py", "the generated experiment file"], [L.github_snapshots, "GitHub snapshots", "the saved read-only API responses"],
       [L.sie_recordings, "SIE recordings", "sanitised request and response records"],
       ...Object.entries(c.perspectives).filter(([p]) => p !== "after_merge").map(([p, href]) => [href, `Report: ${p.replace("_", " ")}`, "the same PR limited to what was known at merge time"]),
-    ])}</div><figure>${a(L.report, `<img src="docs/img/v2-click-3030.png" alt="Screenshot of the saved Click #3030 investigation report" loading="lazy">`, ' class="shot"')}<figcaption>Screenshot of the saved report. Select it to open the report itself.</figcaption></figure></div>` +
+    ])}</div><figure>${a(L.report, `<img src="docs/img/v2-click-3030.png" width="1280" height="2600" alt="Screenshot of the saved Click #3030 investigation report" loading="lazy">`, ' class="shot"')}<figcaption>Screenshot of the saved report. Select it to open the report itself.</figcaption></figure></div>` +
       approvalsBlock(c.approvals);
   }
 
   function approvalsBlock(list) {
     if (!list || !list.length) return "";
-    return `<h4>Human approval</h4><div class="scroll"><table><thead><tr><th>Approved by</th><th>When</th><th>Channel</th><th>Scope digest</th></tr></thead><tbody>` +
+    return `<h4 id="human-approval">Human approval</h4><div class="scroll"><table><thead><tr><th>Approved by</th><th>When</th><th>Channel</th><th>Scope digest</th></tr></thead><tbody>` +
       list.map((x) => `<tr><td>${esc(x.by)}</td><td>${when(x.at)}</td><td>${esc(x.channel)}</td><td class="break">${code(x.digest)}</td></tr>`).join("") + `</tbody></table></div>` +
       `<p class="small muted">The approval is bound to the digest of the exact plan. Changing anything in the plan needs a new approval.</p>`;
   }
@@ -1063,7 +1062,7 @@
           `<td>${commit(r.repository_url, x.revision)}</td><td>${tag(x.status, tone(x.status))}</td><td class="num">${esc(x.exit_code)}</td><td class="num">${secs(x.duration_s)}</td>` +
           `<td class="small">${x.failure_type ? code(x.failure_type) + (x.failure_location ? ` at ${code(x.failure_location)}` : "") : '<span class="muted">none</span>'}</td>` +
           `<td class="small">${x.failure_match === true ? tag("yes", "ok") : x.failure_match === false ? tag("no", "warn") : '<span class="muted">n/a</span>'}</td></tr>` +
-          `<tr><td colspan="7" style="padding:0;border:0"><div class="detail" id="${esc(id)}" hidden>` +
+          `<tr><td colspan="7" data-css="padding:0;border:0"><div class="detail" id="${esc(id)}" hidden>` +
           (x.failure_match_reason ? `<p class="small"><b>Why:</b> ${esc(x.failure_match_reason)}</p>` : "") +
           (x.failing_line ? `<p class="small"><b>Failing line</b></p><div class="code">${esc(x.failing_line)}</div>` : "") +
           (x.failure_message ? `<p class="small"><b>Failure message</b></p><div class="code wrap">${esc(x.failure_message)}</div>` : "") +
@@ -1086,7 +1085,7 @@
           files.map((f) => { const x = base.imported_files[f] || "", y = cand.imported_files[f] || ""; return `<tr><td>${code(f)}</td><td class="mono small">${esc(x.slice(0, 16))}</td><td class="mono small">${esc(y.slice(0, 16))}</td><td>${x === y ? '<span class="muted">same</span>' : tag("changed by the fix", "info")}</td></tr>`; }).join("") +
           `</tbody></table></div>`);
     }
-    return `<div class="panel"><h4 style="margin-top:0">Exact code identity</h4><ul>
+    return `<div class="panel"><h4 data-css="margin-top:0">Exact code identity</h4><ul>
       <li>${id.same_test_file_on_every_run ? tag("identical", "ok") : tag("differs", "bad")} The same test file ran on every run: SHA-256 ${code((id.test_file_sha256[0] || "").slice(0, 16))}…</li>
       <li>${esc(att.overlay_reason || "")}</li>
       <li>Container image ${code(r.image || "")}, network off, limits ${esc(Object.entries(r.limits || {}).map(([k, v]) => `${k} ${v}`).join(", "))}.</li>
@@ -1101,18 +1100,18 @@
       if ((labels.controls || []).includes(full)) return " " + tag("labelled control", "warn");
       return "";
     };
-    return `<div class="grid3">${r.rankings.map((k) => `<div class="panel" style="margin:0"><h4 style="margin-top:0">${esc(k.strategy)}</h4>
+    return `<div class="grid3">${r.rankings.map((k) => `<div class="panel" data-css="margin:0"><h4 data-css="margin-top:0">${esc(k.strategy)}</h4>
       <p class="small muted">${code(k.model)} · ${num(k.candidate_count)} tests · ${ms(k.latency_ms)}</p>
-      <ol class="small" style="margin-left:1.4em">${k.top.map((e) => `<li${e.test === selectedTest ? ' style="font-weight:700"' : ""}><span class="break">${esc(e.test)}</span>${mark(e)}<br><span class="muted">score ${num(e.score, 4)}</span></li>`).join("")}</ol></div>`).join("")}</div>
+      <ol class="small" data-css="margin-left:1.4em">${k.top.map((e) => `<li${e.test === selectedTest ? ' data-css="font-weight:700"' : ""}><span class="break">${esc(e.test)}</span>${mark(e)}<br><span class="muted">score ${num(e.score, 4)}</span></li>`).join("")}</ol></div>`).join("")}</div>
       <p class="prov">Labels from ${code("benchmarks/labels.json")}, written from each PR's own regression test before the ranking was recorded. Product code never reads them.</p>`;
   }
 
   function claimBlock(r) {
     const c = r.claim;
-    return `<div class="panel"><h4 style="margin-top:0">The reported problem</h4><p><b>${a(c.source_url, esc(c.issue_title))}</b></p>
-      <dl class="ba"><dt>Symptom</dt><dd style="font-family:inherit;font-size:inherit">${esc(c.reported_symptom)}</dd>
-      <dt>Input</dt><dd>${esc(c.triggering_input)}</dd><dt>Expected</dt><dd style="font-family:inherit;font-size:inherit">${esc(c.expected_behavior)}</dd>
-      <dt>Component</dt><dd style="font-family:inherit;font-size:inherit">${esc(c.affected_component)}</dd></dl>
+    return `<div class="panel"><h4 data-css="margin-top:0">The reported problem</h4><p><b>${a(c.source_url, esc(c.issue_title))}</b></p>
+      <dl class="ba"><dt>Symptom</dt><dd data-css="font-family:inherit;font-size:inherit">${esc(c.reported_symptom)}</dd>
+      <dt>Input</dt><dd>${esc(c.triggering_input)}</dd><dt>Expected</dt><dd data-css="font-family:inherit;font-size:inherit">${esc(c.expected_behavior)}</dd>
+      <dt>Component</dt><dd data-css="font-family:inherit;font-size:inherit">${esc(c.affected_component)}</dd></dl>
       ${c.out_of_scope?.length ? `<p class="small"><b>Out of scope for this claim:</b> ${c.out_of_scope.map(esc).join("; ")}</p>` : ""}</div>`;
   }
 
@@ -1120,7 +1119,7 @@
   const recomputedNote = (e) => (e && e.changed ? `<p class="recomputed small" data-recomputed="${esc(e.recomputed_verdict)}">${tag(`Recomputed under rules v${esc(D.recheck?.rules?.current || "2")}: ${e.recomputed_verdict}`, tone(e.recomputed_verdict))}` +
     ` ${esc(cap(e.reasons?.[0] || ""))}${e.missing_evidence?.[0] ? `. Missing: ${esc(e.missing_evidence[0])}` : ""}.</p>` : "");
   const sideSummary = (att, side) => att.runs.filter((x) => x.side === side).map((x) => x.status).join(", ");
-  const relatedCard = (x, note) => `<article class="panel" style="margin:0"><h4 style="margin:0">${tag(x.verdict, tone(x.verdict))} ${esc(x.test || "")}</h4>
+  const relatedCard = (x, note) => `<article class="panel" data-css="margin:0"><h4 data-css="margin:0">${tag(x.verdict, tone(x.verdict))} ${esc(x.test || "")}</h4>
     <p class="small">${note ? `<b>${esc(note)}.</b> ` : ""}First test chosen by ${code(x.selected_by || x.mode || "")}${x.selection_reason ? ` (${esc(x.selection_reason)})` : x.mode === "guided" ? " (supplied by the operator)" : ""}.</p>
     ${(x.recheck || []).map(recomputedNote).join("")}<p class="small muted">Recorded ${when(x.created_at)} · evidence first committed in ${x.evidence_commit ? a(x.evidence_commit.url, code(x.evidence_commit.short)) : NR}${x.purpose ? ` · ${esc(x.purpose)}` : ""}</p>
     <p class="small">${a(x.links.report, "Open the recorded report")} · ${a(x.links.folder, "raw files")}</p></article>`;
@@ -1158,10 +1157,10 @@
         <li><h4>The identical test ran ${esc(times(r.repeats))} on each commit</h4><p>Before the fix: ${esc(sideSummary(att, "baseline"))}. After the fix: ${esc(sideSummary(att, "candidate"))}.
           A plain red-to-green check would call this verified.</p></li>
         <li><h4>The failure was about something else</h4><p>${esc(att.observed?.detail || "")}</p></li></ol>` +
-      `<div class="grid2" id="kestra-compare"><div class="panel" style="margin:0"><h4 style="margin-top:0">The claim: a null <em>inside</em> a wrapper</h4>
+      `<div class="grid2" id="kestra-compare"><div class="panel" data-css="margin:0"><h4 data-css="margin-top:0">The claim: a null <em>inside</em> a wrapper</h4>
         <div class="code wrap">${esc(r.claim.triggering_input)}</div><p class="small">${esc(r.claim.observable_assertion)}</p></div>
-        <div class="panel" style="margin:0"><h4 style="margin-top:0">The selected test: a null <em>beside</em> a wrapper</h4>
-        ${att.test_source ? `<div class="code" style="max-height:260px;overflow:auto">${esc(att.test_source)}</div>` : ""}
+        <div class="panel" data-css="margin:0"><h4 data-css="margin-top:0">The selected test: a null <em>beside</em> a wrapper</h4>
+        ${att.test_source ? `<div class="code" data-css="max-height:260px;overflow:auto">${esc(att.test_source)}</div>` : ""}
         <p class="small">Failed at ${code(att.runs[0].failure_location || "")}: ${code(att.runs[0].failing_line || "")}</p>
         <p class="small">The claim itself lists this case as out of scope: ${esc((r.claim.out_of_scope || []).find((x) => /sibling/i.test(x)) || "")}</p></div></div>` +
       claimBlock(r) +
@@ -1173,7 +1172,7 @@
     const ag = R.v1.top1_agreement;
     return `<div class="kpis">${[[s.model, "model"], [num(s.ranked), "tests ranked in one request"], [ms(rk.latency_ms), "client latency"],
       [s.server_inference_ms ? `${esc(s.server_inference_ms)} ms` : NR, "server inference time"], [num(rk.input_tokens), "input tokens"], [num(rk.credits), "credits reported by SIE"]]
-      .map(([n, t]) => `<div class="kpi"><b style="font-size:1.05rem" class="break">${n}</b><span>${esc(t)}</span></div>`).join("")}</div>
+      .map(([n, t]) => `<div class="kpi"><b data-css="font-size:1.05rem" class="break">${n}</b><span>${esc(t)}</span></div>`).join("")}</div>
       <p class="prov">Live request on ${when(r.created_at)}. Request ID: ${rk.request_id ? code(rk.request_id) : "not recorded (V1 runs from this date did not save it)"}.</p>
       <p>The query was the bug report only, never a test name. Each test was described by its name, parameters, symbols, setup and
         assertions. The three strategies ranked the identical pool; the bold test is the one this run replayed.</p>` +
@@ -1188,13 +1187,16 @@
       (att.test_source ? `<h4>Test source that ran on both commits</h4><div class="code">${esc(att.test_source)}</div>` : "");
   }
   const kestraExperiments = () => `<h3 class="sec-title">How the test was chosen</h3>${kestraSie()}${v1Runs("kestra")}`;
+  // Intrinsic sizes reserve each screenshot's space before it loads, so the layout (and a tour step's scroll
+  // target below it) does not move when the lazy image arrives.
+  const SHOT_SIZE = { "docs/img/report-231-sie.png": [1280, 1600], "docs/img/report-479.png": [1280, 1100] };
   function v1Evidence(r, shot) {
     const L = r.links;
     return `<div class="grid2"><div>${links([[L.report, "Full replay report", "the saved report"], [L.report_md, "Report as Markdown", "on GitHub"],
       [L.folder, "Run folder", "attempts, JUnit XML, stdout and stderr"], [L.plan, "plan.json", "the approved plan"], [L.claim, "claim.json", "the claim as written from the report"],
       [L.pool, "pool.json", "every candidate test"], [L.rankings, "rankings.json", `all ${r.rankings.length === 3 ? "three" : r.rankings.length} rankings with scores`], [L.approvals, "approvals.json", "the approval record"],
       [L.audit, "audit.jsonl", "tool decisions"], [L.events, "events.jsonl", "state changes"]])}</div>` +
-      (shot ? `<figure>${a(L.report, `<img src="${esc(shot)}" alt="Screenshot of the saved report for ${esc(r.run_id)}" loading="lazy">`, ' class="shot"')}<figcaption>Screenshot of the saved report.</figcaption></figure>` : "") + `</div>` + approvalsBlock(r.approvals);
+      (shot ? `<figure>${a(L.report, `<img src="${esc(shot)}"${SHOT_SIZE[shot] ? ` width="${SHOT_SIZE[shot][0]}" height="${SHOT_SIZE[shot][1]}"` : ""} alt="Screenshot of the saved report for ${esc(r.run_id)}" loading="lazy">`, ' class="shot"')}<figcaption>Screenshot of the saved report.</figcaption></figure>` : "") + `</div>` + approvalsBlock(r.approvals);
   }
 
   // -------------------------------------------------------------------------------------------------- Humanize views
@@ -1214,7 +1216,7 @@
     const same = pf.test === att.test;
     return `<p>This frozen holdout ran with ${code(att.selected_by)}: ${esc(r.notes.join("; ") || "SIE was not used")}. The rankings below are the ones saved with the run.</p>` +
       `<div id="humanize-ranking">${rankingColumns(r, att.test)}</div>` +
-      `<div class="panel"><h4 style="margin-top:0">Later SIE reproduction ${tag("post-freeze", "warn")}</h4>
+      `<div class="panel"><h4 data-css="margin-top:0">Later SIE reproduction ${tag("post-freeze", "warn")}</h4>
         <p>After the holdout result was final, the same claim was ranked by ${code(pf.sie?.model || "Qwen/Qwen3-Reranker-4B")}. ${same ? "It chose the same test" : "It chose a different test"}: ${code(pf.test || "")}, verdict ${tag(pf.verdict, tone(pf.verdict))}.</p>
         <p class="small">${pf.sie ? `${num(pf.sie.credits)} credits · ${num(pf.sie.input_tokens)} input tokens · ${ms(pf.sie.latency_ms)} · request ID ${pf.sie.request_id ? code(pf.sie.request_id) : "not recorded"}` : ""}</p>
         <p class="small muted">Post-freeze runs are kept out of the headline numbers. ${a(pf.links.report, "Open the post-freeze report")}</p></div>`;
@@ -1237,26 +1239,48 @@
   // history entries and scrolls the evidence so that it starts just below the bar, so the controls and the highlighted
   // evidence stay on screen together. Every sentence is built from the recorded data.
   const WALKS = {
+    // Nine recorded steps, each with the file it is read from. Experiments, observations and container runs are
+    // counted separately: an experiment is one typed check, a container run executes all of them on one version and
+    // repeat, and an observation is one experiment's result in one run.
     click: () => {
-      const c = click, n = c.coverage.counts, rr = c.sie_calls.find((x) => x.stage === "discovery.rerank");
-      const ctl = outcome(c, "i3085_s1_given"), ctlNo = issueOf("i3085_s1_given");
-      const ct = c.contrasts.find((x) => x.field === "default") || c.contrasts[0];
-      const L = ct && issueOf(ct.left), Rn = ct && issueOf(ct.right);
-      const grp = (num_) => GROUP_TEXT[auditIssue(c, num_)?.group] || "";
-      const draftIssue = (c.coverage.issues.find((i) => i.group === "closure_supported" && i.coverage === "complete") || c.coverage.issues[0])?.number;
+      const c = click, n = c.coverage.counts, dec = c.decision, ex = dec.execution, k = dec.counts, L = c.links;
+      const recall = c.sie_calls.filter((x) => x.stage === "discovery.recall").sort((x, y) => y.input_items - x.input_items)[0];
+      const rr = c.sie_calls.find((x) => x.stage === "discovery.rerank");
+      const ap = c.approvals[0];
+      const statuses = Object.keys(dec.status_labels).filter((s) => k[s] > 0).map((s) => `${k[s]} ${dec.status_labels[s].toLowerCase()}`);
+      const ctl = (c.coverage.issues.find((i) => i.controls_changed?.length) || {}).controls_changed?.[0];
+      const ctlNo = ctl && issueOf(ctl.experiment_id);
+      const draftIssue = (c.focus?.number) || (c.coverage.issues.find((i) => i.group === "closure_supported") || c.coverage.issues[0])?.number;
+      const reps = Object.values(dec.issues.find((i) => i.evidence.planned && i.evidence.planned_observations)?.evidence.repeats_by_version || {});
+      const repText = reps.length ? `${Math.min(...reps.map((x) => x.valid))} of ${Math.max(...reps.map((x) => x.planned))} valid repeats per version` : "no repeats";
       return [
-        { view: "decisions", target: "#audit-summary", title: "A merged PR and its reports",
-          text: `PR #${c.pr.number} merged on ${String(c.pr.merged_at).slice(0, 10)}. ${n.discovered} related reports found; ${n.selected} reviewed, ${n.with_valid_evidence} with executed evidence.` },
-        { view: "decisions", list: "candidates", target: "#issue-table", title: "Discovery, including reports nobody linked",
-          text: rr ? `The reranker's result: ${rr.influence}.` : "Related reports, with how each was found." },
-        { view: "experiments", target: "#matrix-wrap", title: "Each report becomes an experiment on exact commits",
-          text: `${n.experiments_observed} of ${c.counts.experiments} planned experiments ran on ${c.counts.versions} versions, ${n.repeats} times each, in fresh network-less containers.` },
-        { view: "experiments", target: "#row-i3085_s1_given", title: "A control caught a behaviour change",
-          text: ctl ? `#${ctlNo}'s control passes --name without a value: ${obsText(atVersion(ctl, "pre-fix"))} before the merge, ${obsText(atVersion(ctl, "fix"))} after it.` : "" },
-        { view: "experiments", target: "#click-contrast", title: "Similar reports, different decisions",
-          text: ct ? `One changed condition, ${ct.field}=${ct.left_value} in #${L} versus ${ct.right_value} in #${Rn}, separates #${Rn} (${grp(Rn)}) from #${L} (${grp(L)}).` : "" },
-        { view: "decisions", issue: draftIssue, target: "#draft-out", title: "A draft reply for each issue",
-          text: `The selected issue's reply is written from the evidence. Copy it or edit it locally; Regression Replay never posts it.` },
+        { view: "decisions", list: "candidates", target: "#issue-table", title: "Discovery",
+          text: `${c.discovery.candidates} candidate reports from the PR's links, bounded searches, a time window around the merge and SIE recall${recall ? ` (${recall.model} over ${recall.input_items} texts)` : ""}.`,
+          source: [recall?.recording || L.investigation, recall?.recording ? "SIE recall recording" : "investigation.json"] },
+        { view: "decisions", list: "candidates", target: "#issue-table", title: "The reranking shortlist",
+          text: rr ? `${rr.model} scored a shortlist of ${rr.input_items}: ${rr.influence}. ${n.discovered} reports were kept as related.` : `${n.discovered} reports were kept as related.`,
+          source: [rr?.recording || L.investigation, rr?.recording ? "SIE rerank recording" : "investigation.json"] },
+        { view: "decisions", target: "#audit-table-card", title: "Selected reports",
+          text: `${n.selected} of the ${n.discovered} related reports were selected for investigation. Selection is not execution: ${n.with_planned_experiments} got a runnable experiment.`,
+          source: [L.investigation, "investigation.json (selected)"] },
+        { view: "experiments", target: "#matrix-wrap", title: "Experiments",
+          text: `${c.counts.experiments} typed experiments planned from ${c.counts.scenarios} extracted scenarios; ${n.scenarios_not_executed} scenarios could not be expressed by the templates and are reported as not executed.`,
+          source: [L.tests || L.plan, L.tests ? "test_rr_scenarios.py" : "plan.json"] },
+        { view: "files", target: "#human-approval", title: "Approval",
+          text: ap ? `Approved by ${ap.by} on ${String(ap.at).slice(0, 10)} (${ap.channel}), bound to plan digest ${String(ap.digest).slice(0, 12)}. Nothing ran before it.` : "No approval is recorded.",
+          source: [L.approvals, "approvals.json"] },
+        { view: "experiments", target: "#matrix-wrap", title: "Container runs and observations",
+          text: `${ex.accepted_runs} of ${ex.planned_runs} container runs accepted on ${c.counts.versions} versions (${repText}), giving ${ex.settled_observations} of ${ex.planned_observations} planned observations valid, in fresh network-less containers.`,
+          source: [L.executions, "executions/"] },
+        { view: "decisions", target: "#audit-decision", title: "Interpretations",
+          text: `The decision record: ${statuses.join(", ")}. ${DEC.closureText(dec)}`,
+          source: [dec.path, "decision.json"] },
+        { view: "experiments", target: ctl ? `#row-${ctl.experiment_id}` : "#matrix-wrap", title: "Contradictions and behaviour changes",
+          text: `${k.with_contradictions} ${k.with_contradictions === 1 ? "issue has" : "issues have"} contradictory evidence recorded.${ctl ? ` One control changed at the merge: #${ctlNo}, ${ctl.finding}` : ""}`,
+          source: [dec.path, "decision.json (contradictions)"] },
+        { view: "decisions", issue: draftIssue, target: "#draft-out", title: "Draft reply",
+          text: `The reply for #${draftIssue} is written from the record. Copy or edit it locally; posting it is the maintainer's decision, and this page never posts.`,
+          source: [c.regenerated.drafts[draftIssue]?.path || c.regenerated.folder, `issue-${draftIssue}.md`] },
       ];
     },
     kestra: () => {
@@ -1264,24 +1288,24 @@
       const bm = r.rankings.find((k) => k.strategy === "bm25")?.top?.[0]?.test;
       const ok = D.v1_related.kestra.filter((x) => x.verdict === "VERIFIED");
       return [
-        { view: "decisions", target: "#kestra-steps", title: "The claim and the candidate tests", text: `${r.pool_size} candidate tests for the reported bug: ${r.claim.issue_title}.` },
-        { view: "experiments", target: "#kestra-ranking", title: "SIE picks a test", text: `The reranker put ${att.test} first.${bm ? bm === att.test ? " BM25 picked the same one." : ` BM25 picked ${bm}.` : ""}` },
-        { view: "experiments", target: ".runs-table", title: "Red before, green after", text: `Baseline: ${sideSummary(att, "baseline")}. Fix: ${sideSummary(att, "candidate")}. A plain red-to-green check would accept this.` },
-        { view: "decisions", target: "#kestra-compare", title: "But the failure concerns a different condition", text: att.observed?.detail || "" },
-        { view: "decisions", target: "#verdict", title: `Verdict: ${att.verdict}`, text: att.reasons.join(" ") },
+        { view: "decisions", target: "#kestra-steps", title: "The claim and the candidate tests", text: `${r.pool_size} candidate tests for the reported bug: ${r.claim.issue_title}.`, source: [r.links.claim, "claim.json"] },
+        { view: "experiments", target: "#kestra-ranking", title: "SIE picks a test", text: `The reranker put ${att.test} first.${bm ? bm === att.test ? " BM25 picked the same one." : ` BM25 picked ${bm}.` : ""}`, source: [r.links.rankings, "rankings.json"] },
+        { view: "experiments", target: ".runs-table", title: "Red before, green after", text: `Baseline: ${sideSummary(att, "baseline")}. Fix: ${sideSummary(att, "candidate")}. A plain red-to-green check would accept this.`, source: [r.links.folder, "the recorded runs"] },
+        { view: "decisions", target: "#kestra-compare", title: "But the failure concerns a different condition", text: att.observed?.detail || "", source: [r.links.report, "report.html"] },
+        { view: "decisions", target: "#verdict", title: `Verdict: ${att.verdict}`, text: att.reasons.join(" "), source: [r.links.report, "report.html"] },
         { view: "decisions", target: "#kestra-verified", title: "The right test, in other recorded runs",
-          text: `${cap(ok.map((x) => `the ${strategyOf(x)} run`).join(" and "))} chose ${[...new Set(ok.map((x) => x.test))].join(", ")} and verified the claim.` },
+          text: `${cap(ok.map((x) => `the ${strategyOf(x)} run`).join(" and "))} chose ${[...new Set(ok.map((x) => x.test))].join(", ")} and verified the claim.`, source: [ok[0]?.links?.report || r.links.folder, "the other run's report"] },
       ];
     },
     humanize: () => {
       const r = V1.humanize, att = r.attempts[0], id = att.identity;
       return [
-        { view: "decisions", target: "#humanize-steps", title: "A frozen holdout", text: r.purpose || "" },
-        { view: "experiments", target: "#humanize-ranking", title: "BM25 chooses the test", text: att.selection_reason },
-        { view: "experiments", target: ".runs-table", title: "Fails before, passes after", text: `Baseline: ${sideSummary(att, "baseline")} with ${att.runs[0].failure_type}. Fix: ${sideSummary(att, "candidate")}.` },
+        { view: "decisions", target: "#humanize-steps", title: "A frozen holdout", text: r.purpose || "", source: [r.links.plan, "plan.json"] },
+        { view: "experiments", target: "#humanize-ranking", title: "BM25 chooses the test", text: att.selection_reason, source: [r.links.rankings, "rankings.json"] },
+        { view: "experiments", target: ".runs-table", title: "Fails before, passes after", text: `Baseline: ${sideSummary(att, "baseline")} with ${att.runs[0].failure_type}. Fix: ${sideSummary(att, "candidate")}.`, source: [r.links.folder, "the recorded runs"] },
         { view: "experiments", target: "#humanize-identity", title: "The code that ran is the code under test",
-          text: `${id.same_test_file_on_every_run ? "Same test file on every run" : "The test file differed between runs"}${id.modules_checked ? `, and ${id.module_mismatch ? "a module mismatch was recorded" : "every imported module equalled its commit's Git blob"}` : ""}.` },
-        { view: "decisions", target: "#verdict", title: `Verdict: ${att.verdict}`, text: v1Lead(r, att) },
+          text: `${id.same_test_file_on_every_run ? "Same test file on every run" : "The test file differed between runs"}${id.modules_checked ? `, and ${id.module_mismatch ? "a module mismatch was recorded" : "every imported module equalled its commit's Git blob"}` : ""}.`, source: [att.runs[0]?.side_json || r.links.folder, "side.json"] },
+        { view: "decisions", target: "#verdict", title: `Verdict: ${att.verdict}`, text: v1Lead(r, att), source: [r.links.report, "report.html"] },
       ];
     },
   };
@@ -1300,6 +1324,7 @@
     return top + 4;
   }
   function scrollUnder(el, smooth) {
+    RR.flushCss();
     const off = stickyOffset();
     document.documentElement.style.setProperty("--tour-offset", `${off}px`);
     const y = window.scrollY + el.getBoundingClientRect().top - off;
@@ -1313,7 +1338,7 @@
     const w = $("#walk");
     w.setAttribute("aria-label", `Playback of a recorded run: ${c.label} walkthrough`);
     w.innerHTML = `<div class="walk-meta"><span class="walk-step" id="walk-step"></span><span class="walk-rec">Playback of a recorded run · ${when(recorded)}</span></div>` +
-      `<p class="walk-body"><b id="walk-title"></b> <span id="walk-text"></span></p>` +
+      `<p class="walk-body"><b id="walk-title"></b> <span id="walk-text"></span> <span class="walk-src" id="walk-src"></span></p>` +
       `<div class="walk-controls"><button class="btn sm" type="button" id="walk-prev">Back</button>` +
       `<button class="btn sm primary" type="button" id="walk-next">Next</button><button class="btn sm" type="button" id="walk-stop">Exit</button></div>`;
     w.hidden = false;
@@ -1352,6 +1377,7 @@
     $("#walk-step").textContent = `Step ${w.i + 1} of ${w.steps.length}`;
     $("#walk-title").textContent = step.title;
     $("#walk-text").textContent = step.text;
+    $("#walk-src").innerHTML = step.source ? `Source: ${a(step.source[0], esc(step.source[1]))}` : "";
     const prev = $("#walk-prev"), next = $("#walk-next");
     if (document.activeElement === prev && w.i === 0) next.focus({ preventScroll: true });
     prev.disabled = w.i === 0;
@@ -1372,13 +1398,6 @@
     if (state.walk && e.target.closest?.("#walk") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
       e.preventDefault(); $(e.key === "ArrowRight" ? "#walk-next" : "#walk-prev")?.click();
     }
-  });
-  // leaving the case (another case, the index or another page) ends the tour
-  window.addEventListener("hashchange", () => {
-    if (!state.walk) return;
-    const h = decodeURIComponent(location.hash.slice(1));
-    const m = h.match(/^(?:investigations|audit)\/([a-z]+)/);
-    if (!m || m[1] !== state.walk.key) stopWalk(false);
   });
 
   // ------------------------------------------------------------------------------------------------- SIE section
@@ -1540,7 +1559,7 @@
   // stay visible next to every count, and the false-verification comparison shows each control attempt as its own mark.
   function bar(label, n, of, alt) {
     const pct = of ? Math.round((n / of) * 100) : 0;
-    return `<div class="barrow"><span>${esc(label)}</span><span class="bartrack" role="img" aria-label="${esc(`${n} of ${of}`)}"><span class="barfill${alt ? " alt" : ""}" style="width:${pct}%"></span></span><b>${esc(n)} of ${esc(of)}</b></div>`;
+    return `<div class="barrow"><span>${esc(label)}</span><span class="bartrack" role="img" aria-label="${esc(`${n} of ${of}`)}"><span class="barfill${alt ? " alt" : ""}" data-css="width:${pct}%"></span></span><b>${esc(n)} of ${esc(of)}</b></div>`;
   }
   // one mark per control attempt: a filled mark with a cross is a false verification, an outlined tick is a correct refusal
   function marks(who, n, of, unit, labels = []) {
@@ -1555,7 +1574,24 @@
   const runSelector = (id) => { const m = String(id).match(/-(?:blind-)?(bm25|sie|changed_first|guided)-\d{8}T/); return m ? SELECTOR_NAME[m[1]] : null; };
   const shortTest = (t) => String(t || "").split(/[.#:]/).pop();
 
+  // "See all measurements": every figure from the one versioned source (data.measurements), with its rule version
+  // and provenance. Archived, re-checked, retrospective, simulated, planned-only and live figures are separate rows.
+  function measurementsSection() {
+    const M = D.measurements, el = $("#measurements");
+    if (!M || !el) return;
+    const v = (id) => RR.measurements.row(M, id);
+    const rec = v("v1-recorded"), v2 = v("v2-recheck"), v3 = v("v3-recheck"), rg = v("red-to-green");
+    const trade = [rec, v2, v3].filter(Boolean).map((r) => `<li data-tradeoff="${esc(r.id)}"><b>${esc(r.label)}</b>: ${esc(RR.measurements.pairText(r.values.acceptable_verified))} acceptable attempts accepted, ${esc(RR.measurements.pairText(r.values.abstentions_on_acceptable))} abstained, ${esc(RR.measurements.pairText(r.values.false_on_control_attempts))} control attempts falsely verified.</li>`).join("");
+    el.innerHTML = `<div class="card-head"><div><p class="kicker">One versioned source · ${code(M.schema)}</p><h2 class="card-title" id="measurements-title" tabindex="-1">All measurements</h2>` +
+      `<p class="card-sub">${M.scope ? esc(RR.cap(M.scope)) : ""} Each row names its rule version, what it rests on and the committed file it is read from. Only counted rows are results; the others are shown so nothing is hidden.</p></div></div>` +
+      `<h3 class="sec-title">Test verification (V1): ${esc(rec?.values.verified.of ?? "")} recorded attempts, judged under each rule version</h3>` + RR.measurements.table(M, "test_verification") +
+      `<h4>Acceptance against abstention</h4><p class="small">Stricter rules never accepted a control test, and they pay for it by abstaining on acceptable ones. The plain red-to-green check accepted ${esc(RR.measurements.pairText(rg?.values.false_on_control_attempts))} control attempts.</p><ul class="small trade">${trade}</ul>` +
+      `<h3 class="sec-title">Issue investigations (V2)</h3>` + RR.measurements.table(M, "issue_investigation") +
+      (M.rows.some((r) => r.family === "retrieval") ? `<h3 class="sec-title">Retrieval and recovery (development data)</h3>` + RR.measurements.table(M, "retrieval") : "") +
+      `<h4>What each label means</h4>` + RR.measurements.legend(M);
+  }
   function resultsSection() {
+    measurementsSection();
     const v = R.v1.verifier, at = v.attempt_level, dl = v.distinct_level, sel = R.v1.selection, ag = R.v1.top1_agreement, ve = R.v1.verified_executions;
     const rr = at.regression_replay.false_verifications_on_controls, rg = at.red_to_green.false_verifications_on_controls;
     const rrd = dl.regression_replay.false_verifications_on_controls, rgd = dl.red_to_green.false_verifications_on_controls;
@@ -1586,7 +1622,7 @@
       ${marks("Red-to-green, distinct tests", rgd.count, rgd.of, "distinct control tests")}</div>
       <p class="small muted">${esc(at.attempts)} executed attempts, ${esc(dl.examples)} distinct claim-and-test examples (${esc(v.dedup_rule)}). ${esc(R.v1.control_attempts)} control attempts cover
       ${esc(R.v1.distinct_control_tests)} distinct control tests. ${repeated} ${esc(v.note)}</p>
-      </div><div><h4 style="margin-top:0">Verification accuracy is not selection accuracy</h4>
+      </div><div><h4 data-css="margin-top:0">Verification accuracy is not selection accuracy</h4>
       <p>Verified executions: ${esc(ve.all)} (${esc(ve.excluding_post_freeze)} excluding the post-freeze reproduction). Distinct real fixes verified:
       ${esc(R.v1.distinct_fixes_verified.length)} of ${esc(R.v1.distinct_fixes_executed.length)} executed (${R.v1.distinct_fixes_verified.map(code).join(", ")}).
       Choosing the right test first is a separate measurement:</p>
@@ -1639,11 +1675,11 @@
       `<div class="bento bento-2">
         <div class="card"><div class="card-head"><div><h4 class="card-title sm">Recorded demo: ${esc(blocked.length)} of ${esc(s.requests.length)} blocked as intended</h4>
           <p class="card-sub">Recorded ${when(s.created_at)}. An approval for the push scope was present: ${s.approval_present_for_push_scope ? "yes" : "no"}. Containers launched: ${esc(s.execution_launches)}.</p></div></div>
-          <ul class="denied-list">${s.requests.map((r) => `<li class="denied${r.allowed ? " allowed" : ""}"><span class="ib">${icon(r.allowed ? "check" : "x")}</span><span style="min-width:0"><b>${esc(r.tool)}</b><span>${esc(r.reason)}</span></span><span class="denied-word">${esc(r.approval)}</span></li>`).join("")}</ul>
+          <ul class="denied-list">${s.requests.map((r) => `<li class="denied${r.allowed ? " allowed" : ""}"><span class="ib">${icon(r.allowed ? "check" : "x")}</span><span data-css="min-width:0"><b>${esc(r.tool)}</b><span>${esc(r.reason)}</span></span><span class="denied-word">${esc(r.approval)}</span></li>`).join("")}</ul>
           <p class="small">${a(s.links.report, "Open the recorded report")} · ${a(s.links.blocked, "blocked.json")} · ${a(s.links.audit, "audit.jsonl")}</p></div>
         <div class="card"><div class="card-head"><div><h4 class="card-title sm">Audit trail</h4><p class="card-sub">Every tool decision is written down with its inputs.</p></div></div>
-          <div class="code" tabindex="0" aria-label="Audit trail of the blocked-action demo" style="max-height:240px">${s.audit.map((x) => esc(`${x.timestamp}  ${x.tool}  ${x.decision}  ${JSON.stringify(x.inputs)}`)).join("\n")}</div>
-          <p style="margin-top:16px">Reproduce it locally (no Docker, no network, no key):</p>${cmd("rr demo-blocked --runs-dir runs/demo", "Blocked-action demo command")}</div>
+          <div class="code" tabindex="0" aria-label="Audit trail of the blocked-action demo" data-css="max-height:240px">${s.audit.map((x) => esc(`${x.timestamp}  ${x.tool}  ${x.decision}  ${JSON.stringify(x.inputs)}`)).join("\n")}</div>
+          <p data-css="margin-top:16px">Reproduce it locally (no Docker, no network, no key):</p>${cmd("rr demo-blocked --runs-dir runs/demo", "Blocked-action demo command")}</div>
       </div>`;
   }
 
@@ -1769,6 +1805,13 @@
     ["sie", "Found through SIE", (i) => i.flags.found_through_sie],
     ["linked", "Explicitly linked", (i) => i.flags.explicitly_linked],
   ];
+  // The coverage filters above, then the decision record's own (status-*, closure-*, review-*), read per issue from
+  // case.decision. Every filter is [key, label, predicate over a coverage issue, group].
+  function auditFilters(c) {
+    const base = AUDIT_FILTERS.map(([k, l, p]) => [k, l, p, "Coverage"]);
+    if (!c?.decision) return base;
+    return base.concat(DEC.filters(c).map((f) => [f.key, f.label, (i) => { const d = DEC.issueOf(c, i.number); return !!d && f.test(d); }, f.group]));
+  }
   // the separate discovery table of every candidate, for people auditing the model
   const CAND_FILTERS = [
     ["all", "All", () => true],
@@ -1798,13 +1841,14 @@
     parts.slice(1).forEach((p) => {
       if (/^\d+$/.test(p)) issue = Number(p);
       else if (p === "candidates") list = "candidates";
-      else if (AUDIT_FILTERS.some((f) => f[0] === p)) filter = p;
+      else if (auditFilters(V2[key]).some((f) => f[0] === p)) filter = p;
     });
     return { key, filter, issue, list };
   }
   function auditRows(c) {
     const q = audit.q.trim().toLowerCase().replace(/^#/, "");
-    const pred = (AUDIT_FILTERS.find((f) => f[0] === audit.filter) || AUDIT_FILTERS[0])[2];
+    const fs = auditFilters(c);
+    const pred = (fs.find((f) => f[0] === audit.filter) || fs[0])[2];
     return c.coverage.issues.filter((i) => pred(i) && (!q || String(i.number).includes(q) || String(i.title).toLowerCase().includes(q)));
   }
   function mainExperiment(c, i) {
@@ -1819,9 +1863,21 @@
   function renderAudit() {
     const c = V2[audit.key];
     if (!c?.coverage || !$("#audit-summary")) return;
+    auditDecision(c);
     auditSummary(c);
     auditTable(c);
     auditDetail(c);
+  }
+
+  // The maintainer's decision first: the decision record's scope, closure line and counts (equal to decision.counts).
+  function auditDecision(c) {
+    const el = $("#audit-decision");
+    if (!el || !c.decision) return;
+    const dec = c.decision;
+    el.innerHTML = `<div class="card-head wrap"><div><h3 class="card-title sm" id="audit-decision-title">Decision record · ${esc(caseName(c))}</h3>` +
+      `<p class="card-sub">${esc(DEC.closureText(dec))}</p></div><div class="card-actions">${a(dec.path, `${icon("file")}decision.json`, ' class="mini"')}</div></div>` +
+      DEC.scope(dec, (n) => auditHash(audit.key, "all", n)) + DEC.counts(c, (f) => auditHash(audit.key, f)) +
+      `<p class="small muted">Execution: ${esc(DEC.executionText(dec))}</p>`;
   }
 
   function auditSummary(c) {
@@ -1837,7 +1893,7 @@
       [k.review_recommended, "require additional review", "no closure support, or a follow-up such as an untested configuration"],
     ];
     const seg = (parts, label) => `<div class="segbar" role="group" aria-label="${esc(label)}">` + parts.filter((p) => p[0] > 0).map(([n, text, tone_, f]) =>
-      `<a class="seg ${tone_}" style="flex:${n}" href="${auditHash(audit.key, f)}" title="${esc(`${n} ${text}`)}"><b>${esc(n)}</b> ${esc(text)}</a>`).join("") + `</div>`;
+      `<a class="seg ${tone_}" data-css="flex:${n}" href="${auditHash(audit.key, f)}" title="${esc(`${n} ${text}`)}"><b>${esc(n)}</b> ${esc(text)}</a>`).join("") + `</div>`;
     const both = issues.filter((i) => i.flags.closure_supported && i.flags.review_recommended);
     $("#audit-summary").innerHTML = `<div class="card-head wrap"><div><h3 class="card-title sm">Closure audit · ${esc(caseName(c))}</h3>` +
       `<p class="card-sub">${esc(c.pr.title)}. Recorded investigation from ${when(c.created_at)}, perspective ${code(c.perspective)}. ${k.selected ? `${esc(closedN)} of ${esc(k.selected)} selected issues were <b>closed in the recorded GitHub snapshot</b>${retrieved.length ? ` (retrieved ${esc(retrieved.join(", "))})` : ""}; that is not their live status.` : ""}</p></div>` +
@@ -1857,7 +1913,8 @@
     const d = draftOf(c, i.number);
     const label = (i.reply?.labels || []).slice(0, 1).map((l) => tag(l, KIND_TONE[i.reply.kind] || "neutral")).join("");
     const ran = i.counts.planned_experiments ? `${esc(i.counts.valid_experiments)} of ${esc(i.counts.planned_experiments)} experiments with valid evidence` : "No runnable test";
-    return `${label}<div class="small">${tag(COVERAGE_TEXT[i.coverage], COVERAGE_TONE[i.coverage])} <span class="muted">${ran}</span></div>` +
+    const rec = DEC.issueOf(c, i.number);
+    return `${rec ? `<div class="small">${DEC.evidence(rec)}</div>` : ""}${label}<div class="small">${tag(COVERAGE_TEXT[i.coverage], COVERAGE_TONE[i.coverage])} <span class="muted">${ran}</span></div>` +
       `<div class="small links-inline">${[d ? a(d.path, "draft file") : "", i.observed && c.links.executions ? a(c.links.executions, "runs") : "", ext(i.url, "issue")].filter(Boolean).join(" · ")}</div>`;
   }
   const simCell = (s) => (has(s) ? num(s, 3) : '<span class="muted">Not ranked</span>');
@@ -1870,24 +1927,31 @@
     const simNote = `<p class="prov" id="sim-note-${esc(key)}"><b>Text similarity</b> is the reranker's score${simModel(c) ? ` (${code(simModel(c))})` : ""} for how closely a report's text matches the pull request. It ranks relevance to the pull request; it cannot tell whether a fix worked.</p>`;
     if (audit.list === "candidates") { $("#audit-table-card").innerHTML = toggle + candidatesTable(c, simNote); return; }
     const rows = auditRows(c);
-    const counts = Object.fromEntries(AUDIT_FILTERS.map(([k, , p]) => [k, is.filter(p).length]));
+    const fs = auditFilters(c);
+    const counts = Object.fromEntries(fs.map(([k, , p]) => [k, is.filter(p).length]));
     const prActs = (c.recommendations || []).filter((r) => !r.issue);
     $("#audit-table-card").innerHTML = toggle + `<div class="card-head wrap"><div><h3 class="card-title sm" id="audit-table-title">Reviewed reports</h3>` +
       `<p class="card-sub">${esc(rows.length)} of ${esc(is.length)} shown. Select a row for its decision, evidence and draft reply.</p></div>` +
       `<div class="card-actions"><button class="mini" type="button" data-export="md">${icon("file")}Export Markdown</button><button class="mini" type="button" data-export="json">${icon("file")}Export JSON</button></div></div>` +
-      `<div class="audit-tools"><div class="filters" role="group" aria-label="Filter reviewed reports">` +
-      AUDIT_FILTERS.map(([k, l]) => `<button class="chip" type="button" data-af="${k}" aria-pressed="${k === audit.filter}">${esc(l)} (${esc(counts[k])})</button>`).join("") +
+      `<div class="audit-tools"><div class="filter-groups">` +
+      ["Coverage", "Decision", "Closure", "Review"].map((g) => {
+        const mine = fs.filter((f) => f[3] === g);
+        return mine.length ? `<div class="filters" role="group" aria-label="Filter reviewed reports by ${esc(g.toLowerCase())}"><span class="filter-label">${esc(g)}</span>` +
+          mine.map(([k, l]) => `<button class="chip" type="button" data-af="${esc(k)}" aria-pressed="${k === audit.filter}">${esc(l)} (${esc(counts[k])})</button>`).join("") + `</div>` : "";
+      }).join("") +
       `</div><label class="search"><span class="sr-only">Search by issue number or title</span>${icon("issue")}<input type="search" id="audit-q" placeholder="Search number or title" value="${esc(audit.q)}" autocomplete="off"></label></div>` +
-      `<div class="table-wrap"><table class="audit-table rowlinks" aria-labelledby="audit-table-title"><thead><tr><th>Issue</th><th>Recommendation</th><th>Evidence</th>` +
+      `<div class="table-wrap"><table class="audit-table rowlinks" aria-labelledby="audit-table-title"><thead><tr><th>Issue</th><th>Decision</th><th>Recommendation</th><th>Evidence</th>` +
       `<th>Recorded status</th><th>How found</th><th class="num" aria-describedby="sim-note-${esc(key)}">Text similarity</th></tr></thead><tbody>` +
       (rows.length ? rows.map((i) => {
         const st = i.recorded_state, href = auditHash(key, audit.filter, i.number), on = i.number === audit.issue;
-        return `<tr data-href="${esc(href)}"${on ? ' class="sel" aria-current="true"' : ""}><td data-label="Issue"><a href="${esc(href)}" aria-label="Open the decision for issue ${esc(i.number)}: ${esc(i.title)}"><b>#${esc(i.number)}</b></a> <span class="ttl">${esc(i.title)}</span></td>` +
+        const d = DEC.issueOf(c, i.number);
+        return `<tr data-href="${esc(href)}" data-issue-row="${esc(i.number)}"${d ? ` data-status="${esc(d.status)}" data-closure="${esc(d.closure)}"` : ""}${on ? ' class="sel" aria-current="true"' : ""}><td data-label="Issue"><a href="${esc(href)}" aria-label="Open the decision for issue ${esc(i.number)}: ${esc(i.title)}"><b>#${esc(i.number)}</b></a> <span class="ttl">${esc(i.title)}</span></td>` +
+          `<td data-label="Decision">${d ? `${DEC.badge(c, d)}<div class="small">${DEC.closure(d)}${d.review_required ? " " + DEC.review(d) : ""}</div>` : '<span class="muted">No decision recorded</span>'}</td>` +
           `<td data-label="Recommendation">${tag(i.action || "No recommendation recorded", ACTION_TONE(i.action || ""))}${i.secondary_actions.length ? `<div class="small muted">Also: ${i.secondary_actions.map(esc).join("; ")}</div>` : ""}</td>` +
           `<td data-label="Evidence">${evidenceCell(c, i)}</td>` +
           `<td data-label="Recorded status">${esc(recordedState(st))}<div class="small muted">${st.as_of === "merge" ? "as of the merge" : `snapshot ${esc(String(st.retrieved_at || "").slice(0, 10) || "date not recorded")}`}</div></td>` +
           `<td data-label="How found">${esc(i.discovery_label)}</td><td data-label="Text similarity" class="num">${simCell(i.scores?.rerank)}</td></tr>`;
-      }).join("") : `<tr><td colspan="6" class="muted">No selected report matches this filter${audit.q ? " and search" : ""}.</td></tr>`) +
+      }).join("") : `<tr><td colspan="7" class="muted">No selected report matches this filter${audit.q ? " and search" : ""}. <button class="linkish" type="button" data-af="all" data-clear-q>Show all</button></td></tr>`) +
       `</tbody></table></div>` + simNote +
       (prActs.length ? `<h4>Actions for the pull request as a whole</h4><ul class="small pr-acts">${prActs.map((r) => `<li>${tag(r.action, ACTION_TONE(r.action))} ${esc(r.reasons.join("; "))}</li>`).join("")}</ul>` : "");
   }
@@ -2022,6 +2086,7 @@
       `<p class="state-line"><b>${esc(recordedState(st))}</b> · ${st.as_of === "merge" ? "as of the merge" : `GitHub snapshot <span class="nw">${st.retrieved_at ? when(st.retrieved_at) : "time not recorded"}</span>`}` +
       `${st.closed_at ? ` · closed <span class="nw">${day(st.closed_at)}</span>` : ""} · not the live status</p></div>` +
       `<div class="card-actions">${a(closeTo, `${icon("x")}Close`, ' class="mini"')}</div></div>` +
+      decisionHead(c, i) +
       `<div class="lead-grid">` + lead("What changed", whatChanged(c, i)) + lead("What remains uncertain", uncertainties(c, i)) + lead("Next action", nextAction(c, i), " next") + `</div>` +
       `<div class="audit-actions" role="group" aria-label="Links for issue ${esc(i.number)}">` +
       ext(i.url, "View the GitHub issue").replace('class="ext"', 'class="mini ext"') +
@@ -2029,7 +2094,8 @@
       (rerank?.recording ? a(rerank.recording, `${icon("sparkle")}View the SIE request`, ' class="mini"') : a(`#investigations/${audit.key}/files`, `${icon("sparkle")}View SIE activity`, ' class="mini"')) +
       (c.links.tests ? a(c.links.tests, `${icon("terminal")}View the experiment configuration`, ' class="mini"') : a(c.links.investigation, `${icon("terminal")}View the investigation record`, ' class="mini"')) +
       `<button class="mini" type="button" data-copy="${esc(deep)}">${icon("link")}Copy investigation link</button></div>` +
-      draftSection(c, i, d) +
+      generatedBrief(c, i) +
+      draftSection(c, i, d) + (DEC.issueOf(c, i.number) ? DEC.commandBlock(c, DEC.issueOf(c, i.number)) : "") +
       `<div class="more-list">` +
       more("Why it was selected", `<p>${esc(i.discovery_label)}.</p><ul class="small">${(i.relationships || []).map((x) => `<li>${esc(x)}</li>`).join("") || "<li>No relationship recorded.</li>"}</ul>` +
         (has(i.ranks?.rerank) ? `<p class="small">Text similarity ${num(i.scores.rerank, 3)}, rank ${esc(i.ranks.rerank)} by ${code(rerank?.model || "the reranker")}${has(i.ranks?.bm25) ? `; BM25 rank ${esc(i.ranks.bm25)}` : ""}. A score only orders candidates; it never decides an outcome.</p>`
@@ -2048,6 +2114,25 @@
         [c.links.audit, "Audit log", "audit.jsonl"], [c.links.github_snapshots, "GitHub snapshots", "the read-only API responses"], [c.links.sie_recordings, "SIE recordings", "request and response records"]])) +
       `</div><nav class="issue-pager" aria-label="Other reviewed issues">${pager(prev, "Previous issue")}${pager(next, "Next issue")}</nav>`;
     if (d) fillDraft(el, c, i, d);
+  }
+
+  // The decision record's answer for the issue, then what is missing or contradictory, before any recommendation.
+  function decisionHead(c, i) {
+    const d = DEC.issueOf(c, i.number);
+    if (!d) return "";
+    return `<div class="dec-head" id="audit-decision-head"><div class="dhead" data-issue="${esc(d.number)}">${DEC.badge(c, d)} ${DEC.closure(d)} ${DEC.review(d)}<p class="dev">${DEC.evidence(d)}</p></div>` +
+      DEC.gapsBlock(c, d, c.briefs?.[String(d.number)]) + `</div>`;
+  }
+  // The generated description of the evidence: where each input came from, the primary check and its controls, the
+  // valid repeats per version, the version timeline and any duplicate chain. Built only from the recorded data. The
+  // suggested action sits in "Next action" above; the copyable local command follows the draft it would post.
+  function generatedBrief(c, i) {
+    const d = DEC.issueOf(c, i.number), b = c.briefs?.[String(i.number)];
+    if (!d) return "";
+    const hrefOf = (n) => auditHash(audit.key, "all", n);
+    return `<section class="gen-brief dbrief" id="audit-brief" aria-labelledby="audit-brief-title"><h4 id="audit-brief-title">The evidence, generated from the record</h4>` +
+      DEC.sourcesBlock(c, b) + DEC.checksBlock(c, b) + DEC.repeatsTable(d) + DEC.timelineBlock(c, b) +
+      DEC.duplicateBlock(c, b, hrefOf) + `</section>`;
   }
 
   // ----- draft reply: Preview / Raw, Copy reply with visible and announced feedback, optional local edit with Reset
@@ -2199,7 +2284,8 @@
 
   function exportAudit(kind) {
     const c = V2[audit.key], rows = auditRows(c);
-    const filter = (AUDIT_FILTERS.find((f) => f[0] === audit.filter) || AUDIT_FILTERS[0])[1];
+    const fs = auditFilters(c);
+    const filter = (fs.find((f) => f[0] === audit.filter) || fs[0])[1];
     const base = `${caseName(c)} closure audit`;
     let text, type, name;
     if (kind === "json") {
@@ -2232,7 +2318,10 @@
     const status = (t) => { const s = $("#audit-status"); if (s) s.textContent = t; };
     page.addEventListener("click", (e) => {
       const f = e.target.closest("[data-af]");
-      if (f) { audit.filter = f.dataset.af; history.replaceState(null, "", viewHref("decisions")); auditTable(V2[audit.key]); $(`[data-af="${audit.filter}"]`, page)?.focus(); status(`${auditRows(V2[audit.key]).length} reports shown`); return; }
+      if (f) {
+        // "Show all" in an empty result clears the search too, so it always recovers the full list
+        if (f.hasAttribute("data-clear-q")) { audit.q = ""; const q = $("#audit-q"); if (q) q.value = ""; }
+        audit.filter = f.dataset.af; history.replaceState(null, "", viewHref("decisions")); auditTable(V2[audit.key]); $(`[data-af="${audit.filter}"]`, page)?.focus(); status(`${auditRows(V2[audit.key]).length} reports shown`); return; }
       const cf = e.target.closest("[data-cf]");
       if (cf) { audit.cf = cf.dataset.cf; auditTable(V2[audit.key]); $(`[data-cf="${audit.cf}"]`, page)?.focus(); status(`${$$("#issue-table tbody tr", page).length} candidates shown`); return; }
       const x = e.target.closest("[data-export]");
@@ -2290,7 +2379,7 @@
     if (!m || !CASES.some((c) => c.key === m[1])) return null;
     const key = m[1], rest = parseAudit(`audit/${key}/${m[3] || ""}`);
     let view = m[2] || "decisions", redirect = null;
-    if (OLD_VIEWS[view]) {
+    if (RR.own(OLD_VIEWS, view)) {
       const old = view;
       view = OLD_VIEWS[view];
       if (old === "issues") rest.list = "candidates";
@@ -2365,9 +2454,27 @@
     runsSection();
     menuToggle();
   }
+  // Is this hash something the viewer can show? A page, a case or audit route, or an element inside a page.
+  function viewerKnows(h) {
+    if (h === "walkthrough" || PAGES.includes(h) || /^(investigations|audit)(\/|$)/.test(h)) return true;
+    const el = /^[A-Za-z][\w-]*$/.test(h) ? document.getElementById(h) : null;
+    return !!(el && el.closest("#detail-view [data-page], #detail-view [data-part-of]"));
+  }
+  // The only hashchange handler of the page. A malformed fragment (#%) or one that matches no page shows the overview
+  // with a short notice, and the address bar is corrected without adding a history entry.
   function route(fromUser) {
-    let h = location.hash.slice(1);
-    try { h = decodeURIComponent(h); } catch { h = "overview"; }
+    const read = RR.readHash();
+    let h = read.hash, notice = "";
+    if (read.malformed || (h && !workspace.matches(h) && !viewerKnows(h))) {
+      notice = read.malformed ? "That link was malformed" : `No page matches “#${h.slice(0, 60)}”`;
+      h = "overview";
+      history.replaceState(null, "", "#overview");
+    }
+    // leaving the case (another case, the index or another page) ends the tour
+    if (state.walk) {
+      const m = h.match(/^(?:investigations|audit)\/([a-z]+)/);
+      if (!m || m[1] !== state.walk.key) stopWalk(false);
+    }
     const simple = workspace.matches(h);
     viewer.hidden = simple;
     $("#viewer-style").media = simple ? "not all" : "all";
@@ -2378,7 +2485,7 @@
         hideTip();
       }
       currentPage = null;
-      workspace.show(h, fromUser);
+      workspace.show(h, fromUser, notice);
       return;
     }
     workspace.hide();
@@ -2397,6 +2504,7 @@
     const changed = showPage(page);
     $$("[data-part-of]").forEach((p) => { p.hidden = !(page === p.dataset.partOf && (h === page || (target && p.contains(target)))); });
     if (page === "investigations" && openFromHash(h, fromUser, changed)) return;
+    RR.flushCss();
     if (target) target.scrollIntoView({ block: "start" });
     else if (changed) {
       window.scrollTo(0, 0);

@@ -1,0 +1,58 @@
+{
+  "side": "candidate",
+  "repeat": 1,
+  "revision": "b3df5294d6f51748868aa8b517add2dd3a5a3313",
+  "selector": "tests/test_unit.py::Test02_WithoutPackrat::testValidateCorrectlyDetectsInvalidLeftRecursion",
+  "test_file": "tests/test_unit.py",
+  "test_file_sha256": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+  "overlay_digest": "a68f63403a792f49cfd0235e37c8d41acf410265a00c3bc4057cf7b52a8f56ef",
+  "started_at": "2026-12-12T12:15:54.036+00:00",
+  "finished_at": "2026-12-12T12:16:01.459+00:00",
+  "duration_s": 7.423,
+  "exit_code": 0,
+  "timed_out": false,
+  "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+  "xml_files": [
+    {
+      "name": "junit.xml",
+      "sha256": "61bacf52ec922501dc8c5889b942c6baf3f02c9c534e3ab6ed2830f0bc993cc9"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "tests.test_unit.Test02_WithoutPackrat",
+      "name": "testValidateCorrectlyDetectsInvalidLeftRecursion",
+      "status": "passed",
+      "duration_s": 0.006,
+      "failure_type": null,
+      "failure_message": null,
+      "failure_location": null,
+      "failing_line": null,
+      "production_frames": [],
+      "trace_excerpt": null,
+      "assertion": null
+    }
+  ],
+  "imported_module": {
+    "file": "/tmp/rr-site/pyparsing/__init__.py",
+    "files": {
+      "__init__.py": "a02c44f118eec517d506b591767e146e061b4ce527dd9b3e5302d3aaf1430a79",
+      "actions.py": "d39b9a20f3b39c93d0ed5811766182986e2c0e750fb7082fe6a39822a6cbd946",
+      "common.py": "62e342aaeb72e61fe4534be15da4919a7951ec932516c3ce1cfdd1b8f743bd7c",
+      "core.py": "5f3d10930cec907ab0f443644618f1e413f99ef140732a49074040f82756334e",
+      "diagram/__init__.py": "c76c794580202170f3f0a33d6069dfe976b05777c0233678823104e2103f16af",
+      "exceptions.py": "624c78e483571ff8a1752f0873861495f23b2c1bf67f5b7aaf4dbebf91b78bc9",
+      "helpers.py": "375890ce1f94ee2c2911e61be498d0465a75fc183cc26b7bde7ad29ffdfeb5fb",
+      "results.py": "6c020232909327d13250164dc02e4f44e58bef59083b5963f2c04d901a96032c",
+      "testing.py": "7899dc834a7cdf39b51533ef33d6ae353ea86af22f5da89b9911437f5aa6c246",
+      "unicode.py": "c142bc031861331e4778bb05161d2034a053e36bfb510c33ed0302f50cfa42a8",
+      "util.py": "0f957bc7b125a09bca6757fd2a687307c2bbfb09dbb2c896d237a705949b641d"
+    }
+  },
+  "problems": [],
+  "status": "passed",
+  "failure_match": null,
+  "failure_match_reason": null,
+  "artifacts": "./attempt-1/candidate-1",
+  "observations": []
+}

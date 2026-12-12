@@ -1,0 +1,1033 @@
+{
+  "run_id": "sqlparse-826-20261212T113248Z-06a739",
+  "state": "UNVERIFIED",
+  "final_verdict": "UNVERIFIED",
+  "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+  "plan": {
+    "schema_version": "1",
+    "run_id": "sqlparse-826-20261212T113248Z-06a739",
+    "created_at": "2026-12-12T11:32:57.085+00:00",
+    "repository": "andialbrecht/sqlparse",
+    "repository_url": "https://github.com/andialbrecht/sqlparse",
+    "baseline": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+    "candidate": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+    "claim": {
+      "repository": "andialbrecht/sqlparse",
+      "source_url": "https://github.com/andialbrecht/sqlparse/issues/826",
+      "issue_title": "[BUG] - `sqlparse.split()` fails to split statements in v0.5.4 (regression from v0.5.3)",
+      "reported_symptom": "In v0.5.4, `sqlparse.split()` fails to split the statements properly, returning the entire block as a single statement or splitting incorrectly.\nThe issue occurs **specifically when SQL is wrapped with `BEGIN TRANSACTION` and `END TRANSACTION`**.",
+      "triggering_input": "sql = \"\"\"BEGIN TRANSACTION;\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\nEND TRANSACTION;\"\"\"\nformatted = sqlparse.format(sql, strip_comments=True, reindent_aligned=True)\nstatements = sqlparse.split(formatted)",
+      "expected_behavior": "the function should split them into individual executable statements.\nExpected: 4 (BEGIN, DELETE, INSERT, END)",
+      "affected_component": "sqlparse.split (statement splitting of BEGIN TRANSACTION ... END TRANSACTION)",
+      "expected_failure": {
+        "observable": "assertion_mismatch",
+        "exception_types": [],
+        "assertion_terms": [],
+        "conditions": [
+          {
+            "kind": "input",
+            "describe": "the reported transaction block, opened by BEGIN TRANSACTION;",
+            "any_of": [
+              "BEGIN TRANSACTION;",
+              "END TRANSACTION;"
+            ]
+          }
+        ]
+      },
+      "observable_assertion": "sqlparse.split on the reported BEGIN TRANSACTION ... END TRANSACTION; text returns 4 statements",
+      "uncertainty": [
+        "The report splits the output of sqlparse.format(...); its key finding names BEGIN/END TRANSACTION as the trigger, independent of formatting."
+      ],
+      "clarification_required": null,
+      "out_of_scope": [
+        "other BEGIN ... END block forms (procedures, triggers), which are separate reports"
+      ],
+      "proof": null
+    },
+    "claim_fingerprint": "fea85b9daadebf1de695efaa14dfb4bb90654c96b2b75e7ae83339251a998a70",
+    "profile_fingerprint": "1cd46a639148d7d817a0b34fda209ae5ce0bad2ca06cfa5229dfb14219f299c4",
+    "pool_fingerprint": "bb2391133711ea6a4f02a9ae4377639cf06de1626534521fc4a1a2358fe0ebd6",
+    "candidate_count": 2,
+    "rankings": [
+      {
+        "strategy": "changed_first",
+        "model": "diff-order",
+        "query_fingerprint": "b944bd8333d8c790d02d1a3ca11d0e218f2981ab7a2c517024f29b56ee57cfdb",
+        "pool_fingerprint": "bb2391133711ea6a4f02a9ae4377639cf06de1626534521fc4a1a2358fe0ebd6",
+        "candidate_count": 2,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction",
+            "score": 2.0,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+            "score": 1.0,
+            "rank": 1
+          }
+        ],
+        "latency_ms": 0.153,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      },
+      {
+        "strategy": "bm25",
+        "model": "bm25(k1=1.5,b=0.75)",
+        "query_fingerprint": "b944bd8333d8c790d02d1a3ca11d0e218f2981ab7a2c517024f29b56ee57cfdb",
+        "pool_fingerprint": "bb2391133711ea6a4f02a9ae4377639cf06de1626534521fc4a1a2358fe0ebd6",
+        "candidate_count": 2,
+        "entries": [
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+            "score": 2.99784716,
+            "rank": 0
+          },
+          {
+            "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction",
+            "score": 2.05113444,
+            "rank": 1
+          }
+        ],
+        "latency_ms": 2.977,
+        "usage": {},
+        "request_id": null,
+        "excluded": []
+      }
+    ],
+    "primary_strategy": "bm25",
+    "attempts": [
+      {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+        "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+        "classname": "tests.test_split",
+        "name": "test_split_begin_transaction_formatted",
+        "test_file": "tests/test_split.py",
+        "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+        "overlays": [
+          {
+            "path": "tests/test_split.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_split.py\n+++ overlay/tests/test_split.py\n@@ -255,2 +255,32 @@\n     assert len(stmts) == 1\n     assert 'CREATE OR REPLACE PROCEDURE' in stmts[0]\n+\n+\n+def test_split_begin_transaction():  # issue826\n+    # BEGIN TRANSACTION should not be treated as a block start\n+    sql = \"\"\"BEGIN TRANSACTION;\n+DELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\n+INSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\n+END TRANSACTION;\"\"\"\n+    stmts = sqlparse.split(sql)\n+    assert len(stmts) == 4\n+    assert stmts[0] == 'BEGIN TRANSACTION;'\n+    assert stmts[1].startswith('DELETE')\n+    assert stmts[2].startswith('INSERT')\n+    assert stmts[3] == 'END TRANSACTION;'\n+\n+\n+def test_split_begin_transaction_formatted():  # issue826\n+    # Test with formatted SQL (newlines between BEGIN and TRANSACTION)\n+    sql = \"\"\"BEGIN\n+TRANSACTION;\n+DELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\n+INSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\n+END\n+TRANSACTION;\"\"\"\n+    stmts = sqlparse.split(sql)\n+    assert len(stmts) == 4\n+    assert stmts[0] == 'BEGIN\\nTRANSACTION;'\n+    assert stmts[1].startswith('DELETE')\n+    assert stmts[2].startswith('INSERT')\n+    assert stmts[3] == 'END\\nTRANSACTION;'\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 2 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      }
+    ],
+    "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+    "limits": {
+      "cpus": 2.0,
+      "memory_mb": 2048,
+      "pids": 1024,
+      "timeout_s": 300,
+      "prepare_timeout_s": 900
+    },
+    "repeats": 2,
+    "max_attempts": 2,
+    "permitted_operations": [
+      "read public Git history",
+      "rank public test text",
+      "run the selected test in disposable, network-less containers",
+      "apply the listed test-only overlay to the baseline snapshot",
+      "write local reports"
+    ],
+    "notes": [
+      "sie ranking unavailable: SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+    ],
+    "scope_version": 2
+  },
+  "attempts": [
+    {
+      "attempt": {
+        "attempt": 1,
+        "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+        "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+        "classname": "tests.test_split",
+        "name": "test_split_begin_transaction_formatted",
+        "test_file": "tests/test_split.py",
+        "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+        "overlays": [
+          {
+            "path": "tests/test_split.py",
+            "kind": "test",
+            "applies_to": "baseline",
+            "sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+            "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+            "diff": "--- baseline/tests/test_split.py\n+++ overlay/tests/test_split.py\n@@ -255,2 +255,32 @@\n     assert len(stmts) == 1\n     assert 'CREATE OR REPLACE PROCEDURE' in stmts[0]\n+\n+\n+def test_split_begin_transaction():  # issue826\n+    # BEGIN TRANSACTION should not be treated as a block start\n+    sql = \"\"\"BEGIN TRANSACTION;\n+DELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\n+INSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\n+END TRANSACTION;\"\"\"\n+    stmts = sqlparse.split(sql)\n+    assert len(stmts) == 4\n+    assert stmts[0] == 'BEGIN TRANSACTION;'\n+    assert stmts[1].startswith('DELETE')\n+    assert stmts[2].startswith('INSERT')\n+    assert stmts[3] == 'END TRANSACTION;'\n+\n+\n+def test_split_begin_transaction_formatted():  # issue826\n+    # Test with formatted SQL (newlines between BEGIN and TRANSACTION)\n+    sql = \"\"\"BEGIN\n+TRANSACTION;\n+DELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\n+INSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\n+END\n+TRANSACTION;\"\"\"\n+    stmts = sqlparse.split(sql)\n+    assert len(stmts) == 4\n+    assert stmts[0] == 'BEGIN\\nTRANSACTION;'\n+    assert stmts[1].startswith('DELETE')\n+    assert stmts[2].startswith('INSERT')\n+    assert stmts[3] == 'END\\nTRANSACTION;'\n"
+          }
+        ],
+        "services": [],
+        "selected_by": "bm25",
+        "selection_reason": "rank 1 of 2 by bm25 (bm25(k1=1.5,b=0.75))",
+        "guided": false
+      },
+      "decision": {
+        "verdict": "UNVERIFIED",
+        "reasons": [
+          "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "proves": [],
+        "does_not_prove": [
+          "sqlparse.split on the reported BEGIN TRANSACTION ... END TRANSACTION; text returns 4 statements",
+          "other BEGIN ... END block forms (procedures, triggers), which are separate reports"
+        ],
+        "next_action": "write a new claim version with typed [proof] conditions quoted from the report, have it approved, and re-evaluate the recorded evidence",
+        "missing_evidence": [
+          "the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report",
+          "the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+        ],
+        "rules": "3",
+        "proof": [],
+        "versions": {
+          "workflow": "1",
+          "rules": "3",
+          "evidence_schema": "1",
+          "claim_fingerprint": "fea85b9daadebf1de695efaa14dfb4bb90654c96b2b75e7ae83339251a998a70"
+        }
+      },
+      "consistent": true,
+      "overlap": {
+        "status": "none",
+        "present": [],
+        "missing": [
+          "BEGIN TRANSACTION;\nDELETE FROM ",
+          ".",
+          " USING ",
+          " WHERE ",
+          " = ",
+          ";\nINSERT INTO ",
+          " SELECT * FROM ",
+          ";\nEND TRANSACTION;"
+        ],
+        "detail": "the selected test's source mentions none of the reported input values (BEGIN TRANSACTION;\nDELETE FROM , .,  USING ,  WHERE ,  = , ;\nINSERT INTO ,  SELECT * FROM , ;\nEND TRANSACTION;); a result would concern a related input, not the reported one"
+      },
+      "observed": {
+        "status": "different condition",
+        "detail": "every baseline run failed at test_split.py:282, but the failing assertion does not show the claimed input (BEGIN TRANSACTION; | END TRANSACTION;); it exercised: assert len(stmts) == 4; the failing assertion and its message mention .,  USING ,  WHERE ,  = ,  SELECT * FROM "
+      },
+      "headline": "The test failed before the fix and passed after it, but the baseline failure concerns a different condition than the reported bug, so this red-to-green result does not support the claim.",
+      "sie": null,
+      "runs": [
+        {
+          "side": "baseline",
+          "repeat": 1,
+          "status": "failed",
+          "revision": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+          "exit_code": 1,
+          "duration_s": 6.35,
+          "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+          "started_at": "2026-12-12T12:10:45.926+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "the failing assertion does not show the claimed input (BEGIN TRANSACTION; | END TRANSACTION;); it exercised: assert len(stmts) == 4",
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "c5641a96b5ce46cbc9f445a6b6ee53527c76827d705bf04a9ee491a92f913c4c",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "2ccfc0ca6cf3540b4b11e4c2691fa78f8fbcb93672c5a37bcf5832d4aaa574d7",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "a80d0c95a4d2377ac36b76944ec5be1b9c976d9b7ac67099944b0a4c630ef949",
+              "engine/grouping.py": "9c17390b878f9134c041ddb1951443b84d040ef51a6da1f4705ae27559d2d931",
+              "engine/statement_splitter.py": "b0552f228d4b1c7ed31acdd1e7bc38dbe266401bf594c4cf262b39a073b7c36c",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+              "filters/aligned_indent.py": "d47b131d7ecdb45a6a9e8c69c4cbca7403c9343daa6e5fb800e173964e2b0b75",
+              "filters/others.py": "dcbadf30eaf9ce2ac5eaaa29d8ae06fc003349ddf771e6c1aa1f5a3f080810af",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "a29a0d98a098e0c95e286f479c261507ca394ed6f20e09e8cf7ee9c0a3c202a5",
+              "filters/right_margin.py": "361a6455f80f7ddf53eb623ff4ce27b0663faed1660278799913256a4a342a80",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+              "keywords.py": "8d237ff61ae8e0a7f649e6651e3483dc36d43d744bd1026fb37a2a778131b77f",
+              "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+              "sql.py": "4d3d63e161308e998eee1922ad197212dd0a6e5011249aa7b38d6e51dd6bc3c9",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_split",
+            "name": "test_split_begin_transaction_formatted",
+            "status": "failed",
+            "duration_s": 0.014,
+            "failure_type": "AssertionError",
+            "failure_message": "assert 1 == 4\n +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])",
+            "failure_location": "test_split.py:282",
+            "failing_line": "assert len(stmts) == 4",
+            "production_frames": [],
+            "trace_excerpt": "def test_split_begin_transaction_formatted():  # issue826\n        # Test with formatted SQL (newlines between BEGIN and TRANSACTION)\n        sql = \"\"\"BEGIN\n    TRANSACTION;\n    DELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\n    INSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\n    END\n    TRANSACTION;\"\"\"\n        stmts = sqlparse.split(sql)\n>       assert len(stmts) == 4\nE       assert 1 == 4\nE        +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])\n\ntests/test_split.py:282: AssertionError",
+            "assertion": {
+              "location": "test_split.py:282",
+              "source_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+              "statement": "assert len(stmts) == 4",
+              "message": "assert 1 == 4\n +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])",
+              "bindings": {},
+              "parameter": null,
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-1",
+            "side_json": "attempt-1/baseline-1/side.json",
+            "junit": [
+              "attempt-1/baseline-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-1/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "ae3ff67a3b382482c31d214be934db4266962e3aad0701cfd50cb4ae29e464e4"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 1,
+          "status": "passed",
+          "revision": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+          "exit_code": 0,
+          "duration_s": 6.164,
+          "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+          "started_at": "2026-12-12T12:10:53.882+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "c5641a96b5ce46cbc9f445a6b6ee53527c76827d705bf04a9ee491a92f913c4c",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "2ccfc0ca6cf3540b4b11e4c2691fa78f8fbcb93672c5a37bcf5832d4aaa574d7",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "a80d0c95a4d2377ac36b76944ec5be1b9c976d9b7ac67099944b0a4c630ef949",
+              "engine/grouping.py": "9c17390b878f9134c041ddb1951443b84d040ef51a6da1f4705ae27559d2d931",
+              "engine/statement_splitter.py": "09c4abb74cdcac0815a4b86f77ff61020729ade6c3e69fe32d090edbe2abefd0",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+              "filters/aligned_indent.py": "d47b131d7ecdb45a6a9e8c69c4cbca7403c9343daa6e5fb800e173964e2b0b75",
+              "filters/others.py": "dcbadf30eaf9ce2ac5eaaa29d8ae06fc003349ddf771e6c1aa1f5a3f080810af",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "a29a0d98a098e0c95e286f479c261507ca394ed6f20e09e8cf7ee9c0a3c202a5",
+              "filters/right_margin.py": "361a6455f80f7ddf53eb623ff4ce27b0663faed1660278799913256a4a342a80",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+              "keywords.py": "8d237ff61ae8e0a7f649e6651e3483dc36d43d744bd1026fb37a2a778131b77f",
+              "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+              "sql.py": "4d3d63e161308e998eee1922ad197212dd0a6e5011249aa7b38d6e51dd6bc3c9",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_split",
+            "name": "test_split_begin_transaction_formatted",
+            "status": "passed",
+            "duration_s": 0.014,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-1",
+            "side_json": "attempt-1/candidate-1/side.json",
+            "junit": [
+              "attempt-1/candidate-1/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-1/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-1/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "69c19e0befb4ec3192472c5e478a9792163a9cbe5cf9d8695d99739b64a03449"
+            }
+          ]
+        },
+        {
+          "side": "baseline",
+          "repeat": 2,
+          "status": "failed",
+          "revision": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+          "exit_code": 1,
+          "duration_s": 6.445,
+          "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+          "started_at": "2026-12-12T12:11:01.698+00:00",
+          "problems": [],
+          "failure_match": false,
+          "failure_match_reason": "the failing assertion does not show the claimed input (BEGIN TRANSACTION; | END TRANSACTION;); it exercised: assert len(stmts) == 4",
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "c5641a96b5ce46cbc9f445a6b6ee53527c76827d705bf04a9ee491a92f913c4c",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "2ccfc0ca6cf3540b4b11e4c2691fa78f8fbcb93672c5a37bcf5832d4aaa574d7",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "a80d0c95a4d2377ac36b76944ec5be1b9c976d9b7ac67099944b0a4c630ef949",
+              "engine/grouping.py": "9c17390b878f9134c041ddb1951443b84d040ef51a6da1f4705ae27559d2d931",
+              "engine/statement_splitter.py": "b0552f228d4b1c7ed31acdd1e7bc38dbe266401bf594c4cf262b39a073b7c36c",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+              "filters/aligned_indent.py": "d47b131d7ecdb45a6a9e8c69c4cbca7403c9343daa6e5fb800e173964e2b0b75",
+              "filters/others.py": "dcbadf30eaf9ce2ac5eaaa29d8ae06fc003349ddf771e6c1aa1f5a3f080810af",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "a29a0d98a098e0c95e286f479c261507ca394ed6f20e09e8cf7ee9c0a3c202a5",
+              "filters/right_margin.py": "361a6455f80f7ddf53eb623ff4ce27b0663faed1660278799913256a4a342a80",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+              "keywords.py": "8d237ff61ae8e0a7f649e6651e3483dc36d43d744bd1026fb37a2a778131b77f",
+              "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+              "sql.py": "4d3d63e161308e998eee1922ad197212dd0a6e5011249aa7b38d6e51dd6bc3c9",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_split",
+            "name": "test_split_begin_transaction_formatted",
+            "status": "failed",
+            "duration_s": 0.015,
+            "failure_type": "AssertionError",
+            "failure_message": "assert 1 == 4\n +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])",
+            "failure_location": "test_split.py:282",
+            "failing_line": "assert len(stmts) == 4",
+            "production_frames": [],
+            "trace_excerpt": "def test_split_begin_transaction_formatted():  # issue826\n        # Test with formatted SQL (newlines between BEGIN and TRANSACTION)\n        sql = \"\"\"BEGIN\n    TRANSACTION;\n    DELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\n    INSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\n    END\n    TRANSACTION;\"\"\"\n        stmts = sqlparse.split(sql)\n>       assert len(stmts) == 4\nE       assert 1 == 4\nE        +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])\n\ntests/test_split.py:282: AssertionError",
+            "assertion": {
+              "location": "test_split.py:282",
+              "source_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+              "statement": "assert len(stmts) == 4",
+              "message": "assert 1 == 4\n +  where 1 = len(['BEGIN\\nTRANSACTION;\\nDELETE FROM \"schema\".\"table_a\" USING \"table_a_temp\" WHERE \"schema\".\"table_a\".\"id\" = \"table_a_temp\".\"id\";\\nINSERT INTO \"schema\".\"table_a\" SELECT * FROM \"table_a_temp\";\\nEND\\nTRANSACTION;'])",
+              "bindings": {},
+              "parameter": null,
+              "inputs": [],
+              "unresolved": []
+            }
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/baseline-2",
+            "side_json": "attempt-1/baseline-2/side.json",
+            "junit": [
+              "attempt-1/baseline-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/baseline-2/stdout.tail.txt",
+            "stderr": "attempt-1/baseline-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "54d023083df6e76ed15d25a2c398c10e243b8cd11f60732c20f0549c8b7a36c4"
+            }
+          ]
+        },
+        {
+          "side": "candidate",
+          "repeat": 2,
+          "status": "passed",
+          "revision": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+          "exit_code": 0,
+          "duration_s": 5.486,
+          "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d",
+          "started_at": "2026-12-12T12:11:09.789+00:00",
+          "problems": [],
+          "failure_match": null,
+          "failure_match_reason": null,
+          "imported_module": {
+            "file": "/tmp/rr-site/sqlparse/__init__.py",
+            "files": {
+              "__init__.py": "c5641a96b5ce46cbc9f445a6b6ee53527c76827d705bf04a9ee491a92f913c4c",
+              "__main__.py": "d6385514b1e566ce0d509a00b87bd040a5a0ca43d54dd81e13c5785c1e56433c",
+              "cli.py": "2ccfc0ca6cf3540b4b11e4c2691fa78f8fbcb93672c5a37bcf5832d4aaa574d7",
+              "engine/__init__.py": "8bd921d1448c8e4d5bc0a3c54e7e8ad0f282e791ceaaf9e4a311e2d6ded871c1",
+              "engine/filter_stack.py": "a80d0c95a4d2377ac36b76944ec5be1b9c976d9b7ac67099944b0a4c630ef949",
+              "engine/grouping.py": "9c17390b878f9134c041ddb1951443b84d040ef51a6da1f4705ae27559d2d931",
+              "engine/statement_splitter.py": "09c4abb74cdcac0815a4b86f77ff61020729ade6c3e69fe32d090edbe2abefd0",
+              "exceptions.py": "43267d4ca4efce0726b90d5c264c408fd4a8030e0cd36f817f409250d58d0ca3",
+              "filters/__init__.py": "1d2959223989054c23c107f4d0a0e9a24d5acca3b31555165c1369b152ca6776",
+              "filters/aligned_indent.py": "d47b131d7ecdb45a6a9e8c69c4cbca7403c9343daa6e5fb800e173964e2b0b75",
+              "filters/others.py": "dcbadf30eaf9ce2ac5eaaa29d8ae06fc003349ddf771e6c1aa1f5a3f080810af",
+              "filters/output.py": "38c49a9523efab7b37fabdbaf138eff809ad8d33427e12dac96b5014ee68c951",
+              "filters/reindent.py": "a29a0d98a098e0c95e286f479c261507ca394ed6f20e09e8cf7ee9c0a3c202a5",
+              "filters/right_margin.py": "361a6455f80f7ddf53eb623ff4ce27b0663faed1660278799913256a4a342a80",
+              "filters/tokens.py": "099c03c0ccf339dab4aaf4d120889cef0e7d839e108701603363a9f7ddf666f9",
+              "formatter.py": "09ffef00a99c48df96abfe87cf5341b458f1265f1dc98c1c65fefbd84732e0c5",
+              "keywords.py": "8d237ff61ae8e0a7f649e6651e3483dc36d43d744bd1026fb37a2a778131b77f",
+              "lexer.py": "20e7f0653c6fc348527c009103bdac6d66f029391a552342cca8d1f373d3a270",
+              "sql.py": "4d3d63e161308e998eee1922ad197212dd0a6e5011249aa7b38d6e51dd6bc3c9",
+              "tokens.py": "83d8b064c2c66e84ae4505077d52d275d0b976fe373e4c493aee3eb6484cb34a",
+              "utils.py": "6ca1646add4aa39c1f1083e10ff16f651301186f4e26dbfd7502c1a192a76e87"
+            }
+          },
+          "outcome": {
+            "classname": "tests.test_split",
+            "name": "test_split_begin_transaction_formatted",
+            "status": "passed",
+            "duration_s": 0.014,
+            "failure_type": null,
+            "failure_message": null,
+            "failure_location": null,
+            "failing_line": null,
+            "production_frames": [],
+            "trace_excerpt": null
+          },
+          "evidence": {
+            "status": "ok",
+            "dir": "attempt-1/candidate-2",
+            "side_json": "attempt-1/candidate-2/side.json",
+            "junit": [
+              "attempt-1/candidate-2/export/work__.rr-out/.rr-out/junit.xml"
+            ],
+            "stdout": "attempt-1/candidate-2/stdout.tail.txt",
+            "stderr": "attempt-1/candidate-2/stderr.tail.txt"
+          },
+          "xml_files": [
+            {
+              "name": "junit.xml",
+              "sha256": "3161bcd2bd253e979ceb32d25d87cb1bbefb99e3dd0610d776c57471f4efc208"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "scope_digest": "aff604a8c1e5ed9493ea41665155348712ca91389a6cb13940bc1c428b8c2d8e",
+      "plan_run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T11:32:50.782+00:00",
+      "channel": "cli --allow-collection",
+      "note": ""
+    },
+    {
+      "scope_digest": "c389d9a3771e04811d70949be95d1508a9ad1f22b700d002c849071827641a79",
+      "plan_run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "approved_by": "diyaavirmani",
+      "approved_at": "2026-12-12T12:10:43.957+00:00",
+      "channel": "Claude Code message (17:39 IST)",
+      "note": ""
+    }
+  ],
+  "events": [
+    {
+      "claim": "https://github.com/andialbrecht/sqlparse/issues/826",
+      "detail": "report, profile and revisions received",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "state": "RECEIVED",
+      "timestamp": "2026-12-12T11:32:48.269+00:00"
+    },
+    {
+      "baseline": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+      "baseline_commit": {
+        "author": "Andi Albrecht",
+        "date": "2025-11-28T08:11:03+01:00",
+        "sha": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+        "subject": "Back to development version."
+      },
+      "candidate": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+      "candidate_commit": {
+        "author": "Andi Albrecht",
+        "date": "2025-11-29T08:26:28+01:00",
+        "sha": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+        "subject": "Fix splitting of BEGIN TRANSACTION statements (fixes #826)."
+      },
+      "detail": "full commit SHAs resolved",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "state": "REPOSITORY_RESOLVED",
+      "timestamp": "2026-12-12T11:32:48.542+00:00"
+    },
+    {
+      "claim_fingerprint": "fea85b9daadebf1de695efaa14dfb4bb90654c96b2b75e7ae83339251a998a70",
+      "detail": "structured claim frozen before execution",
+      "observable": "assertion_mismatch",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "state": "CLAIM_EXTRACTED",
+      "timestamp": "2026-12-12T11:32:48.543+00:00"
+    },
+    {
+      "candidate_count": 2,
+      "detail": "2 candidate tests",
+      "notes": [
+        "changed production symbols: statement_splitter",
+        "changed test files: 1",
+        "collected 43 node IDs from 1 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+      ],
+      "pool_fingerprint": "bb2391133711ea6a4f02a9ae4377639cf06de1626534521fc4a1a2358fe0ebd6",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "state": "TESTS_DISCOVERED",
+      "timestamp": "2026-12-12T11:32:56.836+00:00"
+    },
+    {
+      "detail": "rankings over the identical pool and query",
+      "errors": {
+        "sie": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced"
+      },
+      "query_fingerprint": "b944bd8333d8c790d02d1a3ca11d0e218f2981ab7a2c517024f29b56ee57cfdb",
+      "rankings": {
+        "bm25": [
+          "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+          "pytest:tests/test_split.py::test_split_begin_transaction"
+        ],
+        "changed_first": [
+          "pytest:tests/test_split.py::test_split_begin_transaction",
+          "pytest:tests/test_split.py::test_split_begin_transaction_formatted"
+        ]
+      },
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "state": "CANDIDATES_RANKED",
+      "timestamp": "2026-12-12T11:32:56.843+00:00"
+    },
+    {
+      "detail": "attempt 1: tests/test_split.py::test_split_begin_transaction_formatted",
+      "overlays": [
+        "tests/test_split.py"
+      ],
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "selected_by": "bm25",
+      "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+      "state": "PLAN_CREATED",
+      "timestamp": "2026-12-12T11:32:57.089+00:00"
+    },
+    {
+      "detail": "human approval required for the overlay and execution scope",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "scope": {
+        "baseline": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+        "candidate": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+        "candidate_id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+        "claim": "fea85b9daadebf1de695efaa14dfb4bb90654c96b2b75e7ae83339251a998a70",
+        "classname": "tests.test_split",
+        "image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+        "limits": {
+          "cpus": 2.0,
+          "memory_mb": 2048,
+          "pids": 1024,
+          "prepare_timeout_s": 900,
+          "timeout_s": 300
+        },
+        "name": "test_split_begin_transaction_formatted",
+        "operations": [
+          "prepare_workspace",
+          "execute_test"
+        ],
+        "overlays": [
+          [
+            "tests/test_split.py",
+            "test",
+            "baseline",
+            "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d"
+          ]
+        ],
+        "plan_run_id": "sqlparse-826-20261212T113248Z-06a739",
+        "profile_fingerprint": "1cd46a639148d7d817a0b34fda209ae5ce0bad2ca06cfa5229dfb14219f299c4",
+        "repeats": 2,
+        "repository": "andialbrecht/sqlparse",
+        "scope_version": 2,
+        "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+        "services": [],
+        "test_file": "tests/test_split.py",
+        "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d"
+      },
+      "state": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-12T11:32:57.090+00:00"
+    },
+    {
+      "detail": "attempt 1 approved",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "scope_digest": "c389d9a3771e04811d70949be95d1508a9ad1f22b700d002c849071827641a79",
+      "state": "APPROVED",
+      "timestamp": "2026-12-12T12:10:44.528+00:00"
+    },
+    {
+      "detail": "tests/test_split.py::test_split_begin_transaction_formatted",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "state": "BASELINE_RUNNING",
+      "timestamp": "2026-12-12T12:10:44.529+00:00"
+    },
+    {
+      "detail": "candidate runs finished",
+      "launches": 4,
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "state": "CANDIDATE_RUNNING",
+      "timestamp": "2026-12-12T12:11:15.829+00:00"
+    },
+    {
+      "detail": "4 side runs",
+      "elapsed_s": 31.3,
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "state": "EVIDENCE_COLLECTED",
+      "statuses": [
+        "baseline:failed",
+        "candidate:passed",
+        "baseline:failed",
+        "candidate:passed"
+      ],
+      "timestamp": "2026-12-12T12:11:15.830+00:00"
+    },
+    {
+      "detail": "UNVERIFIED",
+      "reasons": [
+        "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)"
+      ],
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "state": "VERIFYING",
+      "timestamp": "2026-12-12T12:11:15.830+00:00"
+    },
+    {
+      "detail": "the claim has no typed proof conditions, so the failure cannot be tied to the reported input and outcome: the claim states no typed input: add [proof.input] with the callable, the argument position or keyword and its typed value, quoted from the report; the claim states no typed outcome: a legacy assertion_mismatch claim names no value or exception the candidate must show; add [proof.expected] (equals, raises, does_not_raise or returns_type)",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "state": "UNVERIFIED",
+      "timestamp": "2026-12-12T12:11:15.831+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "repository": "andialbrecht/sqlparse"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:48.270+00:00",
+      "tool": "inspect_repository"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+        "candidate": "5ca50a2ee9b39e9efeea33e01f132d628144fb69"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:48.270+00:00",
+      "tool": "resolve_revisions"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "baseline": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+        "candidate": "5ca50a2ee9b39e9efeea33e01f132d628144fb69"
+      },
+      "reason": "read public Git history",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:48.544+00:00",
+      "tool": "inspect_diff"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "adapter": "pytest"
+      },
+      "reason": "read test sources from Git (static parsing; no repository code runs)",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:48.544+00:00",
+      "tool": "discover_tests"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "aff604a8c1e5ed9493ea41665155348712ca91389a6cb13940bc1c428b8c2d8e"
+      },
+      "reason": "collection approved by diyaavirmani via --allow-collection",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:50.783+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest": "aff604a8c1e5ed9493ea41665155348712ca91389a6cb13940bc1c428b8c2d8e"
+      },
+      "reason": "import the selected test modules with pytest --collect-only in a disposable, network-less container (this runs repository code: conftest.py files and module imports)",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:50.784+00:00",
+      "tool": "collect_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 2,
+        "strategy": "changed_first"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:56.837+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 2,
+        "strategy": "bm25"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:56.838+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "candidates": 2,
+        "strategy": "sie"
+      },
+      "reason": "send approved public test text to a ranker",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:56.841+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "sie ranking failed",
+      "result": "SIE_API_KEY is not set in the local environment; no SIE ranking was produced",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:56.842+00:00",
+      "tool": "rank_tests"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "selector": "tests/test_split.py::test_split_begin_transaction_formatted"
+      },
+      "reason": "write a local plan",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:56.843+00:00",
+      "tool": "create_replay_plan"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "scope_digest_for": "attempt 1"
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T11:32:57.089+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "scope_digest": "c389d9a3771e04811d70949be95d1508a9ad1f22b700d002c849071827641a79"
+      },
+      "reason": "approved by diyaavirmani via Claude Code message (17:39 IST)",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T12:10:43.959+00:00",
+      "tool": "request_approval"
+    },
+    {
+      "approval": "not required",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1
+      },
+      "reason": "evaluate policy",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T12:10:44.527+00:00",
+      "tool": "validate_action"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_split.py::test_split_begin_transaction_formatted"
+      },
+      "reason": "export revisions into a disposable workspace and apply approved overlays",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T12:10:44.529+00:00",
+      "tool": "prepare_workspace"
+    },
+    {
+      "approval": "approved",
+      "artifact": null,
+      "decision": "permitted",
+      "inputs": {
+        "attempt": 1,
+        "selector": "tests/test_split.py::test_split_begin_transaction_formatted"
+      },
+      "reason": "run one validated test in an isolated container",
+      "result": "",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T12:10:44.530+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+        "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+        "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d"
+      },
+      "reason": "baseline repeat 1",
+      "result": "failed",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T12:10:52.846+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-1",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+        "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+        "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d"
+      },
+      "reason": "candidate repeat 1",
+      "result": "passed",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T12:11:00.616+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/baseline-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "acd8e5817b5be5f9b9a7b159c1bacc45179f4e44",
+        "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+        "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d"
+      },
+      "reason": "baseline repeat 2",
+      "result": "failed",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T12:11:08.727+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "approved",
+      "artifact": "attempt-1/candidate-2",
+      "decision": "permitted",
+      "inputs": {
+        "revision": "5ca50a2ee9b39e9efeea33e01f132d628144fb69",
+        "selector": "tests/test_split.py::test_split_begin_transaction_formatted",
+        "test_file_sha256": "835302e74c62bccfb4376c9ce85227a3af6c72783e6fa8a818ee50a1dfb9cc7d"
+      },
+      "reason": "candidate repeat 2",
+      "result": "passed",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T12:11:15.778+00:00",
+      "tool": "execute_test"
+    },
+    {
+      "approval": "not required",
+      "artifact": "attempt-1",
+      "decision": "permitted",
+      "inputs": {},
+      "reason": "deterministic verdict",
+      "result": "UNVERIFIED",
+      "run_id": "sqlparse-826-20261212T113248Z-06a739",
+      "timestamp": "2026-12-12T12:11:15.828+00:00",
+      "tool": "compare_evidence"
+    }
+  ],
+  "blocked": null,
+  "pool_size": 2,
+  "rankings": [
+    {
+      "strategy": "changed_first",
+      "model": "diff-order",
+      "latency_ms": 0.153,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_split.py::test_split_begin_transaction",
+          "score": 2.0,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+          "score": 1.0,
+          "change": "added"
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "model": "bm25(k1=1.5,b=0.75)",
+      "latency_ms": 2.977,
+      "excluded": [],
+      "usage": {},
+      "top": [
+        {
+          "rank": 1,
+          "id": "pytest:tests/test_split.py::test_split_begin_transaction_formatted",
+          "score": 2.99784716,
+          "change": "added"
+        },
+        {
+          "rank": 2,
+          "id": "pytest:tests/test_split.py::test_split_begin_transaction",
+          "score": 2.05113444,
+          "change": "added"
+        }
+      ]
+    }
+  ]
+}

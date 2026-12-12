@@ -47,7 +47,7 @@ def git_repo(tmp_path: Path, files: dict[str, str], links: dict[str, str] | None
     _git(repo, "config", "core.quotepath", "true")  # the default that quoted non-ASCII names
     for path, text in files.items():
         (repo / path).parent.mkdir(parents=True, exist_ok=True)
-        (repo / path).write_text(text)
+        (repo / path).write_text(text, encoding="utf-8", newline="\n")
     for path, target in (links or {}).items():
         (repo / path).parent.mkdir(parents=True, exist_ok=True)
         (repo / path).symlink_to(target)
@@ -79,7 +79,7 @@ def test_writes_into_a_snapshot_cannot_follow_a_link_out(tmp_path):
 def test_internal_links_still_export(tmp_path):
     repo, sha = git_repo(tmp_path, {"docs/a.txt": "a"}, {"docs/b.txt": "a.txt"})
     repo.export(sha, tmp_path / "snap")
-    assert (tmp_path / "snap" / "docs" / "b.txt").read_text() == "a"
+    assert (tmp_path / "snap" / "docs" / "b.txt").read_text(encoding="utf-8") == "a"
 
 
 def test_non_ascii_file_names_are_listed_unquoted(tmp_path):
@@ -104,7 +104,7 @@ def test_v1_profile_change_after_approval_blocks_execution(planned):
     agent, run, profile, monkeypatch = planned
     recorder = Recorder(["VERIFIED"])
     monkeypatch.setattr(agent_module, "run_attempt", recorder)
-    profile.write_text(profile.read_text().replace('image = "eclipse-temurin:21-jdk"', 'image = "evil:latest"'))
+    profile.write_text(profile.read_text(encoding="utf-8").replace('image = "eclipse-temurin@sha256:' + "1" * 64 + '"', 'image = "evil@sha256:' + "e" * 64 + '"'), encoding="utf-8", newline="\n")
     swapped = Agent(agent.repo.path, profile, agent.runs_dir, docker=object(), log=lambda *a: None)
     assert swapped.execute(run) == "BLOCKED"
     assert recorder.executed == []
@@ -232,14 +232,14 @@ def test_any_object_id_matches_its_abbreviated_table_row():
 
 def test_malformed_junit_time_and_records_are_invalid_not_crashes(tmp_path):
     xml = tmp_path / "junit.xml"
-    xml.write_text('<testsuite timestamp="x"><testcase classname="t" name="test_e1" time="x"/></testsuite>')
+    xml.write_text('<testsuite timestamp="x"><testcase classname="t" name="test_e1" time="x"/></testsuite>', encoding="utf-8", newline="\n")
     outcomes, _ = parse_junit_xml(xml)
     assert outcomes[0].duration_s == 0
     export = tmp_path / "export"
     (export / "observations").mkdir(parents=True)
-    (export / "junit.xml").write_text(xml.read_text())
-    (export / "origin.json").write_text("[1, 2]")
-    (export / "observations" / "e1.json").write_text('"not an object"')
+    (export / "junit.xml").write_text(xml.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+    (export / "origin.json").write_text("[1, 2]", encoding="utf-8", newline="\n")
+    (export / "observations" / "e1.json").write_text('"not an object"', encoding="utf-8", newline="\n")
     spec = ExperimentSpec(id="e1", scenario_id="i1_s1", template="python_call", params={})
     run = ExecutionRun(version="v", sha="a" * 40, repeat=1, started_at="", finished_at="", duration_s=1, exit_code=0,
                        timed_out=False, image="i", test_file="t", test_file_sha256="x")
@@ -334,7 +334,7 @@ def test_investigation_report_without_repo_is_an_error_not_a_crash(tmp_path, cap
 
 
 def test_investigation_output_folders_are_never_mixed(tmp_path):
-    (tmp_path / "investigation.json").write_text("{}")
+    (tmp_path / "investigation.json").write_text("{}", encoding="utf-8", newline="\n")
     with pytest.raises(ValueError, match="already holds an investigation"):
         workflow.investigate("https://github.com/o/r/pull/1", tmp_path, tmp_path)
 
@@ -347,7 +347,7 @@ def test_external_links_never_use_the_authenticated_client(tmp_path):
         gh.get("repos/pallets/flask/contents/src/flask/cli.py", {"ref": "a" * 40})
     # an authenticated snapshot of another repository's file is not reused either
     key = gh._key("repos/pallets/flask/contents/src/flask/cli.py", {"ref": "a" * 40})
-    (tmp_path / f"{key}.json").write_text(json.dumps({"retrieved_at": "t", "data": {"encoding": "base64", "content": ""}}))
+    (tmp_path / f"{key}.json").write_text(json.dumps({"retrieved_at": "t", "data": {"encoding": "base64", "content": ""}}), encoding="utf-8", newline="\n")
     with pytest.raises(GitHubError):
         gh.get("repos/pallets/flask/contents/src/flask/cli.py", {"ref": "a" * 40})
 
@@ -411,9 +411,9 @@ def test_a_tampered_anonymous_record_is_not_trusted(tmp_path):
     refs = PublicRefs(tmp_path, opener=Opener(b"content"))
     refs.read(URL, "pallets", "flask", "a" * 40, "src/flask/cli.py")
     record = next(tmp_path.glob("*.json"))
-    data = json.loads(record.read_text())
+    data = json.loads(record.read_text(encoding="utf-8"))
     data["text"] = "tampered"
-    record.write_text(json.dumps(data))
+    record.write_text(json.dumps(data), encoding="utf-8", newline="\n")
     again = PublicRefs(tmp_path, offline=True)
     assert again.read(URL, "pallets", "flask", "a" * 40, "src/flask/cli.py") is None
 
@@ -470,19 +470,19 @@ def test_site_build_refuses_to_delete_anything_but_a_site(tmp_path):
     build = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(build)
     assert build.replaceable(ROOT) and build.replaceable(ROOT.parent) and build.replaceable(Path.home())
-    (tmp_path / "keep.txt").write_text("x")
+    (tmp_path / "keep.txt").write_text("x", encoding="utf-8", newline="\n")
     assert build.replaceable(tmp_path)
     assert build.replaceable(tmp_path / "new") is None
 
 
 def test_dashboard_denominators_use_the_executed_count():
-    app = (ROOT / "site" / "assets" / "app.js").read_text()
+    app = (ROOT / "site" / "assets" / "app.js").read_text(encoding="utf-8")
     assert "distinct_fixes_verified.length)} of ${esc(R.v1.distinct_fixes_verified.length" not in app
     assert "distinct_fixes_executed" in app
 
 
 def test_dashboard_links_reject_script_urls():
-    app = (ROOT / "site" / "assets" / "app.js").read_text()
+    app = (ROOT / "site" / "assets" / "app.js").read_text(encoding="utf-8")
     assert "const safeHref" in app and "esc(safeHref(href))" in app
-    index = (ROOT / "site" / "index.html").read_text()
+    index = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
     assert 'id="case-panel" class="card case-card" role="tabpanel" tabindex="-1" aria-live' not in index
