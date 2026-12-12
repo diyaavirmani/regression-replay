@@ -20,7 +20,10 @@ several cases when its thread states several separable claims; such cases share 
 1. Fields come from the report and its thread only. `issue_title` is the report title, verbatim.
    `reported_symptom`, `triggering_input` and `expected_behavior` are verbatim spans of the report or its thread
    (several spans are joined by a newline). `affected_component` and `observable_assertion` are the author's
-   wording, restricted to names the report itself uses.
+   wording, restricted to names the report itself uses. When the report states no expected outcome (it only
+   reports an error, a timing or a question), `expected_behavior` starts with "Not stated in the report:" and then
+   gives the author's reading; the label's extraction field `expected` is then `null`, and the claim file's header
+   says so.
 2. Conditions and typed `[proof]` use only text that occurs in those verbatim spans. The claim loader enforces this
    for every condition fragment and proof literal.
 3. Typed `[proof]` is written only when the report gives a single call with literal arguments together with a
