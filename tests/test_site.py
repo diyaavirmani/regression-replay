@@ -535,3 +535,16 @@ def test_landing_extraction_marks_quote_the_saved_issue(site):
     snapshot = json.loads((ROOT / example["snapshot"]).read_text(encoding="utf-8"))
     body = snapshot["data"]["body"].replace("\r\n", "\n").split("\n")
     assert example["lines"] and all(line["text"] in body and line["marks"] for line in example["lines"])
+
+
+def test_console_decisions_come_from_the_click_rerun(site):
+    """The console lists the 2026-12-12 Click rerun (the run the README shows); every changed status is named."""
+    build, _, data = site
+    rerun = data["landing"]["click_rerun"]
+    record = json.loads((ROOT / build.CLICK_RERUN / "decision.json").read_text(encoding="utf-8"))
+    assert [(i["number"], i["status"]) for i in rerun["issues"]] == [(i["number"], i["status"]) for i in record["issues"]]
+    assert rerun["counts"]["closure_supported"] == record["counts"]["closure_supported"]
+    archived = {i["number"]: i["status"] for i in data["v2"]["click"]["decision"]["issues"]}
+    differs = [i["number"] for i in record["issues"] if archived.get(i["number"]) not in (None, i["status"])]
+    assert [c["number"] for c in rerun["changed"]] == differs and differs
+    assert (ROOT / rerun["report"]).is_file()

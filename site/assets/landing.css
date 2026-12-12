@@ -211,6 +211,8 @@ body.on-landing #loading { display: none; }
 #landing .audit-top .title > span { display: block; } /* "Click #3030, audited." and the result each on their own line */
 #landing .audit .title { max-width: 18ch; }
 #landing .audit .title .fig { font-weight: 600; }
+#landing .audit .anote { margin: 20px 0 0; font-size: 15px; line-height: 1.55; opacity: .8; max-width: 90ch; }
+#landing .audit .anote a { color: inherit; text-decoration: underline; }
 #landing .achart { margin-top: 48px; background: #fff; border: 1px solid var(--l-paper-line); border-radius: 22px; padding: 24px 26px 20px; box-shadow: 0 30px 80px rgba(0, 0, 0, .06); }
 #landing .ahead, #landing .arow { display: grid; grid-template-columns: minmax(0, 1.5fr) auto minmax(0, 1fr); gap: 20px; align-items: center; }
 #landing .ahead { padding: 0 10px 10px; border-bottom: 1px solid var(--l-paper-line); }

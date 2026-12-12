@@ -1078,6 +1078,9 @@ QUOTE_SOURCE = """\
 Issue #2012 was [reopened on 2025-08-25](https://github.com/pallets/click/issues/2012#issuecomment-3219000764): "Looks like some details pointed here are not completely solved by #3030."
 """
 FILM_RUN = "evidence/rerun/kestra-231-recovery-20261212T115420Z-6dea10"
+# The rebuilt Click #3030 investigation executed on 2026-12-12 (the run the README shows). The archived run of
+# 2026-12-05 stays the source of the audit chart; the console lists this rerun's decisions.
+CLICK_RERUN = "evidence/rerun/click-3030-20261212"
 V3_SCORES = "benchmarks/v3/results/executed-2026-12-12.scores.json"
 V3_GROUP = "executed-bm25#1"
 EXTRACTION_SCENARIO = "i3054_s2"
@@ -1198,6 +1201,24 @@ def replay_film() -> dict:
             "approvals": [_short_digest(a) for a in approvals], "network": network, "lines": lines}
 
 
+def click_rerun(archived: dict) -> dict:
+    """The decision record of the Click #3030 rerun, per issue, and the issues whose status differs from the archived
+    run the audit chart shows."""
+    d = ROOT / CLICK_RERUN
+    dec = load(d / "decision.json")
+    if dec.get("schema") != DECISION.SCHEMA:
+        raise SystemExit(f"{CLICK_RERUN}/decision.json is not a {DECISION.SCHEMA} record")
+    keep = ("number", "title", "url", "status", "status_label", "action", "reasons")
+    issues = [{k: i.get(k) for k in keep} for i in dec["issues"]]
+    before = {i["number"]: i for i in archived["issues"]}
+    changed = [{"number": i["number"], "archived": before[i["number"]]["status_label"], "rerun": i["status_label"]}
+               for i in issues if i["number"] in before and before[i["number"]]["status"] != i["status"]]
+    return {"path": CLICK_RERUN + "/", "report": CLICK_RERUN + "/report.html",
+            "created_at": load(d / "investigation.json").get("created_at"),
+            "counts": {k: dec["counts"][k] for k in ("selected", "closure_supported", "still_reproducible")},
+            "issues": issues, "changed": changed}
+
+
 def v3_scores(tracked: set[str] | None = None) -> dict | None:
     """Evaluation v3 on reports the rules never saw: the executed BM25 group, all cases, against a plain
     red-to-green check on the same first attempt."""
@@ -1286,7 +1307,8 @@ def landing(data: dict, tracked: set[str] | None) -> dict:
            "cost": _ablation_cost(), "found_only_through_sie": data["v2"]["click"]["coverage"]["counts"]["found_through_sie"],
            "sources": [ABLATION, RECOVERY]}
     return {"quotes": maintainer_quotes(), "film": replay_film(), "v3": v3_scores(tracked), "sie": sie,
-            "extraction": extraction_example(data["v2"]["click"]), "quickstart": quickstart()}
+            "extraction": extraction_example(data["v2"]["click"]), "quickstart": quickstart(),
+            "click_rerun": click_rerun(data["v2"]["click"]["decision"])}
 
 
 def _v2_measurements(v2: dict, v2res: dict, ledger_requests: int) -> list[dict]:

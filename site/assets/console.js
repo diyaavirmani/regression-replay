@@ -10,6 +10,11 @@ window.RRConsole = (() => {
   const href = (u) => esc(RR.safeHref(u));
   const click = D.v2.click;
   const dec = click.decision;
+  // the Click decisions come from the 2026-12-12 rerun (the run the README shows) when the build provides it
+  const RD = D.landing.click_rerun || null;
+  const decs = RD ? RD.issues : dec.issues;
+  const dcounts = RD ? RD.counts : dec.counts;
+  const dpath = RD ? "landing.click_rerun.counts" : "v2.click.decision.counts";
   const rc = D.recheck;
   const L = D.landing;
   const repo = D.build.repo_url;
@@ -31,15 +36,33 @@ window.RRConsole = (() => {
     evaluation: ["Evaluation", "How often it is fooled, and how often it is too strict."],
     sie: ["Superlinked SIE", "What the SIE models measurably add, and what they cost."] };
 
+  // where the listed decisions come from, and what changed since the archived run the landing chart shows
+  function source() {
+    if (!RD) return "";
+    const changed = RD.changed.map((c) => `#${c.number} was “${esc(c.archived)}”`).join(", ");
+    return `<p class="sub">Rerun of ${esc(String(RD.created_at).slice(0, 10))}, <a href="${href(RD.report)}">open its report</a>.${changed ? ` In the archived run of ${esc(String(click.created_at).slice(0, 10))}, ${changed}.` : ""}</p>`;
+  }
+  // a replay's verdict as recorded, and under the current rules when the offline re-check covers its runs
+  const now = (r) => {
+    const ids = (r.runs || []).map((x) => x.run_id);
+    const atts = rc.attempts.filter((a) => ids.includes(a.run_id));
+    if (!atts.length) return null;
+    return atts.some((a) => a.recomputed_verdict === "VERIFIED") ? "VERIFIED" : atts.some((a) => a.recomputed_verdict === "UNVERIFIED") ? "UNVERIFIED" : "NOT_DEMONSTRATED";
+  };
+  const verdicts = (r) => {
+    const v = now(r);
+    return `<p class="tile-v ${r.verdict === "VERIFIED" ? "good" : "warn"}">${esc(r.verdict.toLowerCase())} <span class="tile-k">as recorded</span></p>${v ? `<p class="tile-v ${v === "VERIFIED" ? "good" : "warn"}">${esc(v.toLowerCase())} <span class="tile-k">rules v${esc(rc.rules.current)}</span></p>` : ""}`;
+  };
   function decisionsPage() {
-    return `<section class="card a-full" aria-labelledby="c-dec"><h2 id="c-dec">${fig("v2.click.decision.counts.closure_supported", dec.counts.closure_supported)} of ${fig("v2.click.decision.counts.selected", dec.counts.selected)} reports can stay closed</h2>
-     <ul class="clist big-list">${dec.issues.map((d) => `<li><a class="cnum mono" href="${href(d.url)}" rel="noopener">#${d.number}</a><span class="ctitle">${esc(d.title)}</span>
+    return `<section class="card a-full" aria-labelledby="c-dec"><h2 id="c-dec">${fig(dpath + ".closure_supported", dcounts.closure_supported)} of ${fig(dpath + ".selected", dcounts.selected)} reports can stay closed</h2>
+     ${source()}
+     <ul class="clist big-list">${decs.map((d) => `<li><a class="cnum mono" href="${href(d.url)}" rel="noopener">#${d.number}</a><span class="ctitle">${esc(d.title)}</span>
       <span class="chip ${tone(d.status)}">${esc(d.status_label)}</span><span class="cwhy">${esc(d.action)}${d.reasons && d.reasons[0] ? ` <code>${esc(d.reasons[0])}</code>` : ""}</span></li>`).join("")}</ul></section>`;
   }
   function replaysPage() {
     const n = rc.counts;
     const row = (k, x) => `<tr><th scope="row">${k}</th><td>${x.VERIFIED}</td><td>${x.UNVERIFIED}</td><td>${x.NOT_DEMONSTRATED}</td></tr>`;
-    return `<div class="tiles big-tiles">${D.replays.items.map((r) => `<section class="card"><p class="tile-v ${r.verdict === "VERIFIED" ? "good" : "warn"}">${esc(r.verdict.toLowerCase())}</p>
+    return `<div class="tiles big-tiles">${D.replays.items.map((r) => `<section class="card">${verdicts(r)}
       <h2>${esc(r.label)}</h2><p class="sub">${esc(r.claim.issue_title || "")}</p><p class="sub mono">${esc(r.repository)} · ${r.red_to_green ? "red then green" : "no red-to-green"}</p>
       <p class="sub"><a href="${href(r.claim.source_url)}" rel="noopener">The report</a></p></section>`).join("")}</div>
      <section class="card a-full" aria-labelledby="c-rc"><h2 id="c-rc">${fig("recheck.counts.attempts", n.attempts)} attempts, re-decided offline</h2>
@@ -71,11 +94,11 @@ window.RRConsole = (() => {
     const c = rc.controls.attempt_level;
     const v3 = L.v3;
     const sie = L.sie;
-    const rows = dec.issues
+    const rows = decs
       .map((d) => `<li><span class="cnum mono">#${d.number}</span><span class="ctitle">${esc(d.title)}</span><span class="chip ${tone(d.status)}">${esc(d.status_label)}</span></li>`)
       .join("");
     const replays = D.replays.items
-      .map((r) => `<div class="tile"><p class="tile-v ${r.verdict === "VERIFIED" ? "good" : "warn"}">${esc(r.verdict.toLowerCase())}</p><p class="tile-n">${esc(r.label)}</p><p class="tile-s">${r.red_to_green ? "red then green" : "no red-to-green"}</p></div>`)
+      .map((r) => `<div class="tile">${verdicts(r)}<p class="tile-n">${esc(r.label)}</p><p class="tile-s">${r.red_to_green ? "red then green" : "no red-to-green"}</p></div>`)
       .join("");
     root.innerHTML = `<div class="cshell">
  <aside class="cside" aria-label="Console">
@@ -91,7 +114,7 @@ window.RRConsole = (() => {
     <p class="big">${fig("recheck.controls.attempt_level.regression_replay_recorded", c.regression_replay_recorded)}<span class="of"> of ${fig("recheck.controls.attempt_level.of", c.of)}</span></p>
     <p class="sub">A plain red-to-green check called ${fig("recheck.controls.attempt_level.red_to_green", c.red_to_green)} of ${c.of} fixed.</p></section>
    <section class="card list-card a-dec" id="c-decisions" aria-labelledby="c-dec"><h2 id="c-dec">Click #${esc(click.pr.number)} decisions</h2>
-    <p class="sub">${fig("v2.click.decision.counts.closure_supported", dec.counts.closure_supported)} of ${fig("v2.click.decision.counts.selected", dec.counts.selected)} reports can stay closed.</p>
+    <p class="sub">${fig(dpath + ".closure_supported", dcounts.closure_supported)} of ${fig(dpath + ".selected", dcounts.selected)} reports can stay closed${RD ? `, rerun of ${esc(String(RD.created_at).slice(0, 10))}` : ""}.</p>
     <ul class="clist">${rows}</ul></section>
    <section class="card a-rep" id="c-replays" aria-labelledby="c-rep"><h2 id="c-rep">Recorded replays</h2>
     <div class="tiles">${replays}</div>

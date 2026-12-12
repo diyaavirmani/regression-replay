@@ -241,7 +241,16 @@ window.RRLanding = (() => {
           .join("")}</tr>`,
     )
     .join("")}</tbody></table></div></details>
+  ${rerunNote()}
  </div></section>`;
+  }
+
+  // the chart is the archived run; the README shows the 2026-12-12 rerun, so say what differs there
+  function rerunNote() {
+    const R = L.click_rerun;
+    if (!R || !R.changed.length) return "";
+    const which = R.changed.map((c) => `#${c.number} is “${esc(c.rerun)}” (this chart: “${esc(c.archived)}”)`).join(", ");
+    return `<p class="anote">In the rerun of ${esc(String(R.created_at).slice(0, 10))}, ${which}. ${fig("landing.click_rerun.counts.closure_supported", R.counts.closure_supported)} of ${fig("landing.click_rerun.counts.selected", R.counts.selected)} can still stay closed. <a href="${href(R.report)}">Open the rerun report</a>.</p>`;
   }
 
   function scoreboard() {

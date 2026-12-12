@@ -32,7 +32,7 @@ const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k
     check(figs.length >= 6, `${w} the console shows ${figs.length} traced figures`);
     for (const [path, text] of figs) check(String(get(data, path)) === text, `${w} ${path} = ${text}`);
     const issues = await page.$$eval("#console-view .clist li .cnum", (els) => els.map((e) => e.textContent.trim()));
-    check(issues.join() === data.v2.click.decision.issues.map((d) => `#${d.number}`).join(), `${w} every Click decision is listed, in order`);
+    check(issues.join() === data.landing.click_rerun.issues.map((d) => `#${d.number}`).join(), `${w} every Click decision is listed, in order`);
     check(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `${w} no horizontal scroll`);
     // each sidebar item opens its own page
     const titles = { "": "Console", decisions: "Decisions", replays: "Replays", evaluation: "Evaluation", sie: "Superlinked SIE" };
@@ -45,7 +45,7 @@ const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k
     }
     await page.goto(base + "#console/decisions", { waitUntil: "load" });
     const rows = await page.$$eval("#console-view .big-list li", (els) => els.length);
-    check(rows === data.v2.click.decision.issues.length, `${w} the decisions page lists all ${rows} reports`);
+    check(rows === data.landing.click_rerun.issues.length, `${w} the decisions page lists all ${rows} reports`);
     await page.goto(base, { waitUntil: "load" });
     await page.locator("#landing h1").waitFor({ state: "visible" });
     check(await page.evaluate(() => document.getElementById("console-view").hidden), `${w} the bare URL shows the landing, not the console`);
