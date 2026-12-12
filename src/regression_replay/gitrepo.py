@@ -26,7 +26,8 @@ class Repo:
             args = (args[0], "--no-ext-diff", "--no-textconv", *args[1:])
         proc = subprocess.run(["git", "-C", str(self.path), *args], capture_output=True)
         if proc.returncode != 0:
-            raise GitError(f"git {args[0]} failed: {proc.stderr.decode(errors='replace').strip()[:300]}")
+            command = next((a for a in args if not a.startswith("-") and "=" not in a), args[0] if args else "")
+            raise GitError(f"git {command} failed: {proc.stderr.decode(errors='replace').strip()[:300]}")
         return proc.stdout if binary else proc.stdout.decode(errors="replace")
 
     def resolve(self, revision: str) -> str:
@@ -73,7 +74,10 @@ class Repo:
         paths, device files and special permissions are refused, so later writes into the snapshot (overlays,
         driver files) can never follow a repository symlink onto the host."""
         destination.mkdir(parents=True, exist_ok=False)
-        archive = self._git("archive", "--format=tar", revision, binary=True)
+        # The plan hashes Git's committed blobs, so the snapshot must hold those bytes on every machine: a user's own
+        # line-ending settings (core.autocrlf=true is the Windows default) must not convert them on the way out.
+        archive = self._git("-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=tar", revision,
+                            binary=True)
         try:
             with tarfile.open(fileobj=io.BytesIO(archive), mode="r:") as tar:
                 tar.extractall(destination, filter="data")

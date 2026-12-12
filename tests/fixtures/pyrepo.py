@@ -57,7 +57,7 @@ class FixtureRepo:
         if side in self.exports:
             return self.exports[side]
         revision = self.baseline if side == "baseline" else self.candidate
-        data = subprocess.run(["git", "-C", str(self.path), "archive", "--format=tar", revision], check=True,
+        data = subprocess.run(["git", "-C", str(self.path), "-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=tar", revision], check=True,
                               capture_output=True).stdout
         dest.mkdir(parents=True, exist_ok=True)
         with tarfile.open(fileobj=io.BytesIO(data)) as tar:

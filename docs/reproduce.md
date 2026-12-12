@@ -221,6 +221,8 @@ as UTF-8 explicitly.
 
 - **Line endings.** `.gitattributes` tells Git never to convert `evidence/` or `benchmarks/results/`, whatever
   `core.autocrlf` says, because the proof compares those files byte for byte with their recorded SHA-256 digests.
+  When `rr` exports a revision to run its tests, it overrides `core.autocrlf` and `core.eol` for that export, so the
+  test that runs has exactly the bytes that were hashed and approved, whatever your own Git settings are.
 - **Long paths.** The deepest recorded file is 184 characters below the repository root, and Windows limits a path to
   260 characters unless long paths are enabled. Keep the clone's full path under 70 characters (as above), or enable
   long paths in Windows and run `git config --global core.longpaths true` before cloning.
