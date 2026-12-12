@@ -27,7 +27,7 @@ from .versions import backport_findings
 
 
 def load_runs(inv_dir: Path) -> list[ExecutionRun]:
-    return [ExecutionRun.model_validate_json(p.read_text()) for p in sorted((inv_dir / "executions").glob("*/run-*/run.json"))]
+    return [ExecutionRun.model_validate_json(p.read_text(encoding="utf-8")) for p in sorted((inv_dir / "executions").glob("*/run-*/run.json"))]
 
 
 def claim_checks(scenario: dict, spec: ExperimentSpec, runs: list[ExecutionRun]) -> list[dict]:
@@ -56,11 +56,11 @@ def claim_checks(scenario: dict, spec: ExperimentSpec, runs: list[ExecutionRun])
 
 
 def _read(path: Path, default):
-    return json.loads(path.read_text()) if path.exists() else default
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
 
 def finalize(inv_dir: Path, repo: Repo, runs: list[ExecutionRun] | None = None) -> dict:
-    record = json.loads((inv_dir / "investigation.json").read_text())
+    record = json.loads((inv_dir / "investigation.json").read_text(encoding="utf-8"))
     recorded = load_runs(inv_dir) if runs is None else runs
     plan = _read(inv_dir / "plan.json", {})
     raw = [r.model_dump() for r in recorded]
@@ -112,13 +112,13 @@ def finalize(inv_dir: Path, repo: Repo, runs: list[ExecutionRun] | None = None) 
     result["decision"] = {"path": "decision.json", "schema": dec["schema"], "scope_status": dec["scope_status"],
                           "execution_status": dec["execution"]["status"], "incomplete_issues": dec["incomplete_issues"],
                           "counts": dec["counts"], "synthetic": synthetic}
-    (inv_dir / "decision.json").write_text(decision_mod.dumps(dec))
-    (inv_dir / "outcomes.json").write_text(json.dumps(result, indent=1))
+    (inv_dir / "decision.json").write_text(decision_mod.dumps(dec), encoding="utf-8", newline="\n")
+    (inv_dir / "outcomes.json").write_text(json.dumps(result, indent=1), encoding="utf-8", newline="\n")
     drafts = inv_dir / "drafts"
     drafts.mkdir(exist_ok=True)
     label = f"<!-- Synthetic counterfactual: {synthetic['label']}. Not recorded evidence. -->\n" if synthetic else ""
     for number, text in drafts_text.items():
-        (drafts / f"issue-{number}.md").write_text(f"<!-- {DRAFT_NOTE} -->\n{label}\n{text}")
+        (drafts / f"issue-{number}.md").write_text(f"<!-- {DRAFT_NOTE} -->\n{label}\n{text}", encoding="utf-8", newline="\n")
     return result
 
 

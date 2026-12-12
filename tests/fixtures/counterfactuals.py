@@ -33,7 +33,7 @@ def copy_click(tmp: Path, label: str, description: str = "") -> Path:
         shutil.copy2(p, target)
     marker = {"synthetic": True, "label": label, "description": description or label,
               "derived_from": CLICK.relative_to(ROOT).as_posix()}
-    (d / "COUNTERFACTUAL.json").write_text(json.dumps(marker, indent=1, sort_keys=True) + "\n")
+    (d / "COUNTERFACTUAL.json").write_text(json.dumps(marker, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return d
 
 
@@ -46,11 +46,11 @@ def runs(d: Path) -> list[Path]:
 
 
 def load(p: Path) -> dict:
-    return json.loads(p.read_text())
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def save(p: Path, data: dict) -> None:
-    p.write_text(json.dumps(data, indent=2))
+    p.write_text(json.dumps(data, indent=2), encoding="utf-8", newline="\n")
 
 
 def drop_run(d: Path, version: str, repeat: int) -> None:
@@ -106,7 +106,7 @@ def duplicate_run(d: Path, version: str, src_repeat: int, dst_repeat: int, relab
 
 
 def drafts(d: Path) -> dict[int, str]:
-    return {int(p.stem.split("-")[1]): p.read_text() for p in sorted((d / "drafts").glob("issue-*.md"))}
+    return {int(p.stem.split("-")[1]): p.read_text(encoding="utf-8") for p in sorted((d / "drafts").glob("issue-*.md"))}
 
 
 def report_path(d: Path) -> dict:
@@ -121,8 +121,8 @@ def report_path(d: Path) -> dict:
         if r["issue"] is not None and r["issue"] not in main:
             main[r["issue"]] = r
     decision = load(d / "decision.json") if (d / "decision.json").exists() else None
-    return {"outcomes": out, "main": main, "drafts": drafts(d), "md": (d / "report.md").read_text(),
-            "html": (d / "report.html").read_text(), "decision": decision}
+    return {"outcomes": out, "main": main, "drafts": drafts(d), "md": (d / "report.md").read_text(encoding="utf-8"),
+            "html": (d / "report.html").read_text(encoding="utf-8"), "decision": decision}
 
 
 def observation_count(d: Path) -> int:

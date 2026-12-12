@@ -761,7 +761,7 @@ def synthetic_marker(inv_dir) -> dict | None:
     if not p.exists():
         return None
     try:
-        data = json.loads(p.read_text())
+        data = json.loads(p.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {"label": "unreadable marker", "description": "COUNTERFACTUAL.json could not be read", "synthetic": True}
     return {"label": str(data.get("label", "")), "description": str(data.get("description", "")),

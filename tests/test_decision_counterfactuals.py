@@ -259,7 +259,7 @@ def test_recomputation_after_interruption_is_byte_identical(tmp_path):
     first = {p.name: p.read_bytes() for p in (d / "decision.json", d / "outcomes.json", d / "report.md")}
     first_drafts = cf.drafts(d)
     (d / "decision.json").unlink()  # an interrupted run that left only part of its output
-    (d / "outcomes.json").write_text("{")
+    (d / "outcomes.json").write_text("{", encoding="utf-8", newline="\n")
     cf.report_path(d)
     assert {p: (d / p).read_bytes() for p in first} == first
     assert cf.drafts(d) == first_drafts
@@ -270,7 +270,7 @@ def test_synthetic_counterfactuals_are_labelled_on_every_surface(tmp_path):
     assert res["decision"]["synthetic"]["label"] == "labelled"
     assert "Synthetic counterfactual" in res["md"] and "Synthetic counterfactual" in res["html"]
     assert all("Synthetic counterfactual" in text for text in res["drafts"].values())
-    marker = json.loads((d / "COUNTERFACTUAL.json").read_text())
+    marker = json.loads((d / "COUNTERFACTUAL.json").read_text(encoding="utf-8"))
     assert marker["derived_from"] == "evidence/v2/click-3030/after_merge"
 
 

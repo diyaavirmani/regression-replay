@@ -75,9 +75,9 @@ def test_a_resumed_repeat_that_disagrees_with_its_first_record_is_a_conflict(tmp
 
 def test_evidence_without_a_matching_approval_never_counts(tmp_path):
     def unapproved(d):
-        approvals = json.loads((d / "approvals.json").read_text())
+        approvals = json.loads((d / "approvals.json").read_text(encoding="utf-8"))
         approvals[0]["scope_digest"] = "0" * 64
-        (d / "approvals.json").write_text(json.dumps(approvals))
+        (d / "approvals.json").write_text(json.dumps(approvals), encoding="utf-8", newline="\n")
     d, res = case(tmp_path, "unapproved", unapproved)
     dec = res["decision"]
     assert dec["approval"] == {**dec["approval"], "checked": True, "approved": False}
@@ -89,11 +89,11 @@ def test_evidence_without_a_matching_approval_never_counts(tmp_path):
 # --------------------------------------------------------------------------------------------- comment scenarios
 def test_an_unrelated_comment_needs_a_recorded_reason(tmp_path):
     def unrelated_and_still_broken(d):
-        rec = json.loads((d / "investigation.json").read_text())
+        rec = json.loads((d / "investigation.json").read_text(encoding="utf-8"))
         for s in rec["scenarios"]:
             if s["id"] == "i3024_s5":
                 s["extraction"]["unrelated_reason"] = "the commenter's option uses a secondary flag, a different code path"
-        (d / "investigation.json").write_text(json.dumps(rec))
+        (d / "investigation.json").write_text(json.dumps(rec), encoding="utf-8", newline="\n")
         for v in FIX_CONTAINING:
             for r in (1, 2):
                 cf.copy_observation(d, "i3024_s5", ("pre-fix", 1), (v, r))

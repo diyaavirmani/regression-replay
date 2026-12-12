@@ -91,7 +91,7 @@ def load_decision(inv_dir: Path, rec: dict, res: dict, runs: list[dict], plan: d
     path = inv_dir / "decision.json"
     if path.exists():
         try:
-            return json.loads(path.read_text())
+            return json.loads(path.read_text(encoding="utf-8"))
         except ValueError:
             pass
     led = decision_mod.ledger(rec, plan, runs, approvals)
@@ -105,14 +105,14 @@ def load_decision(inv_dir: Path, rec: dict, res: dict, runs: list[dict], plan: d
 
 
 def render(inv_dir: Path) -> tuple[str, str]:
-    rec = json.loads((inv_dir / "investigation.json").read_text())
+    rec = json.loads((inv_dir / "investigation.json").read_text(encoding="utf-8"))
     res = {"executed": False, "runs": 0, "outcomes": [], "contrasts": [], "backport": [], "recommendations": []}
     if (inv_dir / "outcomes.json").exists():
         try:
-            res = json.loads((inv_dir / "outcomes.json").read_text())
+            res = json.loads((inv_dir / "outcomes.json").read_text(encoding="utf-8"))
         except ValueError:
             pass
-    approvals = json.loads((inv_dir / "approvals.json").read_text()) if (inv_dir / "approvals.json").exists() else []
+    approvals = json.loads((inv_dir / "approvals.json").read_text(encoding="utf-8")) if (inv_dir / "approvals.json").exists() else []
     pr, sie = rec["pr"], rec["sie"]
     outcomes = res["outcomes"]
     by_scen: dict[str, list] = {}
@@ -131,8 +131,8 @@ def render(inv_dir: Path) -> tuple[str, str]:
              f"as <code>{e((pr['merge_sha'] or '')[:12])}</code> · perspective <b>{e(rec['perspective'])}</b>"
              + (f" (cutoff {e(rec['cutoff'])})" if rec.get("cutoff") else "") + f" · generated {e(rec['created_at'])}</div></div>"
              "<button id=theme type=button>Theme</button></div>")
-    runs = [json.loads(p.read_text()) for p in sorted((inv_dir / "executions").glob("*/run-*/run.json"))]
-    plan = json.loads((inv_dir / "plan.json").read_text()) if (inv_dir / "plan.json").exists() else {}
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((inv_dir / "executions").glob("*/run-*/run.json"))]
+    plan = json.loads((inv_dir / "plan.json").read_text(encoding="utf-8")) if (inv_dir / "plan.json").exists() else {}
     cov = coverage.summarise(rec, res, res["recommendations"], runs, plan)
     dec = load_decision(inv_dir, rec, res, runs, plan, approvals)
     cc = cov["counts"]
@@ -416,6 +416,6 @@ def _decision_markdown(dec: dict) -> list[str]:
 
 def write(inv_dir: Path) -> Path:
     page, md = render(inv_dir)
-    (inv_dir / "report.html").write_text(page, encoding="utf-8")
-    (inv_dir / "report.md").write_text(md, encoding="utf-8")
+    (inv_dir / "report.html").write_text(page, encoding="utf-8", newline="\n")
+    (inv_dir / "report.md").write_text(md, encoding="utf-8", newline="\n")
     return inv_dir / "report.html"
