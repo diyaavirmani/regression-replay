@@ -47,6 +47,24 @@ def test_each_version_is_classified_in_its_own_clause(text, bad, good):
     assert {f.basis for f in facts} == {"reported"}
 
 
+@pytest.mark.parametrize("text, bad, good", [
+    # a negation inside a parenthesis does not flip the symptom that follows it
+    ("Since upgrading to 8.2.2 from 8.2.1 the value is a string (a string, not a bool), this causes issues.",
+     ["8.2.2"], ["8.2.1"]),
+    # a product word between "from"/"to" and the version
+    ("Upgrading from click 7.1.2 to 8.0.1 breaks the help output.", ["8.0.1"], ["7.1.2"]),
+    # a single-target upgrade with a "no longer <verb>" symptom
+    ("On upgrading click to version 8.2.2, the server no longer reloads.", ["8.2.2"], []),
+    # a build modified by a pull request is not the release
+    ("8.2.0 with pull request #12 reverted works fine.", [], []),
+    # "passed" describes an argument here, not a test result
+    ("Starting in version 8.3.0, a sentinel object is passed to the callback.", [], []),
+])
+def test_report_phrasings_from_recorded_issues(text, bad, good):
+    tags = TAGS | {"7.1.2", "8.0.1", "8.2.0", "8.2.2"}
+    assert classify_versions(text, tags, "u", own={"click"})[:2] == (bad, good)
+
+
 def test_python_versions_are_not_release_versions():
     tags = {"3.12.0", "4.16.0", "4.17.0"}
     assert classify_versions("Tested with Python 3.12.0: it fails.", tags, "u")[:2] == ([], [])

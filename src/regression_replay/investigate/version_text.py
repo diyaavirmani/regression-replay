@@ -44,35 +44,40 @@ STOP = {"a", "an", "the", "on", "in", "with", "from", "to", "since", "and", "or"
         "through", "unreleased", "branch", "main", "master", "stable", "lts", "patch", "minor", "major"}
 
 NEGATOR = re.compile(r"(?i)(?:\b(?:not|no|never|cannot|without|nor|neither|no longer)\b|n't\b|n’t\b)")
-GOOD = re.compile(r"(?i)\b(works?|worked|working|fine|ok|okay|correct(?:ly)?|as expected|passe[sd]|passing|"
+GOOD = re.compile(r"(?i)\b(works?|worked|working|fine|ok|okay|correct(?:ly)?|as expected|"
                   r"succeed(?:s|ed)?|unaffected|resolved|fixed|fixes|solves|solved|helps|helped|good|"
                   r"(?:contains?|includes?|has) (?:the |that |this )?fix)\b")
 BAD = re.compile(r"(?i)\b(fails?|failed|failing|failure|broken|breaks?|broke|errors?|raises|raised|crash(?:es|ed)?|"
                  r"regress\w*|bug(?:gy)?|wrong|incorrect(?:ly)?|affected|reproduces?|throws?|thrown|bad|"
-                 r"still (?:happens|occurs|present|there)|stopped working)\b")
+                 r"still (?:happens|occurs|present|there)|stopped working|causes? (?:issues|problems|errors)|"
+                 r"no longer (?!fails?\b|crash\w*|errors?\b|breaks?\b|raises?\b|throws?\b|happens\b|occurs\b|reproduces?\b)\w+)\b")
 DIRECTIONAL = re.compile(r"(?i)\b(regress\w*|upgrad\w*|no longer|any ?more|used to|stopped working|since|breaking change|"
-                         r"was working|previously)\b")
+                         r"was working|previously|now (?:produces|returns|gives|is|shows|prints)|is producing|not fixed|"
+                         r"still|changed (?:in|with|since)|but (?:in|on|with|for) (?:[a-z]+ )?(?:version )?v?\d)\b")
 SEGMENT = re.compile(r"(?i)\s*[,;:]\s*(?:(?:but|while|whereas|however|although|though|and|instead|yet)\b)?\s*|"
                      r"\s+(?:but|while|whereas|however|although|though|yet)\s+|"
                      r"(?<![\d.])\s+and\s+|\s+and\s+(?!v?\d)")  # "X and Y" between two versions stays one clause
 PAIR = re.compile(rf"(?i)\bbetween\s+(?:version\s+)?v?({NUMBER})\s+and\s+(?:version\s+)?v?({NUMBER})")
 LATTER = re.compile(r"(?i)\b(?:the latter|the last one|the newer one|the second one)\b")
 FORMER = re.compile(r"(?i)\b(?:the former|the first one|the older one)\b")
-V = rf"(?:version\s+)?v?({NUMBER})"
+V = rf"(?:[A-Za-z][\w.\-]*[ \t]+)?(?:version\s+)?v?({NUMBER})"  # "from click 7.1.2", "to version 8.0.1"
 TRANSITIONS = [  # (pattern, kind, from group, to group)
     (re.compile(rf"(?i)\b(?:upgrad\w*|updat\w*|mov\w*|bump\w*|switch\w*|go(?:ing)?|went)\b(?:\s+\S+){{0,3}}?\s+from\s+{V}\s+to\s+{V}"),
      "upgrade", 1, 2),
     (re.compile(rf"(?i)\b(?:upgrad\w*|updat\w*|mov\w*|bump\w*|switch\w*)\b(?:\s+\S+){{0,3}}?\s+to\s+{V}\s+from\s+{V}"),
      "upgrade", 2, 1),
+    (re.compile(rf"(?i)\b(?:upgrad\w*|updat\w*|bump\w*)\b(?:\s+\S+){{0,3}}?\s+to\s+{V}()"), "upgrade", 2, 1),
     (re.compile(rf"(?i)\bdowngrad\w*\b(?:\s+\S+){{0,3}}?\s+from\s+{V}\s+to\s+{V}"), "downgrade", 1, 2),
     (re.compile(rf"(?i)\bdowngrad\w*\b(?:\s+\S+){{0,3}}?\s+to\s+{V}()"), "downgrade", 2, 1),
     (re.compile(rf"(?<![\w.])v?({NUMBER})\s*(?:->|→|=>)\s*v?({NUMBER})"), "upgrade", 1, 2),
 ]
-INCLUSIVE_BEFORE = re.compile(r"(?i)(?:>=|=>|≥|<=|=<|≤|==|~=|\bsince|\bup to|\bstarting (?:with|from|at)|\bas of)\s*(?:version\s+)?$")
+INCLUSIVE_BEFORE = re.compile(r"(?i)(?:>=|=>|≥|<=|=<|≤|==|~=|\bsince|\bup to|\bstarting (?:with|from|at|in)|\bas of)\s*(?:version\s+)?$")
 EXCLUSIVE_BEFORE = re.compile(r"(?i)(?:(?<![<>=])>(?!=)|(?<![<>=])<(?!=)|\bbefore|\bprior to|\bafter|\buntil|\btill|\bolder than|"
                               r"\bnewer than|\blater than|\bearlier than|\bbelow|\babove)\s*(?:version\s+)?$")
 INCLUSIVE_AFTER = re.compile(r"(?i)^\s*(?:\+|and (?:later|above|newer|up|onwards?|higher|beyond|below|older|lower|earlier)|or "
                              r"(?:later|above|newer|higher|below|older|lower|earlier))")
+# "8.2.0 with PR #2829 undone": a modified build, not the release itself
+MODIFIED = re.compile(r"(?i)^\s*(?:with|plus|\+|without)\s+(?:the\s+)?(?:pr\b|pull request|commit|patch|fix\b|change\b|#\d)")
 CORRECTION = re.compile(r"(?i)\b(?:i meant|meant to (?:say|write)|correction|typo|should (?:have )?(?:said|read|been|be)|"
                         r"actually|sorry)\b")
 CORRECT_PAIR = re.compile(rf"(?i)v?({NUMBER})\s*,?\s*(?:not|instead of|rather than)\s+v?({NUMBER})")
@@ -204,6 +209,8 @@ def mentions(text: str, tags, own: Iterable[str] = ()) -> list[Mention]:
             comparator, inclusive = c.group(0).strip(), False
         elif c := INCLUSIVE_AFTER.match(after):
             comparator = c.group(0).strip()
+        if MODIFIED.match(text[m.end():m.end() + 40]):
+            foreign = "modified build"
         out.append(Mention(idx.tag(m.group("num")), m.group("raw"), m.start(), m.end(), foreign, comparator, inclusive))
     return out
 
@@ -213,12 +220,18 @@ def versions_in(text: str, tags, own: Iterable[str] = ()) -> list[str]:
     return list(dict.fromkeys(m.tag for m in mentions(text, tags, own) if m.tag and not m.foreign))
 
 
+PHRASE_BREAK = re.compile(r"(?i)[,;:()\[\]]|\b(?:but|and|so|although|though|while|whereas|because)\b")
+
+
 def _polarity(segment: str) -> int:
-    """+1 good, -1 bad, 0 none or mixed. A cue preceded by a negation within four words flips."""
+    """+1 good, -1 bad, 0 none or mixed. A cue preceded by a negation within four words of the same phrase flips
+    ("does not work"), but not one across punctuation or a conjunction ("a string, not a bool), this causes issues")."""
     score = {1: 0, -1: 0}
     for rx, sign in ((GOOD, 1), (BAD, -1)):
         for m in rx.finditer(segment):
-            window = " ".join(segment[:m.start()].split()[-4:])
+            before = segment[:m.start()]
+            cut = max((b.end() for b in PHRASE_BREAK.finditer(before)), default=0)
+            window = " ".join(before[cut:].split()[-4:])
             negated = bool(NEGATOR.search(window))
             score[-sign if negated else sign] += 1
     if score[1] and score[-1]:
@@ -340,7 +353,8 @@ def classify(text: str, tags, url: str, own: Iterable[str] = (), role: str | Non
                           uncertainty="mixed evidence; a person must say which applies"))
     bad = [v for v in bad if v not in conflicts]
     good = [v for v in good if v not in conflicts]
-    reported_any = bool(bad or good)
+    reported_any = any(f.basis == "reported" for f in facts if f.field in ("bad_version", "good_version"))
+    inferred_any = any(f.basis == "inferred" for f in facts if f.field in ("bad_version", "good_version"))
     # the definition of a regression, only when the text itself says it regressed
     named = list(dict.fromkeys(m.tag for m in own_mentions if m.inclusive and m.tag not in corrections))
     named = [corrections.get(v, v) for v in named]
@@ -367,9 +381,9 @@ def classify(text: str, tags, url: str, own: Iterable[str] = (), role: str | Non
     facts += inferred
     if conflicts:
         status = "conflicting"
-    elif inferred and not reported_any:
+    elif (inferred or inferred_any) and not reported_any:
         status = "inferred_only"
-    elif inferred:
+    elif inferred or inferred_any:
         status = "partly_inferred"
     elif reported_any:
         status = "reported"

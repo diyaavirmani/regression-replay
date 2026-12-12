@@ -944,17 +944,27 @@ def _versions_for(docs: list[Document], tags, own, reporter: str, problem: bool)
         good += [v for v in g2 if v not in bad + good]
         facts += f2
         parts.append(e2)
-    if not bad and problem:
-        for tag, quote, span in environment_versions(body.text, tags, own):
-            if tag in good or tag in bad:
-                continue
+    for tag, quote, span in environment_versions(body.text, tags, own) if problem else []:
+        if tag in good or (tag in bad and any(f.version == tag and f.basis == "reported" for f in facts)):
+            continue
+        if bad and tag not in bad:
+            continue  # the text already says where the problem is; the environment line does not add a version
+        if tag in bad:  # an inferred role that the environment section states
+            facts[:] = [f for f in facts if not (f.version == tag and f.basis == "inferred")]
+        else:
             bad.append(tag)
-            facts.append(Fact(field="bad_version", value=tag, basis="reported", source_url=body.source.url, quote=quote,
-                              role="reporter", created_at=body.source.created_at or None, span=span, version=tag,
-                              interpretation="the environment section of a problem report names the version it ran"))
-            parts.append({"status": "reported", "needs_clarification": False, "conflicts": [], "ranges": [],
-                          "corrections": {}, "foreign": []})
-    return list(dict.fromkeys(bad)), list(dict.fromkeys(good)), facts, merge_evidence(parts)
+        facts.append(Fact(field="bad_version", value=tag, basis="reported", source_url=body.source.url, quote=quote,
+                          role="reporter", created_at=body.source.created_at or None, span=span, version=tag,
+                          interpretation="the environment section of a problem report names the version it ran"))
+        parts.append({"status": "reported", "needs_clarification": False, "conflicts": [], "ranges": [],
+                      "corrections": {}, "foreign": []})
+    ev = merge_evidence(parts)
+    inferred = any(f.basis == "inferred" for f in facts if f.field in ("bad_version", "good_version"))
+    if ev["status"] in ("inferred_only", "partly_inferred") and not inferred:
+        ev = {**ev, "status": "reported", "needs_clarification": False}
+    elif ev["status"] == "inferred_only" and any(f.basis == "reported" for f in facts):
+        ev = {**ev, "status": "partly_inferred", "needs_clarification": False}
+    return list(dict.fromkeys(bad)), list(dict.fromkeys(good)), facts, ev
 
 
 def _transcript_versions(invs: list[Invocation], bad: list[str], good: list[str], facts: list[Fact], ev: dict) -> dict:

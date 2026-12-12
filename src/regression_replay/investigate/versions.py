@@ -220,7 +220,7 @@ def version_window(repo: Repo, pr, release_tags, scenarios, perspective: str = "
     regression = any(sc.extraction.get("good_versions") for sc in scenarios)
     if fix and pre and regression:
         intro = introducing_change(repo, pre, list(getattr(pr, "files", []) or []), diagnostics)
-        if intro and intro["arrived"] not in (fix, pre):
+        if intro and intro["arrived"] not in (fix, pre) and len(order) + 2 <= MAX_WINDOW:  # the pair, or neither
             why = (f"suspected introducing change ({intro['via']}: {intro['subject']}); git blame of "
                    f"{intro['blamed_lines']} of {intro['of_lines']} lines the fix removes")
             add("introducing-change", intro["arrived"], intro["arrived"], "development", why, "derived")
