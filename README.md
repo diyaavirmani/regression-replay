@@ -307,7 +307,7 @@ The browser checks are separate (CI has no browser). They read every expected fi
 ```bash
 python site/build.py --out /tmp/rr-site
 python -m http.server 8765 --bind 127.0.0.1 --directory /tmp/rr-site &
-for t in decision review dashboard case evidence shell; do PLAYWRIGHT=playwright node tests/browser/$t.cjs http://127.0.0.1:8765/; done
+for t in landing console; do PLAYWRIGHT=playwright node tests/browser/$t.cjs http://127.0.0.1:8765/; done
 ```
 
 To build and check a release locally without publishing, see the [release notes](docs/release-notes.md).

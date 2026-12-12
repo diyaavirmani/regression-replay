@@ -2465,6 +2465,33 @@
   function route(fromUser) {
     const read = RR.readHash();
     let h = read.hash, notice = "";
+    // the bare URL and #story-* show the landing page (landing.js); every other route is unchanged
+    if (landing && !read.malformed && landing.matches(h)) {
+      if (state.walk) stopWalk(false);
+      viewer.hidden = true;
+      $("#viewer-style").media = "not all";
+      $("#review-style").media = "not all";
+      if (viewerReady) { unpin(false); hideTip(); }
+      currentPage = null;
+      workspace.hide();
+      landing.show(h, fromUser);
+      return;
+    }
+    if (landing) landing.hide();
+    // every other route opens the console (console.js); the earlier workspace and viewer stay hidden
+    if (consoleView && consoleView.matches(h)) {
+      if (state.walk) stopWalk(false);
+      viewer.hidden = true;
+      $("#viewer-style").media = "not all";
+      $("#review-style").media = "not all";
+      if (viewerReady) { unpin(false); hideTip(); }
+      currentPage = null;
+      workspace.hide();
+      consoleView.show(h, fromUser);
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (consoleView) consoleView.hide();
     if (read.malformed || (h && !workspace.matches(h) && !viewerKnows(h))) {
       notice = read.malformed ? "That link was malformed" : `No page matches “#${h.slice(0, 60)}”`;
       h = "overview";
@@ -2524,6 +2551,8 @@
 
   $$("[data-icon]").forEach((el) => { el.outerHTML = icon(el.dataset.icon); });
   const workspace = window.createReviewWorkspace(D, { esc, safeHref, theme: themeToggle() });
+  const landing = window.RRLanding || null;
+  const consoleView = window.RRConsole || null;
   route(false);
   $("#loading").hidden = true;
 })();

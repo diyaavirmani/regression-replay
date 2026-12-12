@@ -56,7 +56,7 @@ async function test(browser, data, width, scheme) {
     await page.locator(selector).first().waitFor({ state: "visible" });
     await fit();
   };
-  await go("", "#workspace .stats");
+  await go("#overview", "#workspace .stats");
   check(await page.locator("main:visible").count(), 1, "only one visible main landmark");
   const tiles = main.locator(".stat strong");
   check(
@@ -236,7 +236,7 @@ async function newPaths(page, data, check, go) {
   const lastAttempt = (run) => run.attempts[run.attempts.length - 1];
 
   // First screen: one question, one primary action, one quiet route, and the read-only status.
-  await go("", "#reviewFocus");
+  await go("#overview", "#reviewFocus");
   check((await main.locator(".hero .job").innerText()).trim(), "The test passed. Would it have caught the bug the user actually reported?", "maintainer job");
   check((await main.locator("#reviewFocus").innerText()).trim(), "Review issue #" + focus.number, "primary action");
   check(await inView("#reviewFocus"), true, "primary action on the first screen");

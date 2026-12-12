@@ -37,7 +37,10 @@ PUBLISH_FILES = ["benchmarks/v2/results.json", "benchmarks/v2/labels.json", "ben
                  "benchmarks/runs.json", "LICENSE"]
 SITE_ASSETS = ["index.html", "assets/site.css", "assets/app.js", "assets/favicon.svg",
                "assets/fonts/PlusJakartaSans-latin.woff2", "assets/fonts/OFL.txt",
-               "assets/review.css", "assets/review.js", "assets/replay.svg", "assets/shared.js", "assets/decision.css"]
+               "assets/review.css", "assets/review.js", "assets/replay.svg", "assets/shared.js", "assets/decision.css",
+               "assets/landing.css", "assets/landing.js", "assets/console.css", "assets/console.js",
+               "assets/fonts/InstrumentSans-latin.woff2", "assets/fonts/InstrumentSans-OFL.txt",
+               "assets/fonts/JetBrainsMono-latin.woff2", "assets/fonts/JetBrainsMono-OFL.txt"]
 # Hidden directories that recorded runs legitimately contain (pytest JUnit output); any other dot-path fails the check.
 ALLOWED_DOT_NAMES = {".rr-out"}
 FORBIDDEN_PARTS = {"private", "runs", ".git", ".github", ".venv", "node_modules", "__pycache__", ".pytest_cache"}
@@ -1019,20 +1022,14 @@ def _retrieval_measurements() -> list[dict]:
                      "basis": ["recorded", "live", "offline"], "counted": False, "sources": [ABLATION],
                      "values": {"figures": arms("v2", "hits_at_15")},
                      "note": "development data only (3 investigations, 7 targets)"})
-        store = ROOT / ABLATION_STORE
-        ledgers = sorted(store.glob("*.ledger.jsonl"))
-        if ledgers:
-            estimated = sum(json.loads(line)["estimated_credits"] for f in ledgers
-                            for line in f.read_text(encoding="utf-8").splitlines() if line.strip())
-            recs = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(store.glob("*.json"))
-                    if not f.name.startswith("budget-")]
-            charged = sum(float(r.get("credits") or 0) for r in recs)
+        cost = _ablation_cost()
+        if cost:
             rows.append({"id": "retrieval-sie-cost", "family": "retrieval", "rules": None,
                          "label": "Live SIE requests for the retrieval ablation",
                          "basis": ["live"], "counted": False,
-                         "sources": [f.relative_to(ROOT).as_posix() for f in ledgers],
-                         "values": {"figures": f"{len(recs)} requests under an approved budget; {charged:.1f} credits "
-                                               f"charged against {estimated:.1f} estimated"},
+                         "sources": cost["sources"],
+                         "values": {"figures": f"{cost['requests']} requests under an approved budget; {cost['charged']:.1f} "
+                                               f"credits charged against {cost['estimated']:.1f} estimated"},
                          "note": "the site and the offline commands replay the recordings and send nothing"})
     path = ROOT / RECOVERY
     if path.exists():
@@ -1051,6 +1048,238 @@ def _retrieval_measurements() -> list[dict]:
 
 def _pair(v: dict) -> str:
     return f"{v['numerator']}/{v['denominator']}"
+
+
+def _ablation_cost() -> dict | None:
+    """Requests, charged credits (summed from the recordings) and estimated credits (from the approved budget's
+    ledger) of the live retrieval ablation."""
+    store = ROOT / ABLATION_STORE
+    ledgers = sorted(store.glob("*.ledger.jsonl"))
+    if not ledgers:
+        return None
+    estimated = sum(json.loads(line)["estimated_credits"] for f in ledgers
+                    for line in f.read_text(encoding="utf-8").splitlines() if line.strip())
+    recs = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(store.glob("*.json"))
+            if not f.name.startswith("budget-")]
+    return {"requests": len(recs), "charged": round(sum(float(r.get("credits") or 0) for r in recs), 1),
+            "estimated": round(estimated, 1), "sources": [f.relative_to(ROOT).as_posix() for f in ledgers]}
+
+
+# ------------------------------------------------------------------------------------------- the landing page
+# The landing page tells the story with the same build data. Nothing on it is typed into the HTML or JS: quotes are
+# read from the README and checked word for word against the saved GitHub snapshots, the replay film is a slice of a
+# committed run, and every figure is copied from a committed results file.
+QUOTE_SNAPSHOTS = "evidence/v2/click-3030/github"
+FILM_RUN = "evidence/rerun/kestra-231-recovery-20261212T115420Z-6dea10"
+V3_SCORES = "benchmarks/v3/results/executed-2026-12-12.scores.json"
+V3_GROUP = "executed-bm25#1"
+EXTRACTION_SCENARIO = "i3054_s2"
+QUOTE_PATTERNS = (
+    # [davidism on PR #3030, 2025-08-20](...#issuecomment-N): then a blockquote
+    re.compile(r"\[(?P<who>[\w-]+) on PR #(?P<on>\d+), (?P<date>\d{4}-\d{2}-\d{2})\]\((?P<url>https://github\.com/"
+               r"pallets/click/pull/\d+#issuecomment-(?P<id>\d+))\):\s*\n\s*\n> (?P<text>[^\n]+)"),
+    # Issue #2012 was [reopened on 2025-08-25](...#issuecomment-N): "quote"
+    re.compile(r"Issue #(?P<on>\d+) was \[reopened on (?P<date>\d{4}-\d{2}-\d{2})\]\((?P<url>https://github\.com/"
+               r"pallets/click/issues/\d+#issuecomment-(?P<id>\d+))\): \"(?P<text>[^\"]+)\""),
+)
+
+
+def maintainer_quotes(readme: str | None = None) -> list[dict]:
+    """The two Click maintainer quotes the README cites. Each must appear verbatim in the saved comment it links to,
+    by the same date, or the build stops; the author is read from the snapshot. A reopening is also checked against
+    the saved issue timeline."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8") if readme is None else readme
+    snapshots = [(p, load(p)) for p in sorted((ROOT / QUOTE_SNAPSHOTS).glob("*.json"))]
+    comments = {c.get("id"): (p, c) for p, s in snapshots if "/comments" in s.get("url", "")
+                for c in s.get("data") or [] if isinstance(c, dict)}
+    out = []
+    for kind, pattern in zip(("comment", "reopened"), QUOTE_PATTERNS, strict=True):
+        m = pattern.search(readme)
+        if not m:
+            raise SystemExit(f"README.md: the {kind} quote from Click is missing; the landing page cites it")
+        path, c = comments.get(int(m["id"]), (None, None))
+        if c is None:
+            raise SystemExit(f"README.md quotes comment {m['id']}, which is not in {QUOTE_SNAPSHOTS}")
+        if m["text"] not in (c.get("body") or "") or not str(c.get("created_at", "")).startswith(m["date"]):
+            raise SystemExit(f"README.md quote from comment {m['id']} does not appear verbatim in {rel(path)}, "
+                             f"dated {m['date']}")
+        login = (c.get("user") or {}).get("login")
+        if kind == "comment" and login != m["who"]:
+            raise SystemExit(f"README.md attributes comment {m['id']} to {m['who']}; the snapshot says {login}")
+        if kind == "reopened":
+            events = [e for p, s in snapshots if f"/issues/{m['on']}/timeline" in s.get("url", "")
+                      for e in s.get("data") or [] if e.get("event") == "reopened"
+                      and str(e.get("created_at", "")).startswith(m["date"])]
+            if not events:
+                raise SystemExit(f"no reopened event for #{m['on']} on {m['date']} in {QUOTE_SNAPSHOTS}")
+        out.append({"kind": kind, "text": m["text"], "author": login, "role": c.get("author_association"),
+                    "date": m["date"], "url": c.get("html_url") or m["url"], "on": int(m["on"]),
+                    "on_kind": "pull request" if kind == "comment" else "issue", "snapshot": rel(path)})
+    return out
+
+
+def _clock(ts: str) -> str:
+    return ts[11:19]
+
+
+def _short_digest(d: str) -> str:
+    return d[:12]
+
+
+def replay_film() -> dict:
+    """A slice of one committed run, line by line, for the landing page player: the Kestra #231 recovery run
+    executed on 2026-12-12. Every line quotes its file; long reasons are cut at their first clause."""
+    d = ROOT / FILM_RUN
+    events = [json.loads(x) for x in (d / "events.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    approvals = {a["scope_digest"]: a for a in load(d / "approvals.json")}
+    report, claim, plan = load(d / "report.json"), load(d / "claim.json"), load(d / "plan.json")
+    attempts = {a["attempt"]["attempt"]: a for a in report["attempts"]}
+    first = lambda s: str(s).split(": ", 1)[0]  # noqa: E731
+    test = lambda s: s.rsplit(".", 1)[-1]  # noqa: E731
+    lines, attempt = [], 0
+    src_events, src_side, src_report = rel(d / "events.jsonl"), None, rel(d / "report.json")
+
+    def add(state, text, tone="", chapter="", src=src_events, ts=None):
+        lines.append({"t": _clock(ts) if ts else "", "state": state, "text": text, "tone": tone, "chapter": chapter,
+                      "source": src})
+    for e in events:
+        s, ts = e["state"], e["timestamp"]
+        if s == "RECEIVED":
+            add(s, f"{claim['repository']}#{claim['source_url'].rsplit('/', 1)[-1]}: {claim['issue_title']}", "", "plan", ts=ts)
+        elif s == "REPOSITORY_RESOLVED":
+            add(s, f"baseline {e['baseline'][:7]} · candidate {e['candidate'][:7]}", "", "plan", ts=ts)
+        elif s == "CLAIM_EXTRACTED":
+            add(s, f"{e['detail']}: {', '.join(claim['expected_failure']['assertion_terms'])}", "", "plan", ts=ts)
+        elif s == "TESTS_DISCOVERED":
+            add(s, e["detail"], "", "plan", ts=ts)
+        elif s == "PLAN_CREATED":
+            attempt += 1
+            add(s, f"attempt {attempt}: {test(e['selector'])} · chosen by {e['selected_by']}", "", "plan", ts=ts)
+        elif s == "AWAITING_APPROVAL":
+            add(s, e["detail"], "warn", "approve", ts=ts)
+        elif s == "APPROVED":
+            if e["scope_digest"] not in approvals:
+                raise SystemExit(f"{FILM_RUN}: approval {e['scope_digest']} is not in approvals.json")
+            add(s, f"{e['detail']} · scope {_short_digest(e['scope_digest'])}", "ok", "approve", ts=ts)
+        elif s == "BASELINE_RUNNING":
+            sides = [load(p) for p in sorted((d / f"attempt-{attempt}").glob("*/side.json"))]
+            for side in sorted(sides, key=lambda x: x["started_at"]):
+                src_side = rel(d / f"attempt-{attempt}" / f"{side['side']}-{side['repeat']}" / "side.json")
+                add(side["side"].upper(), f"{side['side']} {side['repeat']} · {side['revision'][:7]} · {side['status']}"
+                    f" (exit {side['exit_code']}, {side['duration_s']:.0f} s)",
+                    "bad" if side["status"] == "failed" else "ok", "run", src=src_side, ts=side["started_at"])
+        elif s == "EVIDENCE_COLLECTED":
+            add(s, f"{e['detail']} in {e['elapsed_s']:.0f} s", "", "run", ts=ts)
+            obs = attempts[attempt]["observed"]
+            add("OBSERVED", f"{obs['status']}: {obs['detail'].split('; ', 1)[0]}", "ok" if obs["status"] == "matches claim" else "bad",
+                "decide", src=src_report, ts=ts)
+        elif s in ("UNVERIFIED", "VERIFIED", "NOT_DEMONSTRATED"):
+            add(s, first(e["detail"]), "ok" if s == "VERIFIED" else "bad", "decide", ts=ts)
+        elif s == "ALTERNATIVE_REQUIRED":
+            add(s, e["detail"].split(": the failing", 1)[0], "warn", "decide", ts=ts)
+    network = next((op for op in plan.get("permitted_operations") or [] if "network" in op), None)
+    statuses = [[x.split(":")[1] for x in e["statuses"]] for e in events if e["state"] == "EVIDENCE_COLLECTED"]
+    return {"run_id": d.name, "path": rel(d) + "/", "repository": claim["repository"], "issue_url": claim["source_url"],
+            "pr": 231, "final_verdict": report["final_verdict"], "headline": report["headline"],
+            "attempts": [{"number": n, "test": test(a["attempt"]["selector"]), "observed": a["observed"]["status"],
+                          "verdict": a["decision"]["verdict"]} for n, a in sorted(attempts.items())],
+            "side_runs": sum(len(s) for s in statuses),
+            "verified": sum(1 for a in attempts.values() if a["decision"]["verdict"] == "VERIFIED"),
+            "red_then_green": sum(1 for e in events if e["state"] == "EVIDENCE_COLLECTED"
+                                  and all(x.split(":")[1] == ("failed" if x.startswith("baseline") else "passed")
+                                          for x in e["statuses"])),
+            "approvals": [_short_digest(a) for a in approvals], "network": network, "lines": lines}
+
+
+def v3_scores(tracked: set[str] | None = None) -> dict | None:
+    """Evaluation v3 on reports the rules never saw: the executed BM25 group, all cases, against a plain
+    red-to-green check on the same first attempt."""
+    if not committed(V3_SCORES, tracked):
+        return None
+    s = load(ROOT / V3_SCORES)
+    g = s["groups"][V3_GROUP]
+    a = g["aggregate"]["all"]
+    rg = a["red_to_green_baseline"]["plain_first"]
+    of = lambda m: {"count": m["numerator"], "of": m["denominator"], "unit": m.get("unit")}  # noqa: E731
+    return {"path": V3_SCORES, "group": V3_GROUP, "schema": s["schema"], "manifest_version": s["manifest_version"],
+            "cases": g["cases_scored"],
+            "false_verification": {"rr": of(a["false_verification_strict"]), "red_to_green": of(rg["false_verification_strict"])},
+            "valid_positives": {"rr": of(a["valid_positives_accepted"]), "red_to_green": of(rg["valid_positives_accepted"])},
+            "abstention": of(a["abstention_rate"]), "execution_errors": of(a["execution_errors"])}
+
+
+def extraction_example(v2click: dict) -> dict:
+    """A real report and what the planner extracted from it: the lines of the saved issue body that hold the
+    scenario's quotes, with every quoted value marked where it appears verbatim."""
+    sc = v2click["scenarios"][EXTRACTION_SCENARIO]
+    url = sc["sources"][0]
+    number = int(url.rsplit("/", 1)[-1])
+    snap = next(((p, s) for p in sorted((ROOT / QUOTE_SNAPSHOTS).glob("*.json"))
+                 for s in [load(p)] if s.get("url", "").endswith(f"/issues/{number}")), None)
+    if not snap:
+        raise SystemExit(f"no saved snapshot of issue #{number} in {QUOTE_SNAPSHOTS}")
+    body = snap[1]["data"]["body"].replace("\r\n", "\n")
+    fields = [(k, f) for k in ("configuration", "actions", "observed", "expected", "reported_versions", "component")
+              for f in sc.get(k) or []]
+    needles = []
+    for k, f in fields:
+        if f.get("quote") and f["quote"] in body and "\n" not in f["quote"]:
+            needles.append((f["quote"], k, f.get("field")))
+        if isinstance(f.get("value"), str) and f["value"] in body:
+            needles.append((f["value"], k, f.get("field")))
+    lines = [ln for ln in body.split("\n") if any(n in ln for n, _, _ in needles)]
+    out = []
+    for ln in lines:
+        marks, taken = [], []
+        for n, k, field in sorted(needles, key=lambda x: -len(x[0])):
+            for m in re.finditer(re.escape(n), ln):
+                if any(m.start() < e and s < m.end() for s, e in taken):
+                    continue
+                taken.append((m.start(), m.end()))
+                marks.append({"start": m.start(), "end": m.end(), "kind": k, "field": field})
+        out.append({"text": ln, "marks": sorted(marks, key=lambda x: x["start"])})
+    chips = [{"kind": k, "field": f.get("field"), "value": f.get("value")} for k, f in fields]
+    return {"issue": number, "url": url, "title": sc["title"].split(": ", 1)[-1], "snapshot": rel(snap[0]),
+            "scenario": sc["id"], "lines": out, "fields": chips}
+
+
+def quickstart() -> list[dict]:
+    """The offline commands, copied from the README quick start and docs/reproduce.md."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    guide = (ROOT / "docs/reproduce.md").read_text(encoding="utf-8")
+    blocks = lambda t: [b.split("\n```", 1)[0] for b in t.split("```bash\n")[1:]]  # noqa: E731
+    lines = [ln.strip() for t in (readme, guide) for b in blocks(t) for ln in b.splitlines()]
+
+    def find(prefix: str) -> str:
+        hit = next((ln for ln in lines if ln.startswith(prefix)), None)
+        if not hit:
+            raise SystemExit(f"README.md or docs/reproduce.md no longer shows a command starting with {prefix!r}")
+        return hit
+    clone = find("git clone https://github.com/" + REPO)
+    folder = find("cd regression-replay")
+    return [{"step": "Clone", "command": f"{clone} && {folder}"},
+            {"step": "Install", "command": find('pip install -e ".[dev]"')},
+            {"step": "Watch it refuse an unsafe action", "command": find("rr demo-blocked")},
+            {"step": "Re-check every recorded replay", "command": find("python benchmarks/recheck.py")}]
+
+
+def landing(data: dict, tracked: set[str] | None) -> dict:
+    """Everything the landing page shows that the rest of the build data does not already hold."""
+    ab = load(ROOT / ABLATION)
+    rec = load(ROOT / RECOVERY).get("sie_rerank_with_missing_condition") or {}
+    v1a, v2a = ab["v1"]["arms"], ab["v2"]["arms"]
+    of = lambda v: {"count": v["numerator"], "of": v["denominator"]}  # noqa: E731
+    sie = {"discovery": {"sie": of(v2a["hybrid_rerank"]["hits_at_15"]), "bm25": of(v2a["bm25"]["hits_at_15"]),
+                         "sie_arm": "hybrid_rerank", "bm25_arm": "bm25", "cases": len(ab["v2"]["cases"])},
+           "ranking": {"sie": of(v1a["rerank"]["top1_hits"]), "bm25": of(v1a["bm25"]["top1_hits"]),
+                       "sie_arm": "rerank", "bm25_arm": "bm25"},
+           "recovery": {"same_choice": rec.get("same_choice_as_bm25"), "charged": rec.get("credits_charged"),
+                        "estimated": rec.get("estimated_credits"), "model": rec.get("model"),
+                        "chosen": (rec.get("chosen") or "").rsplit(".", 1)[-1]} if rec.get("status") == "measured" else None,
+           "cost": _ablation_cost(), "found_only_through_sie": data["v2"]["click"]["coverage"]["counts"]["found_through_sie"],
+           "sources": [ABLATION, RECOVERY]}
+    return {"quotes": maintainer_quotes(), "film": replay_film(), "v3": v3_scores(tracked), "sie": sie,
+            "extraction": extraction_example(data["v2"]["click"]), "quickstart": quickstart()}
 
 
 def _v2_measurements(v2: dict, v2res: dict, ledger_requests: int) -> list[dict]:
@@ -1334,6 +1563,7 @@ def build_data(info: dict, tracked: set[str] | None = None) -> dict:
         "measurements": measurements(metrics, verifier, rc, v2, v2res, len(ledger)),
     }
     data = attach_recheck(data, rc)
+    data["landing"] = landing(data, tracked)
     return data
 
 
@@ -1530,7 +1760,7 @@ def build(out: Path) -> dict:
     tracked = tracked_files()
     copy_public(out, tracked)
     data = build_data(info, tracked)
-    for generated, used in ((SIE_STORY, data["sie_story"]), (RECHECK, data["recheck"])):
+    for generated, used in ((SIE_STORY, data["sie_story"]), (RECHECK, data["recheck"]), (V3_SCORES, data["landing"]["v3"])):
         if used and not (out / generated).exists():
             (out / generated).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / generated, out / generated)
@@ -1626,7 +1856,8 @@ def check(out: Path) -> list[str]:
         elif target.is_dir() and not (target / "index.html").exists():
             problems.append(f"data points at a folder without an index page: {p}")
     for asset in ("assets/app.js", "assets/site.css", "assets/review.js", "assets/review.css", "assets/shared.js",
-                  "assets/decision.css", "index.html"):
+                  "assets/decision.css", "assets/landing.css", "assets/landing.js", "assets/console.css",
+                  "assets/console.js", "index.html"):
         text = (root / asset).read_text(encoding="utf-8")
         for m in re.finditer(r"""(?:url\(|fetch\(|src=|href=)\s*["']?(/[^/"'][^"')]*)""", text):
             problems.append(f"root-relative reference in {asset}: {m.group(1)}")
