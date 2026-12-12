@@ -186,3 +186,16 @@ def test_rr_prepare_runs_once_the_exact_preview_is_confirmed(tmp_path, monkeypat
     assert ("run", True) in calls
     wrong = cli.main([*args, "--confirm", "0" * 12, "--by", "test harness (automated)"])
     assert wrong == 2 and calls.count(("run", True)) == 1
+
+
+def test_the_snapshot_holds_the_committed_bytes_whatever_the_users_git_config(tmp_path, monkeypatch):
+    """A Windows machine (or any) with core.autocrlf=true must not change the bytes that run: the plan hashes Git's
+    blob, so a converted snapshot would be refused (or, worse, run a test that differs from the approved one)."""
+    lf, crlf = b"def test_t():\n    assert 1 == 1\n", b"def test_u():\r\n    assert 2 == 2\r\n"
+    repo, sha = _git_repo(tmp_path / "repo", {"tests/test_lf.py": lf, "tests/test_crlf.py": crlf})
+    config = tmp_path / "user.gitconfig"
+    config.write_bytes(b"[core]\n\tautocrlf = true\n\teol = crlf\n")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    repo.export(sha, tmp_path / "snapshot")
+    assert (tmp_path / "snapshot" / "tests" / "test_lf.py").read_bytes() == lf == repo.show_bytes(sha, "tests/test_lf.py")
+    assert (tmp_path / "snapshot" / "tests" / "test_crlf.py").read_bytes() == crlf
