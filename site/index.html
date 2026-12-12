@@ -13,12 +13,17 @@
 <link id="viewer-style" rel="stylesheet" href="assets/site.css?v={{BUILD_COMMIT}}">
 <link id="review-style" rel="stylesheet" href="assets/review.css?v={{BUILD_COMMIT}}" media="not all">
 <link rel="stylesheet" href="assets/decision.css?v={{BUILD_COMMIT}}">
+<link rel="preload" href="assets/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/landing.css?v={{BUILD_COMMIT}}">
 <script defer src="assets/data.js?v={{BUILD_COMMIT}}"></script>
 <script defer src="assets/shared.js?v={{BUILD_COMMIT}}"></script>
 <script defer src="assets/review.js?v={{BUILD_COMMIT}}"></script>
+<script defer src="assets/landing.js?v={{BUILD_COMMIT}}"></script>
 <script defer src="assets/app.js?v={{BUILD_COMMIT}}"></script>
 </head>
 <body>
+<!-- The landing page: the bare URL and #story-* (assets/landing.js). Every other hash keeps its page. -->
+<div id="landing" hidden></div>
 <div id="detail-view" hidden>
 <a class="skip" href="#main">Skip to content</a>
 <div class="app">
