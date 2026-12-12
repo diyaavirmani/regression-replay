@@ -116,6 +116,11 @@
 .dbasis.b-offline { color: var(--d-info); border-color: currentColor; }
 .dbasis.b-newly_executed { color: var(--d-ink); border-color: currentColor; }
 .dmeasure th[scope="row"] { min-width: 180px; }
+/* row headers read as labels, not as column captions; basis tags and file names never break mid-word */
+.dmeasure tbody th, .dbrief tbody th { text-transform: none; letter-spacing: normal; font-size: .86rem; font-weight: 600; color: var(--d-ink); }
+.dmeasure tbody th .dsmall, .dbrief tbody th code { font-weight: 400; }
+.dmeasure .dbasis { white-space: nowrap; overflow-wrap: normal; }
+.dmeasure td:nth-last-child(1) code { overflow-wrap: normal; white-space: nowrap; }
 .dmeasure tr[data-counted="false"] th[scope="row"] { font-style: italic; }
 .dlegend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 16px; margin: 10px 0 0; font-size: .84rem; }
 .dlegend div { display: flex; gap: 8px; align-items: baseline; }
