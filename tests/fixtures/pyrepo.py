@@ -66,8 +66,15 @@ class FixtureRepo:
         return dest
 
 
-def build(root: Path, baseline_code: str, candidate_code: str, test_source: str) -> FixtureRepo:
-    """A repository whose baseline and candidate differ only in ``cafe/__init__.py``; the test file is the same."""
+PYPROJECT = ('[build-system]\nrequires = ["hatchling"]\nbuild-backend = "hatchling.build"\n\n'
+             '[project]\nname = "cafe"\nversion = "0.0.0"\nrequires-python = ">=3.10"\n\n'
+             '[tool.hatch.build.targets.wheel]\npackages = ["cafe"]\n')
+
+
+def build(root: Path, baseline_code: str, candidate_code: str, test_source: str, packaged: bool = False) -> FixtureRepo:
+    """A repository whose baseline and candidate differ only in ``cafe/__init__.py``; the test file is the same.
+    ``packaged`` adds a minimal pyproject.toml (hatchling, static version) so the container runner can install it
+    offline with the build backend from the prepared cache."""
     repo = root / "repo"
     repo.mkdir(parents=True)
     _git(root, "init", "-q", "-b", "main", str(repo))
@@ -76,6 +83,8 @@ def build(root: Path, baseline_code: str, candidate_code: str, test_source: str)
     _git(repo, "config", "commit.gpgsign", "false")
     _write(repo / PACKAGE / "__init__.py", baseline_code)
     _write(repo / TEST_FILE, test_source)
+    if packaged:
+        _write(repo / "pyproject.toml", PYPROJECT)
     _git(repo, "add", "-A")
     _git(repo, "commit", "-q", "-m", "baseline")
     baseline = _git(repo, "rev-parse", "HEAD")
