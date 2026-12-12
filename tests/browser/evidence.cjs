@@ -37,7 +37,7 @@ const pyLit = (v) => (v === null ? "None" : v === true ? "True" : v === false ? 
   const same = executed.filter((o) => o.outcome === "NOT_REPRODUCED" &&
     new Set(o.versions.filter((v) => v.observed.length).map((v) => v.observed.join("; "))).size === 1).map((o) => o.experiment_id);
   const fields = [...new Set(c.contrasts.map((x) => x.field))];
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 
   for (const [width, height, scheme] of [[1280, 720, "light"], [1440, 900, "light"], [1440, 900, "dark"], [390, 844, "light"], [390, 844, "dark"]]) {
     const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: scheme });

@@ -15,7 +15,7 @@ const check = (ok, what) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if
 (async () => {
   const data = await (await fetch(base + "assets/data.json")).json();
   const click = data.v2.click, cov = click.coverage;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 
   for (const [width, scheme] of [[1366, "light"], [1440, "light"], [1440, "dark"], [390, "light"], [390, "dark"]]) {
     const ctx = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 }, colorScheme: scheme, acceptDownloads: true });
@@ -70,9 +70,14 @@ const check = (ok, what) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if
     await page.keyboard.press("Enter");
     await page.waitForTimeout(200);
     check(page.url().endsWith(`#audit/click/${first}`) && await page.isVisible("#audit-detail"), `${label} keyboard opens #${first} at a stable link`);
-    // the detail leads with what changed, what remains uncertain and the next action; the draft follows; the rest sits in disclosures
+    // the detail leads with the missing evidence, then what changed, what remains uncertain and the next action; the draft follows; the rest sits in disclosures
     const secs = await page.$$eval("#audit-detail [data-sec]", (els) => els.map((e) => e.dataset.sec));
-    const wantSecs = ["What changed", "What remains uncertain", "Next action", "Draft reply", "Why it was selected", "The problem, in plain English",
+    // the decision's missing evidence leads; the generated brief adds only the parts the record has data for
+    const dec = data.v2.click.decision.issues.find((x) => x.number === first), brief = data.v2.click.briefs[String(first)];
+    const wantSecs = ["missing", "What changed", "What remains uncertain", "Next action",
+      ...(brief.sources.length ? ["reported"] : []), "checks", ...(dec.evidence.planned && dec.evidence.planned_observations ? ["repeats"] : []),
+      ...(brief.timeline ? ["timeline"] : []), ...(brief.duplicate || brief.duplicates.length ? ["duplicates"] : []),
+      "Draft reply", "post", "Why it was selected", "The problem, in plain English",
       "Configuration", "Experiments and controls", "Show test results", "Unsupported or untested configurations", "Raw evidence and audit trail"];
     check(JSON.stringify(secs) === JSON.stringify(wantSecs), `${label} detail panel has exactly these sections in order: ${secs.join(" / ")}`);
     const stateWant = `${cov.issues[0].recorded_state?.state === "closed" ? "Closed" : "Open"} at recording`;
