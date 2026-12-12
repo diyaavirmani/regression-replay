@@ -1,0 +1,57 @@
+{
+  "side": "baseline",
+  "repeat": 2,
+  "revision": "bd7150a511f624d2f55f0251ababa6f08307cfde",
+  "selector": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+  "test_file": "src/test/java/io/kestra/plugin/mongodb/LoadExtendedJsonTest.java",
+  "test_file_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
+  "overlay_digest": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
+  "started_at": "2026-12-12T12:00:13.758+00:00",
+  "finished_at": "2026-12-12T12:01:04.975+00:00",
+  "duration_s": 51.216,
+  "exit_code": 1,
+  "timed_out": false,
+  "container_image": "eclipse-temurin@sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0",
+  "xml_files": [
+    {
+      "name": "TEST-io.kestra.plugin.mongodb.LoadExtendedJsonTest.xml",
+      "sha256": "bd3462590a927324c3881377a9bb3fa20552e5e74a4b7c6fe7ec072aafdd0d39"
+    }
+  ],
+  "outcomes": [
+    {
+      "classname": "io.kestra.plugin.mongodb.LoadExtendedJsonTest",
+      "name": "shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull",
+      "status": "failed",
+      "duration_s": 4.515,
+      "failure_type": "org.opentest4j.AssertionFailedError",
+      "failure_message": "org.opentest4j.AssertionFailedError: $date ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.",
+      "failure_location": "LoadExtendedJsonTest.java:279",
+      "failing_line": "var e = assertThrows(",
+      "production_frames": [],
+      "trace_excerpt": "org.opentest4j.AssertionFailedError: $date ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)\n\tat org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)\n\tat org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3153)\n\tat io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenExtendedJsonWrapperHoldsNull(LoadExtendedJsonTest.java:279)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension$2.proceed(MicronautJunit5Extension.java:154)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptEach(AbstractMicronautExtension.java:171)\n\tat io.micronaut.test.extensions.AbstractMicronautExtension.interceptTest(AbstractMicronautExtension.java:128)\n\tat io.micronaut.test.extensions.junit5.MicronautJunit5Extension.interceptTestMethod(MicronautJunit5Extension.java:141)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n",
+      "assertion": {
+        "location": "LoadExtendedJsonTest.java:279",
+        "source_sha256": "a6a1f73a7481f06b6affc81c6495f85981a63caa7d708b667d328ef92cda9a51",
+        "statement": "var e = assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\"_id\\\": 1, \\\"name\\\": \\\"valid\\\"}\", \"{\\\"_id\\\": 2, \\\"value\\\": {\\\"\" + wrapper + \"\\\": null}}\"), wrapper );",
+        "message": "$date ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.",
+        "bindings": {
+          "wrapper": "$date"
+        },
+        "parameter": null,
+        "inputs": [
+          "{\"_id\": 1, \"name\": \"valid\"}",
+          "{\"_id\": 2, \"value\": {\"$date\": null}}"
+        ],
+        "unresolved": []
+      }
+    }
+  ],
+  "imported_module": null,
+  "problems": [],
+  "status": "failed",
+  "failure_match": true,
+  "failure_match_reason": "AssertionFailedError: the expected exception was not raised (at LoadExtendedJsonTest.java:279); observable condition '$date' found in 'var e = assertThrows( IllegalArgumentException.class, () -> encodeLines(\"{\\\\\"_id\\\\\": 1, \\\\\"name\\\\\": \\\\\"valid\\\\\"}\", \"{\\\\\"_id\\\\...'",
+  "artifacts": "../../private/proof-1212/real-runs/demo/runs/kestra-231-recovery-20261212T115420Z-6dea10/attempt-2/baseline-2",
+  "observations": []
+}
