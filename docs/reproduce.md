@@ -140,6 +140,22 @@ No keys, Docker or upstream clones. It verifies every committed XML, test source
 reproduces each recorded verdict, recomputes it under the current rules, prints the Kestra #231 four-cell diagnostic and
 the control comparison, and exits 1 on any mismatch. [What it recomputes](verification.md#re-check-the-recorded-evidence).
 
+It also checks every recorded file byte for byte against `benchmarks/evidence.sha256`: each file under `evidence/`
+(except the `regenerated/` folders, which `benchmarks/v2/regenerate.py --check` covers) and `benchmarks/runs.json`.
+That includes the files the verdicts are not recomputed from, such as `report.json`, `events.jsonl` and
+`approvals.json`, so a changed record cannot reach the dashboard either: `site/build.py --check` runs the same check.
+The manifest lists the bytes of the original submission (commit `8873a48`); an existing line is never rewritten, and
+new evidence only adds lines (`python benchmarks/evidence_manifest.py --add <folder>`). The same check needs no Python:
+
+```bash
+shasum -a 256 -c --quiet benchmarks/evidence.sha256      # macOS; on Linux: sha256sum -c --quiet benchmarks/evidence.sha256
+```
+
+```powershell
+Get-Content benchmarks\evidence.sha256 | ForEach-Object { $h, $p = $_ -split '  ', 2
+  if ((Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLower() -ne $h) { "MISMATCH $p" } }
+```
+
 ## Recompute the evaluation
 
 To reproduce both search strategies of the issue investigations, keep full clones with tags under `../workspaces/`.
@@ -220,7 +236,8 @@ python -m pytest -q
 as UTF-8 explicitly.
 
 - **Line endings.** `.gitattributes` tells Git never to convert `evidence/` or `benchmarks/results/`, whatever
-  `core.autocrlf` says, because the proof compares those files byte for byte with their recorded SHA-256 digests.
+  `core.autocrlf` says, because the proof compares those files byte for byte with their recorded SHA-256 digests
+  (`benchmarks/results/recheck.json` too: a changed line ending is a change).
   When `rr` exports a revision to run its tests, it overrides `core.autocrlf` and `core.eol` for that export, so the
   test that runs has exactly the bytes that were hashed and approved, whatever your own Git settings are.
 - **Long paths.** The deepest recorded file is 184 characters below the repository root, and Windows limits a path to

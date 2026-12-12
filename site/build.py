@@ -1504,8 +1504,25 @@ def data_paths(obj, found=None):
     return found
 
 
+def evidence_bytes(out: Path) -> list[str]:
+    """The recorded evidence in the repository is byte for byte what benchmarks/evidence.sha256 lists, and so is
+    every published record except the HTML pages, where rewrite_outbound points links to unpublished repository
+    files at GitHub. The dashboard never shows a changed record."""
+    sys.path.insert(0, str(ROOT / "benchmarks"))
+    import evidence_manifest
+    problems = evidence_manifest.check(ROOT)
+    if problems:
+        return problems
+    for rel, digest in evidence_manifest.read(ROOT).items():
+        copy = out / rel
+        if (rel.startswith("evidence/") and not rel.endswith(".html") and copy.is_file()
+                and hashlib.sha256(copy.read_bytes()).hexdigest() != digest):
+            problems.append(f"published copy of {rel} does not match its SHA-256 in benchmarks/evidence.sha256")
+    return problems
+
+
 def check(out: Path) -> list[str]:
-    problems = []
+    problems = evidence_bytes(out.resolve())
     root = out.resolve()
     total = 0
     for p in root.rglob("*"):

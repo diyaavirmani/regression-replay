@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / "benchmarks"))
 sys.path.insert(0, str(ROOT / "benchmarks" / "challenge"))
 
 import evaluate  # noqa: E402
+import evidence_manifest  # noqa: E402
 import synthetic  # noqa: E402
 
 from regression_replay import rules_v1, rules_v2  # noqa: E402
@@ -65,6 +66,8 @@ RULE_CHANGES_V3 = [
     "every repeat must agree on the observed result; the approved test source must hash to the approved digest",
 ]
 RECHECKED = [
+    "every recorded evidence file and benchmarks/runs.json checked byte for byte against benchmarks/evidence.sha256 "
+    "(the bytes of the original submission; new evidence only adds lines)",
     "each attempt's JUnit XML re-parsed after checking its recorded SHA-256 (saved parsed outcomes are only compared)",
     "the failing statement read from the approved test source, stored by SHA-256 in evidence/sources/",
     "claim fingerprints recomputed; approved scopes matched to recorded approval digests and to the plan",
@@ -95,10 +98,12 @@ def recheck_registry(store: SourceStore) -> tuple[list[dict], list[str]]:
             meta = {}
         plan = json.loads((run_dir / "plan.json").read_text(encoding="utf-8"))
         current = claims.get(entry["query_id"])
-        for path in sorted(run_dir.glob("attempt-*/attempt.json")):
+        recorded_verdicts = []
+        for path in sorted(run_dir.glob("attempt-*/attempt.json"), key=lambda p: int(p.parent.name.split("-")[1])):
             number = int(path.parent.name.split("-")[1])
             record = json.loads(path.read_text(encoding="utf-8"))
             stored_runs = [SideRun.model_validate(r) for r in record["runs"]]
+            recorded_verdicts.append(record["decision"]["verdict"])
             reproduced = rules_v1.decide(Claim.model_validate(plan["claim"]), stored_runs).verdict
             if reproduced != record["decision"]["verdict"]:
                 failures.append(f"{entry['run_id']} attempt {number}: recorded {record['decision']['verdict']} is not "
@@ -135,7 +140,25 @@ def recheck_registry(store: SourceStore) -> tuple[list[dict], list[str]]:
                 "v3": {"verdict": r3.verdict, "reasons": r3.decision.reasons,
                        "missing_evidence": r3.decision.missing_evidence, "next_action": r3.decision.next_action,
                        "proves": r3.decision.proves, "proof": r3.decision.proof}})
+        failures += report_agrees(run_dir, entry["run_id"], recorded_verdicts)
     return rows, failures
+
+
+def report_agrees(run_dir: Path, run_id: str, recorded: list[str]) -> list[str]:
+    """report.json feeds the evidence index and the dashboard's run verdicts, so its verdicts must be the ones the
+    attempt records hold (the byte manifest catches any other change to it)."""
+    path = run_dir / "report.json"
+    if not path.exists():
+        return []
+    rep = json.loads(path.read_text(encoding="utf-8"))
+    shown = [(a.get("decision") or {}).get("verdict") for a in rep.get("attempts", [])]
+    problems = []
+    if shown != recorded:
+        problems.append(f"{run_id}: report.json shows attempt verdicts {shown}, the attempt records hold {recorded}")
+    if recorded and rep.get("final_verdict") != recorded[-1]:
+        problems.append(f"{run_id}: report.json final_verdict {rep.get('final_verdict')} is not the last recorded "
+                        f"attempt verdict {recorded[-1]}")
+    return problems
 
 
 def acceptance(rows: list[dict], key: str) -> dict:
@@ -276,7 +299,9 @@ def synthetic_diagnostic(spec: dict) -> tuple[dict, list[str]]:
 
 def compute() -> tuple[dict, list[str]]:
     store = SourceStore(ROOT / "evidence" / "sources")
-    rows, failures = recheck_registry(store)
+    failures = evidence_manifest.check(ROOT)
+    rows, registry_failures = recheck_registry(store)
+    failures += registry_failures
     spec = json.loads((ROOT / "benchmarks" / "diagnostics.json").read_text(encoding="utf-8"))
     kestra, f1 = kestra_diagnostic(spec["kestra-231"], store)
     synth, f2 = synthetic_diagnostic(spec["synthetic"])
@@ -398,6 +423,11 @@ def _replace(text: str, markers: tuple[str, str], body: str) -> str:
     return before + start + "\n" + body + "\n" + end + rest.split(end, 1)[1]
 
 
+def results_match(path: Path, text: str) -> bool:
+    """The committed results equal a fresh computation byte for byte: a changed line ending is a change."""
+    return path.exists() and path.read_bytes() == text.encode("utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--write", action="store_true", help="regenerate benchmarks/results/recheck.json")
@@ -413,7 +443,7 @@ def main() -> int:
     if args.write:
         OUT.write_text(text, encoding="utf-8", newline="\n")
         print(f"\nwrote {OUT.relative_to(ROOT).as_posix()}")
-    elif not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
+    elif not results_match(OUT, text):
         failures.append(f"{OUT.relative_to(ROOT).as_posix()} is missing or differs from a fresh recomputation "
                         "(run: python benchmarks/recheck.py --write, and review the diff)")
     if failures:

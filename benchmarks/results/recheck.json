@@ -1350,6 +1350,7 @@
     ]
   },
   "rechecked": [
+    "every recorded evidence file and benchmarks/runs.json checked byte for byte against benchmarks/evidence.sha256 (the bytes of the original submission; new evidence only adds lines)",
     "each attempt's JUnit XML re-parsed after checking its recorded SHA-256 (saved parsed outcomes are only compared)",
     "the failing statement read from the approved test source, stored by SHA-256 in evidence/sources/",
     "claim fingerprints recomputed; approved scopes matched to recorded approval digests and to the plan",

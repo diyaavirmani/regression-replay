@@ -105,6 +105,12 @@ jobs:
           $converted = $rows | Where-Object { ($_ -split '\s+')[0].Substring(2) -ne ($_ -split '\s+')[1].Substring(2) }
           "$($rows.Count) evidence and result files, $(@($converted).Count) converted"
           if (@($converted).Count -ne 0) { $converted | Select-Object -First 10; exit 1 }
+      - name: Recorded evidence matches benchmarks/evidence.sha256, checked without Python (docs/reproduce.md)
+        run: |
+          $bad = Get-Content benchmarks\evidence.sha256 | ForEach-Object { $h, $p = $_ -split '  ', 2
+            if ((Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLower() -ne $h) { "MISMATCH $p" } }
+          "$((Get-Content benchmarks\evidence.sha256).Count) recorded files listed, $(@($bad).Count) mismatched"
+          if (@($bad).Count -ne 0) { $bad | Select-Object -First 10; exit 1 }
       - run: pip install -e ".[dev]"
       - name: Offline recompute of every recorded replay (the documented one-command proof)
         run: |
