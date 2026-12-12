@@ -12,6 +12,8 @@ see `counts` in [`benchmarks/results/recheck.json`](benchmarks/results/recheck.j
 
 ### Added
 
+- An 80-second narrated demo video, [`docs/img/regression-replay-demo.mp4`](docs/img/regression-replay-demo.mp4),
+  with captions and a [transcript](docs/demo-transcript.md), linked from the README.
 - Rules v3: a typed proof chain behind every positive verdict, re-checked next to rules v1 and v2; rules v2 is frozen
   verbatim in [`rules_v2.py`](src/regression_replay/rules_v2.py) (`a1c1c86`, `f33c647`, `4131925`).
 - Closure is withheld when an issue's required evidence is incomplete, and those commands exit with status 4
