@@ -140,7 +140,7 @@ class InputCondition(Strict):
     ``cafe.drink`` matches on its last part. ``exact`` means the invocation has no other arguments than those listed
     (``callable = "calculate_total"``, ``exact = true`` and no arguments is the call ``calculate_total()``).
     ``quote`` is the exact text of the report that states this input; it must occur in the report verbatim, whitespace
-    and quotes included, and the callable and every argument value must occur in it."""
+    and quotes included, and every argument value must occur in it; the callable must be named in the report."""
 
     callable: str = Field(pattern=r"^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$")
     arguments: list[ArgumentCondition] = Field(default_factory=list)
@@ -227,15 +227,15 @@ class Claim(Strict):
 
     def _proof_is_quoted(self, proof: ProofSpec) -> None:
         """Typed conditions are grounded in the report verbatim (no whitespace squashing): the quote occurs in the
-        report, and the callable, each argument value and each predicate operand occur in the quote or the report."""
+        report, each argument value occurs in the quote, and the callable and each predicate operand in the report."""
         from .values import Unresolved, literal_value, parse_json_pattern
 
         report = self.report_text()
         quote = proof.input.quote
         if not quote.strip() or quote not in report:
             raise ValueError(f"input quote {quote!r} is not quoted verbatim from the report text")
-        if proof.input.name not in quote:
-            raise ValueError(f"the callable {proof.input.callable!r} does not occur in the input quote")
+        if not re.search(rf"(?<![\w$]){re.escape(proof.input.name)}(?![\w$])", report):
+            raise ValueError(f"the callable {proof.input.callable!r} is not named in the report text")
         lang = proof.input.language
 
         def grounded(literal: str, text: str, what: str, json_pattern: bool = False) -> None:
