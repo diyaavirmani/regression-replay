@@ -45,6 +45,17 @@ On Click, the three extra experiments are #3085's. On Humanize, the three extra 
 - **GLiNER stages.** With and without GLiNER2 extraction and GLiNER2.5-Decide classification, all three cases chose
   the same issues, planned the same experiments and produced the same plan digests (`experimental_stages_ablation`).
   Both stay experimental and off by default. See [sie-reranker.md](sie-reranker.md#why-two-models-are-off-by-default).
+- **Rerunning with the current code.** The table is the archived measurement, computed with the planner of December 5
+  (commit 8873a48), and its files are unchanged. The current planner reads the command line a report gives (so it can
+  plan #3084), plans controls next to it, and marks a scenario whose only runnable code comes from a comment as
+  comment-sourced. On this branch `python benchmarks/v2/evaluate.py` therefore differs in five places, and
+  `sie_comparison.py` declines to overwrite the archived comparison:
+  - Click with SIE plans 26 experiments after the merge (archived 17): #3084, which only this arm selects, gains four
+    scenarios, two controls and a contrast; #3085 gains a control and #3050 a contrast. The without-SIE arm stays at 14.
+  - Click plans 17 experiments at merge in both arms (archived 15).
+  - Click #3025 counts as not extracted from the report in all four arms: its runnable code is in a comment's link.
+  - The at-merge selection is the same nine reports in a different order.
+  - The recorded rerun still reproduces the live run's selection, but no longer its experiment list.
 
 ## What changed during development
 

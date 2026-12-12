@@ -23,7 +23,8 @@ rr investigate https://github.com/pallets/click/pull/3030 \
   --snapshots evidence/v2/click-3030/github --offline
 ```
 
-Look for **21 related issues, 9 investigated, 17 experiments and 0 live requests**.
+Look for **21 related issues, 9 investigated, 26 experiments and 0 live requests**. The recorded run planned 17;
+the current planner can also plan #3084's scenarios and adds control commands.
 The command stops at the approval step. Compare `runs/click-3030/plan.json` with the
 [original plan](../evidence/v2/click-3030/after_merge/plan.json) or read the
 [completed run](../evidence/v2/click-3030/after_merge/report.md).
