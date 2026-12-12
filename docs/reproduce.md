@@ -1,7 +1,7 @@
 # Reproduce the runs
 
-The [README quick start](../README.md#quick-start) opens the saved reports and rebuilds the Click plan offline. This
-page has the longer walkthroughs: running the experiments with Docker, using live Superlinked SIE, replaying one
+The [README quick start](../README.md#quick-start) opens the saved reports; the offline rebuild of the Click plan is
+[below](#rebuild-the-click-plan). This page has the longer walkthroughs: running the experiments with Docker, using live Superlinked SIE, replaying one
 existing test, and recomputing the evaluation. Run every command from the repository root in a macOS or Linux shell.
 On Windows, start with [Windows (PowerShell)](#windows-powershell).
 

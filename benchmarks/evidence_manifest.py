@@ -8,7 +8,7 @@ The format is the one sha256sum and shasum read, so the same check needs no Pyth
 
     shasum -a 256 -c benchmarks/evidence.sha256          # macOS; sha256sum -c on Linux
 
-The first version lists the bytes of the original submission (commit 8873a48, 2026-12-09). Recorded evidence is
+The first version lists the bytes of the original submission (commit 8873a48, 2026-12-07). Recorded evidence is
 never rewritten, so an existing line never changes: new evidence only adds lines, and a mismatch means the file
 changed, not the manifest. benchmarks/recheck.py and site/build.py --check run this check too.
 """

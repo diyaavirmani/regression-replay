@@ -42,7 +42,7 @@ Give Regression Replay a merged pull request (PR) and a local copy of the projec
 | Recorded reports | [Click #3030](evidence/v2/click-3030/after_merge/report.md), [Kestra #231](evidence/kestra-231-blind-sie-20261204T111441Z-096b44/report.md), [Humanize #479](evidence/humanize-479-holdout-bm25-20261204T104059Z-869338/report.md), [runs executed on 2026-12-12](evidence/rerun/README.md) |
 | Setup and tests | [Quick start](#quick-start), [Reproduce the runs](docs/reproduce.md), [Windows](docs/reproduce.md#windows-powershell), [Add a repository](docs/reproduce.md#add-a-repository), [Tests](#tests) |
 | Superlinked SIE | [Models and measured contribution](#superlinked-sie-integration), [Model calls and costs](docs/sie-integration.md), [Request log](evidence/v2/sie-budget.ledger.jsonl) |
-| Evaluation | [Results](#results), [Evaluation method](docs/evaluation.md), [Case-by-case results](docs/results.md), [Verification comparison](benchmarks/results/verifier_comparison.md) |
+| Evaluation | [Results](#results), [Evaluation method](docs/evaluation.md), [Case-by-case results](docs/results.md), [Verification comparison](benchmarks/results/verifier_comparison.md), [Evaluation v3 (30 unseen reports)](docs/evaluation-v3.md) |
 | Safety | [Approval rules](#safety-and-approval), [Approvals by stage](docs/architecture.md#approvals), [Blocked actions](evidence/blocked-push-20261204T104424Z-1e1696/blocked.json) |
 | Architecture and history | [Architecture](#architecture), [Code map](docs/code-map.md), [Changelog](CHANGELOG.md), [Release notes](docs/release-notes.md) |
 
@@ -64,6 +64,8 @@ Everything after it is post-deadline work on this topic branch (`git log --oneli
 - **Byte manifest.** [`benchmarks/evidence.sha256`](benchmarks/evidence.sha256) binds every recorded file to the bytes of the submission; new evidence only adds lines.
 - **Hybrid retrieval ablation and SIE measurements** from approved recordings ([`retrieval_ablation.json`](benchmarks/results/retrieval_ablation.json), [recordings](benchmarks/results/sie-ablation)).
 - **Bounded recovery, executed** on Kestra #231, and the **Click #3030 investigation, rebuilt and executed** ([`evidence/rerun/README.md`](evidence/rerun/README.md)).
+- **Evaluation v3 on 30 unseen reports**, frozen before measurement, with attempt 1 executed on 29. Rules v3 made 0 of 12 strict false verifications (plain red-to-green: 8) but accepted 0 of 17 valid positives (plain: 15), so two of the three declared thresholds are not met ([evaluation v3](docs/evaluation-v3.md#executed-results-2026-12-12)).
+- **Closure checks every run** against its folder, its times, its approval and the approved plan; a copied, retimed, stale or malformed run leaves its slot missing ([attack tests](tests/test_decision_attacks.py)).
 - **Dashboard** leads with the decision record and generated briefs, with one [measurements page](https://diyaavirmani.github.io/regression-replay/#measurements).
 - **Approvals bound to bytes:** the exact run, test identity, test source, image and limits, checked by scope digest. Dynamic pytest collection runs only after an approved preview.
 - **Onboarding and packaging:** `rr profile init` and `rr profile check` ([Add a repository](docs/reproduce.md#add-a-repository)), plus CI jobs for the installed wheel and for real containers on fixture code ([`tests.yml`](.github/workflows/tests.yml)).

@@ -26,6 +26,12 @@ see `counts` in [`benchmarks/results/recheck.json`](benchmarks/results/recheck.j
   ablation arms and of the Kestra #231 recovery rerank (`1bf123b`, `926277e`, `299fd00`).
 - Two runs executed on 2026-12-12: Kestra #231 bounded recovery and the rebuilt Click #3030 investigation
   ([`evidence/rerun/README.md`](evidence/rerun/README.md), `965a919`).
+- Evaluation v3 on 30 unseen reports from five Python repositories, frozen before measurement
+  ([`docs/evaluation-v3.md`](docs/evaluation-v3.md), `d1d5b9b`), and attempt 1 executed on 29 of them with approvals
+  (`2dbb6be`). Rules v3 gave 0 of 12 strict false verifications (plain red-to-green: 8) but accepted 0 of 17 valid
+  positives (plain: 15), so two of the three declared thresholds are not met.
+- Closure checks every run against its folder, its start and finish times, its approval time and the approved plan's
+  scope digest; copied, retimed, stale or malformed runs leave their slot missing (`6d257d6`, `acca8c0`, `c92ac8f`).
 - Dashboard: leads with the decision record and generated, evidence-backed briefs, with one measurements page
   (`3c1957a`, `17dcdbe`).
 - Approvals bound to the exact run, test identity, bytes and image, with networked preparation gated (`a3bcef3`);

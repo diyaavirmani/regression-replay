@@ -67,6 +67,36 @@ jobs:
         env:
           RR_CONTAINER_TESTS: "1"
 
+  browser:
+    # Every browser suite in tests/browser, in headless Chromium (Playwright 1.64.1), against the dashboard built from
+    # this commit and served on 127.0.0.1. Every expected figure is read from the built data. Nothing is deployed.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python site/build.py --out "$RUNNER_TEMP/site"
+      - name: Install Playwright 1.64.1 and its Chromium
+        working-directory: ${{ runner.temp }}
+        run: |
+          npm install --no-save --no-package-lock playwright@1.64.1
+          npx playwright install --with-deps chromium
+      - name: Run every browser suite
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site" > /dev/null 2>&1 &
+          sleep 2
+          status=0
+          for f in tests/browser/*.cjs; do
+            echo "== $f"
+            if PLAYWRIGHT="$RUNNER_TEMP/node_modules/playwright" node "$f" http://127.0.0.1:8765/ > out.txt 2>&1; then rc=0; else rc=$?; fi
+            grep -v '^ok  ' out.txt || true
+            echo "$(grep -c '^ok  ' out.txt) checks passed, exit $rc"
+            if [ "$rc" -ne 0 ]; then status=1; fi
+          done
+          exit $status
+
   windows:
     # The offline proof must also work on an ordinary Windows machine. GitHub's Windows runners check files out with
     # core.autocrlf=true and use the cp1252 default text encoding, as many Windows machines do. "default" keeps the
