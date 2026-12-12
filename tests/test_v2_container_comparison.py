@@ -72,6 +72,28 @@ def test_the_container_comparison_agrees_with_the_host(tmp_path, value, expectat
     assert ns["_satisfies"](observation, rendered) == satisfies(host_reads(observation), e), (value, expectation)
 
 
+CORPUS = [b"a", "a", "", None, False, True, 0, 1, -1, 10**30, 0.0, -0.0, 1.5, float("inf"), float("-inf"), float("nan"),
+          [], (), {}, set(), frozenset(), {1, 2}, [0, True], (0,), {"a": 1}, {1: "a"}, {1: "a", "b": 2}, 1j, Ellipsis,
+          "None", "nan", "0x7f00deadbeef", object(), type, ValueError("x"), "x" * 100001, [[1, [2]], {"k": (1,)}]]
+
+
+@pytest.mark.parametrize("i", range(len(CORPUS)))
+def test_the_driver_copies_match_the_host_encoding(tmp_path, i):
+    """The driver's _typed_value and _literal_key are copies of decision.typed_value and decision.literal_key."""
+    from regression_replay.investigate import decision
+    ns = header(tmp_path)
+    value = CORPUS[i]
+    observation = host_reads({"phase": "invoke", **ns["_describe"](value)})
+    assert ns["_typed_value"](observation) == decision.typed_value(observation)
+    for literal in (value, None):
+        for type_name in (None, "float", "int", "bool", "str", "bytes", "tuple", "NoneType", "dict", "Thing"):
+            try:
+                json.dumps(literal)
+            except (TypeError, ValueError):
+                continue
+            assert ns["_literal_key"](literal, type_name) == decision.literal_key(literal, type_name), (literal, type_name)
+
+
 @pytest.mark.parametrize("observation, expectation", [
     ({"exception": "ValueError"}, {"kind": "raises", "exception": "ValueError"}),
     ({"exception": "ValueError"}, {"kind": "raises", "exception": "TypeError"}),
