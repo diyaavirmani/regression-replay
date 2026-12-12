@@ -387,8 +387,14 @@ def cmd_plan(args) -> int:
     run = agent.plan(claim, args.baseline, args.candidate, strategy=args.strategy, start_with=args.start_with,
                      case=args.case, allow_collection=args.allow_collection, approved_by=args.by)
     print(f"run: {run.dir}")
+    events = run.events()
+    discovered = next((e for e in reversed(events) if e.get("state") == "TESTS_DISCOVERED"), {})
+    for note in discovered.get("notes") or []:
+        print("#", note)
     print_rankings(run)
     print(f"\nstate: {run.state()}")
+    if events and events[-1].get("detail") and run.state() != "AWAITING_APPROVAL":
+        print(f"       {events[-1]['detail']}")
     if run.state() == "AWAITING_APPROVAL":
         print_approval(run)
         print("\nApprove with: rr approve", run.dir, "--by \"<your name>\"")
