@@ -221,36 +221,6 @@ def cmd_sie_approve(args) -> int:
     return 0
 
 
-# Exit status of investigation-run and investigation-report (after recomputing outcomes):
-#   0  the decision record is complete for every selected issue
-#   4  finished, but required evidence is incomplete (decision.json "scope_status": "incomplete"); closure is
-#      withheld for the issues listed in "incomplete_issues", and complete issues keep their own findings
-#   2  usage error or approval not confirmed; 3  execution blocked by policy
-EXIT_INCOMPLETE = 4
-EXIT_HELP = ("exit status: 0 decision complete; 4 finished with incomplete required evidence (decision.json "
-             "scope_status=incomplete; closure withheld for those issues); 2 usage error; 3 blocked")
-
-
-def decision_summary(inv: Path) -> int:
-    """Print the decision record's per-issue status and return the documented exit status."""
-    path = inv / "decision.json"
-    if not path.exists():
-        return 0
-    dec = json.loads(path.read_text())
-    if dec.get("synthetic"):
-        print(f"synthetic counterfactual: {dec['synthetic'].get('label', '')} (not recorded evidence)")
-    for i in dec["issues"]:
-        ev = i["evidence"]
-        counts = f"{ev['settled_observations']}/{ev['planned_observations']} observations" if ev["planned"] else "not planned"
-        print(f"#{i['number']}: {i['status']} ({counts}) -> {i['action']}" + ("; review required" if i["review_required"] else ""))
-    if dec["scope_status"] != "incomplete":
-        return 0
-    which = ", ".join(f"#{n}" for n in dec["incomplete_issues"]) or "no selected issue (other experiments)"
-    print(f"scope incomplete: required evidence is missing for {which}; closure is withheld for those issues "
-          f"(decision.json scope_status=incomplete; exit status {EXIT_INCOMPLETE})")
-    return EXIT_INCOMPLETE
-
-
 def cmd_run(args) -> int:
     from ..gitrepo import Repo
     from ..profile import load_profile
@@ -341,3 +311,33 @@ def register(sub) -> None:
     p.add_argument("investigation")
     p.add_argument("--repo")
     p.set_defaults(func=cmd_report)
+
+
+# Exit status of investigation-run and investigation-report (after recomputing outcomes):
+#   0  the decision record is complete for every selected issue
+#   4  finished, but required evidence is incomplete (decision.json "scope_status": "incomplete"); closure is
+#      withheld for the issues listed in "incomplete_issues", and complete issues keep their own findings
+#   2  usage error or approval not confirmed; 3  execution blocked by policy
+EXIT_INCOMPLETE = 4
+EXIT_HELP = ("exit status: 0 decision complete; 4 finished with incomplete required evidence (decision.json "
+             "scope_status=incomplete; closure withheld for those issues); 2 usage error; 3 blocked")
+
+
+def decision_summary(inv: Path) -> int:
+    """Print the decision record's per-issue status and return the documented exit status."""
+    path = inv / "decision.json"
+    if not path.exists():
+        return 0
+    dec = json.loads(path.read_text())
+    if dec.get("synthetic"):
+        print(f"synthetic counterfactual: {dec['synthetic'].get('label', '')} (not recorded evidence)")
+    for i in dec["issues"]:
+        ev = i["evidence"]
+        counts = f"{ev['settled_observations']}/{ev['planned_observations']} observations" if ev["planned"] else "not planned"
+        print(f"#{i['number']}: {i['status']} ({counts}) -> {i['action']}" + ("; review required" if i["review_required"] else ""))
+    if dec["scope_status"] != "incomplete":
+        return 0
+    which = ", ".join(f"#{n}" for n in dec["incomplete_issues"]) or "no selected issue (other experiments)"
+    print(f"scope incomplete: required evidence is missing for {which}; closure is withheld for those issues "
+          f"(decision.json scope_status=incomplete; exit status {EXIT_INCOMPLETE})")
+    return EXIT_INCOMPLETE
