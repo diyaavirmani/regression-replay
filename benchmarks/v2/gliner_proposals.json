@@ -1,0 +1,407 @@
+{
+ "schema": "rr.gliner-proposals/1",
+ "note": "recorded GLiNER responses only; nothing sent. A proposal is accepted only when quoted from its source, by an allowed author, before the cutoff, about known refs, within the schema and (for an invocation) an allowed experiment. Stance probabilities are recorded, never used to accept.",
+ "sie_requests_sent": 0,
+ "known_tags": "benchmarks/v2/release_tags.json",
+ "cases": {
+  "click-3030/after_merge": {
+   "case": "click-3030",
+   "perspective": "after_merge",
+   "stages": {
+    "extraction.fields": {
+     "calls": {
+      "recorded": 9,
+      "ok": 9,
+      "failed": 0
+     },
+     "labels_without_a_proposal_kind": 0,
+     "proposals": 18,
+     "accepted": 16,
+     "rejected": 2,
+     "accepted_known": 15,
+     "accepted_new": 1,
+     "by_kind": {
+      "version": {
+       "proposed": 15,
+       "accepted": 14,
+       "new": 1
+      },
+      "invocation": {
+       "proposed": 1,
+       "accepted": 0,
+       "new": 0
+      },
+      "observed": {
+       "proposed": 2,
+       "accepted": 2,
+       "new": 0
+      }
+     },
+     "rejection_reasons": {
+      "the invocation is not a single Python expression, so it is not an allowed experiment": 1,
+      "… is not a known version of click": 1
+     },
+     "new": [
+      {
+       "kind": "version",
+       "value": "8.2.1",
+       "issue": 3028,
+       "source_url": "https://github.com/pallets/click/issues/3028",
+       "quote_digest": "sha256:2d64454f7dc31739",
+       "stage": "extraction.fields",
+       "model": "fastino/gliner2-large-v1",
+       "call_id": "sie-010",
+       "score": null,
+       "status": "accepted",
+       "reasons": [],
+       "author_role": "reporter",
+       "created_at": "2025-08-05T10:54:45Z"
+      }
+     ]
+    },
+    "classification.stance": {
+     "calls": {
+      "recorded": 24,
+      "ok": 24,
+      "failed": 0
+     },
+     "labels_without_a_proposal_kind": 5,
+     "proposals": 19,
+     "accepted": 7,
+     "rejected": 12,
+     "accepted_known": 7,
+     "accepted_new": 0,
+     "by_kind": {
+      "fix_claim": {
+       "proposed": 14,
+       "accepted": 6,
+       "new": 0
+      },
+      "intent": {
+       "proposed": 5,
+       "accepted": 1,
+       "new": 0
+      }
+     },
+     "rejection_reasons": {
+      "no source quote: a model score alone is not evidence": 11,
+      "schema: a fix_claim names an issue or PR number": 7,
+      "schema: a intent is a non-empty string": 4,
+      "… is not a known issue or PR": 1
+     },
+     "new": []
+    }
+   },
+   "plan_change": {
+    "added_versions": [],
+    "already_present": [
+     "8.2.1"
+    ],
+    "needs_new_approval": false
+   },
+   "plan": "evidence/v2/click-3030/after_merge/plan.json"
+  },
+  "click-3030/at_merge": {
+   "case": "click-3030",
+   "perspective": "at_merge",
+   "stages": {
+    "extraction.fields": {
+     "calls": {
+      "recorded": 9,
+      "ok": 9,
+      "failed": 0
+     },
+     "labels_without_a_proposal_kind": 0,
+     "proposals": 15,
+     "accepted": 14,
+     "rejected": 1,
+     "accepted_known": 13,
+     "accepted_new": 1,
+     "by_kind": {
+      "version": {
+       "proposed": 11,
+       "accepted": 11,
+       "new": 1
+      },
+      "invocation": {
+       "proposed": 1,
+       "accepted": 0,
+       "new": 0
+      },
+      "expected": {
+       "proposed": 1,
+       "accepted": 1,
+       "new": 0
+      },
+      "observed": {
+       "proposed": 2,
+       "accepted": 2,
+       "new": 0
+      }
+     },
+     "rejection_reasons": {
+      "the invocation is not a single Python expression, so it is not an allowed experiment": 1
+     },
+     "new": [
+      {
+       "kind": "version",
+       "value": "8.2.1",
+       "issue": 3028,
+       "source_url": "https://github.com/pallets/click/issues/3028",
+       "quote_digest": "sha256:2d64454f7dc31739",
+       "stage": "extraction.fields",
+       "model": "fastino/gliner2-large-v1",
+       "call_id": "sie-007",
+       "score": null,
+       "status": "accepted",
+       "reasons": [],
+       "author_role": "reporter",
+       "created_at": "2025-08-05T10:54:45Z"
+      }
+     ]
+    },
+    "classification.stance": {
+     "calls": {
+      "recorded": 24,
+      "ok": 24,
+      "failed": 0
+     },
+     "labels_without_a_proposal_kind": 7,
+     "proposals": 17,
+     "accepted": 5,
+     "rejected": 12,
+     "accepted_known": 5,
+     "accepted_new": 0,
+     "by_kind": {
+      "fix_claim": {
+       "proposed": 13,
+       "accepted": 5,
+       "new": 0
+      },
+      "intent": {
+       "proposed": 4,
+       "accepted": 0,
+       "new": 0
+      }
+     },
+     "rejection_reasons": {
+      "no source quote: a model score alone is not evidence": 11,
+      "schema: a fix_claim names an issue or PR number": 7,
+      "schema: a intent is a non-empty string": 4,
+      "… is not a known issue or PR": 1
+     },
+     "new": []
+    }
+   },
+   "plan_change": {
+    "added_versions": [],
+    "already_present": [
+     "8.2.1"
+    ],
+    "needs_new_approval": false
+   },
+   "plan": "evidence/v2/click-3030/at_merge/plan.json"
+  },
+  "humanize-479/after_merge": {
+   "case": "humanize-479",
+   "perspective": "after_merge",
+   "stages": {
+    "extraction.fields": {
+     "calls": {
+      "recorded": 1,
+      "ok": 1,
+      "failed": 0
+     },
+     "labels_without_a_proposal_kind": 0,
+     "proposals": 2,
+     "accepted": 0,
+     "rejected": 2,
+     "accepted_known": 0,
+     "accepted_new": 0,
+     "by_kind": {
+      "version": {
+       "proposed": 2,
+       "accepted": 0,
+       "new": 0
+      }
+     },
+     "rejection_reasons": {
+      "… is not a known version of humanize": 2
+     },
+     "new": []
+    },
+    "classification.stance": {
+     "calls": {
+      "recorded": 0,
+      "ok": 0,
+      "failed": 0
+     },
+     "labels_without_a_proposal_kind": 0,
+     "proposals": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "accepted_known": 0,
+     "accepted_new": 0,
+     "by_kind": {},
+     "rejection_reasons": {},
+     "new": []
+    }
+   },
+   "plan_change": {
+    "added_versions": [],
+    "already_present": [],
+    "needs_new_approval": false
+   },
+   "plan": "evidence/v2/humanize-479/after_merge/plan.json"
+  },
+  "humanize-479/at_merge": {
+   "case": "humanize-479",
+   "perspective": "at_merge",
+   "stages": {
+    "extraction.fields": {
+     "calls": {
+      "recorded": 0,
+      "ok": 0,
+      "failed": 0
+     },
+     "labels_without_a_proposal_kind": 0,
+     "proposals": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "accepted_known": 0,
+     "accepted_new": 0,
+     "by_kind": {},
+     "rejection_reasons": {},
+     "new": []
+    },
+    "classification.stance": {
+     "calls": {
+      "recorded": 0,
+      "ok": 0,
+      "failed": 0
+     },
+     "labels_without_a_proposal_kind": 0,
+     "proposals": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "accepted_known": 0,
+     "accepted_new": 0,
+     "by_kind": {},
+     "rejection_reasons": {},
+     "new": []
+    }
+   },
+   "plan_change": {
+    "added_versions": [],
+    "already_present": [],
+    "needs_new_approval": false
+   },
+   "plan": "evidence/v2/humanize-479/at_merge/plan.json"
+  },
+  "kestra-231/after_merge": {
+   "case": "kestra-231",
+   "perspective": "after_merge",
+   "stages": {
+    "extraction.fields": {
+     "calls": {
+      "recorded": 1,
+      "ok": 0,
+      "failed": 1
+     },
+     "labels_without_a_proposal_kind": 0,
+     "proposals": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "accepted_known": 0,
+     "accepted_new": 0,
+     "by_kind": {},
+     "rejection_reasons": {},
+     "new": []
+    },
+    "classification.stance": {
+     "calls": {
+      "recorded": 0,
+      "ok": 0,
+      "failed": 0
+     },
+     "labels_without_a_proposal_kind": 0,
+     "proposals": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "accepted_known": 0,
+     "accepted_new": 0,
+     "by_kind": {},
+     "rejection_reasons": {},
+     "new": []
+    }
+   },
+   "plan_change": null,
+   "plan": null
+  },
+  "kestra-231/at_merge": {
+   "case": "kestra-231",
+   "perspective": "at_merge",
+   "stages": {
+    "extraction.fields": {
+     "calls": {
+      "recorded": 1,
+      "ok": 0,
+      "failed": 1
+     },
+     "labels_without_a_proposal_kind": 0,
+     "proposals": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "accepted_known": 0,
+     "accepted_new": 0,
+     "by_kind": {},
+     "rejection_reasons": {},
+     "new": []
+    },
+    "classification.stance": {
+     "calls": {
+      "recorded": 0,
+      "ok": 0,
+      "failed": 0
+     },
+     "labels_without_a_proposal_kind": 0,
+     "proposals": 0,
+     "accepted": 0,
+     "rejected": 0,
+     "accepted_known": 0,
+     "accepted_new": 0,
+     "by_kind": {},
+     "rejection_reasons": {},
+     "new": []
+    }
+   },
+   "plan_change": null,
+   "plan": null
+  }
+ },
+ "accepted_new_total": 2,
+ "changed_a_plan": false,
+ "recommendation": "keep experimental, opt-in: validated proposals added 2 item(s) the deterministic extraction lacked; no plan changed",
+ "not_measured": {
+  "kinds": [
+   "duplicate",
+   "contradiction"
+  ],
+  "why": "no recorded request asked for them: the recorded extraction schema has versions, trigger, observed, expected and component, and the stance labels are disputes, fixed, confirms_bug, asks_information and other",
+  "pending": {
+   "requests": 21,
+   "input_chars": 41931,
+   "estimated_credits": 195.0,
+   "model": "fastino/gliner2-large-v1",
+   "command": "add duplicate_of, contradicts to FIELD_SCHEMA (investigate/workflow.py), then for each case: rr investigate <PR URL> --repo ../workspaces/<clone> --out <new dir> --snapshots evidence/v2/<case>/github --offline --sie live --sie-budget <approved budget.json> --sie-experimental --perspective <after_merge|at_merge>",
+   "runs": [
+    "click-3030/after_merge",
+    "click-3030/at_merge",
+    "humanize-479/after_merge",
+    "humanize-479/at_merge",
+    "kestra-231/after_merge",
+    "kestra-231/at_merge"
+   ]
+  }
+ }
+}

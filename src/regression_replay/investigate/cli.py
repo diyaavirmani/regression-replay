@@ -59,6 +59,16 @@ def sie_mode_line(mode: str, store: Path, budget: str | None = None) -> str:
             f"(recordings in {store} are not read); no API key needed.")
 
 
+def github_mode_line(offline: bool, snapshots, out: Path) -> str:
+    """Where GitHub data comes from. Independent of the SIE mode: offline GitHub snapshots and SIE recordings are
+    separate stores, and either can be live while the other is replayed."""
+    where = Path(snapshots) if snapshots else out / "github"
+    if offline:
+        return (f"GitHub: offline. Reads saved snapshots from {where} only; a request without a snapshot stops the run; "
+                "no network.")
+    return (f"GitHub: live. Reads the public GitHub API (read-only) and saves each response as a snapshot in {where}.")
+
+
 def _describe_store(store: Path | None) -> str:
     if store is None:
         return "no recording store was configured"
@@ -110,6 +120,22 @@ def sie_stop_message(sie, store: Path | None, budget: str | None = None,
             "    --sie live --sie-budget FILE  send requests within a budget approved with `rr sie-approve` "
             "(spends credits; needs that approval and SIE_API_KEY)",
         ])
+    if stop.status == "corrupt_recording":
+        return "\n".join([
+            f"Stopped: the recording for SIE stage {stop.stage} cannot be trusted ({stop.error}).",
+            f"  {spent} Nothing was switched to BM25 or to another mode.",
+            "  Restore the recording from version control, or delete it and record it again with --sie live and an "
+            "approved budget, then rerun with a new --out.",
+            f"  To run without SIE: {NO_SPEND_OPTIONS}.",
+        ])
+    if stop.status == "ledger_corrupt":
+        return "\n".join([
+            f"Stopped: {stop.error}.",
+            f"  {spent} Nothing was switched to BM25 or to another mode.",
+            "  A person must repair the ledger (every row a JSON object with non-negative chars and estimated_credits) "
+            "or start a new budget with its own approval; recorded responses can still be replayed with --sie recorded.",
+            f"  To run without spending: {NO_SPEND_OPTIONS}.",
+        ])
     if stop.status in ("not_approved", "budget_exceeded"):
         path = budget or "<budget.json>"
         fix = ("The request is outside the approved budget (calls, characters, credits, models or stages); write a "
@@ -157,6 +183,7 @@ def cmd_investigate(args) -> int:
     from .discovery import SieRequiredError
     store = _sie_store(args, out)
     print(sie_mode_line(args.sie, store, args.sie_budget))
+    print(github_mode_line(args.offline, args.snapshots, out))
     profile = load_profile(Path(args.profile)) if args.profile else None
     sie = _sie_service(args, out)
     try:
@@ -164,7 +191,8 @@ def cmd_investigate(args) -> int:
                           release_tags=[t for t in (args.versions or "").split(",") if t], max_issues=args.max_issues,
                           sie=sie, offline=args.offline, snapshots=Path(args.snapshots) if args.snapshots else None,
                           profile=profile, repeats=args.repeats, max_repeats=args.max_repeats,
-                          time_budget_s=args.time_budget, v1_runs=[Path(x) for x in (args.v1_runs or [])])
+                          time_budget_s=args.time_budget, v1_runs=[Path(x) for x in (args.v1_runs or [])],
+                          retrieval=getattr(args, "retrieval", "dense"))
     except SieRequiredError as exc:
         print(sie_stop_message(sie, store, args.sie_budget) or f"Stopped: {exc}")
         return 3
@@ -280,6 +308,10 @@ def register(sub) -> None:
     p.add_argument("--sie-experimental", action="store_true",
                    help="also run GLiNER2 field extraction and GLiNER2.5-Decide stance (measured: changed no decision)")
     add_client_arguments(p)
+    p.add_argument("--retrieval", choices=["dense", "hybrid"], default="dense",
+                   help="how the rerank shortlist is filled: the dense top 15 (default; what every recorded run used) or "
+                        "the top 15 of a rank fusion of dense and BM25 with identifiers kept whole (new requests, so "
+                        "recorded mode has no recording for them)")
     p.add_argument("--snapshots", help="GitHub snapshot directory (default <out>/github)")
     p.add_argument("--offline", action="store_true", help="read GitHub snapshots only")
     p.add_argument("--repeats", type=int, default=2)

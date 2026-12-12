@@ -147,8 +147,11 @@ def test_gliner_stays_experimental_while_it_adds_nothing():
     data = json.loads((ROOT / "benchmarks" / "v2" / "gliner_proposals.json").read_text(encoding="utf-8"))
     assert data["sie_requests_sent"] == 0
     total_new = sum(c["stages"][s]["accepted_new"] for c in data["cases"].values() for s in c["stages"])
-    assert data["changed_a_plan"] is (total_new > 0)
-    if total_new == 0:
+    assert data["accepted_new_total"] == total_new
+    # a new accepted item changes a plan only when it is a version the plan does not already hold
+    changed = any((c.get("plan_change") or {}).get("needs_new_approval") for c in data["cases"].values())
+    assert data["changed_a_plan"] is changed
+    if total_new == 0 or not changed:
         assert data["recommendation"].startswith("keep experimental")
     for kind in data["not_measured"]["kinds"]:
         assert kind in P.KINDS

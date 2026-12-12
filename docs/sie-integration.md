@@ -43,7 +43,8 @@ activity trace of the report.
 | `execution.test_matching` | `Qwen/Qwen3-Reranker-4B` | `/v1/score` | `workflow.py` `_match_tests()` calls `sie.score("execution.test_matching", ...)` |
 | `extraction.fields` | `fastino/gliner2-large-v1` | `/v1/extract` | `workflow.py` `_sie_fields()` calls `sie.extract_fields("extraction.fields", ...)`; only with `--sie-experimental` |
 | `classification.stance` | `fastino/GLiNER2.5-Decide` | `/v1/extract` | `workflow.py` `_sie_stances()` calls `sie.decide("classification.stance", ...)`; only with `--sie-experimental` |
-| V1 test ranking | `Qwen/Qwen3-Reranker-4B` (`DEFAULT_MODEL` in `ranking.py`, `--model`) | `/v1/score` | `ranking.py` `sie()` and `SieClient.score`, called from `Agent.plan` in `agent.py` |
+| V1 test ranking | `Qwen/Qwen3-Reranker-4B` (`DEFAULT_MODEL` in `ranking.py`, `--model`) | `/v1/score` | `ranking.py` `sie()` and `SieClient.score`, called from `Agent.plan` in `agent.py`; `hybrid()` reuses that ranking or sends the same single request |
+| V1 recovery (`rr next-attempt --strategy sie`) | `Qwen/Qwen3-Reranker-4B` | `/v1/score` | `recovery.py` `next_attempt()`, one request over the untried tests, only with a remote strategy and within `--max-credits` |
 
 The V2 files are under [`src/regression_replay/investigate/`](../src/regression_replay/investigate/); V1 is in
 [`ranking.py`](../src/regression_replay/ranking.py) and [`agent.py`](../src/regression_replay/agent.py).
@@ -61,6 +62,22 @@ The V2 files are under [`src/regression_replay/investigate/`](../src/regression_
 needed, for example `SIE mode: recorded. Replays saved responses from runs/click/sie that match each exact request;
 sends nothing and spends no credits; no API key needed.` In `live` mode the line says `API key read from SIE_API_KEY,
 never printed`. No key or other environment value is ever printed.
+
+A second line says where GitHub data comes from, which is a separate choice: `GitHub: offline. Reads saved snapshots
+from <dir> only ...` with `--offline`, or `GitHub: live. Reads the public GitHub API (read-only) and saves each
+response as a snapshot in <dir>.` GitHub snapshots and SIE recordings are different stores. `--offline` never
+implies `--sie recorded`, and `--sie recorded` never implies offline GitHub; recorded SIE responses match only when
+the GitHub data, and so every request, is the same.
+
+Recordings and the spend ledger are checked before they are trusted:
+
+| Problem | Status | What happens |
+| --- | --- | --- |
+| A recording is not readable JSON, was saved for another request (its `request_digest` differs) or holds no response | `corrupt_recording` | Not replayed, nothing sent; the message names the recording file. Restore it or delete it and record again. |
+| A ledger row is not a JSON object with non-negative numeric `chars` and `estimated_credits` (blank lines are fine) | `ledger_corrupt` | Spending so far is unknown, so `live` sends nothing new until a person repairs or replaces the ledger. The file is never rewritten. Identical requests already recorded are still replayed, and `plan` still estimates. |
+| A response omits, repeats or invents an item, returns a non-finite score, returns embeddings of different sizes, or returns embedding rows in another order than requested (partial batches included) | `invalid_response` | The stage has no answer; discovery stops unless the labelled fallback was asked for. |
+
+None of these, and no other failed stage, is ever reported as `ok` or turned into the BM25 baseline silently.
 
 With `recorded` or `live`, a discovery stage without an answer stops the run with exit code 3 instead of switching
 to BM25, unless `--allow-sie-fallback` asks for the labelled BM25 fallback. When the cause is a missing recording,
@@ -125,6 +142,100 @@ Walkthrough of one of them, #3085, with rules, recorded calls and a fixed-budget
 
 **Limits.** The without-SIE arm was never executed, so no executed outcome is compared between the arms. More planned
 experiments is not more accuracy.
+
+## Retrieval ablation (development data)
+
+`python benchmarks/retrieval_ablation.py` compares the retrieval arms on development data only: the V1 queries of
+`benchmarks/cases.json` whose role is main or development (4 queries over 3 frozen pools; the spent humanize-479
+holdout is excluded) and the three recorded V2 investigations (`after_merge`). It sends nothing and needs no key,
+clone or network. Local arms are computed; SIE arms come from recordings, and a recording is used only when it was made
+for exactly the same request, which the script checks by request digest (V2) or by query digest and pool fingerprint
+(V1). Anything else is "not measured" with the request it needs. `--check` recomputes it and compares with the
+committed [`retrieval_ablation.json`](../benchmarks/results/retrieval_ablation.json).
+
+**Fusion rule** ([`retrieval.py`](../src/regression_replay/retrieval.py)): reciprocal rank fusion,
+`fused(d) = sum over the arms that rank d of 1 / (60 + rank)`, with K = 60 from Cormack et al. (2009), not tuned here.
+Only positions are combined, never raw scores (they have different scales and none is a probability). The lexical arm
+ranks only documents with a positive BM25 score, so a document that shares no term with the query never enters a
+fused top k on BM25's account. Ties: the higher fused score (12 decimals), then more arms, then the better single rank,
+then the numeric id. Explicit links get no bonus in any arm.
+
+**Identifiers.** The lexical arm (`bm25_ids`) keeps engineering identifiers and error names whole in addition to the
+shipped words: `IllegalArgumentException`, `$date`, `click.option`, `flag_value`, `--name`. For V2 it also appends the
+identifiers quoted after the 1,500-character excerpt. Text sent for embedding is unchanged, so every recorded request
+stays identical.
+
+V1 (rank the pool's tests for the claim; hit = an acceptable first test, from `benchmarks/labels.json`):
+
+| Arm | Status | Top-1 hits | Label in top 3 | Source |
+| --- | --- | --- | --- | --- |
+| `changed_first` | measured | 2/4 | 4/4 | local |
+| `bm25` (shipped) | measured | 3/4 | 4/4 | local; equals the recorded rows of `benchmarks/results/ranking.json` |
+| `bm25_ids` | measured | 3/4 | 4/4 | local |
+| dense (`Qwen3-Embedding-4B`) | not measured | | | no V1 embedding was ever recorded |
+| rerank (`sie`, shipped) | measured | 3/4 | 4/4 | full scores for 2 queries from `evidence/kestra-231-blind-sie-*` and `evidence/kestra-208-blind-sie-*` rankings; top 1 and label rank only for the other 2 (`ranking.json`, same query text per `examples/cases/history`) |
+| hybrid (`bm25_ids` + rerank) | partly measured | 1/2 | 2/2 | local fusion over the 2 full recorded rankings |
+
+Per query, the acceptable test's rank: Kestra #231 null-wrapper: changed_first 1, bm25 2, bm25_ids 2, rerank 3,
+hybrid 2. #231 null-sibling: 2, 1, 1, 1, not measured. Kestra #208: 1 in every measured arm. Humanize #354: 3, 1, 1, 1,
+not measured. Four queries cannot separate the arms; the table shows that the code path works and what it would take
+to measure the rest.
+
+V2 (rank the discovery candidates for the PR; hit = a labelled target issue from `benchmarks/v2/labels.json`; 7
+targets over 3 cases, 3 of them not explicitly linked by the PR):
+
+| Arm | Status | @3 | @8 | @15 | Unlinked @15 | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| `bm25` (shipped) | measured | 3/7 | 3/7 | 5/7 | 2/3 | local; equals the recorded ranks |
+| `bm25_ids` | measured | 2/7 | 3/7 | 3/7 | 2/3 | local |
+| dense | measured | 3/7 | 4/7 | 5/7 | 2/3 | recorded embeddings (`sie-002`, `sie-003` of each case) |
+| dense + rerank (shipped) | measured | 2/7 | 4/7 | 6/7 | 2/3 | recorded rerank (`sie-004`); ranks are within the shortlist |
+| hybrid (`bm25_ids` + dense) | measured | 3/7 | 4/7 | 5/7 | 2/3 | local fusion over the recorded embeddings |
+| hybrid + rerank | not measured | | | | | the hybrid shortlist differs from the recorded one in all 3 cases |
+
+On these cases the hybrid did not beat dense recall (the same hits at 3, 8 and 15), and the identifier-preserving
+lexical arm alone did worse than the shipped BM25 on Click (#3050 and #3054 fell from ranks 13 and 14 to 18 and 19).
+So the default stays dense; `rr investigate --retrieval hybrid` and `rr plan --strategy hybrid` are opt-in.
+
+Not measured, with the exact requests (`python benchmarks/retrieval_ablation.py --sie plan` lists them and sends
+nothing; `--sie live --sie-budget <approved budget.json>` sends exactly these and records them in
+`benchmarks/results/sie-ablation/`, then a plain run replays them):
+
+| Arm | Requests | Input characters | Estimated credits |
+| --- | --- | --- | --- |
+| V1 dense | 7 (`Qwen3-Embedding-4B`: one per pool, one per query) | 123,405 | 185.1 |
+| V1 hybrid (missing full rerank scores for #231 null-sibling and Humanize #354) | 2 (`Qwen3-Reranker-4B`) | 79,823 | 175.3 |
+| V2 hybrid + rerank (Click 20 items, Humanize 15, Kestra 15) | 3 (`Qwen3-Reranker-4B`) | 67,429 | 137.2 |
+
+The V2 requests are byte for byte the ones `rr investigate ... --retrieval hybrid` would send for the same snapshots.
+
+## Local strategies send nothing
+
+`changed_first` and `bm25` are local: they need no key and send nothing. `sie` and `hybrid` are remote. With a local
+primary strategy (`rr plan --strategy bm25`), the agent makes zero SIE requests even when `SIE_API_KEY` is set, and it
+does not even build an SIE client. The remote strategies are ranked next to it only with `--compare`, and those
+rankings are labelled "comparison only" in the plan notes: they never choose a test, and a failed comparison is noted
+as unavailable without changing the plan. `tests/unit/test_local_strategies.py` proves this with a client that records
+every call, on the recorded 65-test Humanize pool: zero calls with `--strategy bm25`, exactly one score request over 65
+items with `--compare`. When `sie` or `hybrid` is the primary strategy and SIE fails, the run ends `UNVERIFIED`, nothing
+is switched to BM25, and the message points at `--strategy bm25`.
+
+## Per-inference trace
+
+`rr trace RUN` (V1) and `rr trace INVESTIGATION --issue N` (V2) print one record per inference, read from the recorded
+files only: method, model, pool (name, size, fingerprint), rank, raw score with its scale, the selection rule, input
+and output references (digests or recording names, never the text), time, whether it was a live request, a replayed
+recording, a local computation or a fallback, estimated and actual cost, and the decision it fed. `--json` gives the
+same as JSON. Report text, test source and anything that looks like a key are never copied.
+
+For Click #3085 the chain is: candidate pool (61 issues, from the time window) -> BM25 rank 21 (25.6141, unbounded;
+decided nothing with SIE on) -> dense recall rank 3 of 61 (cosine 0.7074, `sie-003`, replayed recording, 105 credits
+when recorded) -> rerank rank 3 of 18 (raw 0.995, not a probability, `recording:3dfd1e620b3c8a9b5a86c65d.json`, 61
+credits; at or above 0.5) -> related as similar -> selected, position 5 of 9 -> 3 experiments -> decision record
+`not_reproduced`, "Review the closure decision" (closure withheld), also "Review a behaviour change introduced by the
+PR". For Kestra #231 (`rr trace evidence/kestra-231-blind-sie-...`) the SIE record shows rank 1 of 123 at 0.9964,
+142 credits charged against about 134 estimated, the BM25 and changed_first rankings as comparison only, and the
+verifier's UNVERIFIED with its reason.
 
 ## How to reproduce
 

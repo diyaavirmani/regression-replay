@@ -1,4 +1,4 @@
-"""Command line interface: ``rr doctor | sie-warmup | prepare | discover | plan | approval | approve | run | report | recheck | demo-blocked``."""
+"""Command line interface: ``rr doctor | sie-warmup | prepare | discover | plan | approval | approve | run | next-attempt | report | trace | recheck | demo-blocked``."""
 from __future__ import annotations
 
 import argparse
@@ -385,7 +385,7 @@ def cmd_plan(args) -> int:
     agent = _agent(args)
     claim = load_claim(Path(args.claim))
     run = agent.plan(claim, args.baseline, args.candidate, strategy=args.strategy, start_with=args.start_with,
-                     case=args.case, allow_collection=args.allow_collection, approved_by=args.by)
+                     case=args.case, compare=args.compare, allow_collection=args.allow_collection, approved_by=args.by)
     print(f"run: {run.dir}")
     events = run.events()
     discovered = next((e for e in reversed(events) if e.get("state") == "TESTS_DISCOVERED"), {})
@@ -448,6 +448,50 @@ def cmd_run(args) -> int:
         paths = write_reports(run)
         print("report:", paths["html"])
     return 0 if state not in ("BLOCKED",) else 3
+
+
+def cmd_next_attempt(args) -> int:
+    """Bounded recovery: propose one new attempt that waits for approval, or stop and say why (recovery.py)."""
+    from .recovery import RecoveryLimits, next_attempt
+    agent = _agent(args)
+    run = Run(Path(args.run))
+    limits = RecoveryLimits(max_attempts=args.max_attempts, max_credits=args.max_credits, max_elapsed_s=args.max_elapsed)
+    result = next_attempt(agent, run, limits, args.strategy, Path(args.sources) if args.sources else None)
+    step = result.step
+    prev = step.get("previous", {})
+    print(f"Previous attempt {prev.get('attempt')}: {prev.get('verdict')} ({prev.get('selector')})")
+    assessment = step.get("assessment") or {}
+    if assessment.get("exercised"):
+        print("  its failing assertion exercised: " + "; ".join(assessment["exercised"][:2]))
+    if assessment.get("missing") or assessment.get("terms"):
+        print("  missing condition: " + ", ".join((assessment.get("missing") or []) + (assessment.get("terms") or [])))
+    for warning in step.get("warnings", []):
+        print(f"  warning: {warning}")
+    if result.status != "awaiting_approval":
+        print(f"\nStopped: {result.reason}")
+        print(f"Recovery log: {run.dir / 'recovery.json'}")
+        return 3
+    print(f"\nRanking: {step['ranking']['strategy']} ({step['ranking']['model']}); SIE requests: {step['sie_calls']}")
+    for row in step["ranking"]["top"]:
+        print(f"   {row['rank']}. {row['score']:>10.4f}  {row['candidate'].split('::')[-1][-80:]}"
+              + (f"  covers {', '.join(row['covers'][:4])}" if row["covers"] else ""))
+    print()
+    sd = print_approval(run)
+    print(f"\nApprove with: rr approve {run.dir} --by \"<your name>\" --confirm {sd[:16]}")
+    print(f"Then run:     rr run {run.dir} --repo <clone> --profile <profile.toml>")
+    return 0
+
+
+def cmd_trace(args) -> int:
+    """Per-inference trace of a V1 run or a V2 investigation, read from its recorded files."""
+    from . import trace
+    path = Path(args.path)
+    data = trace.v2_trace(path, args.issue) if (path / "investigation.json").exists() else trace.v1_trace(path)
+    if args.json:
+        print(json.dumps(data, indent=2))
+    else:
+        print(trace.render(data))
+    return 0
 
 
 def cmd_report(args) -> int:
@@ -638,7 +682,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--claim", required=True)
     p.add_argument("--baseline", required=True)
     p.add_argument("--candidate", required=True)
-    p.add_argument("--strategy", default="sie", choices=["sie", "bm25", "changed_first"])
+    p.add_argument("--strategy", default="sie", choices=["sie", "bm25", "changed_first", "hybrid"],
+                   help="bm25 and changed_first are local: no SIE request, no key needed (even when one is set); sie "
+                        "and hybrid send one SIE request")
+    p.add_argument("--compare", action="store_true",
+                   help="also rank with every other strategy as a labelled comparison (sends one SIE request when the "
+                        "primary strategy is local); the comparison never chooses the test")
     p.add_argument("--start-with", help="a reviewer-supplied test selector for the first attempt (guided)")
     p.add_argument("--case", default="run")
     collection_args(p)
@@ -663,6 +712,25 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--report", action="store_true")
     add_client_arguments(p)
     p.set_defaults(func=cmd_run)
+    p = sub.add_parser("next-attempt", help="V1: after an attempt that did not demonstrate the claim, propose one "
+                                            "new attempt awaiting approval, or stop and say why")
+    p.add_argument("run")
+    common(p)
+    p.add_argument("--strategy", choices=["sie", "bm25", "changed_first", "hybrid"],
+                   help="ranking for the remaining candidates (default: the plan's primary strategy)")
+    p.add_argument("--max-attempts", type=int, default=3, help="attempts in the plan, the first included (default 3)")
+    p.add_argument("--max-credits", type=float, default=300.0,
+                   help="SIE credits for this run's rankings: charged so far plus the next estimate (default 300)")
+    p.add_argument("--max-elapsed", type=float, default=3600.0,
+                   help="seconds of recorded execution for this run (default 3600)")
+    p.add_argument("--sources", help="content-addressed approved test sources, to read assertion evidence of runs "
+                                     "recorded before the runner kept it (for example evidence/sources)")
+    p.set_defaults(func=cmd_next_attempt)
+    p = sub.add_parser("trace", help="per-inference trace of a V1 run or a V2 investigation (read-only)")
+    p.add_argument("path", help="a V1 run folder, or a V2 investigation folder (with investigation.json)")
+    p.add_argument("--issue", type=int, help="V2: the issue to trace from discovery to the maintainer's action")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_trace)
     p = sub.add_parser("report", help="V1: write the JSON, Markdown and HTML reports for a run")
     p.add_argument("run")
     p.set_defaults(func=cmd_report)

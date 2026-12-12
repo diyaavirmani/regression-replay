@@ -1,8 +1,15 @@
-"""Three ranking strategies over one frozen pool and one query.
+"""Ranking strategies over one frozen pool and one query.
+
+Local (no request leaves the machine, no credentials needed):
 
 * ``changed_first``  tests the diff added or modified, in diff order, then the rest by ID.
 * ``bm25``           keyword ranking over the shared candidate text.
-* ``sie``            Superlinked Inference Engine ``/v1/score`` with a reranker model.
+
+Remote (one Superlinked Inference Engine request each):
+
+* ``sie``            SIE ``/v1/score`` with a reranker model.
+* ``hybrid``         reciprocal rank fusion of BM25 (identifiers kept whole) and the ``sie`` ranking (retrieval.py);
+                     it reuses an ``sie`` ranking already made for the same query, pool and exclusions.
 
 Every strategy receives exactly the same ``Candidate.rank_text()`` and the same query text.
 """
@@ -90,11 +97,12 @@ def changed_first(query: str, pool: CandidatePool, exclude: set[str] = frozenset
                    latency_ms=round((time.perf_counter() - start) * 1000, 3), excluded=sorted(exclude))
 
 
-def bm25_scores(query: str, docs: dict[str, str], k1: float = 1.5, b: float = 0.75) -> list[tuple[str, float]]:
-    terms = set(words(query))
+def bm25_scores(query: str, docs: dict[str, str], k1: float = 1.5, b: float = 0.75,
+                tokenize=words) -> list[tuple[str, float]]:
+    terms = set(tokenize(query))
     if not terms or not docs:
         raise RankingError("provide a query and a non-empty pool")
-    counts = {key: Counter(words(text)) for key, text in docs.items()}
+    counts = {key: Counter(tokenize(text)) for key, text in docs.items()}
     size = len(docs)
     average = sum(sum(c.values()) for c in counts.values()) / size or 1.0
     df = Counter(term for c in counts.values() for term in c)
@@ -340,14 +348,47 @@ def sie(query: str, pool: CandidatePool, client: SieClient, model: str = DEFAULT
                    request_id=_header(headers, "x-sie-request-id") or _header(headers, "x-trace-id"), excluded=sorted(exclude))
 
 
+def hybrid(query: str, pool: CandidatePool, client: SieClient | None = None, model: str = DEFAULT_MODEL,
+           exclude: set[str] = frozenset(), sie_ranking: Ranking | None = None) -> Ranking:
+    """Reciprocal rank fusion of BM25 (identifiers kept whole) and the SIE reranker (``retrieval.fuse``). The SIE
+    ranking is reused when it was made for the same query, pool and exclusions; otherwise one request is sent. A
+    failed SIE request raises: a hybrid ranking is never BM25 alone."""
+    from .retrieval import FUSION_K, LEXICAL_MODEL, fuse, lexical_scores
+    start = time.perf_counter()
+    cands = _eligible(pool, set(exclude))
+    reuse = (sie_ranking is not None and sie_ranking.strategy == "sie" and sie_ranking.query_fingerprint == digest(query)
+             and sie_ranking.pool_fingerprint == pool.fingerprint() and sorted(sie_ranking.excluded) == sorted(exclude))
+    semantic = sie_ranking if reuse else sie(query, pool, client or SieClient(), model, exclude)
+    lexical = dict(lexical_scores(query, {c.id: c.rank_text() for c in cands}))
+    fused = fuse({"lexical": lexical, "rerank": {e.candidate_id: e.score for e in semantic.entries}})
+    entries = [RankedEntry(candidate_id=f.id, score=round(f.score, 8), rank=i) for i, f in enumerate(fused)]
+    return Ranking(strategy="hybrid", model=f"rrf(k={FUSION_K}; {LEXICAL_MODEL}; {semantic.model})",
+                   query_fingerprint=digest(query), pool_fingerprint=pool.fingerprint(), candidate_count=len(cands),
+                   entries=entries, latency_ms=round((time.perf_counter() - start) * 1000, 3),
+                   usage={"reused_sie_ranking": reuse, **({} if reuse else {"sie": semantic.usage})},
+                   request_id=None if reuse else semantic.request_id, excluded=sorted(exclude))
+
+
+LOCAL_STRATEGIES = ("changed_first", "bm25")
+REMOTE_STRATEGIES = ("sie", "hybrid")
+STRATEGIES = LOCAL_STRATEGIES + REMOTE_STRATEGIES
+
+
+def is_local(strategy: str) -> bool:
+    """True when the strategy runs on this machine only: no SIE request, no credentials, no credits."""
+    return strategy in LOCAL_STRATEGIES
+
+
 def rank(strategy: str, query: str, pool: CandidatePool, client: SieClient | None = None,
-         model: str = DEFAULT_MODEL, exclude: set[str] = frozenset()) -> Ranking:
+         model: str = DEFAULT_MODEL, exclude: set[str] = frozenset(), sie_ranking: Ranking | None = None) -> Ranking:
     if strategy == "changed_first":
         return changed_first(query, pool, exclude)
     if strategy == "bm25":
         return bm25(query, pool, exclude)
     if strategy == "sie":
         return sie(query, pool, client or SieClient(), model, exclude)
+    if strategy == "hybrid":
+        return hybrid(query, pool, client, model, exclude, sie_ranking=sie_ranking)
     raise RankingError(f"unknown strategy {strategy}")
 
 
