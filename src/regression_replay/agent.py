@@ -98,10 +98,28 @@ def new_run_id(case: str = "run") -> str:
     return f"{case}-{stamp}-{uuid.uuid4().hex[:6]}"
 
 
-def discover(repo: Repo, profile: Profile, base: str, head: str, docker: Docker | None, work: Path) -> CandidatePool:
+def discover(repo: Repo, profile: Profile, base: str, head: str, docker: Docker | None, work: Path,
+             collection=None) -> CandidatePool:
     if profile.adapter.kind == "gradle-junit5":
         return discover_java(repo, profile, base, head)
-    return discover_python(repo, profile, base, head, docker or Docker(), work)
+    return discover_python(repo, profile, base, head, docker or Docker(), work, collection=collection)
+
+
+def collection_gate(run: Run, allow: str | None, approved_by: str | None, log=print):
+    """Authorize dynamic collection for this run. ``allow`` is the digest prefix a person copied from the preview;
+    it is recorded as an approval of that exact scope, bound to this run, with the approver's name and channel."""
+    def gate(scope: dict) -> bool:
+        sd = scope_digest(scope)
+        if allow and approved_by and len(allow) >= 12 and sd.startswith(allow):
+            run.add_approval(Approval(scope_digest=sd, plan_run_id=run.run_id, approved_by=approved_by,
+                                      approved_at=now(), channel="cli --allow-collection"))
+            run.audit.record("request_approval", "permitted", "approved",
+                             f"collection approved by {approved_by} via --allow-collection", inputs={"scope_digest": sd})
+        elif allow:
+            log(f"--allow-collection {allow[:16]} does not match the collection scope digest {sd} "
+                "(or --by is missing); nothing was collected")
+        return Policy(run.audit, run.approvals()).authorize("collect_tests", scope, {"scope_digest": sd}).allowed
+    return gate
 
 
 def missing_condition(claim: Claim, tried_text: str, pool: CandidatePool, limit: int = 8) -> list[str]:
@@ -138,7 +156,8 @@ class Agent:
 
     # ---------------------------------------------------------------- planning
     def plan(self, claim: Claim, baseline: str, candidate: str, *, strategy: str = "sie",
-             start_with: str | None = None, case: str = "run", strategies: tuple[str, ...] = STRATEGIES) -> Run:
+             start_with: str | None = None, case: str = "run", strategies: tuple[str, ...] = STRATEGIES,
+             allow_collection: str | None = None, approved_by: str | None = None) -> Run:
         if strategy not in STRATEGIES:
             raise ValueError(f"unknown strategy {strategy}")
         run = Run(self.runs_dir / new_run_id(case))
@@ -162,7 +181,8 @@ class Agent:
             return run
         policy.authorize("inspect_diff", inputs={"baseline": base, "candidate": head})
         policy.authorize("discover_tests", inputs={"adapter": self.profile.adapter.kind})
-        pool = discover(self.repo, self.profile, base, head, self.docker, run.dir / "discovery")
+        pool = discover(self.repo, self.profile, base, head, self.docker, run.dir / "discovery",
+                        collection=collection_gate(run, allow_collection, approved_by, self.log))
         (run.dir / "pool.json").write_text(pool.model_dump_json(indent=2), encoding="utf-8", newline="\n")
         run.transition("TESTS_DISCOVERED", f"{len(pool.candidates)} candidate tests", pool_fingerprint=pool.fingerprint(),
                        candidate_count=len(pool.candidates), notes=pool.discovery_notes[:20])

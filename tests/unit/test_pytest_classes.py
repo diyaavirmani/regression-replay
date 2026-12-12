@@ -173,10 +173,19 @@ def test_discovery_turns_class_methods_into_candidates_with_the_junit_identity(p
         def show(self, ref, name):
             return MODULE if ref == "head" and name == path else None
 
-    profile = SimpleNamespace(adapter=SimpleNamespace(test_roots=["tests"]), repository=SimpleNamespace(name="w"))
+        def show_bytes(self, ref, name):
+            text = self.show(ref, name)
+            return None if text is None else text.encode("utf-8")
+
+    profile = SimpleNamespace(adapter=SimpleNamespace(test_roots=["tests"], package="widget"),
+                              repository=SimpleNamespace(name="w"), fingerprint=lambda: "f" * 64,
+                              runtime=SimpleNamespace(image="python@sha256:" + "0" * 64, cache_volume="rr-w",
+                                                      build_env={}))
     monkeypatch.setattr(discovery, "changed_production_symbols", lambda *a: ([], []))
+    monkeypatch.setattr(discovery.pytest_adapter, "limits", lambda profile, prepare=False: SimpleNamespace())
     monkeypatch.setattr(discovery, "collect", lambda *a: native)
-    pool = discovery.discover_python(FakeRepo(), profile, "base", "head", None, tmp_path)
+    # the module is parametrized, so its IDs come from pytest's collection, which this test-harness gate approves
+    pool = discovery.discover_python(FakeRepo(), profile, "base", "head", None, tmp_path, collection=lambda s: True)
 
     assert sorted(c.selector for c in pool.candidates) == sorted(native)
     by_selector = {c.selector: c for c in pool.candidates}

@@ -15,10 +15,20 @@
     },
     "required": {"inside/inside": "VERIFIED", "inside/beside": "UNVERIFIED", "beside/inside": "UNVERIFIED", "beside/beside": "VERIFIED"},
     "before_fix": {"inside/inside": "VERIFIED", "inside/beside": "UNVERIFIED", "beside/inside": "VERIFIED", "beside/beside": "VERIFIED"},
-    "before_fix_source": "reviewer's diagnostic on commit 1352802 (saved parsed outcomes, match flags recomputed per claim); reproduced in tests/unit/test_cross_claim.py before the fix"
+    "before_fix_source": "reviewer's diagnostic on commit 1352802 (saved parsed outcomes, match flags recomputed per claim); reproduced in tests/unit/test_cross_claim.py before the fix",
+    "required_v3": {"inside/inside": "UNVERIFIED", "inside/beside": "UNVERIFIED", "beside/inside": "UNVERIFIED", "beside/beside": "UNVERIFIED"},
+    "required_v3_note": "rules v3 abstain on all four cells: neither claim states typed conditions (the reports name no exception type to quote), and the asserted call goes through a test helper that the Java analysis does not follow. A cross cell must never be VERIFIED."
   },
   "synthetic": {
     "title": "Synthetic duration parser (unrelated names and inputs, built by benchmarks/challenge/synthetic.py)",
-    "required": {"negative/negative": "VERIFIED", "negative/unitless": "UNVERIFIED", "unitless/negative": "UNVERIFIED", "unitless/unitless": "VERIFIED"}
+    "required": {"negative/negative": "VERIFIED", "negative/unitless": "UNVERIFIED", "unitless/negative": "UNVERIFIED", "unitless/unitless": "VERIFIED"},
+    "required_v3": {"negative/negative": "VERIFIED", "negative/unitless": "UNVERIFIED", "unitless/negative": "UNVERIFIED", "unitless/unitless": "VERIFIED"}
+  },
+  "humanize-479": {
+    "title": "Humanize #479 (far-future date) and #524 (infinity) on the saved #479 holdout run",
+    "claims": {"date": "examples/cases/humanize-479.claim.toml", "infinity": "examples/cases/humanize-524.claim.toml"},
+    "recordings": {"date": {"run_id": "humanize-479-holdout-bm25-20261204T104059Z-869338", "attempt": 1}},
+    "required_v3": {"date/date": "VERIFIED", "infinity/date": "UNVERIFIED"},
+    "approved": {"date/date": true, "infinity/date": false}
   }
 }

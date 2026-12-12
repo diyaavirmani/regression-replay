@@ -25,7 +25,7 @@ class RepositorySection(Strict):
     @field_validator("url")
     @classmethod
     def _public(cls, url: str) -> str:
-        if not re.match(r"^https://github\.com/[\w.-]+/[\w.-]+(\.git)?$", url):
+        if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+(\.git)?", url):
             raise ValueError("only public https://github.com repositories are supported")
         return url
 
@@ -97,7 +97,7 @@ class ServiceSection(Strict):
     @classmethod
     def _user(cls, user: str | None) -> str | None:
         from .sandbox import SERVICE_USER
-        if user is not None and not SERVICE_USER.match(user):
+        if user is not None and not SERVICE_USER.fullmatch(user):
             raise ValueError("service user must be a numeric, non-root uid[:gid]")
         return user
 

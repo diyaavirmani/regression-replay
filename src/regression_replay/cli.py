@@ -189,12 +189,14 @@ def cmd_sie_warmup(args) -> int:
 
 
 def cmd_discover(args) -> int:
-    from .agent import discover
+    from .agent import collection_gate, discover, new_run_id
     agent = _agent(args)
     base, head = agent.repo.resolve(args.baseline), agent.repo.resolve(args.candidate)
     work = Path(tempfile.mkdtemp(prefix="rr-discover-"))
+    record = Run(_runs_dir(args.runs_dir) / new_run_id("discover"))  # audit log for any collection decision
     try:
-        pool = discover(agent.repo, agent.profile, base, head, None, work)
+        pool = discover(agent.repo, agent.profile, base, head, None, work,
+                        collection=collection_gate(record, args.allow_collection, args.by, _stderr))
     finally:
         shutil.rmtree(work, ignore_errors=True)
     if args.json:
@@ -267,7 +269,7 @@ def cmd_plan(args) -> int:
     agent = _agent(args)
     claim = load_claim(Path(args.claim))
     run = agent.plan(claim, args.baseline, args.candidate, strategy=args.strategy, start_with=args.start_with,
-                     case=args.case)
+                     case=args.case, allow_collection=args.allow_collection, approved_by=args.by)
     print(f"run: {run.dir}")
     print_rankings(run)
     print(f"\nstate: {run.state()}")
@@ -369,6 +371,9 @@ def export_run(run_dir: Path, dest_root: Path) -> Path:
             copy(path, rel)
         elif path.name in ("stdout.txt", "stderr.txt") and rel.startswith("attempt-"):
             copy(path, rel.replace(".txt", ".tail.txt"), tail=60)
+        elif rel.startswith("sources/"):  # approved test sources are content-addressed: copy them byte for byte
+            (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+            (dest / rel).write_bytes(path.read_bytes())
     from .report import write_reports
     write_reports(dest, index=False)
     return dest
@@ -467,6 +472,12 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--model", default=DEFAULT_MODEL)
         add_client_arguments(p)
 
+    def collection_args(p):
+        p.add_argument("--allow-collection", metavar="DIGEST",
+                       help="approve the previewed pytest --collect-only scope (first 12+ characters of its digest); "
+                            "collection imports repository code in a network-less sandbox")
+        p.add_argument("--by", help="who approves the collection")
+
     sub.add_parser("doctor", help="check git, Docker and whether SIE_API_KEY is set (never prints it)").set_defaults(func=cmd_doctor)
     p = sub.add_parser("sie-warmup", help="wake an SIE model before a run (dry run unless --spend)")
     p.add_argument("--model", default=DEFAULT_MODEL)
@@ -489,6 +500,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--baseline", required=True)
     p.add_argument("--candidate", required=True)
     p.add_argument("--json", action="store_true")
+    collection_args(p)
     p.set_defaults(func=cmd_discover)
     p = sub.add_parser("plan", help="V1: rank candidate tests and write a replay plan for approval")
     common(p)
@@ -498,6 +510,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--strategy", default="sie", choices=["sie", "bm25", "changed_first"])
     p.add_argument("--start-with", help="a reviewer-supplied test selector for the first attempt (guided)")
     p.add_argument("--case", default="run")
+    collection_args(p)
     p.set_defaults(func=cmd_plan)
     p = sub.add_parser("approval", help="V1: show what an approval would cover")
     p.add_argument("run")

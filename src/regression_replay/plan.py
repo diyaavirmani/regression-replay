@@ -90,6 +90,39 @@ class ReplayPlan(Strict):
         return []
 
 
+def _python_imports(source: str, test_path: str) -> set[str]:
+    """Dotted module names the test file imports (relative imports resolved against its folder), including
+    ``from pkg import module`` forms. Unparseable sources import nothing."""
+    import ast
+    try:
+        tree = ast.parse(source)
+    except (SyntaxError, ValueError, RecursionError, MemoryError):
+        return set()
+    folder = list(PurePosixPath(test_path).parent.parts)
+    names: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            names.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            base = node.module.split(".") if node.module else []
+            if node.level:
+                up = folder[:len(folder) - (node.level - 1)] if node.level - 1 <= len(folder) else []
+                base = up + base
+            if base:
+                names.add(".".join(base))
+            names.update(".".join([*base, alias.name]) for alias in node.names if alias.name != "*")
+    return names
+
+
+def _imported(path: str, imports: set[str]) -> bool:
+    """True when an import names this file's module, matched on whole dotted components from the right (pytest may
+    put the test root or the repository root on sys.path, so ``helpers`` and ``tests.helpers`` both name it)."""
+    parts = list(PurePosixPath(path).with_suffix("").parts)
+    if parts and parts[-1] == "__init__":
+        parts = parts[:-1]
+    return any(name.split(".") == parts[len(parts) - len(name.split(".")):] for name in imports if name)
+
+
 def _java_refs(source: str) -> set[str]:
     import re
     return set(re.findall(r"\b([A-Z][A-Za-z0-9_]*)\b", source))
@@ -104,13 +137,14 @@ def build_overlays(repo: Repo, profile: Profile, pool: CandidatePool, candidate:
     paths = [candidate.path]
     # other changed test-root files the selected test file refers to (for example a new helper class)
     referenced = _java_refs(test_source) if candidate.framework == "junit5" else set()
+    imports = _python_imports(test_source, candidate.path) if candidate.framework == "pytest" else set()
     for status, path in repo.changed_files(base, head):
         if path == candidate.path or status == "D":
             continue
         if not any(path.startswith(r.rstrip("/") + "/") for r in roots):
             continue
         stem = PurePosixPath(path).stem
-        if stem in referenced or (candidate.framework == "pytest" and stem in test_source):
+        if stem in referenced or (candidate.framework == "pytest" and _imported(path, imports)):
             paths.append(path)
     for path in paths:
         new = repo.show(head, path)

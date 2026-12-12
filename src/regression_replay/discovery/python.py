@@ -7,7 +7,9 @@ modified, or whose body references a production symbol the diff changed.
 from __future__ import annotations
 
 import ast
+import re
 import shutil
+from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 
 from ..adapters import pytest_adapter
@@ -96,6 +98,45 @@ def junit_identity(node_id: str) -> tuple[str, str]:
     return ".".join([module, *parts[:-1]]), parts[-1]
 
 
+# Anything that lets pytest generate, rename or filter test IDs at collection time. When none of it is present, the
+# node IDs follow from the source alone and nothing from the repository has to run.
+_DYNAMIC_FILE = re.compile(r"parametrize|pytest_generate_tests|\bparams\s*=|__test__")
+_DYNAMIC_CONFTEST = re.compile(r"pytest_generate_tests|\bparams\s*=|pytest_collect|pytest_pycollect|"
+                               r"pytest_itemcollected|collect_ignore|__test__")
+_COLLECTION_RULES = re.compile(r"^\s*python_(files|classes|functions)\s*=", re.M)
+
+
+def collection_reasons(repo: Repo, profile: Profile, head: str, files: dict[str, str]) -> dict[str, str]:
+    """Why each selected file needs pytest's own collection (empty when static node IDs are exact)."""
+    shared = None
+    for config in ("pytest.ini", "pyproject.toml", "setup.cfg", "tox.ini"):
+        if _COLLECTION_RULES.search(repo.show(head, config) or ""):
+            shared = f"{config} changes pytest's naming rules"
+            break
+    if shared is None:
+        conftests = ["conftest.py"] + sorted({p for root in profile.adapter.test_roots for p in repo.list_files(head, root)
+                                              if PurePosixPath(p).name == "conftest.py"})
+        for conftest in conftests:
+            if _DYNAMIC_CONFTEST.search(repo.show(head, conftest) or ""):
+                shared = f"{conftest} can generate or filter tests"
+                break
+    reasons = {}
+    for path, source in files.items():
+        if shared:
+            reasons[path] = shared
+        elif _DYNAMIC_FILE.search(source):
+            reasons[path] = "parametrized or generated tests"
+    return reasons
+
+
+def collection_scope(repo: Repo, profile: Profile, head: str, files: list[str]) -> dict:
+    """Everything a person approves before pytest imports repository code to list test IDs."""
+    spec = pytest_adapter.collect_spec(profile, files)
+    return {"operation": "collect_tests", "repository": profile.repository.name, "revision": head,
+            "files": [[f, digest(repo.show_bytes(head, f) or b"")] for f in files], "image": spec.image,
+            "network": spec.network, "command": list(spec.command), "profile_fingerprint": profile.fingerprint()}
+
+
 def collect(repo: Repo, profile: Profile, head: str, files: list[str], docker: Docker, work: Path) -> list[str]:
     """Collect node IDs inside a disposable, network-less container."""
     snapshot = work / "work"
@@ -118,7 +159,11 @@ def collect(repo: Repo, profile: Profile, head: str, files: list[str], docker: D
     return [line.strip() for line in listing.read_text(encoding="utf-8").splitlines() if "::" in line]
 
 
-def discover_python(repo: Repo, profile: Profile, base: str, head: str, docker: Docker, work: Path) -> CandidatePool:
+def discover_python(repo: Repo, profile: Profile, base: str, head: str, docker: Docker | None, work: Path,
+                    collection: Callable[[dict], bool] | None = None) -> CandidatePool:
+    """Candidates from changed or affected tests. Node IDs are read statically when that is exact; files whose IDs
+    depend on collection-time code are collected with pytest only if ``collection(scope)`` approves the previewed
+    scope (the default approves nothing), otherwise their tests are withheld with the preview in the notes."""
     changed = repo.changed_files(base, head)
     changed_tests = [p for s, p in changed if p.endswith(".py") and _under(p, profile.adapter.test_roots) and s != "D"
                      and PurePosixPath(p).name.startswith("test")]
@@ -153,17 +198,40 @@ def discover_python(repo: Repo, profile: Profile, base: str, head: str, docker: 
     if not selected:
         return CandidatePool(repository=profile.repository.name, baseline=base, candidate=head, candidates=[],
                              discovery_notes=notes + ["no test references the changed code"])
-    node_ids = collect(repo, profile, head, sorted(selected), docker, work)
-    notes.append(f"collected {len(node_ids)} node IDs from {len(selected)} file(s) in the sandbox")
-    known = {node for path, (functions, _, _) in selected.items() for node in qualified_tests(path, functions)}
-    unmapped = [n for n in node_ids if n.split("[", 1)[0] not in known]
-    if unmapped:
-        notes.append(f"{len(unmapped)} collected node ID(s) have no statically readable source (for example a test "
-                     f"inherited from an imported base class) and are not candidates: {', '.join(unmapped[:3])}")
+    reasons = collection_reasons(repo, profile, head, {p: repo.show(head, p) or "" for p in selected})
+    dynamic = sorted(reasons)
+    static = sorted(p for p in selected if p not in reasons)
+    node_ids = [f"{p}::{name}" for p in static for name in selected[p][2]]
+    if static:
+        notes.append(f"static node IDs for {len(static)} file(s): read from source; no repository code ran")
+    withheld: set[str] = set()
+    if dynamic:
+        scope = collection_scope(repo, profile, head, dynamic)
+        if collection is not None and collection(scope):
+            collected = collect(repo, profile, head, dynamic, docker, work)
+            node_ids += collected
+            notes.append(f"collected {len(collected)} node IDs from {len(dynamic)} file(s) with pytest --collect-only "
+                         "in a network-less sandbox (approved)")
+            known = {node for path in dynamic for node in qualified_tests(path, selected[path][0])}
+            unmapped = [n for n in collected if n.split("[", 1)[0] not in known]
+            if unmapped:
+                notes.append(f"{len(unmapped)} collected node ID(s) have no statically readable source (for example a "
+                             f"test inherited from an imported base class) and are not candidates: "
+                             f"{', '.join(unmapped[:3])}")
+        else:
+            withheld = set(dynamic)
+            why = "; ".join(sorted({f"{r} ({p})" for p, r in reasons.items()}))[:400]
+            notes.append(f"dynamic collection not approved: {len(dynamic)} file(s) need pytest --collect-only, which "
+                         f"imports conftest.py and the test modules ({why}). Their tests are not candidates. Preview: "
+                         f"image {scope['image']}, network none, revision {head}, files {', '.join(dynamic[:5])}; "
+                         f"scope digest {digest(scope)}. Approve with --allow-collection <first 12+ characters of the "
+                         "digest> --by <name>")
     candidates: list[Candidate] = []
     order = 0
     diff_rank = {p: i for i, p in enumerate(changed_tests)}
     for path in sorted(selected, key=lambda p: (diff_rank.get(p, len(diff_rank)), p)):
+        if path in withheld:
+            continue
         functions, old, keep = selected[path]
         source_sha = digest(repo.show(head, path) or "")
         for name in keep:

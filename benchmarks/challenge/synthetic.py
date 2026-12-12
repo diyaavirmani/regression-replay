@@ -151,3 +151,16 @@ def build(dest: Path) -> dict:
             {"attempt": attempt.model_dump(), "decision": decision.to_dict(), "runs": records}, indent=2)))
         runs[key] = run_dir
     return {"runs": runs, "sources": sources}
+
+
+def typed_claims() -> dict[str, Claim]:
+    """The same two claims with typed proof conditions (rules v3), quoted from the same report text. Written after
+    rules v3 existed; on these recordings they are retrospective re-analyses."""
+    out = {}
+    for key, claim in claims().items():
+        value = claim.triggering_input
+        out[key] = Claim.model_validate(claim.model_dump() | {"proof": {
+            "input": {"callable": "Durations.parse", "language": "java", "quote": value, "exact": True,
+                      "arguments": [{"position": 0, "value": '"' + value + '"'}]},
+            "expected": {"kind": "raises", "type": "DateTimeException"}}})
+    return out

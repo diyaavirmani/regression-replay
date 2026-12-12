@@ -35,7 +35,7 @@ class GitHubError(RuntimeError):
 
 
 def parse_pr_url(url: str) -> tuple[str, str, int]:
-    match = _PR_URL.match(url.strip())
+    match = _PR_URL.fullmatch(url.strip())
     if not match:
         raise GitHubError("expected a pull request URL like https://github.com/owner/repo/pull/123")
     return match.group(1), match.group(2), int(match.group(3))
@@ -72,13 +72,13 @@ class GitHub:
 
     def get(self, path: str, params: dict | None = None) -> dict | list:
         params = {k: str(v) for k, v in (params or {}).items()}
-        if not _ALLOWED.match(path):
+        if not _ALLOWED.fullmatch(path):
             raise GitHubError(f"GitHub path {path!r} is not on the read-only allow-list")
         contents = re.match(r"^repos/([\w.-]+)/([\w.-]+)/contents/", path)
         if contents and self.home and (contents.group(1).lower(), contents.group(2).lower()) != self.home:
             raise GitHubError("files in other repositories are read anonymously (public_refs), never with these credentials")
         for key in params:
-            if not _PARAM_KEY.match(key):
+            if not _PARAM_KEY.fullmatch(key):
                 raise GitHubError(f"invalid query parameter {key!r}")
         query = urlencode(sorted(params.items()))
         url = f"{API}/{path}" + (f"?{query}" if query else "")
