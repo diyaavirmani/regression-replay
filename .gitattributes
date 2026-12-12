@@ -2,5 +2,7 @@
 # regenerated and diffed, so Git must never rewrite these files, whatever core.autocrlf is set to (Windows clones
 # often convert LF to CRLF on checkout, which made `python benchmarks/recheck.py` fail every integrity check).
 * text=auto eol=lf
-evidence/** -text
+# Recorded run output keeps the bytes the tools wrote, trailing spaces included (they are part of the digests), so
+# `git diff --check` does not report whitespace in it.
+evidence/** -text -whitespace
 benchmarks/results/** -text
