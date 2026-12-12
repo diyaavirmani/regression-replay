@@ -27,8 +27,8 @@ body.on-landing #loading { display: none; }
 #landing .skip { position: absolute; left: 16px; top: -60px; z-index: 60; background: #fff; color: #000; padding: 8px 14px; border-radius: 999px; }
 #landing .skip:focus { top: 12px; }
 #landing main { outline: none; }
-#landing .wrap { max-width: 1288px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 76px); }
-#landing .band { position: relative; padding: clamp(80px, 11vw, 150px) 0; scroll-margin-top: 0; }
+#landing .wrap { max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 4.5vw, 72px); }
+#landing .band { position: relative; padding: clamp(56px, 7vw, 100px) 0; scroll-margin-top: 0; }
 #landing .dark { background: var(--l-bg); }
 #landing .cyan { background: var(--l-cyan); color: var(--l-cyan-ink); }
 #landing .light { background: var(--l-paper); color: var(--l-paper-ink); }
@@ -61,25 +61,25 @@ body.on-landing #loading { display: none; }
 
 /* navbar */
 #landing .lnav { position: fixed; z-index: 50; top: 12px; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; padding: 0 12px; }
-#landing .lnav-in { pointer-events: auto; display: flex; align-items: center; gap: 24px; width: min(1288px, 100%); height: 56px; padding: 0 8px 0 20px;
+#landing .lnav-in { pointer-events: auto; display: flex; align-items: center; gap: 24px; width: min(1400px, 100%); height: 66px; padding: 0 10px 0 30px;
   border-radius: 999px; border: 1px solid transparent; transition: width .35s ease, background .35s ease, border-color .35s ease; }
-#landing .lnav.stuck .lnav-in { width: min(1120px, 100%); background: rgba(10, 10, 10, .78); border-color: var(--l-line);
+#landing .lnav.stuck .lnav-in { width: min(1320px, 100%); background: rgba(10, 10, 10, .78); border-color: var(--l-line);
   backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
-#landing .wordmark { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -.02em; font-size: 17px; text-decoration: none; color: #fff; margin: 0; white-space: nowrap; }
+#landing .wordmark { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -.02em; font-size: 20px; text-decoration: none; color: #fff; margin: 0; white-space: nowrap; }
 #landing .wordmark .mark { width: 24px; height: 24px; color: #fff; }
 #landing .lnav nav { flex: 1; display: flex; justify-content: center; }
-#landing .lnav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-#landing .lnav nav a { display: block; white-space: nowrap; padding: 7px 10px; font-size: 14.5px; color: #b5b5b5; text-decoration: none; border-radius: 999px; }
+#landing .lnav ul { display: flex; gap: 14px; list-style: none; margin: 0; padding: 0; }
+#landing .lnav nav a { display: block; white-space: nowrap; padding: 8px 12px; font-size: 15.5px; color: #b5b5b5; text-decoration: none; border-radius: 999px; }
 #landing .lnav nav a:hover, #landing .lnav nav a[aria-current] { color: #fff; }
-#landing .lnav-end { display: flex; align-items: center; gap: 10px; }
+#landing .lnav-end { display: flex; align-items: center; gap: 16px; }
 #landing .lnav-ws { font-size: 14.5px; color: #d4d4d4; text-decoration: none; padding: 7px 8px; white-space: nowrap; }
 #landing .lnav-ws:hover { color: #fff; }
 #landing .lnav-gh { display: inline-flex; padding: 8px; color: #d4d4d4; border-radius: 999px; }
-#landing .lnav-gh svg { width: 20px; height: 20px; }
+#landing .lnav-gh svg { width: 23px; height: 23px; }
 #landing .lnav .pill svg { width: 15px; height: 15px; }
 
 /* hero */
-#landing .hero { min-height: max(640px, 100vh); display: flex; align-items: flex-end; padding: 140px 0 110px; overflow: hidden; }
+#landing .hero { min-height: max(600px, 92vh); display: flex; align-items: center; padding: 120px 0 72px; overflow: hidden; }
 #landing .hero-field { position: absolute; inset: 0; width: 100%; height: 100%; }
 #landing .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 180px; background: linear-gradient(to bottom, rgba(5, 6, 8, 0), var(--l-bg)); pointer-events: none; }
 #landing .hero-in { position: relative; z-index: 1; width: 100%; }
@@ -140,19 +140,21 @@ body.on-landing #loading { display: none; }
 #landing .problem-top { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 40px; align-items: start; }
 #landing .problem-top .stat-big { grid-column: 1; }
 #landing .quotes { grid-column: 2 / span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-#landing .giant { font-weight: 600; font-size: clamp(86px, 9vw, 132px); line-height: .9; letter-spacing: -.05em; margin: 0; color: var(--l-cyan-ink); }
+#landing .giant { font-weight: 600; font-size: clamp(96px, 11vw, 176px); line-height: .9; letter-spacing: -.05em; margin: 0; color: var(--l-cyan-ink); }
 #landing .giant .of { color: var(--l-cyan-sub); }
-#landing .stat-cap { font-size: 21px; line-height: 1.4; font-weight: 500; max-width: 24ch; margin: 22px 0 0; color: var(--l-cyan-ink); }
+#landing .stat-cap { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.35; font-weight: 500; max-width: 22ch; margin: 22px 0 0; color: var(--l-cyan-ink); }
 #landing .quote { margin: 0; border-top: 2px solid var(--l-cyan-ink); padding-top: 22px; }
 #landing .quote blockquote { margin: 0; }
-#landing .quote p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--l-cyan-ink); }
+#landing .quote p { margin: 0; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.45; color: var(--l-cyan-ink); }
 #landing .quote p::before { content: "“"; } #landing .quote p::after { content: "”"; }
-#landing .quote figcaption { margin-top: 14px; font-size: 14px; color: var(--l-cyan-sub); }
+#landing .quote figcaption { margin-top: 16px; font-size: 15px; color: var(--l-cyan-sub); }
 #landing .quote figcaption a { text-decoration: underline; text-underline-offset: 3px; }
-#landing .matrix-wrap { margin-top: 80px; border-top: 1px solid rgba(4, 22, 27, .25); padding-top: 40px; }
-#landing .mx-title { font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.02em; font-weight: 600; margin: 0 0 28px; color: var(--l-cyan-ink); }
+#landing .matrix-wrap { margin-top: 56px; padding: clamp(22px, 3vw, 40px); border-radius: 24px; background: rgba(255, 255, 255, .34);
+  border: 1px solid rgba(4, 22, 27, .16); box-shadow: 0 18px 50px rgba(4, 22, 27, .12); }
+#landing .mx-title { font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.02em; font-weight: 600; margin: 0 0 28px; color: var(--l-cyan-ink); }
 #landing .mx-title span { color: var(--l-cyan-sub); }
-#landing .mx-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+#landing .mx-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+#landing .mx-pair > div { background: rgba(255, 255, 255, .55); border-radius: 16px; padding: 20px; }
 #landing .mx-who { font: 500 12.5px var(--l-mono); text-transform: uppercase; letter-spacing: .14em; margin: 0 0 12px; color: var(--l-cyan-ink); }
 #landing .mx { display: grid; gap: 8px; }
 #landing .mx-h, #landing .mx-r { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; align-items: stretch; }
@@ -160,11 +162,11 @@ body.on-landing #loading { display: none; }
 #landing .mx-h .mx-corner { opacity: 0; } /* keeps the corner cell in the grid so the test headers sit over their columns */
 #landing .mx-r [role="rowheader"] { font-size: 14px; color: var(--l-cyan-ink); overflow-wrap: anywhere; }
 #landing .mx-r [role="rowheader"] code { display: block; font-size: 12px; color: var(--l-cyan-sub); margin-top: 2px; }
-#landing .mx-c { display: flex; align-items: center; gap: 8px; padding: 14px; border-radius: 10px; font: 500 13px var(--l-mono); }
+#landing .mx-c { display: flex; align-items: center; gap: 8px; padding: 16px 14px; border-radius: 10px; font: 500 13px var(--l-mono); }
 #landing .mx-c svg { width: 16px; height: 16px; }
 #landing .mx-c.yes { background: var(--l-cyan-ink); color: #e9fbff; }
 #landing .mx-c.no { border: 1.5px dashed rgba(4, 22, 27, .55); color: var(--l-cyan-ink); }
-#landing .mx-note { margin: 22px 0 0; font-size: 14px; color: var(--l-cyan-ink); }
+#landing .mx-note { margin: 20px 0 0; font-size: 14.5px; color: var(--l-cyan-ink); }
 #landing .mx-note a { text-decoration: underline; text-underline-offset: 3px; display: inline-flex; gap: 6px; align-items: center; }
 
 /* how it works */
@@ -201,6 +203,8 @@ body.on-landing #loading { display: none; }
 
 /* audit chart */
 #landing .audit-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; }
+#landing .audit-top .title { max-width: none; }
+#landing .audit-top .title > span { display: block; } /* "Click #3030, audited." and the result each on their own line */
 #landing .audit .title { max-width: 18ch; }
 #landing .audit .title .fig { font-weight: 600; }
 #landing .achart { margin-top: 48px; background: #fff; border: 1px solid var(--l-paper-line); border-radius: 22px; padding: 24px 26px 20px; box-shadow: 0 30px 80px rgba(0, 0, 0, .06); }
@@ -369,3 +373,4 @@ body.on-landing #loading { display: none; }
   #landing *, #landing *::before, #landing *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
   #landing #film-log li { opacity: 1; transform: none; }
 }
+#landing .arow:focus-visible { outline: 2px solid #0a5566; outline-offset: 2px; }

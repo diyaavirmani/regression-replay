@@ -51,10 +51,9 @@ window.RRLanding = (() => {
   // ------------------------------------------------------------------------------------------------ sections
   function nav() {
     return `<header class="lnav" id="lnav"><div class="lnav-in">
- <a class="wordmark" href="#story-top" aria-label="Regression Replay, back to the top">${BRAND}<span>Regression Replay</span></a>
+ <a class="wordmark" href="#story-top" aria-label="Regression Replay, back to the top"><span>Regression Replay</span></a>
  <nav aria-label="Sections"><ul>${SECTIONS.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ul></nav>
- <div class="lnav-end"><a class="lnav-ws" href="#overview">Open the workspace</a>
- ${ext(repo, I.github + '<span class="sr">Regression Replay on GitHub</span>', "lnav-gh")}
+ <div class="lnav-end">${ext(repo, I.github + '<span class="sr">Regression Replay on GitHub</span>', "lnav-gh")}
  <a class="pill white sm" href="#story-run">Run it locally ${I.arrow}</a></div></div></header>`;
   }
 
@@ -65,7 +64,7 @@ window.RRLanding = (() => {
   <h1 id="hero-h" class="display"><span>The test went green.</span><span class="grey">The bug didn’t get the memo.</span></h1>
   <p class="hero-sub">Regression Replay replays a bug report before and after a merged fix, in sealed containers. It says <em>fixed</em> only when the failure matches what the user reported.</p>
   <div class="ctas"><a class="pill white" href="#story-run">Run it locally ${I.arrow}</a>${ext(repo, I.github + "View on GitHub", "pill ghost")}</div>
-  <p class="hero-alt"><a href="#overview">Or open the workspace ${I.arrow}</a></p>
+  <p class="hero-alt"><a href="#console">Open the console ${I.arrow}</a></p>
  </div></section>`;
   }
 
@@ -146,9 +145,9 @@ window.RRLanding = (() => {
    <div class="quotes">${q.map(quote).join("")}</div>
   </div>
   <div class="matrix-wrap">
-   <h3 class="mx-title">Kestra #231: two tests went red then green. <span>Each one proves one symptom.</span></h3>
+   <h3 class="mx-title">Two tests went red, then green. <span>Each one proves only one symptom.</span></h3>
    <div class="mx-pair"><div><p class="mx-who">A plain red-to-green check</p>${grid("plain")}</div><div><p class="mx-who">Regression Replay</p>${grid("rr")}</div></div>
-   <p class="mx-note">Verdicts under rules v${esc(rc.rules?.current || "2")}, from ${code(rc.path)}. Rules v${esc(rc.rules?.latest || "3")} abstains on all four until the claims carry typed proofs. <a href="#replays/kestra-231/matrix">Inspect the matrix ${I.arrow}</a></p>
+   <p class="mx-note">Verdicts under rules v${esc(rc.rules?.current || "2")}, from ${code(rc.path)}. Rules v${esc(rc.rules?.latest || "3")} abstains on all four until the claims carry typed proofs. Recorded on a real bug report (${esc(M.title.split(":")[0])}).</p>
   </div>
  </div></section>`;
   }
@@ -225,7 +224,7 @@ window.RRLanding = (() => {
    <ul class="arows">${rows
      .map(
        (r) =>
-         `<li><a class="arow" href="#audit/click/${r.d.number}" data-n="${r.d.number}"><span class="an"><b>#${r.d.number}</b><span>${esc(r.d.title)}</span></span><span class="acols" aria-hidden="true">${vs.map((v) => cell(r, v)).join("")}</span>${decided(r)}</a></li>`,
+         `<li><div class="arow" tabindex="0" data-n="${r.d.number}"><span class="an"><b>#${r.d.number}</b><span>${esc(r.d.title)}</span></span><span class="acols" aria-hidden="true">${vs.map((v) => cell(r, v)).join("")}</span>${decided(r)}</div></li>`,
      )
      .join("")}</ul>
    <div class="alegend"><span><i class="ac bug"></i>bug reproduced</span><span><i class="ac okc"></i>behaved as expected</span><span><i class="ac oth"></i>another result</span><span><i class="ac none"></i>not run</span><span><i class="ac pr okc"></i>the pull request, before and after</span></div>
@@ -234,7 +233,7 @@ window.RRLanding = (() => {
   <details class="atable"><summary>Read the chart as a table</summary><div class="tscroll"><table><thead><tr><th scope="col">Report</th><th scope="col">Decision</th>${vs.map((v) => `<th scope="col">${esc(short(v))}</th>`).join("")}</tr></thead><tbody>${rows
     .map(
       (r) =>
-        `<tr><th scope="row"><a href="#audit/click/${r.d.number}">#${r.d.number}</a></th><td>${esc(r.d.status_label)}</td>${vs
+        `<tr><th scope="row">#${r.d.number}</th><td>${esc(r.d.status_label)}</td>${vs
           .map((v) => {
             const x = r.o?.versions.find((y) => y.version === v.label);
             return `<td>${x ? esc(x.observed.join(" / ")) : "not run"}</td>`;
@@ -242,7 +241,6 @@ window.RRLanding = (() => {
           .join("")}</tr>`,
     )
     .join("")}</tbody></table></div></details>
-  <p class="more"><a href="#audit/click">Open the closure audit ${I.arrow}</a></p>
  </div></section>`;
   }
 
@@ -255,7 +253,7 @@ window.RRLanding = (() => {
       `<figure class="sbg${loses ? " loses" : ""}"><figcaption><b>${esc(title)}</b><span>${esc(sub)}</span></figcaption><div class="sbars">${rows.join("")}</div>${note ? `<p class="sbn">${note}</p>` : ""}</figure>`;
     return `<section class="band dark eval" id="story-eval" aria-labelledby="eval-h">
  <div class="wrap">
-  <div class="eval-top"><h2 id="eval-h" class="title"><span>Would it have been fooled?</span></h2><a class="tlink" href="#metrics">Every measurement ${I.arrow}</a></div>
+  <div class="eval-top"><h2 id="eval-h" class="title"><span>Would it have been fooled?</span></h2></div>
   <div class="eval-grid">
    <div class="panel sbpanel">
     ${group("Control tests called fixed", "recorded replays · lower is better", [
@@ -340,14 +338,14 @@ window.RRLanding = (() => {
     const b = D.build;
     return `<section class="band dark closing" aria-labelledby="close-h">
  <div class="wrap close-in"><div><h2 id="close-h" class="display sm"><span>Close the issue when the bug is gone.</span><span class="grey">Not when the test is green.</span></h2>
-  <div class="ctas"><a class="pill white" href="#story-run">Run it locally ${I.arrow}</a><a class="pill ghost" href="#overview">Open the workspace ${I.arrow}</a></div></div>
+  <div class="ctas"><a class="pill white" href="#story-run">Run it locally ${I.arrow}</a>${ext(repo, I.github + "View on GitHub", "pill ghost")}</div></div>
   <svg class="close-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M21.5 11.2A7.5 7.5 0 1 0 23.4 17" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M21.9 7.6v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 16.4l2.3 2.3 4-4.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
  <footer class="wrap lfoot">
   <div class="fcols">
-   <div class="fbrand"><p class="wordmark">${BRAND}<span>Regression Replay</span></p><p>Checks whether a merged fix resolves the bug that was reported, not only the test that was written. Built for Superlinked × Geek Room Infer-a-Thon 2026, Track 2.</p></div>
-   <div><h3>Product</h3><ul><li><a href="#overview">Overview</a></li><li><a href="#reports">Bug reports</a></li><li><a href="#replays">Test replays</a></li><li><a href="#metrics">Benchmarks</a></li><li><a href="#guide">How it works</a></li><li><a href="#setup">Run locally</a></li></ul></div>
+   <div class="fbrand"><p class="wordmark"><span>Regression Replay</span></p><p>Checks whether a merged fix resolves the bug that was reported, not only the test that was written. Built for Superlinked × Geek Room Infer-a-Thon 2026, Track 2.</p></div>
+   <div><h3>On this page</h3><ul>${SECTIONS.map(([id, x]) => `<li><a href="#${id}">${x}</a></li>`).join("")}<li><a href="#story-run">Run it locally</a></li></ul></div>
    <div><h3>Project</h3><ul><li>${ext(repo, "Source on GitHub")}</li><li>${ext(`${repo}/blob/${b.commit}/CHANGELOG.md`, "Changelog")}</li><li>${ext(`${repo}/blob/${b.commit}/docs/release-notes.md`, "Release notes")}</li><li><a href="LICENSE">Licence (MIT)</a></li></ul></div>
-   <div><h3>Sources</h3><ul><li><a href="evidence/index.html">Evidence index</a></li><li><a href="#measurements">All measurements</a></li><li>${ext(`${repo}/tree/${b.commit}/docs`, "Docs")}</li><li><a href="#walkthrough">Guided walkthrough</a></li></ul></div>
+   <div><h3>Sources</h3><ul><li><a href="evidence/index.html">Evidence index</a></li><li>${ext(`${repo}/tree/${b.commit}/docs`, "Docs")}</li></ul></div>
   </div>
   <div class="fbottom"><p>Built from commit ${ext(b.tree_url, code(b.short || "unknown"))}. Released under the <a href="LICENSE">MIT License</a>. Superlinked has permission to republish this project as an example.</p>
    <p>Type: Instrument Sans (<a href="assets/fonts/InstrumentSans-OFL.txt">OFL</a>) and JetBrains Mono (<a href="assets/fonts/JetBrainsMono-OFL.txt">OFL</a>). The upstream fixes, tests and excerpts belong to their authors.</p></div>

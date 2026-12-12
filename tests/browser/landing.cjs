@@ -1,4 +1,4 @@
-// Browser checks for the landing page (assets/landing.js): the bare URL shows it, #overview shows the workspace,
+// Browser checks for the landing page (assets/landing.js): the bare URL shows it, #console shows the console,
 // every figure equals the built data, the replay player steps through the recorded lines, the calls to action go
 // where they should, copy buttons copy, and nothing scrolls sideways at 390 px.
 //
@@ -67,7 +67,13 @@ const fmt = (v, d) => (d ? Number(v).toFixed(d) : Number(v).toLocaleString("en-U
 
     // calls to action and navigation
     const hrefs = await page.$$eval("#landing a", (as) => as.map((a) => a.getAttribute("href")));
-    check(hrefs.includes("#story-run") && hrefs.includes("#overview") && hrefs.includes(data.build.repo_url), `${label} CTAs: run locally, workspace, GitHub`);
+    check(hrefs.includes("#story-run") && hrefs.includes(data.build.repo_url), `${label} CTAs: run locally and GitHub`);
+    // the landing stands alone: the only link out of the story is "Open the console" under the hero description
+    const outside = hrefs.filter((h) => h && h.startsWith("#") && !h.startsWith("#story-"));
+    const consoleLinks = await page.$$eval('#landing a[href="#console"]', (as) => as.map((a) => !!a.closest(".hero-alt")));
+    check(outside.length === 1 && outside[0] === "#console" && consoleLinks.length === 1 && consoleLinks[0],
+      `${label} the only link from the landing into the workspace is #console in .hero-alt${outside.length !== 1 ? ": " + outside.join(", ") : ""}`);
+    check(!(await page.$("#landing .lnav .wordmark svg")), `${label} the navbar wordmark is the name only`);
     const ids = await page.$$eval("#landing [id^='story-']", (els) => els.map((e) => e.id));
     const dangling = hrefs.filter((h) => h && h.startsWith("#story-") && !ids.includes(h.slice(1)));
     check(dangling.length === 0, `${label} every section link has a target${dangling.length ? ": " + dangling.join(", ") : ""}`);
@@ -82,10 +88,10 @@ const fmt = (v, d) => (d ? Number(v).toFixed(d) : Number(v).toLocaleString("en-U
     const copied = await page.evaluate(() => navigator.clipboard.readText()).catch(() => null);
     check(copied === data.landing.quickstart[0].command, `${label} the copy button copies "${(copied || "").slice(0, 40)}"`);
 
-    // the workspace route still works and the landing hides
-    await page.goto(base + "#overview", { waitUntil: "load" });
-    await page.locator("#workspace .stats").waitFor({ state: "visible" });
-    check(await page.evaluate(() => document.getElementById("landing").hidden && !document.getElementById("workspace").hidden), `${label} #overview shows the workspace and hides the landing`);
+    // the console route works and the landing hides
+    await page.goto(base + "#console", { waitUntil: "load" });
+    await page.locator("#console-view").waitFor({ state: "visible" });
+    check(await page.evaluate(() => document.getElementById("landing").hidden && !document.getElementById("console-view").hidden), `${label} #console shows the console and hides the landing`);
     await page.goto(base + "#story-eval", { waitUntil: "load" });
     await page.locator("#story-eval").waitFor({ state: "visible" });
     check(await page.evaluate(() => !document.getElementById("landing").hidden), `${label} #story-eval opens the landing at the scoreboard`);

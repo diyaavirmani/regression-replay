@@ -38,7 +38,7 @@ PUBLISH_FILES = ["benchmarks/v2/results.json", "benchmarks/v2/labels.json", "ben
 SITE_ASSETS = ["index.html", "assets/site.css", "assets/app.js", "assets/favicon.svg",
                "assets/fonts/PlusJakartaSans-latin.woff2", "assets/fonts/OFL.txt",
                "assets/review.css", "assets/review.js", "assets/replay.svg", "assets/shared.js", "assets/decision.css",
-               "assets/landing.css", "assets/landing.js",
+               "assets/landing.css", "assets/landing.js", "assets/console.css", "assets/console.js",
                "assets/fonts/InstrumentSans-latin.woff2", "assets/fonts/InstrumentSans-OFL.txt",
                "assets/fonts/JetBrainsMono-latin.woff2", "assets/fonts/JetBrainsMono-OFL.txt"]
 # Hidden directories that recorded runs legitimately contain (pytest JUnit output); any other dot-path fails the check.
@@ -1856,7 +1856,8 @@ def check(out: Path) -> list[str]:
         elif target.is_dir() and not (target / "index.html").exists():
             problems.append(f"data points at a folder without an index page: {p}")
     for asset in ("assets/app.js", "assets/site.css", "assets/review.js", "assets/review.css", "assets/shared.js",
-                  "assets/decision.css", "assets/landing.css", "assets/landing.js", "index.html"):
+                  "assets/decision.css", "assets/landing.css", "assets/landing.js", "assets/console.css",
+                  "assets/console.js", "index.html"):
         text = (root / asset).read_text(encoding="utf-8")
         for m in re.finditer(r"""(?:url\(|fetch\(|src=|href=)\s*["']?(/[^/"'][^"')]*)""", text):
             problems.append(f"root-relative reference in {asset}: {m.group(1)}")
