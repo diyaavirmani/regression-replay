@@ -1,0 +1,60 @@
+    
+                *a**b**c**d**e**f*
+    
+                *a**b***c**d***e**f*
+    
+                *a**b***c**d***e**f**
+    
+                __a _b c__
+    
+                _a __b __c __d __e __f_
+    
+                ___a __b _c d__ e_ f___
+    
+                ___a __b _c d_ e__ f___
+    
+                ___a __b _c d_ e__ f _g_ h___
+    
+                ___a ___b c__ d_ e___
+    
+                _a __b__ _c __d__ _e __f__
+    
+                ___bold and italic***bold and italic**bold and italic*__ italic_
+    
+                ***a __b** __c *d__ e*
+                """
+            ),
+            self.dedent(
+                """
+                <p>*<em>a<em>bc</em></em></p>
+                <p><em>a<strong>b</strong>c<strong>d</strong>e**f</em></p>
+                <p><em><strong>a</strong>b</em>cd<strong>e<em>f</em></strong></p>
+                <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em></p>
+                <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em>h***</p>
+                <p><strong><em>a</em></strong>bc<strong>d<em>e</em></strong></p>
+                <p><em>a<strong>b</strong>c<strong>d</strong>e**f</em></p>
+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em></p>
+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em>*</p>
+                <p>_<em>a <em>b c</em></em></p>
+                <p>_a __b __c __d __e _<em>f</em></p>
+                <p><strong><em>a <em><em>b <em>c d</em></em> e</em> f</em></strong></p>
+                <p><strong><em>a <strong>b <em>c d</em> e</strong> f</em></strong></p>
+                <p><strong><em>a <strong>b <em>c d</em> e</strong> f <em>g</em> h</em></strong></p>
+                <p><strong><em>a <em><strong>b c</strong> d</em> e</em></strong></p>
+                <p>_a <strong>b</strong> _c <strong>d</strong> _e <strong>f</strong></p>
+                <p><em><strong>bold and italic<em><strong>bold and italic</strong>bold and italic</em></strong> italic</em></p>
+                <p><em><strong>a __b</strong> <strong>c *d</strong> e</em></p>
+                """  # noqa: E501
+            )
+        )
+
+tests/test_syntax/inline/test_emphasis.py:344: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:77: in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+E   AssertionError: '<p>*[264 chars]ng>f<em>g</em>h</strong></em></p>\n<p><strong>[877 chars]</p>' != '<p>*[264 chars]ng>f</strong></em>h***</p>\n<p><strong><em>a</[878 chars]</p>'
+E   Diff is 1846 characters long. Set self.maxDiff to None to see it.
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_syntax/inline/test_emphasis.py::TestEmphasis::test_advanced_nesting
+============================== 1 failed in 0.17s ===============================

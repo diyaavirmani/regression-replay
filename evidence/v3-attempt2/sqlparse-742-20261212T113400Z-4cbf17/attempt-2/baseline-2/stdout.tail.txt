@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work
+configfile: pyproject.toml
+collected 1 item
+
+tests/test_split.py F                                                    [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_split_strip_semicolon_procedure _____________________
+
+load_file = <function load_file.<locals>.make_load_file at 0x7f32fe17f2e0>
+
+    def test_split_strip_semicolon_procedure(load_file):
+>       stmts = sqlparse.split(load_file('mysql_handler.sql'),
+                               strip_semicolon=True)
+E       TypeError: split() got an unexpected keyword argument 'strip_semicolon'
+
+tests/test_split.py:192: TypeError
+----------------- generated xml file: /work/.rr-out/junit.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_split.py::test_split_strip_semicolon_procedure - TypeError:...
+============================== 1 failed in 0.20s ===============================

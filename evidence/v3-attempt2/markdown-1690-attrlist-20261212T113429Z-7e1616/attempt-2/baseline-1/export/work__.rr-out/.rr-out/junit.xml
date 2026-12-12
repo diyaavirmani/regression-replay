@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.213" timestamp="2026-12-12T18:33:04.009549+00:00" hostname="f796d4333735"><testcase classname="tests.test_syntax.inline.test_emphasis.TestEmphasis" name="test_advanced_nesting" time="0.015"><failure message="AssertionError: '&lt;p&gt;*[264 chars]ng&gt;f&lt;em&gt;g&lt;/em&gt;h&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;[877 chars]&lt;/p&gt;' != '&lt;p&gt;*[264 chars]ng&gt;f&lt;/strong&gt;&lt;/em&gt;h***&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;em&gt;a&lt;/[878 chars]&lt;/p&gt;'&#10;Diff is 1846 characters long. Set self.maxDiff to None to see it.">self = &lt;tests.test_syntax.inline.test_emphasis.TestEmphasis testMethod=test_advanced_nesting&gt;
+
+    def test_advanced_nesting(self):
+    
+&gt;       self.assertMarkdownRenders(
+            self.dedent(
+                """
+                **a*bc**
+    
+                *a**b**c**d**e**f*
+    
+                ***a**b*cd**e*f***
+    
+                ***a**b*cd*e**f***
+    
+                ***a**b*cd*e**f*g*h***
+    
+                ***a***bc**d*e***
+    
+                *a**b**c**d**e**f*
+    
+                *a**b***c**d***e**f*
+    
+                *a**b***c**d***e**f**
+    
+                __a _b c__
+    
+                _a __b __c __d __e __f_
+    
+                ___a __b _c d__ e_ f___
+    
+                ___a __b _c d_ e__ f___
+    
+                ___a __b _c d_ e__ f _g_ h___
+    
+                ___a ___b c__ d_ e___
+    
+                _a __b__ _c __d__ _e __f__
+    
+                ___bold and italic***bold and italic**bold and italic*__ italic_
+    
+                ***a __b** __c *d__ e*
+                """
+            ),
+            self.dedent(
+                """
+                &lt;p&gt;*&lt;em&gt;a&lt;em&gt;bc&lt;/em&gt;&lt;/em&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;em&gt;a&lt;strong&gt;b&lt;/strong&gt;c&lt;strong&gt;d&lt;/strong&gt;e**f&lt;/em&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;em&gt;&lt;strong&gt;a&lt;/strong&gt;b&lt;/em&gt;cd&lt;strong&gt;e&lt;em&gt;f&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;em&gt;&lt;strong&gt;a&lt;/strong&gt;b&lt;/em&gt;cd&lt;em&gt;e&lt;strong&gt;f&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;em&gt;&lt;strong&gt;a&lt;/strong&gt;b&lt;/em&gt;cd&lt;em&gt;e&lt;strong&gt;f&lt;/strong&gt;&lt;/em&gt;h***&lt;/p&gt;
+                &lt;p&gt;&lt;strong&gt;&lt;em&gt;a&lt;/em&gt;&lt;/strong&gt;bc&lt;strong&gt;d&lt;em&gt;e&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;em&gt;a&lt;strong&gt;b&lt;/strong&gt;c&lt;strong&gt;d&lt;/strong&gt;e**f&lt;/em&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;em&gt;a&lt;strong&gt;b&lt;/strong&gt;&lt;/em&gt;c&lt;strong&gt;d&lt;/strong&gt;&lt;em&gt;e&lt;/em&gt;&lt;em&gt;f&lt;/em&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;em&gt;a&lt;strong&gt;b&lt;/strong&gt;&lt;/em&gt;c&lt;strong&gt;d&lt;/strong&gt;&lt;em&gt;e&lt;/em&gt;&lt;em&gt;f&lt;/em&gt;*&lt;/p&gt;
+                &lt;p&gt;_&lt;em&gt;a &lt;em&gt;b c&lt;/em&gt;&lt;/em&gt;&lt;/p&gt;
+                &lt;p&gt;_a __b __c __d __e _&lt;em&gt;f&lt;/em&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;strong&gt;&lt;em&gt;a &lt;em&gt;&lt;em&gt;b &lt;em&gt;c d&lt;/em&gt;&lt;/em&gt; e&lt;/em&gt; f&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;strong&gt;&lt;em&gt;a &lt;strong&gt;b &lt;em&gt;c d&lt;/em&gt; e&lt;/strong&gt; f&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;strong&gt;&lt;em&gt;a &lt;strong&gt;b &lt;em&gt;c d&lt;/em&gt; e&lt;/strong&gt; f &lt;em&gt;g&lt;/em&gt; h&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;strong&gt;&lt;em&gt;a &lt;em&gt;&lt;strong&gt;b c&lt;/strong&gt; d&lt;/em&gt; e&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+                &lt;p&gt;_a &lt;strong&gt;b&lt;/strong&gt; _c &lt;strong&gt;d&lt;/strong&gt; _e &lt;strong&gt;f&lt;/strong&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;em&gt;&lt;strong&gt;bold and italic&lt;em&gt;&lt;strong&gt;bold and italic&lt;/strong&gt;bold and italic&lt;/em&gt;&lt;/strong&gt; italic&lt;/em&gt;&lt;/p&gt;
+                &lt;p&gt;&lt;em&gt;&lt;strong&gt;a __b&lt;/strong&gt; &lt;strong&gt;c *d&lt;/strong&gt; e&lt;/em&gt;&lt;/p&gt;
+                """  # noqa: E501
+            )
+        )
+
+tests/test_syntax/inline/test_emphasis.py:344: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+markdown/test_tools.py:77: in assertMarkdownRenders
+    self.assertMultiLineEqual(output, expected)
+E   AssertionError: '&lt;p&gt;*[264 chars]ng&gt;f&lt;em&gt;g&lt;/em&gt;h&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;[877 chars]&lt;/p&gt;' != '&lt;p&gt;*[264 chars]ng&gt;f&lt;/strong&gt;&lt;/em&gt;h***&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;em&gt;a&lt;/[878 chars]&lt;/p&gt;'
+E   Diff is 1846 characters long. Set self.maxDiff to None to see it.</failure></testcase></testsuite></testsuites>

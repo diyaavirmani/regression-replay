@@ -1,0 +1,2388 @@
+{
+  "repository": "andialbrecht/sqlparse",
+  "baseline": "6eca7aeb407235d7053508a49e2262a395d56b67",
+  "candidate": "115e208bd340f175b23964524670418fe6f72c31",
+  "candidates": [
+    {
+      "id": "pytest:tests/test_split.py::test_split_casewhen",
+      "selector": "tests/test_split.py::test_split_casewhen",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_casewhen",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(stmts) == 2"
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_casewhen_procedure",
+      "selector": "tests/test_split.py::test_split_casewhen_procedure",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_casewhen_procedure",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(stmts) == 2"
+      ],
+      "context": "fixtures: load_file",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_cursor_declare",
+      "selector": "tests/test_split.py::test_split_cursor_declare",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_cursor_declare",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(stmts) == 2"
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_if_function",
+      "selector": "tests/test_split.py::test_split_if_function",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_if_function",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(stmts) == 2"
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_simple",
+      "selector": "tests/test_split.py::test_split_simple",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_simple",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(stmts) == 2",
+        "assert stmts[0] == 'select * from foo;'",
+        "assert stmts[1] == 'select * from bar;'"
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_ignores_empty_newlines",
+      "selector": "tests/test_split.py::test_split_ignores_empty_newlines",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_ignores_empty_newlines",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(stmts) == 2",
+        "assert stmts[0] == 'select foo;'",
+        "assert stmts[1] == 'select bar;'"
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_quotes_with_new_line",
+      "selector": "tests/test_split.py::test_split_quotes_with_new_line",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_quotes_with_new_line",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(stmts) == 1",
+        "assert stmts[0] == 'select \"foo\\nbar\"'",
+        "assert len(stmts) == 1",
+        "assert stmts[0] == \"select 'foo\\n\\x08ar'\""
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_mysql_handler_for",
+      "selector": "tests/test_split.py::test_split_mysql_handler_for",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_mysql_handler_for",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(stmts) == 2"
+      ],
+      "context": "fixtures: load_file",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo;-expected0]",
+      "selector": "tests/test_split.py::test_split_strip_semicolon[select * from foo;-expected0]",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_strip_semicolon",
+      "parameter": "select * from foo;-expected0",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 0,
+      "assertions": [
+        "assert len(stmts) == len(expected)",
+        "assert stmts[idx] == expectation"
+      ],
+      "context": "case values: ('select * from foo;', ['select * from foo']) fixtures: sql, expected",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo-expected1]",
+      "selector": "tests/test_split.py::test_split_strip_semicolon[select * from foo-expected1]",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_strip_semicolon",
+      "parameter": "select * from foo-expected1",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 1,
+      "assertions": [
+        "assert len(stmts) == len(expected)",
+        "assert stmts[idx] == expectation"
+      ],
+      "context": "case values: ('select * from foo', ['select * from foo']) fixtures: sql, expected",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo; select * from bar;-expected2]",
+      "selector": "tests/test_split.py::test_split_strip_semicolon[select * from foo; select * from bar;-expected2]",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_strip_semicolon",
+      "parameter": "select * from foo; select * from bar;-expected2",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 2,
+      "assertions": [
+        "assert len(stmts) == len(expected)",
+        "assert stmts[idx] == expectation"
+      ],
+      "context": "case values: ('select * from foo; select * from bar;', [ 'select * from foo', 'select * from bar', ]) fixtures: sql, expected",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_strip_semicolon[  select * from foo;\\n\\nselect * from bar;\\n\\n\\n\\n-expected3]",
+      "selector": "tests/test_split.py::test_split_strip_semicolon[  select * from foo;\\n\\nselect * from bar;\\n\\n\\n\\n-expected3]",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_strip_semicolon",
+      "parameter": "  select * from foo;\\n\\nselect * from bar;\\n\\n\\n\\n-expected3",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 3,
+      "assertions": [
+        "assert len(stmts) == len(expected)",
+        "assert stmts[idx] == expectation"
+      ],
+      "context": "case values: (' select * from foo;\\n\\nselect * from bar;\\n\\n\\n\\n', [ 'select * from foo', 'select * from bar', ]) fixtures: sql, expected",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_strip_semicolon[select * from foo\\n\\n;  bar-expected4]",
+      "selector": "tests/test_split.py::test_split_strip_semicolon[select * from foo\\n\\n;  bar-expected4]",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_strip_semicolon",
+      "parameter": "select * from foo\\n\\n;  bar-expected4",
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 4,
+      "assertions": [
+        "assert len(stmts) == len(expected)",
+        "assert stmts[idx] == expectation"
+      ],
+      "context": "case values: ('select * from foo\\n\\n; bar', ['select * from foo', 'bar']) fixtures: sql, expected",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_split.py::test_split_strip_semicolon_procedure",
+      "selector": "tests/test_split.py::test_split_strip_semicolon_procedure",
+      "framework": "pytest",
+      "path": "tests/test_split.py",
+      "container": "tests.test_split",
+      "name": "test_split_strip_semicolon_procedure",
+      "parameter": null,
+      "change": "added",
+      "exists_in_baseline": false,
+      "diff_order": 5,
+      "assertions": [
+        "assert len(stmts) == 2",
+        "assert stmts[0].endswith('end')",
+        "assert stmts[1].endswith('end')"
+      ],
+      "context": "fixtures: load_file",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "607d832769a7e038da8290d7ec1aec9890422340823c4c9cf69a301a05c657ce"
+    },
+    {
+      "id": "pytest:tests/test_cli.py::test_script",
+      "selector": "tests/test_cli.py::test_script",
+      "framework": "pytest",
+      "path": "tests/test_cli.py",
+      "container": "tests.test_cli",
+      "name": "test_script",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert subprocess.call(cmd.split()) == 0"
+      ],
+      "context": "",
+      "symbols": [
+        "format",
+        "split"
+      ],
+      "source_sha256": "a2b0735c9190e19bedb5a6d62cc1ec7f2d10735a0ba4395893c52cf2335470b2"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_keywordcase",
+      "selector": "tests/test_format.py::TestFormat::test_keywordcase",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_keywordcase",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert res == 'SELECT * FROM bar; -- select foo\\n'",
+        "assert res == 'Select * From bar; -- select foo\\n'",
+        "assert res == 'select * from BAR; -- SELECT FOO\\n'"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_keywordcase_invalid_option",
+      "selector": "tests/test_format.py::TestFormat::test_keywordcase_invalid_option",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_keywordcase_invalid_option",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "pytest.raises(SQLParseError)"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_identifiercase",
+      "selector": "tests/test_format.py::TestFormat::test_identifiercase",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_identifiercase",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert res == 'select * from BAR; -- select foo\\n'",
+        "assert res == 'select * from Bar; -- select foo\\n'",
+        "assert res == 'SELECT * FROM bar; -- SELECT FOO\\n'"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_identifiercase_invalid_option",
+      "selector": "tests/test_format.py::TestFormat::test_identifiercase_invalid_option",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_identifiercase_invalid_option",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "pytest.raises(SQLParseError)"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_identifiercase_quotes",
+      "selector": "tests/test_format.py::TestFormat::test_identifiercase_quotes",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_identifiercase_quotes",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert res == 'select * from \"foo\".\"bar\"'"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_single",
+      "selector": "tests/test_format.py::TestFormat::test_strip_comments_single",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_strip_comments_single",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert res == 'select *\\nfrom foo'",
+        "assert res == 'select *\\nfrom foo'",
+        "assert res == 'select\\nfrom\\nwhere'",
+        "assert res == 'select *\\n\\nfrom foo'",
+        "assert res == 'select * from foo\\nwhere'",
+        "assert res == 'select a\\nfrom foo'"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_invalid_option",
+      "selector": "tests/test_format.py::TestFormat::test_strip_comments_invalid_option",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_strip_comments_invalid_option",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "pytest.raises(SQLParseError)"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_multi",
+      "selector": "tests/test_format.py::TestFormat::test_strip_comments_multi",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_strip_comments_multi",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert res == 'select'",
+        "assert res == 'select'",
+        "assert res == 'select'",
+        "assert res == 'select (select 2)'",
+        "assert res == 'select (select 2)'"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_strip_comments_preserves_linebreak",
+      "selector": "tests/test_format.py::TestFormat::test_strip_comments_preserves_linebreak",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_strip_comments_preserves_linebreak",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert res == 'select *\\nfrom foo'",
+        "assert res == 'select *\\nfrom foo'",
+        "assert res == 'select *\\nfrom foo'",
+        "assert res == 'select *\\n\\nfrom foo'",
+        "assert res == 'select *\\n\\nfrom foo'"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_strip_ws",
+      "selector": "tests/test_format.py::TestFormat::test_strip_ws",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_strip_ws",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == 'select * from foo where (1 = 2)'",
+        "assert f(s) == 'select -- foo\\nfrom bar'"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_strip_ws_invalid_option",
+      "selector": "tests/test_format.py::TestFormat::test_strip_ws_invalid_option",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_strip_ws_invalid_option",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "pytest.raises(SQLParseError)"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_preserve_ws",
+      "selector": "tests/test_format.py::TestFormat::test_preserve_ws",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_preserve_ws",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == 'select * /* foo */ from bar'"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormat::test_notransform_of_quoted_crlf",
+      "selector": "tests/test_format.py::TestFormat::test_notransform_of_quoted_crlf",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormat",
+      "name": "test_notransform_of_quoted_crlf",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s1) == \"SELECT some_column LIKE 'value\\r'\"",
+        "assert f(s2) == \"SELECT some_column LIKE 'value\\r'\\nWHERE id = 1\\n\"",
+        "assert f(s3) == \"SELECT some_column LIKE 'value\\\\'\\r' WHERE id = 1\\n\"",
+        "assert f(s4) == \"SELECT some_column LIKE 'value\\\\\\\\\\\\'\\r' WHERE id = 1\\n\""
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_option",
+      "selector": "tests/test_format.py::TestFormatReindent::test_option",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_option",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "pytest.raises(SQLParseError)",
+        "pytest.raises(SQLParseError)",
+        "pytest.raises(SQLParseError)",
+        "pytest.raises(SQLParseError)",
+        "pytest.raises(SQLParseError)",
+        "pytest.raises(SQLParseError)"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_stmts",
+      "selector": "tests/test_format.py::TestFormatReindent::test_stmts",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_stmts",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == 'select foo;\\n\\nselect bar'",
+        "assert f(s) == 'select foo'",
+        "assert f(s) == 'select foo; -- test\\n\\nselect bar'"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_keywords",
+      "selector": "tests/test_format.py::TestFormatReindent::test_keywords",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_keywords",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['select *', 'from foo', 'union', 'select *', 'from bar;'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_keywords_between",
+      "selector": "tests/test_format.py::TestFormatReindent::test_keywords_between",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_keywords_between",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['', 'and foo between 1 and 2', 'and bar = 3'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_parenthesis",
+      "selector": "tests/test_format.py::TestFormatReindent::test_parenthesis",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_parenthesis",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['select count(*)', 'from', ' (select *', ' from foo);'])",
+        "assert f('select f(1)') == 'select f(1)'",
+        "assert f('select f( 1 )') == 'select f(1)'",
+        "assert f('select f(\\n\\n\\n1\\n\\n\\n)') == 'select f(1)'",
+        "assert f('select f(\\n\\n\\n 1 \\n\\n\\n)') == 'select f(1)'",
+        "assert f('select f(\\n\\n\\n 1 \\n\\n\\n)') == 'select f(1)'"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_where",
+      "selector": "tests/test_format.py::TestFormatReindent::test_where",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_where",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['select *', 'from foo', 'where bar = 1', ' and baz = 2', ' or bzz = 3;'])",
+        "assert f(s) == '\\n'.join(['select *', 'from foo', 'where bar = 1', ' and (baz = 2', ' or bzz = 3);'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_join",
+      "selector": "tests/test_format.py::TestFormatReindent::test_join",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_join",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['select *', 'from foo', 'join bar on 1 = 2'])",
+        "assert f(s) == '\\n'.join(['select *', 'from foo', 'inner join bar on 1 = 2'])",
+        "assert f(s) == '\\n'.join(['select *', 'from foo', 'left outer join bar on 1 = 2'])",
+        "assert f(s) == '\\n'.join(['select *', 'from foo', 'straight_join bar on 1 = 2'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list",
+      "selector": "tests/test_format.py::TestFormatReindent::test_identifier_list",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_identifier_list",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['select foo,', ' bar,', ' baz', 'from table1,', ' table2', 'where 1 = 2'])",
+        "assert f(s) == '\\n'.join(['select a.*,', ' b.id', 'from a,', ' b'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_with_wrap_after",
+      "selector": "tests/test_format.py::TestFormatReindent::test_identifier_list_with_wrap_after",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_identifier_list_with_wrap_after",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['select foo, bar,', ' baz', 'from table1, table2', 'where 1 = 2'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_comment_first",
+      "selector": "tests/test_format.py::TestFormatReindent::test_identifier_list_comment_first",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_identifier_list_comment_first",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['select foo', ' , bar', ' , baz', 'from table', 'where foo in (1', ' , 2', ' , 3)'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_list_with_functions",
+      "selector": "tests/test_format.py::TestFormatReindent::test_identifier_list_with_functions",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_identifier_list_with_functions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join([\"select 'abc' as foo,\", ' coalesce(col1, col2)||col3 as bar,', ' col3', 'from my_table'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_long_identifier_list_with_functions",
+      "selector": "tests/test_format.py::TestFormatReindent::test_long_identifier_list_with_functions",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_long_identifier_list_with_functions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join([\"select 'abc' as foo,\", \" json_build_object('a',\", \" a, 'b', b, 'c', c, 'd', d,\", \" 'e', e) as col2col3\", 'from my_table'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_case",
+      "selector": "tests/test_format.py::TestFormatReindent::test_case",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_case",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['case', ' when foo = 1 then 2', ' when foo = 3 then 4', ' else 5', 'end'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_case2",
+      "selector": "tests/test_format.py::TestFormatReindent::test_case2",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_case2",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['case(foo)', ' when bar = 1 then 2', ' else 3', 'end'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_nested_identifier_list",
+      "selector": "tests/test_format.py::TestFormatReindent::test_nested_identifier_list",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_nested_identifier_list",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['(foo as bar,', ' bar1,', ' bar2 as bar3,', ' b4 as b5)'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_duplicate_linebreaks",
+      "selector": "tests/test_format.py::TestFormatReindent::test_duplicate_linebreaks",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_duplicate_linebreaks",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['select c1 -- column1', 'from foo'])",
+        "assert r == '\\n'.join(['select c1', 'from foo'])",
+        "assert f(s) == '\\n'.join(['select c1', 'from foo', 'order by c1'])",
+        "assert f(s) == '\\n'.join(['select c1', 'from t1', 'where (c1 = 1)', 'order by c1'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_keywordfunctions",
+      "selector": "tests/test_format.py::TestFormatReindent::test_keywordfunctions",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_keywordfunctions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['select max(a) b,', ' foo,', ' bar'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_identifier_and_functions",
+      "selector": "tests/test_format.py::TestFormatReindent::test_identifier_and_functions",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_identifier_and_functions",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['select foo.bar,', ' nvl(1)', 'from dual'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestFormatReindent::test_insert_values",
+      "selector": "tests/test_format.py::TestFormatReindent::test_insert_values",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestFormatReindent",
+      "name": "test_insert_values",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(s) == '\\n'.join(['insert into foo', 'values (1, 2)'])",
+        "assert f(s) == '\\n'.join(['insert into foo', 'values (1, 2),', ' (3, 4),', ' (5, 6)'])",
+        "assert f(s) == '\\n'.join(['insert into foo(a, b)', 'values (1, 2),', ' (3, 4),', ' (5, 6)'])",
+        "assert f(s) == '\\n'.join(['insert into foo', 'values (1, 2)'])",
+        "assert f(s) == '\\n'.join(['insert into foo', 'values (1, 2)', ' , (3, 4)', ' , (5, 6)'])",
+        "assert f(s) == '\\n'.join(['insert into foo(a, b)', 'values (1, 2)', ' , (3, 4)', ' , (5, 6)'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestOutputFormat::test_python",
+      "selector": "tests/test_format.py::TestOutputFormat::test_python",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestOutputFormat",
+      "name": "test_python",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(sql) == \"sql = 'select * from foo;'\"",
+        "assert f(sql) == '\\n'.join([\"sql = ('select * '\", \" 'from foo;')\"])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestOutputFormat::test_python_multiple_statements",
+      "selector": "tests/test_format.py::TestOutputFormat::test_python_multiple_statements",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestOutputFormat",
+      "name": "test_python_multiple_statements",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(sql) == '\\n'.join([\"sql = 'select * from foo; '\", \"sql2 = 'select 1 from dual'\"])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestOutputFormat::test_python_multiple_statements_with_formatting",
+      "selector": "tests/test_format.py::TestOutputFormat::test_python_multiple_statements_with_formatting",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestOutputFormat",
+      "name": "test_python_multiple_statements_with_formatting",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(sql) == '\\n'.join([\"sql = ('select * '\", \" 'from foo;')\", \"sql2 = ('select 1 '\", \" 'from dual')\"])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestOutputFormat::test_php",
+      "selector": "tests/test_format.py::TestOutputFormat::test_php",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestOutputFormat",
+      "name": "test_php",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(sql) == '$sql = \"select * from foo;\";'",
+        "assert f(sql) == '\\n'.join(['$sql = \"select * \";', '$sql .= \"from foo;\";'])"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestOutputFormat::test_sql",
+      "selector": "tests/test_format.py::TestOutputFormat::test_sql",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestOutputFormat",
+      "name": "test_sql",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert f(sql) == 'select * from foo;'"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::TestOutputFormat::test_invalid_option",
+      "selector": "tests/test_format.py::TestOutputFormat::test_invalid_option",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format.TestOutputFormat",
+      "name": "test_invalid_option",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "pytest.raises(SQLParseError)"
+      ],
+      "context": "fixtures: self",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::test_format_column_ordering",
+      "selector": "tests/test_format.py::test_format_column_ordering",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_format_column_ordering",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == expected"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::test_truncate_strings",
+      "selector": "tests/test_format.py::test_truncate_strings",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_truncate_strings",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == \"update foo set value = 'xxxxxxxxxx[...]';\"",
+        "assert formatted == \"update foo set value = 'xxxYYY';\""
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[bar]",
+      "selector": "tests/test_format.py::test_truncate_strings_invalid_option2[bar]",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_truncate_strings_invalid_option2",
+      "parameter": "bar",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "pytest.raises(SQLParseError)"
+      ],
+      "context": "case values: 'bar' fixtures: option",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[-1]",
+      "selector": "tests/test_format.py::test_truncate_strings_invalid_option2[-1]",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_truncate_strings_invalid_option2",
+      "parameter": "-1",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "pytest.raises(SQLParseError)"
+      ],
+      "context": "case values: -1 fixtures: option",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::test_truncate_strings_invalid_option2[0]",
+      "selector": "tests/test_format.py::test_truncate_strings_invalid_option2[0]",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_truncate_strings_invalid_option2",
+      "parameter": "0",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "pytest.raises(SQLParseError)"
+      ],
+      "context": "case values: 0 fixtures: option",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::test_truncate_strings_doesnt_truncate_identifiers[select verrrylongcolumn from foo]",
+      "selector": "tests/test_format.py::test_truncate_strings_doesnt_truncate_identifiers[select verrrylongcolumn from foo]",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_truncate_strings_doesnt_truncate_identifiers",
+      "parameter": "select verrrylongcolumn from foo",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == sql"
+      ],
+      "context": "case values: 'select verrrylongcolumn from foo' fixtures: sql",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::test_truncate_strings_doesnt_truncate_identifiers[select \"verrrylongcolumn\" from \"foo\"]",
+      "selector": "tests/test_format.py::test_truncate_strings_doesnt_truncate_identifiers[select \"verrrylongcolumn\" from \"foo\"]",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_truncate_strings_doesnt_truncate_identifiers",
+      "parameter": "select \"verrrylongcolumn\" from \"foo\"",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == sql"
+      ],
+      "context": "case values: 'select \"verrrylongcolumn\" from \"foo\"' fixtures: sql",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::test_having_produces_newline",
+      "selector": "tests/test_format.py::test_having_produces_newline",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_having_produces_newline",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == '\\n'.join(expected)"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::test_format_right_margin_invalid_option[ten]",
+      "selector": "tests/test_format.py::test_format_right_margin_invalid_option[ten]",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_format_right_margin_invalid_option",
+      "parameter": "ten",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "pytest.raises(SQLParseError)"
+      ],
+      "context": "case values: 'ten' fixtures: right_margin",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::test_format_right_margin_invalid_option[2]",
+      "selector": "tests/test_format.py::test_format_right_margin_invalid_option[2]",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_format_right_margin_invalid_option",
+      "parameter": "2",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "pytest.raises(SQLParseError)"
+      ],
+      "context": "case values: 2 fixtures: right_margin",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_format.py::test_format_right_margin",
+      "selector": "tests/test_format.py::test_format_right_margin",
+      "framework": "pytest",
+      "path": "tests/test_format.py",
+      "container": "tests.test_format",
+      "name": "test_format_right_margin",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "241980379f5b6b07992232e23c7774cba295b537e3a4a4600f88a518cf75e642"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[=]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[=]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": "=",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: '=' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!=]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[!=]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": "!=",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: '!=' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[>]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": ">",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: '>' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[<]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": "<",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: '<' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[<=]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[<=]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": "<=",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: '<=' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[>=]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[>=]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": ">=",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: '>=' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[~]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": "~",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: '~' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[~~]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[~~]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": "~~",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: '~~' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[!~~]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[!~~]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": "!~~",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: '!~~' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[LIKE]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[LIKE]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": "LIKE",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: 'LIKE' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT LIKE]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": "NOT LIKE",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: 'NOT LIKE' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[ILIKE]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[ILIKE]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": "ILIKE",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: 'ILIKE' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_comparison_with_strings[NOT ILIKE]",
+      "selector": "tests/test_grouping.py::test_comparison_with_strings[NOT ILIKE]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_comparison_with_strings",
+      "parameter": "NOT ILIKE",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.Comparison)",
+        "assert p.tokens[0].right.value == \"'bar'\"",
+        "assert p.tokens[0].right.ttype == T.String.Single"
+      ],
+      "context": "case values: 'NOT ILIKE' fixtures: operator",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_forloops[FOR]",
+      "selector": "tests/test_grouping.py::test_forloops[FOR]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_forloops",
+      "parameter": "FOR",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.For)"
+      ],
+      "context": "case values: 'FOR' fixtures: start",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_grouping.py::test_forloops[FOREACH]",
+      "selector": "tests/test_grouping.py::test_forloops[FOREACH]",
+      "framework": "pytest",
+      "path": "tests/test_grouping.py",
+      "container": "tests.test_grouping",
+      "name": "test_forloops",
+      "parameter": "FOREACH",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 1",
+        "assert isinstance(p.tokens[0], sql.For)"
+      ],
+      "context": "case values: 'FOREACH' fixtures: start",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "dac344de41c6807b65fe476f1ca1f3b8ee939e54f30f71ac7c3ff03990d2c782"
+    },
+    {
+      "id": "pytest:tests/test_parse.py::test_psql_quotation_marks",
+      "selector": "tests/test_parse.py::test_psql_quotation_marks",
+      "framework": "pytest",
+      "path": "tests/test_parse.py",
+      "container": "tests.test_parse",
+      "name": "test_psql_quotation_marks",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(t) == 2",
+        "assert len(t) == 2"
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "40046dcfdebfd1e4b8b58467e97cf82c0bb310d8ef31092e7c7b1875fb1e5cdc"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue35",
+      "selector": "tests/test_regressions.py::test_issue35",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue35",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert sql == '\\n'.join(['select *', 'from foo', 'where bar = 1', 'limit 1'])"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue38",
+      "selector": "tests/test_regressions.py::test_issue38",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue38",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert sql == 'SELECT foo;'",
+        "assert sql == ''"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue40",
+      "selector": "tests/test_regressions.py::test_issue40",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue40",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 7",
+        "assert p.tokens[2].__class__ == sql.IdentifierList",
+        "assert p.tokens[-1].__class__ == sql.Identifier",
+        "assert p.tokens[-1].get_name() == 'foo'",
+        "assert sp.tokens[3].__class__ == sql.IdentifierList",
+        "assert s == '\\n'.join(['SELECT id == name', 'FROM', ' (SELECT id,', ' name', ' FROM bar)'])"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue83",
+      "selector": "tests/test_regressions.py::test_issue83",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue83",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(t) == 3"
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_comment_encoding_when_reindent",
+      "selector": "tests/test_regressions.py::test_comment_encoding_when_reindent",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_comment_encoding_when_reindent",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == sql"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_parse_sql_with_binary",
+      "selector": "tests/test_regressions.py::test_parse_sql_with_binary",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_parse_sql_with_binary",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == tformatted"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_format_accepts_encoding",
+      "selector": "tests/test_regressions.py::test_format_accepts_encoding",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_format_accepts_encoding",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == tformatted"
+      ],
+      "context": "fixtures: load_file",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue90",
+      "selector": "tests/test_regressions.py::test_issue90",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue90",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == tformatted"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_except_formatting",
+      "selector": "tests/test_regressions.py::test_except_formatting",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_except_formatting",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == tformatted"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_null_with_as",
+      "selector": "tests/test_regressions.py::test_null_with_as",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_null_with_as",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == tformatted"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue193_splitting_function",
+      "selector": "tests/test_regressions.py::test_issue193_splitting_function",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue193_splitting_function",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(statements) == 2"
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue194_splitting_function",
+      "selector": "tests/test_regressions.py::test_issue194_splitting_function",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue194_splitting_function",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(statements) == 2"
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue213_leadingws",
+      "selector": "tests/test_regressions.py::test_issue213_leadingws",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue213_leadingws",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert sqlparse.format(sql, strip_whitespace=True) == 'select * from foo'"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue207_runaway_format",
+      "selector": "tests/test_regressions.py::test_issue207_runaway_format",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue207_runaway_format",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert p == '\\n'.join(['select 1', 'from', ' (select 1 as one,', ' 2 as two,', ' 3', ' from dual) t0'])"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue315_utf8_by_default",
+      "selector": "tests/test_regressions.py::test_issue315_utf8_by_default",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue315_utf8_by_default",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == tformatted"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue359_index_error_assignments[SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop;]",
+      "selector": "tests/test_regressions.py::test_issue359_index_error_assignments[SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop;]",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue359_index_error_assignments",
+      "parameter": "SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop;",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "case values: 'SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop;' fixtures: s",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue359_index_error_assignments[SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop]",
+      "selector": "tests/test_regressions.py::test_issue359_index_error_assignments[SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop]",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue359_index_error_assignments",
+      "parameter": "SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [],
+      "context": "case values: 'SELECT @min_price:=MIN(price), @max_price:=MAX(price) FROM shop' fixtures: s",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue469_copy_as_psql_command",
+      "selector": "tests/test_regressions.py::test_issue469_copy_as_psql_command",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue469_copy_as_psql_command",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == '\\\\copy SELECT * FROM Foo'"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue484_comments_and_newlines",
+      "selector": "tests/test_regressions.py::test_issue484_comments_and_newlines",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue484_comments_and_newlines",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == '\\n'.join(['Create table myTable', '(', ' myId TINYINT NOT NULL,', ' myName VARCHAR2(100) NOT NULL', ')'])"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue485_split_multi",
+      "selector": "tests/test_regressions.py::test_issue485_split_multi",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue485_split_multi",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(sqlparse.split(p_sql)) == 1"
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_issue562_tzcasts",
+      "selector": "tests/test_regressions.py::test_issue562_tzcasts",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_issue562_tzcasts",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == \"SELECT f(HOUR\\n from bar AT TIME ZONE 'UTC')\\nfrom foo\""
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_as_in_parentheses_indents",
+      "selector": "tests/test_regressions.py::test_as_in_parentheses_indents",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_as_in_parentheses_indents",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == '(as foo)'"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_format_invalid_where_clause",
+      "selector": "tests/test_regressions.py::test_format_invalid_where_clause",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_format_invalid_where_clause",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert formatted == 'where, foo'"
+      ],
+      "context": "",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_regressions.py::test_splitting_at_and_backticks_issue588",
+      "selector": "tests/test_regressions.py::test_splitting_at_and_backticks_issue588",
+      "framework": "pytest",
+      "path": "tests/test_regressions.py",
+      "container": "tests.test_regressions",
+      "name": "test_splitting_at_and_backticks_issue588",
+      "parameter": null,
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(splitted) == 2",
+        "assert splitted[-1] == 'grant bar to user1@`myhost`;'"
+      ],
+      "context": "",
+      "symbols": [
+        "split"
+      ],
+      "source_sha256": "0fed8a726ab89d851cd6a4265de4ab592427f4b823f1e65a3f62b779092c47b8"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_join[JOIN]",
+      "selector": "tests/test_tokenize.py::test_parse_join[JOIN]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_join",
+      "parameter": "JOIN",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 3",
+        "assert p.tokens[0].ttype is T.Keyword"
+      ],
+      "context": "case values: 'JOIN' fixtures: expr",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "647d40734c88f97802e2998c785f5c88e5540e69b7af9dbe7dedcde771105869"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT JOIN]",
+      "selector": "tests/test_tokenize.py::test_parse_join[LEFT JOIN]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_join",
+      "parameter": "LEFT JOIN",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 3",
+        "assert p.tokens[0].ttype is T.Keyword"
+      ],
+      "context": "case values: 'LEFT JOIN' fixtures: expr",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "647d40734c88f97802e2998c785f5c88e5540e69b7af9dbe7dedcde771105869"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT OUTER JOIN]",
+      "selector": "tests/test_tokenize.py::test_parse_join[LEFT OUTER JOIN]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_join",
+      "parameter": "LEFT OUTER JOIN",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 3",
+        "assert p.tokens[0].ttype is T.Keyword"
+      ],
+      "context": "case values: 'LEFT OUTER JOIN' fixtures: expr",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "647d40734c88f97802e2998c785f5c88e5540e69b7af9dbe7dedcde771105869"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_join[FULL OUTER JOIN]",
+      "selector": "tests/test_tokenize.py::test_parse_join[FULL OUTER JOIN]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_join",
+      "parameter": "FULL OUTER JOIN",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 3",
+        "assert p.tokens[0].ttype is T.Keyword"
+      ],
+      "context": "case values: 'FULL OUTER JOIN' fixtures: expr",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "647d40734c88f97802e2998c785f5c88e5540e69b7af9dbe7dedcde771105869"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_join[NATURAL JOIN]",
+      "selector": "tests/test_tokenize.py::test_parse_join[NATURAL JOIN]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_join",
+      "parameter": "NATURAL JOIN",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 3",
+        "assert p.tokens[0].ttype is T.Keyword"
+      ],
+      "context": "case values: 'NATURAL JOIN' fixtures: expr",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "647d40734c88f97802e2998c785f5c88e5540e69b7af9dbe7dedcde771105869"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_join[CROSS JOIN]",
+      "selector": "tests/test_tokenize.py::test_parse_join[CROSS JOIN]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_join",
+      "parameter": "CROSS JOIN",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 3",
+        "assert p.tokens[0].ttype is T.Keyword"
+      ],
+      "context": "case values: 'CROSS JOIN' fixtures: expr",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "647d40734c88f97802e2998c785f5c88e5540e69b7af9dbe7dedcde771105869"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_join[STRAIGHT JOIN]",
+      "selector": "tests/test_tokenize.py::test_parse_join[STRAIGHT JOIN]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_join",
+      "parameter": "STRAIGHT JOIN",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 3",
+        "assert p.tokens[0].ttype is T.Keyword"
+      ],
+      "context": "case values: 'STRAIGHT JOIN' fixtures: expr",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "647d40734c88f97802e2998c785f5c88e5540e69b7af9dbe7dedcde771105869"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_join[INNER JOIN]",
+      "selector": "tests/test_tokenize.py::test_parse_join[INNER JOIN]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_join",
+      "parameter": "INNER JOIN",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 3",
+        "assert p.tokens[0].ttype is T.Keyword"
+      ],
+      "context": "case values: 'INNER JOIN' fixtures: expr",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "647d40734c88f97802e2998c785f5c88e5540e69b7af9dbe7dedcde771105869"
+    },
+    {
+      "id": "pytest:tests/test_tokenize.py::test_parse_join[LEFT INNER JOIN]",
+      "selector": "tests/test_tokenize.py::test_parse_join[LEFT INNER JOIN]",
+      "framework": "pytest",
+      "path": "tests/test_tokenize.py",
+      "container": "tests.test_tokenize",
+      "name": "test_parse_join",
+      "parameter": "LEFT INNER JOIN",
+      "change": "unchanged",
+      "exists_in_baseline": true,
+      "diff_order": null,
+      "assertions": [
+        "assert len(p.tokens) == 3",
+        "assert p.tokens[0].ttype is T.Keyword"
+      ],
+      "context": "case values: 'LEFT INNER JOIN' fixtures: expr",
+      "symbols": [
+        "format"
+      ],
+      "source_sha256": "647d40734c88f97802e2998c785f5c88e5540e69b7af9dbe7dedcde771105869"
+    }
+  ],
+  "discovery_notes": [
+    "changed production symbols: format, split, filter_stack, others, process",
+    "changed test files: 1",
+    "collected 427 node IDs from 7 file(s) with pytest --collect-only in a network-less sandbox (approved)"
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "attempt": {
+    "attempt": 1,
+    "candidate_id": "pytest:tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+    "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+    "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+    "name": "test_commonmark",
+    "test_file": "tests/test_syntax/inline/test_emphasis.py",
+    "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+    "overlays": [
+      {
+        "path": "tests/test_syntax/inline/test_emphasis.py",
+        "kind": "test",
+        "applies_to": "baseline",
+        "sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+        "reason": "give the baseline the candidate's test source so the identical test runs on both revisions",
+        "diff": "--- baseline/tests/test_syntax/inline/test_emphasis.py\n+++ overlay/tests/test_syntax/inline/test_emphasis.py\n@@ -388,9 +388,9 @@\n                 <p><em><strong>a</strong>b</em>cd<strong>e<em>f</em></strong></p>\n                 <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em></p>\n-                <p><em><strong>a</strong>b</em>cd<em>e<strong>f<em>g</em>h</strong></em></p>\n+                <p><em><strong>a</strong>b</em>cd<em>e<strong>f</strong></em>h***</p>\n                 <p><strong><em>a</em></strong>bc<strong>d<em>e</em></strong></p>\n                 <p><em>a<strong>b</strong>c<strong>d</strong>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e**f</em></p>\n-                <p><em>a<strong>b</strong></em>c<strong>d</strong>*e<strong>f</strong></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em></p>\n+                <p><em>a<strong>b</strong></em>c<strong>d</strong><em>e</em><em>f</em>*</p>\n                 <p>_<em>a <em>b c</em></em></p>\n                 <p>_a __b __c __d __e _<em>f</em></p>\n@@ -832,4 +832,84 @@\n         )\n \n+        def test_ambiguous_closer_skips_rejected_opener(self):\n+            \"\"\"Test that an ambiguous closer can skip an opener rejected by the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\"__: x',\n+                '<p><strong>a \"_b\"</strong>: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_skips_rejected_opener_asterisk(self):\n+            \"\"\"Test the rule of 3 with asterisks.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '**a \"*b\"**: x',\n+                '<p><strong>a \"*b\"</strong>: x</p>'\n+            )\n+\n+        def test_attribute_list_like_content(self):\n+            \"\"\"Test the rule of 3 with a link followed by attribute list like content.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__[A](u){target=\"_blank\"}__: x',\n+                '<p><strong><a href=\"u\">A</a>{target=\"_blank\"}</strong>: x</p>'\n+            )\n+\n+        def test_rejected_opener_is_original_run_length(self):\n+            \"\"\"Test that the original length of a partially consumed run is used for the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a_ __\"_: x',\n+                '<p>_<em>a</em> __\"_: x</p>'\n+            )\n+\n+        def test_unambiguous_closer_unaffected(self):\n+            \"\"\"Test that an unambiguous closer is not subject to the rule of 3.\"\"\"\n+\n+            self.assertMarkdownRenders(\n+                '__a \"_b\" c__ x',\n+                '<p>_<em>a \"<em>b\" c</em></em> x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context(self):\n+            \"\"\"Test that the unused part of a closing run is classified by what preceded the run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a__\"__\"_: x',\n+                '<p><em>a</em>_\"__\"_: x</p>'\n+            )\n+\n+        def test_remainder_classified_by_original_context_three(self):\n+            \"\"\"Test the unused part of a longer closing run.\"\"\"\n+\n+            self.check_markdown(\n+                '_a___\"_\"__: x',\n+                '<p><em>a</em>__\"_\"__: x</p>'\n+            )\n+\n+        def test_placeholder_treated_as_punctuation(self):\n+            \"\"\"Test that a placeholder from a different delimiter is still treated as punctuation.\"\"\"\n+\n+            self.check_markdown(\n+                '*test*_\"test\"_',\n+                '<p><em>test</em><em>\"test\"</em></p>'\n+            )\n+\n+        def test_ambiguous_closer_pairs_with_partially_consumed_opener(self):\n+            \"\"\"Test that the rule of 3 uses the original run length of a partially consumed opener.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*_**: x',\n+                '<p><em><em>a</em>_</em>*: x</p>'\n+            )\n+\n+        def test_ambiguous_closer_rejected_by_original_run_length(self):\n+            \"\"\"Test that the rule of 3 still rejects a pairing based on the original run lengths.\"\"\"\n+\n+            self.check_markdown(\n+                '**a*b**: x',\n+                '<p>*<em>a<em>b</em></em>: x</p>'\n+            )\n+\n \n class TestProcessorRemoval(TestCase):\n"
+      }
+    ],
+    "services": [],
+    "selected_by": "bm25",
+    "selection_reason": "rank 1 of 2 by bm25 (bm25(k1=1.5,b=0.75))",
+    "guided": false
+  },
+  "decision": {
+    "verdict": "NOT_DEMONSTRATED",
+    "reasons": [
+      "the test passed on both revisions, so it cannot detect the reported bug"
+    ],
+    "proves": [],
+    "does_not_prove": [
+      "markdown.markdown('__[A](u){target=\"_blank\"}__: x', extensions=['attr_list']) renders the link inside <strong> with target=\"_blank\"",
+      "the same input without attr_list",
+      "`__foo _bar__` and the other inputs without an attribute list"
+    ],
+    "next_action": "try one distinct candidate that covers the missing condition",
+    "missing_evidence": [],
+    "rules": "3",
+    "proof": [],
+    "versions": {
+      "workflow": "1",
+      "rules": "3",
+      "evidence_schema": "1",
+      "claim_fingerprint": "9557f1d874775a537d32fa0b273b454ec459a59c2290a8ae6d6e93e0203ad384"
+    }
+  },
+  "runs": [
+    {
+      "side": "baseline",
+      "repeat": 1,
+      "revision": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+      "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+      "test_file": "tests/test_syntax/inline/test_emphasis.py",
+      "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+      "overlay_digest": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+      "started_at": "2026-12-12T12:13:37.926+00:00",
+      "finished_at": "2026-12-12T12:13:46.104+00:00",
+      "duration_s": 8.178,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "36654c5a25bee34aa533e93b21760d115e36d67ca84bcf02b8cb7443124d621a"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+          "name": "test_commonmark",
+          "status": "passed",
+          "duration_s": 0.067,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/markdown/__init__.py",
+        "files": {
+          "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+          "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+          "__meta__.py": "355eb487499a8d6466c27877443758aa3ffaa1abee0e47a5c342674eab05af75",
+          "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+          "blockprocessors.py": "0522d16c4ddadc75e077e788912872ae8da45f6aa87169ed7b5f2a9a82e79ab8",
+          "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+          "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+          "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+          "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+          "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+          "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+          "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+          "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+          "extensions/fenced_code.py": "61a1d4e5b825530a3532f78e7eaebb7c82d2a785edd1abb66c286de1f5cba1c9",
+          "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+          "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+          "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+          "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+          "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+          "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+          "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+          "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+          "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+          "extensions/toc.py": "180266be023aa581d3e9a44033e2696507903f0a51159da4e9d86eed79fbb93c",
+          "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+          "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+          "inlinepatterns.py": "9c1d03053d6ec1c2ab0f6950e137538e2e5d8fe7b2aadd5e8d381bb51c49848e",
+          "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+          "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+          "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+          "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+          "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+          "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/baseline-1",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 1,
+      "revision": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+      "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+      "test_file": "tests/test_syntax/inline/test_emphasis.py",
+      "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+      "overlay_digest": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+      "started_at": "2026-12-12T12:13:48.898+00:00",
+      "finished_at": "2026-12-12T12:13:56.500+00:00",
+      "duration_s": 7.602,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "29fd17c51a50b23324a82d9e11a1e5c7e39d2c5f0846e5cfacc0b359d33a4913"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+          "name": "test_commonmark",
+          "status": "passed",
+          "duration_s": 0.044,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/markdown/__init__.py",
+        "files": {
+          "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+          "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+          "__meta__.py": "355eb487499a8d6466c27877443758aa3ffaa1abee0e47a5c342674eab05af75",
+          "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+          "blockprocessors.py": "0522d16c4ddadc75e077e788912872ae8da45f6aa87169ed7b5f2a9a82e79ab8",
+          "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+          "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+          "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+          "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+          "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+          "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+          "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+          "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+          "extensions/fenced_code.py": "61a1d4e5b825530a3532f78e7eaebb7c82d2a785edd1abb66c286de1f5cba1c9",
+          "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+          "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+          "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+          "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+          "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+          "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+          "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+          "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+          "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+          "extensions/toc.py": "180266be023aa581d3e9a44033e2696507903f0a51159da4e9d86eed79fbb93c",
+          "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+          "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+          "inlinepatterns.py": "35f1c45afbc3e901a470728b1e713d3aba39bfe9af2ec150bd7b51f38541b228",
+          "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+          "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+          "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+          "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+          "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+          "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-1",
+      "observations": []
+    },
+    {
+      "side": "baseline",
+      "repeat": 2,
+      "revision": "0bfd8c3efb728fd47e910a7564d80503f6dac9b8",
+      "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+      "test_file": "tests/test_syntax/inline/test_emphasis.py",
+      "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+      "overlay_digest": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+      "started_at": "2026-12-12T12:13:58.939+00:00",
+      "finished_at": "2026-12-12T12:14:07.456+00:00",
+      "duration_s": 8.517,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "8cb72636bc8218fc46d64078b3dd4586b8278dd3a8c80e659593333a57b84ee4"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+          "name": "test_commonmark",
+          "status": "passed",
+          "duration_s": 0.063,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/markdown/__init__.py",
+        "files": {
+          "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+          "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+          "__meta__.py": "355eb487499a8d6466c27877443758aa3ffaa1abee0e47a5c342674eab05af75",
+          "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+          "blockprocessors.py": "0522d16c4ddadc75e077e788912872ae8da45f6aa87169ed7b5f2a9a82e79ab8",
+          "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+          "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+          "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+          "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+          "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+          "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+          "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+          "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+          "extensions/fenced_code.py": "61a1d4e5b825530a3532f78e7eaebb7c82d2a785edd1abb66c286de1f5cba1c9",
+          "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+          "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+          "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+          "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+          "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+          "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+          "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+          "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+          "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+          "extensions/toc.py": "180266be023aa581d3e9a44033e2696507903f0a51159da4e9d86eed79fbb93c",
+          "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+          "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+          "inlinepatterns.py": "9c1d03053d6ec1c2ab0f6950e137538e2e5d8fe7b2aadd5e8d381bb51c49848e",
+          "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+          "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+          "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+          "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+          "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+          "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/baseline-2",
+      "observations": []
+    },
+    {
+      "side": "candidate",
+      "repeat": 2,
+      "revision": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+      "selector": "tests/test_syntax/inline/test_emphasis.py::TestCommonMark::test_commonmark",
+      "test_file": "tests/test_syntax/inline/test_emphasis.py",
+      "test_file_sha256": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+      "overlay_digest": "78e0118f7055b9c37f714d59dba025ffa659a7ee699874ecaef3484be6f51804",
+      "started_at": "2026-12-12T12:14:10.494+00:00",
+      "finished_at": "2026-12-12T12:14:18.658+00:00",
+      "duration_s": 8.163,
+      "exit_code": 0,
+      "timed_out": false,
+      "container_image": "python@sha256:cb33f7f771ecec2ef1225cf39b159591a040391bd73e4c01f00fdfc4c47611d2",
+      "xml_files": [
+        {
+          "name": "junit.xml",
+          "sha256": "56707ea9bdd8580df78e4ec963b529a4c487e844443220ece5689de43b298c6f"
+        }
+      ],
+      "outcomes": [
+        {
+          "classname": "tests.test_syntax.inline.test_emphasis.TestCommonMark",
+          "name": "test_commonmark",
+          "status": "passed",
+          "duration_s": 0.059,
+          "failure_type": null,
+          "failure_message": null,
+          "failure_location": null,
+          "failing_line": null,
+          "production_frames": [],
+          "trace_excerpt": null,
+          "assertion": null
+        }
+      ],
+      "imported_module": {
+        "file": "/tmp/rr-site/markdown/__init__.py",
+        "files": {
+          "__init__.py": "75fcf0c1da46f4bf102c43c1a4b14f207c7f04dd39e9a657a7dc5989f4f16085",
+          "__main__.py": "626bbf446d0a99f960da4bf7ab74684e5c0e75fb44512e5ccd7927b5ac6eee10",
+          "__meta__.py": "355eb487499a8d6466c27877443758aa3ffaa1abee0e47a5c342674eab05af75",
+          "blockparser.py": "8f80902265698aaee0f69cfcc02c6fcd3eb55ff4f68920235eea47264f0fdde0",
+          "blockprocessors.py": "0522d16c4ddadc75e077e788912872ae8da45f6aa87169ed7b5f2a9a82e79ab8",
+          "core.py": "b8fdb3a9eb5b6f139a50874f29f6e9b5ec4a6dcfba07da273c485800a4737d0d",
+          "extensions/__init__.py": "f73d6486c74a095ae6ac9ff619fc6d3c07630f717231ee6f842ef098ce0ef66d",
+          "extensions/abbr.py": "a1a7d8108ef9c924fdf2ef39060d599fe3a187a6e8c6b59cea79ab86b465afd7",
+          "extensions/admonition.py": "57b46c4c80da1155bf92d3d237bd9265e6a04a086467dd9c6188ccbbf4305375",
+          "extensions/attr_list.py": "7049a49eb61bfce94e59e5be69aa259bdb041e2a2965aca0c5829f9b706fd5ec",
+          "extensions/codehilite.py": "3187b579ef2bed0ece5af093ec96b3b45b55d289e2740ca1337ce6b0d65c5317",
+          "extensions/def_list.py": "3b8fd17e48fe615c254bdb8c96d7f00a526fd91f8c1700a36fa9a0c47dfae7b6",
+          "extensions/extra.py": "d6f95e4f6f3892e79de07401b45f372234ae989568d2ade783a3234e454d7cd4",
+          "extensions/fenced_code.py": "61a1d4e5b825530a3532f78e7eaebb7c82d2a785edd1abb66c286de1f5cba1c9",
+          "extensions/footnotes.py": "6bf0b957333399c41585aab38aee2aa8b15bf988cf3addfa5af449fbead44d56",
+          "extensions/legacy_attrs.py": "6494a38c726837f3d0f9980ba53a67428a067a865b2c0446a22b0aa55629d5a2",
+          "extensions/legacy_em.py": "e31f50c7e5f147991222269d460ff7a426bd17cc2bf2dc562a2a9b31ad0b273c",
+          "extensions/md_in_html.py": "e28812f4970e133f24b49be828c14e53bb62e289fdc281d2c31e7daed5a579ec",
+          "extensions/meta.py": "1ab6775ad1c89d925fa978f892f94e9149b3de1aa4c1eb2ae04fb802ae1432a4",
+          "extensions/nl2br.py": "e037f552e42810f1e35ade4412145899b836069cdceb91e7e04da7f3e30a7a52",
+          "extensions/sane_lists.py": "76d51863c957b4a9656d08c964e0d63108bb3712505dd9e9c1489f5b0a804294",
+          "extensions/smarty.py": "efdabc667936dc8dd8069347bf3b28eba0bd3e952704b6cf1bfefe1d03445138",
+          "extensions/tables.py": "fb23019f3a0f5afc038d435efb50fa4c6bfb36c5119bdc6b04b52d0d2a43beeb",
+          "extensions/toc.py": "180266be023aa581d3e9a44033e2696507903f0a51159da4e9d86eed79fbb93c",
+          "extensions/wikilinks.py": "cfdd5dbbe292e767b6da9101c5c0572e3d79eed7cadde9791b5ba95556db3a48",
+          "htmlparser.py": "caf8d97bcf231f9a7bbd8cec8144af0cdc66e73ebaab847d63376f4ddead1e5b",
+          "inlinepatterns.py": "35f1c45afbc3e901a470728b1e713d3aba39bfe9af2ec150bd7b51f38541b228",
+          "postprocessors.py": "bd30e317d0b1e125e562d51298780d77a4c822778ed4d5d98d3fc339b725780d",
+          "preprocessors.py": "a6ae4d9c72a4392550788a3e6a30be62de3892fc8c57dec3d381413905dcb493",
+          "serializers.py": "7cef1af99da20252c41686272d7b8697313ddb963e83e613dd2d5124655261fb",
+          "test_tools.py": "32d37871fdd93c3b5bf37c172d3a25fb7ab7688191224276cd6afa7ddf918151",
+          "treeprocessors.py": "bf575e7cb994079e4d9466565dc31ea102d852b1be3c5c922eea4a708c08dd48",
+          "util.py": "908fb0650fbaf1d35fb017a4f732bfffbbce98e6728dc076cb85da332a008b23"
+        }
+      },
+      "problems": [],
+      "status": "passed",
+      "failure_match": null,
+      "failure_match_reason": null,
+      "artifacts": "./attempt-1/candidate-2",
+      "observations": []
+    }
+  ]
+}

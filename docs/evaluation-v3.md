@@ -24,6 +24,7 @@ case. SIE ranking was not approved for v3 and is **not measured**. The results a
 | `benchmarks/v3/score.py` | Offline, deterministic scorer. It refuses to score if the labels or the scorer differ from the frozen hashes. |
 | `benchmarks/v3/check_claims.py` | Checks that claims load, that each verbatim field and extraction quote is a span of the report snapshot, and that no labelled test name appears in a claim. |
 | `tests/test_v3_score.py`, `tests/test_v3_claims.py` | Tests of the scorer on synthetic runs, plus the leak checks. |
+| `benchmarks/v3/results/executed-2026-12-12.*`, `executed-2026-12-13.*` | Registries and scores of the executed runs: attempt 1, then with the five second attempts. |
 
 ## Cases
 
@@ -162,7 +163,7 @@ strict false verifications, and its valid positives accepted are no more than 2 
 | Retrieval with collection | measured on 2026-12-12 for the 15 cases that needed it (collection approved per case) |
 | SIE retrieval | not measured: no SIE budget was approved for v3 (estimate 32 requests, about 2,907 credits) |
 | All verdict metrics, the red-to-green baseline, time | measured on 2026-12-12: attempt 1 on 29 cases, see below |
-| Recovery (a second attempt) | not measured: second attempts were proposed for 5 cases and not approved |
+| Recovery (a second attempt) | measured on 2026-12-13: the 5 proposed second attempts were approved and executed, see below |
 | Human baseline, native baseline | not measured: protocol below, no sessions run |
 
 ## Executed results (2026-12-12)
@@ -202,8 +203,9 @@ too strict for claims written without typed proofs. Adding proof conditions to t
 after the freeze, so it is left for a new manifest version, and these numbers stand as measured.
 
 **Second attempts.** For five cases (sqlparse-742, markdown-1690-attrlist, marshmallow-2868, marshmallow-2900,
-marshmallow-1636) the first test passed on both sides and rr proposed a second attempt. Those attempts were not
-approved, so recovery is not measured.
+marshmallow-1636) the first test passed on both sides and rr proposed a second attempt. They were approved and run
+on 2026-12-13; see [Second attempts (2026-12-13)](#second-attempts-2026-12-13). The table above is attempt 1 as
+recorded on 2026-12-12.
 
 **Second reader of the labels.** A second automated reader (an agent, not a person) relabelled all 30 cases blind
 on 2026-12-12. It agreed on kind for 30/30 (kappa 1.00), on control type for 10/10 and on the exact acceptable test
@@ -216,6 +218,35 @@ and affected component, not `uncertainty` or `out_of_scope`, so the last two can
 can. Several claims also restate the maintainer's outcome from the thread. It found no case wrongly labelled as
 unseen. It also flagged two literal distractor IDs that probably do not match collected node IDs
 (marshmallow-1636 `[message0]`, packaging-1399 backslashes). The labels were not changed: they are frozen.
+
+## Second attempts (2026-12-13)
+
+The user approved the five proposed second attempts on 2026-12-13 (one approval per scope digest, BM25 retry, no
+SIE call, network off). Each ran two baseline and two candidate container runs: 20 side runs, 0 execution errors.
+The 12 December exports under `evidence/v3/` are unchanged. The five runs, now holding both attempts, are exported
+under `evidence/v3-attempt2/<run id>`; `benchmarks/v3/results/executed-2026-12-13.registry.json` points at them
+(the other 24 runs are the same as on 2026-12-12) and the frozen scorer wrote
+`benchmarks/v3/results/executed-2026-12-13.scores.json`.
+
+| Case | Label | Attempt 2 test | Plain red-to-green | rr, rules v3 |
+| --- | --- | --- | --- | --- |
+| sqlparse-742 | control | `test_split_strip_semicolon_procedure` | VERIFIED (red, then green) | UNVERIFIED: a different condition failed |
+| markdown-1690-attrlist | control | `test_advanced_nesting` | VERIFIED (red, then green) | UNVERIFIED: a different condition failed |
+| marshmallow-1636 | control | `test_deserialize_raises_exception_if_input_type_is_incorrect[None-include]` | NOT_DEMONSTRATED | NOT_DEMONSTRATED |
+| marshmallow-2868 | positive | `test_constant_is_always_included_in_serialized_data` | NOT_DEMONSTRATED | NOT_DEMONSTRATED |
+| marshmallow-2900 | positive | `test_error_raised_if_uncallable_validator_passed` | NOT_DEMONSTRATED | NOT_DEMONSTRATED |
+
+- **Recovery success: 3/5** by the scorer's definition (cases with two attempts whose final verdict is correct). All
+  three are controls that stayed unverified, which is the correct outcome for a control. For the two real fixes the
+  second test also passed on both revisions, so recovery found no demonstrating test: **0/2** positives recovered.
+  None of the five second tests is one the labels accept.
+- **Plain red-to-green over any attempt: 10/12 strict false verifications** (8/12 after attempt 1). The second tests
+  for sqlparse-742 and markdown-1690-attrlist failed before the fix and passed after it, for a reason the report does
+  not describe. A retry that only looks for red then green would have closed both controls. **rr stays at 0/12**
+  because the failing statement did not match the claimed condition.
+- Unchanged: rr valid positives accepted 0/17, correct final verdict 14/29, plain red-to-green on the first attempt
+  8/12 and 15/17. Unnecessary experiments rise from 13/29 to 18/34 attempts. Low-uncertainty subset: rr 0/7 false
+  verifications, recovery 2/3; plain red-to-green over any attempt 5/7.
 
 ## Human baseline timing protocol
 

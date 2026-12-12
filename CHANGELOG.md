@@ -29,7 +29,10 @@ see `counts` in [`benchmarks/results/recheck.json`](benchmarks/results/recheck.j
 - Evaluation v3 on 30 unseen reports from five Python repositories, frozen before measurement
   ([`docs/evaluation-v3.md`](docs/evaluation-v3.md), `d1d5b9b`), and attempt 1 executed on 29 of them with approvals
   (`2dbb6be`). Rules v3 gave 0 of 12 strict false verifications (plain red-to-green: 8) but accepted 0 of 17 valid
-  positives (plain: 15), so two of the three declared thresholds are not met.
+  positives (plain: 15), so two of the three declared thresholds are not met. The five proposed second attempts ran
+  on 2026-12-13: no real fix recovered (0 of 2), and on two controls the second test went red then green, so plain
+  red-to-green over any attempt reaches 10 of 12 false verifications while rules v3 stay at 0 of 12
+  ([`docs/evaluation-v3.md`](docs/evaluation-v3.md#second-attempts-2026-12-13)).
 - Closure checks every run against its folder, its start and finish times, its approval time and the approved plan's
   scope digest; copied, retimed, stale or malformed runs leave their slot missing (`6d257d6`, `acca8c0`, `c92ac8f`).
 - Dashboard: a story-first landing page and a read-only console with one page per sidebar item (Overview, Decisions,

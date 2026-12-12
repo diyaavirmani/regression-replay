@@ -49,3 +49,28 @@ def test_the_documented_headline_numbers_are_the_scored_ones():
           f"{frac(plain['valid_positives_accepted'])} |"
     assert row in doc
     assert f"| Correct final verdict, strict | {frac(agg['correct_final_verdict_strict'])}" in doc
+
+
+def test_second_attempts_are_committed_scored_and_documented(tmp_path, monkeypatch):
+    """The five approved second attempts (2026-12-13) live in their own export, never overwrite the 12 December
+    files, regenerate byte for byte, and the documented recovery figures are the scored ones."""
+    monkeypatch.chdir(ROOT)
+    registry = json.loads((RESULTS / "executed-2026-12-13.registry.json").read_text(encoding="utf-8"))
+    listed = {line.split("  ", 1)[1] for line in
+              (ROOT / "benchmarks" / "evidence.sha256").read_text(encoding="utf-8").splitlines()}
+    second = [e["run_dir"] for e in registry["runs"] if e["run_dir"] and e["run_dir"].startswith("evidence/v3-attempt2/")]
+    assert len(second) == 5
+    for run_dir in second:
+        for name in ("report.json", "events.jsonl", "attempt-1/attempt.json", "attempt-2/attempt.json"):
+            assert f"{run_dir}/{name}" in listed, f"{run_dir}/{name}"
+        assert f"evidence/v3/{run_dir.rsplit('/', 1)[1]}/report.json" in listed
+    out = tmp_path / "scores.json"
+    score.main(["--runs", str(RESULTS / "executed-2026-12-13.registry.json"), "--out", str(out)])
+    assert out.read_bytes().replace(b"\r\n", b"\n") == (RESULTS / "executed-2026-12-13.scores.json").read_bytes()
+    agg = json.loads(out.read_text(encoding="utf-8"))["groups"]["executed-bm25#1"]["aggregate"]["all"]
+    frac = lambda m: f"{m['numerator']}/{m['denominator']}"  # noqa: E731
+    doc = (ROOT / "docs" / "evaluation-v3.md").read_text(encoding="utf-8")
+    assert f"**Recovery success: {frac(agg['recovery_success'])}**" in doc
+    plain_any = agg["red_to_green_baseline"]["plain_any"]["false_verification_strict"]
+    assert f"**Plain red-to-green over any attempt: {frac(plain_any)} strict false verifications**" in doc
+    assert f"**rr stays at {frac(agg['false_verification_strict'])}**" in doc

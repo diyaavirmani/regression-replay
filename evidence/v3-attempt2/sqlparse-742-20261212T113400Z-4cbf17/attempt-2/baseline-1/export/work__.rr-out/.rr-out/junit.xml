@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.190" timestamp="2026-12-12T18:33:01.509210+00:00" hostname="0536fca3faf4"><testcase classname="tests.test_split" name="test_split_strip_semicolon_procedure" time="0.001"><failure message="TypeError: split() got an unexpected keyword argument 'strip_semicolon'">load_file = &lt;function load_file.&lt;locals&gt;.make_load_file at 0x7fc4cc9172e0&gt;
+
+    def test_split_strip_semicolon_procedure(load_file):
+&gt;       stmts = sqlparse.split(load_file('mysql_handler.sql'),
+                               strip_semicolon=True)
+E       TypeError: split() got an unexpected keyword argument 'strip_semicolon'
+
+tests/test_split.py:192: TypeError</failure></testcase></testsuite></testsuites>

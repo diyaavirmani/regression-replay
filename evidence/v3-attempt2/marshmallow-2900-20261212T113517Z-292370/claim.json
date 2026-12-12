@@ -1,0 +1,26 @@
+{
+  "repository": "marshmallow-code/marshmallow",
+  "source_url": "https://github.com/marshmallow-code/marshmallow/issues/2900",
+  "issue_title": "`fields.Constant` with `required=True` flag raised `load_default` warning",
+  "reported_symptom": "The fix from #2894 now triggers the validation failure in https://github.com/marshmallow-code/marshmallow/blob/2a3812d5049c83e98db60a0869919521f97cd77d/src/marshmallow/fields.py#L216",
+  "triggering_input": "I have a schema containing a `Constant`, with `required=True` set, as the schema is ultimately exported to an OpenAPI spec, and the field must be marked as `required` there.",
+  "expected_behavior": "Not stated in the report: a schema with a fields.Constant field that has required=True can be declared and loaded, as before #2894.",
+  "affected_component": "marshmallow.fields.Constant with required=True (Field.__init__ load_default check)",
+  "expected_failure": {
+    "observable": "exception_raised",
+    "exception_types": [
+      "ValueError"
+    ],
+    "assertion_terms": [],
+    "conditions": []
+  },
+  "observable_assertion": "declaring fields.Constant(..., required=True) in a schema does not raise, and loading it returns the constant",
+  "uncertainty": [
+    "The report names no exception type; the linked line fields.py#L216 at 2a3812d5 raises ValueError(\"'load_default' must not be set for required fields.\"), read from that link, not from the fix."
+  ],
+  "clarification_required": null,
+  "out_of_scope": [
+    "Constant(None) loading (#2868)"
+  ],
+  "proof": null
+}
