@@ -144,4 +144,3 @@ def test_doubt_far_negation_and_mentions_of_other_issues_record_nothing(text):
 def test_plain_statements_about_the_comment_s_own_case_still_count(text):
     sc, = comment_scenarios(doc(text + CODE, 2, "bob"))
     assert sc.extraction["unrelated_evidence"]["basis"] == "statement"
-
