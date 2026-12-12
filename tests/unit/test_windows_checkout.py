@@ -116,3 +116,22 @@ def test_one_changed_byte_in_a_copied_junit_file_fails_the_proof(crlf_clone):
     assert "MISMATCH:" in proc.stderr
     assert "humanize-354-20261204T094750Z-4c84ae attempt 1: candidate run 1: junit.xml does not match its recorded " \
            "SHA-256" in proc.stderr
+
+
+@pytest.mark.parametrize("rel, old, new, message", [
+    # report.json feeds the evidence index and the dashboard's run verdicts
+    ("evidence/kestra-231-blind-bm25-20261204T101745Z-807013/report.json", b'"final_verdict": "UNVERIFIED"',
+     b'"final_verdict": "VERIFIED"', "report.json does not match its SHA-256 in benchmarks/evidence.sha256"),
+    # one LF replaced by CR in the committed results, invisible to a text-mode comparison
+    ("benchmarks/results/recheck.json", b"\n", b"\r", "benchmarks/results/recheck.json is missing or differs"),
+])
+def test_a_changed_record_or_result_fails_the_proof(crlf_clone, rel, old, new, message):
+    copy = crlf_clone.parent / f"negative copy {Path(rel).name}"
+    shutil.copytree(crlf_clone, copy, ignore=shutil.ignore_patterns(".git"))
+    target = copy / rel
+    data = target.read_bytes()
+    assert old in data
+    target.write_bytes(data.replace(old, new, 1))
+    proc = _proof(copy)
+    assert proc.returncode != 0, proc.stdout[-3000:]
+    assert message in proc.stderr
