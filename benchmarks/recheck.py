@@ -64,7 +64,7 @@ RECHECKED = [
 
 
 def load_claim(path: Path) -> Claim:
-    return Claim.model_validate(tomllib.loads(path.read_text()))
+    return Claim.model_validate(tomllib.loads(path.read_text(encoding="utf-8")))
 
 
 def query_claims() -> dict[str, Path]:
@@ -75,18 +75,18 @@ def recheck_registry(store: SourceStore) -> tuple[list[dict], list[str]]:
     failures: list[str] = []
     rows = []
     claims = query_claims()
-    for entry in json.loads((ROOT / "benchmarks" / "runs.json").read_text())["runs"]:
+    for entry in json.loads((ROOT / "benchmarks" / "runs.json").read_text(encoding="utf-8"))["runs"]:
         run_dir = ROOT / "evidence" / entry["run_id"]
         try:
             meta = {r["attempt_number"]: r for r in evaluate.evidence_rows(entry)}
         except (ValueError, KeyError, OSError) as exc:  # evidence_rows reproduces each recorded verdict with rules v1
             failures.append(f"{entry['run_id']}: {exc}")
             meta = {}
-        plan = json.loads((run_dir / "plan.json").read_text())
+        plan = json.loads((run_dir / "plan.json").read_text(encoding="utf-8"))
         current = claims.get(entry["query_id"])
         for path in sorted(run_dir.glob("attempt-*/attempt.json")):
             number = int(path.parent.name.split("-")[1])
-            record = json.loads(path.read_text())
+            record = json.loads(path.read_text(encoding="utf-8"))
             stored_runs = [SideRun.model_validate(r) for r in record["runs"]]
             reproduced = rules_v1.decide(Claim.model_validate(plan["claim"]), stored_runs).verdict
             if reproduced != record["decision"]["verdict"]:
@@ -176,7 +176,7 @@ def kestra_diagnostic(spec: dict, store: SourceStore) -> tuple[dict, list[str]]:
     for k, rec in spec["recordings"].items():
         r = recheck_attempt(ROOT / "evidence" / rec["run_id"], rec["attempt"], store, profiles=ROOT / "profiles")
         recordings[k] = {**rec, "selected_test": json.loads((ROOT / "evidence" / rec["run_id"] / f"attempt-{rec['attempt']}" /
-                                                              "attempt.json").read_text())["attempt"]["selector"],
+                                                              "attempt.json").read_text(encoding="utf-8"))["attempt"]["selector"],
                          "evidence_path": f"evidence/{rec['run_id']}/attempt-{rec['attempt']}",
                          "test_source": f"evidence/sources/{r.source}" if r.source else None,
                          "assertion": r.assertion, "runs": [{k2: x[k2] for k2 in ("side", "repeat", "status")} for x in r.runs],
@@ -223,7 +223,7 @@ def synthetic_diagnostic(spec: dict) -> tuple[dict, list[str]]:
 def compute() -> tuple[dict, list[str]]:
     store = SourceStore(ROOT / "evidence" / "sources")
     rows, failures = recheck_registry(store)
-    spec = json.loads((ROOT / "benchmarks" / "diagnostics.json").read_text())
+    spec = json.loads((ROOT / "benchmarks" / "diagnostics.json").read_text(encoding="utf-8"))
     kestra, f1 = kestra_diagnostic(spec["kestra-231"], store)
     synth, f2 = synthetic_diagnostic(spec["synthetic"])
     failures += f1 + f2
@@ -338,14 +338,14 @@ def main() -> int:
     print(report(data))
     if args.readme:
         readme = ROOT / "README.md"
-        text = _replace(_replace(readme.read_text(), README_MATRIX, readme_matrix(data)), README_RESULTS, readme_results(data))
-        readme.write_text(text)
+        text = _replace(_replace(readme.read_text(encoding="utf-8"), README_MATRIX, readme_matrix(data)), README_RESULTS, readme_results(data))
+        readme.write_text(text, encoding="utf-8", newline="\n")
     text = json.dumps(data, indent=2, sort_keys=True) + "\n"
     if args.write:
-        OUT.write_text(text)
-        print(f"\nwrote {OUT.relative_to(ROOT)}")
-    elif not OUT.exists() or OUT.read_text() != text:
-        failures.append(f"{OUT.relative_to(ROOT)} is missing or differs from a fresh recomputation "
+        OUT.write_text(text, encoding="utf-8", newline="\n")
+        print(f"\nwrote {OUT.relative_to(ROOT).as_posix()}")
+    elif not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
+        failures.append(f"{OUT.relative_to(ROOT).as_posix()} is missing or differs from a fresh recomputation "
                         "(run: python benchmarks/recheck.py --write, and review the diff)")
     if failures:
         print("\nMISMATCH:\n  " + "\n  ".join(failures), file=sys.stderr)

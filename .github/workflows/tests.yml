@@ -48,4 +48,6 @@ jobs:
       - name: Offline recompute of every recorded replay (the documented one-command proof)
         run: python benchmarks/recheck.py
       - run: git config --global user.email ci@example.invalid && git config --global user.name ci
+        if: success() || failure()
       - run: python -m pytest -q
+        if: success() || failure()
