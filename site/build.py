@@ -59,16 +59,25 @@ EXPERIMENTAL_CAPABILITIES = {"structured_extraction", "classification"}
 
 
 
-def _load_coverage():
-    """investigate/coverage.py uses only the standard library; it is loaded by path so the build needs no install."""
+def _load_coverage(name: str = "coverage"):
+    """investigate/coverage.py and decision.py use only the standard library; they are loaded by path so the build
+    needs no install."""
     import importlib.util
-    spec = importlib.util.spec_from_file_location("rr_coverage", ROOT / "src/regression_replay/investigate/coverage.py")
+    spec = importlib.util.spec_from_file_location(f"rr_{name}", ROOT / f"src/regression_replay/investigate/{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
 COVERAGE = _load_coverage()
+DECISION = _load_coverage("decision")
+# The decision record (regenerated/decision.json, schema rr.decision/1) as the dashboard receives it: per issue, the
+# status, the suggested action, closure and the evidence they rest on. Every other per-issue figure must agree with it.
+DECISION_FIELDS = ("number", "title", "url", "recorded_state", "status", "status_label", "action", "closure",
+                   "review_required", "review_reasons", "follow_up_actions", "reasons", "remaining_checks", "contradictions",
+                   "unrelated_scenarios", "uncovered_scenarios", "scenarios", "attribution", "dispute")
+EVIDENCE_FIELDS = ("planned", "complete", "required_experiments", "planned_observations", "settled_observations",
+                   "valid_observations", "stages", "repeats_by_version", "inconsistent", "uncomparable")
 ISSUE_FIELDS = ("number", "title", "url", "recorded_state", "discovered_by", "discovery_label", "relationships", "ranks",
                 "scores", "after_merge", "reproduction_info", "scenarios", "experiments", "counts", "planned", "observed",
                 "valid_evidence", "coverage", "gaps", "controls_changed", "action", "secondary_actions", "reasons", "group",
@@ -467,7 +476,7 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
                   "digest": x.get("scope_digest")} for x in load(d / "approvals.json")] \
         if (d / "approvals.json").exists() else []
     perspectives = sorted(p.name for p in case.iterdir() if (p / "report.html").exists())
-    coverage, regenerated = v2_coverage(d, base, inv, out, plan)
+    coverage, regenerated, decision = v2_coverage(d, base, inv, out, plan)
     runs = [(rel(p.parent) + "/", load(p)) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
     return {
         "key": key, "slug": slug, "perspective": perspective, "created_at": inv.get("created_at"),
@@ -484,7 +493,7 @@ def v2_case(key: str, slug: str, perspective: str = "after_merge") -> dict:
         "experiments_per_run": sorted({len({o.get("experiment_id") for o in r.get("observations", [])}) for _, r in runs}),
         "recommendations": recs, "drafts": drafts, "versions": versions, "runs": out.get("runs"),
         "executed": out.get("executed"), "sie_summary": inv["sie"]["summary"], "sie_calls": calls,
-        "approvals": approvals, "coverage": coverage, "regenerated": regenerated,
+        "approvals": approvals, "coverage": coverage, "regenerated": regenerated, "decision": decision,
         "focus": focus_issue(d, base, inv, coverage),
         "plan": {k: plan.get(k) for k in ("image", "limits", "repeats", "max_repeats", "time_budget_s",
                                           "max_executions", "test_file_sha256", "operations", "notes")},
@@ -737,19 +746,31 @@ def recheck(tracked: set[str] | None, commit: str | None) -> dict | None:
             "changed": sum(1 for a in attempts if a["changed"]), "attempts": attempts, "matrix": matrix}
 
 
-def v2_coverage(d: Path, base: str, inv: dict, out: dict, plan: dict) -> tuple[dict, dict]:
-    """The coverage summary and the regenerated drafts for one investigation. The committed regenerated/coverage.json
-    must match a fresh computation from the recorded files, or the build stops: the dashboard never shows stale totals."""
+def v2_coverage(d: Path, base: str, inv: dict, out: dict, plan: dict) -> tuple[dict, dict, dict]:
+    """The coverage summary, the regenerated drafts and the decision record for one investigation. The committed
+    regenerated/coverage.json must match a fresh computation from the recorded files, and regenerated/decision.json
+    must give every issue the action its recommendation names, or the build stops: the dashboard never shows stale
+    totals or two answers for one issue."""
     regen = d / "regenerated"
-    if not (regen / "coverage.json").exists() or not (regen / "recommendations.json").exists():
+    if not all((regen / name).exists() for name in ("coverage.json", "recommendations.json", "decision.json")):
         raise SystemExit(f"{rel(regen)} is missing; run python benchmarks/v2/regenerate.py")
     stored = load(regen / "coverage.json")
     recs = load(regen / "recommendations.json")["recommendations"]
     runs = [load(p) for p in sorted((d / "executions").glob("*/run-*/run.json"))]
     times = {i["number"]: i["recorded_state"].get("retrieved_at") for i in stored["issues"]}
-    fresh = COVERAGE.summarise(inv, out, recs, runs, plan, times)
+    approvals = load(d / "approvals.json") if (d / "approvals.json").exists() else []
+    fresh = COVERAGE.summarise(inv, out, recs, runs, plan, times, ledger=DECISION.ledger(inv, plan, runs, approvals))
     if fresh["counts"] != stored["counts"] or [i["coverage"] for i in fresh["issues"]] != [i["coverage"] for i in stored["issues"]]:
         raise SystemExit(f"{rel(regen)} is stale; run python benchmarks/v2/regenerate.py")
+    dec = load(regen / "decision.json")
+    main: dict = {}
+    for r in recs:
+        if r.get("issue") is not None:
+            main.setdefault(r["issue"], r["action"])
+    if dec.get("schema") != DECISION.SCHEMA or main != {i["number"]: i["action"] for i in dec["issues"]} \
+            or [i["number"] for i in dec["issues"]] != [i["number"] for i in stored["issues"]] \
+            or dec["counts"]["closure_supported"] != stored["counts"]["closure_supported"]:
+        raise SystemExit(f"{rel(regen)}/decision.json disagrees with its recommendations; run python benchmarks/v2/regenerate.py")
     if fresh["checks"]:
         raise SystemExit(f"{rel(regen)}: inconsistent coverage: {'; '.join(fresh['checks'])}")
     drafts = {}
@@ -760,8 +781,13 @@ def v2_coverage(d: Path, base: str, inv: dict, out: dict, plan: dict) -> tuple[d
                 "issues": [{k: i.get(k) for k in ISSUE_FIELDS} for i in stored["issues"]]}
     regenerated = {"drafts": drafts, "folder": base + "regenerated/", "summary": base + "regenerated/summary.md",
                    "coverage": base + "regenerated/coverage.json", "recommendations": base + "regenerated/recommendations.json",
-                   "label": stored.get("label")}
-    return coverage, regenerated
+                   "decision": base + "regenerated/decision.json", "label": stored.get("label")}
+    decision = {k: dec.get(k) for k in ("schema", "label", "scope_status", "incomplete_issues", "approval", "plan", "checks",
+                                        "checks_skipped", "execution", "consistency", "counts", "note")} | {
+        "path": base + "regenerated/decision.json", "status_labels": dict(DECISION.STATUS),
+        "issues": [{k: i[k] for k in DECISION_FIELDS} | {"evidence": {k: i["evidence"][k] for k in EVIDENCE_FIELDS}}
+                   for i in dec["issues"]]}
+    return coverage, regenerated, decision
 
 
 # ---------------------------------------------------------------------------------------------- results and safety

@@ -13,7 +13,7 @@ A reply may only say that something was reproduced, run or verified when the rec
 Each reply has a short body (reported behaviour, what was tested, the before and after result with versions, the
 next action, the uncertainty and evidence links) and the full measurements in a collapsed ``<details>`` block.
 
-With a decision record (decision.py, as finalize() writes it) the reply follows that issue's status: incomplete
+Every reply is written from the issue's entry in the decision record (decision.py; there is no other path): incomplete
 required evidence, mixed evidence from the discussion, intermittent repeats and partial resolution each get their
 own wording; counts are the actual valid repeats per version ("1 of 2"), never the planned number; and the PR is
 credited with a fix only when its own parent showed the symptom and its merge commit the expected behaviour.
@@ -25,6 +25,7 @@ from typing import Callable
 
 from ..text import md_code, md_text, safe_url
 from .coverage import CLOSURE, OUR_LIMITATION
+from .decision import RUN_PLANNED
 
 KINDS = {
     "reproduced_and_resolved": "Reproduced and resolved",
@@ -40,17 +41,14 @@ KINDS = {
     "already_closed_review": "Already closed: review recommended",
     "already_closed": "Already closed in the recorded snapshot",
     "not_reproduced": "Not reproduced",
-}
-# Kinds that only a decision record produces. Kept apart from KINDS, whose list is printed in the historical
-# regenerated summaries, so those recorded outputs stay byte-identical.
-DECISION_KINDS = {
     "evidence_incomplete": "Evidence incomplete: partial execution",
     "mixed_evidence": "Mixed evidence: review required",
     "intermittent": "Intermittent: review required",
     "partial_resolution": "Partial resolution: review required",
     "resolved_before_pr": "Already working before this PR",
 }
-LABELS = {**KINDS, **DECISION_KINDS}
+# kinds that already say there is no usable result, so an "evidence incomplete" modifier would only repeat them
+NO_RESULT_KINDS = ("no_execution", "infrastructure_failure", "invalid_evidence")
 DECISION_STATUS_KIND = {"partial_execution": "evidence_incomplete", "mixed_evidence": "mixed_evidence",
                         "intermittent": "intermittent", "partial_resolution": "partial_resolution",
                         "resolved_before_pr": "resolved_before_pr"}
@@ -238,9 +236,10 @@ def actual_counts(evidence: dict, vname) -> str:
 
 
 def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
-            link: Callable[[str], str] | None = None, decision: dict | None = None, synthetic: dict | None = None) -> dict:
-    """The draft for one selected issue: ``{"kind", "modifiers", "labels", "text"}``. ``decision`` is this issue's
-    entry in the decision record; ``synthetic`` the record's counterfactual label, if any."""
+            link: Callable[[str], str] | None = None, *, decision: dict, synthetic: dict | None = None) -> dict:
+    """The draft for one selected issue: ``{"kind", "modifiers", "labels", "text"}``. ``issue`` is the issue's coverage
+    (coverage.py), ``decision`` its entry in the decision record (required: a draft never states a status, a count or
+    a closure the record does not hold) and ``synthetic`` the record's counterfactual label, if any."""
     link = link or (lambda path: path)
     project = project_name(record.get("repository", ""))
     pr = (record.get("pr") or {}).get("number")
@@ -252,11 +251,14 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
     mine = {o.get("experiment_id") or o["scenario_id"]: o for o in outcomes if o["scenario_id"].startswith(f"i{n}_")}
     roles = {e["id"]: e["role"] for e in issue["experiments"]}
     kind, modifiers = classify(issue, outcomes, runs_total)
-    if decision is not None:
-        kind = DECISION_STATUS_KIND.get(decision["status"], kind)
-        if decision["evidence"]["planned"] and not decision["evidence"]["complete"] and kind != "evidence_incomplete":
-            modifiers.append("evidence_incomplete")
-    attr = (decision or {}).get("attribution") or {}
+    kind = DECISION_STATUS_KIND.get(decision["status"], kind)
+    if decision["evidence"]["planned"] and not decision["evidence"]["complete"] \
+            and kind not in ("evidence_incomplete",) + NO_RESULT_KINDS:
+        modifiers.append("evidence_incomplete")
+    if decision["action"] == RUN_PLANNED and "already_closed_review" in modifiers:
+        # withheld until the planned runs are complete: nothing here is a reason to review the closure yet
+        modifiers[modifiers.index("already_closed_review")] = "already_closed"
+    attr = decision.get("attribution") or {}
 
     def vname(label: str) -> str:
         return version_name(vby.get(label, {"label": label}), project, pr)
@@ -292,7 +294,7 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
         later = [vname(v["version"]) for v in fixed if v is not fix_v and vby[v["version"]].get("kind") == "release"]
         para.append(f"We reproduced the reported behaviour on {vname(before['version'])}, where {invocation(exp)} "
                     f"{value_phrase((before.get('observed') or [''])[0])}.")
-        if fix_v and (decision is None or attr.get("merge") == "fixed_by_pr"):
+        if fix_v and attr.get("merge") == "fixed_by_pr":
             para.append(f"After PR #{pr}, the same configuration {value_phrase((fix_v.get('observed') or [''])[0])}"
                         + (f", and so did {_join(later)}." if later else "."))
         elif fix_v:
@@ -508,10 +510,10 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
         ev = decision["evidence"]
         uncertainty.append(f"Required evidence is incomplete ({ev['settled_observations']} of {ev['planned_observations']} "
                            "planned observations have a valid result).")
-    if decision is not None and decision["evidence"]["remaining_checks"]:
+    if decision["evidence"]["remaining_checks"] and kind not in NO_RESULT_KINDS:  # those already say: run it again
         uncertainty.append("Missing: " + "; ".join(md_text(c, 200) for c in decision["evidence"]["remaining_checks"][:3])
                            + ("." if len(decision["evidence"]["remaining_checks"]) <= 3 else "; and more."))
-    if decision is not None and decision["contradictions"] and kind != "mixed_evidence":
+    if decision["contradictions"] and kind != "mixed_evidence":
         uncertainty.append("Mixed evidence: " + "; ".join(f"`{c['scenario_id']}` ({c['origin']}) is {c['state']}"
                                                          for c in decision["contradictions"][:3]) + ".")
     if "behaviour_change_via_control" in modifiers:
@@ -523,9 +525,8 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
         uncertainty.append(f"The issue was already closed in the recorded snapshot{when}; "
                            + ("the evidence above suggests reviewing that decision or its explanation."
                               if decisive else "nothing here confirms or contradicts that decision."))
-    if issue["valid_evidence"]:
-        uncertainty.append(actual_counts(decision["evidence"], vname) if decision is not None else
-                           f"Each version is an exact commit, run {_repeats_text(issue, versions)} in an isolated, offline container.")
+    if issue["valid_evidence"] and actual_counts(decision["evidence"], vname):
+        uncertainty.append(actual_counts(decision["evidence"], vname))
 
     evidence = [f"[investigation record]({link('investigation.json')})"]
     if issue["observed"]:
@@ -541,14 +542,8 @@ def compose(issue: dict, record: dict, outcomes: list[dict], runs_total: int,
     if synthetic:
         body.append(f"_Synthetic counterfactual ({md_text(synthetic.get('label', ''), 80)}): computed from a modified copy "
                     "of recorded evidence for testing; not a recorded result._")
-    labels = [LABELS[kind]] + [LABELS[m] for m in modifiers]
+    labels = [KINDS[kind]] + [KINDS[m] for m in modifiers]
     return {"kind": kind, "modifiers": modifiers, "labels": labels, "text": "\n\n".join(body).strip() + "\n"}
-
-
-def _repeats_text(issue: dict, versions: list[dict]) -> str:
-    planned = issue["counts"]["planned_observations"]
-    per = planned // max(1, issue["counts"]["planned_experiments"] * max(1, len(versions)))
-    return "once" if per == 1 else "twice" if per == 2 else f"{per} times"
 
 
 def _details(issue: dict, mine: dict, exps: dict, scen: dict, vname) -> str:

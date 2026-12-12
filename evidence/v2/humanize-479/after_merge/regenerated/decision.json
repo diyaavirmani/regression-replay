@@ -1,0 +1,285 @@
+{
+ "approval": {
+  "approved": true,
+  "approved_by": [
+   "Diya Virmani"
+  ],
+  "checked": true,
+  "scope_digest": "d2c3a8166f15051974e6f418fe3f389c0252de61e309bf6547ad85fd6012d3bf"
+ },
+ "checks": [
+  "version",
+  "repeat",
+  "duplicate",
+  "conflict",
+  "revision",
+  "digest",
+  "environment",
+  "test_file",
+  "approval"
+ ],
+ "checks_skipped": [],
+ "consistency": {},
+ "counts": {
+  "attribution": {
+   "already_working_before_pr": 0,
+   "changed_by_pr": 0,
+   "fixed_by_pr": 0,
+   "mixed": 0,
+   "no_change": 0,
+   "not_applicable": 1,
+   "regressed_by_pr": 0,
+   "still_broken": 0,
+   "unknown": 0
+  },
+  "closure_supported": 0,
+  "closure_withheld": 1,
+  "control_not_preserved": 0,
+  "incomplete_evidence": 0,
+  "insufficient_evidence": 0,
+  "insufficient_information": 0,
+  "intermittent": 0,
+  "mixed_evidence": 0,
+  "needs_clarification": 1,
+  "not_executable": 0,
+  "not_executed": 0,
+  "not_reproduced": 0,
+  "partial_execution": 0,
+  "partial_resolution": 0,
+  "resolved_before_pr": 0,
+  "review_required": 1,
+  "selected": 1,
+  "still_reproducible": 0,
+  "verified_resolution": 0,
+  "with_contradictions": 0
+ },
+ "execution": {
+  "accepted_observations": 130,
+  "accepted_runs": 10,
+  "completed_observations": 130,
+  "duplicate_runs": [],
+  "planned_observations": 130,
+  "planned_runs": 10,
+  "recorded_observations": 130,
+  "recorded_runs": 10,
+  "rejected_observations": [],
+  "rejected_runs": [],
+  "runs_without_problems": 10,
+  "settled_observations": 130,
+  "started_runs": 10,
+  "status": "complete"
+ },
+ "incomplete_issues": [],
+ "investigation": {
+  "perspective": "after_merge",
+  "pr": 479,
+  "repository": "python-humanize/humanize",
+  "scope_digest": "d2c3a8166f15051974e6f418fe3f389c0252de61e309bf6547ad85fd6012d3bf"
+ },
+ "issues": [
+  {
+   "action": "Clarify intended behaviour",
+   "attribution": {
+    "basis": "the scenario is NEEDS_CLARIFICATION, so there is no defined symptom-to-expected transition to attribute",
+    "controls": [],
+    "later_changes": [],
+    "merge": "not_applicable",
+    "merge_commit": {
+     "complete": true,
+     "executions": 2,
+     "observed": [
+      "raised OverflowError: cannot convert float infinity to integer"
+     ],
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "status": "REPRODUCED",
+     "version": "fix"
+    },
+    "older_failures": [
+     "4.15.0",
+     "4.16.0"
+    ],
+    "parent": {
+     "complete": true,
+     "executions": 2,
+     "observed": [
+      "raised OverflowError: cannot convert float infinity to integer"
+     ],
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "status": "REPRODUCED",
+     "version": "pre-fix"
+    }
+   },
+   "closure": "withheld",
+   "contradictions": [],
+   "dispute": {
+    "contradictions": [],
+    "disputed": false,
+    "fix_claims": [],
+    "note": ""
+   },
+   "evidence": {
+    "complete": true,
+    "inconsistent": [],
+    "missing": [],
+    "planned": true,
+    "planned_observations": 60,
+    "remaining_checks": [],
+    "repeats_by_version": {
+     "4.15.0": {
+      "planned": 2,
+      "valid": 2
+     },
+     "4.16.0": {
+      "planned": 2,
+      "valid": 2
+     },
+     "4.17.0": {
+      "planned": 2,
+      "valid": 2
+     },
+     "fix": {
+      "planned": 2,
+      "valid": 2
+     },
+     "pre-fix": {
+      "planned": 2,
+      "valid": 2
+     }
+    },
+    "required_experiments": 6,
+    "settled_observations": 60,
+    "stages": {
+     "completed": 60,
+     "consistent": 60,
+     "planned": 60,
+     "started": 60,
+     "valid": 60
+    },
+    "uncomparable": [],
+    "valid_observations": 60
+   },
+   "follow_up_actions": [],
+   "number": 524,
+   "reasons": [
+    "the expected behaviour is not defined or is disputed in the sources",
+    "observed 4.15.0: raised OverflowError: cannot convert float infinity to integer; 4.16.0: raised OverflowError: cannot convert float infinity to integer; pre-fix: raised OverflowError: cannot convert float infinity to integer; fix: raised OverflowError: cannot convert float infinity to integer; 4.17.0: raised OverflowError: cannot convert float infinity to integer"
+   ],
+   "recorded_state": "open",
+   "remaining_checks": [],
+   "review_reasons": [],
+   "review_required": true,
+   "scenarios": [
+    {
+     "attribution": "not_applicable",
+     "evidence": "complete",
+     "expected": "returns 'inf'",
+     "experiment_id": "i524_s1",
+     "material": true,
+     "origin": "report",
+     "role": "control",
+     "scenario_id": "i524_s1",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "INCONCLUSIVE",
+     "symptom": null,
+     "unrelated_reason": null
+    },
+    {
+     "attribution": "not_applicable",
+     "evidence": "complete",
+     "expected": "returns 'nan'",
+     "experiment_id": "i524_s2",
+     "material": true,
+     "origin": "report",
+     "role": "control",
+     "scenario_id": "i524_s2",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "PRESERVED",
+     "symptom": null,
+     "unrelated_reason": null
+    },
+    {
+     "attribution": "not_applicable",
+     "evidence": "complete",
+     "expected": null,
+     "experiment_id": "i524_s3",
+     "material": true,
+     "origin": "report",
+     "role": "scenario",
+     "scenario_id": "i524_s3",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "NEEDS_CLARIFICATION",
+     "symptom": "raises OverflowError",
+     "unrelated_reason": null
+    },
+    {
+     "attribution": "not_applicable",
+     "evidence": "complete",
+     "expected": "returns 'nan'",
+     "experiment_id": "i524_s4",
+     "material": true,
+     "origin": "report",
+     "role": "control",
+     "scenario_id": "i524_s4",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "PRESERVED",
+     "symptom": null,
+     "unrelated_reason": null
+    },
+    {
+     "attribution": "not_applicable",
+     "evidence": "complete",
+     "expected": null,
+     "experiment_id": "i524_s5",
+     "material": true,
+     "origin": "report",
+     "role": "scenario",
+     "scenario_id": "i524_s5",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "NEEDS_CLARIFICATION",
+     "symptom": "raises OverflowError",
+     "unrelated_reason": null
+    },
+    {
+     "attribution": "not_applicable",
+     "evidence": "complete",
+     "expected": "returns 'nan'",
+     "experiment_id": "i524_s6",
+     "material": true,
+     "origin": "report",
+     "role": "control",
+     "scenario_id": "i524_s6",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "PRESERVED",
+     "symptom": null,
+     "unrelated_reason": null
+    }
+   ],
+   "status": "needs_clarification",
+   "status_label": "Expected behaviour disputed",
+   "title": "naturaltime() and precisedelta() raise OverflowError on float('inf'), unlike naturaldelta()",
+   "uncovered_scenarios": [],
+   "unrelated_scenarios": [],
+   "url": "https://github.com/python-humanize/humanize/issues/524"
+  }
+ ],
+ "label": "REGENERATED. Recomputed from the recorded evidence by benchmarks/v2/regenerate.py with the current evidence-aware rules. The original outcomes.json, drafts/ and report files from the run are unchanged.",
+ "note": "Suggestions for review: maintainers own every disposition. Nothing is posted or changed.",
+ "plan": {
+  "experiments": 13,
+  "max_repeats": 2,
+  "planned_observations": 130,
+  "planned_runs": 10,
+  "repeats": 2,
+  "versions": [
+   "4.15.0",
+   "4.16.0",
+   "pre-fix",
+   "fix",
+   "4.17.0"
+  ]
+ },
+ "schema": "rr.decision/1",
+ "scope_status": "complete",
+ "source": "evidence/v2/humanize-479/after_merge",
+ "synthetic": null
+}

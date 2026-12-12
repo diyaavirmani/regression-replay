@@ -220,20 +220,33 @@ def scenario(sid, origin="report", disputed=False):
                     extraction={"origin": origin, "disputed": disputed, "template": "click_option"})
 
 
+def complete(record, specs, versions=None, runs=()):
+    """The evidence ledger and run dicts when every experiment has a valid observation on every version in its one
+    planned repeat. These tests are about the rules over outcomes; missing evidence is tested in test_decision_*.py."""
+    from regression_replay.investigate import decision
+    versions = PR_VERSIONS if versions is None else versions
+    record = record | {"experiments": [s.model_dump() for s in specs.values()], "versions": [v.model_dump() for v in versions]}
+    raw = [r.model_dump() for r in runs]
+    seen = {(r["version"], o["experiment_id"]) for r in raw for o in r["observations"]}
+    raw += [run(v.label, e).model_dump() for v in versions for e in specs if (v.label, e) not in seen]
+    return decision.ledger(record, {"repeats": 1}, raw), raw
+
+
 def test_closure_only_when_every_report_scenario_is_resolved():
     record = {"pr": {"number": 9}, "repository": "o/r", "related": [{"number": 1, "state": "open"}], "selected": [1],
               "scenarios": [scenario("i1_s1").model_dump(), scenario("i1_s2").model_dump()], "same_configuration": []}
     specs = {"a": spec(eid="a"), "b": spec(eid="b")}
+    led = complete(record, specs)[0]
     ok = [ScenarioOutcome(scenario_id="i1_s1", experiment_id="a", outcome="RESOLVED_FOR_SCENARIO", reasons=[]),
           ScenarioOutcome(scenario_id="i1_s2", experiment_id="b", outcome="RESOLVED_FOR_SCENARIO", reasons=[])]
-    assert recommendations(record, ok, specs, [], [])[0].action == "Evidence supports closure for the reported scenario"
+    assert recommendations(record, ok, specs, [], [], led)[0].action == "Evidence supports closure for the reported scenario"
     mixed = [ok[0], ok[1].model_copy(update={"outcome": "NOT_EXECUTED", "experiment_id": None})]
-    assert recommendations(record, mixed, specs, [], [])[0].action != "Evidence supports closure for the reported scenario"
+    assert recommendations(record, mixed, specs, [], [], led)[0].action != "Evidence supports closure for the reported scenario"
     still = [ok[0], ok[1].model_copy(update={"outcome": "STILL_REPRODUCIBLE"})]
-    assert recommendations(record, still, specs, [], [])[0].action == "Keep open for further investigation"
+    assert recommendations(record, still, specs, [], [], led)[0].action == "Keep open for further investigation"
     # the same evidence on an issue that was already closed asks for a review of the closure, never to keep it open
     closed = {**record, "related": [{"number": 1, "state": "closed"}]}
-    rec = recommendations(closed, still, specs, [], [])[0]
+    rec = recommendations(closed, still, specs, [], [], led)[0]
     assert rec.action == "Review the closure decision"
     assert any("already closed" in r for r in rec.reasons)
 
@@ -283,25 +296,27 @@ def test_control_that_changes_at_the_pr_is_named_and_blocks_closure():
               "scenarios": [scenario("i1_s1").model_dump()], "same_configuration": []}
     specs = {"a": spec(eid="a"), "c": c}
     resolved = ScenarioOutcome(scenario_id="i1_s1", experiment_id="a", outcome="RESOLVED_FOR_SCENARIO", reasons=[])
-    recs = recommendations(record, [resolved, o], specs, [], [])
+    led = complete(record, specs, PR_VERSIONS, runs)[0]
+    recs = recommendations(record, [resolved, o], specs, [], [], led)
     assert recs[0].action == "Keep open for further investigation"
     assert any(r.action == "Review a behaviour change introduced by the PR" for r in recs)
     texts, cov = drafts_for(record, [resolved, o], runs, specs, PR_VERSIONS)
     assert "did change at PR #9" in texts[1] and "found through a control, not by reproducing the report directly" in texts[1]
     assert "We reproduced" not in texts[1]
     assert cov["issues"][0]["flags"]["behaviour_changed"]
-    assert recommendations(record, [resolved, steady], specs, [], [])[0].action == \
+    assert recommendations(record, [resolved, steady], specs, [], [], led)[0].action == \
         "Evidence supports closure for the reported scenario"
 
 
 def drafts_for(record, outcomes, runs, specs, versions):
-    """Drafts the way finalize() writes them, from coverage and outcomes rather than from the action text."""
-    from regression_replay.investigate.finalize import draft_replies
+    """Drafts the way finalize() writes them (finalize.decide: ledger, recommendations, decision record, drafts), from
+    coverage, outcomes and the decision record rather than from the action text."""
+    from regression_replay.investigate.finalize import decide
     record = record | {"experiments": [s.model_dump() for s in specs.values()], "not_executed": {},
                        "versions": [v.model_dump() for v in versions]}
-    result = {"outcomes": [o.model_dump() for o in outcomes],
-              "recommendations": [r.model_dump() for r in recommendations(record, outcomes, specs, [], [])]}
-    return draft_replies(record, result, [r.model_dump() for r in runs], {"repeats": 1})
+    led, raw = complete(record, specs, versions, runs)
+    d = decide(record, outcomes, [], [], {"repeats": 1}, raw, led)
+    return {n: r["text"] for n, r in d["replies"].items()}, d["coverage"]
 
 
 def test_not_reproduced_draft_does_not_claim_the_symptom_persists():
@@ -311,7 +326,7 @@ def test_not_reproduced_draft_does_not_claim_the_symptom_persists():
     runs = [run(v.label, "a", 1, "int") for v in VERSIONS]
     o = scenario_outcome(a, VERSIONS, runs)
     assert o.outcome == "NOT_REPRODUCED"
-    rec = recommendations(record, [o], {"a": a}, [], [])[0]
+    rec = recommendations(record, [o], {"a": a}, [], [], complete(record, {"a": a}, VERSIONS, runs)[0])[0]
     assert rec.action == "Keep open for further investigation"
     texts, _ = drafts_for(record, [o], runs, {"a": a}, VERSIONS)
     assert "still" not in texts[1] and "We reproduced" not in texts[1]

@@ -1,0 +1,1089 @@
+{
+ "approval": {
+  "approved": true,
+  "approved_by": [
+   "Diya Virmani"
+  ],
+  "checked": true,
+  "scope_digest": "4dc33d0fcfac84a48bd48c0279da77f3da8988a21ef48978671ee896de966a29"
+ },
+ "checks": [
+  "version",
+  "repeat",
+  "duplicate",
+  "conflict",
+  "revision",
+  "digest",
+  "environment",
+  "test_file",
+  "approval"
+ ],
+ "checks_skipped": [],
+ "consistency": {},
+ "counts": {
+  "attribution": {
+   "already_working_before_pr": 0,
+   "changed_by_pr": 0,
+   "fixed_by_pr": 0,
+   "mixed": 0,
+   "no_change": 0,
+   "not_applicable": 0,
+   "regressed_by_pr": 0,
+   "still_broken": 0,
+   "unknown": 1
+  },
+  "closure_supported": 0,
+  "closure_withheld": 1,
+  "control_not_preserved": 0,
+  "incomplete_evidence": 1,
+  "insufficient_evidence": 1,
+  "insufficient_information": 0,
+  "intermittent": 0,
+  "mixed_evidence": 0,
+  "needs_clarification": 0,
+  "not_executable": 0,
+  "not_executed": 0,
+  "not_reproduced": 0,
+  "partial_execution": 0,
+  "partial_resolution": 0,
+  "resolved_before_pr": 0,
+  "review_required": 1,
+  "selected": 1,
+  "still_reproducible": 0,
+  "verified_resolution": 0,
+  "with_contradictions": 0
+ },
+ "execution": {
+  "accepted_observations": 70,
+  "accepted_runs": 10,
+  "completed_observations": 130,
+  "duplicate_runs": [],
+  "planned_observations": 130,
+  "planned_runs": 10,
+  "recorded_observations": 130,
+  "recorded_runs": 10,
+  "rejected_observations": [
+   {
+    "experiment_id": "i524_s1",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s2",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s3",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s4",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s5",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s6",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s1",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s2",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s3",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s4",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s5",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s6",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.15.0"
+   },
+   {
+    "experiment_id": "i524_s1",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s2",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s3",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s4",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s5",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s6",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s1",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s2",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s3",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s4",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s5",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s6",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.16.0"
+   },
+   {
+    "experiment_id": "i524_s1",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s2",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s3",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s4",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s5",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s6",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s1",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s2",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s3",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s4",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s5",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s6",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "pre-fix"
+   },
+   {
+    "experiment_id": "i524_s1",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s2",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s3",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s4",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s5",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s6",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s1",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s2",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s3",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s4",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s5",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s6",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "fix"
+   },
+   {
+    "experiment_id": "i524_s1",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.17.0"
+   },
+   {
+    "experiment_id": "i524_s2",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.17.0"
+   },
+   {
+    "experiment_id": "i524_s3",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.17.0"
+   },
+   {
+    "experiment_id": "i524_s4",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.17.0"
+   },
+   {
+    "experiment_id": "i524_s5",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.17.0"
+   },
+   {
+    "experiment_id": "i524_s6",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 1,
+    "version": "4.17.0"
+   },
+   {
+    "experiment_id": "i524_s1",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.17.0"
+   },
+   {
+    "experiment_id": "i524_s2",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.17.0"
+   },
+   {
+    "experiment_id": "i524_s3",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.17.0"
+   },
+   {
+    "experiment_id": "i524_s4",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.17.0"
+   },
+   {
+    "experiment_id": "i524_s5",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.17.0"
+   },
+   {
+    "experiment_id": "i524_s6",
+    "reason": "stale: the observation does not carry the approved spec digest",
+    "repeat": 2,
+    "version": "4.17.0"
+   }
+  ],
+  "rejected_runs": [],
+  "runs_without_problems": 10,
+  "settled_observations": 70,
+  "started_runs": 10,
+  "status": "partial"
+ },
+ "incomplete_issues": [
+  524
+ ],
+ "investigation": {
+  "perspective": "after_merge",
+  "pr": 479,
+  "repository": "python-humanize/humanize",
+  "scope_digest": "4dc33d0fcfac84a48bd48c0279da77f3da8988a21ef48978671ee896de966a29"
+ },
+ "issues": [
+  {
+   "action": "Run the planned experiments before deciding",
+   "attribution": {
+    "basis": "the PR's parent (INCONCLUSIVE, incomplete) and merge commit (INCONCLUSIVE, incomplete) were not both measured completely and consistently",
+    "controls": [],
+    "later_changes": [],
+    "merge": "unknown",
+    "merge_commit": {
+     "complete": false,
+     "executions": 2,
+     "observed": [],
+     "sha": "318888db38ac12e5aaf3144546a11b8ebe60555d",
+     "status": "INCONCLUSIVE",
+     "version": "fix"
+    },
+    "older_failures": [],
+    "parent": {
+     "complete": false,
+     "executions": 2,
+     "observed": [],
+     "sha": "d16e6352c9785c5ab86de0133222bd22e89b0db2",
+     "status": "INCONCLUSIVE",
+     "version": "pre-fix"
+    }
+   },
+   "closure": "withheld",
+   "contradictions": [],
+   "dispute": {
+    "contradictions": [],
+    "disputed": false,
+    "fix_claims": [],
+    "note": ""
+   },
+   "evidence": {
+    "complete": false,
+    "inconsistent": [],
+    "missing": [
+     {
+      "experiment_id": "i524_s1",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s1",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s1",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s1",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s1",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s1",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s1",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s1",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s1",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.17.0"
+     },
+     {
+      "experiment_id": "i524_s1",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.17.0"
+     },
+     {
+      "experiment_id": "i524_s2",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s2",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s2",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s2",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s2",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s2",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s2",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s2",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s2",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.17.0"
+     },
+     {
+      "experiment_id": "i524_s2",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.17.0"
+     },
+     {
+      "experiment_id": "i524_s3",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s3",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s3",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s3",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s3",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s3",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s3",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s3",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s3",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.17.0"
+     },
+     {
+      "experiment_id": "i524_s3",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.17.0"
+     },
+     {
+      "experiment_id": "i524_s4",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s4",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s4",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s4",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s4",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s4",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s4",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s4",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s4",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.17.0"
+     },
+     {
+      "experiment_id": "i524_s4",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.17.0"
+     },
+     {
+      "experiment_id": "i524_s5",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s5",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s5",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s5",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s5",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s5",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s5",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s5",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s5",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.17.0"
+     },
+     {
+      "experiment_id": "i524_s5",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.17.0"
+     },
+     {
+      "experiment_id": "i524_s6",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s6",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.15.0"
+     },
+     {
+      "experiment_id": "i524_s6",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s6",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.16.0"
+     },
+     {
+      "experiment_id": "i524_s6",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s6",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "pre-fix"
+     },
+     {
+      "experiment_id": "i524_s6",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s6",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "fix"
+     },
+     {
+      "experiment_id": "i524_s6",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 1,
+      "state": "stale",
+      "version": "4.17.0"
+     },
+     {
+      "experiment_id": "i524_s6",
+      "note": "the observation does not carry the approved spec digest",
+      "repeat": 2,
+      "state": "stale",
+      "version": "4.17.0"
+     }
+    ],
+    "planned": true,
+    "planned_observations": 60,
+    "remaining_checks": [
+     "4.15.0 repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+     "4.15.0 repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+     "4.16.0 repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+     "4.16.0 repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+     "pre-fix (the PR's parent) repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+     "pre-fix (the PR's parent) repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+     "fix (the merge commit) repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+     "fix (the merge commit) repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+     "4.17.0 repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+     "4.17.0 repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again"
+    ],
+    "repeats_by_version": {
+     "4.15.0": {
+      "planned": 2,
+      "valid": 0
+     },
+     "4.16.0": {
+      "planned": 2,
+      "valid": 0
+     },
+     "4.17.0": {
+      "planned": 2,
+      "valid": 0
+     },
+     "fix": {
+      "planned": 2,
+      "valid": 0
+     },
+     "pre-fix": {
+      "planned": 2,
+      "valid": 0
+     }
+    },
+    "required_experiments": 6,
+    "settled_observations": 0,
+    "stages": {
+     "completed": 60,
+     "consistent": 0,
+     "planned": 60,
+     "started": 60,
+     "valid": 0
+    },
+    "uncomparable": [],
+    "valid_observations": 0
+   },
+   "follow_up_actions": [],
+   "number": 524,
+   "reasons": [
+    "required evidence incomplete: 0 of 60 planned observations have a valid result",
+    "the runs recorded observations for this report, but none of them is valid evidence",
+    "4.15.0 repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "4.15.0 repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "4.16.0 repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again"
+   ],
+   "recorded_state": "open",
+   "remaining_checks": [
+    "4.15.0 repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "4.15.0 repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "4.16.0 repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "4.16.0 repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "pre-fix (the PR's parent) repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "pre-fix (the PR's parent) repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "fix (the merge commit) repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "fix (the merge commit) repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "4.17.0 repeat 1: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again",
+    "4.17.0 repeat 2: i524_s1, i524_s2, i524_s3, i524_s4, i524_s5, i524_s6 stale; run this repeat again"
+   ],
+   "review_reasons": [
+    "required evidence incomplete: 0 of 60 planned observations have a valid result"
+   ],
+   "review_required": true,
+   "scenarios": [
+    {
+     "attribution": "not_applicable",
+     "evidence": "none",
+     "expected": "returns 'inf'",
+     "experiment_id": "i524_s1",
+     "material": true,
+     "origin": "report",
+     "role": "control",
+     "scenario_id": "i524_s1",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "INCONCLUSIVE",
+     "symptom": null,
+     "unrelated_reason": null
+    },
+    {
+     "attribution": "not_applicable",
+     "evidence": "none",
+     "expected": "returns 'nan'",
+     "experiment_id": "i524_s2",
+     "material": true,
+     "origin": "report",
+     "role": "control",
+     "scenario_id": "i524_s2",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "INCONCLUSIVE",
+     "symptom": null,
+     "unrelated_reason": null
+    },
+    {
+     "attribution": "unknown",
+     "evidence": "none",
+     "expected": null,
+     "experiment_id": "i524_s3",
+     "material": true,
+     "origin": "report",
+     "role": "scenario",
+     "scenario_id": "i524_s3",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "INCONCLUSIVE",
+     "symptom": "raises OverflowError",
+     "unrelated_reason": null
+    },
+    {
+     "attribution": "not_applicable",
+     "evidence": "none",
+     "expected": "returns 'nan'",
+     "experiment_id": "i524_s4",
+     "material": true,
+     "origin": "report",
+     "role": "control",
+     "scenario_id": "i524_s4",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "INCONCLUSIVE",
+     "symptom": null,
+     "unrelated_reason": null
+    },
+    {
+     "attribution": "unknown",
+     "evidence": "none",
+     "expected": null,
+     "experiment_id": "i524_s5",
+     "material": true,
+     "origin": "report",
+     "role": "scenario",
+     "scenario_id": "i524_s5",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "INCONCLUSIVE",
+     "symptom": "raises OverflowError",
+     "unrelated_reason": null
+    },
+    {
+     "attribution": "not_applicable",
+     "evidence": "none",
+     "expected": "returns 'nan'",
+     "experiment_id": "i524_s6",
+     "material": true,
+     "origin": "report",
+     "role": "control",
+     "scenario_id": "i524_s6",
+     "source_url": "https://github.com/python-humanize/humanize/issues/524",
+     "state": "INCONCLUSIVE",
+     "symptom": null,
+     "unrelated_reason": null
+    }
+   ],
+   "status": "insufficient_evidence",
+   "status_label": "Insufficient evidence",
+   "title": "naturaltime() and precisedelta() raise OverflowError on float('inf'), unlike naturaldelta()",
+   "uncovered_scenarios": [],
+   "unrelated_scenarios": [],
+   "url": "https://github.com/python-humanize/humanize/issues/524"
+  }
+ ],
+ "label": "REGENERATED. Recomputed from the recorded evidence by benchmarks/v2/regenerate.py with the current evidence-aware rules. The original outcomes.json, drafts/ and report files from the run are unchanged.",
+ "note": "Suggestions for review: maintainers own every disposition. Nothing is posted or changed.",
+ "plan": {
+  "experiments": 13,
+  "max_repeats": 2,
+  "planned_observations": 130,
+  "planned_runs": 10,
+  "repeats": 2,
+  "versions": [
+   "4.15.0",
+   "4.16.0",
+   "pre-fix",
+   "fix",
+   "4.17.0"
+  ]
+ },
+ "schema": "rr.decision/1",
+ "scope_status": "incomplete",
+ "source": "evidence/v2/humanize-479/after_merge-run1",
+ "synthetic": null
+}

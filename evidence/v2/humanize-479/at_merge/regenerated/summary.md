@@ -21,7 +21,9 @@ Execution status: **not executed** (0 of 10 planned container runs, 5 versions x
 
 7 experiments, 7 scenarios (0 not executable), 0 container runs.
 
-| Issue | Recorded status | Coverage | Draft kind | Recommendation |
-| --- | --- | --- | --- | --- |
+Decision record (`decision.json`): scope **incomplete**; closure supported for 0 of 0 selected issues, withheld for 0; 0 need review.
 
-Draft kinds: reproduced_and_resolved = Reproduced and resolved; still_reproducible = Still reproducible; expected_disputed = Expected behaviour disputed; insufficient_information = Insufficient reproduction information; unsupported_configuration = Unsupported configuration; no_execution = No execution; partial_execution = Partial execution; infrastructure_failure = Infrastructure failure; invalid_evidence = No valid evidence; behaviour_change_via_control = Behaviour change found through a control; already_closed_review = Already closed: review recommended; already_closed = Already closed in the recorded snapshot; not_reproduced = Not reproduced
+| Issue | Recorded status | Coverage | Decision | Draft kind | Recommendation |
+| --- | --- | --- | --- | --- | --- |
+
+Draft kinds: reproduced_and_resolved = Reproduced and resolved; still_reproducible = Still reproducible; expected_disputed = Expected behaviour disputed; insufficient_information = Insufficient reproduction information; unsupported_configuration = Unsupported configuration; no_execution = No execution; partial_execution = Partial execution; infrastructure_failure = Infrastructure failure; invalid_evidence = No valid evidence; behaviour_change_via_control = Behaviour change found through a control; already_closed_review = Already closed: review recommended; already_closed = Already closed in the recorded snapshot; not_reproduced = Not reproduced; evidence_incomplete = Evidence incomplete: partial execution; mixed_evidence = Mixed evidence: review required; intermittent = Intermittent: review required; partial_resolution = Partial resolution: review required; resolved_before_pr = Already working before this PR

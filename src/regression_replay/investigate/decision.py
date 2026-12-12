@@ -515,12 +515,11 @@ def _first_reason(o: dict) -> str:
     return (o.get("reasons") or [""])[0]
 
 
-def assess_issue(number: int, record: dict, outcomes: list[dict], evidence: dict | None = None,
+def assess_issue(number: int, record: dict, outcomes: list[dict], evidence: dict,
                  roles: dict[str, str] | None = None) -> dict:
-    """The issue-wide status, the suggested action and its reasons. ``outcomes`` are ScenarioOutcome dicts.
-    ``evidence`` is ``issue_evidence(...)``; None means the caller vouches that the evidence behind ``outcomes``
-    is complete (used only to regenerate historical outputs from recorded outcomes). ``roles`` maps experiment ids
-    to roles when the record does not list its experiments."""
+    """The issue-wide status, the suggested action and its reasons. ``outcomes`` are ScenarioOutcome dicts and
+    ``evidence`` is ``issue_evidence(...)`` for this issue: there is no assessment without the evidence ledger.
+    ``roles`` maps experiment ids to roles when the record does not list its experiments."""
     roles = roles if roles is not None else {e["id"]: e.get("role", "scenario") for e in record.get("experiments", [])}
     scen = {s["id"]: s for s in record.get("scenarios", [])}
     related = {r["number"]: r for r in record.get("related", [])}
@@ -590,7 +589,7 @@ def assess_issue(number: int, record: dict, outcomes: list[dict], evidence: dict
 
     # coverage before the recommendation: incomplete required evidence never leaves closure standing
     withheld = False
-    if evidence is not None and evidence["planned"]:
+    if evidence["planned"]:
         if evidence["inconsistent"] and status in ("verified_resolution", "partial_resolution"):
             status, action = "intermittent", KEEP_OPEN
             reasons = [f"repeats disagree on {', '.join(evidence['inconsistent'][:4])}"] + reasons
