@@ -99,15 +99,15 @@ def finalize(inv_dir: Path, repo: Repo, runs: list[ExecutionRun] | None = None) 
         scenario_outcomes = [o for o in outcomes if o.experiment_id and by_id[o.experiment_id].role == "scenario"
                              and o.outcome not in ("NOT_REPRODUCED", "NEEDS_CLARIFICATION")]
         backport = backport_findings(repo, versions, fix.sha, pre.sha, production, scenario_outcomes)
-    recs = recommendations(record, outcomes, by_id, backport, contrasts, evidence=led)
-    result = {"executed": executed, "runs": len(recorded), "outcomes": [o.model_dump() for o in outcomes],
-              "contrasts": [c.model_dump() for c in contrasts], "backport": [b.model_dump() for b in backport],
-              "recommendations": [r.model_dump() for r in recs]}
     synthetic = decision_mod.synthetic_marker(inv_dir)
-    dec = decision_mod.build(record, led, result["outcomes"], result["recommendations"], synthetic)
-    drafts_text, cov = draft_replies(record, result, raw, plan, decision=dec, ledger=led)
+    d = decide(record, outcomes, backport, contrasts, plan, raw, led, synthetic=synthetic)
+    dec, cov = d["decision"], d["coverage"]
+    result = {"executed": executed, "runs": len(recorded), "outcomes": d["outcomes"],
+              "contrasts": [c.model_dump() for c in contrasts], "backport": [b.model_dump() for b in backport],
+              "recommendations": d["recommendations"]}
     for r in result["recommendations"]:
-        r["draft_response"] = drafts_text.get(r["issue"], "") if r is _main(result["recommendations"], r["issue"]) else ""
+        main = _main(result["recommendations"], r["issue"])
+        r["draft_response"] = d["replies"][r["issue"]]["text"] if r is main and r["issue"] in d["replies"] else ""
     result["coverage"] = {"execution_status": cov["execution_status"], "counts": cov["counts"], "checks": cov["checks"]}
     result["decision"] = {"path": "decision.json", "schema": dec["schema"], "scope_status": dec["scope_status"],
                           "execution_status": dec["execution"]["status"], "incomplete_issues": dec["incomplete_issues"],
@@ -117,8 +117,9 @@ def finalize(inv_dir: Path, repo: Repo, runs: list[ExecutionRun] | None = None) 
     drafts = inv_dir / "drafts"
     drafts.mkdir(exist_ok=True)
     label = f"<!-- Synthetic counterfactual: {synthetic['label']}. Not recorded evidence. -->\n" if synthetic else ""
-    for number, text in drafts_text.items():
-        (drafts / f"issue-{number}.md").write_text(f"<!-- {DRAFT_NOTE} -->\n{label}\n{text}", encoding="utf-8", newline="\n")
+    for number, reply in d["replies"].items():
+        (drafts / f"issue-{number}.md").write_text(f"<!-- {DRAFT_NOTE} -->\n{label}\n{reply['text']}", encoding="utf-8",
+                                                  newline="\n")
     return result
 
 
@@ -127,30 +128,44 @@ def _main(recs: list[dict], issue) -> dict | None:
     return next((r for r in recs if r.get("issue") == issue), None) if issue is not None else None
 
 
-def draft_replies(record: dict, result: dict, runs: list[dict], plan: dict | None, link=None,
-                  decision: dict | None = None, ledger: dict | None = None) -> tuple[dict[int, str], dict]:
-    """Evidence-aware drafts for every selected issue, and the coverage they were written from. With a decision
-    record, each draft is written from that issue's entry (status, actual repeat counts, contradictions)."""
-    cov = coverage_mod.summarise(record, result, result["recommendations"], runs, plan, ledger=ledger)
-    total = ledger["execution"]["accepted_runs"] if ledger is not None else len(runs)
-    by_number = {i["number"]: i for i in (decision or {}).get("issues", [])}
-    texts = {i["number"]: compose(i, record, result["outcomes"], total, link, decision=by_number.get(i["number"]),
-                                  synthetic=(decision or {}).get("synthetic"))["text"] for i in cov["issues"]}
-    return texts, cov
+def decide(record: dict, outcomes: list[ScenarioOutcome], backport: list[BackportFinding], contrasts: list[Contrast],
+           plan: dict | None, runs: list[dict], ledger: dict, synthetic: dict | None = None, link=None,
+           retrieved: dict | None = None) -> dict:
+    """The one decision path, shared by finalize, the report and the regeneration script: evidence ledger ->
+    recommendations -> decision record -> coverage and drafts. ``runs`` are the recorded run dicts and ``ledger`` is
+    ``decision.ledger`` over them; ``outcomes`` are the scenario outcomes computed from the ledger's accepted runs
+    (or, when regenerating, the recorded ones). Nothing is written here."""
+    specs = {e["id"]: ExperimentSpec.model_validate(e) for e in record["experiments"]}
+    recs = [r.model_dump() for r in recommendations(record, outcomes, specs, backport, contrasts, ledger)]
+    dicts = [o.model_dump() for o in outcomes]
+    dec = decision_mod.build(record, ledger, dicts, recs, synthetic)
+    replies, cov = draft_replies(record, {"outcomes": dicts, "recommendations": recs}, runs, plan, dec, ledger, link, retrieved)
+    return {"outcomes": dicts, "recommendations": recs, "decision": dec, "coverage": cov, "replies": replies}
+
+
+def draft_replies(record: dict, result: dict, runs: list[dict], plan: dict | None, decision: dict, ledger: dict,
+                  link=None, retrieved: dict | None = None) -> tuple[dict[int, dict], dict]:
+    """Evidence-aware drafts for every selected issue, each written from that issue's entry in the decision record
+    (status, actual repeat counts, contradictions), and the coverage they were written from."""
+    cov = coverage_mod.summarise(record, result, result["recommendations"], runs, plan, retrieved, ledger=ledger)
+    by_number = {i["number"]: i for i in decision["issues"]}
+    replies = {i["number"]: compose(i, record, result["outcomes"], ledger["execution"]["accepted_runs"], link,
+                                    decision=by_number[i["number"]], synthetic=decision.get("synthetic"))
+               for i in cov["issues"]}
+    return replies, cov
 
 
 def recommendations(record: dict, outcomes: list[ScenarioOutcome], specs: dict[str, ExperimentSpec],
-                    backport: list[BackportFinding], contrasts: list[Contrast], evidence: dict | None = None) -> list[Recommendation]:
+                    backport: list[BackportFinding], contrasts: list[Contrast], evidence: dict) -> list[Recommendation]:
     """The main recommendation per selected issue comes from ``decision.assess_issue``, the same function the
-    decision record uses. ``evidence`` is the ledger (``decision.ledger``): incomplete required evidence then withholds
-    closure for that issue only. Without it the caller vouches that the outcomes rest on complete evidence, which is
-    only the case when regenerating historical outputs from recorded outcomes."""
+    decision record uses. ``evidence`` is the ledger (``decision.ledger``) and is required: incomplete required evidence
+    withholds closure for that issue only, and no recommendation is made without it."""
     dicts = [o.model_dump() for o in outcomes]
     recs: list[Recommendation] = []
     for number in record["selected"]:
         mine = [o for o in outcomes if o.scenario_id.startswith(f"i{number}_")
                 and (o.experiment_id is None or specs[o.experiment_id].role == "scenario")]
-        ev = decision_mod.issue_evidence(number, evidence, record.get("versions")) if evidence is not None else None
+        ev = decision_mod.issue_evidence(number, evidence, record.get("versions"))
         a = decision_mod.assess_issue(number, record, dicts, ev, {k: v.role for k, v in specs.items()})
         action, ids = a["action"], [o.scenario_id for o in mine]
         controls = [o for o in outcomes if o.scenario_id.startswith(f"i{number}_") and o.experiment_id

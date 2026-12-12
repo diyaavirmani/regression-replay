@@ -388,17 +388,21 @@ def issue_evidence(number: int, led: dict, versions: list[dict] | None = None) -
                 "note": s["note"]} for s in req if s["state"] not in SETTLED]
     remaining = []
     order = {label: i for i, label in enumerate(led["labels"])}
-    for (label, rep), ss in sorted(by_repeat.items(), key=lambda kv: (order.get(kv[0][0], 99), kv[0][1])):
-        bad = [x for x in ss if x["required"] and x["state"] not in SETTLED]
-        if not bad:
-            continue
-        name = _version_name(label, vby)
-        if all(x["state"] == "missing" for x in bad):
-            remaining.append(f"{name} repeat {rep}: no accepted run; run the approved experiments for this repeat")
-        else:
-            states = sorted({x["state"] for x in bad})
-            remaining.append(f"{name} repeat {rep}: {', '.join(x['experiment_id'] for x in bad)} "
-                             f"{'/'.join(states).replace('_', ' ')}; run this repeat again")
+    if req and all(s["state"] == "missing" for s in req):  # nothing ran at all: one line, not one per repeat
+        remaining.append(f"no accepted run for any of the {len(led['labels'])} approved versions x {led['repeats']} "
+                         "repeats; run the approved experiments")
+    else:
+        for (label, rep), ss in sorted(by_repeat.items(), key=lambda kv: (order.get(kv[0][0], 99), kv[0][1])):
+            bad = [x for x in ss if x["required"] and x["state"] not in SETTLED]
+            if not bad:
+                continue
+            name = _version_name(label, vby)
+            if all(x["state"] == "missing" for x in bad):
+                remaining.append(f"{name} repeat {rep}: no accepted run; run the approved experiments for this repeat")
+            else:
+                states = sorted({x["state"] for x in bad})
+                remaining.append(f"{name} repeat {rep}: {', '.join(x['experiment_id'] for x in bad)} "
+                                 f"{'/'.join(states).replace('_', ' ')}; run this repeat again")
     inconsistent = sorted(k for k, c in led["consistency"].items() if c == "inconsistent" and k.split("@")[0] in required)
     uncomparable = sorted(k for k, c in led["consistency"].items() if c == "unknown" and k.split("@")[0] in required)
     stages = {"planned": len(req), "started": sum(s["state"] != "missing" for s in req),
@@ -511,12 +515,11 @@ def _first_reason(o: dict) -> str:
     return (o.get("reasons") or [""])[0]
 
 
-def assess_issue(number: int, record: dict, outcomes: list[dict], evidence: dict | None = None,
+def assess_issue(number: int, record: dict, outcomes: list[dict], evidence: dict,
                  roles: dict[str, str] | None = None) -> dict:
-    """The issue-wide status, the suggested action and its reasons. ``outcomes`` are ScenarioOutcome dicts.
-    ``evidence`` is ``issue_evidence(...)``; None means the caller vouches that the evidence behind ``outcomes``
-    is complete (used only to regenerate historical outputs from recorded outcomes). ``roles`` maps experiment ids
-    to roles when the record does not list its experiments."""
+    """The issue-wide status, the suggested action and its reasons. ``outcomes`` are ScenarioOutcome dicts and
+    ``evidence`` is ``issue_evidence(...)`` for this issue: there is no assessment without the evidence ledger.
+    ``roles`` maps experiment ids to roles when the record does not list its experiments."""
     roles = roles if roles is not None else {e["id"]: e.get("role", "scenario") for e in record.get("experiments", [])}
     scen = {s["id"]: s for s in record.get("scenarios", [])}
     related = {r["number"]: r for r in record.get("related", [])}
@@ -585,7 +588,8 @@ def assess_issue(number: int, record: dict, outcomes: list[dict], evidence: dict
         review.append("only part of the discussion's scenarios are resolved")
 
     # coverage before the recommendation: incomplete required evidence never leaves closure standing
-    if evidence is not None and evidence["planned"]:
+    withheld = False
+    if evidence["planned"]:
         if evidence["inconsistent"] and status in ("verified_resolution", "partial_resolution"):
             status, action = "intermittent", KEEP_OPEN
             reasons = [f"repeats disagree on {', '.join(evidence['inconsistent'][:4])}"] + reasons
@@ -602,11 +606,17 @@ def assess_issue(number: int, record: dict, outcomes: list[dict], evidence: dict
                     status == "needs_clarification" and any(
                     ((scen.get(o["scenario_id"]) or {}).get("extraction") or {}).get("disputed") for o in report_side)):
                 reasons = reasons + [gap]
+            elif evidence["settled_observations"] == 0 and evidence["stages"]["completed"]:
+                # the runs happened, but not one observation they recorded is usable evidence
+                status, action, withheld = "insufficient_evidence", RUN_PLANNED, True
+                reasons = [gap, "the runs recorded observations for this report, but none of them is valid evidence"] \
+                    + evidence["remaining_checks"][:3]
             elif evidence["settled_observations"] == 0:
-                status, action = "not_executed", RUN_PLANNED
-                reasons = [gap] + evidence["remaining_checks"][:3]
+                # already "planned but not executed": keep those reasons and add the count
+                reasons = reasons + [gap] if status == "not_executed" else [gap] + evidence["remaining_checks"][:3]
+                status, action, withheld = "not_executed", RUN_PLANNED, True
             else:
-                status, action = "partial_execution", RUN_PLANNED
+                status, action, withheld = "partial_execution", RUN_PLANNED, True
                 found = [f"{o['scenario_id']}: {o['outcome']} so far, from incomplete evidence (not a decision)"
                          for o in report_side + material if o.get("experiment_id")]
                 reasons = [gap] + evidence["remaining_checks"][:3] + found
@@ -616,9 +626,9 @@ def assess_issue(number: int, record: dict, outcomes: list[dict], evidence: dict
         action = REVIEW_CLOSURE
     if state == "closed" and action != CLOSURE:
         measured_any = any(v.get("status") != "NOT_RUN" for o in mine for v in o.get("versions") or [])
-        decisive = status not in ("partial_execution", "not_executed")  # incomplete evidence decides nothing
+        # withheld for incomplete evidence: nothing was decided, so nothing suggests revisiting the closure
         reasons.append("the issue is already closed; this finding suggests revisiting that decision or its explanation"
-                       if measured_any and decisive else
+                       if measured_any and not withheld else
                        "the issue is already closed; nothing executed here confirms or contradicts that decision")
     if any(o.get("changed_by_pr") for o in controls):
         reasons.append("a control from this report changed behaviour at the PR (see the separate recommendation)")

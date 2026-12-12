@@ -21,8 +21,10 @@ Execution status: **complete** (10 of 10 planned container runs, 5 versions x 2 
 
 13 experiments, 13 scenarios (0 not executable), 10 container runs.
 
-| Issue | Recorded status | Coverage | Draft kind | Recommendation |
-| --- | --- | --- | --- | --- |
-| #524 naturaltime() and precisedelta() raise OverflowError on float('inf'), unlike nat… | open (snapshot, retrieved 2026-12-05) | complete | Expected behaviour disputed | Clarify intended behaviour |
+Decision record (`decision.json`): scope **complete**; closure supported for 0 of 1 selected issues, withheld for 1; 1 need review.
 
-Draft kinds: reproduced_and_resolved = Reproduced and resolved; still_reproducible = Still reproducible; expected_disputed = Expected behaviour disputed; insufficient_information = Insufficient reproduction information; unsupported_configuration = Unsupported configuration; no_execution = No execution; partial_execution = Partial execution; infrastructure_failure = Infrastructure failure; invalid_evidence = No valid evidence; behaviour_change_via_control = Behaviour change found through a control; already_closed_review = Already closed: review recommended; already_closed = Already closed in the recorded snapshot; not_reproduced = Not reproduced
+| Issue | Recorded status | Coverage | Decision | Draft kind | Recommendation |
+| --- | --- | --- | --- | --- | --- |
+| #524 naturaltime() and precisedelta() raise OverflowError on float('inf'), unlike nat… | open (snapshot, retrieved 2026-12-05) | complete | Expected behaviour disputed (60 of 60 planned observations valid; closure withheld) | Expected behaviour disputed | Clarify intended behaviour |
+
+Draft kinds: reproduced_and_resolved = Reproduced and resolved; still_reproducible = Still reproducible; expected_disputed = Expected behaviour disputed; insufficient_information = Insufficient reproduction information; unsupported_configuration = Unsupported configuration; no_execution = No execution; partial_execution = Partial execution; infrastructure_failure = Infrastructure failure; invalid_evidence = No valid evidence; behaviour_change_via_control = Behaviour change found through a control; already_closed_review = Already closed: review recommended; already_closed = Already closed in the recorded snapshot; not_reproduced = Not reproduced; evidence_incomplete = Evidence incomplete: partial execution; mixed_evidence = Mixed evidence: review required; intermittent = Intermittent: review required; partial_resolution = Partial resolution: review required; resolved_before_pr = Already working before this PR

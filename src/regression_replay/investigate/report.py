@@ -4,7 +4,9 @@ Labels are literal: SIE rows say live, recorded, plan, off or historical; eviden
 executed by Regression Replay in this investigation or quoted from what people reported. Nothing is posted.
 
 Every recommendation, status and count shown comes from the decision record (decision.json, written by finalize()),
-so the page, the Markdown, outcomes.json and the drafts cannot disagree. Incomplete scope, mixed evidence and the
+so the page, the Markdown, outcomes.json and the drafts cannot disagree. Without a decision.json that matches
+outcomes.json (nothing finalized yet, or an interrupted run), the record and the recommendations are computed from the
+recorded files by the same path finalize() uses (``finalize.decide``), never by a second set of rules. Incomplete scope, mixed evidence and the
 remaining checks are shown in the decision section at the top, never only in a secondary section. A synthetic
 counterfactual (a copy with a ``COUNTERFACTUAL.json`` marker) is labelled as such on every surface.
 """
@@ -85,23 +87,42 @@ def tag(text: str, tone: str) -> str:
     return f'<span class="tag {tone}">{e(text)}</span>'
 
 
-def load_decision(inv_dir: Path, rec: dict, res: dict, runs: list[dict], plan: dict, approvals: list[dict]) -> dict:
-    """decision.json as finalize() wrote it, or (before anything was finalized) one computed from the recorded files.
-    A computed record is marked ``computed_at_render``: it is not cross-checked against stored recommendations."""
+def load_decision(inv_dir: Path, rec: dict, res: dict, runs: list[dict], plan: dict, led: dict) -> tuple[dict, list[dict]]:
+    """decision.json and the recommendations finalize() wrote with it. When decision.json is missing, unreadable or
+    does not match outcomes.json, both are computed from the recorded files by ``finalize.decide`` and the record is
+    marked ``computed_at_render``."""
+    recs = res.get("recommendations") or []
     path = inv_dir / "decision.json"
     if path.exists():
         try:
-            return json.loads(path.read_text(encoding="utf-8"))
+            dec = json.loads(path.read_text(encoding="utf-8"))
         except ValueError:
-            pass
-    led = decision_mod.ledger(rec, plan, runs, approvals)
-    outcomes = res.get("outcomes") or (
-        [{"scenario_id": e["scenario_id"], "experiment_id": e["id"], "outcome": "NOT_EXECUTED", "versions": [],
-          "reasons": ["the experiment was not executed"]} for e in rec.get("experiments", []) if e.get("role") != "contrast"]
-        + [{"scenario_id": sid, "experiment_id": None, "outcome": "NOT_EXECUTED", "versions": [], "reasons": [why]}
+            dec = None
+        if isinstance(dec, dict) and dec.get("schema") == decision_mod.SCHEMA and _agrees(dec, recs):
+            return dec, recs
+    from .finalize import decide
+    from .models import BackportFinding, Contrast, ScenarioOutcome
+    outcomes = [ScenarioOutcome.model_validate(o) for o in res.get("outcomes") or []] or (
+        [ScenarioOutcome(scenario_id=x["scenario_id"], experiment_id=x["id"], outcome="NOT_EXECUTED",
+                         reasons=["the experiment was not executed"]) for x in rec.get("experiments", []) if x.get("role") != "contrast"]
+        + [ScenarioOutcome(scenario_id=sid, experiment_id=None, outcome="NOT_EXECUTED", reasons=[why])
            for sid, why in (rec.get("not_executed") or {}).items()])
-    dec = decision_mod.build(rec, led, outcomes, [], decision_mod.synthetic_marker(inv_dir))
-    return {**dec, "computed_at_render": True}
+    d = decide(rec, outcomes, [BackportFinding.model_validate(b) for b in res.get("backport") or []],
+               [Contrast.model_validate(c) for c in res.get("contrasts") or []], plan, runs, led,
+               decision_mod.synthetic_marker(inv_dir))
+    for r in d["recommendations"]:
+        main = next((x for x in d["recommendations"] if x["issue"] == r["issue"]), None) if r["issue"] is not None else None
+        r["draft_response"] = d["replies"][r["issue"]]["text"] if r is main and r["issue"] in d["replies"] else ""
+    return {**d["decision"], "computed_at_render": True}, d["recommendations"]
+
+
+def _agrees(dec: dict, recs: list[dict]) -> bool:
+    """Whether every issue's main recommendation is the decision record's action (finalize writes them together)."""
+    main: dict = {}
+    for r in recs:
+        if r.get("issue") is not None:
+            main.setdefault(r["issue"], r.get("action"))
+    return main == {i["number"]: i["action"] for i in dec.get("issues", [])}
 
 
 def render(inv_dir: Path) -> tuple[str, str]:
@@ -133,8 +154,10 @@ def render(inv_dir: Path) -> tuple[str, str]:
              "<button id=theme type=button>Theme</button></div>")
     runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((inv_dir / "executions").glob("*/run-*/run.json"))]
     plan = json.loads((inv_dir / "plan.json").read_text(encoding="utf-8")) if (inv_dir / "plan.json").exists() else {}
-    cov = coverage.summarise(rec, res, res["recommendations"], runs, plan)
-    dec = load_decision(inv_dir, rec, res, runs, plan, approvals)
+    led = decision_mod.ledger(rec, plan, runs, approvals)
+    dec, recs = load_decision(inv_dir, rec, res, runs, plan, led)
+    res = {**res, "recommendations": recs}
+    cov = coverage.summarise(rec, res, recs, runs, plan, ledger=led)
     cc = cov["counts"]
     status = cov["execution_status"] if dec["execution"]["status"] == "complete" or not runs else "partial"
     if dec.get("synthetic"):
@@ -255,8 +278,8 @@ def _decision_html(rec: dict, dec: dict) -> str:
              f"{c['attribution']['already_working_before_pr']} already working before the PR, "
              f"{c['attribution']['unknown']} unknown.</p>"]
     if dec.get("computed_at_render"):
-        parts.append("<p class=sub>Computed from the recorded files while rendering (no decision.json yet); run "
-                     "<code>rr investigation-report --repo</code> to recompute and store it.</p>")
+        parts.append("<p class=sub>Computed from the recorded files while rendering (no decision.json that matches "
+                     "outcomes.json); run <code>rr investigation-report --repo</code> to recompute and store it.</p>")
     parts.append("<div class=scroll><table><tr><th>Issue</th><th>Status</th><th>Suggested action</th><th>Evidence</th>"
                  "<th>Review</th></tr>")
     for i in dec["issues"]:
@@ -394,6 +417,8 @@ def _decision_markdown(dec: dict) -> list[str]:
                   if dec["incomplete_issues"] else ""))
     out.append(f"Closure supported for {c['closure_supported']} of {c['selected']} selected issues; {c['closure_withheld']} "
                f"withheld; {c['review_required']} need review. Suggestions only: maintainers own every disposition.")
+    if dec.get("computed_at_render"):
+        out.append("Computed from the recorded files while rendering (no decision.json that matches outcomes.json).")
     out.append("")
     for i in dec["issues"]:
         ev = i["evidence"]

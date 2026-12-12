@@ -9,7 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from regression_replay.investigate import coverage
+from regression_replay.investigate import coverage, decision
+from regression_replay.investigate.finalize import decide
 from regression_replay.investigate.models import ExecutionRun, ExperimentSpec, ScenarioOutcome, VersionRef
 from regression_replay.investigate.outcomes import scenario_outcome
 from regression_replay.investigate.replies import compose
@@ -34,8 +35,14 @@ def recorded(case: str, perspective: str = "after_merge"):
 
 
 def click_summary():
+    """The coverage of the recorded Click investigation, and its committed decision record by issue number."""
     record, out, plan, runs, recs = recorded("click-3030")
-    return coverage.summarise(record, out, recs, runs, plan), record, out, runs
+    d = V2 / "click-3030" / "after_merge"
+    approvals = json.loads((d / "approvals.json").read_text(encoding="utf-8"))
+    led = decision.ledger(record, plan, runs, approvals)
+    dec = json.loads((d / "regenerated" / "decision.json").read_text(encoding="utf-8"))
+    return (coverage.summarise(record, out, recs, runs, plan, ledger=led), record, out, runs,
+            {i["number"]: i for i in dec["issues"]})
 
 
 # ------------------------------------------------------------------------------------------- recorded evidence
@@ -120,18 +127,18 @@ def test_unexecuted_issues_never_claim_reproduction():
 
 
 def test_control_finding_is_not_presented_as_direct_reproduction():
-    cov, record, out, runs = click_summary()
+    cov, record, out, runs, dec = click_summary()
     issue = next(i for i in cov["issues"] if i["flags"]["behaviour_changed"])
-    reply = compose(issue, record, out["outcomes"], len(runs))
+    reply = compose(issue, record, out["outcomes"], len(runs), decision=dec[issue["number"]])
     assert reply["kind"] == "behaviour_change_via_control"
     assert "found through a control, not by reproducing the report directly" in reply["text"]
     assert "We reproduced" not in reply["text"] and "supports closure" not in reply["text"]
 
 
 def test_closure_reply_names_versions_and_values_from_the_measurements():
-    cov, record, out, runs = click_summary()
+    cov, record, out, runs, dec = click_summary()
     for issue in (i for i in cov["issues"] if i["group"] == "closure_supported"):
-        reply = compose(issue, record, out["outcomes"], len(runs))
+        reply = compose(issue, record, out["outcomes"], len(runs), decision=dec[issue["number"]])
         assert reply["kind"] == "reproduced_and_resolved"
         assert reply["text"].startswith("We reproduced the reported behaviour on ")
         assert f"After PR #{record['pr']['number']}" in reply["text"]
@@ -141,10 +148,10 @@ def test_closure_reply_names_versions_and_values_from_the_measurements():
 
 
 def test_closed_issue_is_never_described_as_open():
-    cov, record, out, runs = click_summary()
+    cov, record, out, runs, dec = click_summary()
     for issue in cov["issues"]:
         assert issue["recorded_state"]["state"] == "closed" and issue["recorded_state"]["basis"]
-        text = compose(issue, record, out["outcomes"], len(runs))["text"]
+        text = compose(issue, record, out["outcomes"], len(runs), decision=dec[issue["number"]])["text"]
         assert "close this issue" not in text and "Keep open" not in text and "still open" not in text
         assert "already closed" in text
 
@@ -170,10 +177,10 @@ def test_no_recommendation_or_draft_tells_anyone_to_keep_a_closed_issue_open():
 
 
 def test_engine_limitations_are_not_blamed_on_the_reporter():
-    cov, record, out, runs = click_summary()
+    cov, record, out, runs, dec = click_summary()
     for issue in cov["issues"]:
         cats = {g["category"] for g in issue["gaps"]}
-        reply = compose(issue, record, out["outcomes"], len(runs))
+        reply = compose(issue, record, out["outcomes"], len(runs), decision=dec[issue["number"]])
         if reply["kind"] == "unsupported_configuration":
             assert cats & coverage.OUR_LIMITATION
             assert "template does not support" in reply["text"] or "templates run Python code" in reply["text"]
@@ -211,59 +218,63 @@ def _outcome(status_by_version: dict, outcome="RESOLVED_FOR_SCENARIO"):
                                        "observed": [obs]} for v, (st, obs) in status_by_version.items()]).model_dump()]
 
 
-def _recs(action):
-    return [{"issue": 7, "action": action, "reasons": [], "scenario_ids": ["i7_s1"]}]
+def _decide(record, runs, outcomes=None, plan=None):
+    """The one decision path (finalize.decide): evidence ledger, recommendations, decision record, coverage and drafts.
+    Without outcomes, every planned experiment and every unplanned scenario is NOT_EXECUTED, as finalize records it."""
+    plan = {"repeats": 1} if plan is None else plan
+    outcomes = outcomes or (
+        [ScenarioOutcome(scenario_id=e["scenario_id"], experiment_id=e["id"], outcome="NOT_EXECUTED",
+                         reasons=["planned but not executed"]).model_dump() for e in record["experiments"]]
+        + [ScenarioOutcome(scenario_id=sid, experiment_id=None, outcome="NOT_EXECUTED", reasons=[why]).model_dump()
+           for sid, why in record["not_executed"].items()])
+    d = decide(record, [ScenarioOutcome.model_validate(o) for o in outcomes], [], [], plan, runs,
+               decision.ledger(record, plan, runs))
+    return d["coverage"], d["replies"][7], d
 
 
 def test_planned_but_not_run_is_no_execution():
-    record = _record()
-    cov = coverage.summarise(record, {"outcomes": []}, _recs("Run the planned experiments before deciding"), [], {"repeats": 1})
+    cov, reply, d = _decide(_record(), [])
     issue = cov["issues"][0]
     assert cov["execution_status"] == "not_executed" and issue["coverage"] == "none" and issue["planned"]
-    reply = compose(issue, record, [], 0)
+    assert d["decision"]["issues"][0]["status"] == "not_executed" and issue["action"] == decision.RUN_PLANNED
     assert reply["kind"] == "no_execution" and not CLAIMS.search(reply["text"])
     assert "not run" in reply["text"]
 
 
 def test_infrastructure_failure_never_claims_verification():
-    record = _record()
     runs = [_run("1.0", cls="invalid", infra=True), _run("2.0", cls="invalid", infra=True)]
-    cov = coverage.summarise(record, {"outcomes": []}, _recs("Keep open for further investigation"), runs, {"repeats": 1})
+    cov, reply, d = _decide(_record(), runs)
     issue = cov["issues"][0]
     assert issue["observed"] and not issue["valid_evidence"] and cov["execution_status"] == "partial"
-    reply = compose(issue, record, [], len(runs))
+    assert d["decision"]["issues"][0]["status"] == "insufficient_evidence"
     assert reply["kind"] == "infrastructure_failure"
     assert not CLAIMS.search(reply["text"]) and "verified" not in reply["text"].lower()
     assert "execution environment" in reply["text"]
 
 
 def test_missing_version_makes_coverage_partial_not_complete():
-    record = _record()
     runs = [_run("1.0", "symptom", returned="1")]  # the fixed version never ran
     outcomes = _outcome({"1.0": ("REPRODUCED", "returned 1 (int)"), "2.0": ("NOT_RUN", "")})
-    cov = coverage.summarise(record, {"outcomes": outcomes}, _recs("Keep open for further investigation"), runs, {"repeats": 1})
+    cov, reply, d = _decide(_record(), runs, outcomes)
     assert cov["issues"][0]["coverage"] == "partial" and cov["execution_status"] == "partial"
     assert cov["counts"]["complete_coverage"] == 0
+    assert d["decision"]["issues"][0]["status"] == "partial_execution" and "1 of 2 planned observations" in reply["text"]
 
 
 def test_selected_issue_without_experiments_is_not_counted_as_executed():
-    record = _record(planned=False)
-    cov = coverage.summarise(record, {"outcomes": []}, _recs("Add a regression test for an uncovered scenario"), [], {})
+    cov, reply, d = _decide(_record(planned=False), [], plan={})
     c = cov["counts"]
     assert c["selected"] == 1 and c["with_planned_experiments"] == 0 and c["with_observations"] == 0
     assert c["without_executable_scenarios"] == 1 and c["not_executed"] == 1
-    reply = compose(cov["issues"][0], record, [], 0)
     assert reply["kind"] == "unsupported_configuration" and "`callback=`" in reply["text"]
 
 
 def test_full_resolution_with_valid_runs_supports_closure():
-    record = _record()
     runs = [_run("1.0", "symptom", returned="1"), _run("2.0", "expected", returned="2")]
     outcomes = _outcome({"1.0": ("REPRODUCED", "returned 1 (int)"), "2.0": ("EXPECTED", "returned 2 (int)")})
-    cov = coverage.summarise(record, {"outcomes": outcomes}, _recs(coverage.CLOSURE), runs, {"repeats": 1})
+    cov, reply, d = _decide(_record(), runs, outcomes)
     issue = cov["issues"][0]
     assert issue["coverage"] == "complete" and issue["group"] == "closure_supported"
-    reply = compose(issue, record, outcomes, len(runs))
     assert reply["text"].startswith("We reproduced the reported behaviour on the commit just before PR #5")
     assert "returned `1`" in reply["text"] and "returned `2`" in reply["text"]
     assert "Suggested next step: close this issue" in reply["text"]  # recorded as open, so closing is the next step
@@ -274,8 +285,7 @@ def test_untrusted_observations_stay_inert_in_drafts(payload):
     record = _record()
     runs = [_run("1.0", "symptom", returned="1"), _run("2.0", "expected", returned="2")]
     outcomes = _outcome({"1.0": ("REPRODUCED", f"raised Boom: {payload}"), "2.0": ("EXPECTED", "returned 2 (int)")})
-    cov = coverage.summarise(record, {"outcomes": outcomes}, _recs(coverage.CLOSURE), runs, {"repeats": 1})
-    text = compose(cov["issues"][0], record, outcomes, len(runs))["text"]
+    text = _decide(record, runs, outcomes)[1]["text"]
     assert not re.search(r"(?<!\\)<img", text) and not re.search(r"(?<!\\)\]\(javascript:", text)
 
 

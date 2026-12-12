@@ -3,11 +3,13 @@
     python benchmarks/v2/regenerate.py          # write evidence/v2/<case>/<perspective>/regenerated/
     python benchmarks/v2/regenerate.py --check  # exit 1 if any regenerated file is missing or stale
 
-The recorded files are inputs only: investigation.json, outcomes.json, plan.json, executions/*/run-*/run.json and
-the GitHub snapshots are read, never written. Measurements, scenario outcomes, contrasts and backport findings are
-reused exactly as recorded; only the recommendations, the coverage summary and the draft replies are recomputed with
-the current rules. Everything goes into a separate ``regenerated/`` folder labelled as such, and the original
-``drafts/`` and ``report.*`` files stay as they were. No network, no Docker and no SIE requests.
+The recorded files are inputs only: investigation.json, outcomes.json, plan.json, approvals.json,
+executions/*/run-*/run.json and the GitHub snapshots are read, never written. Measurements, scenario outcomes, contrasts
+and backport findings are reused exactly as recorded. Everything else goes through the same decision path as a run
+(``finalize.decide``): the evidence ledger over the recorded runs and approvals, then the recommendations, the decision
+record (``decision.json``, schema rr.decision/1), the coverage summary and the draft replies, all from that one record.
+Everything goes into a separate ``regenerated/`` folder labelled as such, and the original ``drafts/`` and
+``report.*`` files stay as they were. No network, no Docker and no SIE requests.
 """
 from __future__ import annotations
 
@@ -20,11 +22,10 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from regression_replay.investigate import coverage as coverage_mod  # noqa: E402
-from regression_replay.investigate.finalize import recommendations  # noqa: E402
-from regression_replay.investigate.models import (BackportFinding, Contrast, ExperimentSpec,  # noqa: E402
-                                                  ScenarioOutcome)
-from regression_replay.investigate.replies import DRAFT_NOTE, KINDS, compose  # noqa: E402
+from regression_replay.investigate import decision as decision_mod  # noqa: E402
+from regression_replay.investigate.finalize import decide  # noqa: E402
+from regression_replay.investigate.models import BackportFinding, Contrast, ScenarioOutcome  # noqa: E402
+from regression_replay.investigate.replies import DRAFT_NOTE, KINDS  # noqa: E402
 from regression_replay.text import md_text  # noqa: E402
 
 REPO_URL = "https://github.com/diyaavirmani/regression-replay"
@@ -55,38 +56,41 @@ def snapshot_times(case: Path, repository: str) -> dict[int, str]:
 
 def regenerate(inv_dir: Path) -> dict[str, str]:
     """The regenerated files for one investigation, as {relative path: text}. Pure: nothing is written here."""
-    record = json.loads((inv_dir / "investigation.json").read_text(encoding="utf-8"))
-    stored = json.loads((inv_dir / "outcomes.json").read_text(encoding="utf-8"))
-    plan = json.loads((inv_dir / "plan.json").read_text(encoding="utf-8")) if (inv_dir / "plan.json").exists() else {}
+    def read(name: str, default):
+        path = inv_dir / name
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+    record, stored, plan = read("investigation.json", None), read("outcomes.json", None), read("plan.json", {})
     runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((inv_dir / "executions").glob("*/run-*/run.json"))]
-    specs = {e["id"]: ExperimentSpec.model_validate(e) for e in record["experiments"]}
-    outcomes = [ScenarioOutcome.model_validate(o) for o in stored["outcomes"]]
-    recs = recommendations(record, outcomes, specs, [BackportFinding.model_validate(b) for b in stored.get("backport", [])],
-                           [Contrast.model_validate(c) for c in stored.get("contrasts", [])])
-    result = {"outcomes": stored["outcomes"], "recommendations": [r.model_dump() for r in recs]}
     rel = inv_dir.relative_to(ROOT).as_posix()
 
     def link(path: str) -> str:
         kind = "tree" if path.endswith("/") else "blob"
         return f"{REPO_URL}/{kind}/main/{quote(rel + '/' + path)}"
 
-    times = snapshot_times(inv_dir.parent, record["repository"])
-    cov = coverage_mod.summarise(record, result, result["recommendations"], runs, plan, times)
+    led = decision_mod.ledger(record, plan, runs, read("approvals.json", []))
+    d = decide(record, [ScenarioOutcome.model_validate(o) for o in stored["outcomes"]],
+               [BackportFinding.model_validate(b) for b in stored.get("backport", [])],
+               [Contrast.model_validate(c) for c in stored.get("contrasts", [])], plan, runs, led, link=link,
+               retrieved=snapshot_times(inv_dir.parent, record["repository"]))
+    dec, cov, replies = d["decision"], d["coverage"], d["replies"]
     files: dict[str, str] = {}
-    replies = {}
     for issue in cov["issues"]:
-        reply = compose(issue, record, stored["outcomes"], len(runs), link)
-        replies[issue["number"]] = reply
+        reply = replies[issue["number"]]
         issue["reply"] = {"kind": reply["kind"], "modifiers": reply["modifiers"], "labels": reply["labels"],
                           "path": f"regenerated/drafts/issue-{issue['number']}.md"}
         files[f"drafts/issue-{issue['number']}.md"] = f"<!-- {DRAFT_NOTE} -->\n<!-- {LABEL} -->\n\n{reply['text']}"
-    for r in result["recommendations"]:
+    recs = d["recommendations"]
+    for r in recs:
         r["draft_response"] = ""  # the drafts are the files above; they are not duplicated here
+    files["decision.json"] = decision_mod.dumps({"label": LABEL, "source": rel, **dec})
     files["coverage.json"] = json.dumps({"label": LABEL, "source": rel, **cov}, indent=1, sort_keys=True) + "\n"
-    files["recommendations.json"] = json.dumps({"label": LABEL, "source": rel, "recommendations": result["recommendations"]},
-                                               indent=1) + "\n"
-    files["summary.md"] = summary(record, cov, replies)
+    files["recommendations.json"] = json.dumps({"label": LABEL, "source": rel, "recommendations": recs}, indent=1) + "\n"
+    files["summary.md"] = summary(record, cov, dec, replies)
     files["README.md"] = (f"# Regenerated outputs\n\n{LABEL}\n\n"
+                          "* `decision.json`: the decision record (schema `rr.decision/1`): per issue, the status, the "
+                          "suggested action, whether closure is supported or withheld, and the evidence it rests on. Every "
+                          "other file here is written from it.\n"
                           "* `coverage.json`: what was discovered, selected, planned, observed and shown, per issue and in total.\n"
                           "* `recommendations.json`: the deterministic recommendations under the current rules.\n"
                           "* `drafts/`: evidence-aware draft replies. Drafts are never posted.\n"
@@ -96,8 +100,9 @@ def regenerate(inv_dir: Path) -> dict[str, str]:
     return files
 
 
-def summary(record: dict, cov: dict, replies: dict) -> str:
+def summary(record: dict, cov: dict, dec: dict, replies: dict) -> str:
     c = cov["counts"]
+    by_number = {i["number"]: i for i in dec["issues"]}
     pr = (record.get("pr") or {}).get("number")
     lines = [f"# {md_text(record['repository'])} PR #{pr}: {cov['perspective']} coverage (regenerated)", "", LABEL, "",
              f"Execution status: **{cov['execution_status'].replace('_', ' ')}** "
@@ -115,13 +120,22 @@ def summary(record: dict, cov: dict, replies: dict) -> str:
              f"| Clarification needed | {c['clarification']} |", f"| Further investigation needed | {c['further_investigation']} |",
              "", f"{c['experiments']} experiments, {c['scenarios']} scenarios ({c['scenarios_not_executed']} not executable), "
              f"{c['container_runs']} container runs.", "",
-             "| Issue | Recorded status | Coverage | Draft kind | Recommendation |", "| --- | --- | --- | --- | --- |"]
+             f"Decision record (`decision.json`): scope **{dec['scope_status'].replace('_', ' ')}**; closure supported for "
+             f"{dec['counts']['closure_supported']} of {dec['counts']['selected']} selected issues, withheld for "
+             f"{dec['counts']['closure_withheld']}; {dec['counts']['review_required']} need review.", "",
+             "| Issue | Recorded status | Coverage | Decision | Draft kind | Recommendation |",
+             "| --- | --- | --- | --- | --- | --- |"]
     for i in cov["issues"]:
         r = replies[i["number"]]
+        d = by_number[i["number"]]
+        ev = d["evidence"]
+        evidence = (f"{ev['settled_observations']} of {ev['planned_observations']} planned observations valid"
+                    if ev["planned"] else "nothing planned")
         state = i["recorded_state"]
         retrieved = f", retrieved {state['retrieved_at'][:10]}" if state.get("retrieved_at") else ""
         lines.append(f"| #{i['number']} {md_text(i['title'], 80)} | {state['state']} ({state['as_of']}{retrieved}) | {i['coverage']} | "
-                     f"{', '.join(r['labels'])} | {md_text(i['action'] or 'none')} |")
+                     f"{md_text(d['status_label'])} ({evidence}; closure {d['closure'].replace('_', ' ')}) | "
+                     f"{', '.join(r['labels'])} | {md_text(d['action'])} |")
     if cov["checks"]:
         lines += ["", "Consistency problems: " + "; ".join(cov["checks"])]
     lines += ["", "Draft kinds: " + "; ".join(f"{k} = {v}" for k, v in KINDS.items()), ""]

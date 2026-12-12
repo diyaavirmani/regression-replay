@@ -2,7 +2,8 @@
 
 Standard library only: the dashboard build loads this file by path, without installing the package.
 Inputs are the recorded files as plain dicts: ``investigation.json``, the recommendations (from ``outcomes.json``
-or regenerated), every ``run.json`` and the planned number of repeats. Nothing here is specific to a case.
+or regenerated), every ``run.json``, the plan and the evidence ledger built from them (``decision.ledger``, with the
+recorded approvals). Nothing here is specific to a case.
 
 The stages are kept apart on purpose, because each one is a weaker claim than the next:
 
@@ -89,7 +90,7 @@ def recorded_state(related: dict, perspective: str, retrieved_at: str | None) ->
 
 
 def issue_coverage(number: int, record: dict, outcomes: list[dict], recommendations: list[dict], runs: list[dict],
-                   repeats: int, retrieved_at: str | None = None, ledger: dict | None = None) -> dict:
+                   repeats: int, retrieved_at: str | None, ledger: dict) -> dict:
     prefix = f"i{number}_"
     related = next((r for r in record.get("related", []) if r.get("number") == number), {})
     scenarios = [s for s in record.get("scenarios", []) if s["id"].startswith(prefix)]
@@ -98,9 +99,8 @@ def issue_coverage(number: int, record: dict, outcomes: list[dict], recommendati
     versions = [v["label"] for v in record.get("versions", [])]
     origin = {s["id"]: (s.get("extraction") or {}).get("origin") for s in scenarios}
 
-    led = ledger if ledger is not None else _decision.ledger(record, None, runs)
     slots: dict = {}
-    for s in led["slots"]:
+    for s in ledger["slots"]:
         slots.setdefault((s["experiment_id"], s["version"]), []).append(s)
     exp_rows = []
     for e in experiments:
@@ -202,13 +202,14 @@ def issue_coverage(number: int, record: dict, outcomes: list[dict], recommendati
 
 
 def summarise(record: dict, outcomes: dict, recommendations: list[dict] | None, runs: list[dict], plan: dict | None = None,
-              retrieved: dict | None = None, ledger: dict | None = None) -> dict:
+              retrieved: dict | None = None, *, ledger: dict) -> dict:
     """Per-issue coverage and the investigation totals. ``outcomes`` is the outcomes.json dict; ``recommendations``
     defaults to its own list. ``retrieved`` maps an issue number to when its snapshot was retrieved. ``ledger`` is
-    the evidence ledger from decision.py; without it one is built from ``plan`` and ``runs``."""
+    the evidence ledger from decision.py over the same ``plan``, ``runs`` and the recorded approvals; it is required,
+    so every surface counts repeats from the same accepted evidence."""
     recs = recommendations if recommendations is not None else outcomes.get("recommendations", [])
     repeats = _repeats(plan, runs)
-    led = ledger if ledger is not None else _decision.ledger(record, plan, runs)
+    led = ledger
     versions = len(record.get("versions", []))
     issues = [issue_coverage(n, record, outcomes.get("outcomes", []), recs, runs, repeats, (retrieved or {}).get(n), led)
               for n in record.get("selected", [])]
