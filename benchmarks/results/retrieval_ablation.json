@@ -43,17 +43,12 @@
       "source": "local computation"
      },
      "dense": {
-      "status": "not measured",
-      "top1": null,
-      "top1_hit": null,
-      "label_rank": null,
-      "why": "no recorded embeddings for this pool and query",
-      "pending": {
-       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-       "requests": 2,
-       "input_chars": 54811,
-       "estimated_credits": 82.2
-      }
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": false,
+      "label_rank": 2,
+      "ranked": 123,
+      "source": "recording:b2f7f83b3f3d4ff50356c6ac.json + 52c410b0ad385b112d361323.json"
      },
      "rerank": {
       "status": "measured",
@@ -114,17 +109,12 @@
       "source": "local computation"
      },
      "dense": {
-      "status": "not measured",
-      "top1": null,
-      "top1_hit": null,
-      "label_rank": null,
-      "why": "no recorded embeddings for this pool and query",
-      "pending": {
-       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-       "requests": 1,
-       "input_chars": 451,
-       "estimated_credits": 0.7
-      }
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "recording:0dbeb515830b3714a156724e.json + 52c410b0ad385b112d361323.json"
      },
      "rerank": {
       "status": "measured",
@@ -132,21 +122,18 @@
       "top1_hit": true,
       "label_rank": 1,
       "ranked": 123,
-      "source": "benchmarks/results/ranking.json (top 1 and label rank only; the full scores were not kept)",
-      "full_scores": false
+      "source": "recording:de716f2fd6662cc667c2e07b.json",
+      "top1_score": 0.99840134,
+      "full_scores": true
      },
      "hybrid": {
-      "status": "not measured",
-      "top1": null,
-      "top1_hit": null,
-      "label_rank": null,
-      "why": "the hybrid needs every reranker score; only the top 1 and the label rank of this query's SIE ranking were kept",
-      "pending": {
-       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-       "requests": 1,
-       "input_chars": 54682,
-       "estimated_credits": 116.8
-      }
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.LoadExtendedJsonTest.shouldFailWithRecordAndFieldWhenNullSitsNextToExtendedJsonWrapper",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 123,
+      "source": "local fusion of bm25_ids and recording:de716f2fd6662cc667c2e07b.json",
+      "model": "rrf(k=60; bm25(k1=1.5,b=0.75)+identifiers; Qwen/Qwen3-Reranker-4B)"
      }
     }
    },
@@ -188,17 +175,12 @@
       "source": "local computation"
      },
      "dense": {
-      "status": "not measured",
-      "top1": null,
-      "top1_hit": null,
-      "label_rank": null,
-      "why": "no recorded embeddings for this pool and query",
-      "pending": {
-       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-       "requests": 2,
-       "input_chars": 43002,
-       "estimated_credits": 64.5
-      }
+      "status": "measured",
+      "top1": "io.kestra.plugin.mongodb.OutputsSizeWarningTest.findWarnsWhenTheJsonOfTheRowsPassesOneMiB",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 94,
+      "source": "recording:42c3e65092327633da897193.json + 2c8ab79b7a16908d57946c8e.json"
      },
      "rerank": {
       "status": "measured",
@@ -259,17 +241,12 @@
       "source": "local computation"
      },
      "dense": {
-      "status": "not measured",
-      "top1": null,
-      "top1_hit": null,
-      "label_rank": null,
-      "why": "no recorded embeddings for this pool and query",
-      "pending": {
-       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-       "requests": 2,
-       "input_chars": 25141,
-       "estimated_credits": 37.7
-      }
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[0.9999999-1]",
+      "top1_hit": false,
+      "label_rank": 3,
+      "ranked": 82,
+      "source": "recording:8044a182292c4ca8edddb30e.json + 01731a784e27255f9b64c51e.json"
      },
      "rerank": {
       "status": "measured",
@@ -277,21 +254,18 @@
       "top1_hit": true,
       "label_rank": 1,
       "ranked": 82,
-      "source": "benchmarks/results/ranking.json (top 1 and label rank only; the full scores were not kept)",
-      "full_scores": false
+      "source": "recording:317cb94d8af7690a04dee16c.json",
+      "top1_score": 0.99965489,
+      "full_scores": true
      },
      "hybrid": {
-      "status": "not measured",
-      "top1": null,
-      "top1_hit": null,
-      "label_rank": null,
-      "why": "the hybrid needs every reranker score; only the top 1 and the label rank of this query's SIE ranking were kept",
-      "pending": {
-       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-       "requests": 1,
-       "input_chars": 25141,
-       "estimated_credits": 58.5
-      }
+      "status": "measured",
+      "top1": "tests/test_number.py::test_fractional[2.9999999-3]",
+      "top1_hit": true,
+      "label_rank": 1,
+      "ranked": 82,
+      "source": "local fusion of bm25_ids and recording:317cb94d8af7690a04dee16c.json",
+      "model": "rrf(k=60; bm25(k1=1.5,b=0.75)+identifiers; Qwen/Qwen3-Reranker-4B)"
      }
     }
    }
@@ -350,31 +324,18 @@
     }
    },
    "dense": {
-    "status": "not measured",
+    "status": "measured",
     "queries_measured": {
-     "numerator": 0,
+     "numerator": 4,
      "denominator": 4
     },
     "top1_hits": {
-     "numerator": 0,
-     "denominator": 0
+     "numerator": 2,
+     "denominator": 4
     },
     "label_in_top3": {
-     "numerator": 0,
-     "denominator": 0
-    },
-    "pending": {
-     "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-     "requests": 7,
-     "input_chars": 123405,
-     "estimated_credits": 185.1,
-     "queries": [
-      "kestra-231/null-wrapper",
-      "kestra-231/null-sibling",
-      "kestra-208/json-size",
-      "humanize-354/fractional"
-     ],
-     "note": "one Qwen3-Embedding-4B encode request per query and one per pool; a pool's request is counted once, with the first query that uses it"
+     "numerator": 4,
+     "denominator": 4
     }
    },
    "rerank": {
@@ -393,28 +354,18 @@
     }
    },
    "hybrid": {
-    "status": "partly measured",
+    "status": "measured",
     "queries_measured": {
-     "numerator": 2,
+     "numerator": 4,
      "denominator": 4
     },
     "top1_hits": {
-     "numerator": 1,
-     "denominator": 2
+     "numerator": 3,
+     "denominator": 4
     },
     "label_in_top3": {
-     "numerator": 2,
-     "denominator": 2
-    },
-    "pending": {
-     "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-     "requests": 2,
-     "input_chars": 79823,
-     "estimated_credits": 175.3,
-     "queries": [
-      "kestra-231/null-sibling",
-      "humanize-354/fractional"
-     ]
+     "numerator": 4,
+     "denominator": 4
     }
    }
   }
@@ -624,17 +575,42 @@
       }
      },
      "hybrid_rerank": {
-      "status": "not measured",
-      "source": "no recording for this request",
-      "pending": {
-       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-       "requests": 1,
-       "input_items": 20,
-       "input_chars": 26112,
-       "estimated_credits": 63.24,
-       "model": "Qwen/Qwen3-Reranker-4B",
-       "request_digest": "d7a2e30031d8ecfac763b19a",
-       "product_command": "rr investigate https://github.com/pallets/click/pull/3030 --repo ../workspaces/<click clone> --out <new dir> --snapshots evidence/v2/click-3030/github --offline --retrieval hybrid --sie live --sie-budget <approved budget.json>"
+      "status": "measured",
+      "source": "recording:d7a2e30031d8ecfac763b19a.json (benchmarks/results/sie-ablation)",
+      "ranked": 20,
+      "target_ranks": {
+       "3024": 14,
+       "3025": null,
+       "3050": 10,
+       "3054": 7
+      },
+      "hits_at_3": {
+       "numerator": 0,
+       "denominator": 4
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 4
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "hits_at_15": {
+       "numerator": 3,
+       "denominator": 4
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 1
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 0,
+       "denominator": 1
       }
      }
     }
@@ -829,17 +805,40 @@
       }
      },
      "hybrid_rerank": {
-      "status": "not measured",
-      "source": "no recording for this request",
-      "pending": {
-       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-       "requests": 1,
-       "input_items": 15,
-       "input_chars": 16344,
-       "estimated_credits": 21.501,
-       "model": "Qwen/Qwen3-Reranker-4B",
-       "request_digest": "45fc508712f7f4421f7aca3e",
-       "product_command": "rr investigate https://github.com/python-humanize/humanize/pull/479 --repo ../workspaces/<humanize clone> --out <new dir> --snapshots evidence/v2/humanize-479/github --offline --retrieval hybrid --sie live --sie-budget <approved budget.json>"
+      "status": "measured",
+      "source": "recording:45fc508712f7f4421f7aca3e.json (benchmarks/results/sie-ablation)",
+      "ranked": 15,
+      "target_ranks": {
+       "524": 1,
+       "534": 4
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 1,
+       "denominator": 2
+      },
+      "hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 2,
+       "denominator": 2
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 1,
+       "denominator": 2
       }
      }
     }
@@ -1025,17 +1024,39 @@
       }
      },
      "hybrid_rerank": {
-      "status": "not measured",
-      "source": "no recording for this request",
-      "pending": {
-       "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-       "requests": 1,
-       "input_items": 15,
-       "input_chars": 24973,
-       "estimated_credits": 52.411,
-       "model": "Qwen/Qwen3-Reranker-4B",
-       "request_digest": "273143e74aeb05e497710e85",
-       "product_command": "rr investigate https://github.com/kestra-io/plugin-mongodb/pull/231 --repo ../workspaces/<plugin-mongodb clone> --out <new dir> --snapshots evidence/v2/kestra-231/github --offline --retrieval hybrid --sie live --sie-budget <approved budget.json>"
+      "status": "measured",
+      "source": "recording:273143e74aeb05e497710e85.json (benchmarks/results/sie-ablation)",
+      "ranked": 15,
+      "target_ranks": {
+       "216": 1
+      },
+      "hits_at_3": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_3": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_8": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_8": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "hits_at_15": {
+       "numerator": 1,
+       "denominator": 1
+      },
+      "unlinked_hits_at_15": {
+       "numerator": 0,
+       "denominator": 0
+      },
+      "unlinked_at_or_above_0_5": {
+       "numerator": 0,
+       "denominator": 0
       }
      }
     }
@@ -1198,58 +1219,50 @@
     }
    },
    "hybrid_rerank": {
-    "status": "not measured",
+    "status": "measured",
     "cases_measured": {
-     "numerator": 0,
+     "numerator": 3,
      "denominator": 3
     },
     "hits_at_3": {
-     "numerator": 0,
-     "denominator": 0
+     "numerator": 2,
+     "denominator": 7
     },
     "unlinked_hits_at_3": {
-     "numerator": 0,
-     "denominator": 0
+     "numerator": 1,
+     "denominator": 3
     },
     "hits_at_8": {
-     "numerator": 0,
-     "denominator": 0
+     "numerator": 4,
+     "denominator": 7
     },
     "unlinked_hits_at_8": {
-     "numerator": 0,
-     "denominator": 0
+     "numerator": 2,
+     "denominator": 3
     },
     "hits_at_15": {
-     "numerator": 0,
-     "denominator": 0
+     "numerator": 6,
+     "denominator": 7
     },
     "unlinked_hits_at_15": {
-     "numerator": 0,
-     "denominator": 0
-    },
-    "pending": {
-     "command": "python benchmarks/retrieval_ablation.py --sie live --sie-budget <budget.json approved with rr sie-approve> && python benchmarks/retrieval_ablation.py",
-     "requests": 3,
-     "input_chars": 67429,
-     "estimated_credits": 137.2,
-     "cases": [
-      "click-3030",
-      "humanize-479",
-      "kestra-231"
-     ]
+     "numerator": 2,
+     "denominator": 3
     }
    }
   },
   "recordings": [
    "06b7dcae3915b5960a0d552a.json",
+   "273143e74aeb05e497710e85.json",
    "392eb2d3c7feb9ca17a5fb01.json",
    "3dfd1e620b3c8a9b5a86c65d.json",
    "3eb78b2442a9827dd3370854.json",
    "4353bb5fc0d98cfeba61f081.json",
+   "45fc508712f7f4421f7aca3e.json",
    "68256e80ebba030bf1d61f79.json",
    "708cba579237a0f4457dbac3.json",
    "8ddb664ab5fbfd2f096df9a5.json",
-   "ce22e7f4a91d33b84b3606dc.json"
+   "ce22e7f4a91d33b84b3606dc.json",
+   "d7a2e30031d8ecfac763b19a.json"
   ]
  },
  "sie_requests_sent": 0

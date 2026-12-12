@@ -1,0 +1,448 @@
+{
+ "request_digest": "317cb94d8af7690a04dee16c82cabb7afcb5ffc22ae0fdafef60d49ded5fd390",
+ "endpoint": "/v1/score/Qwen/Qwen3-Reranker-4B",
+ "model": "Qwen/Qwen3-Reranker-4B",
+ "stage": "discovery.ablation",
+ "recorded_at": "2026-12-12T11:21:33+00:00",
+ "request_id": "01a269fc-9d20-7d82-af86-41d8640596a9",
+ "input_tokens": 25378,
+ "credits": 88.0,
+ "latency_ms": 1474.9,
+ "headers": {
+  "X-Inference-Time": "178.6",
+  "X-Queue-Publish-Time": "51.1",
+  "X-Queue-Time": "233.5",
+  "X-Queue-Wait-Time": "278.2",
+  "X-Sie-Credits-Debited": "88",
+  "X-Sie-Credits-Debited-Decimal": "88.000000",
+  "X-Sie-Request-Id": "01a269fc-9d20-7d82-af86-41d8640596a9",
+  "X-Sie-Units-Content-Input-Tokens": "20622",
+  "X-Sie-Units-Input-Tokens": "25378",
+  "X-Sie-Units-Pairs": "82",
+  "X-Tokenization-Time": "0.1"
+ },
+ "response": {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "scores": [
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[2.9999999-3]",
+    "score": 0.9996548891067505,
+    "rank": 0
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[0.9999999-1]",
+    "score": 0.9987435936927795,
+    "rank": 1
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[-2.9999999--3]",
+    "score": 0.9942446947097778,
+    "rank": 2
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[1-1]",
+    "score": 0.9935077428817749,
+    "rank": 3
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[-2.5--2 1/2]",
+    "score": 0.987824559211731,
+    "rank": 4
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[0-0]",
+    "score": 0.9871397614479065,
+    "rank": 5
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[1.3333333333333333-1 1/3]",
+    "score": 0.9871178865432739,
+    "rank": 6
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[-1.3--1 3/10]",
+    "score": 0.9814686179161072,
+    "rank": 7
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[2.0-2]",
+    "score": 0.9800231456756592,
+    "rank": 8
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[0.0-0]",
+    "score": 0.9760308861732483,
+    "rank": 9
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[-0.5--1/2]",
+    "score": 0.9721808433532715,
+    "rank": 10
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[None-None]",
+    "score": 0.9667210578918457,
+    "rank": 11
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[1.5-1 1/2]",
+    "score": 0.9664493203163147,
+    "rank": 12
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[0.8333333333333334-5/6]",
+    "score": 0.96299147605896,
+    "rank": 13
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[0.3333333333333333-1/3]",
+    "score": 0.9618921279907227,
+    "rank": 14
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[0.3-3/10]",
+    "score": 0.9417110681533813,
+    "rank": 15
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[-inf--Inf1]",
+    "score": 0.9376344084739685,
+    "rank": 16
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[8.9-8 9/10]",
+    "score": 0.9295156598091125,
+    "rank": 17
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[0.333-333/1000]",
+    "score": 0.9282222390174866,
+    "rank": 18
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[-inf--Inf0]",
+    "score": 0.9220364093780518,
+    "rank": 19
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[7-7]",
+    "score": 0.9194891452789307,
+    "rank": 20
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[ten-ten]",
+    "score": 0.8717696666717529,
+    "rank": 21
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[inf-+Inf]",
+    "score": 0.6309629678726196,
+    "rank": 22
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[nan-NaN0]",
+    "score": 0.5400943756103516,
+    "rank": 23
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_fractional[nan-NaN1]",
+    "score": 0.4946863353252411,
+    "rank": 24
+   },
+   {
+    "item_id": "pytest:tests/test_benchmarks.py::test_fractional",
+    "score": 0.060564540326595306,
+    "rank": 25
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intcomma",
+    "score": 0.009791816584765911,
+    "rank": 26
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-2000000-2,0 miljoni]",
+    "score": 0.003732020268216729,
+    "rank": 27
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-1000000-1,0 miljons]",
+    "score": 0.002748366678133607,
+    "rank": 28
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-1000000000-1.0 mil millones]",
+    "score": 0.002666053595021367,
+    "rank": 29
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-1200000000-1.2 miles de millones]",
+    "score": 0.002310509327799082,
+    "rank": 30
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-21000000-21,0 miljons]",
+    "score": 0.002123445039615035,
+    "rank": 31
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999_999_999-1.0 billiard]",
+    "score": 0.0016767078777775168,
+    "rank": 32
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-2000-2,0 t\\u016bksto\\u0161i]",
+    "score": 0.001651731668971479,
+    "rank": 33
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR--8_100_000_000_000_000_000_000_000_000_000_000--8.1 quintilliards]",
+    "score": 0.0015073484973981977,
+    "rank": 34
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1000000000000000000000000000000000000-1000.0 quintilliards]",
+    "score": 0.001505961176007986,
+    "rank": 35
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-3500000-3.5 millones]",
+    "score": 0.0014929169556125998,
+    "rank": 36
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999-1.0 milliard]",
+    "score": 0.0014442495303228498,
+    "rank": 37
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-2100000000000000000000000000000000000-2100.0 quintilliards]",
+    "score": 0.0014437311328947544,
+    "rank": 38
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-1000000-1.0 mill\\xf3n]",
+    "score": 0.0013857069425284863,
+    "rank": 39
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_000-1.0 mille]",
+    "score": 0.0013393248664215207,
+    "rank": 40
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR--1_000_000--1.0 million]",
+    "score": 0.0013203644193708897,
+    "rank": 41
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_300_000_000_000_000-1.3 billiards]",
+    "score": 0.0013036768650636077,
+    "rank": 42
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-11000-11,0 t\\u016bksto\\u0161i]",
+    "score": 0.0012671533040702343,
+    "rank": 43
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1100000000000000000000000000000000000-1100.0 quintilliards]",
+    "score": 0.00123258784878999,
+    "rank": 44
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[it_IT-1000000-1,0 milione]",
+    "score": 0.0012256024638190866,
+    "rank": 45
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-1000-1,0 t\\u016bkstotis]",
+    "score": 0.0011946690501645207,
+    "rank": 46
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-11000000-11,0 miljoni]",
+    "score": 0.001184701919555664,
+    "rank": 47
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-21000-21,0 t\\u016bkstotis]",
+    "score": 0.001162486500106752,
+    "rank": 48
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[it_IT-1200000-1,2 milioni]",
+    "score": 0.0011189363431185484,
+    "rank": 49
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-12_490-12.5 milles]",
+    "score": 0.00109436537604779,
+    "rank": 50
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-6700000000000-6.7 billones]",
+    "score": 0.0010930245043709874,
+    "rank": 51
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR--1_000_000_000--1.0 milliard]",
+    "score": 0.001092420076020062,
+    "rank": 52
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-12_400-12.4 milles]",
+    "score": 0.0010471276473253965,
+    "rank": 53
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-8_100_000_000_000_000_000_000_000_000_000_000-8.1 quintilliards]",
+    "score": 0.001046881079673767,
+    "rank": 54
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[lv-1200-1,2 t\\u016bksto\\u0161i]",
+    "score": 0.0009970850078389049,
+    "rank": 55
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_200_000-1.2 millions]",
+    "score": 0.0009767157025635242,
+    "rank": 56
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR--1_300_000_000_000_000--1.3 billiards]",
+    "score": 0.0009675320470705628,
+    "rank": 57
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999_999-1.0 billion]",
+    "score": 0.0009103427291847765,
+    "rank": 58
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[it_IT-3500000000-3,5 miliardi]",
+    "score": 0.0009034056565724313,
+    "rank": 59
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_290_000-1.3 millions]",
+    "score": 0.0008897975785657763,
+    "rank": 60
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[es_ES-1000000000000-1.0 bill\\xf3n]",
+    "score": 0.00087591732153669,
+    "rank": 61
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[si_LK-1200000-1.2 \\u0db8\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1]",
+    "score": 0.0008602564339525998,
+    "rank": 62
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[it_IT-1000000000-1,0 miliardo]",
+    "score": 0.0008222472970373929,
+    "rank": 63
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-3_500_000_000_000_000_000_000-3.5 trilliards]",
+    "score": 0.0008006387506611645,
+    "rank": 64
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-2_000_000_000-2.0 milliards]",
+    "score": 0.0007890973356552422,
+    "rank": 65
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[si_LK-1000000-1.0 \\u0db8\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1]",
+    "score": 0.0007075457251630723,
+    "rank": 66
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000-1.0 million]",
+    "score": 0.0006859340937808156,
+    "rank": 67
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000_000_000-1.0 billiard]",
+    "score": 0.0006773265195079148,
+    "rank": 68
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000-1.0 milliard]",
+    "score": 0.0006719543016515672,
+    "rank": 69
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR--6_000_000_000_000--6.0 billions]",
+    "score": 0.0005915575311519206,
+    "rank": 70
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_ordinal_genders[es_ES-1-male-1\\xba]",
+    "score": 0.0004725776088889688,
+    "rank": 71
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-6_000_000_000_000-6.0 billions]",
+    "score": 0.00037559159682132304,
+    "rank": 72
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000_000-1.0 billion]",
+    "score": 0.00032654425012879074,
+    "rank": 73
+   },
+   {
+    "item_id": "pytest:tests/test_number.py::test_intword_powers",
+    "score": 0.0002941616694442928,
+    "rank": 74
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_ordinal_genders[it_IT-3-male-3\\xba]",
+    "score": 0.000293995370157063,
+    "rank": 75
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_intword_i18n[si_LK-3500000000-3.5 \\u0db6\\u0dd2\\u0dbd\\u0dd2\\u0dba\\u0db1]",
+    "score": 0.00023410379071719944,
+    "rank": 76
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_ordinal_genders[es_ES-5-female-5\\xaa]",
+    "score": 0.00022533453011419624,
+    "rank": 77
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_ordinal_genders[fr_FR-2-male-2e]",
+    "score": 0.00020569172920659184,
+    "rank": 78
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_ordinal_genders[fr_FR-1-male-1er]",
+    "score": 0.00020496467186603695,
+    "rank": 79
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_ordinal_genders[fr_FR-1-female-1\\xe8re]",
+    "score": 0.00018971433746628463,
+    "rank": 80
+   },
+   {
+    "item_id": "pytest:tests/test_i18n.py::test_ordinal_genders[it_IT-8-female-8\\xaa]",
+    "score": 0.00017670459055807441,
+    "rank": 81
+   }
+  ],
+  "usage": {
+   "input_tokens": 25378,
+   "input_tokens_details": {
+    "content_tokens": 20622
+   },
+   "credits_charged": 88,
+   "credits_charged_decimal": "88.000000",
+   "rate_book_version": "2026-12-03-production-bootstrap-v70"
+  }
+ }
+}

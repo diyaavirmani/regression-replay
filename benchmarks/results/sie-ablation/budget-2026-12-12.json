@@ -1,0 +1,8 @@
+{
+  "max_calls": 12,
+  "max_input_chars": 300000,
+  "max_estimated_credits": 600,
+  "models": ["Qwen/Qwen3-Embedding-4B", "Qwen/Qwen3-Reranker-4B"],
+  "stages": ["discovery"],
+  "note": "Retrieval ablation gaps (benchmarks/retrieval_ablation.py --sie live): V1 dense, V1 hybrid and V2 hybrid+rerank, 12 requests, about 498 estimated credits. Part of a 1,000-credit cap approved by diyaavirmani on 2026-12-12 for worker E's measurement gaps."
+}

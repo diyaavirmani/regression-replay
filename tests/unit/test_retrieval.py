@@ -1,6 +1,7 @@
 """Hybrid retrieval: reciprocal rank fusion of a lexical and a semantic arm, its tie-break, the zero-score rule and
 identifier preservation. Offline: no SIE request, recorded responses or fakes only."""
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -246,15 +247,31 @@ def test_retrieval_ablation_matches_a_fresh_computation():
 
 def test_ablation_labels_what_was_not_measured_and_never_fills_it_in():
     data = json.loads((ROOT / "benchmarks" / "results" / "retrieval_ablation.json").read_text(encoding="utf-8"))
-    assert data["sie_requests_sent"] == 0
+    assert data["sie_requests_sent"] == 0  # the committed table is rebuilt from recordings, never by a live request
     for section in ("v1", "v2"):
         for arm in data[section]["arms"].values():
             assert arm["status"] in ("measured", "partly measured", "not measured")
             if arm["status"] != "measured":
                 assert arm["pending"]["command"] and arm["pending"]["requests"] >= 1
-    v1 = data["v1"]["arms"]
-    assert v1["dense"]["status"] == "not measured"
     for q in data["v1"]["queries"]:
         for name, row in q["arms"].items():
             if row["status"] != "measured":
                 assert row.get("top1") is None and row.get("label_rank") is None, (q["query_id"], name)
+
+
+def test_every_measured_sie_row_cites_a_recording_that_is_committed():
+    data = json.loads((ROOT / "benchmarks" / "results" / "retrieval_ablation.json").read_text(encoding="utf-8"))
+    on_disk = {p.name for d in ("benchmarks/results/sie-ablation", "evidence") for p in (ROOT / d).rglob("*.json")}
+    cited = set()
+    for q in data["v1"]["queries"]:
+        for name, row in q["arms"].items():
+            if row["status"] == "measured" and name in ("dense", "rerank", "hybrid"):
+                source = row["source"]
+                recordings = re.findall(r"\b[0-9a-f]{24}\.json\b", source)
+                paths = [t for t in source.split() if t.startswith("evidence/")]
+                assert recordings or paths, (q["query_id"], name, source)
+                assert all((ROOT / t).is_file() for t in paths), (q["query_id"], name, source)
+                cited.update(recordings)
+    cited.update(data["v2"]["recordings"])
+    assert cited, "no SIE row cites a recording"
+    assert cited <= on_disk, sorted(cited - on_disk)
