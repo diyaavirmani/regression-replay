@@ -7,6 +7,12 @@ each invocation it keeps the actual arguments apart from the other parts of the 
 assertion message, comments, the parameter id) and records whether the statement is always reached when the test
 passes and whether the call is always evaluated when the statement runs.
 
+A result held in a local (``got = pour("matcha")`` then ``assert got == "fresh matcha"``) stands for the call only
+when that is provable: the name is bound exactly once in the function, by a top-level statement whose whole value is
+the call, and the check is a later top-level statement. A statement in between that uses the name other than as a
+plain operand of an assert (``got.append(x)``, ``f(got)``) breaks the link; one that only makes other calls keeps
+it for immutable values alone (those calls cannot change a str or an int, but could change a list).
+
 From a failure report it reads what pytest observed at run time: the test function's argument values, the operands
 of the failing comparison (``assert 'warm' == 'fresh'``), ``where`` lines (``where 'iced tea' = drink('mint')``),
 ``DID NOT RAISE``, and for an exception the frame directly below the test frame, so that an exception is tied to the
@@ -16,7 +22,10 @@ from __future__ import annotations
 
 import ast
 import re
-from dataclasses import dataclass, field
+import datetime as _dt
+from dataclasses import dataclass, field, replace
+from decimal import Decimal
+from fractions import Fraction
 from typing import Any
 
 from .values import Unresolved, python_value
@@ -51,7 +60,9 @@ class Invocation:
     unpacked: bool
     evaluated: bool
     role: str
-    node: ast.Call = field(repr=False, compare=False)
+    node: ast.AST = field(repr=False, compare=False)  # the call, or the local name that holds its result
+    via: str = ""  # how a held result was traced back to the call ("local variable got, assigned once at line 5")
+    immutable_only: bool = False  # other calls ran in between: only an immutable value still is the call's result
 
 
 @dataclass
@@ -68,6 +79,7 @@ class Check:
     raises: str | None = None
     message: str | None = None
     text: str = ""
+    unproven: list[tuple[str, str, str]] = field(default_factory=list)  # (local read, callable, why not traced)
 
 
 @dataclass(frozen=True)
@@ -110,6 +122,8 @@ class PythonTest:
         self.unresolved: dict[str, str] = {}
         self.params: dict[str, Any] = {}
         self.checks: list[Check] = []
+        self._held: dict[str, Invocation] = {}  # locals that provably hold a call's result at the current statement
+        self._unheld: dict[str, list[tuple[str, str]]] = {}  # locals assigned from calls not traced: (call, why)
         try:
             self.tree = ast.parse(source)
         except SyntaxError as exc:
@@ -304,9 +318,47 @@ class PythonTest:
             if count > 1:
                 env.pop(name, None)
                 self.unresolved[name] = f"local variable {name} is assigned {count} times"
+        for top in self.func.body:  # locals assigned from a call that can never stand for it
+            for node in ast.walk(top):
+                if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) \
+                        and isinstance(node.value, ast.Call) and _dotted(node.value.func):
+                    name, call = node.targets[0].id, _tail(_dotted(node.value.func)) or ""
+                    if locals_count.get(name, 0) > 1:
+                        self._unheld.setdefault(name, []).append((call, (
+                            f"local variable {name} is assigned {locals_count[name]} times, so at the check it may "
+                            f"not hold the result of {call}")))
+                    elif node is not top:
+                        self._unheld.setdefault(name, []).append((call, (
+                            f"local variable {name} is assigned from {call} inside {_block_label(top)}, which may "
+                            "not run")))
+        held: dict[str, dict] = {}
         stop = ""
         for stmt in self.func.body:
+            self._held = {n: h["inv"] if not h["calls"] else replace(
+                h["inv"], immutable_only=True, via=h["inv"].via + f"; other calls run in between (line "
+                                                                  f"{', '.join(map(str, h['calls']))})")
+                          for n, h in held.items() if not h["broken"]}
+            for n, h in held.items():
+                if h["broken"]:
+                    self._unheld[n] = [(h["inv"].callable, h["broken"])]
             self._collect(stmt, env, top=True, stop=stop, container="")
+            for name, h in held.items():  # this statement now lies between each held result and later checks
+                if h["broken"]:
+                    continue
+                if not _plain_reads(stmt, name):
+                    h["broken"] = (f"local variable {name} is used at line {stmt.lineno} between its assignment "
+                                   f"(line {h['inv'].line}) and the check, which may change the object it holds")
+                elif _calls_other(stmt):
+                    h["calls"].append(stmt.lineno)
+            if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name) \
+                    and isinstance(stmt.value, ast.Call) and _dotted(stmt.value.func) \
+                    and locals_count.get(stmt.targets[0].id) == 1:
+                inv = next((i for i in self.checks[-1].invocations if i.node is stmt.value), None)
+                if inv is not None and inv.evaluated:
+                    name = stmt.targets[0].id
+                    held[name] = {"inv": replace(inv, via=f"local variable {name}, assigned once at line "
+                                                          f"{stmt.lineno} from {inv.text}"),
+                                  "calls": [], "broken": ""}
             if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
                 name = stmt.targets[0].id
                 if locals_count.get(name) == 1:
@@ -335,8 +387,7 @@ class PythonTest:
                                      raises=raised, text=_segment(self.source, stmt)))
             return
         if isinstance(stmt, (ast.If, ast.For, ast.While, ast.Try, ast.With, ast.AsyncWith, ast.AsyncFor)):
-            kind = type(stmt).__name__.lower().replace("async", "")
-            label = f"{'an' if kind[0] in 'aeiou' else 'a'} {kind} block at line {stmt.lineno}"
+            label = _block_label(stmt)
             for child in ast.iter_child_nodes(stmt):
                 if isinstance(child, ast.stmt):
                     self._collect(child, env, top=False, stop=stop, container=label)
@@ -349,13 +400,24 @@ class PythonTest:
         kind = "assert" if isinstance(stmt, ast.Assert) else "statement"
         message = _segment(self.source, stmt.msg) if isinstance(stmt, ast.Assert) and stmt.msg else None
         target = stmt.test if isinstance(stmt, ast.Assert) else stmt
+        held = self._held if container == "" else {}
+        reads = {n.id for n in ast.walk(target) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+        unproven = [(n, call, why) for n in sorted(reads) if n not in held for call, why in self._unheld.get(n, [])]
+        unproven += [(n, self._held[n].callable, f"local variable {n} is read inside {container}; only a check at the "
+                                                 "top level of the test is traced to the call it holds")
+                     for n in sorted(reads) if n in self._held and n not in held]
         self.checks.append(Check(stmt, kind, stmt.lineno, stmt.end_lineno or stmt.lineno, reached, why,
-                                 self._invocations(target, env), message=message, text=_segment(self.source, stmt)))
+                                 self._invocations(target, env, held=held), message=message,
+                                 text=_segment(self.source, stmt), unproven=unproven))
 
-    def _invocations(self, root: ast.AST, env: dict, in_raises: bool = False) -> list[Invocation]:
+    def _invocations(self, root: ast.AST, env: dict, in_raises: bool = False,
+                     held: dict[str, Invocation] | None = None) -> list[Invocation]:
         out: list[Invocation] = []
 
         def visit(node: ast.AST, evaluated: bool, role: str) -> None:
+            if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and held and node.id in held:
+                out.append(replace(held[node.id], node=node, evaluated=evaluated, role=role))
+                return
             if isinstance(node, (ast.Lambda, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 for child in ast.iter_child_nodes(node):
                     visit(child, False, "inside a nested function")
@@ -466,6 +528,9 @@ class PythonTest:
             value = python_value(other, {k: v for k, v in env.items() if k not in self.unresolved}, self.modules)
         except Unresolved as exc:
             return facts, f"the compared operand {ast.unparse(other)} has no established value ({exc})"
+        if inv.immutable_only and not immutable(value):
+            return facts, (f"{inv.via}; a {type(value).__name__} could have been changed by those calls, so the "
+                           "comparison is not about the call's result")
         kind = {ast.Eq: "equals", ast.NotEq: "not_equals", ast.In: "in", ast.NotIn: "not_in",
                 ast.Is: "equals", ast.IsNot: "not_equals"}.get(type(op))
         if kind is None or (isinstance(op, (ast.Is, ast.IsNot)) and value is not None):
@@ -482,6 +547,46 @@ _NOT_PRIMITIVE = _NotPrimitive()
 
 def _segment(source: str, node: ast.AST) -> str:
     return re.sub(r"\s*\n\s*", " ", ast.get_source_segment(source, node) or ast.unparse(node)).strip()
+
+
+def _block_label(stmt: ast.stmt) -> str:
+    kind = type(stmt).__name__.lower().replace("async", "")
+    return f"{'an' if kind[0] in 'aeiou' else 'a'} {kind} block at line {stmt.lineno}"
+
+
+_IMMUTABLE = (str, bytes, int, float, complex, bool, type(None), Decimal, Fraction, _dt.date, _dt.time,
+              _dt.timedelta, _dt.tzinfo)
+
+
+def immutable(value: Any) -> bool:
+    """A value no call can change in place (a tuple or frozenset only when everything inside is immutable)."""
+    if isinstance(value, (tuple, frozenset)):
+        return all(immutable(v) for v in value)
+    return isinstance(value, _IMMUTABLE)
+
+
+def _plain_reads(stmt: ast.stmt, name: str) -> bool:
+    """Every use of ``name`` in ``stmt`` is a plain operand of an assert (``assert got``, ``assert got is not None``):
+    no attribute, subscript, call argument or binding that could change the object it holds."""
+    uses = [n for n in ast.walk(stmt) if isinstance(n, ast.Name) and n.id == name]
+    if not uses:
+        return True
+    if not isinstance(stmt, ast.Assert):
+        return False
+    parents = {child: parent for parent in ast.walk(stmt) for child in ast.iter_child_nodes(parent)}
+    return all(isinstance(n.ctx, ast.Load) and isinstance(parents.get(n), (ast.Assert, ast.Compare, ast.BoolOp,
+                                                                            ast.UnaryOp)) for n in uses)
+
+
+def _calls_other(stmt: ast.stmt) -> bool:
+    """Does the statement call anything beyond literal constructors and isinstance?"""
+    for node in ast.walk(stmt):
+        if isinstance(node, ast.Call) and _tail(_dotted(node.func)) != "isinstance":
+            try:
+                python_value(node)
+            except Unresolved:
+                return True
+    return False
 
 
 def _only_call(stmt: ast.stmt, call: ast.Call) -> bool:
