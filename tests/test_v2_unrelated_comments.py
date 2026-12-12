@@ -70,12 +70,20 @@ def test_a_comment_that_says_its_case_is_a_different_issue_records_why():
     "Same problem here with another option, probably not a separate issue:",
     "I'm not sure whether this is unrelated:",
     "Here is my example:",
+    "This has nothing to do with the flag handling:",
+    "On an unrelated note, here is my example:",
+    "The failure is unrelated to the Python version:",
     "",
 ])
 def test_hedges_questions_negations_and_silence_record_nothing(text):
     sc, = comment_scenarios(doc(text + CODE, 2, "bob"))
     assert not sc.extraction.get("unrelated_reason")
     assert "unrelated_evidence" not in sc.extraction
+
+
+def test_not_related_to_this_issue_is_a_statement():
+    sc, = comment_scenarios(doc("It is not related to this issue, but here is what I see:" + CODE, 2, "bob"))
+    assert sc.extraction["unrelated_evidence"]["basis"] == "statement"
 
 
 def test_a_maintainer_reply_to_the_commenter_counts():

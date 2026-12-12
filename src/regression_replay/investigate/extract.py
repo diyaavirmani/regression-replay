@@ -1019,7 +1019,8 @@ def _transcript_versions(invs: list[Invocation], bad: list[str], good: list[str]
 # version the report says works. Hedges, questions, negations and "same problem" remarks never count, and nothing is
 # ever inferred from what a comment does not say.
 UNRELATED = re.compile(r"(?i)\b(?:different|separate|unrelated|distinct|another|other)\s+(?:issue|bug|problem|regression|"
-                       r"code path)\b|\bunrelated\b|\bnot related to\b|\bnothing to do with\b")
+                       r"code path)\b|\b(?:not related|unrelated) to (?:this|the) (?:issue|report|bug|problem|one)\b|"
+                       r"\b(?:this|it|that|mine|my (?:case|example|problem|issue)) (?:is|was) unrelated\b")
 HEDGE = re.compile(r"(?i)\b(?:maybe|might|may|perhaps|possibly|probably|not sure|unsure|wonder\w*|could|seems?|looks?|"
                    r"if|whether|prefer|guess|think)\b")
 SAME = re.compile(r"(?i)\b(?:same (?:issue|problem|bug|thing|behaviou?r|error|here)|me too|also (?:seeing|having|getting|"
@@ -1038,7 +1039,7 @@ def _statement(text: str) -> list[tuple[str, list[int]]]:
             continue
         before = sentence[:m.start()]
         cut = max((x.end() for x in PHRASE_BREAK.finditer(before)), default=0)
-        if not m.group(0).lower().startswith(("not related", "nothing to do")) \
+        if not m.group(0).lower().startswith("not related") \
                 and NEGATOR.search(" ".join(before[cut:].split()[-4:])):
             continue
         out.append(((text or "")[a:b].strip(), [a, b]))
