@@ -7,7 +7,10 @@ file is hashed, shown to the approver and bound into the approval scope.
 
 Templates
 * ``click_option``  declare one Click option with literal keyword arguments, invoke the command with literal
-                    arguments through ``click.testing.CliRunner``, and record the value the callback received.
+                    arguments through ``click.testing.CliRunner``, and record the value the callback received, the
+                    exit status, and stdout and stderr separately (complete up to RAW_OUTPUT characters). Optional:
+                    ``prog_name`` (the program name the report ran, so usage and error lines read the same) and
+                    ``echo`` (literal text the reported command prints before and after the value).
 * ``python_call``   call one public function of the package under investigation with literal or constructed
                     arguments (``datetime``, ``date``, ``timedelta``), optionally under a frozen clock, and record
                     the return value or the exception.
@@ -24,7 +27,9 @@ IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,60}$")
 PUBLIC = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,60}$")
 DOTTED = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*){0,4}$")
 OPTION_DECL = re.compile(r"^(--?[A-Za-z][A-Za-z0-9_-]{0,40}(/--?[A-Za-z][A-Za-z0-9_-]{0,40})?|[a-z_][a-z0-9_]{0,40})$")
-ARGV_ITEM = re.compile(r"^[A-Za-z0-9_.,:=/+@-]{0,120}$")
+ARGV_ITEM = re.compile(r"^[^\x00-\x1f\x7f]{0,200}$")  # rendered with repr: quoted text, spaces and empty values are fine
+PROG_NAME = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.\- ]{0,60}$")
+RAW_OUTPUT = 65536
 EXCEPTION = re.compile(r"^[A-Z][A-Za-z0-9_]{0,60}$")
 CLOCK = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$")
 CLICK_KWARGS = {"is_flag", "flag_value", "default", "type", "multiple", "count", "required", "show_default",
@@ -71,7 +76,7 @@ def _expectation(e: Expectation | None, where: str) -> None:
 
 # ------------------------------------------------------------------ validation
 def validate_click_option(params: dict) -> dict:
-    allowed = {"decls", "kwargs", "argv"}
+    allowed = {"decls", "kwargs", "argv", "prog_name", "echo"}
     if set(params) - allowed:
         raise TemplateError(f"click_option: unknown fields {sorted(set(params) - allowed)}")
     decls = params.get("decls")
@@ -94,9 +99,22 @@ def validate_click_option(params: dict) -> dict:
         else:
             clean[key] = _literal(value, f"click_option.kwargs.{key}")
     argv = params.get("argv") or []
-    if not isinstance(argv, list) or len(argv) > 8 or not all(isinstance(a, str) and ARGV_ITEM.match(a) for a in argv):
-        raise TemplateError("click_option: argv must be up to 8 plain arguments")
-    return {"decls": list(decls), "kwargs": clean, "argv": list(argv)}
+    if not isinstance(argv, list) or len(argv) > 16 or not all(isinstance(a, str) and ARGV_ITEM.match(a) for a in argv):
+        raise TemplateError("click_option: argv must be up to 16 printable arguments")
+    out = {"decls": list(decls), "kwargs": clean, "argv": list(argv)}
+    prog = params.get("prog_name")
+    if prog is not None:
+        if not isinstance(prog, str) or not PROG_NAME.match(prog):
+            raise TemplateError("click_option: prog_name must be a short program name")
+        out["prog_name"] = prog
+    echo = params.get("echo")
+    if echo is not None:
+        if not isinstance(echo, dict) or set(echo) != {"prefix", "suffix"}:
+            raise TemplateError("click_option: echo takes exactly a prefix and a suffix")
+        out["echo"] = {k: _literal(echo[k], f"click_option.echo.{k}") for k in ("prefix", "suffix")}
+        if not all(isinstance(v, str) for v in out["echo"].values()):
+            raise TemplateError("click_option: echo prefix and suffix must be text")
+    return out
 
 
 def _value(v, where: str):
@@ -235,12 +253,24 @@ def test_{id}():
             @click.command()
             @click.option({decls}, **{kwargs})
             def cli(**kwargs):
-                seen.update(kwargs)
+                seen.update(kwargs){echo}
 
             observation["phase"] = "invoke"
-            result = CliRunner().invoke(cli, {argv}, catch_exceptions=True)
+            try:
+                runner = CliRunner(mix_stderr=False)
+            except TypeError:  # Click 8.2+ always keeps stderr apart
+                runner = CliRunner()
+            result = runner.invoke(cli, {argv}, catch_exceptions=True{prog})
             observation["exit_code"] = result.exit_code
-            observation["output"] = result.output[-500:]
+            stdout = result.stdout
+            try:
+                stderr = result.stderr
+            except ValueError:
+                stderr = None
+            observation["stdout"] = stdout[:{raw}]
+            observation["stderr"] = None if stderr is None else stderr[:{raw}]
+            shown = result.output if stderr is None or stderr in result.output else result.output + stderr
+            observation["output"] = shown[-500:]
             if result.exception is not None and not isinstance(result.exception, SystemExit):
                 observation["exception"] = type(result.exception).__name__
                 observation["message"] = str(result.exception)[:300]
@@ -311,9 +341,13 @@ def render(specs: list[ExperimentSpec], package: str | None) -> str:
         p = spec.params
         if spec.template == "click_option":
             kwargs = "{" + ", ".join(f"{k!r}: " + (CLICK_TYPES[v] if k == "type" else repr(v)) for k, v in sorted(p["kwargs"].items())) + "}"
+            echo = ("\n                (_name, _value), = kwargs.items()\n"
+                    f"                click.echo({p['echo']['prefix']!r} + format(_value) + {p['echo']['suffix']!r})"
+                    if p.get("echo") else "")
+            prog = f", prog_name={p['prog_name']!r}" if p.get("prog_name") else ""
             parts.append(CLICK_TEST.format(id=spec.id, decls=", ".join(repr(d) for d in p["decls"]), kwargs=kwargs,
-                                           argv=repr(p["argv"]), digest=raw.fingerprint(),
-                                           expected=_expected_literal(spec.expected)))
+                                           argv=repr(p["argv"]), digest=raw.fingerprint(), echo=echo, prog=prog,
+                                           raw=RAW_OUTPUT, expected=_expected_literal(spec.expected)))
         else:
             parts.append(CALL_TEST.format(id=spec.id, module=p["module"], function=p["function"],
                                           clock=repr(p["clock"]), args=", ".join(_py_value(a) for a in p["args"]),
