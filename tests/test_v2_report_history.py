@@ -134,8 +134,9 @@ def test_reported_command_line_is_the_primary_experiment():
 def test_reporter_duplicate_statement_is_kept_with_its_author_role():
     docs = snapshot_docs(3085)
     scs, stances = extract_issue(3085, "t", docs, [], "after_merge", "click", {"8.2.1", "8.3.0"}, docs[0].source.author)
-    dup = scs[0].extraction["duplicate_of"]
-    assert dup and dup[0]["number"] == 3084 and dup[0]["author_role"] == "reporter"
+    assert scs[0].extraction["duplicate_of"] == [3084]
+    claim = scs[0].extraction["duplicate_claims"][0]
+    assert claim["number"] == 3084 and claim["author_role"] == "reporter" and "duplicate of #3084" in claim["quote"]
 
 
 # ------------------------------------------------------------------ finding 6: errors are diagnosed, not swallowed
@@ -208,3 +209,24 @@ def test_click_3152_plan_is_faithful(tmp_path):
     chains = {c["report"]: c for c in rec["duplicate_chains"]}
     assert chains[3085]["canonical"] == 3084 and chains[3085]["path"] == [3085, 3084]
     assert isinstance(rec["diagnostics"], list)
+
+
+# ------------------------------------------------------------------ recorded data keeps loading
+def test_recorded_investigations_and_plans_still_load():
+    from regression_replay.investigate.models import ExperimentSpec, VersionRef
+    from regression_replay.investigate.plan import InvestigationPlan
+    found = sorted((ROOT / "evidence" / "v2").glob("*/*/investigation.json"))
+    assert found
+    for path in found:
+        rec = json.loads(path.read_text())
+        for s in rec["scenarios"] + rec.get("other_scenarios", []):
+            Scenario.model_validate(s)
+        for v in rec["versions"]:
+            VersionRef.model_validate(v)
+        specs = [ExperimentSpec.model_validate(e) for e in rec["experiments"]]
+        plan = path.parent / "plan.json"
+        if plan.exists():
+            loaded = InvestigationPlan.model_validate_json(plan.read_text())
+            # the approval scope of a recorded plan is unchanged by the new optional fields
+            assert {e.fingerprint() for e in loaded.experiments} == {e.fingerprint() for e in specs}
+            assert all(set(v) == {"label", "sha"} or isinstance(v, tuple) for v in loaded.scope()["versions"])

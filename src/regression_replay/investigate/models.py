@@ -42,15 +42,30 @@ class Source(Strict):
     retrieved_at: str = ""
 
 
+AuthorRole = Literal["reporter", "maintainer", "other_user", "external", "agent", "git"]
+
+
 class Fact(Strict):
     """One extracted condition with its provenance. ``reported`` = stated in the source,
-    ``inferred`` = an assumption the extractor made, ``derived`` = computed (for example from Git)."""
+    ``inferred`` = an assumption the extractor made, ``derived`` = computed (for example from Git).
+
+    The optional fields (added later; older records load without them) say who wrote the source (``role``: the
+    reporter, a maintainer, another user, an external example such as a linked file in another repository, the
+    agent's own inference, or Git), when (``created_at``), where in the source text the quote starts and ends
+    (``span``, character offsets), how the extractor read it (``interpretation``), which version it is about
+    (``version``, the repository tag or label) and what is uncertain about it (``uncertainty``)."""
 
     field: str
     value: Any
     basis: Basis
     source_url: str
     quote: str = ""
+    role: AuthorRole | None = None
+    created_at: str | None = None
+    span: list[int] | None = None
+    interpretation: str | None = None
+    version: str | None = None
+    uncertainty: str | None = None
 
     @field_validator("quote")
     @classmethod
@@ -165,6 +180,12 @@ class VersionRef(Strict):
     kind: Literal["release", "pre_fix", "fix", "reported", "development", "base"]
     date: str = ""
     contains_fix: bool | None = None
+    # Added later (older records load without them): why this version is in the window ("reported bad",
+    # "supplied", "first release containing the fix", "suspected introducing change", ...), whether that came from
+    # the reports, from Git or from the operator, and the version as written in reports when it differs from the tag.
+    role: str = ""
+    basis: Literal["reported", "derived", "supplied", ""] = ""
+    normalised: str | None = None
 
     @field_validator("sha")
     @classmethod
