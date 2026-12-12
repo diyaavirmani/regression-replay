@@ -73,6 +73,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          fetch-depth: 0  # the site shows the commit that first added each run's evidence, as in pages.yml
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
         with:
           python-version: "3.12"
@@ -91,8 +93,8 @@ jobs:
           for f in tests/browser/*.cjs; do
             echo "== $f"
             if PLAYWRIGHT="$RUNNER_TEMP/node_modules/playwright" node "$f" http://127.0.0.1:8765/ > out.txt 2>&1; then rc=0; else rc=$?; fi
-            grep -v '^ok  ' out.txt || true
-            echo "$(grep -c '^ok  ' out.txt) checks passed, exit $rc"
+            grep -v '^ok ' out.txt || true
+            echo "$(grep -c '^ok ' out.txt) lines marked ok, exit $rc"
             if [ "$rc" -ne 0 ]; then status=1; fi
           done
           exit $status
