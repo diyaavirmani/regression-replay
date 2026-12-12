@@ -48,21 +48,41 @@ def test_red_to_green_keeps_validity_identity_and_consistency_checks():
     assert evaluate.red_to_green([run("baseline", 1, "failed", True), run("candidate", 1, "failed", True)]) == "NOT_VERIFIED"
 
 
-def test_comparison_on_recorded_evidence_only_differs_where_the_symptom_did_not_match():
+# Written out by hand from the recorded evidence bundles, not derived from either rule: (run, attempt) -> verdicts.
+RECORDED = {
+    ("kestra-231-guided-20261204T093818Z-b4ddbe", 1): ("VERIFIED", "VERIFIED"),
+    ("kestra-231-guided-20261204T093822Z-cba8af", 1): ("NOT_DEMONSTRATED", "NOT_DEMONSTRATED"),
+    ("kestra-231-blind-changed_first-20261204T101742Z-21b075", 1): ("VERIFIED", "VERIFIED"),
+    ("kestra-231-blind-bm25-20261204T101745Z-807013", 1): ("UNVERIFIED", "VERIFIED"),
+    ("kestra-208-guided-20261204T095727Z-efef6a", 1): ("NOT_DEMONSTRATED", "NOT_DEMONSTRATED"),
+    ("kestra-208-guided-20261204T095727Z-efef6a", 2): ("VERIFIED", "VERIFIED"),
+    ("humanize-354-20261204T094750Z-4c84ae", 1): ("VERIFIED", "VERIFIED"),
+    ("humanize-479-holdout-bm25-20261204T104059Z-869338", 1): ("VERIFIED", "VERIFIED"),
+    ("kestra-231-blind-sie-20261204T111441Z-096b44", 1): ("UNVERIFIED", "VERIFIED"),
+    ("kestra-208-blind-sie-20261204T111447Z-483061", 1): ("VERIFIED", "VERIFIED"),
+    ("humanize-479-postfreeze-sie-20261204T111453Z-2b17f1", 1): ("VERIFIED", "VERIFIED"),
+}
+# The two disagreements: a control test (not one of the accepted tests for #231) whose baseline failed on another
+# assertion. The plain red-to-green check accepts it; Regression Replay does not.
+WRONG_REASON = {"kestra-231-blind-bm25-20261204T101745Z-807013", "kestra-231-blind-sie-20261204T111441Z-096b44"}
+
+
+def test_comparison_on_recorded_evidence_matches_the_hand_checked_table():
     rows = [r for entry in REGISTRY for r in evaluate.evidence_rows(entry)]
+    assert {(r["run_id"], r["attempt_number"]): (r["verdict"], r["red_to_green_verdict"]) for r in rows} == RECORDED
+    disagree = [r for r in rows if r["verdict"] != r["red_to_green_verdict"]]
+    assert {r["run_id"] for r in disagree} == WRONG_REASON
+    assert all(r["control"] and not r["selection_hit"] and r["failure_match"] == "False/False" for r in disagree)
     comparison = evaluate.compare_verifiers(rows)
-    for r in rows:
-        record = json.loads((ROOT / r["evidence_path"] / "attempt.json").read_text(encoding="utf-8"))
-        base = [x for x in record["runs"] if x["side"] == "baseline"]
-        mismatch = all(x["status"] == "failed" and x["failure_match"] is False for x in base)
-        assert (r["verdict"] != r["red_to_green_verdict"]) == (mismatch and r["red_to_green_verdict"] == "VERIFIED")
-    # Regression Replay never verifies more than the plain check on the same runs, and never loses an acceptable test.
-    a = comparison["attempt_level"]
-    assert a["regression_replay"]["verified"] <= a["red_to_green"]["verified"]
-    assert a["regression_replay"]["verified_on_acceptable_tests"] == a["red_to_green"]["verified_on_acceptable_tests"]
-    d = comparison["distinct_level"]
-    assert d["examples"] == len({evaluate.distinct_key(r) for r in rows}) < len(rows)
-    assert d["red_to_green"]["false_verifications_on_controls"]["of"] <= a["red_to_green"]["false_verifications_on_controls"]["of"]
+    a, d = comparison["attempt_level"], comparison["distinct_level"]
+    assert a["attempts"] == 11 and d["examples"] == 7
+    assert (a["regression_replay"]["verified"], a["red_to_green"]["verified"]) == (7, 9)
+    assert a["regression_replay"]["false_verifications_on_controls"] == {"count": 0, "of": 4}
+    assert a["red_to_green"]["false_verifications_on_controls"] == {"count": 2, "of": 4}
+    assert a["regression_replay"]["verified_on_acceptable_tests"] == a["red_to_green"]["verified_on_acceptable_tests"] == {"count": 7, "of": 7}
+    assert (d["regression_replay"]["verified"], d["red_to_green"]["verified"]) == (4, 5)
+    assert d["regression_replay"]["false_verifications_on_controls"] == {"count": 0, "of": 3}
+    assert d["red_to_green"]["false_verifications_on_controls"] == {"count": 1, "of": 3}
 
 
 def test_committed_comparison_files_are_current():
